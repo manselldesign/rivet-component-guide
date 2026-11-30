@@ -45,13 +45,15 @@ Landscape and Portrait only.
 
 ## Developer spec checklist
 
-Shared rules: built as a `figure` with the intro paragraph first, then the images, then a `figcaption`. Landscape and Portrait always have three images in a two-column grid. Single has one full-width image at its own aspect ratio, with no modifier class. The small images are square (1:1). The Landscape main image is 2:1 and spans both columns. The Portrait main image spans both rows and fills their height. Images use object-fit cover. With no intro, the images start at the top with no space above. Images use `Fixed-aspect-ratio-spacer` placeholders.
+Shared rules: built as a `figure` with the intro paragraph first, then the images, then a `figcaption`. Landscape and Portrait always have three images in a two-column grid. Single has one full-width image at its own aspect ratio, with no modifier class. Position End puts the main image last: under the two squares on Landscape, in the second column on Portrait. The images are written in the order they appear. The small images are square (1:1). The Landscape main image is 2:1 and spans both columns. The Portrait main image spans both rows and fills their height. Its column is half the width minus a quarter of the image gap (`calc(50% - 2px)`), which keeps it exactly 1:2 and the small images exactly 1:1 at every width. The image hub fills the page content container: up to 1280px on full-width pages, 1180px beside side navigation. Images use object-fit cover. With no intro, the images start at the top with no space above. Images use `Fixed-aspect-ratio-spacer` placeholders.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Intro text | `editorial/xl/strong` (54 / 56px), `text/brand` | `editorial/xl/strong` (36 / 36px), `text/brand` |
-| Intro links | `link/serif-xl/strong` (52 / 56px), `text/accent`, underlined | `link/serif-xl/strong` (32 / 32px), `text/accent`, underlined |
-| Gap, intro to images | `spacing/64` (64px), below intro | `spacing/64` (48px), below intro |
+| Intro text | `editorial/xl/strong` (54 / 56px, weight 600), `text/brand` | `editorial/xl/strong` (36 / 36px, weight 600), `text/brand` |
+| Intro links | `link/serif-xl/strong` (52 / 56px, weight 600), `text/accent`, underlined | `link/serif-xl/strong` (32 / 32px, weight 600), `text/accent`, underlined |
+| Intro links, hover | `text/brand-strong`, underline thickens from 1px to 3px, 150ms ease-out (no motion when reduced motion is on) | Same |
+| Intro links, focus | 2px `border/accent-strong` outline, no offset | Same |
+| Gap, intro to images | `spacing/56` (56px), below intro | `spacing/56` (44px), below intro |
 | Gap between images | `spacing/8` (8px), rows and columns | `spacing/8` (8px), rows and columns |
 | Gap, images to caption | `spacing/16` (16px), above caption | `spacing/16` (16px), above caption |
-| Caption | `tag/md/regular` (14 / 20px), `text/default` | `tag/md/regular` (14 / 20px), `text/default` |
+| Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 1px `--rvt-font-tracking-lg`), `text/default` | Same |

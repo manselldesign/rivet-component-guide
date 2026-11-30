@@ -806,6 +806,10 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Each has its own label in the input-label style (.demo-switch-label). */
 .demo-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-24)}
 .demo-control{min-width:0;max-width:100%}
+/* An optional button at the far right of the controls row (demos.<slug>.action), 40px tall like the theme tabs and the dropdown. Under 768px it lines up on the left with the other controls. */
+.demo-control--end{margin-left:auto}
+.demo-action{height:40px}
+@media (max-width:767px){.demo-control--end{margin-left:0}}
 /* rvt-select-input (no helper text): 1px component/input/border, no fill, no radius, spacing/12 sides, body/sm/regular component/input/text,
    16px chevron-down in component/input/icon, spacing/8 from the value. Focus = 2px border/accent-strong ring, no offset.
    Size Medium: component/input/height-md (40px) on every screen, the same height as the Segmented tabs beside it. Width: 300px; it shrinks to fit narrow screens. */
@@ -2316,7 +2320,6 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .layout-frame iframe{display:block;border:0;transform-origin:0 0;width:1440px;height:900px}
 .layout-frame--mobile{width:375px;max-width:100%}
 .layout-frame--mobile iframe{width:100%;height:720px;transform:none}
-/* The frame and its button share one box, so the button's right edge always meets the frame's right edge (the 375px frame on Mobile). */
 .layout-example{display:flex;flex-direction:column;align-items:flex-end;gap:var(--rvt-spacing-16)}
 .layout-example .layout-frame{align-self:stretch}
 .layout-example--mobile{width:377px;max-width:100%}
@@ -2330,11 +2333,26 @@ body.is-frame .site-header{position:sticky;top:0}
 @media (max-width:1023px){body.is-frame{--header-h:80px}body.is-frame .site-nav{display:none}}
 /* ---------- Components used in layout examples (built from each component's Developer spec checklist) ----------
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
-   Landscape: a 2:1 main image across both columns, two square images under it. */
+   Landscape: a 2:1 main image across both columns, two square images under it (above it for Position End). */
 .rvt-image-hub{margin:0}
+/* Intro: editorial xl strong (54 / 56px, 36 / 36px on Mobile) text/brand, spacing/56 below (44px on Mobile). Its links: link serif xl strong (52 / 56px, 32 / 32px on Mobile) text/accent, underlined. */
+.rvt-image-hub__intro{margin:0 0 var(--rvt-spacing-56);max-width:1160px;font:var(--rvt-font-editorial-xl-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
+.rvt-image-hub__intro a{font:var(--rvt-font-link-serif-xl-strong);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent);text-decoration:underline}
+/* Hover: text/brand-strong (a shade darker) and the underline thickens from 1px to 3px over 150ms. This is the one place that overrides the site-wide 1px underline rule. */
+.rvt-image-hub__intro a{transition:color .15s ease-out,text-decoration-thickness .15s ease-out}
+.rvt-image-hub__intro a:hover{color:var(--rvt-text-brand-strong)}
+html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
+@media (prefers-reduced-motion:reduce){.rvt-image-hub__intro a{transition:none}}
+.rvt-image-hub__intro a:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-image-hub__images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-8)}
 .rvt-image-hub__img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0}
 .rvt-image-hub__img--main{grid-column:1 / -1;aspect-ratio:2 / 1}
+/* Portrait: the main image takes one column and both rows, and fills the height of the two squares beside it (height:0 + min-height:100% keeps it from stretching the rows). Position End moves it to the second column.
+   The main column is half the width minus a quarter of the gap, so at every width the main image is exactly 1:2 and the squares exactly 1:1 (850px wide: 423 x 846 and 419 x 419). */
+.rvt-image-hub--portrait .rvt-image-hub__images{grid-template-columns:calc(50% - var(--rvt-spacing-8) / 4) minmax(0,1fr)}
+.rvt-image-hub--portrait.rvt-image-hub--end .rvt-image-hub__images{grid-template-columns:minmax(0,1fr) calc(50% - var(--rvt-spacing-8) / 4)}
+.rvt-image-hub--portrait .rvt-image-hub__img--main{grid-column:1;grid-row:1 / span 2;aspect-ratio:auto;height:0;min-height:100%}
+.rvt-image-hub--portrait.rvt-image-hub--end .rvt-image-hub__img--main{grid-column:2}
 .rvt-image-hub--single .rvt-image-hub__images{display:block}
 .rvt-image-hub__caption{margin-top:var(--rvt-spacing-16);font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-default)}
 
@@ -3690,7 +3708,56 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       </div>
     </div></div>`;
   };
+  /* rvt-image-hub example: a figure with the intro first, then the images in the order they appear, then the caption.
+     Landscape and Single share one set of photos, Portrait has its own (a main photo that crops well to a tall shape). */
+  const IMAGE_HUB = {
+    wide: {
+      intro: 'Every spring, thousands of Hoosiers cross the stage at <a href="#">commencement</a> and step into what comes next. <a href="#">Explore our degree programs</a>.',
+      caption: 'Photos: Indiana University. Graduates celebrate commencement in Bloomington.',
+      main: {src: 'img/layout-career-commencement.jpg', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
+      small: [
+        {src: 'img/layout-career-signing.jpg', alt: 'A graduate in a cap and gown signs a table covered in signatures.'},
+        {src: 'img/layout-career-graduates.jpg', alt: 'Two graduates pose for a photo in front of a screen that reads Congratulations, Graduates.'}
+      ]
+    },
+    tall: {
+      intro: 'Game days bring the whole campus together at <a href="#">Memorial Stadium</a>, from the first kickoff to the last play. <a href="#">Learn more about IU sports</a>.',
+      caption: 'Photos: Indiana University. Indiana football at Memorial Stadium.',
+      main: {src: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.'},
+      small: [
+        {src: 'img/hero-statement-helmet.jpg', alt: 'Close-up of an Indiana football player in a crimson helmet with a white face mask.'},
+        {src: 'img/hero-statement-jersey.jpg', alt: 'An Indiana football player\u2019s crimson jersey and white glove as he points down the field.'}
+      ]
+    }
+  };
+  const imageHubEl = (layout, position) => {
+    const d = IMAGE_HUB[layout === 'portrait' ? 'tall' : 'wide'];
+    const img = (im, main) => `<img class="rvt-image-hub__img${main ? ' rvt-image-hub__img--main' : ''}" src="${esc(im.src)}" alt="${esc(im.alt)}">`;
+    const small = layout === 'single' ? [] : d.small.map(im => img(im, false));
+    const images = position === 'end' ? [...small, img(d.main, true)] : [img(d.main, true), ...small];
+    const cls = layout === 'single' ? 'rvt-image-hub' : `rvt-image-hub rvt-image-hub--${layout}${position === 'end' ? ' rvt-image-hub--end' : ''}`;
+    return `<figure class="${cls}">
+      <p class="rvt-image-hub__intro">${d.intro}</p>
+      <div class="rvt-image-hub__images">${images.join('')}</div>
+      <figcaption class="rvt-image-hub__caption">${esc(d.caption)}</figcaption>
+    </figure>`;
+  };
   const demos = {
+    /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
+    'image-hub': {
+      maxWidth: 1280, // the widest it gets on a real page: the /build-layout page content container on full-width pages (1180px with side navigation). The Figma Desktop frames are 850px.
+      variantLabel: 'Select layout', // the dropdown picks the Layout and Position
+      variants: [
+        {id: 'landscape-start', label: 'Landscape, Start'},
+        {id: 'landscape-end', label: 'Landscape, End'},
+        {id: 'portrait-start', label: 'Portrait, Start'},
+        {id: 'portrait-end', label: 'Portrait, End'},
+        {id: 'single', label: 'Single'}
+      ],
+      html: v => { const [layout, position] = (v || 'landscape-start').split('-'); return imageHubEl(layout, position || 'start'); },
+      /* Sample links stay on the page. */
+      wire: stage => stage.querySelectorAll('.rvt-image-hub a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
     /* rvt-dropdown: Type is the dropdown (App, Header). Each starts closed; click the button (or press Enter, Space or the down arrow) to open it.
        App is capped at its Figma frame width. Header hugs its longest item, so it is capped at the measured menu width. */
     dropdown: {
@@ -4319,7 +4386,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}&theme=${encodeURIComponent(getTheme())}`;
     return `<div class="layout-example layout-example--${mobile ? 'mobile' : 'desktop'}">
       <div class="layout-frame layout-frame--${mobile ? 'mobile' : 'desktop'}"><iframe data-layout-frame title="Details Page layout, ${mobile ? 'Mobile' : 'Desktop'}, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
-      <a class="btn layout-open" href="${src}" target="_blank" rel="noopener" data-layout-open>Open layout full size${icon('arrowUpRight')}</a>
     </div>`;
   };
   const wireLayoutFrame = stage => {
@@ -4334,8 +4400,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     };
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
-    const open = stage.querySelector('[data-layout-open]');
-    if (open) open.addEventListener('click', () => { open.href = open.getAttribute('href').replace(/theme=[^&]*/, 'theme=' + encodeURIComponent(getTheme())); });
+    /* The "Open full size" button sits in the controls row, outside the stage: point it at the layout now showing, and pick up the current theme on click. */
+    const open = document.getElementById('demo-action');
+    if (open) {
+      open.href = frame.getAttribute('src');
+      if (!open.dataset.wired) { open.dataset.wired = '1'; open.addEventListener('click', () => { open.href = open.getAttribute('href').replace(/theme=[^&]*/, 'theme=' + encodeURIComponent(getTheme())); }); }
+    }
   };
   /* Details Page: Type is the dropdown (with or without side navigation); Breakpoint is the radio (Desktop 1440px, Mobile 375px). */
   demos['layout-details-page'] = {
@@ -4349,6 +4419,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       {id: 'desktop', label: 'Desktop'},
       {id: 'mobile', label: 'Mobile'}
     ]},
+    action: 'Open full size', // button at the far right of the controls row; opens the layout on its own in a new tab
     html: (type, bp) => layoutFrame('layout-details-page', type || 'sidenav', bp || 'desktop'),
     wire: wireLayoutFrame
   };
@@ -4365,6 +4436,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         <div class="demo-control">${themeTabs()}</div>
         ${v ? `<div class="demo-control">${variantSelect(d, v)}</div>` : ''}
         ${o ? `<div class="demo-control">${optionRadios(d, o)}</div>` : ''}
+        ${d.action ? `<div class="demo-control demo-control--end"><a class="btn demo-action" id="demo-action" href="#" target="_blank" rel="noopener">${esc(d.action)}${icon('arrowUpRight')}</a></div>` : ''}
       </div>
       <div class="demo-stage" id="demo-stage" role="tabpanel" tabindex="-1" aria-label="${esc(c.name)} example"${max ? ` style="--demo-max:${max}px"` : ''}>${d.html(v && v.id, o && o.id)}</div>
     </section>`;
