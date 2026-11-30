@@ -90,4 +90,5 @@ Check these before the page goes live. Each one names who owns it.
 | Text width | Text blocks, cards, tables, list hubs and the contact card are capped at 920px | Full content width |
 | Content width | Image hubs and stat groups use the full content width | Same |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
+| Footer | With side navigation: in the main content column, flush left with the other sections. Without side navigation: follows the header, content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
 | Side by side | Two cards in a row, `spacing/40` apart (40px) | Stacked, `spacing/24` apart (24px) |

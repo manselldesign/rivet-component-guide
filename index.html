@@ -811,6 +811,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 /* An optional button at the far right of the controls row (demos.<slug>.action), 40px tall like the theme tabs and the dropdown. Under 768px it lines up on the left with the other controls. */
 .demo-control--end{margin-left:auto}
 .demo-action{height:40px}
+.demo-control--end.is-wrapped{margin-left:0} /* set by script when the button drops to its own row: it lines up on the left under the theme switcher */
 @media (max-width:767px){.demo-control--end{margin-left:0}}
 /* rvt-select-input (no helper text): 1px component/input/border, no fill, no radius, spacing/12 sides, body/sm/regular component/input/text,
    16px chevron-down in component/input/icon, spacing/8 from the value. Focus = 2px border/accent-strong ring, no offset.
@@ -2234,7 +2235,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Borders: 1px border/default on top of the footer and above the social row (Mobile: on top of the bottom bar). Same rule as the heroes: they start
    flush with the content on the left and run past the page padding to the right edge of the page (only the right end scales infinitely). They are
    drawn inside the footer's own space (1px lines stretched 100vw to the right and clipped at the page edge), so they never add height.
-   No side padding of its own: the footer's content sits in the page container (up to 1440px, 1180px beside the side menu), flush left with the main content. The page's
+   No side padding of its own. On a full width page (no side menu) the footer follows the header: content spacing/24 from the left and right edges on Desktop, flush left
+   with the header lockup, no max width (set where the footer is placed, see .lp-band--footer). Beside the side menu it sits in the main content column (1180px), flush left with the main content. The page's
    layout gutter (spacing/80 from 768px up, spacing/16 below; spacing/64 left and spacing/40 right beside the side menu) is already there in the dochub content column.
    Desktop (footer 880px wide and up): resource links spacing/32 top and bottom, contact column 348px then three link groups
    sharing the rest, spacing/64 apart (the contact column gives up width first when space is tight); contact spacing/16 name to details,
@@ -2320,12 +2322,10 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    The frame has a 1px border/default line; the page inside scrolls on its own. */
 .layout-frame{position:relative;box-sizing:content-box;overflow:hidden;border:1px solid var(--rvt-border-default);background:var(--rvt-background-default)}
 .layout-frame iframe{display:block;border:0;transform-origin:0 0;width:1440px;height:900px}
-.layout-frame--mobile{width:375px;max-width:100%}
+.layout-frame--mobile{width:auto}
 .layout-frame--mobile iframe{width:100%;height:720px;transform:none}
 .layout-example{display:flex;flex-direction:column;align-items:flex-end;gap:var(--rvt-spacing-16)}
 .layout-example .layout-frame{align-self:stretch}
-.layout-example--mobile{width:377px;max-width:100%}
-.layout-example--mobile .layout-frame{width:auto}
 
 /* The page inside the frame (index.html?frame=...). Sections sit in .wrap, so they get the same container and gutters as the guide:
    with side navigation spacing/64 left and spacing/40 right, capped at 1180px, flush left; without it spacing/80 each side in a 1440px
@@ -2467,6 +2467,10 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .lp-sec{padding-top:var(--rvt-spacing-64)}
 .lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
 .lp-band--quote,.lp-band--footer{margin-top:var(--rvt-spacing-64)}
+/* Footer in a layout (2026-11-30). Without side navigation it follows the header's rules: on Desktop its content sits spacing/24 from the left
+   and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
+   With side navigation it stays in the main content column, flush left with the other sections. */
+@media (min-width:1024px){body:not(.has-rail) .lp-band--footer .wrap{max-width:none;margin-inline:0;padding-inline:var(--rvt-spacing-24)}}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
@@ -4392,19 +4396,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <div class="lp-band lp-band--footer" data-band><div class="wrap">${footerEl()}</div></div>
     </main>`
   };
-  const layoutFrame = (slug, type, bp) => {
-    const mobile = bp === 'mobile';
+  /* Responsive: no Breakpoint choice. On wide screens the 1440px Desktop page is scaled to fit; under 768px the frame is the stage's real width, so the page shows its Mobile layout. */
+  const layoutFrame = (slug, type) => {
     const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}&theme=${encodeURIComponent(getTheme())}`;
-    return `<div class="layout-example layout-example--${mobile ? 'mobile' : 'desktop'}">
-      <div class="layout-frame layout-frame--${mobile ? 'mobile' : 'desktop'}"><iframe data-layout-frame title="Details Page layout, ${mobile ? 'Mobile' : 'Desktop'}, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
+    return `<div class="layout-example">
+      <div class="layout-frame"><iframe data-layout-frame title="Details Page layout, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
     </div>`;
   };
   const wireLayoutFrame = stage => {
     const wrap = stage.querySelector('.layout-frame'), frame = wrap && wrap.querySelector('iframe');
     if (!frame) return;
-    /* Desktop: the 1440 x 900 page is scaled down to the room it has, never up. */
+    /* Wide: the 1440 x 900 page is scaled down to the room it has, never up. Under 768px: the page fills the frame at its real width (Mobile layout). */
     const fit = () => {
-      if (wrap.classList.contains('layout-frame--mobile')) { frame.style.transform = ''; wrap.style.height = ''; return; }
+      const mobile = wrap.clientWidth < 768;
+      wrap.classList.toggle('layout-frame--mobile', mobile);
+      if (mobile) { frame.style.transform = ''; wrap.style.height = ''; return; }
       const sc = Math.min(1, wrap.clientWidth / 1440);
       frame.style.transform = `scale(${sc})`;
       wrap.style.height = Math.round(900 * sc) + 'px';
@@ -4418,7 +4424,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       if (!open.dataset.wired) { open.dataset.wired = '1'; open.addEventListener('click', () => { open.href = open.getAttribute('href').replace(/theme=[^&]*/, 'theme=' + encodeURIComponent(getTheme())); }); }
     }
   };
-  /* Details Page: Type is the dropdown (with or without side navigation); Breakpoint is the radio (Desktop 1440px, Mobile 375px). */
+  /* Details Page: Type is the dropdown (with or without side navigation). No Breakpoint control: the preview is responsive. */
   demos['layout-details-page'] = {
     note: 'Shows how I envision the layout in all its glory. 🤘',
     variantLabel: 'Select type',
@@ -4426,12 +4432,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       {id: 'sidenav', label: 'With side navigation'},
       {id: 'full', label: 'Without side navigation'}
     ],
-    option: {id: 'breakpoint', label: 'Breakpoint', choices: [
-      {id: 'desktop', label: 'Desktop'},
-      {id: 'mobile', label: 'Mobile'}
-    ]},
     action: 'Open full size', // button at the far right of the controls row; opens the layout on its own in a new tab
-    html: (type, bp) => layoutFrame('layout-details-page', type || 'sidenav', bp || 'desktop'),
+    html: type => layoutFrame('layout-details-page', type || 'sidenav'),
     wire: wireLayoutFrame
   };
   const demoSection = c => {
@@ -4465,6 +4467,13 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const sec = document.querySelector('.demo');
     if (!d || !sec) return;
     wireThemeTabs(sec);
+    /* "Open full size" sits at the far right; once it wraps under the other controls, left-align it. */
+    const end = sec.querySelector('.demo-control--end'), first = sec.querySelector('.demo-control');
+    if (end && first && end !== first) {
+      const check = () => { end.classList.remove('is-wrapped'); end.classList.toggle('is-wrapped', end.offsetTop + end.offsetHeight > first.offsetTop + first.offsetHeight + 1); };
+      check();
+      if (window.ResizeObserver) new ResizeObserver(check).observe(sec.querySelector('.demo-controls'));
+    }
     const stage = sec.querySelector('#demo-stage');
     if (d.wire) d.wire(stage);
     const sel = sec.querySelector('#demo-variant');
