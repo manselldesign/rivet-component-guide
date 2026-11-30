@@ -918,6 +918,51 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-button:disabled{opacity:.4;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.rvt-button{transition:none}}
 
+/* ---------- rvt-link (Link page example, Developer spec checklist) ----------
+   Laid out like the Button example. Type is the dropdown (Internal, In-page, External, Social) and the Style radio picks Strong, Normal or Subtle
+   (Social has one style, so the radio is hidden for it).
+   Internal, In-page and External: one row of five columns, spacing/24 apart: Extra-large, Large, Medium, Small and Disabled (Large).
+   Each column stacks the link with words over the icon-only link, spacing/8 apart (the Mobile link-group gap), with a tag/sm/regular label
+   under them (spacing/8) that wraps to the column's width, so the columns stay evenly spaced.
+   Social: the eight platforms, 24 x 24px, each column as wide as the longest label so the icons sit evenly; four to a row under 768px.
+   Heights are fixed component/button/height-* tokens, the same on Desktop and Mobile. Square corners. Borders are drawn inside (box-shadow).
+   Hover 150ms ease-out, never removes the border. No pressed state.
+   Focus (every link): 2px border/accent-strong, 2px outside the box, square corners. Disabled: default colors at 40% opacity, no hover. */
+.demo-control[hidden]{display:none} /* a variant can hide the option radios (demos.<slug>.variants[].noOption) */
+.rvt-link-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-link-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
+.rvt-link-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-link-social{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
+.rvt-link-social .rvt-link-item__label{contain:none}
+@media (max-width:767px){.rvt-link-social{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}}
+.rvt-link{--lnk-bg:transparent;--lnk-text:var(--rvt-text-accent);--lnk-icon:var(--rvt-icon-accent);--lnk-ring:transparent;
+  box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);
+  height:var(--lnk-h);margin:0;padding:0 var(--lnk-px);border:0;border-radius:0;
+  background:var(--lnk-bg);color:var(--lnk-text);box-shadow:inset 0 0 0 1px var(--lnk-ring);
+  white-space:nowrap;text-decoration:none;cursor:pointer;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out}
+.rvt-link svg{display:block;flex:none;width:16px;height:16px;fill:var(--lnk-icon);transition:fill .15s ease-out}
+/* Size: Extra-large and Large use action/lg/strong and 16px arrows; Medium and Small use action/sm/strong and 12px arrows (icon-only Medium keeps 16px). */
+.rvt-link--xl{--lnk-h:var(--rvt-component-button-height-xl);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--lg{--lnk-h:var(--rvt-component-button-height-lg);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--md{--lnk-h:var(--rvt-component-button-height-md);--lnk-px:var(--rvt-spacing-12)}
+.rvt-link--sm{--lnk-h:var(--rvt-component-button-height-sm);--lnk-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-link--md,.rvt-link--sm{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-link--md svg,.rvt-link--sm svg{width:12px;height:12px}
+.rvt-link--icon-only{width:var(--lnk-h);padding:0}
+.rvt-link--md.rvt-link--icon-only svg{width:16px;height:16px}
+/* Style. Social uses the Normal colors at the Small size (24 x 24px, 12px platform icon). */
+.rvt-link--strong{--lnk-bg:var(--rvt-background-brand);--lnk-text:var(--rvt-text-on-brand-alt);--lnk-icon:var(--rvt-icon-on-brand-alt)}
+.rvt-link--strong:hover:not([aria-disabled="true"]){--lnk-bg:var(--rvt-background-accent)}
+.rvt-link--normal{--lnk-ring:var(--rvt-border-accent)}
+.rvt-link--normal:hover:not([aria-disabled="true"]){--lnk-ring:var(--rvt-border-accent-strong);--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-accent-strong)}
+.rvt-link--subtle:hover:not([aria-disabled="true"]){--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-accent-strong)}
+.rvt-link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-link[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.rvt-link,.rvt-link svg{transition:none}}
+
 /* ---------- rvt-calendar-tile (Calendar tile page example, Developer spec checklist) ----------
    128 x 128px fixed, spacing/16 padding, square corners, content centered and stacked spacing/12 apart.
    Colors are component/calendar-tile/background and /text, fixed across themes (the same tile on Light, Dark and Crimson).
@@ -2772,7 +2817,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     bell: 'M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M8 5a2 2 0 1 0-4 0v1.764c0 .31-.072.617-.21.894L3.617 8h4.764l-.171-.342A2 2 0 0 1 8 6.764zm2 1.764L10.618 8H12v2H0V8h1.382L2 6.764V5a4 4 0 0 1 3-3.874V0h2v1.126c1.725.444 3 2.01 3 3.874z',
     close: 'M10.854 2.56 7.414 6l3.44 3.44-1.415 1.414L6 7.414l-3.44 3.44-1.414-1.415L4.586 6l-3.44-3.44 1.415-1.414L6 4.586l3.44-3.44z',
     home: 'M5 7h2v3H5z M12 4.5V12H0V4.5L6 0zM2 5.499V10h8V5.499l-4-3z', // rvt-home-12
-    chevronRight: 'm9.097 6-4.671 5.52-1.528-1.29L6.477 6 2.898 1.77 4.426.48z' // rvt-chevron-right-12
+    chevronRight: 'm9.097 6-4.671 5.52-1.528-1.29L6.477 6 2.898 1.77 4.426.48z', // rvt-chevron-right-12
+    arrowDown: 'M7 1v6.54l3.23-2.722 1.29 1.53L6 10.998.48 6.348l1.29-1.53L5 7.54V1z', // rvt-arrow-down-12
+    arrowUpRight: 'M11 9H9V4.414l-6.583 6.583-1.414-1.414L7.586 3H3V1h8z' // rvt-arrow-up-right-12
   };
   const icon12 = name => `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`;
   /* Status order follows the component: Info, Success, Warning, Danger, Default. Only Info and Success can be dismissed. */
@@ -2880,6 +2927,40 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const inner = iconOnly ? glyph(lead) : `${lead ? glyph(lead) : ''}<span>${esc(label)}</span>${trail ? glyph(trail) : ''}`;
     return `<button class="${cls}" type="button"${attrs}>${inner}</button>`;
   };
+  /* rvt-link example. The arrow is set by the link type: Internal arrow-right, In-page arrow-down, External arrow-up-right.
+     Medium and Small use the 12px arrows; icon-only Medium keeps 16px. Disabled links have no href and aria-disabled="true". */
+  const LINK_ARROW = {internal: 'arrowRight', 'in-page': 'arrowDown', external: 'arrowUpRight'};
+  /* Sample copy per link type: the words, the icon-only link's hidden name, and extra hidden words for screen readers. */
+  const LINK_TYPES = {
+    internal: {label: 'Apply now', icon: 'View program details'},
+    'in-page': {label: 'See deadlines', icon: 'Jump to deadlines'},
+    external: {label: 'Visit the Bursar', icon: 'Bursar website', sr: ' (opens another site)'}
+  };
+  const LINK_SIZES = [{id: 'xl', tag: 'Extra-large'}, {id: 'lg', tag: 'Large'}, {id: 'md', tag: 'Medium'}, {id: 'sm', tag: 'Small'}];
+  const linkEl = (style, size, type, {iconOnly, disabled} = {}) => {
+    const t = LINK_TYPES[type], name = LINK_ARROW[type];
+    const small = size === 'sm' || (size === 'md' && !iconOnly);
+    const glyph = small
+      ? `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`
+      : `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P[name]}"/></svg>`;
+    const cls = `rvt-link rvt-link--${style} rvt-link--${size}${iconOnly ? ' rvt-link--icon-only' : ''}`;
+    const href = disabled ? ' role="link" aria-disabled="true"' : ' href="#link"';
+    const sr = t.sr ? `<span class="sr-only">${esc(t.sr)}</span>` : '';
+    const inner = iconOnly ? `<span class="sr-only">${esc(t.icon)}</span>${sr}${glyph}` : `<span>${esc(t.label)}</span>${sr}${glyph}`;
+    return `<a class="${cls}"${href}>${inner}</a>`;
+  };
+  /* One column per size plus Disabled (Large): the link with words over the icon-only link, labelled underneath. */
+  const linkTypeRow = (type, style) => `<ul class="rvt-link-row">${LINK_SIZES.concat([{id: 'lg', tag: 'Disabled', disabled: true}]).map(z =>
+    `<li class="rvt-link-item">${linkEl(style, z.id, type, {disabled: z.disabled})}${linkEl(style, z.id, type, {iconOnly: true, disabled: z.disabled})}<span class="rvt-link-item__label" aria-hidden="true">${esc(z.tag)}</span></li>`).join('')}</ul>`;
+  /* Social: Figma order. 12px platform glyphs (CC_SOCIAL, the footer's Instagram, rvt-envelope-12, rvt-link-12). */
+  const LINK_SOCIAL = () => {
+    const byName = Object.fromEntries(CC_SOCIAL.map(x => [x.name, x]));
+    return [{name: 'Email', d: P12.envelope}, byName.Facebook, FOOTER_INSTAGRAM, byName.LinkedIn, byName.X, byName.YouTube, byName.Bluesky,
+      {name: 'Link', d: 'M0 6a4 4 0 0 1 4-4h1v2H4a2 2 0 1 0 0 4h1v2H4a4 4 0 0 1-4-4m10 0a2 2 0 0 0-2-2H7V2h1a4 4 0 0 1 0 8H7V8h1a2 2 0 0 0 2-2 M4 5h4v2H4z'}];
+  };
+  const SOCIAL_NAME = {Email: 'Email the Office of Admissions', Facebook: 'IU on Facebook', Instagram: 'IU on Instagram', LinkedIn: 'IU on LinkedIn', X: 'IU on X', YouTube: 'IU on YouTube', Bluesky: 'IU on Bluesky', Link: 'IU news website'};
+  const linkSocialRow = () => `<ul class="rvt-link-social">${LINK_SOCIAL().map(x =>
+    `<li class="rvt-link-item"><a class="rvt-link rvt-link--normal rvt-link--sm rvt-link--icon-only" href="#link"><span class="sr-only">${esc(SOCIAL_NAME[x.name])}</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path${x.evenodd ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''} d="${x.d}"/></svg></a><span class="rvt-link-item__label" aria-hidden="true">${esc(x.name)}</span></li>`).join('')}</ul>`;
   /* tag: the small label above each button, naming what it shows. */
   const BUTTON_ROW = [
     {tag: 'Default', label: 'Submit application'},
@@ -4038,6 +4119,27 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ]},
       html: (size, style) => `<ul class="rvt-button-row">${BUTTON_ROW.map(b => `<li class="rvt-button-item">${buttonEl(style || 'strong', size, b)}<span class="rvt-button-item__label" aria-hidden="true">${esc(b.tag)}</span></li>`).join('')}</ul>`
     },
+    /* rvt-link: laid out like Button. Type is the dropdown (Internal, In-page, External, Social) and the Style radio picks Strong, Normal or Subtle.
+       Link types show every size with words and as icon only, plus Disabled; Social shows the eight platforms and hides the Style radio (noOption).
+       Links hug their labels and the component has no Breakpoint=Desktop frame, so each type is capped at its measured row width,
+       rounded up with room for the web font; the row wraps on narrow screens. */
+    link: {
+      maxWidth: 730, // Internal row (715px measured)
+      variants: [
+        {id: 'internal', label: 'Internal'},
+        {id: 'in-page', label: 'In-page', maxWidth: 860}, // 843px measured
+        {id: 'external', label: 'External', maxWidth: 900}, // 884px measured
+        {id: 'social', label: 'Social', maxWidth: 720, noOption: true} // 703px measured
+      ],
+      option: {id: 'style', label: 'Style', choices: [
+        {id: 'strong', label: 'Strong'},
+        {id: 'normal', label: 'Normal'},
+        {id: 'subtle', label: 'Subtle'}
+      ]},
+      html: (type, style) => (type || 'internal') === 'social' ? linkSocialRow() : linkTypeRow(type || 'internal', style || 'strong'),
+      /* Sample links stay on the page; the disabled links do nothing. */
+      wire: stage => stage.querySelectorAll('.rvt-link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
     /* rvt-calendar-tile: one variant (no dropdown, no Style). Year is the only optional part (Month and Day are always shown),
        so the row shows the full date and the date without the year, each labelled underneath.
        Tiles are 128px fixed and the component has no Breakpoint=Desktop frame, so the cap is the measured row width
@@ -4587,7 +4689,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <div class="demo-controls">
         <div class="demo-control">${themeTabs()}</div>
         ${v ? `<div class="demo-control">${variantSelect(d, v)}</div>` : ''}
-        ${o ? `<div class="demo-control">${optionRadios(d, o)}</div>` : ''}
+        ${o ? `<div class="demo-control" id="demo-option-control"${v && v.noOption ? ' hidden' : ''}>${optionRadios(d, o)}</div>` : ''}
         ${d.action ? `<div class="demo-control demo-control--end"><a class="btn demo-action" id="demo-action" href="#" target="_blank" rel="noopener">${esc(d.action)}${icon('arrowUpRight')}</a></div>` : ''}
       </div>
       <div class="demo-stage" id="demo-stage" role="tabpanel" tabindex="-1" aria-label="${esc(c.name)} example"${max ? ` style="--demo-max:${max}px"` : ''}>${d.html(v && v.id, o && o.id)}</div>
@@ -4621,6 +4723,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       const v = d.variants ? (d.variants.find(o => o.id === (sel && sel.value)) || d.variants[0]) : {};
       const max = v.maxWidth || d.maxWidth;
       if (max) stage.style.setProperty('--demo-max', max + 'px'); else stage.style.removeProperty('--demo-max');
+      const oc = sec.querySelector('#demo-option-control'); if (oc) oc.hidden = !!v.noOption; // a variant can hide the option radios (e.g. Link Social has no Style)
       stage.innerHTML = d.html(v.id, opt());
       if (d.wire) d.wire(stage);
     };
@@ -5059,6 +5162,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     }
   }
 
+  let themePage = null; // the example page whose theme choice is current
   function route() {
     const slug = decodeURIComponent(location.hash.slice(1));
     const c = slug && (list.find(x => x.slug === slug) || layouts.find(x => x.slug === slug));
@@ -5067,9 +5171,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const inLayouts = slug === 'layouts' || !!(c && c.layout);
     document.querySelectorAll('.site-nav__link').forEach(a => { if ((a.dataset.nav === 'layouts') === inLayouts) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
-    /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark; leaving it clears the choice. */
-    if (c && demos[c.slug]) { const ds = document.documentElement.dataset; if (!ds.pageTheme || 'systemTheme' in ds) setTheme(DEFAULT_THEME); }
-    else clearTheme();
+    /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark, even straight from another
+       example page; the choice holds only while you stay on that page (themePage), and leaving it clears the choice. */
+    if (c && demos[c.slug]) { if (themePage !== c.slug) setTheme(DEFAULT_THEME); themePage = c.slug; }
+    else { clearTheme(); themePage = null; }
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
