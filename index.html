@@ -1245,6 +1245,120 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
     font-size:var(--hf-body);line-height:round(nearest,calc(var(--hf-body) * 1.5),4px)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-feature__button,.rvt-hero-feature__button svg,.rvt-hero-feature__link,.rvt-hero-feature__arrow svg{transition:none}}
+/* ---------- rvt-hero-profile (Hero – Profile page example, Developer spec checklist) ----------
+   Layout: Default or Contact. Background background/default. Photo (rvt-avatar 224px) with the download button beside it, aligned to its bottom; text beside the photo, spacing/48 apart, top aligned.
+   Tag tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Name display/lg/strong text/brand, fluid. Credentials display/xs/strong text/brand, spacing/4 above, fluid.
+   Job title body/md/regular text/default, spacing/8 above, fluid. Name, credentials and job title up to 920px wide.
+   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/40 above, spacing/16 apart (the same buttons as every hero).
+   Default: spacing/96 below the content, then the 1px border/default rule (flush with the content on the left, running on to the page edge on the right, like Hero – Callout).
+   Contact: spacing/64 below the content, then the details grid (_rvt-factoid), which closes the hero (no rule).
+   Width (Full width / With sidebar) only changes the side padding, which is the page gutter; inside the dochub content column the gutter is already there, so both look the same here. */
+.rvt-hero-profile-wrap{container-type:inline-size}
+.rvt-hero-profile{box-sizing:border-box;padding:var(--rvt-spacing-96) 0 0;background:var(--rvt-background-default)}
+.rvt-hero-profile__inner{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-48);padding-bottom:var(--rvt-spacing-64)}
+.rvt-hero-profile--default .rvt-hero-profile__inner{padding-bottom:var(--rvt-spacing-96);border-bottom:1px solid transparent}
+/* The bottom rule starts flush with the content on the left and runs past the side padding to the right edge of the page (only the right end scales infinitely).
+   Drawn in the border's own space (so the height matches Figma), stretched 100vw to the right and clipped at the page edge. */
+.rvt-hero-profile--default .rvt-hero-profile__inner::after{content:"";position:absolute;left:0;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
+#app:has(.rvt-hero-profile--default){overflow-x:clip}
+.rvt-hero-profile__media{flex:none;display:flex;align-items:flex-end}
+/* Download button: rvt-button Form, Medium, icon only. 32px square (component/button/height-md), 1px component/button/form-border drawn inside,
+   16px rvt-download in component/button/form-text. Hover form border-hover + form text-hover. Focus 2px border/accent-strong, 2px outside. 150ms ease-out. */
+.rvt-hero-profile__download{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;
+  width:var(--rvt-component-button-height-md);height:var(--rvt-component-button-height-md);
+  box-shadow:inset 0 0 0 1px var(--rvt-component-button-form-border);color:var(--rvt-component-button-form-text);transition:box-shadow .15s ease-out,color .15s ease-out}
+.rvt-hero-profile__download svg{display:block;width:16px;height:16px;fill:currentColor}
+.rvt-hero-profile__download:hover{box-shadow:inset 0 0 0 1px var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
+.rvt-hero-profile__download:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+/* _rvt-tooltip on the download button: background/inverse, body/2xs/regular (12 / 16px) text/inverse, spacing/4 x spacing/8 padding, square corners, shadow/sm,
+   8 x 4px pointer in background/inverse; the pointer tip sits spacing/8 above the button (clears the focus ring), centered. Shows on hover and keyboard focus (150ms fade); Esc hides it.
+   The button already has its own accessible name, so the tooltip is hidden from screen readers. */
+.rvt-hero-profile__download{position:relative}
+.rvt-tooltip{position:absolute;left:50%;bottom:calc(100% + var(--rvt-spacing-8) + 4px);z-index:3;transform:translateX(-50%);padding:var(--rvt-spacing-4) var(--rvt-spacing-8);
+  background:var(--rvt-background-inverse);color:var(--rvt-text-inverse);box-shadow:var(--rvt-shadow-sm);white-space:nowrap;pointer-events:none;
+  font:var(--rvt-font-body-2xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility .15s}
+.rvt-tooltip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--rvt-background-inverse);border-bottom:0}
+.rvt-hero-profile__download:hover .rvt-tooltip,.rvt-hero-profile__download:focus-visible .rvt-tooltip{opacity:1;visibility:visible}
+.rvt-hero-profile__download.is-tooltip-dismissed .rvt-tooltip{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.rvt-tooltip{transition:none}}
+.rvt-hero-profile__text{flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.rvt-hero-profile__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-profile__name{max-width:920px;margin:0;color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-profile__credentials{max-width:920px;margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-profile__role{max-width:920px;margin:0;padding-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-40)}
+/* rvt-link, Extra-large (the same as Hero – Callout): Strong background/brand + on-brand-alt, hover background/accent; Normal 1px border/accent drawn inside,
+   text/accent + icon/accent, hover border/accent-strong + text/brand-strong + icon/accent-strong. spacing/8 to the 16px arrow. 150ms ease-out. */
+.rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow .15s ease-out,color .15s ease-out,background-color .15s ease-out}
+.rvt-hero-profile__button svg{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-accent);transition:fill .15s ease-out}
+.rvt-hero-profile__button:hover{box-shadow:inset 0 0 0 1px var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-hero-profile__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-profile__button--strong,.rvt-hero-profile__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-on-brand-alt)}
+.rvt-hero-profile__button--strong svg,.rvt-hero-profile__button--strong:hover svg{fill:var(--rvt-icon-on-brand-alt)}
+.rvt-hero-profile__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-profile__button:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+/* Details grid (_rvt-factoid): two columns; one 1px border/default line around and between the cells, never doubled
+   (each cell draws its top and left line, the grid draws the right and bottom, all inside their boxes so a text cell is 92px tall, as designed). Cells in a row stretch to the taller one. */
+.rvt-hero-profile__details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none;
+  box-shadow:inset -1px -1px 0 var(--rvt-border-default)}
+/* Detail item: spacing/20 top and bottom, spacing/24 sides. Label tag/md/regular text/strong, spacing/4 below plus the spacing/4 gap (8px).
+   Value body/sm/strong text/strong; phone, email and address are links in text/accent, underlined (hover text/brand-strong). */
+.rvt-hero-profile__detail{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-24);
+  box-shadow:inset 1px 1px 0 var(--rvt-border-default);overflow-wrap:break-word}
+.rvt-hero-profile__label{margin:0;padding-bottom:var(--rvt-spacing-4);color:var(--rvt-text-strong);
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-hero-profile__value{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-profile__value a{color:var(--rvt-text-accent);text-decoration:underline;overflow-wrap:anywhere;transition:color .15s ease-out}
+.rvt-hero-profile__value a:hover{color:var(--rvt-text-brand-strong)}
+.rvt-hero-profile__value a:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+/* Social: 24px square icon links (component/button/height-sm), 1px border/accent drawn inside, 12px icon/accent glyph, spacing/8 apart; hover border/accent-strong + icon/accent-strong. */
+.rvt-hero-profile__social{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+.rvt-hero-profile__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
+  box-shadow:inset 0 0 0 1px var(--rvt-border-accent);transition:box-shadow .15s ease-out}
+.rvt-hero-profile__social-link svg{display:block;width:12px;height:12px;fill:var(--rvt-icon-accent);transition:fill .15s ease-out}
+.rvt-hero-profile__social-link:hover{box-shadow:inset 0 0 0 1px var(--rvt-border-accent-strong)}
+.rvt-hero-profile__social-link:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-profile__social-link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+@container (max-width:767px){
+  /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
+     spacing/40 top (32px). Photo (96px) on top, spacing/24 below it, then the text; buttons stacked, each hugging its label.
+     Default: spacing/48 (36px) below the content, then the rule. Contact: spacing/48 (36px), then the details grid in one column, spacing/16 top and bottom in each item. */
+  .rvt-hero-profile{--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px;
+    --rvt-type-size-18-20:18px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-40) 0 0}
+  .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-48)}
+  .rvt-hero-profile__media{gap:var(--rvt-spacing-4)}
+  .rvt-hero-profile__media .rvt-avatar{--avatar-size:96px}
+  .rvt-hero-profile__text{flex:none;width:100%}
+  .rvt-hero-profile__name{font-size:var(--rvt-type-size-29-48);line-height:var(--rvt-type-line-height-32-52)}
+  .rvt-hero-profile__credentials{font-size:var(--rvt-type-size-26);line-height:var(--rvt-type-line-height-24-32)}
+  .rvt-hero-profile__role{font-size:var(--rvt-type-size-18-20);line-height:var(--rvt-type-line-height-28)}
+  .rvt-hero-profile__actions{flex-direction:column;align-items:flex-start}
+  .rvt-hero-profile__details{grid-template-columns:minmax(0,1fr)}
+  .rvt-hero-profile__detail{padding:var(--rvt-spacing-16) var(--rvt-spacing-24)}
+}
+/* Fluid type, the same rule as every hero: Mobile size at 375px of hero width up to the Desktop size at 1024px or more, in a straight line, always a whole pixel,
+   line height snapped to the 4px grid. Browsers without round() keep the two fixed sizes. The tag stays 14 / 20px at every width. */
+@supports (font-size:round(nearest,1px,1px)){
+  /* Name 29px up to 48px (29/32 ... 48/52). */
+  .rvt-hero-profile__name{--hp-name:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0292758),48px),1px);
+    font-size:var(--hp-name);line-height:round(nearest,calc(var(--hp-name) * 1.1),4px)}
+  /* Credentials 20px up to 26px (20/24 ... 26/32). */
+  .rvt-hero-profile__credentials{--hp-cred:round(nearest,clamp(20px,calc(20px + (100cqi - 375px) * 0.0092450),26px),1px);
+    font-size:var(--hp-cred);line-height:round(nearest,calc(var(--hp-cred) * 1.2),4px)}
+  /* Job title 18px up to 20px (18/24, 19/28, 20/28). */
+  .rvt-hero-profile__role{--hp-role:round(nearest,clamp(18px,calc(18px + (100cqi - 375px) * 0.0030817),20px),1px);
+    font-size:var(--hp-role);line-height:round(nearest,calc(var(--hp-role) * 1.4),4px)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-hero-profile__button,.rvt-hero-profile__button svg,.rvt-hero-profile__download,.rvt-hero-profile__value a,.rvt-hero-profile__social-link,.rvt-hero-profile__social-link svg{transition:none}}
 /* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------
    Trail: one row that wraps, spacing/4 between items and between wrapped lines. Every item is 20px tall.
    Separator: 12px rvt-chevron-right-12 in icon/brand, spacing/4 after every item except the current page; it never changes on hover.
@@ -3106,6 +3220,45 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
       </div>
     </div></div>`;
   };
+  /* rvt-hero-profile example: one admissions counselor. Layout Default or Contact (adds the details grid).
+     On a real page the name is the page's h1; here it is an h3 so the dochub page keeps its own heading order. */
+  const HERO_PROFILE = {
+    meta: 'Office of Admissions', name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
+    actions: ['Schedule a meeting', 'Email Jordan'],
+    phone: '(812) 855-0661', email: 'jmorgan@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
+    hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'They/them'
+  };
+  P12.envelope = 'M12 1v10H0V1zM2 9h8V3H2z M11.573 3.82 6 7.72.427 3.82l1.146-1.64L6 5.28l4.427-3.1z'; // rvt-envelope-12
+  const heroProfileEl = layout => {
+    const h = HERO_PROFILE, contact = layout === 'contact';
+    const byName = Object.fromEntries(CC_SOCIAL.map(s => [s.name, s]));
+    const social = [{name: 'Email', d: P12.envelope}, byName.Bluesky, byName.LinkedIn, byName.X, byName.Facebook];
+    const item = (label, value) => `<li class="rvt-hero-profile__detail"><p class="rvt-hero-profile__label">${esc(label)}</p>${value}</li>`;
+    const val = v => `<p class="rvt-hero-profile__value">${v}</p>`;
+    return `<div class="rvt-hero-profile-wrap"><div class="rvt-hero-profile rvt-hero-profile--${contact ? 'contact' : 'default'}">
+      <div class="rvt-hero-profile__inner">
+        <div class="rvt-hero-profile__media">
+          <span class="rvt-avatar rvt-avatar--224"><img src="img/avatar-example.jpg" width="600" height="600" alt="${esc(h.name)}"></span>
+          <a class="rvt-hero-profile__download" href="img/avatar-example.jpg" download aria-label="Download ${esc(h.name)}'s headshot"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.download}"/></svg><span class="rvt-tooltip" aria-hidden="true">Download headshot</span></a>
+        </div>
+        <div class="rvt-hero-profile__text">
+          <p class="rvt-hero-profile__meta">${esc(h.meta)}</p>
+          <h3 class="rvt-hero-profile__name">${esc(h.name)}</h3>
+          <p class="rvt-hero-profile__credentials">${esc(h.credentials)}</p>
+          <p class="rvt-hero-profile__role">${esc(h.role)}</p>
+          <div class="rvt-hero-profile__actions">${h.actions.map((t, i) => `<a class="rvt-hero-profile__button${i === 0 ? ' rvt-hero-profile__button--strong' : ''}" href="#hero-profile">${esc(t)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>
+        </div>
+      </div>
+      ${contact ? `<ul class="rvt-hero-profile__details" aria-label="Contact details">
+        ${item('Phone', val(`<a href="tel:+1${h.phone.replace(/\D/g, '')}">${esc(h.phone)}</a>`))}
+        ${item('Email', val(`<a href="mailto:${esc(h.email)}">${esc(h.email)}</a>`))}
+        ${item('Location', val(`<a href="#hero-profile">${esc(h.address)}<span class="sr-only"> (opens a map)</span></a>`))}
+        ${item('Office hours', val(esc(h.hours)))}
+        ${item('Pronouns', val(esc(h.pronouns)))}
+        ${item('Social', `<ul class="rvt-hero-profile__social">${social.map(s => `<li><a class="rvt-hero-profile__social-link" href="#hero-profile" aria-label="${s.name === 'Email' ? `Email ${esc(h.name)}` : `${esc(h.name)} on ${esc(s.name)}`}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path${s.evenodd ? ' fill-rule="evenodd"' : ''} d="${s.d}"/></svg></a></li>`).join('')}</ul>`)}
+      </ul>` : ''}
+    </div></div>`;
+  };
   const heroCalloutEl = layout => {
     const h = HERO_CALLOUT, c = h.card;
     return `<div class="rvt-hero-callout-wrap"><div class="rvt-hero-callout rvt-hero-callout--${layout}">
@@ -3537,6 +3690,27 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
       html: type => heroFeatureEl(type === 'none' ? 'none' : 'list'),
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-hero-feature a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
+    /* rvt-hero-profile: Layout is the dropdown (Default, Contact). Under 768px of room the hero switches to Mobile (container query).
+       Width (Full width, With sidebar) only changes the page gutter, which the dochub content column already provides, so it is not a choice here. */
+    'hero-profile': {
+      maxWidth: 1440, // the preferred max container width (Figma Breakpoint=Desktop, Column(s)=1 frames are 1600px including their 80px gutters)
+      variantLabel: 'Select layout', // the dropdown picks the Layout
+      variants: [
+        {id: 'default', label: 'Default'},
+        {id: 'contact', label: 'Contact'}
+      ],
+      html: layout => heroProfileEl(layout === 'contact' ? 'contact' : 'default'),
+      /* Sample links stay on the page. */
+      wire: stage => {
+        stage.querySelectorAll('.rvt-hero-profile a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+        /* Tooltip: Esc hides it until the pointer leaves or focus moves away. */
+        const dl = stage.querySelector('.rvt-hero-profile__download');
+        if (!dl) return;
+        const reset = () => dl.classList.remove('is-tooltip-dismissed');
+        dl.addEventListener('keydown', e => { if (e.key === 'Escape') dl.classList.add('is-tooltip-dismissed'); });
+        dl.addEventListener('mouseleave', reset); dl.addEventListener('blur', reset);
+      }
     },
     'empty-state': {
       maxWidth: 1024, // Figma rvt-empty-state, Breakpoint=Desktop frame width (Files Added=False and True are both 1024px)

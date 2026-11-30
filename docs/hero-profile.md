@@ -33,7 +33,7 @@ A profile hero opens a person's page with their photo, name, credentials and job
 - **Credentials:** Add degrees or certifications, like "Ph.D."
 - **Job title:** Add the person's role, like "Associate Professor of Biology"
 - **Buttons:** Add one or two next steps, like "Schedule a meeting"
-- **Download icon:** Shows on the photo when people can download a high-resolution headshot
+- **Download icon:** Add it beside the photo only when people can download a high-resolution headshot
 
 ## Writing tips
 - Write the name the way the person prefers to be addressed
@@ -45,19 +45,22 @@ A profile hero opens a person's page with their photo, name, credentials and job
 
 ## Developer spec checklist
 
-Shared rules: Background `background/default`. Text color `text/brand` for the tag, name and credentials; `text/default` for the job title. Primary button is `rvt-link` (Style Strong) with `background/brand`; secondary button has a 1px `border/accent` border. Mobile stacks everything in one column; buttons stack, size to their labels and line up on the left. Type is fluid, the same as on every hero: any text with a smaller Mobile size scales with the hero's width in a straight line, from its Mobile size at 375px to its Desktop size at 1024px or wider. Sizes are always whole pixels and line heights snap to the 4px grid.
+Shared rules: Background `background/default`. Text color `text/brand` for the tag, name and credentials; `text/default` for the job title. Primary button is `rvt-link` (Style Strong) with `background/brand`; secondary button has a 1px `border/accent` border. Mobile stacks everything in one column; buttons stack, size to their labels and line up on the left. Type is fluid, the same as on every hero: any text with a smaller Mobile size scales with the hero's width in a straight line, from its Mobile size at 375px to its Desktop size at 1024px or wider. Sizes are always whole pixels and line heights snap to the 4px grid. The side padding is the page's layout gutter, so the hero's content sits flush left with the page's main content.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Outer padding | `spacing/96` top (96px), `spacing/80` left and right (80px); with sidebar: `spacing/96` left, `spacing/80` right | `spacing/40` top (32px), `spacing/24` left and right (24px), `spacing/48` bottom (36px); Contact layout has no bottom padding, the details grid sits at the bottom |
-| Photo and text | Side by side, `spacing/48` gap (48px); `spacing/96` below (96px), or `spacing/64` (64px) when the details grid follows | Stacked, photo first, `spacing/16` below the photo (16px) |
+| Outer padding | `spacing/96` top (96px), `spacing/80` left and right (80px); with sidebar: `spacing/96` left, `spacing/80` right | `spacing/40` top (32px), `spacing/24` left and right (24px) |
+| Photo and text | Side by side, `spacing/48` gap (48px), top aligned | Stacked, photo first, `spacing/24` below the photo (24px) |
 | Photo | `rvt-avatar`, 224 × 224px | `rvt-avatar`, 96 × 96px |
-| Download icon | 32px circle on the photo, `background/default` with a 1px `border/default` border, 16px `rvt-download` icon | 28px circle, 12px icon |
+| Download icon | `rvt-button` Form, icon only: 32 × 32px square (`component/button/height-md`), 1px `component/button/form-border` drawn inside, 16px `rvt-download` icon in `component/button/form-text`. Sits right beside the photo, lined up with its bottom. Hover `component/button/form-border-hover` and `component/button/form-text-hover`; focus 2px `border/accent-strong` outline, 2px outside | Same, `spacing/4` from the photo (4px) |
+| Download tooltip | `_rvt-tooltip`: "Download headshot", `body/2xs/regular` (12 / 16px, width 110%), `text/inverse` on `background/inverse`, `spacing/4` top and bottom, `spacing/8` sides, square corners, `shadow/sm`, 8 × 4px pointer. Centered, with the pointer tip `spacing/8` above the button. Shows on hover and keyboard focus (150ms fade), Esc hides it; hidden from screen readers because the button already says "Download [name]'s headshot" | Same (shows on keyboard focus) |
 | Tag | `tag/md/caps` (14 / 20px), `text/brand`; `spacing/8` below (8px) | Same |
-| Name | `display/lg/strong` (48 / 52px) | `display/lg/strong` (29 / 32px) |
-| Credentials | `display/xs/strong` (26 / 32px), `spacing/4` above (4px) | `heading/md/strong` (20 / 24px), no space above |
-| Job title | `body/md/regular` (20 / 28px), `spacing/8` above (8px) | `body/md/regular` (18 / 24px), `spacing/4` above (4px) |
-| Buttons | Side by side, `spacing/40` above (40px), `spacing/16` gap (16px), 48px tall | Stacked, each button hugs its label, left aligned, `spacing/40` above (32px), `spacing/16` gap (16px) |
-| Details grid (Contact) | `_rvt-factoid`, two columns. Single 1px `color/brand/light` lines around and between cells, never doubled. Both cells in a row stretch to the taller one, so the divider always runs the full row height | One column, `spacing/48` above (36px). Single 1px line above each item and around the grid |
-| Detail item | `spacing/20` top and bottom (20px), `spacing/24` left and right (24px). Label `tag/md/regular` (14 / 20px), `text/strong`, `spacing/4` below plus a `spacing/4` gap (8px total); value `body/sm/strong` (16 / 24px), `text/strong` | Same |
-| Detail item types | Default (text), Tags (`rvt-badge` Subtle, `spacing/8` gap), Social (24px icon buttons, `spacing/8` gap) | Same |
+| Name | `display/lg/strong` (48 / 52px, weight 700, width 100% `--rvt-font-width-normal`). Fluid: 29px at 375px of hero width to 48px at 1024px or wider, always a whole pixel (29–30/32, 31–34/36, 35–38/40, 39–41/44, 42–45/48, 46–48/52). Up to 920px wide | `display/lg/strong` (29 / 32px) |
+| Credentials | `display/xs/strong` (26 / 32px, weight 700, width 100%), `spacing/4` above (4px). Fluid: 20px at 375px of hero width to 26px at 1024px or wider, always a whole pixel (20–21/24, 22–24/28, 25–26/32) | `heading/md/strong` (20 / 24px), `spacing/4` above (4px) |
+| Job title | `body/md/regular` (20 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/8` above (8px). Fluid: 18px at 375px of hero width to 20px at 1024px or wider (18/24, 19/28, 20/28) | `body/md/regular` (18 / 24px), `spacing/8` above (8px) |
+| Buttons | `rvt-link` Extra-large, side by side, `spacing/40` above (40px), `spacing/16` gap (16px), 48px tall | Stacked, each button hugs its label, left aligned, `spacing/40` above (32px), `spacing/16` gap (16px) |
+| Bottom rule (Default) | `spacing/96` below the content (96px), then a 1px `border/default` line. It starts flush with the content on the left and runs past the side padding to the page edge on the right | `spacing/48` below the content (36px), then the same line |
+| Details grid (Contact) | `_rvt-factoid`, two columns, `spacing/64` above (64px); closes the hero (no bottom rule, no bottom padding). Single 1px `border/default` lines around and between cells, never doubled. Both cells in a row stretch to the taller one, so the divider always runs the full row height | One column, `spacing/48` above (36px). Single 1px line above each item and around the grid |
+| Detail item | `spacing/20` top and bottom (20px), `spacing/24` left and right (24px). Label `tag/md/regular` (14 / 20px, 1px tracking), `text/strong`, `spacing/4` below plus a `spacing/4` gap (8px total); value `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/strong` | `spacing/16` top and bottom (16px), `spacing/24` left and right (24px); label and value the same |
+| Detail links | Phone, email and address are links: `body/sm/strong`, `text/accent`, underlined (1px, at the font's underline position). Hover `text/brand-strong`; focus 2px `border/accent-strong` outline | Same |
+| Detail item types | Default (text), Tags (`rvt-badge` Subtle, `spacing/8` gap), Social (24px square icon links, `component/button/height-sm`, 1px `border/accent` drawn inside, 12px `icon/accent` glyph, `spacing/8` gap; hover `border/accent-strong` and `icon/accent-strong`) | Same |
