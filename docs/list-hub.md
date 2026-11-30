@@ -53,7 +53,7 @@ A section that gathers related links in one place, each with a title and optiona
 
 ## Developer spec checklist
 
-Shared rules: items are separated by a 1px `border/default` line below each item (not in TOC). Item titles turn `text/accent` and underline on hover. Metadata uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. On Mobile, the introduction or image stacks above the list. Badges use `rvt-badge`, the main button uses `rvt-link` (Normal, Extra-large) and images use `Fixed-aspect-ratio-spacer` at 3:2.
+Shared rules: items are separated by a 1px `border/default` line between items; the last item has no line and no padding below it (not in TOC). Item titles turn `text/accent` and underline on hover. Metadata uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. On Mobile, the introduction or image stacks above the list. Badges use `rvt-badge`, the main button uses `rvt-link` (Normal, Extra-large) and images use `Fixed-aspect-ratio-spacer` at 3:2.
 
 ### Hub
 
@@ -74,6 +74,7 @@ Shared rules: items are separated by a 1px `border/default` line below each item
 | Element | Default, Desktop | Default, Mobile | Compact |
 | --- | --- | --- | --- |
 | Item padding | `spacing/20` (20px) top and bottom, `spacing/16` (16px) sides | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
+| Last item | No divider line below it and no padding below it (`padding-bottom: 0`) | Same | Same |
 | Arrow | `rvt-arrow-right` (16px) | `rvt-arrow-right` (16px) | `rvt-arrow-right-12` (12px) |
 | Checklist marker | 32px circle, `background/brand-alt`, 16px check icon | 24px circle, `background/brand-alt`, 12px check icon | 24px circle, `background/brand-alt`, 12px check icon |
 | X marker | 32px circle, `background/inverse-alt`, 16px close icon | 24px circle, `background/inverse-alt`, 12px close icon | 24px circle, `background/inverse-alt`, 12px close icon |

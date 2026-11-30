@@ -326,6 +326,9 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
   text-align:left;vertical-align:middle;padding:16px 20px;height:48px;overflow-wrap:normal;word-break:normal;hyphens:none}
 .prose td{padding:24px 20px;vertical-align:middle;font-size:16px;line-height:24px;font-weight:var(--w-normal);color:var(--text);background:var(--bg);overflow-wrap:break-word}
 .prose td:first-child{font-weight:var(--w-bold);line-height:24px;color:var(--text-strong)}
+/* A table whose first column has no header holds badges only (e.g. "Optional" in Layouts "What goes where"): keep that column narrow. */
+.prose thead th:first-child:empty{width:136px}
+.prose td strong{color:var(--text-strong)}
 .prose th:first-child,.prose td:first-child{padding-left:28px}
 .prose th:last-child,.prose td:last-child{padding-right:28px}
 @media (max-width:560px){
@@ -367,7 +370,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose ul.rvt-list-hub{display:block;margin:var(--rvt-spacing-24) 0 0;padding:0;list-style:none} /* spacing/24 below the heading, like tables and notes */
 .prose ul.rvt-list-hub>li{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-12) 0;margin:0;border-top:1px solid var(--rvt-border-default);
   color:var(--rvt-text-strong);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.prose ul.rvt-list-hub>li:last-child{border-bottom:1px solid var(--rvt-border-default)}
+.prose ul.rvt-list-hub>li:last-child{border-bottom:0;padding-bottom:0} /* every list hub: no rule or padding below the last item */
 .prose ul.rvt-list-hub>li::before{content:none}
 .rvt-list-hub__marker{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-component-list-hub-check-background);color:var(--rvt-component-list-hub-icon)}
 .rvt-list-hub--x .rvt-list-hub__marker{background:var(--rvt-component-list-hub-x-background)}
@@ -2486,7 +2489,8 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-list-hub__eyebrow{margin:0 0 var(--rvt-spacing-16);font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
 .rvt-list-hub__items{list-style:none;margin:0;padding:0}
 .rvt-list-hub__item{margin:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-16);border-top:1px solid var(--rvt-border-default)}
-.rvt-list-hub__item:last-child{border-bottom:1px solid var(--rvt-border-default)}
+/* Every list hub, every size and breakpoint: the last item has no rule below it and no padding below it. */
+.rvt-list-hub__items>.rvt-list-hub__item:last-child{border-bottom:0;padding-bottom:0}
 .rvt-list-hub__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded)}
 .rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:24px;color:var(--rvt-icon-strong)}

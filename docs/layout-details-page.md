@@ -30,21 +30,21 @@ On Mobile both types look the same: one column, no side navigation.
 
 Everything under the header sits in one column, top to bottom in this order. Sections marked Optional can be left out, and sections that can be reordered can move or repeat as the content needs. The hero and breadcrumbs always start the page. Quick links, related content, the contact card and the footer always end it, in that order.
 
-| Section |  | Width | Reorder |
+|  | Section | Width | Reorder |
 | --- | --- | --- | --- |
-| Hero – Callout |  | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Breadcrumbs |  | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Image hub | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Content width | <span class="rvt-badge">Yes</span> |
-| Text block | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
-| Stat group | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Content width | <span class="rvt-badge">Yes</span> |
-| Quote | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Full width, edge to edge | <span class="rvt-badge">Yes</span> |
-| Card-news, two side by side | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
-| Heading and table | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
-| Heading and accordion | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
-| List hub, quick links | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Heading and cards, two side by side (related content) | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Card-contact | <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Footer |  | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+|  | **Hero – Callout** | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+|  | **Breadcrumbs** | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Image hub** | Content width | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Text block** | Text width | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Stat group** | Content width | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Quote** | Full width, edge to edge | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Card-news, two side by side** | Text width | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Heading and table** | Text width | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Heading and accordion** | Text width | <span class="rvt-badge">Yes</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **List hub, quick links** | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Heading and cards, two side by side (related content)** | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| <span class="rvt-badge rvt-badge--subtle">Optional</span> | **Card-contact** | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+|  | **Footer** | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 ## Layout tips
 
