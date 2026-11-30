@@ -43,10 +43,12 @@ Everything under the header sits in one column, in this order. Add, remove or re
 | 9 | Quote | Full width, edge to edge |
 | 10 | Card-news, two side by side | Text width |
 | 11 | Heading and table | Text width |
-| 12 | List hub | Text width |
-| 13 | Heading and cards, two side by side | Text width |
-| 14 | Card-contact | Text width |
-| 15 | Footer | Full width |
+| 12 | Heading and accordion | Text width |
+| 13 | Text block | Text width |
+| 14 | List hub, quick links | Text width |
+| 15 | Heading and cards, two side by side (related content) | Text width |
+| 16 | Card-contact | Text width |
+| 17 | Footer | Full width |
 
 ## Layout tips
 
@@ -54,6 +56,8 @@ Everything under the header sits in one column, in this order. Add, remove or re
 - Let images and stats use the full content width
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Start with the hero and breadcrumbs, end with the footer
+- Quick links are part of the end of the page. Always place them right above related content, the contact card or the footer, whichever comes first. This applies to every layout
+- Keep quick links simple: links only, with no description under them
 - When a section starts with its own heading, don't add extra space above it
 
 ## Accessibility checklist
@@ -91,4 +95,5 @@ Check these before the page goes live. Each one names who owns it.
 | Content width | Image hubs and stat groups use the full content width | Same |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
 | Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: in the main content column, flush left with the other sections. Without side navigation: follows the header, content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
+| Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |
 | Side by side | Two cards in a row, `spacing/40` apart (40px) | Stacked, `spacing/24` apart (24px) |

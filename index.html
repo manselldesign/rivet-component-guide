@@ -4561,7 +4561,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   };
   const layoutPages = {
     /* Details Page, in the order of the layout: hero, breadcrumbs, image, text, stats, text, images, text, quote (full width), news cards,
-       heading and table, quick links, heading and accordion, heading and cards, contact card, footer. The second text block has an unordered list. Sample content: career preparation at IU Bloomington. */
+       heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
+       Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
       <div class="wrap lp-crumbs">${lpCrumbs(['Academics'], 'Career prep')}</div>
@@ -4620,15 +4621,20 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
           ['Internship night', 'November 4', 'Online', 'Sophomores and juniors']
         ])}
       </div>`)}
-      ${lpNarrow(lpListHub([
-        {title: 'Book a career coaching appointment', desc: 'Talk through majors, internships or job offers.'},
-        {title: 'Find your school’s career center', desc: 'Every school has one. See where yours is.'},
-        {title: 'Sign up for the career newsletter', desc: 'Get new jobs and events by email each week.'}
-      ], {eyebrow: 'Quick links'}))}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Common questions</h2>
         ${lpAccordion(LP_CAREER.faq)}
       </div>`)}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Build your plan, year by year</h2>
+        <p>You don’t have to do everything at once. In your first year, meet your career coach and explore majors. As a sophomore and junior, look for an internship or part-time job in your field.</p>
+        <p>By senior year, focus on applications, interviews and offers. Your career center can help at every step, and for a year after you graduate.</p>
+      </div>`)}
+      ${lpNarrow(lpListHub([
+        {title: 'Book a career coaching appointment'},
+        {title: 'Find your school’s career center'},
+        {title: 'Sign up for the career newsletter'}
+      ], {eyebrow: 'Quick links'}))}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Related content</h2>
         <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
