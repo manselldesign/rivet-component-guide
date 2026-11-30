@@ -14,4 +14,5 @@ Run `./publish.sh` from this folder. It commits any changes and pushes them. The
 - `docs/<slug>.md`: one Markdown file per component
 - `token-changes.json`, `generated/rivet-tokens.css`, `rename-suggestions.json`: token guide files
 - `img/`: images used in the docs
+- `layouts.json`: the page layouts list (name, summary, status, last updated, Figma link); layout pages live in `docs/layout-<name>.md`
 - `index.html`: the site itself

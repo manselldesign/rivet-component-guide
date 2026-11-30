@@ -1,0 +1,92 @@
+## What it is
+
+A long-form page for one topic. A hero introduces the page, then sections of text, images and cards stack in a single column down to the footer.
+
+- A program or service page, like "Apply for financial aid"
+- A policy or process page readers come back to
+- An office page with contact details at the end
+- Any page where one topic needs room to be explained
+
+## When to use it
+
+- Use it when one topic needs several sections to explain
+- Use it when readers will scroll and scan, not jump between views
+- Use it with side navigation when the page belongs to a section with sibling pages
+
+## When not to use it
+
+- Don't use it for a list of many items to browse. Use a card grid page instead
+- Don't use it for a person. Use a profile page instead
+- Don't use it for a site's home page
+
+## Types
+
+- **With side navigation:** The section menu sits on the left and stays in place while the page scrolls. Use it for pages inside a section, like Admissions
+- **Without side navigation:** The page content is centered under a full-width header. Use it for standalone pages
+
+On Mobile both types look the same: one column, no side navigation.
+
+## What goes where
+
+Everything under the header sits in one column, in this order. Add, remove or reorder sections as the content needs.
+
+| Order | Section | Width |
+| --- | --- | --- |
+| 1 | Hero – Callout | Full width |
+| 2 | Breadcrumbs | Content width |
+| 3 | Image hub | Content width |
+| 4 | Text block | Text width |
+| 5 | Stat group | Content width |
+| 6 | Text block | Text width |
+| 7 | Image hub | Content width |
+| 8 | Text block | Text width |
+| 9 | Quote | Full width, edge to edge |
+| 10 | Card-news, two side by side | Text width |
+| 11 | Heading and table | Text width |
+| 12 | List hub | Text width |
+| 13 | Heading and cards, two side by side | Text width |
+| 14 | Card-contact | Text width |
+| 15 | Footer | Full width |
+
+## Layout tips
+
+- Keep text, cards, tables and lists at text width so lines stay easy to read
+- Let images and stats use the full content width
+- Let the quote run edge to edge. Its text still lines up with the rest of the page
+- Start with the hero and breadcrumbs, end with the footer
+- When a section starts with its own heading, don't add extra space above it
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Headings go in order, with one page title in the hero
+- **Design:** Nothing is cut off or overlapping at any screen width
+- **Content:** Each section makes sense when read on its own
+- **Developer:** Header, side navigation, main content and footer are separate landmarks
+- **Developer:** Reading and tab order follow the single column, top to bottom
+- **Developer:** The side navigation scrolls on its own when it is taller than the screen
+
+## Developer spec checklist
+
+### Page shell
+
+| Element | Desktop, with side navigation | Desktop, without side navigation | Mobile |
+| --- | --- | --- | --- |
+| Header | Full width, stays at the top | Same | Same |
+| Side navigation | 260px wide, pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge | None | None |
+| Content column | Fills the space to the right of the side navigation | Full width | Full width |
+| Page container | Sections capped at 1180px, flush left. Extra space on wide screens goes to the right | 1440px, centered (1280px of content) | Full width |
+| Gutter | `spacing/64` left (64px), `spacing/40` right (40px) | `spacing/80` left and right (80px) | `spacing/16` left and right (16px) |
+
+### Sections
+
+| Element | Desktop | Mobile |
+| --- | --- | --- |
+| Order | One column: hero, breadcrumbs, sections, footer | Same |
+| Breadcrumbs | `spacing/24` above (24px), `spacing/64` below (64px) | `spacing/24` above, `spacing/64` below (48px) |
+| Space below each section | `spacing/64` (64px) | `spacing/64` (48px) |
+| Section that starts with its own heading | No space added above it. The heading's own top spacing is the gap | Same |
+| Text width | Text blocks, cards, tables, list hubs and the contact card are capped at 920px | Full content width |
+| Content width | Image hubs and stat groups use the full content width | Same |
+| Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
+| Side by side | Two cards in a row, `spacing/40` apart (40px) | Stacked, `spacing/24` apart (24px) |

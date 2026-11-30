@@ -481,7 +481,7 @@ body:not(.has-rail) #rail-shell{display:none}
 .site-header.rvt-theme-light{color-scheme:light}
 .site-header.rvt-theme-dark,.site-header.rvt-theme-crimson{color-scheme:dark}
 .site-header__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16);
-  max-width:1440px;margin-inline:auto;padding:var(--rvt-spacing-24) var(--gutter-r) var(--rvt-spacing-24) var(--gutter-l)}
+  max-width:1440px;margin-inline:auto;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
 @media (min-width:1024px){body.has-rail .site-header__bar{max-width:none;padding-inline:var(--rvt-spacing-24)}}
 .rvt-lockup{display:inline-flex;align-items:center;gap:6px;color:var(--rvt-text-strong);text-decoration:none;min-width:0}
 .rvt-lockup__mark{display:block;flex:none;width:41px;height:48px}
@@ -515,36 +515,28 @@ body:not(.has-rail) .site-header__menu{display:none}
     max-height:none!important;visibility:visible}
   /* v1.1: Back sits 12px under the header. The menu is a full screen tall but starts under the 96px header until the page scrolls,
      so it gets 96px of extra room at the end: the last component can always scroll fully into view below the header. */
-  #rail-nav{padding-top:12px;padding-bottom:96px}
+  #rail-nav{padding-top:12px;padding-bottom:var(--header-h)}
 }
-/* Desktop side menu = prototype-hub v1.3-bloomington A7 (Figma _rvt-sidebar-menu, Children only). The phone menu below 1024px is unchanged.
-   Rail 260px: 20px above Back, 24px sides and bottom. Back: 12px rvt-arrow-left-12, 8px gap, action/sm/strong 14/20.
-   Title 28px under Back: action/lg/strong 16/24, no rule under it; underlined (from-font) on hover.
-   Rows: body/xs/regular 14/20, no rules between them, 12px apart, the first 20px under the title; each link's click area reaches 6px above and below (32px).
-   Current row: accent, weight 600, underline from the font. Hover/focus: accent + underline. All side menu text is width 100. */
+/* Desktop side menu = prototype-hub v1.3-bloomington A6 (Children only): a 1px rule under the title and under every row.
+   Rail 260px: 20px above Back, 24px sides and bottom. Back: 12px rvt-arrow-left-12, 8px gap, 14/20 weight 600.
+   Title 20px under Back: 16 / 24px, weight 600 (2026-11-30: up from 14 / 20 so it reads as the menu's heading), 11px + the 1px rule under it.
+   Rows: 14/20, 12px above and below, a 1px rule under each. Current row: accent with an underline from the font. Hover/focus: accent + underline. */
 @media (min-width:1024px){
   #rail-nav{padding-top:20px}
-  .rail-back,.rail-title,.rail-item{font-stretch:100%}
-  .rail-after-back{padding-top:28px}
-  .rail-title{padding-bottom:0;border-bottom:0;font-size:16px;line-height:24px}
-  .rail-title-label{text-underline-position:from-font}
-  #rail ul{display:flex;flex-direction:column;gap:12px;padding-top:20px} /* 2026-11-24: title to first row 20px (was 16), rows 12px apart (was 16), as in prototype A7 */
-  #rail li{border-bottom:0}
-  .rail-item{position:relative;padding:0}
-  .rail-item::before{content:"";position:absolute;inset:-6px 0}
-  .rail-item[aria-current="page"]{font-weight:600;font-stretch:69%} /* 2026-11-24: width 69 so the bold current row is the same width as the regular text (as in prototype A7) */
-  .rail-item:active,.rail-item:focus-visible{color:var(--rail-accent)}
+  .rail-after-back{padding-top:20px}
+  .rail-title{padding-bottom:11px}
 }
+.rail-title{font-size:16px;line-height:24px}
 @media (min-width:1024px) and (hover:hover){.rail-item:hover{color:var(--rail-accent)}}
 
 /* Mobile/tablet: compact sticky bar + in-flow disclosure (prototype's < 1024px sidenav). */
 @media (max-width:1023.98px){
   body.has-rail .site-header{position:sticky;top:0}
-  #rail-shell{position:sticky;top:96px;z-index:20}
+  #rail-shell{position:sticky;top:var(--header-h);z-index:20}
   #rail{max-height:0;overflow:hidden;visibility:hidden;pointer-events:none;
     transition:max-height 400ms cubic-bezier(0.4,0,0.2,1),box-shadow 400ms cubic-bezier(0.4,0,0.2,1)}
   #rail.is-open{visibility:visible;pointer-events:auto;box-shadow:0 4px 8px 0 rgb(0 0 0 / 32%)}
-  #rail-nav{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;
+  #rail-nav{max-height:calc(100vh - var(--header-h));max-height:calc(100dvh - var(--header-h));overflow-y:auto;overscroll-behavior:contain;
     padding:24px var(--gutter-r) 8px var(--gutter-l)}
 }
 @media (prefers-reduced-motion:reduce){#rail{transition:none}}
@@ -2301,6 +2293,165 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-footer__legal{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:var(--rvt-spacing-16);row-gap:var(--rvt-spacing-8);text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.rvt-footer__home,.rvt-footer__link,.rvt-footer__social-link,.rvt-footer__social-link svg{transition:none}}
+
+/* ---------- Two-row header, as in the v1.3 Bloomington prototype ----------
+   Row 1 (80px): the logo lockup with a 44px mark (37 x 44, as in the prototype), spacing/20 above and spacing/16 below; the Menu button on small screens.
+   Row 2 (40px): the guide's sections, Components then Layouts: body/xs/regular (14 / 20px, weight 350, width 110%), text/strong,
+   2px above and below each label, spacing/24 apart, spacing/16 under the row. Hover: underline. The section you are in: weight 600, no underline.
+   120px in total, with the 1px border/default line drawn inside along the bottom. --header-h is what the side menu sits under. */
+:root{--header-h:120px}
+.site-header .rvt-lockup__mark{width:auto;height:44px}
+.site-nav{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-24);max-width:1440px;margin-inline:auto;
+  padding:0 var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
+@media (min-width:1024px){body.has-rail .site-nav{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+.site-nav__link{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;padding:2px 0}
+.site-nav__link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.site-nav__link[aria-current="page"]{font-weight:var(--rvt-font-weight-600);text-decoration:none}
+#rail [data-rail][hidden]{display:none}
+
+/* ---------- Layout examples ----------
+   A layout example is the real page in a frame: Desktop is drawn 1440px wide and scaled to fit the column, Mobile is 375px wide.
+   The frame has a 1px border/default line; the page inside scrolls on its own. */
+.layout-frame{position:relative;box-sizing:content-box;overflow:hidden;border:1px solid var(--rvt-border-default);background:var(--rvt-background-default)}
+.layout-frame iframe{display:block;border:0;transform-origin:0 0;width:1440px;height:900px}
+.layout-frame--mobile{width:375px;max-width:100%}
+.layout-frame--mobile iframe{width:100%;height:720px;transform:none}
+/* The frame and its button share one box, so the button's right edge always meets the frame's right edge (the 375px frame on Mobile). */
+.layout-example{display:flex;flex-direction:column;align-items:flex-end;gap:var(--rvt-spacing-16)}
+.layout-example .layout-frame{align-self:stretch}
+.layout-example--mobile{width:377px;max-width:100%}
+.layout-example--mobile .layout-frame{width:auto}
+
+/* The page inside the frame (index.html?frame=...). Sections sit in .wrap, so they get the same container and gutters as the guide:
+   with side navigation spacing/64 left and spacing/40 right, capped at 1180px, flush left; without it spacing/80 each side in a 1440px
+   container (1280px of content), centered; spacing/16 on Mobile. spacing/64 below each section (spacing/48 on Mobile).
+   Text, card, table and list sections are capped at 920px; images and stats use the full content width; the quote runs edge to edge. */
+body.is-frame .site-header{position:sticky;top:0}
+@media (max-width:1023px){body.is-frame{--header-h:80px}body.is-frame .site-nav{display:none}}
+/* ---------- Components used in layout examples (built from each component's Developer spec checklist) ----------
+   rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
+   Landscape: a 2:1 main image across both columns, two square images under it. */
+.rvt-image-hub{margin:0}
+.rvt-image-hub__images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-8)}
+.rvt-image-hub__img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0}
+.rvt-image-hub__img--main{grid-column:1 / -1;aspect-ratio:2 / 1}
+.rvt-image-hub--single .rvt-image-hub__images{display:block}
+.rvt-image-hub__caption{margin-top:var(--rvt-spacing-16);font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-default)}
+
+/* rvt-text-block: rows stack with no gap; every row carries its own space above; the first row has none.
+   H1 heading/3xl/strong, H2 heading/2xl/strong (spacing/48 above), H3 heading/lg/strong (spacing/40 above), paragraph body/base/regular
+   (spacing/24 above); list hub spacing/32 above, table spacing/24 above. */
+.rvt-text-block>*{margin:0}
+.rvt-text-block__h1,.rvt-text-block__h2,.rvt-text-block__h3{color:var(--rvt-text-strong)}
+.rvt-text-block__h1{font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block__h2{margin-top:var(--rvt-spacing-48);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block__h3{margin-top:var(--rvt-spacing-40);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block>p{margin-top:var(--rvt-spacing-24);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+.rvt-text-block>.rvt-list-hub{margin-top:var(--rvt-spacing-32)}
+.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
+.rvt-text-block>:first-child{margin-top:0}
+
+/* rvt-list-hub, Single list hub with links: eyebrow tag/sm/caps text/brand (spacing/16 below); one 1px border/default line above every
+   item and under the last. Default: item spacing/20 top and bottom, spacing/16 sides; 16px arrow in a 24px-tall box, spacing/8 to the
+   title; title action/xl/strong-fixed; description body/sm/regular, spacing/12 above, indented spacing/24.
+   Compact: spacing/12 top and bottom, no side padding; 12px arrow, spacing/4 to the title; title action/lg/strong; description
+   body/xs/regular, spacing/4 above, indented spacing/20. Hover: the title turns text/accent and underlines. */
+.rvt-list-hub__eyebrow{margin:0 0 var(--rvt-spacing-16);font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
+.rvt-list-hub__items{list-style:none;margin:0;padding:0}
+.rvt-list-hub__item{margin:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-16);border-top:1px solid var(--rvt-border-default)}
+.rvt-list-hub__item:last-child{border-bottom:1px solid var(--rvt-border-default)}
+.rvt-list-hub__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:24px;color:var(--rvt-icon-strong)}
+.rvt-list-hub__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
+.rvt-list-hub__link:hover{color:var(--rvt-text-accent)}
+.rvt-list-hub__link:hover .rvt-list-hub__label{text-decoration:underline}
+.rvt-list-hub__link:hover .rvt-list-hub__arrow{color:var(--rvt-icon-accent)}
+.rvt-list-hub__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-list-hub__desc{margin:var(--rvt-spacing-12) 0 0;padding-left:var(--rvt-spacing-24);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+.rvt-list-hub--compact .rvt-list-hub__item{padding:var(--rvt-spacing-12) 0}
+.rvt-list-hub--compact .rvt-list-hub__link{gap:var(--rvt-spacing-4);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-list-hub--compact .rvt-list-hub__arrow{width:12px}
+.rvt-list-hub--compact .rvt-list-hub__arrow svg{width:12px;height:12px}
+.rvt-list-hub--compact .rvt-list-hub__desc{margin-top:var(--rvt-spacing-4);padding-left:var(--rvt-spacing-20);font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+
+/* rvt-stat-group, Grid: background/default with a 1px border/default border drawn inside; stats two across, 1px border/default dividers.
+   Stat: spacing/64 top and bottom, spacing/32 sides; spacing/48 each side of the grid. Number component/number/strong, description
+   tag/lg/regular, both text/brand, spacing/16 apart. Note: its own row under the stats with a 1px border/default line above it; tag/sm/regular text/accent, spacing/16 above and below, spacing/80 sides. */
+.rvt-stat-group{background:var(--rvt-background-default);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
+.rvt-stat-group__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0 var(--rvt-spacing-48);list-style:none}
+.rvt-stat{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);margin:0;padding:var(--rvt-spacing-64) var(--rvt-spacing-32);color:var(--rvt-text-brand)}
+.rvt-stat:nth-child(even){border-left:1px solid var(--rvt-border-default)}
+.rvt-stat:nth-child(n+3){border-top:1px solid var(--rvt-border-default)}
+.rvt-stat__number{font:var(--rvt-font-component-number-strong);font-stretch:var(--rvt-font-width-normal)}
+.rvt-stat__label{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-stat-group__note{margin:0;padding:var(--rvt-spacing-16) var(--rvt-spacing-80);border-top:1px solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-accent)}
+
+/* rvt-quote, Default, Compact: background/default, spacing/128 top and bottom (spacing/64 on Mobile). Icon 75 x 56 (53 x 40 on Mobile),
+   2px icon/brand outline; quote editorial/md/strong; name body/sm/strong; title body/base/regular; all text/brand; spacing/24 between
+   icon, quote and name. In a layout the background runs edge to edge and the content sits in the page container. */
+.rvt-quote{padding-block:var(--rvt-spacing-128);background:var(--rvt-background-default);color:var(--rvt-text-brand)}
+.rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
+.rvt-quote__icon{display:block;width:75px;height:56px;fill:none;stroke:var(--rvt-icon-brand);stroke-width:2}
+.rvt-quote__text{margin:0;max-width:985px;font:var(--rvt-font-editorial-md-strong);color:var(--rvt-text-brand)}
+.rvt-quote__by{margin:0}
+.rvt-quote__name{display:block;font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-quote__title{display:block;font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+
+/* rvt-table, Default: 1px border/default around the table and between rows. Header component/table-header/background with
+   component/table-header/text, tag/md/regular, spacing/16 top and bottom, spacing/20 sides. Body cells spacing/24 top and bottom
+   (spacing/20 on Mobile), spacing/20 sides; first column body/sm/strong text/strong, the rest body/sm/regular text/default
+   (body/xs on Mobile). On Mobile it scrolls sideways only when it has to; the first column (140px) stays in place. */
+.rvt-table-wrap{overflow-x:auto;border:1px solid var(--rvt-border-default)}
+.rvt-table-wrap:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--rvt-background-default)}
+.rvt-table th,.rvt-table td{text-align:left;vertical-align:top}
+.rvt-table thead th{padding:var(--rvt-spacing-16) var(--rvt-spacing-20);background:var(--rvt-component-table-header-background);color:var(--rvt-component-table-header-text);
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-table tbody th,.rvt-table tbody td{padding:var(--rvt-spacing-24) var(--rvt-spacing-20);border-top:1px solid var(--rvt-border-default);background:var(--rvt-background-default)}
+.rvt-table tbody th{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong)}
+.rvt-table tbody td{font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+
+/* Bands: a section whose background runs edge to edge. The quote and footer bands are Crimson on a Light page, as in the layout;
+   on Dark and Crimson pages they follow the page. */
+.lp-band{background:var(--rvt-background-default)}
+.lp-band--quote{margin-bottom:var(--rvt-spacing-64)}
+@media (max-width:767px){
+  .rvt-list-hub__item{padding:var(--rvt-spacing-16) 0}
+  .rvt-list-hub__desc{margin-top:var(--rvt-spacing-8)}
+  .rvt-list-hub--compact .rvt-list-hub__item{padding:var(--rvt-spacing-12) 0}
+  .rvt-list-hub--compact .rvt-list-hub__desc{margin-top:var(--rvt-spacing-4)}
+  .rvt-stat-group__grid{grid-template-columns:1fr;padding:0}
+  .rvt-stat:nth-child(even){border-left:0}
+  .rvt-stat:nth-child(n+2){border-top:1px solid var(--rvt-border-default)}
+  .rvt-stat-group__note{padding-inline:var(--rvt-spacing-32)}
+  .rvt-quote{padding-block:var(--rvt-spacing-64)}
+  .rvt-quote__icon{width:53px;height:40px}
+  .rvt-table tbody th,.rvt-table tbody td{padding-block:var(--rvt-spacing-20)}
+  .rvt-table tbody th{font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);position:sticky;left:0;z-index:1;width:140px;min-width:140px;box-sizing:border-box;border-right:1px solid var(--rvt-border-default)}
+  .rvt-table thead th:first-child{position:sticky;left:0;z-index:2;width:140px;min-width:140px;box-sizing:border-box}
+  .rvt-table tbody td{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+  .rvt-table th:not(:first-child),.rvt-table td{min-width:180px;box-sizing:border-box}
+  .lp-band--quote{margin-bottom:var(--rvt-spacing-48)}
+}
+.lp-crumbs{padding-top:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-64)}
+.lp-sec{padding-bottom:var(--rvt-spacing-64)}
+.lp-narrow{max-width:920px}
+body:not(.has-rail) .lp-narrow{margin-inline:auto}
+.lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
+.lp-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.lp-bleed{background:var(--rvt-background-tint);margin-bottom:var(--rvt-spacing-64)}
+.lp-ph{box-sizing:border-box;min-height:var(--ph-h,240px);display:flex;flex-direction:column;justify-content:center;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-24);
+  background:var(--rvt-background-tint);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
+.lp-bleed .lp-ph{background:none;box-shadow:none;padding-inline:0}
+.lp-ph__tag{margin:0;font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
+.lp-ph__note{margin:0;font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+@media (max-width:767px){
+  .lp-crumbs,.lp-sec{padding-bottom:var(--rvt-spacing-48)}
+  .lp-bleed{margin-bottom:var(--rvt-spacing-48)}
+  .lp-row{grid-template-columns:1fr;gap:var(--rvt-spacing-24)}
+  .lp-ph{min-height:calc(var(--ph-h,240px) * .6)}
+}
 </style>
 </head>
 <body>
@@ -2319,6 +2470,10 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
       <span class="sr-only">All components</span>
     </button>
   </div>
+  <nav class="site-nav" aria-label="Guide sections">
+    <a class="site-nav__link" href="#" data-nav="components">Components</a>
+    <a class="site-nav__link" href="#layouts" data-nav="layouts">Layouts</a>
+  </nav>
 </header>
 
 <div class="site-body" id="site-body">
@@ -2356,6 +2511,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
     danger: 'danger', error: 'danger', failure: 'danger', bug: 'danger', important: 'default', default: 'default', example: 'default', quote: 'default'};
 
   let list = [];
+  let layouts = []; // page layouts (layouts.json), shown in their own section
   const cache = {};
 
   /* ---------- Page theme (Light / Dark / Crimson) ----------
@@ -2376,6 +2532,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
     delete root.dataset.systemTheme;
     THEMES.forEach(t => root.classList.toggle('rvt-theme-' + t.id, t.id === id));
     headerTheme(id);
+    document.querySelectorAll('iframe[data-layout-frame]').forEach(f => { try { f.contentWindow.postMessage({rvtTheme: id}, location.origin); } catch (e) {} });
     document.querySelectorAll('.rvt-tabs--theme .rvt-tabs__tab').forEach(tab => {
       const on = tab.dataset.theme === id;
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -3508,8 +3665,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
       </ul>` : ''}
     </div></div>`;
   };
-  const heroCalloutEl = layout => {
-    const h = HERO_CALLOUT, c = h.card;
+  const heroCalloutEl = (layout, data) => {
+    const h = data || HERO_CALLOUT, c = h.card;
     return `<div class="rvt-hero-callout-wrap"><div class="rvt-hero-callout rvt-hero-callout--${layout}">
       <div class="rvt-hero-callout__inner">
         <div class="rvt-hero-callout__text">
@@ -4021,6 +4178,180 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
       wire: wireTabs
     }
   };
+  /* ---------- Layouts ----------
+     layoutPages.<name>() returns the page that sits under the header. Built components are the real thing; a section whose component
+     has no example in this guide yet shows a labelled placeholder at about its real height, so the spacing and widths still read true. */
+  const lpPlaceholder = (name, h) => `<div class="lp-ph" style="--ph-h:${h}px"><p class="lp-ph__tag">${esc(name)}</p><p class="lp-ph__note">Example not built in this guide yet</p></div>`;
+  const lpSection = inner => `<section class="wrap lp-sec">${inner}</section>`;
+  const lpNarrow = inner => lpSection(`<div class="lp-narrow">${inner}</div>`);
+  /* Small builders for the components a layout uses that have no example of their own yet. Each follows its Developer spec checklist. */
+  const lpImageHub = (kind, images, caption) => `<figure class="rvt-image-hub rvt-image-hub--${kind}">
+      <div class="rvt-image-hub__images">${images.map((im, i) => `<img class="rvt-image-hub__img${i === 0 ? ' rvt-image-hub__img--main' : ''}" src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy">`).join('')}</div>
+      <figcaption class="rvt-image-hub__caption">${esc(caption)}</figcaption>
+    </figure>`;
+  const lpListHub = (items, {compact = false, eyebrow = '', label = ''} = {}) => `<nav class="rvt-list-hub rvt-list-hub--links${compact ? ' rvt-list-hub--compact' : ''}" aria-label="${esc(label || eyebrow)}">
+      ${eyebrow ? `<p class="rvt-list-hub__eyebrow">${esc(eyebrow)}</p>` : ''}
+      <ul class="rvt-list-hub__items">${items.map(it => `<li class="rvt-list-hub__item">
+        <a class="rvt-list-hub__link" href="#"><span class="rvt-list-hub__arrow" aria-hidden="true"><svg viewBox="0 0 ${compact ? '12 12' : '16 16'}" focusable="false"><path d="${compact ? P12.arrowRight : P.arrowRight}"/></svg></span><span class="rvt-list-hub__label">${esc(it.title)}</span></a>
+        ${it.desc ? `<p class="rvt-list-hub__desc">${esc(it.desc)}</p>` : ''}
+      </li>`).join('')}</ul>
+    </nav>`;
+  const lpStats = (stats, note) => `<div class="rvt-stat-group">
+      <ul class="rvt-stat-group__grid">${stats.map(st => `<li class="rvt-stat"><span class="rvt-stat__number">${esc(st.number)}</span><span class="rvt-stat__label">${esc(st.label)}</span></li>`).join('')}</ul>
+      ${note ? `<p class="rvt-stat-group__note">${esc(note)}</p>` : ''}
+    </div>`;
+  const lpQuote = (text, name, title) => `<figure class="rvt-quote" style="margin:0"><div class="wrap rvt-quote__inner">
+      <svg class="rvt-quote__icon" viewBox="-1 -1 76.67 58" aria-hidden="true" focusable="false"><path d="M10.4 0H29.6L24 25.714H32V56H0V25.714L10.4 0Z"/><path d="M53.067 0H72.267L66.667 25.714H74.667V56H42.667V25.714L53.067 0Z"/></svg>
+      <blockquote class="rvt-quote__text">${esc(text)}</blockquote>
+      <figcaption class="rvt-quote__by"><span class="rvt-quote__name">${esc(name)}</span><span class="rvt-quote__title">${esc(title)}</span></figcaption>
+    </div></figure>`;
+  const lpTable = (caption, head, rows) => `<div class="rvt-table-wrap" role="region" aria-label="${esc(caption)}" tabindex="0"><table class="rvt-table">
+      <thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+  /* Swap a builder's sample data for one call, so the layout can reuse the guide's own card builders with its own content. */
+  const lpWith = (store, key, data, fn) => { const old = store[key]; store[key] = data; try { return fn(); } finally { store[key] = old; } };
+  /* News cards in a layout link out to the news site: the arrow is rvt-arrow-up-right, and there are no tag badges under the date. */
+  const lpNews = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('vertical', 'image', 'outlined'))
+    .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${img}" alt="${esc(alt)}"`)
+    .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
+    .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`);
+  const lpCard = data => lpWith(CARDS, 'plain', data, () => cardEl('vertical', 'plain', 'default', 'raised'));
+  const lpCrumbs = (trail, current) => {
+    const sep = `<svg class="rvt-breadcrumbs__sep" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
+    return `<nav class="rvt-breadcrumbs" aria-label="Breadcrumbs"><ol class="rvt-breadcrumbs__list">
+      <li class="rvt-breadcrumbs__item"><a class="rvt-breadcrumbs__home" href="#" aria-label="Home"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.home}"/></svg></a>${sep}</li>
+      ${trail.map(t => `<li class="rvt-breadcrumbs__item"><a class="rvt-breadcrumbs__link" href="#">${esc(t)}</a>${sep}</li>`).join('')}
+      <li class="rvt-breadcrumbs__item"><span class="rvt-breadcrumbs__current" aria-current="page">${esc(current)}</span></li>
+    </ol></nav>`;
+  };
+  const LP_CAREER = {
+    hero: {meta: 'Academics', title: 'Prepare for a rewarding career',
+      body: 'Have an idea for a new business? Want to work on the latest healthcare innovations? Whether you know exactly what you want to do or need some guidance, IU can help you get there.',
+      actions: ['Find your career center', 'Search internships'],
+      card: {eyebrow: 'Career services', title: 'Start at your career center', desc: 'Get one-on-one advising and access to the IU career portal.'}},
+    news: [
+      [{tag: 'Commencement', title: 'Class of 2026 celebrates at Memorial Stadium before starting new careers', iso: '2026-05-09', date: 'May 9, 2026', tags: ['Commencement', 'Students']},
+        'img/layout-career-graduates.jpg', 'Two graduates pose for a photo in front of a screen that reads Congratulations, Graduates.'],
+      [{tag: 'Career prep', title: 'Seniors sign their names to mark the jobs and programs they are headed to', iso: '2026-04-24', date: 'Apr 24, 2026', tags: ['Career prep', 'Seniors']},
+        'img/layout-career-signing.jpg', 'A graduate in a cap and gown signs a table covered in signatures.']
+    ],
+    cards: [
+      {eyebrow: 'Career prep', title: 'Write a resume that gets read', desc: 'Start from a template, then get feedback from a career coach before you apply.', list: [], meta: '', tags: []},
+      {eyebrow: 'Academics', title: 'Add a minor or certificate that employers look for', desc: 'Pair your major with skills like data analysis, design or a second language.', list: [], meta: '', tags: []}
+    ],
+    contact: {tag: 'Bloomington campus', title: 'Career Development Center', address: ['625 N. Eagleson Ave.', 'Bloomington, IN 47405'],
+      email: 'iucareers@iu.edu', phone: '(812) 555-0142', web: 'cdc.indiana.edu',
+      hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
+        ['Friday', '8:00am – 5:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']],
+      buttons: [{label: 'Schedule an appointment', external: false}, {label: 'Get directions', external: true}]}
+  };
+  const layoutPages = {
+    /* Details Page, in the order of the layout: hero, breadcrumbs, image, text, stats, text, images, text, quote (full width), news cards,
+       heading and table, quick links, heading and cards, contact card, footer. Sample content: career preparation at IU Bloomington. */
+    'layout-details-page': () => `<main class="lp">
+      <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
+      <div class="wrap lp-crumbs">${lpCrumbs(['Academics'], 'Career prep')}</div>
+      ${lpSection(lpImageHub('single', [{src: 'img/layout-career-classroom.jpg', alt: 'A student teacher reads a picture book with two children in an elementary classroom.'}], 'Photo credit: Eric Rudd, Indiana University'))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Get hands-on experience in your chosen field</h2>
+        <p>One of the best ways to build skills and explore your options is to get first-hand experience. Test water samples from a nearby lake, survey patients in a clinic, or teach a lesson in a local classroom. You will learn what the work is really like before you graduate.</p>
+        <h3 class="rvt-text-block__h2">Internships</h3>
+        <p>A part-time or summer internship shows you how an organization works and what jobs are open to people with a degree like yours. It is also a good way to start building your professional network.</p>
+        <h3 class="rvt-text-block__h2">Part-time jobs</h3>
+        <p>Explore a career path and get paid at the same time. Jobs on and off campus give you experience and a look at the work in your field.</p>
+        <h3 class="rvt-text-block__h2">Practicums</h3>
+        <p>Some IU programs include a practicum: practical experience that is part of a course, with a faculty member guiding you.</p>
+        <h3 class="rvt-text-block__h2">Service learning</h3>
+        <p>At IU, we lead with heart. Many schools and departments build service learning into their courses, so you can help the community while you use what you learn in class.</p>
+      </div>`)}
+      ${lpSection(lpStats([
+        {number: '94%', label: 'Of graduates working or in grad school within six months'},
+        {number: '2,000+', label: 'Internships posted each semester'},
+        {number: '200+', label: 'Employers on campus each fall'},
+        {number: '12', label: 'Career centers across campus'}
+      ], '*Statistics are current as of 2024'))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Start at your career center</h2>
+        <p>Every IU Bloomington school has a career center, and every student has a career coach. Meet with yours in your first year. You don’t need a plan yet.</p>
+        <p>Your coach can help you choose a major, find an internship, practice for an interview and compare job offers. Appointments are free for students and for alumni up to a year after graduation.</p>
+      </div>`)}
+      ${lpSection(lpImageHub('landscape', [
+        {src: 'img/layout-career-commencement.jpg', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
+        {src: 'img/layout-career-signing.jpg', alt: 'A graduate in a cap and gown signs a table covered in signatures.'},
+        {src: 'img/layout-career-graduates.jpg', alt: 'Two graduates pose for a photo in front of a screen that reads Congratulations, Graduates.'}
+      ], 'Commencement at Memorial Stadium. Photos: Indiana University'))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Take the next step</h2>
+        <p>Pick one thing to do this week. Small steps add up, and each one makes the next easier.</p>
+        ${lpListHub([
+          {title: 'Meet your career coach', desc: 'Book a 30-minute appointment, in person or online.'},
+          {title: 'Search jobs and internships', desc: 'Sign in to the IU career portal to see what’s open.'},
+          {title: 'Get your resume reviewed', desc: 'Drop in during walk-in hours. No appointment needed.'},
+          {title: 'Go to a career fair', desc: 'Meet employers on campus every fall and spring.'}
+        ], {compact: true, label: 'Next steps'})}
+      </div>`)}
+      <section class="lp-band lp-band--quote" data-band>${lpQuote('My internship turned into a job offer before senior year. My career coach helped me get ready for every interview.', 'Jordan Ellis', 'Class of 2026, O’Neill School of Public and Environmental Affairs')}</section>
+      ${lpNarrow(`<div class="lp-row">${LP_CAREER.news.map(n => lpNews(n[0], n[1], n[2])).join('')}</div>`)}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Career events this fall</h2>
+        ${lpTable('Career events this fall', ['Event', 'Date', 'Where', 'Who it’s for'], [
+          ['Fall career fair', 'September 17', 'Indiana Memorial Union', 'All students'],
+          ['Resume review day', 'October 6', 'Career Development Center', 'First-year students and sophomores'],
+          ['Internship night', 'November 4', 'Online', 'Sophomores and juniors']
+        ])}
+      </div>`)}
+      ${lpNarrow(lpListHub([
+        {title: 'Book a career coaching appointment', desc: 'Talk through majors, internships or job offers.'},
+        {title: 'Find your school’s career center', desc: 'Every school has one. See where yours is.'},
+        {title: 'Sign up for the career newsletter', desc: 'Get new jobs and events by email each week.'}
+      ], {eyebrow: 'Quick links'}))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Related content</h2>
+        <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
+      </div>`)}
+      ${lpNarrow(lpWith(CONTACTS, 'default', LP_CAREER.contact, () => cardContactEl('horizontal-default')))}
+      <div class="lp-band" data-band><div class="wrap">${footerEl()}</div></div>
+    </main>`
+  };
+  const layoutFrame = (slug, type, bp) => {
+    const mobile = bp === 'mobile';
+    const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}&theme=${encodeURIComponent(getTheme())}`;
+    return `<div class="layout-example layout-example--${mobile ? 'mobile' : 'desktop'}">
+      <div class="layout-frame layout-frame--${mobile ? 'mobile' : 'desktop'}"><iframe data-layout-frame title="Details Page layout, ${mobile ? 'Mobile' : 'Desktop'}, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
+      <a class="btn layout-open" href="${src}" target="_blank" rel="noopener" data-layout-open>Open layout full size${icon('arrowUpRight')}</a>
+    </div>`;
+  };
+  const wireLayoutFrame = stage => {
+    const wrap = stage.querySelector('.layout-frame'), frame = wrap && wrap.querySelector('iframe');
+    if (!frame) return;
+    /* Desktop: the 1440 x 900 page is scaled down to the room it has, never up. */
+    const fit = () => {
+      if (wrap.classList.contains('layout-frame--mobile')) { frame.style.transform = ''; wrap.style.height = ''; return; }
+      const sc = Math.min(1, wrap.clientWidth / 1440);
+      frame.style.transform = `scale(${sc})`;
+      wrap.style.height = Math.round(900 * sc) + 'px';
+    };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+    const open = stage.querySelector('[data-layout-open]');
+    if (open) open.addEventListener('click', () => { open.href = open.getAttribute('href').replace(/theme=[^&]*/, 'theme=' + encodeURIComponent(getTheme())); });
+  };
+  /* Details Page: Type is the dropdown (with or without side navigation); Breakpoint is the radio (Desktop 1440px, Mobile 375px). */
+  demos['layout-details-page'] = {
+    note: 'Shows how I envision the layout in all its glory. 🤘',
+    variantLabel: 'Select type',
+    variants: [
+      {id: 'sidenav', label: 'With side navigation'},
+      {id: 'full', label: 'Without side navigation'}
+    ],
+    option: {id: 'breakpoint', label: 'Breakpoint', choices: [
+      {id: 'desktop', label: 'Desktop'},
+      {id: 'mobile', label: 'Mobile'}
+    ]},
+    html: (type, bp) => layoutFrame('layout-details-page', type || 'sidenav', bp || 'desktop'),
+    wire: wireLayoutFrame
+  };
   const demoSection = c => {
     const d = demos[c.slug];
     if (!d) return '';
@@ -4029,7 +4360,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
     const max = (v && v.maxWidth) || d.maxWidth;
     return `<section class="demo" aria-labelledby="demo-title">
       <h2 class="demo-title" id="demo-title">Example</h2>
-      <p class="demo-note">Shows how I envision the component in all its glory. 🤘</p>
+      <p class="demo-note">${esc(d.note || 'Shows how I envision the component in all its glory. 🤘')}</p>
       <div class="demo-controls">
         <div class="demo-control">${themeTabs()}</div>
         ${v ? `<div class="demo-control">${variantSelect(d, v)}</div>` : ''}
@@ -4096,6 +4427,44 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
     if (!r.ok) throw new Error('components.json ' + r.status);
     const data = await r.json();
     list = (data.components || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    /* Layouts are optional: the guide still loads if layouts.json is missing. */
+    try {
+      const lr = await fetch('layouts.json', {cache: 'no-store'});
+      if (lr.ok) layouts = ((await lr.json()).layouts || []).map(l => ({...l, layout: true})).sort((a, b) => a.name.localeCompare(b.name));
+    } catch (e) { layouts = []; }
+  }
+  const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#', items: list};
+
+  /* ---------- Layouts index: the same page as the component index, listing the page layouts ---------- */
+  function renderLayoutsIndex() {
+    document.title = 'Layouts · Rivet 3 Component Guide';
+    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Layouts', intro: 'How Rivet 3 components come together into full pages.'}) + `
+      <main class="wrap index">
+        <div class="field">
+          <label class="field-label" for="filter">Filter layouts</label>
+          <input id="filter" type="search" autocomplete="off">
+        </div>
+        <section aria-labelledby="hub-title">
+          <h2 class="hub-title" id="hub-title"></h2>
+          <ul class="hub" id="list"></ul>
+        </section>
+      </main>`;
+    const ul = document.getElementById('list');
+    const title = document.getElementById('hub-title');
+    const input = document.getElementById('filter');
+    const draw = () => {
+      const q = input.value.trim().toLowerCase();
+      const rows = layouts.filter(c => !q || c.name.toLowerCase().includes(q) || (c.summary || '').toLowerCase().includes(q));
+      title.textContent = q ? `${rows.length} of ${layouts.length} layouts` : `${layouts.length} layout${layouts.length === 1 ? '' : 's'}`;
+      ul.innerHTML = rows.length ? rows.map(c => `
+        <li class="hub-item">
+          <p class="hub-tag">${c.updated ? 'Updated ' + fmtDate(c.updated) : '&nbsp;'}</p>
+          <div class="hub-head"><span class="hub-arrow"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z"/></svg></span><a class="hub-link" href="#${esc(c.slug)}">${esc(c.name)}</a></div>
+          <div class="hub-meta">${badge(c.status)}</div>
+        </li>`).join('') : `<li class="empty">${layouts.length ? 'No layouts match that filter.' : 'No layouts published yet.'}</li>`;
+    };
+    input.addEventListener('input', draw);
+    draw();
   }
 
   /* ---------- Index ---------- */
@@ -4255,8 +4624,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 
   /* ---------- Series nav: previous / next component, same A-Z order as the rail ---------- */
   function seriesNav(c) {
-    const i = list.findIndex(x => x.slug === c.slug);
-    const prev = list[i - 1], next = list[i + 1];
+    const items = sectionOf(c).items;
+    const i = items.findIndex(x => x.slug === c.slug);
+    const prev = items[i - 1], next = items[i + 1];
     if (!prev && !next) return '';
     const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${P.arrowRight}"/></svg>`;
     const item = (x, kind) => `<a class="sn-item sn-${kind}" href="#${esc(x.slug)}" rel="${kind}">
@@ -4269,10 +4639,11 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   async function renderDoc(c) {
     document.title = c.name + ' · Rivet 3 Component Guide';
     const actions = (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : '') + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
-    app.innerHTML = hero({tag: '<a href="#">Components</a>', title: c.name, intro: c.summary, actions}) + `
+    const sect = sectionOf(c);
+    app.innerHTML = hero({tag: `<a href="${sect.href}">${sect.label}</a>`, title: c.name, intro: c.summary, actions}) + `
       <nav class="wrap crumbs" aria-label="Breadcrumb"><ol>
         <li><a class="home" href="#" aria-label="Components home">${icon('home')}</a></li>
-        <li><a href="#">Components</a></li>
+        <li><a href="${sect.href}">${sect.label}</a></li>
         <li><span aria-current="page">${esc(c.name)}</span></li>
       </ol></nav>
       <main class="wrap detail">
@@ -4406,8 +4777,11 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
     shell.innerHTML = `
       <nav id="rail" aria-label="All components"><div id="rail-nav">
         <a class="rail-back" href="#"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${BACK12}"/></svg><span>Home</span></a>
-        <div class="rail-after-back"><a class="rail-title" href="#"><span class="rail-title-label">Components</span></a>
+        <div class="rail-after-back" data-rail="components"><a class="rail-title" href="#"><span class="rail-title-label">Components</span></a>
         <ul>${list.map(c => `<li><a class="rail-item" href="#${esc(c.slug)}" data-slug="${esc(c.slug)}"><span class="rail-label">${esc(c.name)}</span></a></li>`).join('')}</ul>
+      </div>
+        <div class="rail-after-back" data-rail="layouts" hidden><a class="rail-title" href="#layouts"><span class="rail-title-label">Layouts</span></a>
+        <ul>${layouts.map(c => `<li><a class="rail-item" href="#${esc(c.slug)}" data-slug="${esc(c.slug)}"><span class="rail-label">${esc(c.name)}</span></a></li>`).join('')}</ul>
       </div></div></nav>`;
     app.parentNode.insertBefore(shell, app);
     document.getElementById('rail-toggle').hidden = false;
@@ -4456,15 +4830,19 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 
   function route() {
     const slug = decodeURIComponent(location.hash.slice(1));
-    const c = slug && list.find(x => x.slug === slug);
+    const c = slug && (list.find(x => x.slug === slug) || layouts.find(x => x.slug === slug));
     const onDoc = slug !== 'token-changes' && !!c;
+    /* Header links and the side menu follow the section you are in. */
+    const inLayouts = slug === 'layouts' || !!(c && c.layout);
+    document.querySelectorAll('.site-nav__link').forEach(a => { if ((a.dataset.nav === 'layouts') === inLayouts) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
     /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark; leaving it clears the choice. */
     if (c && demos[c.slug]) { const ds = document.documentElement.dataset; if (!ds.pageTheme || 'systemTheme' in ds) setTheme(DEFAULT_THEME); }
     else clearTheme();
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (slug === 'token-changes') renderTokens(); else if (slug === 'text-styles' || slug === 'token-details') renderTextStyles(slug === 'token-details'); else if (c) renderDoc(c); else renderIndex();
+    if (slug === 'token-changes') renderTokens(); else if (slug === 'text-styles' || slug === 'token-details') renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (c) renderDoc(c); else renderIndex();
     window.scrollTo(0, 0);
   }
 
@@ -4507,6 +4885,37 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   const syncHeaderShadow = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 0);
   window.addEventListener('scroll', syncHeaderShadow, {passive: true});
   syncHeaderShadow();
+
+  /* Frame mode (index.html?frame=<layout>&sidenav=1|0&theme=<id>): draws only that layout, for the example frame on its Layouts page.
+     The header shows sample site sections; with side navigation the guide's own side menu stands in for the section menu. */
+  const frameQuery = new URLSearchParams(location.search);
+  const frameSlug = frameQuery.get('frame');
+  if (frameSlug && layoutPages[frameSlug]) {
+    document.body.classList.add('is-frame');
+    document.title = 'Layout example';
+    const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = 'Bloomington';
+    document.querySelector('.site-nav').innerHTML = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map((t, i) =>
+      `<a class="site-nav__link" href="#"${i === 1 ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+    document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
+    if (frameQuery.get('sidenav') !== '0') {
+      list = ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries'].map((name, i) => ({slug: 'page-' + i, name}));
+      buildRail();
+      document.body.classList.add('has-rail');
+      document.querySelector('#rail').setAttribute('aria-label', 'Section menu');
+      document.querySelector('#rail .rail-title-label').textContent = 'Academics';
+      document.querySelector('#rail-toggle .sr-only').textContent = 'Section menu';
+      markRail('page-1');
+    }
+    app.innerHTML = layoutPages[frameSlug]();
+    /* The quote and footer bands are Crimson on a Light page (as in the layout); on Dark and Crimson pages they follow the page. */
+    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); };
+    frameTheme(frameQuery.get('theme') || DEFAULT_THEME);
+    demos['card-contact'].wire(app);
+    /* Sample links stay on the page. */
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+    window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.rvtTheme) frameTheme(e.data.rvtTheme); });
+    return;
+  }
 
   loadManifest().then(() => { buildRail(); route(); window.addEventListener('hashchange', route); })
     .catch(() => { app.innerHTML = '<div class="wrap load">The component list could not be loaded. Try reloading the page.</div>'; });
