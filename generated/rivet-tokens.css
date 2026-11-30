@@ -759,7 +759,7 @@
 	--rvt-font-editorial-lg-strong: var(--rvt-font-weight-600) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-36-56) var(--rvt-font-family-serif);
 	--rvt-font-editorial-md-strong: var(--rvt-font-weight-600) var(--rvt-type-size-29)/var(--rvt-type-line-height-36) var(--rvt-font-family-serif);
 	--rvt-font-editorial-sm-strong: var(--rvt-font-weight-600) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-24-28) var(--rvt-font-family-serif);
-	--rvt-font-link-serif-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-32-52)/var(--rvt-type-line-height-36-56) var(--rvt-font-family-serif);
+	--rvt-font-link-serif-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-serif); /* 2026-11-30: same size and line height as editorial/xl/strong, so a link never changes size inside its sentence (was 32-52 / 36-56) */
 	--rvt-font-link-base-regular: var(--rvt-font-weight-350) var(--rvt-type-size-16-18)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans);
 	--rvt-font-link-sm-regular: var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
 	--rvt-font-link-xs-regular: var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-sans);

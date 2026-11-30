@@ -50,10 +50,10 @@ Shared rules: built as a `figure` with the intro paragraph first, then the image
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Intro text | `editorial/xl/strong` (54 / 56px, weight 600), `text/brand` | `editorial/xl/strong` (36 / 36px, weight 600), `text/brand` |
-| Intro links | `link/serif-xl/strong` (52 / 56px, weight 600), `text/accent`, underlined | `link/serif-xl/strong` (32 / 32px, weight 600), `text/accent`, underlined |
+| Intro links | `link/serif-xl/strong` (54 / 56px, weight 600), `text/accent`, underlined. Same size, line height and weight as the intro text | `link/serif-xl/strong` (36 / 36px, weight 600), `text/accent`, underlined. Same as the intro text |
 | Intro links, hover | `text/brand-strong`, underline thickens from 1px to 3px, 150ms ease-out (no motion when reduced motion is on) | Same |
 | Intro links, focus | 2px `border/accent-strong` outline, no offset | Same |
-| Gap, intro to images | `spacing/56` (56px), below intro | `spacing/56` (44px), below intro |
+| Gap, intro to images | `spacing/48` (48px), below intro | `spacing/48` (36px), below intro |
 | Gap between images | `spacing/8` (8px), rows and columns | `spacing/8` (8px), rows and columns |
 | Gap, images to caption | `spacing/16` (16px), above caption | `spacing/16` (16px), above caption |
 | Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 1px `--rvt-font-tracking-lg`), `text/default` | Same |
