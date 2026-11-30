@@ -28,27 +28,23 @@ On Mobile both types look the same: one column, no side navigation.
 
 ## What goes where
 
-Everything under the header sits in one column, in this order. Add, remove or reorder sections as the content needs.
+Everything under the header sits in one column, top to bottom in this order. Sections marked Optional can be left out, and sections that can be reordered can move or repeat as the content needs. The hero and breadcrumbs always start the page. Quick links, related content, the contact card and the footer always end it, in that order.
 
-| Order | Section | Width |
+| Section | Width | Reorder |
 | --- | --- | --- |
-| 1 | Hero – Callout | Full width |
-| 2 | Breadcrumbs | Content width |
-| 3 | Image hub | Content width |
-| 4 | Text block | Text width |
-| 5 | Stat group | Content width |
-| 6 | Text block | Text width |
-| 7 | Image hub | Content width |
-| 8 | Text block | Text width |
-| 9 | Quote | Full width, edge to edge |
-| 10 | Card-news, two side by side | Text width |
-| 11 | Heading and table | Text width |
-| 12 | Heading and accordion | Text width |
-| 13 | Text block | Text width |
-| 14 | List hub, quick links | Text width |
-| 15 | Heading and cards, two side by side (related content) | Text width |
-| 16 | Card-contact | Text width |
-| 17 | Footer | Full width |
+| Hero – Callout | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Breadcrumbs | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Image hub <span class="rvt-badge rvt-badge--subtle">Optional</span> | Content width | <span class="rvt-badge">Yes</span> |
+| Text block <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
+| Stat group <span class="rvt-badge rvt-badge--subtle">Optional</span> | Content width | <span class="rvt-badge">Yes</span> |
+| Quote <span class="rvt-badge rvt-badge--subtle">Optional</span> | Full width, edge to edge | <span class="rvt-badge">Yes</span> |
+| Card-news, two side by side <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
+| Heading and table <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
+| Heading and accordion <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge">Yes</span> |
+| List hub, quick links <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Heading and cards, two side by side (related content) <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Card-contact <span class="rvt-badge rvt-badge--subtle">Optional</span> | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 ## Layout tips
 

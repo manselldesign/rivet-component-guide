@@ -3,7 +3,7 @@
     {
       "slug": "layout-details-page",
       "name": "Details Page",
-      "summary": "A long-form page for one topic, with a hero up top and sections of text, images and cards below.",
+      "summary": "Present long-form, detailed information about a single topic.",
       "status": "working",
       "updated": "2026-11-30",
       "figma": "https://www.figma.com/design/3ztBUj7Onj0SwC8XoHy99h/03-Details-Page-Type?node-id=12216-4765"
