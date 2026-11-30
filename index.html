@@ -2193,6 +2193,48 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 @media (max-width:767px){
   .rvt-file-input__row{flex-direction:column;align-items:flex-start}
 }
+/* ---------- rvt-input-group (Input group page example, Developer spec checklist) ----------
+   Types: Button (Append = after the field, Prepend = before it) and Label (fixed text such as "@iu.edu" or "https://").
+   Sizes: Large 48px, Medium 40px, Small 32px (component/input/height-*), the same on Desktop and Mobile. Square corners.
+   Field: 1px component/input/border on all sides, drawn on top of the button or label (::after, inset box-shadow) so it never adds size.
+   Text side padding spacing/12 (Large, Medium) or spacing/8 (Small). Field text body/sm/regular (body/xs/regular on Small), component/input/text.
+   Gap: spacing/12 between the text and the button or label, on every type and size. The add-on side has no padding (spacing/0): the button or label sits flush.
+   Leading icon (Button, Append): 16px rvt-magnifying-glass, component/input/icon, spacing/8 before the text (same as rvt-text-input); icon and text sit together in __value.
+   Button: the rvt-button itself, Style Strong (Extra-large 48 / Large 40 / Medium 32), so it shares its hover and pressed states.
+   Label: background/strong fill, action/lg/strong (action/sm/strong on Small) component/input/text, spacing/16 sides (spacing/12 on Small),
+   a 1px component/input/border on the side facing the field.
+   Field label above: heading/sm/strong text/strong, spacing/8 below (Label types).
+   Focus: one 2px border/accent-strong ring directly outside the field while the text box or the button has focus. */
+.rvt-input-group-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-input-group-item{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
+.rvt-input-group-item__label{display:block;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-input-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
+.rvt-input-group__label{display:block;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group__field{--ig-h:var(--rvt-component-input-height-lg);--ig-pad:var(--rvt-spacing-12);--ig-gap:var(--rvt-spacing-12);--ig-addon-px:var(--rvt-spacing-16);
+  position:relative;box-sizing:border-box;display:flex;align-items:center;gap:var(--ig-gap);height:var(--ig-h);min-width:0}
+.rvt-input-group__field::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--rvt-component-input-border);pointer-events:none;z-index:1}
+.rvt-input-group--append .rvt-input-group__field{padding-left:var(--ig-pad)}
+.rvt-input-group--prepend .rvt-input-group__field{padding-right:var(--ig-pad)}
+.rvt-input-group__value{flex:1 1 0;display:flex;align-items:center;gap:var(--rvt-spacing-8);min-width:0;height:100%}
+.rvt-input-group--md .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-md)}
+.rvt-input-group--sm .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-sm);--ig-pad:var(--rvt-spacing-8);--ig-addon-px:var(--rvt-spacing-12)}
+.rvt-input-group__field:has(.rvt-input-group__input:focus, .rvt-button:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+.rvt-input-group__field .rvt-button:focus-visible{outline:none}
+.rvt-input-group__icon{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-component-input-icon)}
+.rvt-input-group__input{flex:1 1 0;min-width:0;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:transparent;outline:none;
+  color:var(--rvt-component-input-text);-webkit-appearance:none;appearance:none;
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group__input::-webkit-search-cancel-button{-webkit-appearance:none}
+.rvt-input-group--sm .rvt-input-group__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group__addon{box-sizing:border-box;flex:none;display:flex;align-items:center;height:100%;padding:0 var(--ig-addon-px);white-space:nowrap;
+  background:var(--rvt-background-strong);color:var(--rvt-component-input-text);
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group--sm .rvt-input-group__addon{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group--append .rvt-input-group__addon{box-shadow:inset 1px 0 0 var(--rvt-component-input-border)}
+.rvt-input-group--prepend .rvt-input-group__addon{box-shadow:inset -1px 0 0 var(--rvt-component-input-border)}
+
 /* ---------- rvt-empty-state (Empty state page example, Developer spec checklist) ----------
    Types: Empty (bell sticker) and With files (check sticker, removable file chips). Both Desktop frames are 1024px wide.
    background/strong fill; 2px dashed border/default drawn inside (outline with a -2px offset), so it never adds size (Desktop 364px / 412px tall). No radius.
@@ -3292,6 +3334,35 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ? `<dialog class="${cls}" id="${id}" aria-labelledby="${id}-title" aria-describedby="${id}-desc"${d.close ? '' : ' data-must-choose'}>${inner}</dialog>`
       : `<div class="${cls}" role="dialog" aria-labelledby="${id}-title" aria-describedby="${id}-desc">${inner}</div>`;
   };
+  /* rvt-input-group sample content: site search, a course look-up, an IU email field and a website field on an admissions site.
+     Each type is shown at every size, Large first. Button types have no visible label, so the text box is named by aria-label. */
+  const IG_SIZES = [
+    {id: 'lg', label: 'Large', btn: 'xl'},
+    {id: 'md', label: 'Medium', btn: 'lg'},
+    {id: 'sm', label: 'Small', btn: 'md'}
+  ];
+  const IG = {
+    'button-append': {kind: 'button', side: 'append', icon: true, name: 'Search the admissions site', value: 'Financial aid deadlines', type: 'search', action: 'Search'},
+    'button-prepend': {kind: 'button', side: 'prepend', name: 'Course number', value: 'CSCI-C 211', type: 'text', action: 'Look up'},
+    'label-append': {kind: 'label', side: 'append', label: 'IU email address:', value: 'jdoe', type: 'text', fixed: '@iu.edu', auto: 'username'},
+    'label-prepend': {kind: 'label', side: 'prepend', label: 'Website:', value: 'admissions.indiana.edu', type: 'text', fixed: 'https://', auto: 'url'}
+  };
+  const inputGroupEl = (typeId, size, i) => {
+    const t = IG[typeId] || IG['button-append'];
+    const id = `ig-${typeId}-${size.id}`;
+    const input = `<input class="rvt-input-group__input" id="${id}" type="${t.type}" value="${esc(t.value)}"${t.kind === 'button' ? ` aria-label="${esc(t.name)}"` : ` aria-describedby="${id}-fixed"`}${t.auto ? ` autocomplete="${t.auto}"` : ''} spellcheck="false">`;
+    const addon = t.kind === 'button'
+      ? `<button class="rvt-button rvt-button--${size.btn} rvt-button--strong" type="submit">${esc(t.action)}</button>`
+      : `<span class="rvt-input-group__addon" id="${id}-fixed">${esc(t.fixed)}</span>`;
+    const icon = t.icon ? `<svg class="rvt-input-group__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg>` : '';
+    const value = t.icon ? `<span class="rvt-input-group__value">${icon}${input}</span>` : input;
+    const field = `<div class="rvt-input-group__field">${t.side === 'prepend' ? addon + value : value + addon}</div>`;
+    const cls = `rvt-input-group rvt-input-group--${t.kind} rvt-input-group--${t.side} rvt-input-group--${size.id}`;
+    const group = t.kind === 'button'
+      ? `<form class="${cls}" role="search" aria-label="${esc(t.name)}, ${size.label.toLowerCase()}" novalidate>${field}</form>`
+      : `<div class="${cls}"><label class="rvt-input-group__label" for="${id}">${esc(t.label)}</label>${field}</div>`;
+    return `<li class="rvt-input-group-item">${group}<span class="rvt-input-group-item__label" aria-hidden="true">${size.label}</span></li>`;
+  };
   /* rvt-file-input sample content: a letter of recommendation on an admissions application. */
   const FI_UPLOAD = 'M7 4.174V11h2V4.174l2.608 2.236 1.302-1.518L8 .682l-4.91 4.21L4.392 6.41 7 4.174Z M3 13v-3H1v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3h-2v3H3Z'; // rvt-upload (16px), from rivet-icons
   const FI_SAMPLE = ['letter-ms-lee.pdf', 'letter-coach-ortiz.pdf'];
@@ -4165,6 +4236,22 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ],
       html: type => { if (type !== 'picked' && !fiAfter) fiFiles = FI_SAMPLE.slice(); return fileInputEl(type === 'picked' ? 'picked' : 'none'); },
       wire: wireFileInput
+    },
+    /* rvt-input-group: Type is the dropdown (Button, Append; Button, Prepend; Label, Append; Label, Prepend, in Figma order);
+       the stage stacks every Size (Large, Medium, Small) for the chosen type, spacing/24 apart, each with a small label under it.
+       The component has no Breakpoint=Desktop frame; every symbol is a fixed 640px wide, so that is the cap. */
+    'input-group': {
+      maxWidth: 640, // Figma rvt-input-group symbols, 640px wide at every size (no Breakpoint=Desktop frame)
+      variantLabel: 'Select type',
+      variants: [
+        {id: 'button-append', label: 'Button, Append'},
+        {id: 'button-prepend', label: 'Button, Prepend'},
+        {id: 'label-append', label: 'Label, Append'},
+        {id: 'label-prepend', label: 'Label, Prepend'}
+      ],
+      html: type => `<ul class="rvt-input-group-stack">${IG_SIZES.map((s, i) => inputGroupEl(type, s, i)).join('')}</ul>`,
+      /* The sample searches stay on the page. */
+      wire: stage => stage.querySelectorAll('form.rvt-input-group').forEach(f => f.addEventListener('submit', e => e.preventDefault()))
     },
     /* rvt-empty-state: Type is the dropdown (Empty, With files). Remove a file chip to see the count change; removing the last one shows Empty,
        and Browse files there adds the sample files back. */

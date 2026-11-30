@@ -61,9 +61,10 @@ Shared rules: 1px `component/input/border` border on all sides, no radius. The b
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
 | Field height | `component/input/height-lg` (48px) | `component/input/height-md` (40px) | `component/input/height-sm` (32px) |
-| Field padding | `spacing/12` on the text side (12px) | `spacing/12` (12px) | `spacing/8` (8px) |
+| Field padding | `spacing/12` on the text side (12px), `spacing/0` on the button or label side | `spacing/12` (12px), `spacing/0` | `spacing/8` (8px), `spacing/0` |
 | Field text | `body/sm/regular` (16 / 24px) | `body/sm/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
-| Gap, icon to text to button | `spacing/8` (8px); `spacing/12` (12px) for Label type | Same | Same |
+| Gap, leading icon to text | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
+| Gap, text to button or label | `spacing/12` (12px) | `spacing/12` (12px) | `spacing/12` (12px) |
 | Button size | `rvt-button` Size Extra-large (48px) | Size Large (40px) | Size Medium (32px) |
 | Button padding and text | `spacing/16` left and right (16px), `action/lg/strong` | `spacing/16` (16px), `action/lg/strong` | `spacing/12` (12px), `action/sm/strong` |
 | Button type | Style Strong, `component/button/form-background` | Same | Same |
