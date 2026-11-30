@@ -2356,19 +2356,25 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-image-hub--single .rvt-image-hub__images{display:block}
 .rvt-image-hub__caption{margin-top:var(--rvt-spacing-16);font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-default)}
 
-/* rvt-text-block: rows stack with no gap; every row carries its own space above; the first row has none.
-   H1 heading/3xl/strong, H2 heading/2xl/strong (spacing/48 above), H3 heading/lg/strong (spacing/40 above), paragraph body/base/regular
-   (spacing/20 above; spacing/24 between paragraphs); list hub spacing/32 above, table spacing/24 above. */
+/* rvt-text-block (internal use): rows stack with no gap. Every row carries its own space ABOVE and nothing has space below, so rows can be
+   added, removed or reordered and the rhythm holds. No "first row" or "what comes next" exceptions.
+   Section heading (H1 row) heading 3xl strong, spacing/96 above, with an optional tag above the title (spacing/8 apart); H2 heading 2xl strong, spacing/48 above; H3 heading lg strong, spacing/40 above;
+   paragraph body base regular, spacing/20 above (spacing/24 between paragraphs); list spacing/16 above; CTA group spacing/24 above;
+   any component row (list hub, table, image hub, quote, note, accordion, stats) spacing/32 above. The tokens scale on Mobile by themselves. */
 .rvt-text-block>*{margin:0}
 .rvt-text-block__h1,.rvt-text-block__h2,.rvt-text-block__h3{color:var(--rvt-text-strong)}
-.rvt-text-block__h1{font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block__h1{margin-top:var(--rvt-spacing-96);font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h2{margin-top:var(--rvt-spacing-48);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h3{margin-top:var(--rvt-spacing-40);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+/* Optional tag: part of the section heading, not a row of its own. The heading group carries the spacing/96; the tag sits above the title, spacing/8 apart. */
+.rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-spacing-96)}
+.rvt-text-block__heading>*{margin:0}
+.rvt-text-block__tag{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-strong)}
 .rvt-text-block>p{margin-top:var(--rvt-spacing-20);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
 .rvt-text-block>p+p{margin-top:var(--rvt-spacing-24)}
-.rvt-text-block>.rvt-list-hub{margin-top:var(--rvt-spacing-32)}
-.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
-.rvt-text-block>:first-child{margin-top:0}
+.rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
+.rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group{margin-top:var(--rvt-spacing-32)}
+.rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
 
 /* rvt-list-hub, Single list hub with links: eyebrow tag/sm/caps text/brand (spacing/16 below); one 1px border/default line above every
    item and under the last. Default: item spacing/20 top and bottom, spacing/16 sides; 16px arrow in a 24px-tall box, spacing/8 to the
@@ -2434,7 +2440,6 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 /* Bands: a section whose background runs edge to edge. The quote and footer bands are Crimson on a Light page, as in the layout;
    on Dark and Crimson pages they follow the page. */
 .lp-band{background:var(--rvt-background-default)}
-.lp-band--quote{margin-bottom:var(--rvt-spacing-64)}
 @media (max-width:767px){
   .rvt-list-hub__item{padding:var(--rvt-spacing-16) 0}
   .rvt-list-hub__desc{margin-top:var(--rvt-spacing-8)}
@@ -2451,23 +2456,25 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
   .rvt-table thead th:first-child{position:sticky;left:0;z-index:2;width:140px;min-width:140px;box-sizing:border-box}
   .rvt-table tbody td{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
   .rvt-table th:not(:first-child),.rvt-table td{min-width:180px;box-sizing:border-box}
-  .lp-band--quote{margin-bottom:var(--rvt-spacing-48)}
 }
-.lp-crumbs{padding-top:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-64)}
-.lp-sec{padding-bottom:var(--rvt-spacing-64)}
+/* Section spacing is top only: every section has spacing/64 above it (48px on Mobile, the token scales) and nothing below.
+   A section that opens with a section heading adds nothing: the heading's own spacing/96 (72px on Mobile) is the gap.
+   The quote and footer bands follow the same rule with a margin, so the space sits outside their background. */
+.lp-crumbs{padding-top:var(--rvt-spacing-24)}
+.lp-sec{padding-top:var(--rvt-spacing-64)}
+.lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
+.lp-band--quote,.lp-band--footer{margin-top:var(--rvt-spacing-64)}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
 .lp-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
-.lp-bleed{background:var(--rvt-background-tint);margin-bottom:var(--rvt-spacing-64)}
+.lp-bleed{background:var(--rvt-background-tint);margin-top:var(--rvt-spacing-64)}
 .lp-ph{box-sizing:border-box;min-height:var(--ph-h,240px);display:flex;flex-direction:column;justify-content:center;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-24);
   background:var(--rvt-background-tint);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .lp-bleed .lp-ph{background:none;box-shadow:none;padding-inline:0}
 .lp-ph__tag{margin:0;font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
 .lp-ph__note{margin:0;font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
 @media (max-width:767px){
-  .lp-crumbs,.lp-sec{padding-bottom:var(--rvt-spacing-48)}
-  .lp-bleed{margin-bottom:var(--rvt-spacing-48)}
   .lp-row{grid-template-columns:1fr;gap:var(--rvt-spacing-24)}
   .lp-ph{min-height:calc(var(--ph-h,240px) * .6)}
 }
@@ -4379,7 +4386,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
       </div>`)}
       ${lpNarrow(lpWith(CONTACTS, 'default', LP_CAREER.contact, () => cardContactEl('horizontal-default')))}
-      <div class="lp-band" data-band><div class="wrap">${footerEl()}</div></div>
+      <div class="lp-band lp-band--footer" data-band><div class="wrap">${footerEl()}</div></div>
     </main>`
   };
   const layoutFrame = (slug, type, bp) => {

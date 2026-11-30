@@ -408,10 +408,10 @@
     },
     {
       "slug": "text-block",
-      "name": "Text Block",
-      "summary": "A text block is the main content area of a details page: headings, paragraphs, lists and buttons, with room for a photo, quote, note, table, accordion, stats or list hub between them.",
+      "name": "Text block — internal use",
+      "summary": "The spacing rules that stack headings, paragraphs and other components into the body of a page. A working tool for our team, not an official Rivet component.",
       "status": "ready-for-dev",
-      "updated": "2026-10-29",
+      "updated": "2026-11-30",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=4331-11889"
     }
   ]

@@ -1,71 +1,54 @@
-# Text Block
+# Text block — internal use
 
-## What it is
-A text block is the main content area of a details page: headings, paragraphs, lists and buttons, with room for a photo, quote, note, table, accordion, stats or list hub between them. You build it row by row, and the spacing between rows takes care of itself.
+> [!note] For our team, not an official component
+> Text block is not part of the published Rivet library. It is the set of spacing rules we use to stack real Rivet components into the body of a page. It lives here so design, code and page layouts all follow the same numbers.
 
-- The body of a details page
-- A policy or how-to guide
-- A program overview
-- A research story with photos, quotes and stats
+> [!default] See it in use
+> The [Details Page layout](#layout-details-page) shows text blocks stacked with other components on a full page.
 
-## When to use it
-- Use it for the body of a details page, like a policy, a program overview or a how-to guide
-- Use it when you need a mix of text and other content, like a research story with a photo, a quote and key numbers
-- Use it for long reading that benefits from clear sections, like admissions steps or a department's history
+## How the spacing works
 
-## When not to use it
-- Don't use it to introduce a section in one or two lines. Use a section intro instead
-- Don't use it for a mission or values statement. Use a text essay instead
-- Don't use it to link to a group of pages on its own. Use a list hub instead
-- Don't use it for a home page or section index. Those pages use cards and heroes
+- **Every row owns one number:** the space above it. That number never changes, wherever the row sits
+- **Nothing has space below.** The gap between two rows is always the top space of the second one
+- **Rows stack with no gap between them.** Add, remove or reorder rows and the rhythm holds
+- **No special cases.** No "first row" rule and no "what comes next" rule to code
+- **Mobile is automatic.** The same spacing tokens scale down on small screens
+- **Components keep their own specs.** A table, list hub or quote inside a text block only gets its space above from here
 
-## Types
+## Row types
 
-### Row type
-Each row is one kind of content. Pick the type that fits, and add, remove or reorder rows as you need.
+- **Section heading:** Opens a section. Can show an optional tag above the title, like a department or topic name
+- **H2:** A main heading inside a section, like "How to apply"
+- **H3:** A heading under an H2, like "Transfer students"
+- **Paragraph:** Body text
+- **List:** Bulleted or numbered points. One row can hold more than one list
+- **CTA group:** One or two buttons for the next step
+- **Component rows:** Image hub, quote, note, list hub, table, accordion and stats
 
-- **Tag:** A short label above the title, like a department or topic name
-- **H1:** The page title. Use it once, at the top
-- **H2:** A main section heading, like "How to apply"
-- **H3:** A heading inside a section, like "Transfer students"
-- **Paragraph:** Body text. One idea per paragraph
-- **List:** Bulleted points. Add more than one list to the row if you need a break between groups
-- **CTA Group:** One or two buttons for the next step, like "Apply now"
-- **Image Hub:** A photo with an optional caption
-- **Quote:** Someone else's words, with their name
-- **Note:** A short message the reader shouldn't miss, like a deadline
-- **List Hub:** A group of links to related pages
-- **Table:** Data with columns, like tuition by program
-- **Accordion:** Questions and answers, or details most people can skip
-- **Stats:** A few key numbers, like enrollment or graduation rate
+## On a page
 
-### Breakpoint
-- **Desktop:** The default layout
-- **Mobile:** Smaller headings and tighter spacing. Switch the whole block at once
-
-## Writing tips
-- Start with the page title, then one short paragraph that says what the page covers
-- Keep headings in order: H2 for sections, H3 inside them. Don't skip a level or pick one for its size
-- Keep paragraphs to three or four sentences. Break long text with a heading, list or image
-- Use a note only for things that change what the reader should do. If everything is a note, nothing is
-- Write button text as an action, like "Register for orientation". Avoid "Click here"
-- Give every photo alt text that says what it shows
+- **A section heading opens a section.** Its 96px above is the gap from the section before it, so the section itself adds nothing
+- **Any other section** gets `spacing/64` above it
+- **Headings go in order.** The page title lives in the hero, so a section heading is an `h2`, then `h3`, then `h4`
+- **Width:** rows fill the block. On page layouts the block is capped at 920px
+- **In a CMS,** each block type maps to one row type. Editors can put blocks in any order with no spacing settings to choose
 
 ---
 
 ## Developer spec checklist
 
-Shared rules: no background, border or shadow on the block or its rows. Rows stack vertically with no gap; all spacing is the space above each row, so any order keeps the rhythm. The first row has no space above. Rows fill the container width. Nested components (list, button, alert, list hub, quote, table, accordion, stat, image hub) follow their own specs.
+Shared rules: no background, border or shadow on the block or its rows. Rows are direct children, stacked in one column with no gap. All spacing is a top margin on the row; no row has a bottom margin. Do not reset the first row's margin. Use the spacing tokens so Mobile values apply on their own. Nested components follow their own specs.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Tag text | `tag/lg/regular` (16 / 24px), `text/strong`, `spacing/8` below (8px) | Same, `spacing/8` below (8px) |
-| H1 | `heading/3xl/strong` (36 / 40px), `text/strong`, no space above | `heading/3xl/strong` (23 / 28px), no space above |
+| Section heading | `heading/3xl/strong` (36 / 40px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, `spacing/96` above (96px) | `heading/3xl/strong` (23 / 28px), `spacing/96` above (72px) |
+| Tag, optional part of the section heading | `tag/lg/regular` (16 / 24px), `text/strong`. Sits above the title, `spacing/8` between them (8px). The heading's `spacing/96` then sits above the tag. With no tag there is no leftover gap | Same |
 | H2 | `heading/2xl/strong` (29 / 36px), `text/strong`, `spacing/48` above (48px) | `heading/2xl/strong` (23 / 32px), `spacing/48` above (36px) |
 | H3 | `heading/lg/strong` (23 / 28px), `text/strong`, `spacing/40` above (40px) | `heading/lg/strong` (20 / 24px), `spacing/40` above (32px) |
-| Paragraph | `body/base/regular` (18 / 28px), `text/default`, `spacing/24` above (24px) | `body/base/regular` (16 / 24px), `spacing/24` above (24px) |
-| List row | `spacing/16` above (16px); `spacing/16` gap between lists (16px); list Size Large | `spacing/16` above (16px); `spacing/12` gap between lists (12px); list Size Medium |
-| CTA Group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` gap (16px); button Link, Subtle, Extra-large | Same, `spacing/16` gap (16px) |
-| Image Hub, Quote, Note, List Hub, Accordion, Stats | `spacing/32` above (32px) | `spacing/32` above (24px) |
-| Table | `spacing/24` above (24px) | `spacing/24` above (24px) |
+| Paragraph | `body/base/regular` (18 / 28px), `text/default`, `spacing/20` above (20px) | `body/base/regular` (16 / 24px), `spacing/20` above (20px) |
+| Paragraph after a paragraph | `spacing/24` above (24px) | `spacing/24` above (24px) |
+| List | `spacing/16` above (16px); `spacing/16` between lists (16px); list Size Large | `spacing/16` above (16px); `spacing/12` between lists (12px); list Size Medium |
+| CTA group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` apart (16px); button Link, Subtle, Extra-large | Same |
+| Component row: image hub, quote, note, list hub, table, accordion, stats | `spacing/32` above (32px) | `spacing/32` above (24px) |
 | Nested types | Image hub Single; quote Default, Compact; alert Default; list hub Compact, Single; table Crimson, Default, not striped; stat Grid | Same, Mobile breakpoint |
+| Section on a page | `spacing/64` above (64px). None when the section opens with a section heading | `spacing/64` above (48px). Same rule |

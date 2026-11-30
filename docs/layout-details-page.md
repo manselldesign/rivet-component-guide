@@ -83,9 +83,10 @@ Check these before the page goes live. Each one names who owns it.
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Order | One column: hero, breadcrumbs, sections, footer | Same |
-| Breadcrumbs | `spacing/24` above (24px), `spacing/64` below (64px) | `spacing/24` above, `spacing/64` below (48px) |
-| Space below each section | `spacing/64` (64px) | `spacing/64` (48px) |
-| Section that starts with its own heading | No space added above it. The heading's own top spacing is the gap | Same |
+| Spacing rule | Top only. Every section carries the space above it and nothing has space below, so sections can be added, removed or reordered | Same |
+| Breadcrumbs | `spacing/24` above (24px) | `spacing/24` above (24px) |
+| Space above each section | `spacing/64` (64px). Applies to the quote and footer too, outside their background | `spacing/64` (48px) |
+| Section that opens with a section heading | No space added. The heading's own `spacing/96` above is the gap (96px) | Same (72px) |
 | Text width | Text blocks, cards, tables, list hubs and the contact card are capped at 920px | Full content width |
 | Content width | Image hubs and stat groups use the full content width | Same |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
