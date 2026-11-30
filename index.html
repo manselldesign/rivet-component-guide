@@ -471,7 +471,9 @@ body:not(.has-rail) #rail-shell{display:none}
    (16/16, weight 600, uppercase, width 40%, opsz 16), text/strong. Light uses the Default lockup (crimson tab, white trident);
    Dark and Crimson use the Inverse lockup (white tab, crimson trident).
    Menu (below 1024px, detail pages): rvt-button Icon-only Medium, 32x32, 1px component/button/form-border, icon component/button/form-text. */
-.site-header{background:var(--rvt-background-default);color:var(--rvt-text-strong);position:relative;z-index:30}
+/* The header stays pinned to the top of the window on every page and at every width (2026-11-30). */
+.site-header{background:var(--rvt-background-default);color:var(--rvt-text-strong);position:sticky;top:0;z-index:30}
+html{scroll-padding-top:var(--header-h)}
 /* Scrolled: once the page moves under the sticky bar, a small shadow (shadow/sm, 0 2px 6px black 20%) separates it from the content. */
 /* At rest: a 1px border/default line along the bottom of the bar, drawn inside so the bar stays 96px (as in the v1.3 Bloomington prototype); the sidenav's right rule meets it.
    Once the page scrolls, the line gives way to the scrolled shadow. */
@@ -482,7 +484,8 @@ body:not(.has-rail) #rail-shell{display:none}
 .site-header.rvt-theme-dark,.site-header.rvt-theme-crimson{color-scheme:dark}
 .site-header__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16);
   max-width:1440px;margin-inline:auto;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
-@media (min-width:1024px){body.has-rail .site-header__bar{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+/* Desktop: the lockup and header links sit spacing/24 from the left edge on every page, with or without a side menu, so the header never shifts between pages (2026-11-30). */
+@media (min-width:1024px){.site-header__bar{max-width:none;padding-inline:var(--rvt-spacing-24)}}
 .rvt-lockup{display:inline-flex;align-items:center;gap:6px;color:var(--rvt-text-strong);text-decoration:none;min-width:0}
 .rvt-lockup__mark{display:block;flex:none;width:41px;height:48px}
 .rvt-lockup__tab{fill:var(--rvt-icon-on-brand-fixed)}
@@ -505,17 +508,16 @@ body:not(.has-rail) .site-header__menu{display:none}
 @media (min-width:1024px){.site-header__menu{display:none!important}}
 @media (prefers-reduced-motion:reduce){.site-header__menu{transition:none}}
 
-/* Desktop: the rail sits under the header bar and stays in view while the page scrolls (sticky, full viewport height). */
+/* Desktop: the header is pinned, and the rail sits under it and stays in view while the page scrolls (sticky, the height of the window minus the header). */
 @media (min-width:1024px){
   body.has-rail .site-body{display:flex;align-items:stretch}
   #rail-shell{flex:none;width:var(--rail-w)}
   body.has-rail #app{flex:1 1 auto;min-width:0}
-  #rail{position:sticky;top:0;height:100vh;height:100dvh;width:var(--rail-w);border-right:1px solid var(--rail-rule);
+  #rail{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h));width:var(--rail-w);border-right:1px solid var(--rail-rule);
     padding:0 var(--rail-pad) var(--rail-pad);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5b646b transparent;
     max-height:none!important;visibility:visible}
-  /* v1.1: Back sits 12px under the header. The menu is a full screen tall but starts under the 96px header until the page scrolls,
-     so it gets 96px of extra room at the end: the last component can always scroll fully into view below the header. */
-  #rail-nav{padding-top:12px;padding-bottom:var(--header-h)}
+  /* v1.1: Back sits 12px under the header. */
+  #rail-nav{padding-top:12px}
 }
 /* Desktop side menu = prototype-hub v1.3-bloomington A6 (Children only): a 1px rule under the title and under every row.
    Rail 260px: 20px above Back, 24px sides and bottom. Back: 12px rvt-arrow-left-12, 8px gap, 14/20 weight 600.
@@ -2307,7 +2309,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .site-header .rvt-lockup__mark{width:auto;height:44px}
 .site-nav{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-24);max-width:1440px;margin-inline:auto;
   padding:0 var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
-@media (min-width:1024px){body.has-rail .site-nav{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+@media (min-width:1024px){.site-nav{max-width:none;padding-inline:var(--rvt-spacing-24)}}
 .site-nav__link{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;padding:2px 0}
 .site-nav__link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .site-nav__link[aria-current="page"]{font-weight:var(--rvt-font-weight-600);text-decoration:none}
@@ -2330,9 +2332,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    container (1280px of content), centered; spacing/16 on Mobile. spacing/64 below each section (spacing/48 on Mobile).
    Text, card, table and list sections are capped at 920px; images and stats use the full content width; the quote runs edge to edge. */
 body.is-frame .site-header{position:sticky;top:0}
-/* Side menu in the frame (Children only): the header stays pinned, so the menu sits under it and always starts from its top (Back, title, first row).
-   It never scrolls itself to the current page. */
-@media (min-width:1024px){body.is-frame #rail{top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h))}body.is-frame #rail-nav{padding-bottom:0}}
+/* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
 @media (max-width:1023px){body.is-frame{--header-h:80px}body.is-frame .site-nav{display:none}}
 /* ---------- Components used in layout examples (built from each component's Developer spec checklist) ----------
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
