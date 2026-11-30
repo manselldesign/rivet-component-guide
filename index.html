@@ -2358,13 +2358,14 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 
 /* rvt-text-block: rows stack with no gap; every row carries its own space above; the first row has none.
    H1 heading/3xl/strong, H2 heading/2xl/strong (spacing/48 above), H3 heading/lg/strong (spacing/40 above), paragraph body/base/regular
-   (spacing/24 above); list hub spacing/32 above, table spacing/24 above. */
+   (spacing/20 above; spacing/24 between paragraphs); list hub spacing/32 above, table spacing/24 above. */
 .rvt-text-block>*{margin:0}
 .rvt-text-block__h1,.rvt-text-block__h2,.rvt-text-block__h3{color:var(--rvt-text-strong)}
 .rvt-text-block__h1{font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h2{margin-top:var(--rvt-spacing-48);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h3{margin-top:var(--rvt-spacing-40);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-.rvt-text-block>p{margin-top:var(--rvt-spacing-24);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+.rvt-text-block>p{margin-top:var(--rvt-spacing-20);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+.rvt-text-block>p+p{margin-top:var(--rvt-spacing-24)}
 .rvt-text-block>.rvt-list-hub{margin-top:var(--rvt-spacing-32)}
 .rvt-text-block>.rvt-table-wrap,.rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
 .rvt-text-block>:first-child{margin-top:0}
