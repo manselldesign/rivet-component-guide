@@ -2330,6 +2330,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    container (1280px of content), centered; spacing/16 on Mobile. spacing/64 below each section (spacing/48 on Mobile).
    Text, card, table and list sections are capped at 920px; images and stats use the full content width; the quote runs edge to edge. */
 body.is-frame .site-header{position:sticky;top:0}
+/* Side menu in the frame (Children only): the header stays pinned, so the menu sits under it and always starts from its top (Back, title, first row).
+   It never scrolls itself to the current page. */
+@media (min-width:1024px){body.is-frame #rail{top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h))}body.is-frame #rail-nav{padding-bottom:0}}
 @media (max-width:1023px){body.is-frame{--header-h:80px}body.is-frame .site-nav{display:none}}
 /* ---------- Components used in layout examples (built from each component's Developer spec checklist) ----------
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
@@ -4985,6 +4988,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       document.querySelector('#rail .rail-title-label').textContent = 'Academics';
       document.querySelector('#rail-toggle .sr-only').textContent = 'Section menu';
       markRail('page-1');
+      railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
     }
     app.innerHTML = layoutPages[frameSlug]();
     /* The quote and footer bands are Crimson on a Light page (as in the layout); on Dark and Crimson pages they follow the page. */
