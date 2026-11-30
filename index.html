@@ -2481,6 +2481,16 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
    and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
    With side navigation it stays in the main content column, flush left with the other sections. */
 @media (min-width:1024px){body:not(.has-rail) .lp-band--footer .wrap{max-width:none;margin-inline:0;padding-inline:var(--rvt-spacing-24)}}
+/* Footer in a layout, one block (2026-11-30): no divider between the resource links and the social row (Desktop) or on top of the bottom bar (Mobile).
+   Spacing without the line: links spacing/32 top, spacing/16 + the social row's spacing/16 = 32px to the icons, spacing/32 under the legal row, so top and bottom match.
+   The top border always shows, whatever is in the footer. With side navigation it runs left through the page gutter to meet the side menu's border;
+   the content stays flush left with the main content. */
+.lp-band--footer .rvt-footer__resources::after,.lp-band--footer .rvt-footer__bottom::before{content:none}
+@container rvt-footer (min-width:880px){
+  .lp-band--footer .rvt-footer__resources{padding-bottom:var(--rvt-spacing-16)}
+  .lp-band--footer .rvt-footer__bottom{padding-bottom:var(--rvt-spacing-32)}
+}
+@media (min-width:1024px){body.has-rail .lp-band--footer .rvt-footer::before{left:calc(var(--gutter-l) * -1)}}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
