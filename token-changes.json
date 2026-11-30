@@ -2359,6 +2359,20 @@
             "action": "add (new)"
           },
           {
+            "name": "component/hero/text-hover",
+            "css": "--rvt-component-hero-text-hover",
+            "light": "#faf6ef",
+            "dark": "#faf6ef",
+            "crimson": "#faf6ef",
+            "cssValue": {
+              "light": "--rvt-color-brand-extra-light",
+              "dark": "--rvt-color-brand-extra-light",
+              "crimson": "--rvt-color-brand-extra-light"
+            },
+            "replaces": null,
+            "action": "add (new)"
+          },
+          {
             "name": "component/input/border",
             "css": "--rvt-component-input-border",
             "light": "#1f2528",

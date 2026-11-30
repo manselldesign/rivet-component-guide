@@ -352,6 +352,7 @@
 	--rvt-component-button-form-text-hover: var(--rvt-color-base-ultra-dark);
 	--rvt-component-button-form-text-subtle: var(--rvt-color-base-body);
 	--rvt-component-hero-background: var(--rvt-color-brand-main);
+	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-base-main);
 	--rvt-component-avatar-foreground: var(--rvt-color-brand-main);
 	--rvt-component-calendar-tile-background: var(--rvt-color-brand-extra-light);
@@ -510,6 +511,7 @@
 	--rvt-component-button-form-text-hover: var(--rvt-color-brand-light);
 	--rvt-component-button-form-text-subtle: var(--rvt-color-brand-extra-light);
 	--rvt-component-hero-background: var(--rvt-color-base-dark);
+	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-brand-extra-light);
 	--rvt-component-avatar-foreground: var(--rvt-color-brand-main);
 	--rvt-component-calendar-tile-background: var(--rvt-color-brand-extra-light);
@@ -668,6 +670,7 @@
 	--rvt-component-button-form-text-hover: var(--rvt-color-brand-light);
 	--rvt-component-button-form-text-subtle: var(--rvt-color-brand-extra-light);
 	--rvt-component-hero-background: var(--rvt-color-brand-dark);
+	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-brand-extra-light);
 	--rvt-component-avatar-foreground: var(--rvt-color-brand-main);
 	--rvt-component-calendar-tile-background: var(--rvt-color-brand-extra-light);

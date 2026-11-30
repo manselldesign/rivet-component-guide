@@ -47,21 +47,23 @@ A statement hero opens a page with a bold headline and one to three large photos
 
 ## Developer spec checklist
 
-Shared rules: Background `background/default`. Desktop is 1600px wide, Mobile 375px. Primary button is `rvt-link` (Style Strong) with `background/brand`; secondary has a 1px `border/accent` border. The card is `rvt-card-hero` (`component/hero/background`, `shadow/sm`). It uses the same text and sticker sizes and spacing as the Compact card, with the hero colors. Photos are fixed-aspect image slots with `spacing/8` between them (8px). Type is fluid, the same as on every hero: any text with a smaller Mobile size scales with the hero's width in a straight line, from its Mobile size at 375px to its Desktop size at 1024px or wider. Sizes are always whole pixels and line heights snap to the 4px grid.
+Shared rules: background `background/default`, no rule. The left and right outer padding is the page's layout gutter (`spacing/80` Desktop, `spacing/24` Mobile): the hero's content lines up with the main content of the page, in the same centered 1280px content container as the page layouts (full-width pages, no side nav). Text, buttons and metadata are centered. Primary button is `rvt-link` (Style Strong, Size Extra-large); secondary is Style Normal with a `border/accent` border. The Strong button comes first: on the left on Desktop, on top on Mobile. Photos keep their shape at any width and crop to fit, with `spacing/8` between them (8px). The card is `_rvt-hero-statement-card`: `component/hero/background`, `shadow/sm`, the whole card is the link. Type is fluid, the same as on every hero: any text with a smaller Mobile size scales with the hero's width in a straight line, from its Mobile size at 375px to its Desktop size at 1024px or wider. Sizes are always whole pixels and line heights snap to the 4px grid.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Outer padding | `spacing/80` left and right (80px), `spacing/40` bottom (40px) | `spacing/40` top and bottom (32px); `spacing/24` left and right on each block (24px) |
-| Text block | `spacing/128` top (128px), `spacing/48` bottom (48px) | Starts at the top padding |
-| Metadata | `tag/md/caps` (14 / 20px), `text/brand`; `spacing/8` below (8px), the same on every hero | Same |
-| Headline | `display/xl/caps` (54 / 56px), `text/brand` | `display/xl/caps` (36 / 36px) |
-| Body | `body/md/regular` (20 / 28px), `text/default`; `spacing/24` above (24px) | `body/md/regular` (18 / 24px); `spacing/20` above (20px) |
-| Buttons | Side by side, `spacing/48` above (48px), `spacing/16` gap (16px) | Stacked and centered, each button hugs its label, `spacing/40` above (32px), `spacing/16` gap (16px) |
-| Photos, Single | One 1440 × 720px (2:1) | One 327 × 200px; `spacing/32` above (24px) |
-| Photos, Double | Two 716px squares | Two 160px squares side by side; `spacing/32` above (24px) |
-| Photos, Triple | Three 475px squares | Two 160px squares side by side, then one below; `spacing/32` above (24px) |
-| Card | 1200px wide, overlapping the photos, lined up with their right and bottom edges; `spacing/16` padding all sides (16px) | Full width below the photos, `spacing/8` above (8px); `spacing/16` padding all sides (16px) |
-| Card sticker | 48px, to the left of the text; `spacing/8` gap (8px) | 48px, above the text; `spacing/8` below (8px) |
-| Card tag | `tag/sm/regular` (12 / 16px), `color/base/ultra-light`; `spacing/4` below (4px) | Same |
-| Card title | `action/lg/strong` (16 / 24px), `color/base/ultra-light`, up to 3 lines; underlined on hover | Same |
-| Card arrow | 12px, to the right of the title; `spacing/16` gap (16px) | Same |
+| Outer padding | `spacing/40` bottom (40px); no top padding (the text block has its own) | `spacing/40` top and bottom (32px); `spacing/24` left and right on each block (24px) |
+| Text block | Centered, `spacing/128` top (128px), `spacing/48` bottom (48px) | Centered, starts at the top padding |
+| Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
+| Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`, full width. Fluid: 36px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (36 / 36, 45 / 48, 54 / 56px) | `display/xl/caps` (36 / 36px) at 375px |
+| Body | `body/md/regular` (20 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 1000px; `spacing/24` above (24px). Fluid: 18px at 375px of hero width to 20px at 1024px or wider, always a whole pixel (18 / 24, 19 / 28, 20 / 28px) | `body/md/regular` (18 / 24px) at 375px; `spacing/20` above (20px) |
+| Buttons | Side by side and centered, `spacing/48` above (48px), `spacing/16` gap (16px), wrapping when there isn't room; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked and centered, each button hugs its label, `spacing/40` above (32px), `spacing/16` gap (16px) |
+| Photos, Single | One photo, 2:1, full width | `spacing/32` above (24px); one photo, 8:5, full width |
+| Photos, Double | Two squares side by side, sharing the width | `spacing/32` above (24px); two squares side by side |
+| Photos, Triple | Three squares side by side, sharing the width | `spacing/32` above (24px); two squares side by side, then one below at the same size, on the left |
+| Card | 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges; `spacing/16` padding all sides (16px) | Full width below the photos, `spacing/8` above (8px); `spacing/16` padding all sides (16px) |
+| Card sticker | 48px megaphone sticker (Crimson, with container, the same in every theme), to the left of the text; `spacing/8` gap (8px); the text starts `spacing/4` lower (4px) | 48px megaphone, above the text; `spacing/8` below (8px) |
+| Card tag | `tag/sm/regular` (12 / 16px, Roboto Mono, `--rvt-font-tracking-lg`), `text/on-brand-fixed`, 2px inset on the left to line up optically; `spacing/4` below (4px) | Same |
+| Card title | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/on-brand-fixed`, up to 3 lines | Same |
+| Card arrow | `rvt-arrow-right-12` (12px), `icon/on-brand-fixed`, centered on the first line of the title; `spacing/16` gap (16px) | Same |
+| Card hover | Only when the pointer is on the title text: the title turns `component/hero/text-hover` with the browser's default underline. Instant, no transition. The whole card stays clickable | Same |
+| Card focus | 2px `border/accent-strong` ring, 2px outside the card | Same |
