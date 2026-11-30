@@ -2439,8 +2439,18 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-table tbody th,.rvt-table tbody td{padding:var(--rvt-spacing-24) var(--rvt-spacing-20);border-top:1px solid var(--rvt-border-default);background:var(--rvt-background-default)}
 .rvt-table tbody th{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong)}
 .rvt-table tbody td{font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+/* Scroll shadow (2026-11-30): when a table scrolls sideways and there's more to the right, a subtle shadow sits on the right edge
+   so readers know to swipe. It fades out at the end of the scroll and never shows when the table fits.
+   The wrapper is a flex row so the shadow (its ::after) can stay pinned to the right edge with position: sticky; it takes no width.
+   Shadow color is the theme's --rvt-shadow-color-md token, so it adapts to Light, Dark and Crimson. */
+.table-wrap,.rvt-table-wrap{display:flex}
+.table-wrap>table,.rvt-table-wrap>table{flex:1 0 auto}
+.table-wrap::after,.rvt-table-wrap::after{content:"";position:sticky;right:0;z-index:3;flex:none;width:var(--rvt-spacing-16);margin-left:calc(var(--rvt-spacing-16) * -1);
+  background:linear-gradient(to left,var(--rvt-shadow-color-md),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease}
+.table-wrap.has-more::after,.rvt-table-wrap.has-more::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.table-wrap::after,.rvt-table-wrap::after{transition:none}}
 
-/* Bands: a section whose background runs edge to edge. The quote and footer bands are Crimson on a Light page, as in the layout;
+/* Bands: a section whose background runs edge to edge. The quote band is Crimson on a Light page, as in the layout; the footer follows the page (Light footer);
    on Dark and Crimson pages they follow the page. */
 .lp-band{background:var(--rvt-background-default)}
 @media (max-width:767px){
@@ -4393,7 +4403,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
       </div>`)}
       ${lpNarrow(lpWith(CONTACTS, 'default', LP_CAREER.contact, () => cardContactEl('horizontal-default')))}
-      <div class="lp-band lp-band--footer" data-band><div class="wrap">${footerEl()}</div></div>
+      <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`
   };
   /* Responsive: no Breakpoint choice. On wide screens the 1440px Desktop page is scaled to fit; under 768px the frame is the stage's real width, so the page shows its Mobile layout. */
@@ -5000,7 +5010,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
     }
     app.innerHTML = layoutPages[frameSlug]();
-    /* The quote and footer bands are Crimson on a Light page (as in the layout); on Dark and Crimson pages they follow the page. */
+    /* The quote band is Crimson on a Light page (as in the layout); on Dark and Crimson pages it follows the page. The footer always follows the page (Light footer on a Light page). */
     const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); };
     frameTheme(frameQuery.get('theme') || DEFAULT_THEME);
     demos['card-contact'].wire(app);
@@ -5012,6 +5022,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
   loadManifest().then(() => { buildRail(); route(); window.addEventListener('hashchange', route); })
     .catch(() => { app.innerHTML = '<div class="wrap load">The component list could not be loaded. Try reloading the page.</div>'; });
+})();
+
+/* Table scroll shadow: marks a table wrapper "has-more" while there's more to scroll to the right. */
+(function(){
+  const SEL='.table-wrap,.rvt-table-wrap';
+  const check=w=>w.classList.toggle('has-more',w.scrollWidth-w.clientWidth-w.scrollLeft>1);
+  const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target.closest(SEL);if(w)check(w);}));
+  const seen=new WeakSet();
+  const scan=()=>document.querySelectorAll(SEL).forEach(w=>{if(!seen.has(w)){seen.add(w);ro.observe(w);if(w.firstElementChild)ro.observe(w.firstElementChild);}check(w);});
+  document.addEventListener('scroll',e=>{const w=e.target;if(w.matches&&w.matches(SEL))check(w);},{capture:true,passive:true});
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  scan();
 })();
 </script>
 

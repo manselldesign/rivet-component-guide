@@ -35,6 +35,7 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 - **Mobile:** On phones the table fills the screen width. It only scrolls sideways when the columns can't fit, so keep tables to the columns readers need
   - When it does scroll, the first column stays in place so readers can always see which row they're on. That's another reason to put the item's name in the first column
   - The header color always fills every header cell, including the first one, while the table scrolls
+  - A subtle shadow on the right edge shows there's more to see. It fades away once readers reach the last column, and never shows when the table fits
 
 ## Writing tips
 - Write short column headers that name the detail, like "Start date", not "When does it start?"
@@ -79,6 +80,7 @@ Mobile scrolling and the sticky first column:
 | Header fill | `component/table-header/background` fills every header cell edge to edge, including the sticky one, at every scroll position. Use separate cell borders (`border-collapse: separate; border-spacing: 0`) with row lines on the cells, not collapsed borders, so the sticky column has no gaps or flicker |
 | Layering | Sticky body cells above scrolling cells; sticky header cell above both |
 | Scroll only when needed | `overflow-x: auto` on the table's wrapper, which also needs to be keyboard-focusable and named for screen readers |
+| Scroll shadow | A 16px (`spacing/16`) fade on the wrapper's right edge, from `shadow-color/md` to transparent, pinned there while scrolling (`position: sticky; right: 0`) and above the sticky cells. Shows only while there's more to the right; fades out (0.2s) at the end of the scroll and never shows when the table fits. No fade animation for readers who turn off motion |
 
 App type parts (same on every size and device unless noted). Default text follows the main table above:
 
