@@ -1359,6 +1359,92 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
     font-size:var(--hp-role);line-height:round(nearest,calc(var(--hp-role) * 1.4),4px)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-profile__button,.rvt-hero-profile__button svg,.rvt-hero-profile__download,.rvt-hero-profile__value a,.rvt-hero-profile__social-link,.rvt-hero-profile__social-link svg{transition:none}}
+/* ---------- rvt-hero-split (Hero – Split page example, Developer spec checklist) ----------
+   Background background/default, no rule. Text on the left, photo on the right; spacing/48 between the two columns. The 80px side padding is the page's layout gutter,
+   so the example has none of its own (flush left with the main content, photo flush right).
+   Columns share the row 672 : 720 (the text column and the photo column with its spacing/64 left padding), so at 1440px the text is 672px and the photo 656px.
+   Photo: 4:5, auto crop (object-fit: cover at --rvt-image-focus), spacing/40 above and below, spacing/64 to its left. It sets the hero's height.
+   With list hub: the text sits at the bottom of its column (spacing/96 top), the list hub under it (spacing/64 above, spacing/32 below); the photo sits at the bottom.
+   Without list hub: the text is centered in its column, spacing/48 top and bottom; the photo is centered.
+   Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width. Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default, spacing/24 above, fluid.
+   Buttons side by side, spacing/48 above, spacing/16 apart; they wrap when the column is narrow. */
+.rvt-hero-split-wrap{container-type:inline-size}
+.rvt-hero-split{display:grid;grid-template-columns:minmax(0,672fr) minmax(0,720fr);grid-template-rows:1fr auto;grid-template-areas:"text media" "list media";
+  column-gap:var(--rvt-spacing-48);background:var(--rvt-background-default)}
+.rvt-hero-split--none{grid-template-rows:1fr;grid-template-areas:"text media"}
+.rvt-hero-split__text{grid-area:text;align-self:end;min-width:0;padding-top:var(--rvt-spacing-96);overflow-wrap:break-word}
+.rvt-hero-split--none .rvt-hero-split__text{align-self:center;padding:var(--rvt-spacing-48) 0}
+.rvt-hero-split__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-split__title{margin:0;color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+.rvt-hero-split__body{max-width:920px;margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-48)}
+/* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
+   hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
+.rvt-hero-split__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow .15s ease-out,color .15s ease-out,background-color .15s ease-out}
+.rvt-hero-split__button svg{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-accent);transition:fill .15s ease-out}
+.rvt-hero-split__button:hover{box-shadow:inset 0 0 0 1px var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-hero-split__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-split__button--strong,.rvt-hero-split__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-on-brand-alt)}
+.rvt-hero-split__button--strong svg,.rvt-hero-split__button--strong:hover svg{fill:var(--rvt-icon-on-brand-alt)}
+.rvt-hero-split__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-split__button:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-hero-split__media{grid-area:media;display:flex;align-items:flex-end;min-width:0;padding:var(--rvt-spacing-40) 0 var(--rvt-spacing-40) var(--rvt-spacing-64)}
+.rvt-hero-split--none .rvt-hero-split__media{align-items:center}
+.rvt-hero-split__photo{flex:1 1 auto;min-width:0;margin:0}
+.rvt-hero-split__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
+/* rvt-list-hub, Single, Compact, title only, under the text: spacing/64 above, spacing/32 below. Section title tag/sm/caps text/brand, spacing/8 below.
+   Items: 1px border/default rule above every item (one line, never doubled), no rule below the last item; spacing/12 top and bottom, the last item spacing/12 top only.
+   rvt-arrow-right-12 (icon/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
+   Hover: title text/accent + underline, arrow icon/accent (150ms). Focus: 2px border/accent-strong, 2px outside. */
+.rvt-hero-split__list{grid-area:list;min-width:0;padding:var(--rvt-spacing-64) 0 var(--rvt-spacing-32)}
+.rvt-hero-split__list-title{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-split__links{margin:0;padding:0;list-style:none}
+.rvt-hero-split__links li{border-top:1px solid var(--rvt-border-default)}
+.rvt-hero-split__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-12) 0;color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  text-underline-offset:3px;transition:color .15s ease-out}
+.rvt-hero-split__links li:last-child .rvt-hero-split__link{padding-bottom:0}
+.rvt-hero-split__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:24px}
+.rvt-hero-split__arrow svg{display:block;width:12px;height:12px;fill:var(--rvt-icon-strong);transition:fill .15s ease-out}
+.rvt-hero-split__link-text{flex:1 1 auto;min-width:0}
+.rvt-hero-split__link:hover{color:var(--rvt-text-accent)}
+.rvt-hero-split__link:hover .rvt-hero-split__link-text{text-decoration:underline}
+.rvt-hero-split__link:hover svg{fill:var(--rvt-icon-accent)}
+.rvt-hero-split__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+@container (max-width:767px){
+  /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
+     spacing/40 top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/40 above), photo (spacing/32 above), then the list hub
+     (spacing/8 + spacing/32 above, 32px). Photo 4:5, the same as Desktop. */
+  .rvt-hero-split{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-spacing-64:48px;--rvt-spacing-96:72px;
+    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "media" "list";padding:var(--rvt-spacing-40) 0}
+  .rvt-hero-split--none{grid-template-areas:"text" "media"}
+  .rvt-hero-split__text,.rvt-hero-split--none .rvt-hero-split__text{align-self:start;padding:0}
+  .rvt-hero-split__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
+  .rvt-hero-split__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
+  .rvt-hero-split__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-40)}
+  .rvt-hero-split__media{padding:var(--rvt-spacing-32) 0 0}
+  .rvt-hero-split__list{padding:calc(var(--rvt-spacing-8) + var(--rvt-spacing-32)) 0 0}
+}
+/* Headline, fluid: 36px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
+   Line height is 1.04 times the size, snapped to the 4px grid (36/36 ... 54/56), the same as Hero – Feature. It follows the hero's own width, not the screen.
+   Browsers without round() keep the two fixed sizes. */
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-hero-split__title{--hs-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0277350),54px),1px);
+    font-size:var(--hs-title);line-height:round(nearest,calc(var(--hs-title) * 1.04),4px)}
+  /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28), the same as every hero. */
+  .rvt-hero-split__body{--hs-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
+    font-size:var(--hs-body);line-height:round(nearest,calc(var(--hs-body) * 1.5),4px)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-hero-split__button,.rvt-hero-split__button svg,.rvt-hero-split__link,.rvt-hero-split__arrow svg{transition:none}}
 /* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------
    Trail: one row that wraps, spacing/4 between items and between wrapped lines. Every item is 20px tall.
    Separator: 12px rvt-chevron-right-12 in icon/brand, spacing/4 after every item except the current page; it never changes on hover.
@@ -3220,6 +3306,34 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
       </div>
     </div></div>`;
   };
+  /* rvt-hero-split example: a Student Financial Assistance page hero with every optional part on (metadata, body, both buttons) and, for the
+     With list hub type, an "On this page" list hub. On a real page the headline is the page's h1; here it is an h3 so the dochub page keeps its own heading order. */
+  const HERO_SPLIT = {
+    meta: 'Student Financial Assistance',
+    title: 'Pay for college at IU',
+    body: 'Explore scholarships, grants, loans and work-study, and learn how to apply for aid for the 2027–28 school year.',
+    actions: ['Apply for aid', 'Estimate your costs'],
+    listTitle: 'On this page',
+    links: ['Scholarships', 'Grants', 'Loans', 'Work-study', 'Aid deadlines']
+  };
+  const heroSplitEl = type => {
+    const h = HERO_SPLIT, list = type !== 'none';
+    return `<div class="rvt-hero-split-wrap"><div class="rvt-hero-split${list ? '' : ' rvt-hero-split--none'}">
+      <div class="rvt-hero-split__text">
+        <p class="rvt-hero-split__meta">${esc(h.meta)}</p>
+        <h3 class="rvt-hero-split__title">${esc(h.title)}</h3>
+        <p class="rvt-hero-split__body">${esc(h.body)}</p>
+        <div class="rvt-hero-split__actions">${h.actions.map((t, i) => `<a class="rvt-hero-split__button${i === 0 ? ' rvt-hero-split__button--strong' : ''}" href="#hero-split">${esc(t)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>
+      </div>
+      <div class="rvt-hero-split__media">
+        <figure class="rvt-hero-split__photo"><img src="img/billboard-example.jpg" width="900" height="900" alt="An Indiana football player in a crimson number 80 jersey points ahead during a game."></figure>
+      </div>
+      ${list ? `<nav class="rvt-hero-split__list" aria-labelledby="hs-list-title">
+        <p class="rvt-hero-split__list-title" id="hs-list-title">${esc(h.listTitle)}</p>
+        <ul class="rvt-hero-split__links">${h.links.map(t => `<li><a class="rvt-hero-split__link" href="#hero-split"><span class="rvt-hero-split__arrow" aria-hidden="true">${icon12('arrowRight')}</span><span class="rvt-hero-split__link-text">${esc(t)}</span></a></li>`).join('')}</ul>
+      </nav>` : ''}
+    </div></div>`;
+  };
   /* rvt-hero-profile example: one admissions counselor. Layout Default or Contact (adds the details grid).
      On a real page the name is the page's h1; here it is an h3 so the dochub page keeps its own heading order. */
   const HERO_PROFILE = {
@@ -3711,6 +3825,18 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
         dl.addEventListener('keydown', e => { if (e.key === 'Escape') dl.classList.add('is-tooltip-dismissed'); });
         dl.addEventListener('mouseleave', reset); dl.addEventListener('blur', reset);
       }
+    },
+    /* rvt-hero-split: Type is the dropdown (With list hub, Without list hub). Under 768px of room the hero switches to Mobile (container query). */
+    'hero-split': {
+      maxWidth: 1440, // the preferred max container width (both Figma Breakpoint=Desktop frames are 1600px including their 80px gutters)
+      variantLabel: 'Select type', // the dropdown picks the Type
+      variants: [
+        {id: 'list', label: 'With list hub'},
+        {id: 'none', label: 'Without list hub'}
+      ],
+      html: type => heroSplitEl(type === 'none' ? 'none' : 'list'),
+      /* Sample links stay on the page. */
+      wire: stage => stage.querySelectorAll('.rvt-hero-split a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     'empty-state': {
       maxWidth: 1024, // Figma rvt-empty-state, Breakpoint=Desktop frame width (Files Added=False and True are both 1024px)
