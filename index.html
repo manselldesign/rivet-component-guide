@@ -2274,7 +2274,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 /* ---------- rvt-footer (Footer page example, Developer spec checklist) ----------
    The footer's Color (Light, Crimson, Dark) is the theme: it follows the page theme through its tokens, so the theme tabs pick it.
    Background background/default (white on Light, color/base/main on Dark, color/brand/main on Crimson). Every color is a theme token.
-   Borders: 1px border/default on top of the footer and above the social row (Mobile: on top of the bottom bar). Same rule as the heroes: they start
+   Border: 1px border/default on top of the footer only (2026-11-30: the divider above the social row / Mobile bottom bar was removed). Same rule as the heroes: they start
    flush with the content on the left and run past the page padding to the right edge of the page (only the right end scales infinitely). They are
    drawn inside the footer's own space (1px lines stretched 100vw to the right and clipped at the page edge), so they never add height.
    No side padding of its own. On a full width page (no side menu) the footer follows the header: content spacing/24 from the left and right edges on Desktop, flush left
@@ -2316,7 +2316,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer__link:hover{color:var(--rvt-text-accent);text-decoration-line:underline;text-decoration-skip-ink:none}
 .rvt-footer__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 .rvt-footer__bottom{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-20);margin-top:var(--rvt-spacing-24);padding:var(--rvt-spacing-16) var(--rvt-footer-inline);position:relative}
-.rvt-footer__bottom::before{content:"";top:0}
+.rvt-footer__bottom::before{content:none} /* no divider on top of the Mobile bottom bar (2026-11-30) */
 .rvt-footer__links{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);width:100%}
 .rvt-footer__social{display:flex;justify-content:center;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-8) 0}
 .rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
@@ -2329,13 +2329,13 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer__trident{display:block;flex:none;width:22px;height:28px;fill:var(--rvt-icon-brand)}
 @container rvt-footer (min-width:880px){
   .rvt-footer__resources{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-64);padding:var(--rvt-spacing-32) var(--rvt-footer-inline);position:relative}
-  .rvt-footer__resources::after{content:"";bottom:0}
+  .rvt-footer__resources{padding-bottom:var(--rvt-spacing-16)} /* no divider above the social row (2026-11-30): spacing/16 + the social row's spacing/16 = 32px */
   .rvt-footer__contact{flex:0 1 348px;min-width:min-content;align-self:stretch;gap:var(--rvt-spacing-16)}
   .rvt-footer__details{padding-top:0}
   .rvt-footer__group{flex:1 1 0;min-width:min-content;gap:var(--rvt-spacing-20)}
   .rvt-footer__list{gap:var(--rvt-spacing-8)}
   .rvt-footer__bottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 var(--rvt-spacing-24);
-    margin-top:0;padding:0 var(--rvt-footer-inline) var(--rvt-spacing-16)}
+    margin-top:0;padding:0 var(--rvt-footer-inline) var(--rvt-spacing-32)}
   .rvt-footer__bottom::before{content:none}
   .rvt-footer__links{display:contents}
   .rvt-footer__social{grid-column:1 / -1;grid-row:1;justify-content:flex-start;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-16) 0}
@@ -2420,6 +2420,18 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group{margin-top:var(--rvt-spacing-32)}
 .rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
+/* rvt-list, Unordered, in a text block (2026-11-30): spacing/16 above; Size Large on Desktop (body/base/regular, 6px square icon/brand bullet at spacing/24,
+   spacing/12 to the text), Size Medium on Mobile (body/sm/regular, spacing/8 to the text). spacing/8 between items. */
+.rvt-text-block>.rvt-list{margin-top:var(--rvt-spacing-16);padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--rvt-spacing-8)}
+.rvt-text-block>.rvt-list+.rvt-list{margin-top:var(--rvt-spacing-16)}
+.rvt-list>li{position:relative;margin:0;padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-12));color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list>li::before{content:"";position:absolute;left:var(--rvt-spacing-24);top:calc(var(--rvt-type-line-height-28, 28px) / 2 - 3px);width:6px;height:6px;background:var(--rvt-icon-brand)}
+@media (max-width:767px){
+  .rvt-text-block>.rvt-list+.rvt-list{margin-top:var(--rvt-spacing-12)}
+  .rvt-list>li{padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8));font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+  .rvt-list>li::before{top:9px}
+}
 
 /* rvt-list-hub, Single list hub with links: eyebrow tag/sm/caps text/brand (spacing/16 below); one 1px border/default line above every
    item and under the last. Default: item spacing/20 top and bottom, spacing/16 sides; 16px arrow in a 24px-tall box, spacing/8 to the
@@ -2527,11 +2539,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
    Spacing without the line: links spacing/32 top, spacing/16 + the social row's spacing/16 = 32px to the icons, spacing/32 under the legal row, so top and bottom match.
    The top border always shows, whatever is in the footer. With side navigation it runs left through the page gutter to meet the side menu's border;
    the content stays flush left with the main content. */
-.lp-band--footer .rvt-footer__resources::after,.lp-band--footer .rvt-footer__bottom::before{content:none}
-@container rvt-footer (min-width:880px){
-  .lp-band--footer .rvt-footer__resources{padding-bottom:var(--rvt-spacing-16)}
-  .lp-band--footer .rvt-footer__bottom{padding-bottom:var(--rvt-spacing-32)}
-}
+/* The divider and spacing change now lives in the footer component itself (matches the Figma library, 2026-11-30). */
 @media (min-width:1024px){body.has-rail .lp-band--footer .rvt-footer::before{left:calc(var(--gutter-l) * -1)}}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
@@ -4405,7 +4413,15 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${img}" alt="${esc(alt)}"`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
     .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`);
-  const lpCard = data => lpWith(CARDS, 'plain', data, () => cardEl('vertical', 'plain', 'default', 'raised'));
+  /* Related content cards in a layout: only the section eyebrow and the title (no Featured badge, description, list, meta or tags), as in the Figma layout. */
+  const lpCard = data => lpWith(CARDS, 'plain', data, () => cardEl('vertical', 'plain', 'default', 'raised'))
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<p class="rvt-card__desc">[\s\S]*?<\/p>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
+  /* Accordion in a layout: the Accordion example's markup with the layout's own questions. */
+  const lpAccordion = items => { const old = ACCORDION_ITEMS.slice(); ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...items);
+    try { return demos.accordion.html(); } finally { ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...old); } };
   const lpCrumbs = (trail, current) => {
     const sep = `<svg class="rvt-breadcrumbs__sep" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
     return `<nav class="rvt-breadcrumbs" aria-label="Breadcrumbs"><ol class="rvt-breadcrumbs__list">
@@ -4426,8 +4442,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         'img/layout-career-signing.jpg', 'A graduate in a cap and gown signs a table covered in signatures.']
     ],
     cards: [
-      {eyebrow: 'Career prep', title: 'Write a resume that gets read', desc: 'Start from a template, then get feedback from a career coach before you apply.', list: [], meta: '', tags: []},
-      {eyebrow: 'Academics', title: 'Add a minor or certificate that employers look for', desc: 'Pair your major with skills like data analysis, design or a second language.', list: [], meta: '', tags: []}
+      {eyebrow: 'Career prep', title: 'Write a resume that gets read', desc: '', list: [], meta: '', tags: []},
+      {eyebrow: 'Academics', title: 'Add a minor or certificate that employers look for', desc: '', list: [], meta: '', tags: []}
+    ],
+    faq: [
+      {title: 'Do I have to pay for career coaching?', open: true, body: '<p>No. Career coaching is free for all IU Bloomington students and for alumni up to a year after graduation.</p>'},
+      {title: 'When should I first meet with a career coach?', body: '<p>In your first year. You don’t need a plan yet; your coach can help you explore majors and careers.</p>'},
+      {title: 'Can I get credit for an internship?', body: '<p>Many schools offer internship credit. Ask your academic advisor before your internship starts.</p>'},
+      {title: 'Where do I find job and internship listings?', body: '<p>Sign in to the IU career portal to search jobs, internships and on-campus interviews.</p>'}
     ],
     contact: {tag: 'Bloomington campus', title: 'Career Development Center', address: ['625 N. Eagleson Ave.', 'Bloomington, IN 47405'],
       email: 'iucareers@iu.edu', phone: '(812) 555-0142', web: 'cdc.indiana.edu',
@@ -4437,7 +4459,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   };
   const layoutPages = {
     /* Details Page, in the order of the layout: hero, breadcrumbs, image, text, stats, text, images, text, quote (full width), news cards,
-       heading and table, quick links, heading and cards, contact card, footer. Sample content: career preparation at IU Bloomington. */
+       heading and table, quick links, heading and accordion, heading and cards, contact card, footer. The second text block has an unordered list. Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
       <div class="wrap lp-crumbs">${lpCrumbs(['Academics'], 'Career prep')}</div>
@@ -4463,7 +4485,13 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Start at your career center</h2>
         <p>Every IU Bloomington school has a career center, and every student has a career coach. Meet with yours in your first year. You don’t need a plan yet.</p>
-        <p>Your coach can help you choose a major, find an internship, practice for an interview and compare job offers. Appointments are free for students and for alumni up to a year after graduation.</p>
+        <p>Appointments are free for students and for alumni up to a year after graduation. Your coach can help you:</p>
+        <ul class="rvt-list">
+          <li>Choose a major that fits your goals</li>
+          <li>Find an internship or part-time job</li>
+          <li>Practice for an interview</li>
+          <li>Compare job offers</li>
+        </ul>
       </div>`)}
       ${lpSection(lpImageHub('landscape', [
         {src: 'img/layout-career-commencement.jpg', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
@@ -4495,6 +4523,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         {title: 'Find your school’s career center', desc: 'Every school has one. See where yours is.'},
         {title: 'Sign up for the career newsletter', desc: 'Get new jobs and events by email each week.'}
       ], {eyebrow: 'Quick links'}))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Common questions</h2>
+        ${lpAccordion(LP_CAREER.faq)}
+      </div>`)}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Related content</h2>
         <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
@@ -5111,6 +5143,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); };
     frameTheme(frameQuery.get('theme') || DEFAULT_THEME);
     demos['card-contact'].wire(app);
+    demos.accordion.wire(app);
     /* Sample links stay on the page. */
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
     window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.rvtTheme) frameTheme(e.data.rvtTheme); });
