@@ -23,7 +23,8 @@
 - **Paragraph:** Body text
 - **List:** Bulleted or numbered points. One row can hold more than one list
 - **CTA group:** One or two buttons for the next step
-- **Component rows:** Image hub, quote, note, list hub, table, accordion and stats
+- **Component rows:** Image hub, quote, note, list hub, table, accordion, stats and cards
+- **Cards:** Three compact cards side by side. Add a second row for up to 6. Use no more than 6 cards on a Details page; more belongs in a card grid layout
 
 ## On a page
 
@@ -49,6 +50,7 @@ Shared rules: no background, border or shadow on the block or its rows. Rows are
 | Paragraph after a paragraph | `spacing/24` above (24px) | `spacing/24` above (24px) |
 | List | `spacing/16` above (16px); `spacing/16` between lists (16px); list Size Large | `spacing/16` above (16px); `spacing/12` between lists (12px); list Size Medium |
 | CTA group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` apart (16px); button Link, Subtle, Extra-large | Same |
-| Component row: image hub, quote, note, list hub, table, accordion, stats | `spacing/32` above (32px) | `spacing/32` above (24px) |
+| Component row: image hub, quote, note, list hub, table, accordion, stats, cards | `spacing/32` above (32px) | `spacing/32` above (24px) |
+| Cards | Card Compact, Plain, Raised (eyebrow, title, description). Grid of 3 columns, `spacing/40` apart (40px), cards stretch to the tallest in the row. No more than 6 per page | One column, `spacing/16` apart (16px) |
 | Nested types | Image hub Single; quote Default, Compact; alert Default; list hub Compact, Single; table Crimson, Default, not striped; stat Grid | Same, Mobile breakpoint |
 | Section on a page | `spacing/64` above (64px). None when the section opens with a section heading | `spacing/64` above (48px). Same rule |

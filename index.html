@@ -2481,7 +2481,13 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-text-block>p{margin-top:var(--rvt-spacing-20);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
 .rvt-text-block>p+p{margin-top:var(--rvt-spacing-24)}
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
-.rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group{margin-top:var(--rvt-spacing-32)}
+.rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-32)}
+/* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up) spacing/40 apart, stacked below that spacing/16 apart.
+   Cards in a row share the tallest card's height. Use no more than 6 cards on a Details page (two rows); more than that belongs in a card grid layout. */
+.rvt-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
+.rvt-card-grid>li{display:flex;margin:0;padding:0}
+.rvt-card-grid>li>.rvt-card{flex:1 1 auto;min-width:0}
+@media (min-width:1024px){.rvt-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-40)}}
 .rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
 /* rvt-list (Figma rvt-list). Every list is a column with spacing/8 between items. Size sets the type and the marker:
    Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/64.
@@ -2837,10 +2843,10 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Hero bottom rule beside a side menu (2026-12-01; layouts with side navigation and the dochub's own examples): runs left through the page gutter to meet the menu's border, like the footer's top border, and never crosses the menu. */
 @media (min-width:1024px){body.has-rail .rvt-hero-callout__inner::after,body.has-rail .rvt-hero-profile--default .rvt-hero-profile__inner::after{left:calc(var(--gutter-l) * -1)}}
 /* Image hub in a layout (2026-12-01): lines up with the content on the left and runs into the right margin, so photos sit a little wider than the text.
-   Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/20 (1096px on a 1440 page),
-   so it never touches the window edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
+   Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
+   so it stops 24px from the window edge, the same as the logo and side menu sit from the left edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
 @media (min-width:768px){.lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-40) * -1)}}
-@media (min-width:1024px){body.has-rail .lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-20) * -1)}}
+@media (min-width:1024px){body.has-rail .lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-16) * -1)}}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
@@ -5071,6 +5077,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     .replace(/\s*<p class="rvt-card__desc">[\s\S]*?<\/p>/, '')
     .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
     .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
+  /* Compact cards in a layout text block: plain, raised, with the eyebrow, title and description only (no Featured badge, list, meta or tags). */
+  const lpCardCompact = data => lpWith(CARDS, 'plain', data, () => cardEl('vertical', 'plain', 'compact', 'raised'))
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
+  const lpCardGrid = cards => `<ul class="rvt-card-grid">${cards.map(c => `<li>${lpCardCompact(c)}</li>`).join('')}</ul>`;
   /* Accordion in a layout: the Accordion example's markup with the layout's own questions. */
   const lpAccordion = items => { const old = ACCORDION_ITEMS.slice(); ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...items);
     try { return demos.accordion.html(); } finally { ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...old); } };
@@ -5104,7 +5116,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   const layoutPages = {
     /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, images, text, quote (full width), news cards,
        heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
-       Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. Sample content: career preparation at IU Bloomington. */
+       Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. The last text block (Build your plan) ends with 3 compact plain cards in a card grid; a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
       ${lpSection(lpImageHub('single', [{src: 'img/layout-details-nursing-study.webp', alt: 'Four IU nursing students in crimson scrubs study together at a table by a large window.'}], 'Photo: Indiana University'))}
@@ -5168,8 +5180,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       </div>`)}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Build your plan, year by year</h2>
-        <p>You don’t have to do everything at once. In your first year, meet your career coach and explore majors. As a sophomore and junior, look for an internship or part-time job in your field.</p>
-        <p>By senior year, focus on applications, interviews and offers. Your career center can help at every step, and for a year after you graduate.</p>
+        <p>You don’t have to do everything at once. Focus on a few things each year. Your career center can help at every step, and for a year after you graduate.</p>
+        ${lpCardGrid([
+          {eyebrow: 'First year', title: 'Meet your coach and explore majors', desc: 'Book your first appointment in the fall. You don’t need a plan yet.', list: [], meta: '', tags: []},
+          {eyebrow: 'Sophomore and junior years', title: 'Get hands-on experience in your field', desc: 'Look for an internship, part-time job or practicum.', list: [], meta: '', tags: []},
+          {eyebrow: 'Senior year', title: 'Apply, interview and compare offers', desc: 'Practice interviews and get help weighing job offers.', list: [], meta: '', tags: []}
+        ])}
       </div>`)}
       ${lpNarrow(lpListHub([
         {title: 'Book a career coaching appointment'},

@@ -40,6 +40,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | Card-news, two side by side | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Heading and table | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Heading and accordion | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Text block with cards, three across | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | List hub, quick links | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Heading and cards, two side by side (related content) | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Card-contact | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
@@ -53,6 +54,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 - Start with the hero (its breadcrumbs are built in), end with the footer
 - Quick links are part of the end of the page. Always place them right above related content, the contact card or the footer, whichever comes first. This applies to every layout
 - Keep quick links simple: links only, with no description under them
+- Use no more than 6 cards on a Details page (two rows of 3). If you need more, use a card grid layout instead
 - When a section starts with its own heading, don't add extra space above it
 
 ## Accessibility checklist
@@ -87,8 +89,9 @@ Check these before the page goes live. Each one names who owns it.
 | Space above each section | `spacing/64` (64px). Applies to the quote and footer too, outside their background | `spacing/64` (48px) |
 | Section that opens with a section heading | No space added. The heading's own `spacing/96` above is the gap (96px) | Same (72px) |
 | Text width | Text blocks, cards, tables, list hubs and the contact card are capped at 920px | Full content width |
-| Content width | Stat groups use the full content width. Image hubs line up with the content on the left and run 40px into the right margin (20px beside the side menu), so photos sit a little wider than the text | Image hubs use the full content width |
+| Content width | Stat groups use the full content width. Image hubs line up with the content on the left and run 40px into the right margin, so photos sit a little wider than the text. Beside the side menu they run 16px into it and stop 24px from the window edge, the same distance the logo and side menu sit from the left edge | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
 | Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: in the main content column, flush left with the other sections. Without side navigation: follows the header, content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
 | Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |
 | Side by side | Two cards in a row, `spacing/40` apart (40px) | Stacked, `spacing/24` apart (24px) |
+| Cards in a text block | Compact, Plain, Raised cards, three across, `spacing/40` apart (40px), each row as tall as its tallest card. `spacing/32` above (32px). No more than 6 cards on the page | Stacked, `spacing/16` apart (16px). `spacing/32` above (24px) |
