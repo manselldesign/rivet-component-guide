@@ -65,5 +65,5 @@ Shared rules: background `background/default`, no rule. The left and right outer
 | Card tag | `tag/sm/regular` (12 / 16px, Roboto Mono, `--rvt-font-tracking-lg`), `text/on-brand-fixed`, 2px inset on the left to line up optically; `spacing/4` below (4px) | Same |
 | Card title | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/on-brand-fixed`, up to 3 lines | Same |
 | Card arrow | `rvt-arrow-right-12` (12px), `icon/on-brand-fixed`, centered on the first line of the title; `spacing/16` gap (16px) | Same |
-| Card hover | Only when the pointer is on the title text: the title turns `component/hero/text-hover` with the browser's default underline. Instant, no transition. The whole card stays clickable | Same |
+| Card hover | When the pointer is anywhere on the card: the title turns `component/hero/text-hover` with the browser's default underline. Instant, no transition. The whole card stays clickable | Same |
 | Card focus | 2px `border/accent-strong` ring, 2px outside the card | Same |

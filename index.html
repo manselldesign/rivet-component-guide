@@ -1552,7 +1552,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 /* Card: component/hero/background (re-themes: brand/main Light, base/dark Dark, brand/dark Crimson), shadow/sm, spacing/16 padding.
    48px megaphone sticker (Crimson, with container; the same in every theme) beside the text, spacing/8 apart; the text column starts spacing/4 down.
    Tag tag/sm/regular text/on-brand-fixed, 2px optical inset, spacing/4 below. Title action/lg/strong text/on-brand-fixed, up to 3 lines; 12px arrow icon/on-brand-fixed, spacing/16 to its right.
-   The whole card is the link. Hover only when the pointer is on the title text: the title turns component/hero/text-hover and takes the browser's default underline, instantly.
+   The whole card is the link. Hover anywhere on the card: the title turns component/hero/text-hover and takes the browser's default underline, instantly.
    Focus: 2px border/accent-strong ring, 2px outside the card. */
 .rvt-hero-statement__card{position:absolute;right:0;bottom:0;z-index:1;box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);
   width:700px;max-width:100%;padding:var(--rvt-spacing-16);background:var(--rvt-component-hero-background);box-shadow:var(--rvt-shadow-sm)}
@@ -1570,7 +1570,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-hero-statement__card-link{color:inherit;text-decoration:none;outline:none}
 .rvt-hero-statement__card-link::after{content:"";position:absolute;inset:0}
 .rvt-hero-statement__card-link-text{position:relative;z-index:2}
-.rvt-hero-statement__card-link-text:hover{color:var(--rvt-component-hero-text-hover);text-decoration:underline}
+.rvt-hero-statement__card:hover .rvt-hero-statement__card-link-text{color:var(--rvt-component-hero-text-hover);text-decoration:underline}
 .rvt-hero-statement__card-arrow{flex:none;display:flex;align-items:center;justify-content:center;height:24px}
 .rvt-hero-statement__card-arrow svg{display:block;width:12px;height:12px;fill:var(--rvt-icon-on-brand-fixed)}
 @container (max-width:767px){
@@ -1689,7 +1689,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
      title action/xl/strong with the 16px arrow; description and list body/sm/regular, spacing/16 above; footer spacing/24 above.
    Compact: spacing/16 padding; Image spacing/24 below; Sticker 48px spacing/8 below / to text; title action/lg/strong with the 12px arrow;
      description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
-   The whole card is the link (the title link's ::after covers the card). Hover on the title text only: title text/accent + the browser's default underline,
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays.
    Focus: 2px border/accent-strong ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 64px spacing/16 below
    (Compact unchanged), and Horizontal cards stack like Vertical ones. Sticker colors are the Rivet sticker colors, the same in every theme. */
@@ -1725,14 +1725,14 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-card__title{flex:1 1 auto;min-width:0;margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-action-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card__link{color:inherit;text-decoration:none}
-/* The title text sits above the card-wide link area so only the text itself triggers the hover (as in the coded Rivet card). No transition: the change is instant. */
+/* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
 .rvt-card__link-text{position:relative;z-index:2}
 .rvt-card__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card__link:focus-visible{outline:none}
 .rvt-card__arrow{flex:none;display:flex;padding-top:6px;color:var(--rvt-icon-strong)}
 .rvt-card__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
-.rvt-card__link-text:hover{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card__head:has(.rvt-card__link-text:hover) .rvt-card__arrow{color:var(--rvt-icon-accent)}
+.rvt-card:hover .rvt-card__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card:hover .rvt-card__arrow{color:var(--rvt-icon-accent)}
 .rvt-card__desc{margin:0;padding-top:var(--card-text-gap);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 /* rvt-list, Medium (Compact: Small): square icon/brand bullet, spacing/8 to the text, spacing/8 between items. */
@@ -1773,7 +1773,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Strong badge spacing/12 below; top metadata tag/sm/regular text/brand spacing/4 below; title action/xl/strong text/strong, cut off after three lines
    (Horizontal: up to 800px wide), with the 16px arrow spacing/16 to its right. Details: 24px above (spacing/12 + spacing/12), rows spacing/12 apart,
    16px icon/default glyph centered on the first text line, spacing/8 to body/sm/regular text/default. Footer: spacing/24 above, "Tags:" label, subtle badges.
-   The whole card is the link (the title link's ::after covers the card). Hover on the title text only: title text/accent + the browser's default underline,
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border or shadow stays.
    Focus: 2px border/accent-strong ring right outside the card. Mobile (under 768px): spacing/24 padding and media gap, and Horizontal cards stack like Vertical ones. */
 .rvt-card-event{--ce-pad:var(--rvt-spacing-32);--ce-media-gap:var(--rvt-spacing-32);
@@ -1802,8 +1802,8 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-card-event__link:focus-visible{outline:none}
 .rvt-card-event__arrow{flex:none;display:flex;padding-top:6px;color:var(--rvt-icon-strong)}
 .rvt-card-event__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
-.rvt-card-event__link-text:hover{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card-event__head:has(.rvt-card-event__link-text:hover) .rvt-card-event__arrow{color:var(--rvt-icon-accent)}
+.rvt-card-event:hover .rvt-card-event__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card-event:hover .rvt-card-event__arrow{color:var(--rvt-icon-accent)}
 .rvt-card-event__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-12);margin:0;padding:calc(var(--rvt-spacing-12) + var(--rvt-spacing-12)) 0 0;list-style:none}
 .rvt-card-event__detail{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
@@ -1835,7 +1835,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
    20/24 on Mobile) text/strong (Horizontal: up to 750px wide), with the 16px arrow icon/strong spacing/16 to its right, centered on the first title line.
    Bottom group: spacing/24 above, spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
-   The whole card is the link (the title link's ::after covers the card). Hover on the title text only: title text/accent + the browser's default underline,
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding and image gap, 64px sticker spacing/16 below, and Horizontal cards stack like Vertical ones. */
 .rvt-card-news{--cn-pad:var(--rvt-spacing-32);--cn-media-gap:var(--rvt-spacing-32);--cn-sticker:80px;--cn-sticker-gap:var(--rvt-spacing-24);
@@ -1867,8 +1867,8 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 /* Arrow centered on the first title line: 6px down on Desktop (28px line), 4px on Mobile (24px line). */
 .rvt-card-news__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-24-28) - 16px) / 2);color:var(--rvt-icon-strong)}
 .rvt-card-news__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
-.rvt-card-news__link-text:hover{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card-news__head:has(.rvt-card-news__link-text:hover) .rvt-card-news__arrow{color:var(--rvt-icon-accent)}
+.rvt-card-news:hover .rvt-card-news__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card-news:hover .rvt-card-news__arrow{color:var(--rvt-icon-accent)}
 .rvt-card-news__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
 .rvt-card-news__meta{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
@@ -1961,9 +1961,9 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    description body/sm/regular text/default spacing/16 above (Horizontal: up to 750px wide).
    Arrow box clearance (above phones): the last text block stops spacing/8 short of the arrow box (16px in from the right padding edge), so text never touches it.
    Arrow box: spacing/40 (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px border/default on its top and left (drawn inside), 16px arrow in icon/brand. Decorative.
-   The whole card is the link (the title link's ::after covers the card). Hover on the title text only: title text/accent + the browser's default underline,
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    and the arrow box fills (background/tint on Light, background/default on Dark and Crimson), instantly (no transition); the arrow color and the borders stay as they are.
-   The same hover shows when the pointer is on the arrow box. Focus: 2px border/accent-strong ring right outside the card.
+   The arrow box fills with the same hover. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): padding spacing/32 top and sides (24px) and spacing/64 bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/40),
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
 .rvt-card-feature{--cf-pad:var(--rvt-spacing-32);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
@@ -1981,12 +1981,12 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-card-feature__title{margin:0;color:var(--rvt-text-brand);
   font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-feature__link{color:inherit;text-decoration:none}
-/* The title text sits above the card-wide link area so only the text itself triggers the hover (as in the coded Rivet card). No transition: the change is instant. */
+/* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
 .rvt-card-feature__link-text{position:relative;z-index:2}
 .rvt-card-feature__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-feature__link:focus-visible{outline:none}
-/* Hover on the title text or on the arrow box: both the underline and the arrow box fill show together. */
-.rvt-card-feature__link:has(.rvt-card-feature__link-text:hover,.rvt-card-feature__arrow:hover) .rvt-card-feature__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+/* Hover anywhere on the card: the title underline and the arrow box fill show together. */
+.rvt-card-feature:hover .rvt-card-feature__link-text{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card-feature__desc{margin:0;overflow-wrap:break-word;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-feature__arrow{position:absolute;right:0;bottom:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--cf-arrow);height:var(--cf-arrow);
@@ -1996,8 +1996,8 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Light: the card is white, so the box fills with background/tint (cream), exactly like the accordion row. Dark and Crimson: the card's background/raised is already
    the same color as background/tint, so the box fills with background/default, the other color of the pair. The box's top and left lines stay. Instant, like the underline.
    The arrow box sits inside the title link (above its card-wide area) so it can be hovered and is still part of the one card link. */
-.rvt-card-feature__link:has(.rvt-card-feature__link-text:hover,.rvt-card-feature__arrow:hover) .rvt-card-feature__arrow{background:var(--rvt-background-tint)}
-:is(.rvt-theme-dark,.rvt-theme-crimson) .rvt-card-feature__link:has(.rvt-card-feature__link-text:hover,.rvt-card-feature__arrow:hover) .rvt-card-feature__arrow{background:var(--rvt-background-default)}
+.rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-background-tint)}
+:is(.rvt-theme-dark,.rvt-theme-crimson) .rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-background-default)}
 /* Horizontal (Desktop): picture beside the text. Image 650 of 1400 wide at 650:467; Sticker block 466 of 1400 wide, at least 466:311, stretching to the card's height. */
 @media (min-width:768px){
   .rvt-card-feature--horizontal{flex-direction:row;align-items:flex-start}
