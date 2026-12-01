@@ -1499,7 +1499,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 /* ---------- rvt-hero-statement (Hero – Statement page example, Developer spec checklist) ----------
    Layout: Single, Double or Triple image. Background background/default, no rule. The 80px side padding is the page's layout gutter, so the example has none of its own.
    Text block centered: spacing/128 top, spacing/48 below. Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width.
-   Headline display/xl/caps text/brand, fluid. Body body/md/regular text/default, up to 1000px, spacing/24 above, fluid.
+   Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default (the same as Hero – Feature and Hero – Split), up to 1000px, spacing/24 above, fluid.
    Buttons rvt-link Extra-large, Strong first then Normal, centered side by side, spacing/48 above, spacing/16 apart (also between wrapped rows).
    Photos in a row, spacing/8 apart, spacing/40 below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
    Card (_rvt-hero-statement-card): 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges. */
@@ -1511,7 +1511,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
   font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-statement__body{max-width:1000px;margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
-  font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-48)}
 /* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
@@ -1562,10 +1562,10 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
      Photos spacing/32 above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
      Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
   .rvt-hero-statement{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-spacing-128:96px;
-    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-18-20:18px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-40) 0}
+    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-40) 0}
   .rvt-hero-statement__text{padding:0}
   .rvt-hero-statement__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
-  .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-18-20);line-height:var(--rvt-type-line-height-28)}
+  .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
   .rvt-hero-statement__actions{flex-direction:column;padding-top:var(--rvt-spacing-40)}
   .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-32)}
   .rvt-hero-statement__photos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1580,9 +1580,9 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
   /* Headline 36px up to 54px, line height 1.04 times the size (36/36 ... 54/56), the same as Hero – Feature and Hero – Split. */
   .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0277350),54px),1px);
     font-size:var(--hst-title);line-height:round(nearest,calc(var(--hst-title) * 1.04),4px)}
-  /* Body 18px up to 20px (18/24, 19/28, 20/28), the same as the Hero – Profile job title. */
-  .rvt-hero-statement__body{--hst-body:round(nearest,clamp(18px,calc(18px + (100cqi - 375px) * 0.0030817),20px),1px);
-    font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.4),4px)}
+  /* Body 16px up to 18px (16/24, 17/24, 18/28), the same as Hero – Feature and Hero – Split. */
+  .rvt-hero-statement__body{--hst-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
+    font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.5),4px)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-statement__button,.rvt-hero-statement__button svg{transition:none}}
 /* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------
