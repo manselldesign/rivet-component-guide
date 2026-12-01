@@ -51,18 +51,20 @@ A group of related items shown with bullets, numbers or no markers, so readers c
 
 ## Developer spec checklist
 
-Shared rules: lists fill their container. Items stack with `spacing/8` (8px) between them. Bullets are squares, filled for top-level items and a 1px outline for nested items. Default bullets use `icon/brand` and numbers `text/brand`. Alert bullets use `icon/default` and numbers `text/default`. Item text uses `text/default`.
+Shared rules: lists fill their container. Items stack with `spacing/8` (8px) between them. Bullets are squares, filled for top-level items and a 1px outline for nested items, centered on the first line of the item. Nested lists sit inside their parent item, `spacing/8` below it, and nested ordered items count with lowercase letters, starting again at a. (`list-style: lower-alpha` or `counter(…, lower-alpha)`), so the two levels never look alike. Definition lists have no start indent. Default bullets use `icon/brand` and numbers `text/brand`. Alert bullets use `icon/default` and numbers `text/default`. Item text uses `text/default`.
 
 | Element | Small | Medium | Large |
 | --- | --- | --- | --- |
 | Item text | `body/xs/regular` (14 / 20px) | `body/sm/regular` (16 / 24px) | `body/base/regular` (18 / 28px) |
 | Number | `body/xs/strong` (14 / 20px) | `body/sm/strong` (16 / 24px) | `body/base/strong` (18 / 28px) |
-| Bullet size | 5 × 5px | 6 × 6px | 6 × 6px |
+| Number column | 12px, numbers right-aligned | 12px, numbers right-aligned | 12px, numbers right-aligned |
+| Bullet size | 5 × 5px, 8px from the top of the line | 6 × 6px, centered on the line | 6 × 6px, centered on the line |
 | Gap, bullet or number to text | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/12` (12px) |
 | Top-level indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/24` (24px), left |
 | Nested indent, Desktop | `spacing/40` (40px), left | `spacing/40` (40px), left | `spacing/64` (64px), left |
 | Nested indent, Mobile | `spacing/40` (32px), left | `spacing/40` (32px), left | `spacing/64` (48px), left |
 | Inline, gap between items | `spacing/24` (24px) | `spacing/24` (24px) | `spacing/24` (24px) |
+| Inline, gap between wrapped lines | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Definition term | `body/xs/strong` (14 / 20px), `text/strong` | `body/sm/strong` (16 / 24px), `text/strong` | `body/base/strong` (18 / 28px), `text/strong` |
 | Definition description | `body/xs/regular` (14 / 20px) | `body/sm/regular` (16 / 24px) | `body/base/regular` (18 / 28px) |
 | Gap, term to description | `spacing/4` (4px) | `spacing/4` (4px) | `spacing/8` (8px) |

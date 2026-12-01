@@ -2465,19 +2465,56 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group{margin-top:var(--rvt-spacing-32)}
 .rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
-/* rvt-list, Unordered, in a text block (2026-11-30): spacing/16 above; Size Large on Desktop (body/base/regular, 6px square icon/brand bullet at spacing/24,
-   spacing/12 to the text), Size Medium on Mobile (body/sm/regular, spacing/8 to the text). spacing/8 between items. */
-.rvt-text-block>.rvt-list{margin-top:var(--rvt-spacing-16);padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--rvt-spacing-8)}
+/* rvt-list (Figma rvt-list). Every list is a column with spacing/8 between items. Size sets the type and the marker:
+   Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/64.
+   Medium (--md): body/sm (16 / 24px), 6px bullet, spacing/8 to the text, nested at spacing/40. Small (--sm): body/xs (14 / 20px), 5px bullet, spacing/8 to the text, nested at spacing/40.
+   Top-level items start at spacing/24. Bullets are squares: filled for top-level items, a 1px outline for nested ones, centered on the first line. Default bullets use icon/brand and numbers text/brand.
+   Alert (--alert, Medium only): items start at 0, nested items at spacing/24, bullets icon/default and numbers text/default (they match the alert text).
+   Nested lists sit inside their parent <li>, spacing/8 below it. Numbers right-align in a 12px column (wider numbers run into the start space), so every item's text lines up. */
+.rvt-list{--list-indent:var(--rvt-spacing-24);--list-nest:var(--rvt-spacing-64);--list-gap:var(--rvt-spacing-12);--list-bullet:6px;--list-lh:var(--rvt-type-line-height-28);
+  --list-font:var(--rvt-font-body-base-regular);--list-strong:var(--rvt-font-body-base-strong);--list-term-gap:var(--rvt-spacing-8);
+  --list-marker:var(--rvt-icon-brand);--list-number:var(--rvt-text-brand);
+  display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none;counter-reset:rvt-list}
+.rvt-list--md{--list-nest:var(--rvt-spacing-40);--list-gap:var(--rvt-spacing-8);--list-lh:var(--rvt-type-line-height-24);
+  --list-font:var(--rvt-font-body-sm-regular);--list-strong:var(--rvt-font-body-sm-strong);--list-term-gap:var(--rvt-spacing-4)}
+.rvt-list--sm{--list-nest:var(--rvt-spacing-40);--list-gap:var(--rvt-spacing-8);--list-bullet:5px;--list-lh:var(--rvt-type-line-height-20);
+  --list-font:var(--rvt-font-body-xs-regular);--list-strong:var(--rvt-font-body-xs-strong);--list-term-gap:var(--rvt-spacing-4)}
+.rvt-list--alert{--list-indent:0px;--list-nest:var(--rvt-spacing-24);--list-marker:var(--rvt-icon-default);--list-number:var(--rvt-text-default)}
+.rvt-list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--list-gap);align-items:start;margin:0;padding-left:var(--list-indent);
+  color:var(--rvt-text-default);font:var(--list-font);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list li::before{content:"";grid-column:1;grid-row:1;width:var(--list-bullet);height:var(--list-bullet);margin-top:calc((var(--list-lh) - var(--list-bullet)) / 2);background:var(--list-marker)}
+@supports (margin-top:round(up, 1px, 1px)){.rvt-list li::before{margin-top:round(up, calc((var(--list-lh) - var(--list-bullet)) / 2), 1px)}} /* Small's 5px bullet sits on a whole pixel (8px down), as in the design */
+.rvt-list li>:is(ul,ol){grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:var(--rvt-spacing-8) 0 0 calc(-1 * var(--list-indent));padding:0;list-style:none;counter-reset:rvt-list}
+.rvt-list li li{padding-left:var(--list-nest)}
+.rvt-list li ul>li::before{background:transparent;box-shadow:inset 0 0 0 1px var(--list-marker)}
+/* Ordered: body strong number (nested: lowercase letter), right-aligned in the 12px column. */
+ol.rvt-list li,.rvt-list li ol>li{counter-increment:rvt-list}
+ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";display:flex;justify-content:flex-end;width:12px;height:auto;margin:0;background:none;box-shadow:none;white-space:nowrap;
+  color:var(--list-number);font:var(--list-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Nested ordered items count with lowercase letters (a., b., c.), so the two levels never look alike (2026-12-01). */
+.rvt-list li ol>li::before{content:counter(rvt-list, lower-alpha) "."}
+/* Plain: no markers. Inline: one row that starts at spacing/24 (like Plain), spacing/24 between items, wrapping lines spacing/8 apart. */
+.rvt-list--plain li,.rvt-list--inline li{display:block}
+.rvt-list--plain li::before,.rvt-list--inline li::before{content:none}
+.rvt-list--inline{flex-direction:row;flex-wrap:wrap;column-gap:var(--rvt-spacing-24);row-gap:var(--rvt-spacing-8);padding-left:var(--list-indent)}
+.rvt-list--inline li{padding-left:0}
+/* Definition (<dl>): pairs spacing/20 apart; term body strong text/strong, description body regular text/default, spacing/4 between (Large spacing/8). No start indent. */
+.rvt-list--definition{gap:var(--rvt-spacing-20)}
+.rvt-list__pair{display:flex;flex-direction:column;gap:var(--list-term-gap);margin:0}
+.rvt-list__pair>dt{margin:0;color:var(--rvt-text-strong);font:var(--list-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list__pair>dd{margin:0;color:var(--rvt-text-default);font:var(--list-font);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* rvt-list, Unordered, in a text block (2026-11-30): spacing/16 above; Size Large on Desktop, Size Medium's spacing/8 bullet gap on Mobile (the type tokens already step down to 16 / 24px). */
+.rvt-text-block>.rvt-list{margin-top:var(--rvt-spacing-16)}
 .rvt-text-block>.rvt-list+.rvt-list{margin-top:var(--rvt-spacing-16)}
-.rvt-list>li{position:relative;margin:0;padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-12));color:var(--rvt-text-default);
-  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-list>li::before{content:"";position:absolute;left:var(--rvt-spacing-24);top:calc(var(--rvt-type-line-height-28, 28px) / 2 - 3px);width:6px;height:6px;background:var(--rvt-icon-brand)}
 @media (max-width:767px){
   .rvt-text-block>.rvt-list+.rvt-list{margin-top:var(--rvt-spacing-12)}
-  .rvt-list>li{padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8));font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
-  .rvt-list>li::before{top:9px}
+  .rvt-text-block>.rvt-list{--list-gap:var(--rvt-spacing-8)}
 }
-
+/* List example: the Default list, then (Medium Unordered, Ordered and Plain) the Alert list, spacing/24 apart, each with a small label under it (tag/sm/regular, spacing/8 below). */
+.rvt-list-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-list-example{margin:0}
+.rvt-list-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
 /* rvt-list-hub, Single list hub with links: eyebrow tag/sm/caps text/brand (spacing/16 below); one 1px border/default line above every
    item and under the last. Default: item spacing/20 top and bottom, spacing/16 sides; 16px arrow in a 24px-tall box, spacing/8 to the
    title; title action/xl/strong-fixed; description body/sm/regular, spacing/12 above, indented spacing/24.
@@ -4109,6 +4146,28 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <figcaption class="rvt-image-hub__caption">${esc(d.caption)}</figcaption>
     </figure>`;
   };
+  /* rvt-list sample content and builder. A parent with nested items is written [parent, [children]]; the nested list sits inside the parent's <li>. */
+  const LIST_SAMPLES = {
+    unordered: ['Your Crimson Card or another photo ID', ['Your IU username and passphrase', ['Set up Duo two-step login before you arrive', 'Bring the phone you use for Duo']], 'Comfortable shoes for the campus tour'],
+    ordered: ['Accept your offer of admission', ['Complete the housing application', ['Rank your top three residence halls', 'Choose a roommate or ask to be matched']], 'Watch your email for your room assignment'],
+    plain: ['Office of Admissions, 940 E. Seventh St.', ['Monday to Friday, 8 a.m. to 5 p.m.', ['Open until 7 p.m. during orientation week', 'Closed on university holidays']], 'Saturday visits by appointment'],
+    inline: ['Admissions', 'Financial aid', 'Housing', 'Dining', 'Advising', 'Career services'],
+    definition: [
+      ['Credit hour', 'A unit that measures your time in class. Most courses are three credit hours, about three hours in class each week.'],
+      ['Major', 'Your main area of study. You can explore before you declare one, as long as you declare by the end of your second year.'],
+      ['Minor', 'A second area of study with fewer required courses. Many students add one to round out their major.'],
+      ['Prerequisite', 'A course you need to finish before you can enroll in a more advanced one.']
+    ]
+  };
+  const listItems = (items, tag) => items.map(it => Array.isArray(it)
+    ? `<li>${esc(it[0])}<${tag}>${it[1].map(t => `<li>${esc(t)}</li>`).join('')}</${tag}></li>`
+    : `<li>${esc(it)}</li>`).join('');
+  const listEl = (kind, size, alert) => {
+    const cls = `rvt-list${size === 'lg' ? '' : ` rvt-list--${size}`}${alert ? ' rvt-list--alert' : ''}${['plain', 'inline', 'definition'].includes(kind) ? ` rvt-list--${kind}` : ''}`;
+    if (kind === 'definition') return `<dl class="${cls}">${LIST_SAMPLES.definition.map(([t, d]) => `<div class="rvt-list__pair"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
+    const tag = kind === 'ordered' ? 'ol' : 'ul';
+    return `<${tag} class="${cls}"${kind === 'inline' ? ' aria-label="Topics"' : ''}>${listItems(LIST_SAMPLES[kind], tag)}</${tag}>`;
+  };
   const demos = {
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
@@ -4680,6 +4739,32 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         {id: 'avatar', label: 'Avatar'}
       ]},
       html: (size, layout) => quoteEl(size || 'impact', layout || 'default')
+    },
+    /* rvt-list: List type is the dropdown (Unordered, Ordered, Plain, Inline, Definition, in Figma order) and the Size radio picks Small, Medium or Large.
+       Medium Unordered, Ordered and Plain also come in the Alert type, so the stage stacks Default, then Alert, each with a small label under it.
+       Capped at the Figma Desktop frame width (every Breakpoint=Desktop variant is 704px). */
+    list: {
+      maxWidth: 704, // Figma rvt-list, Breakpoint=Desktop frame width (all Desktop variants)
+      variantLabel: 'Select list type', // the dropdown picks the List type
+      variants: [
+        {id: 'unordered', label: 'Unordered'},
+        {id: 'ordered', label: 'Ordered'},
+        {id: 'plain', label: 'Plain'},
+        {id: 'inline', label: 'Inline'},
+        {id: 'definition', label: 'Definition'}
+      ],
+      option: {id: 'size', label: 'Size', choices: [
+        {id: 'sm', label: 'Small'},
+        {id: 'md', label: 'Medium'},
+        {id: 'lg', label: 'Large'}
+      ]},
+      html: (kind, size) => {
+        kind = kind || 'unordered'; size = size || 'sm';
+        const withAlert = size === 'md' && ['unordered', 'ordered', 'plain'].includes(kind);
+        if (!withAlert) return listEl(kind, size, false);
+        return `<div class="rvt-list-stack">${[false, true].map(alert =>
+          `<figure class="rvt-list-example">${listEl(kind, size, alert)}<figcaption class="rvt-list-example__label" aria-hidden="true">${alert ? 'Alert' : 'Default'}</figcaption></figure>`).join('')}</div>`;
+      }
     }
   };
   /* ---------- Layouts ----------
