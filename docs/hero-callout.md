@@ -4,7 +4,7 @@
 > A part of this hero changed. Please double-check:
 >
 > - **Hero card:** The card is now the smaller, compact card, with tighter spacing and smaller text
-> - **Metadata:** The space between the metadata and the headline is now 8px (was 12px)
+> - **Breadcrumbs:** The breadcrumbs now sit where the metadata label was, 8px above the headline. There is no separate breadcrumbs row under the hero anymore
 
 ## What it is
 The callout hero is the default hero, the banner at the top of most pages. It shows the page title and a short intro, with an optional card that highlights one thing, like a deadline or an upcoming event.
@@ -33,7 +33,7 @@ The callout hero is the default hero, the banner at the top of most pages. It sh
 - **Mobile:** Everything stacks, with buttons sized to their labels and the card last
 
 ### Optional parts
-- **Metadata:** A short label above the headline, like the section name
+- **Breadcrumbs:** The trail to this page, above the headline. Leave them out only on top-level pages and the homepage
 - **Body:** One short paragraph of intro
 - **Buttons:** Leave them out when the page has no clear next step
 - **Second button:** Add it only when there's a real second action
@@ -55,7 +55,7 @@ Shared rules: Background `background/default`, with a 1px `border/default` line 
 | Element | Side by side | Stacked | Mobile |
 | --- | --- | --- | --- |
 | Outer padding | `spacing/96` top (96px), `spacing/80` left and right (80px), `spacing/96` bottom (96px) | `spacing/96` top and left (96px), `spacing/80` right (80px), `spacing/96` bottom (96px) | `spacing/40` top (32px), `spacing/24` left and right (24px), `spacing/48` bottom (36px) |
-| Metadata | `tag/md/caps` (14 / 20px), `text/brand`; `spacing/8` below (8px). Stays 14px at every width: the all-caps tag does not scale down | Same | Same |
+| Breadcrumbs | `rvt-breadcrumbs` in the eyebrow's spot, `spacing/8` below (8px), so the headline sits where it does on every hero. One row: a trail too long for the row scrolls sideways (no wrapping; links stay reachable with Tab). With side navigation the layout sets the hero's top padding to `spacing/80` (80px) so the 20px breadcrumb row centers on the menu title (see Details Page layout) | Same | Wraps onto more lines when it doesn't fit; `spacing/8` below (8px) |
 | Headline | `display/lg/strong` (48 / 52px), `text/brand`. Fluid: the size follows the hero's width in a straight line, from 29px at 375px to 48px at 1024px or wider, always a whole pixel; line height is 1.1 times the size, snapped to the 4px grid | Same | `display/lg/strong` (29 / 32px) at 375px |
 | Body | `body/base/regular` (18 / 28px), `text/default`; `spacing/16` above (16px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | Same | `body/base/regular` (16 / 24px) at 375px; `spacing/16` above (16px) |
 | Buttons | Side by side, `spacing/40` above (40px), `spacing/16` gap between buttons and between rows when they wrap (16px), `spacing/16` left and right padding (16px) | Same | Stacked, each button hugs its label, left aligned, `spacing/40` above (32px), `spacing/16` gap (16px) |

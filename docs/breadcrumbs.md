@@ -24,6 +24,10 @@ A short trail of links at the top of a page that shows where the page sits in yo
 - **Earlier pages:** Links to the pages above this one, in order
 - **Current page:** The page people are on. It's bold and isn't a link
 
+## Where it goes
+- **In the hero:** On Hero – Callout and Hero – Profile the breadcrumbs sit in the eyebrow's spot, right above the headline, so they're in the same place on every page
+- **Long trails:** On desktop the trail stays on one row and scrolls sideways. On phones it wraps onto more lines
+
 ## Writing tips
 - Use the same page names people see in your navigation and page titles
 - Keep each step short, like "Admissions" not "Undergraduate Admissions Information"
@@ -38,8 +42,9 @@ A short trail of links at the top of a page that shows where the page sits in yo
 
 | Element | Spec |
 | --- | --- |
-| Layout | Horizontal, wraps to more lines when needed |
+| Layout | Horizontal. In a hero on Desktop: one row (`flex-wrap: nowrap`), scrolls sideways when it doesn't fit (`overflow-x: auto`, scrollbar hidden, links reachable with Tab). On Mobile: wraps to more lines |
 | Gap between items | `spacing/4` (4px), also between wrapped lines |
+| Placement | In Hero – Callout and Hero – Profile, in the eyebrow's spot, `spacing/8` (8px) above the headline. No separate breadcrumbs row under the hero |
 | Separator | `rvt-chevron-right` 12 × 12px, `icon/brand`, `spacing/4` (4px) after each item except the current page |
 
 ### Items

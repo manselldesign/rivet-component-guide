@@ -1149,6 +1149,15 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Metadata tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Headline display/lg/strong text/brand, up to 920px, fluid between its Mobile and Desktop sizes. Body body/base/regular text/default (fluid too), spacing/16 above, up to 800px.
    Buttons: rvt-link Extra-large, Strong first then Normal, spacing/40 above, spacing/16 apart (also between wrapped rows).
    Card: rvt-card Compact, Plain, Raised (the Card example's own classes). */
+/* Breadcrumbs in Hero – Callout and Hero – Profile (2026-12-01): they take the eyebrow's spot, spacing/8 below, so the headline sits where it
+   does on every hero. Desktop (768px of hero width or more): one row; a trail too long for the row scrolls sideways (scrollbar hidden,
+   every link still reachable with Tab; 4px of room above and below keeps the focus ring visible). Mobile: the trail wraps. */
+.rvt-hero-crumbs{display:flow-root;padding-bottom:var(--rvt-spacing-8)}
+@container (min-width:768px){
+  .rvt-hero-crumbs .rvt-breadcrumbs__list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:var(--rvt-spacing-4) var(--rvt-spacing-4) var(--rvt-spacing-4) 0;margin:calc(var(--rvt-spacing-4) * -1) calc(var(--rvt-spacing-4) * -1) calc(var(--rvt-spacing-4) * -1) 0}
+  .rvt-hero-crumbs .rvt-breadcrumbs__list::-webkit-scrollbar{display:none}
+  .rvt-hero-crumbs .rvt-breadcrumbs__item{flex:none}
+}
 .rvt-hero-callout-wrap{container-type:inline-size}
 /* The side padding (spacing/80; Stacked spacing/96 left; Mobile spacing/24) is the page's layout gutter, so the hero's content lines up flush left with the main content.
    Inside the dochub content column that gutter is already there, so the example has no side padding of its own. */
@@ -1313,6 +1322,13 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-hero-profile--default .rvt-hero-profile__inner::after{content:"";position:absolute;left:0;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
 #app:has(.rvt-hero-profile--default){overflow-x:clip}
 .rvt-hero-profile__media{flex:none;display:flex;align-items:flex-end}
+/* Desktop (2026-12-01): text on the left, photo on the right, spacing/48 apart, top aligned. Breadcrumbs lead the text column, so they start flush left
+   like every other hero; the photo's top lines up with the breadcrumbs. The download button sits between text and photo, on the photo's left, lined up with its bottom.
+   Mobile: breadcrumbs, photo, then the text, spacing/24 apart; the download button is on the photo's right. */
+.rvt-hero-profile__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"crumbs media" "text media";align-items:start;column-gap:var(--rvt-spacing-48);row-gap:0}
+.rvt-hero-profile__inner>.rvt-hero-crumbs{grid-area:crumbs;min-width:0}
+.rvt-hero-profile__text{grid-area:text}
+.rvt-hero-profile__media{grid-area:media}
 /* Download button: rvt-button Form, Medium, icon only. 32px square (component/button/height-md), 1px component/button/form-border drawn inside,
    16px rvt-download in component/button/form-text. Hover form border-hover + form text-hover. Focus 2px border/accent-strong, 2px outside. 150ms ease-out. */
 .rvt-hero-profile__download{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;
@@ -1385,8 +1401,9 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
      Default: spacing/48 (36px) below the content, then the rule. Contact: spacing/48 (36px), then the details grid in one column, spacing/16 top and bottom in each item. */
   .rvt-hero-profile{--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px;
     --rvt-type-size-18-20:18px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-40) 0 0}
-  .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-48)}
-  .rvt-hero-profile__media{gap:var(--rvt-spacing-4)}
+  .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"crumbs" "media" "text";gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-48)}
+  .rvt-hero-profile__inner>.rvt-hero-crumbs{padding-bottom:0}
+  .rvt-hero-profile__media{gap:var(--rvt-spacing-4);flex-direction:row-reverse;justify-content:flex-end}
   .rvt-hero-profile__media .rvt-avatar{--avatar-size:96px}
   .rvt-hero-profile__text{flex:none;width:100%}
   .rvt-hero-profile__name{font-size:var(--rvt-type-size-29-48);line-height:var(--rvt-type-line-height-32-52)}
@@ -2691,7 +2708,15 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Section spacing is top only: every section has spacing/64 above it (48px on Mobile, the token scales) and nothing below.
    A section that opens with a section heading adds nothing: the heading's own spacing/96 (72px on Mobile) is the gap.
    The quote and footer bands follow the same rule with a margin, so the space sits outside their background. */
-.lp-crumbs{padding-top:var(--rvt-spacing-24)}
+/* Details Page layout with the side menu (Desktop, 1024px and up, 2026-12-01): the breadcrumbs in the hero line up with the menu title.
+   The hero's top space drops from spacing/96 to spacing/80, so the 20px breadcrumb row centers 90px below the header. The menu title sits on a 20px line
+   and moves down to center at 90px too (36px under Back instead of 20px); 15px under the title keeps the menu rows' spacing. Without the side menu and on Mobile
+   the hero keeps its normal top space (96 / 32). */
+@media (min-width:1024px){
+  body.is-frame.has-rail .lp>.wrap:first-child .rvt-hero-callout{padding-top:var(--rvt-spacing-80)}
+  body.is-frame.has-rail .rail-after-back{padding-top:var(--rvt-spacing-36)}
+  body.is-frame.has-rail .rail-title{line-height:20px;padding-bottom:15px}
+}
 .lp-sec{padding-top:var(--rvt-spacing-64)}
 .lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
 .lp-band--quote,.lp-band--footer{margin-top:var(--rvt-spacing-64)}
@@ -3945,7 +3970,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
      The card is the Card example's rvt-card, Compact, Plain, Raised; the whole card is the link. On a real page the headline is the page's h1;
      here it is an h3 so the dochub page keeps its own heading order. */
   const HERO_CALLOUT = {
-    meta: 'Office of Admissions',
+    crumbs: [['Admissions'], 'Apply'],
     title: 'Apply to IU Bloomington',
     body: 'Find deadlines, application steps and scholarship details for students starting college in fall 2027.',
     actions: ['Apply now', 'Visit campus'],
@@ -4051,12 +4076,22 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   /* rvt-hero-profile example: one admissions counselor. Layout Default or Contact (adds the details grid).
      On a real page the name is the page's h1; here it is an h3 so the dochub page keeps its own heading order. */
   const HERO_PROFILE = {
-    meta: 'Office of Admissions', name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
+    crumbs: [['About', 'Staff directory'], 'Jordan Morgan'], name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
     actions: ['Schedule a meeting', 'Email Jordan'],
     phone: '(812) 855-0661', email: 'jmorgan@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
     hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'They/them'
   };
   P12.envelope = 'M12 1v10H0V1zM2 9h8V3H2z M11.573 3.82 6 7.72.427 3.82l1.146-1.64L6 5.28l4.427-3.1z'; // rvt-envelope-12
+  /* Breadcrumbs in a hero (2026-12-01): rvt-breadcrumbs takes the eyebrow's spot on Hero – Callout and Hero – Profile, spacing/8 below.
+     Desktop: one row; a long trail scrolls sideways. Mobile: it wraps. Home is always first and the current page is last (not a link). */
+  const heroCrumbs = (trail, current) => {
+    const sep = `<svg class="rvt-breadcrumbs__sep" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
+    return `<nav class="rvt-breadcrumbs rvt-hero-crumbs" aria-label="Breadcrumbs"><ol class="rvt-breadcrumbs__list">
+      <li class="rvt-breadcrumbs__item"><a class="rvt-breadcrumbs__home" href="#" aria-label="Home"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.home}"/></svg></a>${sep}</li>
+      ${trail.map(t => `<li class="rvt-breadcrumbs__item"><a class="rvt-breadcrumbs__link" href="#">${esc(t)}</a>${sep}</li>`).join('')}
+      <li class="rvt-breadcrumbs__item"><span class="rvt-breadcrumbs__current" aria-current="page">${esc(current)}</span></li>
+    </ol></nav>`;
+  };
   const heroProfileEl = layout => {
     const h = HERO_PROFILE, contact = layout === 'contact';
     const byName = Object.fromEntries(CC_SOCIAL.map(s => [s.name, s]));
@@ -4065,16 +4100,16 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const val = v => `<p class="rvt-hero-profile__value">${v}</p>`;
     return `<div class="rvt-hero-profile-wrap"><div class="rvt-hero-profile rvt-hero-profile--${contact ? 'contact' : 'default'}">
       <div class="rvt-hero-profile__inner">
-        <div class="rvt-hero-profile__media">
-          <span class="rvt-avatar rvt-avatar--224"><img src="img/avatar-example.jpg" width="600" height="600" alt="${esc(h.name)}"></span>
-          <a class="rvt-hero-profile__download" href="img/avatar-example.jpg" download aria-label="Download ${esc(h.name)}'s headshot"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.download}"/></svg><span class="rvt-tooltip" aria-hidden="true">Download headshot</span></a>
-        </div>
+        ${heroCrumbs(...h.crumbs)}
         <div class="rvt-hero-profile__text">
-          <p class="rvt-hero-profile__meta">${esc(h.meta)}</p>
           <h3 class="rvt-hero-profile__name">${esc(h.name)}</h3>
           <p class="rvt-hero-profile__credentials">${esc(h.credentials)}</p>
           <p class="rvt-hero-profile__role">${esc(h.role)}</p>
           <div class="rvt-hero-profile__actions">${h.actions.map((t, i) => `<a class="rvt-hero-profile__button${i === 0 ? ' rvt-hero-profile__button--strong' : ''}" href="#hero-profile">${esc(t)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>
+        </div>
+        <div class="rvt-hero-profile__media">
+          <a class="rvt-hero-profile__download" href="img/avatar-example.jpg" download aria-label="Download ${esc(h.name)}'s headshot"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.download}"/></svg><span class="rvt-tooltip" aria-hidden="true">Download headshot</span></a>
+          <span class="rvt-avatar rvt-avatar--224"><img src="img/avatar-example.jpg" width="600" height="600" alt="${esc(h.name)}"></span>
         </div>
       </div>
       ${contact ? `<ul class="rvt-hero-profile__details" aria-label="Contact details">
@@ -4092,7 +4127,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     return `<div class="rvt-hero-callout-wrap"><div class="rvt-hero-callout rvt-hero-callout--${layout}">
       <div class="rvt-hero-callout__inner">
         <div class="rvt-hero-callout__text">
-          <p class="rvt-hero-callout__meta">${esc(h.meta)}</p>
+          ${heroCrumbs(...h.crumbs)}
           <h3 class="rvt-hero-callout__title">${esc(h.title)}</h3>
           <p class="rvt-hero-callout__body">${esc(h.body)}</p>
           <div class="rvt-hero-callout__actions">${h.actions.map((t, i) => `<a class="rvt-hero-callout__button${i === 0 ? ' rvt-hero-callout__button--strong' : ''}" href="#hero-callout">${esc(t)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>
@@ -4814,16 +4849,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   /* Accordion in a layout: the Accordion example's markup with the layout's own questions. */
   const lpAccordion = items => { const old = ACCORDION_ITEMS.slice(); ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...items);
     try { return demos.accordion.html(); } finally { ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...old); } };
-  const lpCrumbs = (trail, current) => {
-    const sep = `<svg class="rvt-breadcrumbs__sep" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
-    return `<nav class="rvt-breadcrumbs" aria-label="Breadcrumbs"><ol class="rvt-breadcrumbs__list">
-      <li class="rvt-breadcrumbs__item"><a class="rvt-breadcrumbs__home" href="#" aria-label="Home"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.home}"/></svg></a>${sep}</li>
-      ${trail.map(t => `<li class="rvt-breadcrumbs__item"><a class="rvt-breadcrumbs__link" href="#">${esc(t)}</a>${sep}</li>`).join('')}
-      <li class="rvt-breadcrumbs__item"><span class="rvt-breadcrumbs__current" aria-current="page">${esc(current)}</span></li>
-    </ol></nav>`;
-  };
   const LP_CAREER = {
-    hero: {meta: 'Academics', title: 'Prepare for a rewarding career',
+    hero: {crumbs: [['Academics'], 'Career prep'], title: 'Prepare for a rewarding career',
       body: 'Have an idea for a new business? Want to work on the latest healthcare innovations? Whether you know exactly what you want to do or need some guidance, IU can help you get there.',
       actions: ['Find your career center', 'Search internships'],
       card: {eyebrow: 'Career services', title: 'Start at your career center', desc: 'Get one-on-one advising and access to the IU career portal.'}},
@@ -4850,13 +4877,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       buttons: [{label: 'Schedule an appointment', external: false}, {label: 'Get directions', external: true}]}
   };
   const layoutPages = {
-    /* Details Page, in the order of the layout: hero, breadcrumbs, image, text, stats, text, images, text, quote (full width), news cards,
+    /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, images, text, quote (full width), news cards,
        heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
        Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
-      <div class="wrap lp-crumbs">${lpCrumbs(['Academics'], 'Career prep')}</div>
-      ${lpSection(lpImageHub('single', [{src: 'img/layout-details-nurse.jpg', alt: 'A smiling nursing student in crimson IU scrubs and a stethoscope stands in a hospital training room.'}], 'Photo: Indiana University'))}
+      ${lpSection(lpImageHub('single', [{src: 'img/layout-details-nursing-study.jpg', alt: 'Four IU nursing students in crimson scrubs study together at a table by a large window.'}], 'Photo: Indiana University'))}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Get hands-on experience in your chosen field</h2>
         <p>One of the best ways to build skills and explore your options is to get first-hand experience. Test water samples from a nearby lake, survey patients in a clinic, or teach a lesson in a local classroom. You will learn what the work is really like before you graduate.</p>

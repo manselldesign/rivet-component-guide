@@ -28,12 +28,11 @@ On Mobile both types look the same: one column, no side navigation.
 
 ## What goes where
 
-Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero and breadcrumbs always start the page. Quick links, related content, the contact card and the footer always end it, in that order.
+Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero always starts the page; the breadcrumbs sit inside it, in the eyebrow's spot. Quick links, related content, the contact card and the footer always end it, in that order.
 
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
 | Hero – Callout | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Breadcrumbs | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text block | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -51,7 +50,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 - Keep text, cards, tables and lists at text width so lines stay easy to read
 - Let images and stats use the full content width
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
-- Start with the hero and breadcrumbs, end with the footer
+- Start with the hero (its breadcrumbs are built in), end with the footer
 - Quick links are part of the end of the page. Always place them right above related content, the contact card or the footer, whichever comes first. This applies to every layout
 - Keep quick links simple: links only, with no description under them
 - When a section starts with its own heading, don't add extra space above it
@@ -82,9 +81,9 @@ Check these before the page goes live. Each one names who owns it.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Order | One column: hero, breadcrumbs, sections, footer | Same |
+| Order | One column: hero (with its breadcrumbs), sections, footer | Same |
 | Spacing rule | Top only. Every section carries the space above it and nothing has space below, so sections can be added, removed or reordered | Same |
-| Breadcrumbs | `spacing/24` above (24px) | `spacing/24` above (24px) |
+| Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. No separate breadcrumbs row under the hero. With side navigation the hero's top padding is `spacing/80` (80px), so the 20px breadcrumb row centers 90px below the header; the menu title sits on a 20px line, `spacing/36` under Back (36px), and centers at 90px too. Without side navigation the hero keeps `spacing/96` (96px). One row; a long trail scrolls sideways | Hero keeps `spacing/40` (32px) on top; the trail wraps onto more lines |
 | Space above each section | `spacing/64` (64px). Applies to the quote and footer too, outside their background | `spacing/64` (48px) |
 | Section that opens with a section heading | No space added. The heading's own `spacing/96` above is the gap (96px) | Same (72px) |
 | Text width | Text blocks, cards, tables, list hubs and the contact card are capped at 920px | Full content width |
