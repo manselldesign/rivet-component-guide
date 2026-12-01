@@ -2549,6 +2549,43 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
   background:linear-gradient(to left,var(--rvt-shadow-color-md),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease}
 .table-wrap.has-more::after,.rvt-table-wrap.has-more::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.table-wrap::after,.rvt-table-wrap::after{transition:none}}
+/* rvt-table types and options (2026-12-01, Figma Table page, Desktop frames 1232px wide).
+   Rows: spacing/8 padding left and right, so the first and last cells carry it on top of their own padding (one row-wide inset, like the auto layout).
+   Striped: every other body row is background/tint. Compact (both devices): header and body cells spacing/8 top and bottom, spacing/12 sides;
+   header tag/sm/regular, first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
+   App: cells centred vertically (Figma centres every cell). Checkbox column (20px box, no right padding: the next cell's padding is the gap);
+   Desktop column widths follow Figma (Title 200, Owner 400, Subscribers 200, Status 250, Actions fills; shares of 1232px).
+   User: rvt-avatar 32px, spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon/strong, spacing/12 apart. */
+.rvt-table tr>:first-child{padding-left:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
+.rvt-table tr>:last-child{padding-right:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
+.rvt-table--striped tbody tr:nth-child(even)>*{background:var(--rvt-background-tint)}
+.rvt-table--app th,.rvt-table--app td{vertical-align:middle}
+.rvt-table .rvt-table__select{width:20px;padding-right:0;line-height:0}
+.rvt-table__select .rvt-checkbox__input{display:block;margin:0}
+.rvt-table thead .rvt-checkbox__input{border-color:var(--rvt-component-table-header-border)}
+.rvt-table thead .rvt-checkbox__input:checked,.rvt-table thead .rvt-checkbox__input:indeterminate{background:var(--rvt-component-table-header-border);border-color:var(--rvt-component-table-header-border)}
+.rvt-table thead .rvt-checkbox__input:checked::after,.rvt-table thead .rvt-checkbox__input:indeterminate::after{display:block;background:var(--rvt-component-table-header-background)}
+.rvt-table .rvt-checkbox__input:indeterminate::after{display:block;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
+.rvt-table__person{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
+.rvt-table__person-text{display:flex;flex-direction:column;min-width:0}
+.rvt-table__actions{display:flex;align-items:center;gap:var(--rvt-spacing-12)}
+.rvt-table__action{display:block;flex:none;width:16px;height:16px;padding:0;border:0;background:none;color:var(--rvt-icon-strong);cursor:pointer}
+.rvt-table__action svg{display:block;width:16px;height:16px;fill:currentColor}
+.rvt-table__action:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-table__num{font-variant-numeric:tabular-nums}
+@media (min-width:768px){
+  .rvt-table--app .rvt-table__col-title{width:16.2%}
+  .rvt-table--app .rvt-table__col-owner{width:32.5%}
+  .rvt-table--app .rvt-table__col-count{width:16.2%}
+  .rvt-table--app .rvt-table__col-status{width:20.3%}
+}
+/* Table example: the Not striped and Striped tables stacked spacing/24 apart, each with a small label under it (tag/sm/regular, spacing/8 below). */
+.rvt-table-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-table-example{margin:0}
+.rvt-table-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
 
 /* Bands: a section whose background runs edge to edge. The quote band is Crimson on a Light page, as in the layout; the footer follows the page (Light footer);
    on Dark and Crimson pages they follow the page. */
@@ -2570,6 +2607,36 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
   .rvt-table tbody td{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
   .rvt-table th:not(:first-child),.rvt-table td{min-width:180px;box-sizing:border-box}
 }
+/* rvt-table on Mobile, part 2 (after the shared Mobile rules so these win).
+   The header row stays at the top while the rows scroll, and the first item stays at the left while the columns scroll, so readers always
+   see which column and which row a cell belongs to. A wrapper only scrolls down inside itself when the table is taller than 80% of the
+   screen; shorter tables never scroll that way. App: the checkbox and the Title column both stay in place (Title sits right after the checkbox).
+   Compact keeps spacing/8 top and bottom on Mobile. */
+@media (max-width:767px){
+  .rvt-table-wrap{max-height:80vh;max-height:80svh;overflow:auto}
+  .rvt-table thead th{position:sticky;top:0;z-index:2}
+  .rvt-table thead th:first-child{z-index:3}
+  .rvt-table-wrap::after{z-index:4}
+  .rvt-table.rvt-table--app{--select-w:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8) + 20px)}
+  .rvt-table.rvt-table--app .rvt-table__select{position:sticky;left:0;z-index:1;min-width:0;width:20px;box-sizing:content-box}
+  .rvt-table.rvt-table--app thead .rvt-table__select{z-index:3}
+  .rvt-table.rvt-table--app thead th:nth-child(2){position:sticky;left:var(--select-w);z-index:3;width:140px;min-width:140px;box-sizing:border-box}
+  .rvt-table.rvt-table--app tbody th{left:var(--select-w);padding-left:var(--rvt-spacing-20)}
+  .rvt-table.rvt-table--app thead th:nth-child(2){padding-left:var(--rvt-spacing-20)}
+  .rvt-table.rvt-table--app .rvt-table__user{padding-block:var(--rvt-spacing-16)}
+  .rvt-table.rvt-table--compact.rvt-table--app{--select-w:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8) + 20px)}
+  .rvt-table.rvt-table--compact.rvt-table--app tbody th,.rvt-table.rvt-table--compact.rvt-table--app thead th:nth-child(2){padding-left:var(--rvt-spacing-12)}
+}
+.rvt-table.rvt-table--compact thead th{padding:var(--rvt-spacing-8) var(--rvt-spacing-12);font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-table.rvt-table--compact tbody th,.rvt-table.rvt-table--compact tbody td{padding:var(--rvt-spacing-8) var(--rvt-spacing-12)}
+.rvt-table.rvt-table--compact tbody th{font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-table.rvt-table--compact tbody td{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-table.rvt-table--compact tr>:first-child{padding-left:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8))}
+.rvt-table.rvt-table--compact tr>:last-child{padding-right:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8))}
+.rvt-table.rvt-table--compact .rvt-table__select{padding-right:0}
+.rvt-table.rvt-table--app tbody th:not(:first-child){padding-left:var(--rvt-spacing-20)}
+.rvt-table.rvt-table--compact.rvt-table--app tbody th:not(:first-child){padding-left:var(--rvt-spacing-12)}
+.rvt-table.rvt-table--compact.rvt-table--app .rvt-table__user{padding-block:var(--rvt-spacing-8)}
 /* Section spacing is top only: every section has spacing/64 above it (48px on Mobile, the token scales) and nothing below.
    A section that opens with a section heading adds nothing: the heading's own spacing/96 (72px on Mobile) is the gap.
    The quote and footer bands follow the same rule with a margin, so the space sits outside their background. */
@@ -2891,6 +2958,79 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ? `<span class="${cls}">${icon12(b.glyph)}<span class="sr-only">${esc(b.label)}</span></span>`
       : `<span class="${cls}">${icon12(b.glyph)}${esc(b.label)}</span>`;
   };
+  /* rvt-table example content. Default: a degree comparison for a public page. App: a staff tool listing newsletters the
+     admissions office sends, with an owner, subscriber count, status and actions. Icons are rivet-icons 16px (pencil, trash, ellipsis). */
+  const TABLE_ICONS = {
+    pencil: 'M15.353 2.938 13.06.646a1.5 1.5 0 0 0-2.122 0L1 10.586v4.359h4.413l9.937-9.882a1.5 1.5 0 0 0 .003-2.125Zm-4.439.562L12 2.414l1.584 1.584-1.089 1.083-1.58-1.581ZM9.5 4.914l1.577 1.577-6.49 6.454H3v-1.53l6.5-6.5Z',
+    trash: 'M7 7v5h2V7H7Z M11 0H5v3H0v2h1.165l1.553 8.537A3 3 0 0 0 5.669 16h4.662a3 3 0 0 0 2.952-2.463L14.835 5H16V3h-5V0ZM9 3H7V2h2v1ZM4.685 13.179 3.198 5h9.604l-1.487 8.179a1 1 0 0 1-.984.821H5.669a1 1 0 0 1-.984-.821Z',
+    ellipsis: 'M4 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'
+  };
+  const TABLE_DEFAULT = {
+    caption: 'Undergraduate degrees compared',
+    head: ['Program', 'Degree', 'Credit hours', 'Format', 'Start date'],
+    rows: [
+      ['Computer Science', 'B.S.', '120', 'On campus', 'Aug. 24, 2026'],
+      ['Nursing', 'B.S.N.', '123', 'On campus', 'Aug. 24, 2026'],
+      ['Informatics', 'B.S.', '120', 'Online or on campus', 'Jan. 11, 2027'],
+      ['Public Health', 'B.S.P.H.', '120', 'Online', 'Jan. 11, 2027']
+    ]
+  };
+  const TABLE_APP = {
+    caption: 'Admissions newsletters',
+    rows: [
+      {title: 'Admit News', name: 'Jordan Morgan', email: 'jmorgan@iu.edu', photo: true, count: '2,129', status: {status: 'success', glyph: 'check', label: 'Sending'}},
+      {title: 'Family News', name: 'Priya Shah', email: 'pshah@iu.edu', initials: 'PS', count: '1,846', status: {status: 'info', glyph: 'info', label: 'Scheduled'}},
+      {title: 'Aid Reminders', name: 'Marcus Lee', email: 'marclee@iu.edu', initials: 'ML', count: '3,402', status: {status: 'warning', glyph: 'minus', label: 'Paused'}},
+      {title: 'Transfer Tips', name: 'Ana Ruiz', email: 'anaruiz@iu.edu', initials: 'AR', count: '517', status: {status: 'default', glyph: 'star', label: 'Draft'}}
+    ]
+  };
+  const tableAction = (name, label) => `<button class="rvt-table__action" type="button" aria-label="${esc(label)}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${TABLE_ICONS[name]}"/></svg></button>`;
+  const tablePerson = r => `<span class="rvt-table__person">${r.photo
+      ? `<span class="rvt-avatar rvt-avatar--32"><img src="img/avatar-example.jpg" width="600" height="600" alt=""></span>`
+      : `<span class="rvt-avatar rvt-avatar--32" aria-hidden="true"><span class="rvt-avatar__initials">${esc(r.initials)}</span></span>`}
+      <span class="rvt-table__person-text"><span>${esc(r.name)}</span><span>${esc(r.email)}</span></span></span>`;
+  let tableUid = 0;
+  const tableEl = (type, size, striped) => {
+    const cls = `rvt-table${type === 'app' ? ' rvt-table--app' : ''}${size === 'compact' ? ' rvt-table--compact' : ''}${striped ? ' rvt-table--striped' : ''}`;
+    const id = 'rvt-table-' + (++tableUid);
+    if (type !== 'app') {
+      const t = TABLE_DEFAULT;
+      return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}">
+        <caption class="sr-only" id="${id}-cap">${esc(t.caption)}${striped ? ', striped' : ''}</caption>
+        <thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${i === 2 ? ' class="rvt-table__num"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+    }
+    const t = TABLE_APP;
+    return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}">
+      <caption class="sr-only" id="${id}-cap">${esc(t.caption)}${striped ? ', striped' : ''}</caption>
+      <thead><tr>
+        <th scope="col" class="rvt-table__select"><input class="rvt-checkbox__input" type="checkbox" data-select-all aria-label="Select all newsletters"></th>
+        <th scope="col" class="rvt-table__col-title">Newsletter</th>
+        <th scope="col" class="rvt-table__col-owner">Owner</th>
+        <th scope="col" class="rvt-table__col-count">Subscribers</th>
+        <th scope="col" class="rvt-table__col-status">Status</th>
+        <th scope="col">Actions</th>
+      </tr></thead>
+      <tbody>${t.rows.map(r => `<tr>
+        <td class="rvt-table__select"><input class="rvt-checkbox__input" type="checkbox" data-select-row aria-label="Select ${esc(r.title)}"></td>
+        <th scope="row">${esc(r.title)}</th>
+        <td class="rvt-table__user">${tablePerson(r)}</td>
+        <td class="rvt-table__num">${esc(r.count)}</td>
+        <td>${badgeEl(r.status, 'strong')}</td>
+        <td><span class="rvt-table__actions">${tableAction('pencil', `Edit ${r.title}`)}${tableAction('trash', `Delete ${r.title}`)}${tableAction('ellipsis', `More actions for ${r.title}`)}</span></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  };
+  /* Select all: the header checkbox checks or clears every row; when only some rows are checked it shows a dash (indeterminate).
+     Each table on the stage works on its own. Sample actions stay on the page. */
+  const wireTable = stage => stage.querySelectorAll('.rvt-table--app').forEach(table => {
+    const all = table.querySelector('[data-select-all]'), rows = [...table.querySelectorAll('[data-select-row]')];
+    const sync = () => { const n = rows.filter(r => r.checked).length; all.checked = n === rows.length; all.indeterminate = n > 0 && n < rows.length; };
+    all.addEventListener('change', () => { rows.forEach(r => { r.checked = all.checked; }); sync(); });
+    rows.forEach(r => r.addEventListener('change', sync));
+    table.querySelectorAll('.rvt-table__action').forEach(b => b.addEventListener('click', e => e.preventDefault()));
+  });
   const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Parking and game day guide'];
   const billboardEl = (reversed, multiple) => `<div class="rvt-billboard-wrap"><div class="rvt-billboard${reversed ? ' rvt-billboard--reversed' : ''}">
       <div class="rvt-billboard__media"><img src="img/billboard-example.jpg" width="900" height="900" alt="An Indiana football player in a crimson number 80 jersey points ahead during a game."></div>
@@ -4476,6 +4616,23 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
             </div>`).join('')}
           </div>`,
       wire: wireTabs
+    },
+    /* rvt-table: Type is the dropdown (Default, App, in Figma order) and the Size radio picks Default or Compact.
+       The stage stacks the second axis, Striped: the Not striped table, then the Striped one, each with a small label under it.
+       Capped at the Figma Desktop frame width (every Breakpoint=Desktop variant is 1232px). On Mobile the header row and the first item stay in place. */
+    table: {
+      maxWidth: 1232, // Figma rvt-table, Breakpoint=Desktop frame width (all Desktop variants)
+      variants: [
+        {id: 'default', label: 'Default'},
+        {id: 'app', label: 'App'}
+      ],
+      option: {id: 'size', label: 'Size', choices: [
+        {id: 'default', label: 'Default'},
+        {id: 'compact', label: 'Compact'}
+      ]},
+      html: (type, size) => `<div class="rvt-table-stack">${[false, true].map(striped =>
+        `<figure class="rvt-table-example">${tableEl(type || 'default', size || 'default', striped)}<figcaption class="rvt-table-example__label" aria-hidden="true">${striped ? 'Striped' : 'Not striped'}</figcaption></figure>`).join('')}</div>`,
+      wire: wireTable
     }
   };
   /* ---------- Layouts ----------

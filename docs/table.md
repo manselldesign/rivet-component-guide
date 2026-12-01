@@ -17,6 +17,18 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 - Don't use it for one item's details. Use a list instead
 - Don't use it for content readers read top to bottom, like steps or a news story
 
+## Default or App?
+**Will readers act on the rows, or only read them?**
+
+| Behind the table | Examples | Use |
+| --- | --- | --- |
+| Facts readers compare on a public page | Tuition by program, credit hours by degree | Default |
+| A schedule or list readers look up | Office hours by department, orientation dates | Default |
+| Plain text in every cell, no actions | A fee schedule, residence hall rates | Default |
+| Records staff review and approve | Applications to review, transcript requests | App |
+| Items staff edit, delete or select in bulk | Newsletters the office sends, event sign-up lists | App |
+| Rows that need a person, a status or icons | Advisor assignments with a status for each student | App |
+
 ## Types
 
 ### Type
@@ -34,6 +46,7 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 ### Breakpoint
 - **Mobile:** On phones the table fills the screen width. It only scrolls sideways when the columns can't fit, so keep tables to the columns readers need
   - When it does scroll, the first column stays in place so readers can always see which row they're on. That's another reason to put the item's name in the first column
+  - The header row stays at the top while readers scroll down a long table, so they can always see which column they're in. On the App type the checkbox stays in place with the first column
   - The header color always fills every header cell, including the first one, while the table scrolls
   - A subtle shadow on the right edge shows there's more to see. It fades away once readers reach the last column, and never shows when the table fits
 
@@ -58,7 +71,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right. On Mobile the table is `width: 100%` and scrolls sideways (`overflow-x: auto`) only when its columns overflow; never add scrolling when everything fits. The table cell is the hidden `_rvt-table-cell` component.
+Shared rules: header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right; in a `<table>` add it to the first and last cell's own padding. On Mobile the table is `width: 100%` and scrolls sideways only when its columns overflow, and down inside itself only when it's taller than 80% of the screen; never add scrolling when everything fits. The table cell is the hidden `_rvt-table-cell` component.
 
 | Element | Desktop Default | Mobile Default | Compact (both devices) |
 | --- | --- | --- | --- |
@@ -66,7 +79,7 @@ Shared rules: header and body cells in a column share the same left and right pa
 | Header label | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) | `tag/sm/regular` (12 / 16px) |
 | Body cell padding | `spacing/24` (24px) top and bottom, `spacing/20` (20px) left and right | `spacing/20` (20px) top and bottom, `spacing/20` (20px) left and right | `spacing/8` (8px) top and bottom, `spacing/12` (12px) left and right |
 | Gap inside a cell | `spacing/12` (12px) | `spacing/12` (12px) | `spacing/12` (12px) |
-| Main item text (first column) | `body/sm/strong` (16 / 24px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` | `heading/xs/strong` (14 / 20px), `text/strong` |
+| Main item text (first column) | `body/sm/strong` (16 / 24px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` |
 | Default text (Default and App) | `body/sm/regular` (16 / 24px), `text/default` | `body/xs/regular` (14 / 20px), `text/default` | `body/xs/regular` (14 / 20px), `text/default` |
 
 Mobile scrolling and the sticky first column:
@@ -78,7 +91,9 @@ Mobile scrolling and the sticky first column:
 | First column | Fixed 140px; stays in place while the rest scrolls (`position: sticky; left: 0`) |
 | First column divider | 1px `border/default` on its right edge, body rows only. The header cell has no divider, so the header reads as one solid bar |
 | Header fill | `component/table-header/background` fills every header cell edge to edge, including the sticky one, at every scroll position. Use separate cell borders (`border-collapse: separate; border-spacing: 0`) with row lines on the cells, not collapsed borders, so the sticky column has no gaps or flicker |
-| Layering | Sticky body cells above scrolling cells; sticky header cell above both |
+| Header row | Stays at the top while the rows scroll (`position: sticky; top: 0` on every header cell). Sticky only works inside the element that scrolls, so the wrapper scrolls in both directions (`overflow: auto`) with `max-height: 80svh` (`80vh` fallback); shorter tables never scroll down inside it |
+| App type | The checkbox column (`left: 0`) and the first column (`left` = checkbox column width: 48px Default, 40px Compact) both stay in place; the first column carries the divider |
+| Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells; scroll shadow (`4`) on top |
 | Scroll only when needed | `overflow-x: auto` on the table's wrapper, which also needs to be keyboard-focusable and named for screen readers |
 | Scroll shadow | A 16px (`spacing/16`) fade on the wrapper's right edge, from `shadow-color/md` to transparent, pinned there while scrolling (`position: sticky; right: 0`) and above the sticky cells. Shows only while there's more to the right; fades out (0.2s) at the end of the scroll and never shows when the table fits. No fade animation for readers who turn off motion |
 
@@ -86,9 +101,12 @@ App type parts (same on every size and device unless noted). Default text follow
 
 | Element | Spec |
 | --- | --- |
-| Checkbox | 20 × 20px box; header checkbox border `component/table-header/border`, body `border/strong` |
+| Checkbox | 20 × 20px box, no right padding on its cell (the next cell's padding is the gap); header checkbox border `component/table-header/border`, body `border/strong`. Header checkbox checks or clears every row; when only some rows are checked it shows a dash (indeterminate). Checked header checkbox: `component/table-header/border` fill with a `component/table-header/background` check |
+| Column widths (Desktop, Default and Compact) | Title 200px, Owner 400px, Subscribers 200px, Status 250px, Actions fills the rest (shares of the full table). The checkbox column only takes the box's own width plus the row and cell padding on its left |
+| Cell alignment | Every cell is centred vertically |
+| User cell padding (Mobile Default) | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right |
 | User avatar | 32 × 32px, `spacing/8` (8px) gap to the name |
 | User name and email | Desktop Default `body/sm/regular` (16 / 24px); Mobile and Compact `body/xs/regular` (14 / 20px); `text/default`; email can be turned off |
 | Status | `rvt-badge` (Default, Strong) |
-| Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon/strong`, `spacing/12` (12px) apart |
+| Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon/strong`, `spacing/12` (12px) apart. Each is a button with a text label for screen readers, like "Edit Admit News"; focus is a 2px `border/accent-strong` ring |
 | Arrow icon | 16px, `icon/strong` |
