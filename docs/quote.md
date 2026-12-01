@@ -32,20 +32,21 @@ A quote pulls out a short statement from a real person, with their name and titl
 - Keep quotes to one or two sentences. Use Compact if it runs longer
 - Quote the person's exact words. Trim, but don't reword
 - Give the full name, then a title, class year or school, like "Class of 2025, Kelley School of Business"
-- Use a clear, well-lit headshot for the avatar, and write alt text with the person's name
+- Use a clear, well-lit headshot for the avatar. The name under the quote already names the photo, so the photo needs no alt text
 
 ---
 
 ## Developer spec checklist
 
-Shared rules: Background `background/default`. Quote, name and title use `text/brand`. Default layout shows the quote icon in `icon/brand` (2px stroke); Avatar layout uses `rvt-avatar` with `background/brand-container`. Everything stacks in one left-aligned column. Desktop is 1600px wide, Mobile 375px.
+Shared rules: Background `background/default`. Quote, name and title use `text/brand`. Default layout shows the quote icon in `icon/brand` (2px stroke); Avatar layout uses `rvt-avatar` with `background/brand-container`. Everything stacks in one left-aligned column (`flex-direction: column; align-items: flex-start`). The quote sits flush left with the page's main content: on a full-width band the background runs edge to edge and the content sits in the page container, so it takes the layout's side padding. The icon's 2px outline stays 2px at every size (`vector-effect: non-scaling-stroke`). Markup: a `<figure>` with the quote in `<blockquote>` and the name and title in `<figcaption>`; the icon is decorative (`aria-hidden="true"`) and the photo has empty alt text because the name sits right under it.
 
 | Element | Desktop Impact | Desktop Compact | Mobile Impact | Mobile Compact |
 | --- | --- | --- | --- | --- |
-| Padding | `spacing/192` top and bottom (192px), `spacing/80` left and right (80px) | `spacing/128` top and bottom (128px), `spacing/80` left and right (80px) | `spacing/80` top and bottom (60px), `spacing/24` left and right (24px) | `spacing/64` top and bottom (48px), `spacing/24` left and right (24px) |
-| Quote icon | 85 × 64px | 75 × 56px | 53 × 40px | 53 × 40px |
+| Padding | `spacing/160` top and bottom (160px); sides follow the page container (80px gutter) | `spacing/160` top and bottom (160px); sides follow the page container (80px gutter) | `spacing/80` top and bottom (60px); sides follow the page container (24px gutter) | `spacing/80` top and bottom (60px); sides follow the page container (24px gutter) |
+| Quote icon | 85 × 64px | 64 × 48px | 53 × 40px | 53 × 40px |
 | Avatar | 128px | 80px | 64px | 64px |
-| Gap between icon or avatar, quote and name | `spacing/32` (32px) | `spacing/24` (24px) | `spacing/32` (24px) | `spacing/24` (24px) |
-| Quote | `editorial/xl/strong` (54 / 56px) | `editorial/md/strong` (29 / 36px) | `editorial/xl/strong` (36 / 36px) | `editorial/md/strong` (29 / 36px) |
-| Name | `body/sm/strong` (16 / 24px) | `body/sm/strong` (16 / 24px) | `body/sm/strong` (16 / 24px) | `body/sm/strong` (16 / 24px) |
-| Title or school | `body/base/regular` (18 / 28px) | `body/base/regular` (18 / 28px) | `body/base/regular` (16 / 24px) | `body/base/regular` (16 / 24px) |
+| Gap from icon or avatar to quote | `spacing/16` (16px) | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
+| Gap from quote to name | `spacing/32` (32px) | `spacing/24` (24px) | `spacing/32` (24px) | `spacing/24` (24px) |
+| Quote | `editorial/xl/strong` (54 / 56px, weight 600), up to 1160px wide | `editorial/md/strong` (29 / 36px, weight 600), up to 985px wide | `editorial/xl/strong` (36 / 36px, weight 600) | `editorial/md/strong` (29 / 36px, weight 600) |
+| Name | `body/sm/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) |
+| Title or school | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) |

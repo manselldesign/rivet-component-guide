@@ -2515,16 +2515,28 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-stat__label{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
 .rvt-stat-group__note{margin:0;padding:var(--rvt-spacing-16) var(--rvt-spacing-80);border-top:1px solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-accent)}
 
-/* rvt-quote, Default, Compact: background/default, spacing/128 top and bottom (spacing/64 on Mobile). Icon 75 x 56 (53 x 40 on Mobile),
-   2px icon/brand outline; quote editorial/md/strong; name body/sm/strong; title body/base/regular; all text/brand; spacing/24 between
-   icon, quote and name. In a layout the background runs edge to edge and the content sits in the page container. */
-.rvt-quote{padding-block:var(--rvt-spacing-128);background:var(--rvt-background-default);color:var(--rvt-text-brand)}
-.rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
-.rvt-quote__icon{display:block;width:75px;height:56px;fill:none;stroke:var(--rvt-icon-brand);stroke-width:2}
-.rvt-quote__text{margin:0;max-width:985px;font:var(--rvt-font-editorial-md-strong);color:var(--rvt-text-brand)}
+/* rvt-quote (2026-12-01, Figma Quote page). background/default; spacing/160 top and bottom on Desktop, spacing/80 (60px) on Mobile, every size.
+   One left-aligned column; all text text/brand. The side padding in Figma is the layout gutter: in a layout the background runs edge to edge
+   and the content sits in the page container (.wrap); on its own the quote sits flush left with the main content.
+   The icon or avatar sits 16px closer to the quote than the quote sits to the name (2026-12-01).
+   Compact (default): icon 64 x 48, avatar 80px; spacing/8 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
+   Impact: icon 85 x 64, avatar 128px; spacing/16 (spacing/8 on Mobile) to the quote, spacing/32 (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
+   Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
+.rvt-quote{padding-block:var(--rvt-spacing-160);background:var(--rvt-background-default);color:var(--rvt-text-brand)}
+.rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start}
+.rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-8)}
+.rvt-quote__icon{display:block;flex:none;width:64px;height:48px;fill:none;stroke:var(--rvt-icon-brand);stroke-width:2;overflow:visible}
+.rvt-quote__icon path{vector-effect:non-scaling-stroke}
+.rvt-quote__avatar{--avatar-size:80px}
+.rvt-quote__text{margin:0 0 var(--rvt-spacing-24);max-width:985px;font:var(--rvt-font-editorial-md-strong);color:var(--rvt-text-brand)}
 .rvt-quote__by{margin:0}
 .rvt-quote__name{display:block;font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
 .rvt-quote__title{display:block;font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-quote--impact .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--impact .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
+.rvt-quote--impact .rvt-quote__text{margin-bottom:var(--rvt-spacing-32)}
+.rvt-quote--impact .rvt-quote__icon{width:85px;height:64px}
+.rvt-quote--impact .rvt-quote__avatar{--avatar-size:128px}
+.rvt-quote--impact .rvt-quote__text{max-width:1160px;font:var(--rvt-font-editorial-xl-strong)}
 
 /* rvt-table, Default: 1px border/default around the table and between rows. Header component/table-header/background with
    component/table-header/text, tag/md/regular, spacing/16 top and bottom, spacing/20 sides. Body cells spacing/24 top and bottom
@@ -2599,8 +2611,10 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
   .rvt-stat:nth-child(even){border-left:0}
   .rvt-stat:nth-child(n+2){border-top:1px solid var(--rvt-border-default)}
   .rvt-stat-group__note{padding-inline:var(--rvt-spacing-32)}
-  .rvt-quote{padding-block:var(--rvt-spacing-64)}
-  .rvt-quote__icon{width:53px;height:40px}
+  .rvt-quote{padding-block:var(--rvt-spacing-80)}
+  .rvt-quote__icon,.rvt-quote--impact .rvt-quote__icon{width:53px;height:40px}
+  .rvt-quote__avatar,.rvt-quote--impact .rvt-quote__avatar{--avatar-size:64px}
+  .rvt-quote--impact .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--impact .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-8)}
   .rvt-table tbody th,.rvt-table tbody td{padding-block:var(--rvt-spacing-20)}
   .rvt-table tbody th{font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);position:sticky;left:0;z-index:1;width:140px;min-width:140px;box-sizing:border-box;border-right:1px solid var(--rvt-border-default)}
   .rvt-table thead th:first-child{position:sticky;left:0;z-index:2;width:140px;min-width:140px;box-sizing:border-box}
@@ -3031,6 +3045,23 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     rows.forEach(r => r.addEventListener('change', sync));
     table.querySelectorAll('.rvt-table__action').forEach(b => b.addEventListener('click', e => e.preventDefault()));
   });
+  /* rvt-quote example. Impact holds one sentence; Compact can run to two. The photo needs no alt text: the name right under the quote names it. */
+  const QUOTE_ICON = '<svg class="rvt-quote__icon" viewBox="0 0 74.67 56" aria-hidden="true" focusable="false"><path d="M10.4 0H29.6L24 25.714H32V56H0V25.714L10.4 0Z"/><path d="M53.067 0H72.267L66.667 25.714H74.667V56H42.667V25.714L53.067 0Z"/></svg>';
+  const QUOTES = {
+    impact: {text: 'My research lab showed me what a biology degree can really do.', name: 'Jordan Morgan', title: 'Class of 2026, College of Arts and Sciences'},
+    compact: {text: 'My advisor helped me map every semester, so I could add a term abroad and still graduate on time. That plan made all the difference.', name: 'Jordan Morgan', title: 'Class of 2026, College of Arts and Sciences'}
+  };
+  const quoteEl = (size, layout) => {
+    const q = QUOTES[size] || QUOTES.impact;
+    const media = layout === 'avatar'
+      ? '<span class="rvt-avatar rvt-quote__avatar"><img src="img/avatar-example.jpg" width="600" height="600" alt=""></span>'
+      : QUOTE_ICON;
+    return `<figure class="rvt-quote${size === 'impact' ? ' rvt-quote--impact' : ''}" style="margin:0"><div class="rvt-quote__inner">
+      ${media}
+      <blockquote class="rvt-quote__text">${esc(q.text)}</blockquote>
+      <figcaption class="rvt-quote__by"><span class="rvt-quote__name">${esc(q.name)}</span><span class="rvt-quote__title">${esc(q.title)}</span></figcaption>
+    </div></figure>`;
+  };
   const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Parking and game day guide'];
   const billboardEl = (reversed, multiple) => `<div class="rvt-billboard-wrap"><div class="rvt-billboard${reversed ? ' rvt-billboard--reversed' : ''}">
       <div class="rvt-billboard__media"><img src="img/billboard-example.jpg" width="900" height="900" alt="An Indiana football player in a crimson number 80 jersey points ahead during a game."></div>
@@ -4633,6 +4664,22 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       html: (type, size) => `<div class="rvt-table-stack">${[false, true].map(striped =>
         `<figure class="rvt-table-example">${tableEl(type || 'default', size || 'default', striped)}<figcaption class="rvt-table-example__label" aria-hidden="true">${striped ? 'Striped' : 'Not striped'}</figcaption></figure>`).join('')}</div>`,
       wire: wireTable
+    },
+    /* rvt-quote: Size is the dropdown (Impact, Compact, in the page's order) and the Layout radio picks Default (quote icon) or Avatar (photo).
+       Every Breakpoint=Desktop frame is 1600px wide; the quote text itself stops at 1160px (Impact) or 985px (Compact).
+       On its own the quote sits flush left with the main content: Figma's 80px side padding is the layout gutter. */
+    quote: {
+      maxWidth: 1600, // Figma rvt-quote, Breakpoint=Desktop frame width (all four Desktop variants)
+      variantLabel: 'Select size', // the dropdown picks the Size
+      variants: [
+        {id: 'impact', label: 'Impact'},
+        {id: 'compact', label: 'Compact'}
+      ],
+      option: {id: 'layout', label: 'Layout', choices: [
+        {id: 'default', label: 'Default'},
+        {id: 'avatar', label: 'Avatar'}
+      ]},
+      html: (size, layout) => quoteEl(size || 'impact', layout || 'default')
     }
   };
   /* ---------- Layouts ----------
@@ -4658,7 +4705,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ${note ? `<p class="rvt-stat-group__note">${esc(note)}</p>` : ''}
     </div>`;
   const lpQuote = (text, name, title) => `<figure class="rvt-quote" style="margin:0"><div class="wrap rvt-quote__inner">
-      <svg class="rvt-quote__icon" viewBox="-1 -1 76.67 58" aria-hidden="true" focusable="false"><path d="M10.4 0H29.6L24 25.714H32V56H0V25.714L10.4 0Z"/><path d="M53.067 0H72.267L66.667 25.714H74.667V56H42.667V25.714L53.067 0Z"/></svg>
+      ${QUOTE_ICON}
       <blockquote class="rvt-quote__text">${esc(text)}</blockquote>
       <figcaption class="rvt-quote__by"><span class="rvt-quote__name">${esc(name)}</span><span class="rvt-quote__title">${esc(title)}</span></figcaption>
     </div></figure>`;
