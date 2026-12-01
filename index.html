@@ -2518,13 +2518,13 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 /* rvt-quote (2026-12-01, Figma Quote page). background/default; spacing/160 top and bottom on Desktop, spacing/80 (60px) on Mobile, every size.
    One left-aligned column; all text text/brand. The side padding in Figma is the layout gutter: in a layout the background runs edge to edge
    and the content sits in the page container (.wrap); on its own the quote sits flush left with the main content.
-   The icon or avatar sits 8px closer to the quote than the quote sits to the name (2026-12-01).
-   Compact (default): icon 64 x 48, avatar 80px; spacing/16 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
+   The icon or avatar sits closer to the quote than the quote sits to the name (2026-12-01): Impact 8px closer, Compact 4px closer.
+   Compact (default): icon 64 x 48, avatar 80px; spacing/20 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
    Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/32 (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
    Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
 .rvt-quote{padding-block:var(--rvt-spacing-160);background:var(--rvt-background-default);color:var(--rvt-text-brand)}
 .rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start}
-.rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
+.rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-20)}
 .rvt-quote__icon{display:block;flex:none;width:64px;height:48px;fill:none;stroke:var(--rvt-icon-brand);stroke-width:2;overflow:visible}
 .rvt-quote__icon path{vector-effect:non-scaling-stroke}
 .rvt-quote__avatar{--avatar-size:80px}
