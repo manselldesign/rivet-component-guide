@@ -52,6 +52,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. The button and file chips hug their text.
+
 Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Large: `component/button/height-lg`, 40px tall on Desktop and Mobile). Status is `rvt-badge` (Status Warning, Style Subtle). Each file chip is `rvt-button` (Type Form, Style Normal, Size Small) with a close icon that removes the file. Helper text is on by default, the same as other form fields. No outer padding on any breakpoint: the field fills its container and the page provides the side margins. Label, helper text and spacing match every other form field.
 
 | Element | Desktop | Mobile |

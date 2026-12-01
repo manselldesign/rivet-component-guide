@@ -62,6 +62,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. Each option hugs its text (the click target is the box or circle plus its label); Inline options sit side by side and wrap to the next line, `spacing/12` (12px) between lines.
+
 Shared rules: the same specs apply on Desktop and Mobile. Required labels end with an asterisk in `text/required`. Status messages use `rvt-alert` and sit between the label and the options. A disabled option shows its circle at 40% opacity. The option text and description stay at full opacity.
 
 | Element | Default | Inline |

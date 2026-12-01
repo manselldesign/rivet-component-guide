@@ -66,6 +66,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
+
 Shared rules: No fill and no radius, with a 1px `component/input/border` border on all sides. Value text is `component/input/text`. Both icons are 16px and `component/input/icon`. Focus adds a 2px `border/accent-strong` ring, 2px outside the field. The label is `text/strong` with a `text/required` asterisk. Status messages use `rvt-alert` (Inline) and sit between the label and the helper text, `spacing/8` (8px) above and below. Helper text is `body/xs/regular` (14 / 20px), `text/default`, `spacing/4` (4px) above the field. Sizes don't change on Mobile.
 
 | Element | Large | Medium | Small |

@@ -4482,13 +4482,13 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       wire: stage => stage.querySelectorAll('.rvt-card-feature__link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-checkbox: Type is the dropdown (Default, Inline). The stage shows every Status (Default, Info, Success, Warning, Danger) stacked 32px apart for the chosen type.
-       The component has no Breakpoint=Desktop frame, so each type is capped at its widest Figma frame. Native checkboxes: Tab to move, Space to check. */
+       Every form control fills its container; the layout's form column sets the width, up to 640px (every rvt-checkbox frame is 640 wide, 2026-12-01). Native checkboxes: Tab to move, Space to check. */
     checkbox: {
-      maxWidth: 520, // Figma rvt-checkbox, Type=Default, Status=Info frame width (the widest Type=Default frame)
+      maxWidth: 640, // Figma rvt-checkbox, every frame (Default and Inline) is 640px wide, the form column width
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
         {id: 'default', label: 'Default'},
-        {id: 'inline', label: 'Inline', maxWidth: 1272} // Figma rvt-checkbox, Type=Inline status frame width
+        {id: 'inline', label: 'Inline'}
       ],
       html: type => `<div class="rvt-checkbox-stack">${CHECKBOXES.map(g => checkboxGroup(g, type === 'inline' ? 'inline' : 'default')).join('')}</div>`
     },
@@ -4508,13 +4508,13 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       wire: wireDialogs
     },
     /* rvt-file-input: Type is the dropdown (No file yet, File picked). Choose file opens the real file picker; remove a chip to drop a file.
-       The component hugs its content (no fixed frame), so each type is capped at its measured width. */
+       Like every form control it fills its container, capped at the 640px form column (Figma Breakpoint=Desktop frames are 640 wide, 2026-12-01); the button and file chips hug their text. */
     'file-input': {
-      maxWidth: 300, // the Breakpoint=Desktop frames hug their content (318 / 446px with placeholder text): measured No file yet row 300px with Roboto Flex
+      maxWidth: 640, // Figma rvt-file-input, Breakpoint=Desktop frame width (form column)
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
         {id: 'none', label: 'No file yet'},
-        {id: 'picked', label: 'File picked', maxWidth: 480} // measured File picked row 478.7px with Roboto Flex, rounded up
+        {id: 'picked', label: 'File picked'}
       ],
       html: type => { if (type !== 'picked' && !fiAfter) fiFiles = FI_SAMPLE.slice(); return fileInputEl(type === 'picked' ? 'picked' : 'none'); },
       wire: wireFileInput
