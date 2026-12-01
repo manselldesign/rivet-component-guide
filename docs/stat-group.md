@@ -19,16 +19,26 @@ A row or grid of big numbers that each sum up one fact, like enrollment or job p
 - Don't use it for numbers that need a lot of explaining. Write them into the page copy instead
 
 ## Types
-
-### Type
 - **Default:** Four stats side by side. Use it for a quick overview across a wide page
 - **Grid:** Four stats in two rows of two. Use it in the main column of a details page, or when the stats need longer descriptions
 
-On phones, both types stack the stats in one column.
+On phones, both types stack the stats in one column. When a Default group has less room than it needs (under 960px wide), it shows two by two like Grid so the numbers never squeeze.
 
-### Optional parts
-- **Sticker:** A small illustration above each number. Pick one that matches the stat, like a graduation cap for degrees
-- **Note:** A line under the group for the source or date, like "Statistics are current as of 2024"
+## Default or Grid?
+**Ask: how much room does each stat need to explain itself?**
+
+| Behind the stats | Examples | Use |
+| --- | --- | --- |
+| A wide page with short, punchy figures | "750+ student organizations" on an About IU page | Default |
+| A campus overview that readers scan in one line | Enrollment, campuses, countries represented | Default |
+| A landing page banner of headline facts | "94% of graduates working or in grad school" on an admissions page | Default |
+| The main column beside a side menu | Career outcomes on a Career prep details page | Grid |
+| Descriptions that run two lines or more | "Of first-year students receive financial aid" | Grid |
+| Stats that pair up naturally | Internships and employers, scholarships and grants | Grid |
+
+## Optional parts
+- **Sticker:** Add a small illustration above each number only when it helps readers tell the stats apart. Pick one that matches the stat, like a graduation cap for degrees
+- **Note:** Add a line under the group only when the figures need a source or date, like "Statistics are current as of 2024"
 
 ## Writing tips
 - Lead with the number and keep it short, like "94%" or "$2.1 billion"
@@ -41,10 +51,19 @@ On phones, both types stack the stats in one column.
 
 ## Developer spec checklist
 
-Shared rules: The group has a `background/default` fill and a 1px `border/default` border. Stats are separated by 1px `border/default` dividers. Each stat shows an optional 64px sticker, then `spacing/24` (24px) below it the number in `component/number/strong` (42 / 44px) and the description in `tag/lg/regular` (16 / 24px), both `text/brand`, with `spacing/16` (16px) between them. The optional note is `tag/sm/regular` (12 / 16px), `text/accent`, `spacing/16` (16px) below the stats and `spacing/16` (16px) from the bottom edge. Every stat stacks in one column on Mobile.
+Shared rules: The group has a `background/default` fill. Its content sits flush left with the page content: no side padding on the group, and none before the first stat in each row. The horizontal lines (top, between rows, above the note, bottom) are 1px `border/default` and run past the group on both sides: beside a side menu they stop at the menu's border on the left and reach the page edge on the right; without a side menu they reach both page edges. Each line sits in its own 1px space, so it adds no height. There is no outer left or right border, only 1px `border/default` dividers between stats. Every stat stacks in one column on Mobile.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Stat padding | `spacing/64` top and bottom (64px), `spacing/32` left and right (32px) | `spacing/64` top and bottom (48px), `spacing/32` left and right (24px) |
-| Side padding around the stats | `spacing/48` left and right (48px). With the stat padding, content sits 80px in from each side, matching the page margin on index pages and the content margin on details pages | None, stats run edge to edge so content lines up with the 24px margin |
-| Note side padding | `spacing/80` left and right (80px) | `spacing/32` left and right (24px) |
+| Group | `background/default`, no side padding; content flush left with the page content | Same |
+| Horizontal lines | 1px `border/default` at the top, between rows, above the note and at the bottom; they run past the group to the side menu's border on the left (or the page edge without one) and to the page edge on the right | Same, edge to edge |
+| Columns | Default: four across (two by two when the group is under 960px wide). Grid: two across | One column |
+| Dividers between stats | 1px `border/default` between columns; no outer left or right border | None; stacked stats are separated by the horizontal lines |
+| Stat padding | `spacing/64` top and bottom (64px); `spacing/32` (32px) after a divider and on the right; none before the first stat in a row | `spacing/64` top and bottom (48px), no side padding |
+| Sticker (optional) | 64 x 64px, `color/brand/light` circle, `color/base/ultra-light` fill, `color/brand/main` art; the same in every theme. Decorative, hidden from screen readers | Same |
+| Sticker to number | `spacing/24` (24px) | `spacing/24` (24px) |
+| Number | `component/number/strong` (42 / 44px, weight 825, width 150%), `text/brand`; trimmed to cap height and baseline (`text-box: trim-both cap alphabetic`), so it measures 30px tall | Same |
+| Number to description | `spacing/16` (16px) | `spacing/16` (16px) |
+| Description | `tag/lg/regular` (16 / 24px, Roboto Mono, weight 350, tracking 1px `--rvt-font-tracking-lg`), `text/brand` | Same |
+| Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 1px), `text/accent`; `spacing/16` (16px) above and below, flush left | Same |
+| Markup | A `ul` of stats, each an `li` with the sticker and a `p` holding the number and description, so screen readers read each stat as one item ("94% Of graduates working…") | Same |

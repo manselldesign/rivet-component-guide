@@ -2557,17 +2557,46 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-hub--compact .rvt-list-hub__arrow svg{width:12px;height:12px}
 .rvt-list-hub--compact .rvt-list-hub__desc{margin-top:var(--rvt-spacing-4);padding-left:var(--rvt-spacing-20);font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
 
-/* rvt-stat-group, Grid: background/default with a 1px border/default border drawn inside; stats two across, 1px border/default dividers.
-   Stat: spacing/64 top and bottom, spacing/32 sides; spacing/48 each side of the grid. Number component/number/strong, description
-   tag/lg/regular, both text/brand, spacing/16 apart. Note: its own row under the stats with a 1px border/default line above it; tag/sm/regular text/accent, spacing/16 above and below, spacing/80 sides. */
-.rvt-stat-group{background:var(--rvt-background-default);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
-.rvt-stat-group__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0 var(--rvt-spacing-48);list-style:none}
-.rvt-stat{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);margin:0;padding:var(--rvt-spacing-64) var(--rvt-spacing-32);color:var(--rvt-text-brand)}
-.rvt-stat:nth-child(even){border-left:1px solid var(--rvt-border-default)}
-.rvt-stat:nth-child(n+3){border-top:1px solid var(--rvt-border-default)}
-.rvt-stat__number{font:var(--rvt-font-component-number-strong);font-stretch:var(--rvt-font-width-normal)}
-.rvt-stat__label{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
-.rvt-stat-group__note{margin:0;padding:var(--rvt-spacing-16) var(--rvt-spacing-80);border-top:1px solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-accent)}
+/* rvt-stat-group (2026-12-01, Figma Stat group page). background/default. Type=Default: four stats across. Type=Grid (--grid): two by two. Mobile (under 768px): one column, both types.
+   Under 960px of group width a Default group shows two by two, so big numbers never squeeze (Figma has no in-between size).
+   Content sits flush left with the page content: no side padding on the group and none before the first stat in each row.
+   Lines (1px border/default): the horizontal ones (top, between rows, above the note, bottom) run past the group on both sides and are clipped by the main
+   content area (#app), so beside a side menu they stop at its border on the left and reach the page edge on the right; without one they reach both page edges.
+   They are drawn in their own 1px space, so they add no height. There is no outer left or right border; only the dividers between stats.
+   Stat: spacing/64 top and bottom (48px on Mobile), spacing/32 after a divider and on the right (none on Mobile).
+   Optional 64px sticker, spacing/24 above the number. Number component/number/strong (42 / 44px, weight 825, width 150%), trimmed to cap height and baseline;
+   description tag/lg/regular (16 / 24px); both text/brand, spacing/16 apart.
+   Note: its own row under the stats with a line above it; tag/sm/regular text/accent, spacing/16 above and below, flush left. */
+#app:has(.rvt-stat-group){overflow-x:clip}
+.rvt-stat-group{position:relative;container-type:inline-size;background:var(--rvt-background-default)}
+.rvt-stat-group::before,.rvt-stat-group::after,.rvt-stat::before,.rvt-stat-group__note::before{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--rvt-border-default);pointer-events:none}
+.rvt-stat-group::before{top:0}
+.rvt-stat-group::after{bottom:0}
+.rvt-stat-group__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:1px 0 0;list-style:none}
+.rvt-stat-group--grid .rvt-stat-group__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rvt-stat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24);min-width:0;margin:0;padding:var(--rvt-spacing-64) var(--rvt-spacing-32);color:var(--rvt-text-brand)}
+.rvt-stat:first-child{padding-left:0}
+.rvt-stat+.rvt-stat{border-left:1px solid var(--rvt-border-default)}
+.rvt-stat-group--grid .rvt-stat:nth-child(odd){padding-left:0;border-left:0}
+.rvt-stat-group--grid .rvt-stat:nth-child(n+3){border-top:1px solid var(--rvt-border-default)}
+.rvt-stat::before{display:none;top:-1px}
+.rvt-stat-group--grid .rvt-stat:nth-child(n+3)::before{display:block}
+.rvt-stat__sticker{flex:none;display:block;width:64px;height:64px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-stat__sticker svg{display:block;width:100%;height:100%}
+.rvt-stat__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-stat__sticker .art{fill:currentColor}
+.rvt-stat__body{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0}
+.rvt-stat__number{font:var(--rvt-font-component-number-strong);font-stretch:150%;overflow-wrap:break-word;text-box:trim-both cap alphabetic} /* component number width is 150% (no width variable yet) */
+.rvt-stat__label{font:var(--rvt-font-tag-lg-regular);letter-spacing:var(--rvt-font-tracking-lg);overflow-wrap:break-word}
+.rvt-stat-group__note{position:relative;margin:0;padding:var(--rvt-spacing-16) 0 calc(var(--rvt-spacing-16) + 1px);border-top:1px solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-accent)}
+.rvt-stat-group__note::before{top:-1px}
+.rvt-stat-group:not(:has(.rvt-stat-group__note)) .rvt-stat-group__grid{padding-bottom:1px}
+@container (max-width:959.98px){
+  .rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat-group__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(odd){padding-left:0;border-left:0}
+  .rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(n+3){border-top:1px solid var(--rvt-border-default)}
+  .rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(n+3)::before{display:block}
+}
 
 /* rvt-quote (2026-12-01, Figma Quote page). background/default; spacing/160 top and bottom on Desktop, spacing/80 (60px) on Mobile, every size.
    One left-aligned column; all text text/brand. The side padding in Figma is the layout gutter: in a layout the background runs edge to edge
@@ -2661,10 +2690,10 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-list-hub__desc{margin-top:var(--rvt-spacing-8)}
   .rvt-list-hub--compact .rvt-list-hub__item{padding:var(--rvt-spacing-12) 0}
   .rvt-list-hub--compact .rvt-list-hub__desc{margin-top:var(--rvt-spacing-4)}
-  .rvt-stat-group__grid{grid-template-columns:1fr;padding:0}
-  .rvt-stat:nth-child(even){border-left:0}
-  .rvt-stat:nth-child(n+2){border-top:1px solid var(--rvt-border-default)}
-  .rvt-stat-group__note{padding-inline:var(--rvt-spacing-32)}
+  .rvt-stat-group__grid,.rvt-stat-group--grid .rvt-stat-group__grid,.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat-group__grid{grid-template-columns:1fr}
+  .rvt-stat,.rvt-stat-group--grid .rvt-stat:nth-child(odd),.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(odd){padding-inline:0}
+  .rvt-stat+.rvt-stat,.rvt-stat-group--grid .rvt-stat+.rvt-stat,.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat+.rvt-stat{border-left:0;border-top:1px solid var(--rvt-border-default)}
+  .rvt-stat+.rvt-stat::before{display:block;top:-1px}
   .rvt-quote{padding-block:var(--rvt-spacing-80)}
   .rvt-quote__icon,.rvt-quote--impact .rvt-quote__icon{width:53px;height:40px}
   .rvt-quote__avatar,.rvt-quote--impact .rvt-quote__avatar{--avatar-size:64px}
@@ -4203,6 +4232,30 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const tag = kind === 'ordered' ? 'ol' : 'ul';
     return `<${tag} class="${cls}"${kind === 'inline' ? ' aria-label="Topics"' : ''}>${listItems(LIST_SAMPLES[kind], tag)}</${tag}>`;
   };
+  /* rvt-stat-group stickers (Rivet 3 Stickers, Color=Crimson, Container=True, 64 x 64): color/brand/light circle, color/base/ultra-light fill, color/brand/main art.
+     They keep these colors in every theme, like the Figma Dark and Crimson demos. */
+  const STAT_STICKER = {
+    'campus-center': {fill: ['M44 47.2H35.2V34.4H44V47.2Z', 'M49.218 30.4L48.258 32.8H29.342L28.382 30.4H49.218Z', 'M33.6 34.4V47.2H28.8V38.4H20V32.8H27.506L28.07 33.928L28.258 34.4H33.6Z', 'M45.6 34.4V47.2H48V34.4H45.6Z', 'M34.4 28.8H37.6V12H34.4V28.8Z', 'M39.2 28.8H44V20H39.2V28.8Z', 'M27.2 47.2H15.2V40H27.2V47.2Z'],
+      art: ['M39.2 10.4H32.8V28.8H26.018L26.978 31.2H18.4V38.4H13.6V48.8H49.6V33.754L51.582 28.8H45.6V18.4H39.2V10.4ZM35.2 47.2H44V34.4H35.2V47.2ZM48.258 32.8L49.218 30.4H28.382L29.342 32.8H48.258ZM33.6 47.2V34.4H28.258L28.07 33.928L27.506 32.8H20V38.4H28.8V47.2H33.6ZM45.6 47.2V34.4H48V47.2H45.6ZM37.6 28.8H34.4V12H37.6V28.8ZM44 28.8H39.2V20H44V28.8ZM15.2 47.2H27.2V40H15.2V47.2Z']},
+    cap: {fill: ['M44.279 29.638L48.11 27.2L32 16.948L15.89 27.2L32 37.452L42.912 30.508C42.321 29.038 40.882 28 39.2 28H32V26.4H39.2C41.449 26.4 43.388 27.726 44.279 29.638Z', 'M43.2 38.747V32.221L32 39.348L20.8 32.221V38.747L32 45.467L43.2 38.747Z'],
+      art: ['M32 15.052L51.09 27.2L44.8 31.203V45.814C45.278 46.091 45.6 46.608 45.6 47.2C45.6 48.084 44.884 48.8 44 48.8C43.116 48.8 42.4 48.084 42.4 47.2C42.4 46.608 42.722 46.091 43.2 45.814V40.613L32 47.333L19.2 39.653V31.203L12.91 27.2L32 15.052ZM48.11 27.2L44.279 29.638C43.388 27.726 41.449 26.4 39.2 26.4H32V28H39.2C40.882 28 42.321 29.038 42.912 30.508L32 37.452L15.89 27.2L32 16.948L48.11 27.2ZM43.2 32.221V38.747L32 45.467L20.8 38.747V32.221L32 39.348L43.2 32.221Z']},
+    'dollar-sign': {fill: ['M21.6 27.6C21.6 25.612 23.212 24 25.2 24H31.2V31.2H25.2C23.212 31.2 21.6 29.588 21.6 27.6Z', 'M32.8 40V32.8H38.8C40.788 32.8 42.4 34.412 42.4 36.4C42.4 38.388 40.788 40 38.8 40H32.8Z', 'M14.4 32C14.4 22.28 22.28 14.4 32 14.4C41.72 14.4 49.6 22.28 49.6 32C49.6 41.72 41.72 49.6 32 49.6C22.28 49.6 14.4 41.72 14.4 32ZM25.2 22.4H31.2V20H32.8V22.4H39.2C40.967 22.4 42.4 23.833 42.4 25.6H40.8C40.8 24.716 40.084 24 39.2 24H32.8V31.2H38.8C41.672 31.2 44 33.528 44 36.4C44 39.272 41.672 41.6 38.8 41.6H32.8V44H31.2V41.6H24.693C22.926 41.6 21.493 40.167 21.493 38.4H23.093C23.093 39.284 23.81 40 24.693 40H31.2V32.8H25.2C22.328 32.8 20 30.472 20 27.6C20 24.728 22.328 22.4 25.2 22.4Z'],
+      art: ['M31.2 22.4H25.2C22.328 22.4 20 24.728 20 27.6C20 30.472 22.328 32.8 25.2 32.8H31.2V40H24.693C23.81 40 23.093 39.284 23.093 38.4H21.493C21.493 40.167 22.926 41.6 24.693 41.6H31.2V44H32.8V41.6H38.8C41.672 41.6 44 39.272 44 36.4C44 33.528 41.672 31.2 38.8 31.2H32.8V24H39.2C40.084 24 40.8 24.716 40.8 25.6H42.4C42.4 23.833 40.967 22.4 39.2 22.4H32.8V20H31.2V22.4ZM25.2 24C23.212 24 21.6 25.612 21.6 27.6C21.6 29.588 23.212 31.2 25.2 31.2H31.2V24H25.2ZM32.8 32.8V40H38.8C40.788 40 42.4 38.388 42.4 36.4C42.4 34.412 40.788 32.8 38.8 32.8H32.8Z', 'M12.8 32C12.8 21.396 21.396 12.8 32 12.8C42.604 12.8 51.2 21.396 51.2 32C51.2 42.604 42.604 51.2 32 51.2C21.396 51.2 12.8 42.604 12.8 32ZM32 14.4C22.28 14.4 14.4 22.28 14.4 32C14.4 41.72 22.28 49.6 32 49.6C41.72 49.6 49.6 41.72 49.6 32C49.6 22.28 41.72 14.4 32 14.4Z']},
+    globe: {fill: ['M25.343 19.383C26.961 16.52 29.03 14.803 31.2 14.462V31.2H22.41C22.525 26.553 23.637 22.4 25.343 19.383Z', 'M23.95 18.595C22.089 21.887 20.925 26.321 20.809 31.2H14.418C14.75 23.775 19.682 17.547 26.433 15.298C25.501 16.207 24.667 17.327 23.95 18.595Z', 'M20.809 32.8H14.418C14.75 40.225 19.682 46.452 26.433 48.701C25.501 47.793 24.667 46.673 23.95 45.404C22.089 42.113 20.925 37.679 20.809 32.8Z', 'M31.2 32.8H22.41C22.525 37.447 23.637 41.6 25.343 44.617C26.961 47.48 29.03 49.197 31.2 49.537V32.8Z', 'M38.657 44.617C37.039 47.48 34.97 49.197 32.8 49.537V32.8H41.59C41.475 37.447 40.363 41.6 38.657 44.617Z', 'M40.05 45.404C41.911 42.113 43.075 37.679 43.191 32.8H49.582C49.25 40.225 44.318 46.452 37.567 48.701C38.499 47.793 39.333 46.673 40.05 45.404Z', 'M43.191 31.2H49.582C49.25 23.775 44.318 17.547 37.567 15.298C38.499 16.207 39.333 17.327 40.05 18.595C41.911 21.887 43.075 26.321 43.191 31.2Z', 'M32.8 31.2H41.59C41.475 26.553 40.363 22.4 38.657 19.383C37.039 16.52 34.97 14.803 32.8 14.462V31.2Z'],
+      art: ['M51.2 32C51.2 42.604 42.604 51.2 32 51.2C21.396 51.2 12.8 42.604 12.8 32C12.8 21.396 21.396 12.8 32 12.8C42.604 12.8 51.2 21.396 51.2 32ZM31.2 14.462C29.03 14.803 26.961 16.52 25.343 19.383C23.637 22.4 22.525 26.553 22.41 31.2H31.2V14.462ZM20.809 31.2C20.925 26.321 22.089 21.887 23.95 18.595C24.667 17.327 25.501 16.207 26.433 15.298C19.682 17.547 14.75 23.775 14.418 31.2H20.809ZM14.418 32.8H20.809C20.925 37.679 22.089 42.113 23.95 45.404C24.667 46.673 25.501 47.793 26.433 48.701C19.682 46.452 14.75 40.225 14.418 32.8ZM22.41 32.8H31.2V49.537C29.03 49.197 26.961 47.48 25.343 44.617C23.637 41.6 22.525 37.447 22.41 32.8ZM32.8 49.537C34.97 49.197 37.039 47.48 38.657 44.617C40.363 41.6 41.475 37.447 41.59 32.8H32.8V49.537ZM43.191 32.8C43.075 37.679 41.911 42.113 40.05 45.404C39.333 46.673 38.499 47.793 37.567 48.701C44.318 46.452 49.25 40.225 49.582 32.8H43.191ZM49.582 31.2H43.191C43.075 26.321 41.911 21.887 40.05 18.595C39.333 17.327 38.499 16.207 37.567 15.298C44.318 17.547 49.25 23.775 49.582 31.2ZM41.59 31.2H32.8V14.462C34.97 14.803 37.039 16.52 38.657 19.383C40.363 22.4 41.475 26.553 41.59 31.2Z']}
+  };
+  const statSticker = name => STAT_STICKER[name] ? `<span class="rvt-stat__sticker"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">${STAT_STICKER[name].fill.map(d => `<path class="fill" d="${d}"/>`).join('')}${STAT_STICKER[name].art.map(d => `<path class="art" fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg></span>` : '';
+  /* One stat group. type: 'default' (four across) or 'grid' (two by two). Each stat: {sticker?, number, label}. */
+  const statGroupEl = (type, stats, note) => `<div class="rvt-stat-group${type === 'grid' ? ' rvt-stat-group--grid' : ''}">
+      <ul class="rvt-stat-group__grid">${stats.map(st => `<li class="rvt-stat">${statSticker(st.sticker)}<p class="rvt-stat__body"><span class="rvt-stat__number">${esc(st.number)}</span><span class="rvt-stat__label">${esc(st.label)}</span></p></li>`).join('')}</ul>
+      ${note ? `<p class="rvt-stat-group__note">${esc(note)}</p>` : ''}
+    </div>`;
+  const STAT_DEMO = [
+    {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
+    {sticker: 'cap', number: '94%', label: 'Of graduates employed or in grad school'},
+    {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'},
+    {sticker: 'globe', number: '160+', label: 'Countries our students come from'}
+  ];
   const demos = {
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
@@ -4718,6 +4771,16 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       html: type => { if (type !== 'files' && !esAfter) esFiles = ES_FILES.slice(); return emptyStateEl(type === 'files' ? 'files' : 'empty'); },
       wire: wireEmptyState
     },
+    /* rvt-stat-group: Type is the dropdown (Default, Grid), each capped at its own Breakpoint=Desktop frame width. Stickers and the note are on, like the Figma default. */
+    'stat-group': {
+      maxWidth: 1600, // Figma rvt-stat, Breakpoint=Desktop, Type=Default frame width
+      variantLabel: 'Select type', // the dropdown picks the Type
+      variants: [
+        {id: 'default', label: 'Default', maxWidth: 1600}, // Figma Breakpoint=Desktop, Type=Default: 1600px
+        {id: 'grid', label: 'Grid', maxWidth: 940} // Figma Breakpoint=Desktop, Type=Grid: 940px
+      ],
+      html: type => statGroupEl(type === 'grid' ? 'grid' : 'default', STAT_DEMO, '*Statistics are current as of 2024')
+    },
     /* rvt-tabs: Type is the variant (Contained, Segmented), each capped at its own Breakpoint=Desktop frame width. */
     tabs: {
       maxWidth: 1024, // Figma rvt-tabs, Breakpoint=Desktop, Type=Contained frame width
@@ -4820,10 +4883,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         ${it.desc ? `<p class="rvt-list-hub__desc">${esc(it.desc)}</p>` : ''}
       </li>`).join('')}</ul>
     </nav>`;
-  const lpStats = (stats, note) => `<div class="rvt-stat-group">
-      <ul class="rvt-stat-group__grid">${stats.map(st => `<li class="rvt-stat"><span class="rvt-stat__number">${esc(st.number)}</span><span class="rvt-stat__label">${esc(st.label)}</span></li>`).join('')}</ul>
-      ${note ? `<p class="rvt-stat-group__note">${esc(note)}</p>` : ''}
-    </div>`;
+  const lpStats = (stats, note) => statGroupEl('grid', stats, note); // the Details Page layout uses Type=Grid with stickers, like its Figma instance
   const lpQuote = (text, name, title) => `<figure class="rvt-quote" style="margin:0"><div class="wrap rvt-quote__inner">
       ${QUOTE_ICON}
       <blockquote class="rvt-quote__text">${esc(text)}</blockquote>
@@ -4896,10 +4956,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         <p>At IU, we lead with heart. Many schools and departments build service learning into their courses, so you can help the community while you use what you learn in class.</p>
       </div>`)}
       ${lpSection(lpStats([
-        {number: '94%', label: 'Of graduates working or in grad school within six months'},
-        {number: '2,000+', label: 'Internships posted each semester'},
-        {number: '200+', label: 'Employers on campus each fall'},
-        {number: '12', label: 'Career centers across campus'}
+        {sticker: 'cap', number: '94%', label: 'Of graduates working or in grad school within six months'},
+        {sticker: 'dollar-sign', number: '2,000+', label: 'Internships posted each semester'},
+        {sticker: 'campus-center', number: '200+', label: 'Employers on campus each fall'},
+        {sticker: 'globe', number: '12', label: 'Career centers across campus'}
       ], '*Statistics are current as of 2024'))}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Start at your career center</h2>
