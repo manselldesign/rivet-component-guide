@@ -87,7 +87,7 @@ Check these before the page goes live. Each one names who owns it.
 | Space above each section | `spacing/64` (64px). Applies to the quote and footer too, outside their background | `spacing/64` (48px) |
 | Section that opens with a section heading | No space added. The heading's own `spacing/96` above is the gap (96px) | Same (72px) |
 | Text width | Text blocks, cards, tables, list hubs and the contact card are capped at 920px | Full content width |
-| Content width | Image hubs and stat groups use the full content width | Same |
+| Content width | Stat groups use the full content width. Image hubs line up with the content on the left and run 40px into the right margin (20px beside the side menu), so photos sit a little wider than the text | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
 | Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: in the main content column, flush left with the other sections. Without side navigation: follows the header, content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
 | Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |

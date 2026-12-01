@@ -2836,6 +2836,11 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 @media (min-width:1024px){body.has-rail .lp-band--footer .rvt-footer::before{left:calc(var(--gutter-l) * -1)}}
 /* Hero bottom rule beside a side menu (2026-12-01; layouts with side navigation and the dochub's own examples): runs left through the page gutter to meet the menu's border, like the footer's top border, and never crosses the menu. */
 @media (min-width:1024px){body.has-rail .rvt-hero-callout__inner::after,body.has-rail .rvt-hero-profile--default .rvt-hero-profile__inner::after{left:calc(var(--gutter-l) * -1)}}
+/* Image hub in a layout (2026-12-01): lines up with the content on the left and runs into the right margin, so photos sit a little wider than the text.
+   Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/20 (1096px on a 1440 page),
+   so it never touches the window edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
+@media (min-width:768px){.lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-40) * -1)}}
+@media (min-width:1024px){body.has-rail .lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-20) * -1)}}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
