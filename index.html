@@ -2532,30 +2532,93 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-example{margin:0}
 .rvt-list-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
-/* rvt-list-hub, Single list hub with links: eyebrow tag/sm/caps text/brand (spacing/16 below); one 1px border/default line above every
-   item and under the last. Default: item spacing/20 top and bottom, spacing/16 sides; 16px arrow in a 24px-tall box, spacing/8 to the
-   title; title action/xl/strong-fixed; description body/sm/regular, spacing/12 above, indented spacing/24.
-   Compact: spacing/12 top and bottom, no side padding; 12px arrow, spacing/4 to the title; title action/lg/strong; description
-   body/xs/regular, spacing/4 above, indented spacing/20. Hover: the title turns text/accent and underlines. */
-.rvt-list-hub__eyebrow{margin:0 0 var(--rvt-spacing-16);font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
+/* rvt-list-hub (List hub page). Every layout shares one item build; the spacing that changes with Size, Type and Breakpoint lives in --lh-* variables.
+   Layout: Single list hub (eyebrow + items); Image with links and Text with links (--split: two equal columns, spacing/64 apart, the list column spacing/4 lower,
+   stacked with spacing/32 when the hub is under 768px wide); TOC (--toc: a box with a 1px border/default edge drawn inside, the eyebrow in its own row above a 1px rule).
+   Eyebrow tag/sm/caps text/brand, spacing/12 below (Compact and Mobile spacing/8). One 1px border/default line above every item; the last item has no line
+   and no padding below it (not in TOC, whose items have no lines).
+   Item, Default: spacing/20 top and bottom, spacing/16 sides (Mobile spacing/16, no sides). Optional tag tag/sm/regular text/brand, spacing/4 below.
+   16px arrow (icon/strong) in a 16 x 24 box, spacing/8 to the title; title action/xl/strong-fixed text/strong, up to 800px wide.
+   Description body/base/regular text/default, spacing/12 above (Mobile spacing/8), up to 750px including the indent. Metadata lines label body/sm/strong +
+   value body/sm/regular, spacing/12 above, spacing/4 apart. Badges spacing/16 above, spacing/12 apart. Tag, description, metadata and badges are indented
+   spacing/24 so they line up with the title.
+   Compact: spacing/12 top and bottom, no sides; 12px arrow in the same 16 x 24 box, spacing/4 to the title (indent spacing/20); title action/lg/strong;
+   description body/xs/regular spacing/4 above; metadata body/xs, spacing/8 above.
+   Checklist (no links): a component/list-hub/check-background circle (X: component/list-hub/x-background) with a component/list-hub/icon glyph instead
+   of the arrow. Default Desktop: 32px circle, 16px glyph, spacing/12 to the title, which gets spacing/4 on top so line one centers on the circle (indent 44px);
+   description and metadata spacing/8 above. Mobile and Compact: 24px circle, 12px glyph, spacing/8 to the title (indent 32px).
+   Hover (links only): the title turns text/accent and underlines, the arrow turns icon/accent, 150ms. The size never changes. */
+.rvt-list-hub-wrap{container-type:inline-size}
+.rvt-list-hub{--lh-pad-y:var(--rvt-spacing-20);--lh-pad-x:var(--rvt-spacing-16);--lh-indent:var(--rvt-spacing-24);--lh-gap:var(--rvt-spacing-8);
+  --lh-desc-gap:var(--rvt-spacing-12);--lh-meta-gap:var(--rvt-spacing-12);--lh-eyebrow-gap:var(--rvt-spacing-12)}
+.rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-20);--lh-gap:var(--rvt-spacing-4);
+  --lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist{--lh-indent:calc(32px + var(--rvt-spacing-12));--lh-gap:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-32);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub__eyebrow{margin:0 0 var(--lh-eyebrow-gap,var(--rvt-spacing-12));font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
 .rvt-list-hub__items{list-style:none;margin:0;padding:0}
-.rvt-list-hub__item{margin:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-16);border-top:1px solid var(--rvt-border-default)}
+.rvt-list-hub__item{margin:0;padding:var(--lh-pad-y,var(--rvt-spacing-20)) var(--lh-pad-x,var(--rvt-spacing-16));border-top:1px solid var(--rvt-border-default)}
 /* Every list hub, every size and breakpoint: the last item has no rule below it and no padding below it. */
 .rvt-list-hub__items>.rvt-list-hub__item:last-child{border-bottom:0;padding-bottom:0}
-.rvt-list-hub__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);color:var(--rvt-text-strong);text-decoration:none;
-  font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded)}
-.rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:24px;color:var(--rvt-icon-strong)}
+.rvt-list-hub__tag{margin:0;padding:0 0 var(--rvt-spacing-4) var(--lh-indent);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+.rvt-list-hub__link{display:flex;width:fit-content;max-width:800px;align-items:flex-start;gap:var(--lh-gap,var(--rvt-spacing-8));color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:color .15s ease-out}
+.rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:24px;color:var(--rvt-icon-strong);transition:color .15s ease-out}
 .rvt-list-hub__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
+.rvt-list-hub__label{min-width:0}
 .rvt-list-hub__link:hover{color:var(--rvt-text-accent)}
 .rvt-list-hub__link:hover .rvt-list-hub__label{text-decoration:underline}
 .rvt-list-hub__link:hover .rvt-list-hub__arrow{color:var(--rvt-icon-accent)}
 .rvt-list-hub__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
-.rvt-list-hub__desc{margin:var(--rvt-spacing-12) 0 0;padding-left:var(--rvt-spacing-24);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
-.rvt-list-hub--compact .rvt-list-hub__item{padding:var(--rvt-spacing-12) 0}
-.rvt-list-hub--compact .rvt-list-hub__link{gap:var(--rvt-spacing-4);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
-.rvt-list-hub--compact .rvt-list-hub__arrow{width:12px}
+.rvt-list-hub__desc{box-sizing:border-box;max-width:750px;margin:0;padding:var(--lh-desc-gap,var(--rvt-spacing-12)) 0 0 var(--lh-indent,var(--rvt-spacing-24));color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__meta{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);margin:0;padding:var(--lh-meta-gap) 0 0 var(--lh-indent);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__meta>div{margin:0}
+.rvt-list-hub__meta dt{display:inline;font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__meta dd{display:inline;margin:0}
+.rvt-list-hub__badges{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-16) 0 0 var(--lh-indent)}
+.rvt-list-hub--compact .rvt-list-hub__link{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-list-hub--compact .rvt-list-hub__arrow svg{width:12px;height:12px}
-.rvt-list-hub--compact .rvt-list-hub__desc{margin-top:var(--rvt-spacing-4);padding-left:var(--rvt-spacing-20);font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-list-hub--compact .rvt-list-hub__desc{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--compact .rvt-list-hub__meta{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--compact .rvt-list-hub__meta dt{font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Checklist: marker + title (not a link). */
+.rvt-list-hub__head{display:flex;max-width:800px;align-items:flex-start;gap:var(--lh-gap)}
+.rvt-list-hub--checklist .rvt-list-hub__marker{width:32px;height:32px}
+.rvt-list-hub--checklist .rvt-list-hub__marker svg{width:16px;height:16px}
+.rvt-list-hub__marker--x{background:var(--rvt-component-list-hub-x-background)}
+.rvt-list-hub--checklist .rvt-list-hub__title{padding-top:var(--rvt-spacing-4);color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__marker{width:24px;height:24px}
+.rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__marker svg{width:12px;height:12px}
+.rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__title{padding-top:0;font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Image with links and Text with links. */
+.rvt-list-hub--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--rvt-spacing-64);align-items:start}
+.rvt-list-hub__list{min-width:0}
+.rvt-list-hub--split .rvt-list-hub__list{padding-top:var(--rvt-spacing-4)}
+.rvt-list-hub__media{margin:0;min-width:0}
+.rvt-list-hub__media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
+.rvt-list-hub__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-40);min-width:0;overflow-wrap:break-word}
+.rvt-list-hub__intro-text{align-self:stretch}
+.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-12);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__lede{margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+@container (max-width:767px){
+  .rvt-list-hub--split{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-32)}
+}
+/* TOC: both sizes use the Compact item, title only, on Desktop and Mobile (Compact only tightens the space under the eyebrow). Items have no lines. */
+.rvt-list-hub--toc{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-gap:var(--rvt-spacing-4);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
+.rvt-list-hub--toc .rvt-list-hub__eyebrow{margin:0;padding:var(--rvt-spacing-16) var(--rvt-spacing-24)}
+.rvt-list-hub--toc.rvt-list-hub--compact .rvt-list-hub__eyebrow{padding-bottom:var(--rvt-spacing-8)}
+.rvt-list-hub--toc .rvt-list-hub__items{padding:var(--rvt-spacing-20) var(--rvt-spacing-24);box-shadow:inset 0 1px 0 var(--rvt-border-default)} /* the line under the eyebrow is drawn inside, like Figma, so it adds no height */
+.rvt-list-hub--toc .rvt-list-hub__item,.rvt-list-hub--toc .rvt-list-hub__items>.rvt-list-hub__item:last-child{padding:var(--lh-pad-y) 0;border-top:0}
+.rvt-list-hub--toc .rvt-list-hub__link{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--toc .rvt-list-hub__arrow svg{width:12px;height:12px}
 
 /* rvt-stat-group (2026-12-01, Figma Stat group page). background/default. Type=Default: four stats across. Type=Grid (--grid): two by two. Mobile (under 768px): one column, both types.
    Under 960px of group width a Default group shows two by two, so big numbers never squeeze (Figma has no in-between size).
@@ -2686,10 +2749,21 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    on Dark and Crimson pages they follow the page. */
 .lp-band{background:var(--rvt-background-default)}
 @media (max-width:767px){
-  .rvt-list-hub__item{padding:var(--rvt-spacing-16) 0}
-  .rvt-list-hub__desc{margin-top:var(--rvt-spacing-8)}
-  .rvt-list-hub--compact .rvt-list-hub__item{padding:var(--rvt-spacing-12) 0}
-  .rvt-list-hub--compact .rvt-list-hub__desc{margin-top:var(--rvt-spacing-4)}
+  .rvt-list-hub{--lh-pad-y:var(--rvt-spacing-16);--lh-pad-x:0px;--lh-desc-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
+  .rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-4)}
+  .rvt-list-hub--checklist{--lh-indent:var(--rvt-spacing-40);--lh-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-12)}
+  .rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-40);--lh-meta-gap:var(--rvt-spacing-8)}
+  .rvt-list-hub--checklist .rvt-list-hub__marker{width:24px;height:24px}
+  .rvt-list-hub--checklist .rvt-list-hub__marker svg{width:12px;height:12px}
+  .rvt-list-hub--checklist .rvt-list-hub__title{padding-top:0}
+  .rvt-list-hub__kicker{padding-bottom:var(--rvt-spacing-8)}
+  .rvt-list-hub__headline{font:var(--rvt-font-display-sm-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-list-hub__lede{padding-top:var(--rvt-spacing-20)}
+  .rvt-list-hub__intro{gap:var(--rvt-spacing-32)}
+  .rvt-list-hub--toc .rvt-list-hub__eyebrow{padding-top:var(--rvt-spacing-12);padding-bottom:var(--rvt-spacing-12)}
+  .rvt-list-hub--toc.rvt-list-hub--compact .rvt-list-hub__eyebrow{padding-bottom:var(--rvt-spacing-8)}
+  .rvt-list-hub--toc .rvt-list-hub__items{padding:var(--rvt-spacing-16) var(--rvt-spacing-24)}
+  .rvt-list-hub--toc{--lh-pad-y:var(--rvt-spacing-12)} /* TOC items stay Compact on Mobile too */
   .rvt-stat-group__grid,.rvt-stat-group--grid .rvt-stat-group__grid,.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat-group__grid{grid-template-columns:1fr}
   .rvt-stat,.rvt-stat-group--grid .rvt-stat:nth-child(odd),.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(odd){padding-inline:0}
   .rvt-stat+.rvt-stat,.rvt-stat-group--grid .rvt-stat+.rvt-stat,.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat+.rvt-stat{border-left:0;border-top:1px solid var(--rvt-border-default)}
@@ -4256,6 +4330,66 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'},
     {sticker: 'globe', number: '160+', label: 'Countries our students come from'}
   ];
+  /* rvt-list-hub example content: what an admitted IU Bloomington student does next (Default, links), and what you need to apply (Checklist).
+     Every item shows every optional part (tag, description, two metadata lines, a badge), the same parts on every item. */
+  const LIST_HUB = {
+    links: {
+      eyebrow: 'Next steps for admitted students',
+      items: [
+        {tag: 'Enrollment', title: 'Confirm your enrollment', desc: 'Pay your enrollment deposit to save your place in the fall class.', meta: [['Deadline:', 'May 1'], ['Where:', 'One.IU']], badge: 'Required'},
+        {tag: 'Housing', title: 'Apply for campus housing', desc: 'Pick your residence hall and roommate preferences once you’ve confirmed.', meta: [['Opens:', 'February 1'], ['Where:', 'One.IU']], badge: 'Required'},
+        {tag: 'Financial aid', title: 'Review your financial aid offer', desc: 'See your grants, scholarships and loans, then accept the aid you want to use.', meta: [['Available:', 'Mid-April'], ['Where:', 'One.IU']], badge: 'Recommended'},
+        {tag: 'Orientation', title: 'Sign up for New Student Orientation', desc: 'Meet your advisor, plan your first classes and pick up your CrimsonCard.', meta: [['Sessions:', 'June and July'], ['Length:', 'Two days']], badge: 'Required'},
+        {tag: 'Health', title: 'Send your immunization records', desc: 'Upload proof of the required vaccines before you move in.', meta: [['Deadline:', 'August 1'], ['Where:', 'IU Health Center portal']], badge: 'Required'}
+      ]
+    },
+    checklist: {
+      eyebrow: 'What you need to apply',
+      items: [
+        {tag: 'Application', title: 'Common App or Apply Indiana application', desc: 'Pick one. IU reads both the same way.', meta: [['Early action:', 'November 1'], ['Regular:', 'February 1']], badge: 'Required'},
+        {tag: 'Academics', title: 'High school transcript', desc: 'Your counselor sends it, or you can upload an unofficial copy for now.', meta: [['Send by:', 'Your deadline'], ['From:', 'Your school']], badge: 'Required'},
+        {tag: 'Writing', title: 'Personal essay', desc: 'One essay of up to 400 words about why you want to come to IU.', meta: [['Length:', 'Up to 400 words'], ['Where:', 'Your application']], badge: 'Required'},
+        {tag: 'Fee', title: 'Application fee or fee waiver', desc: 'Pay online, or ask your counselor for a waiver if the fee is a hardship.', meta: [['Fee:', '$65'], ['Waivers:', 'Available']], badge: 'Required'},
+        {x: true, tag: 'Testing', title: 'SAT or ACT scores', desc: 'IU Bloomington is test-optional. Send scores only if you want them considered.', meta: [['Policy:', 'Test-optional'], ['Send by:', 'Your deadline']], badge: 'Optional'}
+      ]
+    },
+    toc: ['Admission requirements', 'How to apply', 'Deadlines', 'Cost and financial aid', 'Visit campus'],
+    text: {kicker: 'Admissions', headline: 'Start your IU story', lede: 'Everything you need to finish enrolling at IU Bloomington, from your deposit to your first day of class.', link: 'See all steps'},
+    image: {src: 'img/layout-details-nursing-study.jpg', alt: 'Four IU nursing students in crimson scrubs study together at a table by a sunny window.'}
+  };
+  const listHubItem = (it, checklist, compact) => {
+    const parts = `${it.desc ? `<p class="rvt-list-hub__desc">${esc(it.desc)}</p>` : ''}
+        ${it.meta ? `<dl class="rvt-list-hub__meta">${it.meta.map(m => `<div><dt>${esc(m[0])}</dt> <dd>${esc(m[1])}</dd></div>`).join('')}</dl>` : ''}
+        ${it.badge ? `<div class="rvt-list-hub__badges"><span class="rvt-badge">${esc(it.badge)}</span></div>` : ''}`;
+    const tag = it.tag ? `<p class="rvt-list-hub__tag">${esc(it.tag)}</p>` : '';
+    if (checklist) return `<li class="rvt-list-hub__item">${tag}
+        <div class="rvt-list-hub__head"><span class="rvt-list-hub__marker${it.x ? ' rvt-list-hub__marker--x' : ''}" aria-hidden="true"><svg viewBox="0 0 ${compact ? '12 12' : '16 16'}" focusable="false"><path d="${(compact ? P12 : P)[it.x ? 'close' : 'check']}"/></svg></span><span class="rvt-list-hub__title"><span class="sr-only">${it.x ? 'Not needed: ' : 'Needed: '}</span>${esc(it.title)}</span></div>
+        ${parts}</li>`;
+    return `<li class="rvt-list-hub__item">${tag}
+        <a class="rvt-list-hub__link" href="#"><span class="rvt-list-hub__arrow" aria-hidden="true"><svg viewBox="0 0 ${compact ? '12 12' : '16 16'}" focusable="false"><path d="${compact ? P12.arrowRight : P.arrowRight}"/></svg></span><span class="rvt-list-hub__label">${esc(it.title)}</span></a>
+        ${parts}</li>`;
+  };
+  /* layout: single | image | text | toc; checklist: Type=Checklist; compact: Size=Compact. */
+  const listHubEl = (layout, checklist, compact) => {
+    const cls = `rvt-list-hub${layout === 'image' || layout === 'text' ? ' rvt-list-hub--split' : ''}${layout === 'toc' ? ' rvt-list-hub--toc' : ''}${checklist ? ' rvt-list-hub--checklist' : ''}${compact ? ' rvt-list-hub--compact' : ''}`;
+    if (layout === 'toc') return `<div class="rvt-list-hub-wrap"><nav class="${cls}" aria-labelledby="lh-eyebrow">
+      <p class="rvt-list-hub__eyebrow" id="lh-eyebrow">On this page</p>
+      <ul class="rvt-list-hub__items">${LIST_HUB.toc.map(t => `<li class="rvt-list-hub__item"><a class="rvt-list-hub__link" href="#"><span class="rvt-list-hub__arrow" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="${P12.arrowRight}"/></svg></span><span class="rvt-list-hub__label">${esc(t)}</span></a></li>`).join('')}</ul>
+    </nav></div>`;
+    const data = checklist ? LIST_HUB.checklist : LIST_HUB.links;
+    const list = `<div class="rvt-list-hub__list">
+        <p class="rvt-list-hub__eyebrow" id="lh-eyebrow">${esc(data.eyebrow)}</p>
+        <ul class="rvt-list-hub__items" aria-labelledby="lh-eyebrow">${data.items.map(it => listHubItem(it, checklist, compact)).join('')}</ul>
+      </div>`;
+    const lead = layout === 'image'
+      ? `<figure class="rvt-list-hub__media"><img src="${LIST_HUB.image.src}" alt="${esc(LIST_HUB.image.alt)}" width="1260" height="630"></figure>`
+      : layout === 'text'
+        ? `<div class="rvt-list-hub__intro"><div class="rvt-list-hub__intro-text"><p class="rvt-list-hub__kicker">${esc(LIST_HUB.text.kicker)}</p><h3 class="rvt-list-hub__headline">${esc(LIST_HUB.text.headline)}</h3><p class="rvt-list-hub__lede">${esc(LIST_HUB.text.lede)}</p></div>
+          <a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(LIST_HUB.text.link)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a></div>`
+        : '';
+    const tagName = checklist ? 'section' : 'nav';
+    return `<div class="rvt-list-hub-wrap"><${tagName} class="${cls}" aria-labelledby="lh-eyebrow">${lead}${list}</${tagName}></div>`;
+  };
   const demos = {
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
@@ -4458,6 +4592,29 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       html: (type, style) => (type || 'internal') === 'social' ? linkSocialRow() : linkTypeRow(type || 'internal', style || 'strong'),
       /* Sample links stay on the page; the disabled links do nothing. */
       wire: stage => stage.querySelectorAll('.rvt-link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
+    /* rvt-list-hub: Layout and Type share the type dropdown (Figma order: Single list hub, Image with links, Text with links, TOC, then the three Checklist layouts;
+       TOC has no Checklist). Size (Default, Compact) is the radio. Capped at each Figma Breakpoint=Desktop frame: 1400px, except Single list hub Compact (480px)
+       and TOC (800px). */
+    'list-hub': {
+      maxWidth: 1400, // Figma rvt-list-hub, Breakpoint=Desktop frame width (Single list hub, Image with links, Text with links; Default and Checklist)
+      variantLabel: 'Select type',
+      variants: [
+        {id: 'single', label: 'Single list hub', maxWidthByOption: {compact: 480}}, // Figma Breakpoint=Desktop, Single list hub, Size=Compact frame: 480px
+        {id: 'image', label: 'Image with links'},
+        {id: 'text', label: 'Text with links'},
+        {id: 'toc', label: 'Table of contents', maxWidth: 800}, // Figma Breakpoint=Desktop, Layout=TOC frame: 800px (both sizes)
+        {id: 'single-checklist', label: 'Single list hub, Checklist', maxWidthByOption: {compact: 480}},
+        {id: 'image-checklist', label: 'Image with links, Checklist'},
+        {id: 'text-checklist', label: 'Text with links, Checklist'}
+      ],
+      option: {id: 'size', label: 'Size', choices: [
+        {id: 'default', label: 'Default'},
+        {id: 'compact', label: 'Compact'}
+      ]},
+      html: (v, size) => { const [layout, type] = (v || 'single').split('-'); return listHubEl(layout, type === 'checklist', size === 'compact'); },
+      /* Sample links stay on the page. */
+      wire: stage => stage.querySelectorAll('.rvt-list-hub a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-calendar-tile: one variant (no dropdown, no Style). Year is the only optional part (Month and Day are always shown),
        so the row shows the full date and the date without the year, each labelled underneath.
@@ -5064,7 +5221,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     if (!d) return '';
     const v = d.variants ? d.variants[0] : null; // every visit starts on the first variant
     const o = d.option ? d.option.choices[0] : null; // and on the first option
-    const max = (v && v.maxWidth) || d.maxWidth;
+    const max = (v && v.maxWidthByOption && o && v.maxWidthByOption[o.id]) || (v && v.maxWidth) || d.maxWidth; // a variant can have its own cap per option (e.g. List hub Single, Compact)
     return `<section class="demo" aria-labelledby="demo-title">
       <h2 class="demo-title" id="demo-title">Example</h2>
       <p class="demo-note">${esc(d.note || 'Shows how I envision the component in all its glory. 🤘')}</p>
@@ -5103,7 +5260,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const opt = () => { const r = sec.querySelector('input[name="demo-option"]:checked'); return r ? r.value : undefined; };
     const rerender = () => {
       const v = d.variants ? (d.variants.find(o => o.id === (sel && sel.value)) || d.variants[0]) : {};
-      const max = v.maxWidth || d.maxWidth;
+      const max = (v.maxWidthByOption && v.maxWidthByOption[opt()]) || v.maxWidth || d.maxWidth;
       if (max) stage.style.setProperty('--demo-max', max + 'px'); else stage.style.removeProperty('--demo-max');
       const oc = sec.querySelector('#demo-option-control'); if (oc) oc.hidden = !!v.noOption; // a variant can hide the option radios (e.g. Link Social has no Style)
       stage.innerHTML = d.html(v.id, opt());

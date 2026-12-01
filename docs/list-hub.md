@@ -18,6 +18,18 @@ A section that gathers related links in one place, each with a title and optiona
 - Don't use it for one or two links. Use a button or a text link instead
 - Don't use it for content readers need to compare in detail. Use a table instead
 
+## Default or Checklist?
+**Does each item take readers somewhere, or is it something they need to have or do?**
+
+| Behind the item | Examples | Use |
+| --- | --- | --- |
+| A page with more detail | "Apply for campus housing", "Review your financial aid offer" | Default |
+| A form or tool to open | "Confirm your enrollment", "Sign up for New Student Orientation" | Default |
+| An office or service | "Find your academic advisor", "Visit the IU Health Center" | Default |
+| Something to send or upload | "High school transcript", "Immunization records" | Checklist |
+| A requirement to meet | "Personal essay", "Application fee or fee waiver" | Checklist |
+| Something readers don't need | "SAT or ACT scores" at a test-optional school | Checklist (X) |
+
 ## Types
 
 ### Layout
@@ -40,7 +52,7 @@ A section that gathers related links in one place, each with a title and optiona
 - **Description:** one or two sentences under the title
 - **List items:** short label and value lines, like "Deadline: March 1"
 - **Badge:** a status, like "New" or "Online"
-- Turn on only what you have. Keep the same parts on for every item in a list
+- Add only the parts you have, and keep the same parts on every item in a list
 
 ## Writing tips
 - Write titles that say where the link goes, like "Pay your tuition" not "Click here"
@@ -53,21 +65,25 @@ A section that gathers related links in one place, each with a title and optiona
 
 ## Developer spec checklist
 
-Shared rules: items are separated by a 1px `border/default` line between items; the last item has no line and no padding below it (not in TOC). Item titles turn `text/accent` and underline on hover. Metadata uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. On Mobile, the introduction or image stacks above the list. Badges use `rvt-badge`, the main button uses `rvt-link` (Normal, Extra-large) and images use `Fixed-aspect-ratio-spacer` at 3:2.
+Shared rules: items are separated by a 1px `border/default` line between items; the last item has no line and no padding below it (not in TOC, whose items have no lines). On hover (links only) the title turns `text/accent` and underlines and the arrow turns `icon/accent`, 150ms; the title never changes size. Checklist titles are not links. The tag above a title uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. Image with links and Text with links put the introduction or image and the list in two equal columns; when the list hub is under 768px wide they stack, introduction or image first. Badges use `rvt-badge` (Default, Strong), the main button uses `rvt-link` (Normal, Extra-large) and images are 3:2, cropped to fill (`object-fit: cover`).
 
 ### Hub
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Eyebrow, space below | `spacing/16` (16px) | `spacing/8` (8px) |
-| Headline | `display/md/strong` (36 / 40px), `text/brand` | TBD |
-| Gap, headline to intro text | `spacing/24` (24px), above | `spacing/24` (24px), above |
-| Intro text | `body/md/regular` (20 / 28px), `text/default` | TBD |
-| Gap, intro text to button | `spacing/40` (40px) | `spacing/40` (32px) |
-| Gap, introduction or image to list | `spacing/64` (64px), side by side | `spacing/32` (24px), stacked |
-| TOC border | 1px `border/default`, all sides | Same |
-| TOC eyebrow padding | `spacing/12` (12px) top and bottom, `spacing/24` (24px) sides | Same |
-| TOC list padding | `spacing/16` (16px) top and bottom, `spacing/24` (24px) sides | Same |
+| Intro tag | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/12` (12px) below | `spacing/8` (8px) below |
+| Headline | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`, `YTAS 720 / YTLC 530`), `text/brand` | `display/sm/strong` (29 / 36px), `text/brand` |
+| Gap, headline to intro text | `spacing/24` (24px), above | `spacing/20` (20px), above |
+| Intro text | `body/md/regular` (20 / 28px, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `body/md/regular` (18 / 24px) |
+| Gap, intro text to button | `spacing/40` (40px) | `spacing/32` (24px) |
+| Image | 3:2, fills its column | 3:2, full width |
+| Gap, introduction or image to list | `spacing/64` (64px), side by side, two equal columns | `spacing/32` (24px), stacked |
+| List column, space above | `spacing/4` (4px), Image with links and Text with links only | Same |
+| Eyebrow, space below | `spacing/12` (12px); Compact `spacing/8` (8px) | `spacing/8` (8px) |
+| TOC border | 1px `border/default`, all sides, drawn inside | Same |
+| TOC eyebrow padding | `spacing/16` (16px) top and bottom, `spacing/24` (24px) sides; Compact `spacing/8` (8px) below | `spacing/12` (12px) top and bottom, `spacing/24` (24px) sides; Compact `spacing/8` (8px) below |
+| TOC list padding | 1px `border/default` line above, `spacing/20` (20px) top and bottom, `spacing/24` (24px) sides | `spacing/16` (16px) top and bottom, `spacing/24` (24px) sides |
+| TOC items | Compact item, title only, no lines (both sizes) | Same |
 
 ### Item
 
@@ -75,19 +91,21 @@ Shared rules: items are separated by a 1px `border/default` line between items; 
 | --- | --- | --- | --- |
 | Item padding | `spacing/20` (20px) top and bottom, `spacing/16` (16px) sides | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
 | Last item | No divider line below it and no padding below it (`padding-bottom: 0`) | Same | Same |
-| Arrow | `rvt-arrow-right` (16px) | `rvt-arrow-right` (16px) | `rvt-arrow-right-12` (12px) |
-| Checklist marker | 32px circle, `background/brand-alt`, 16px check icon | 24px circle, `background/brand-alt`, 12px check icon | 24px circle, `background/brand-alt`, 12px check icon |
-| X marker | 32px circle, `background/inverse-alt`, 16px close icon | 24px circle, `background/inverse-alt`, 12px close icon | 24px circle, `background/inverse-alt`, 12px close icon |
+| Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` (4px) below, indented like the description | Same | Same |
+| Arrow | `rvt-arrow-right` (16px), `icon/strong`, in a 16 × 24px box | `rvt-arrow-right` (16px), in a 16 × 24px box | `rvt-arrow-right-12` (12px), centered in the same 16 × 24px box |
+| Checklist marker | 32px circle, `component/list-hub/check-background`, 16px `rvt-check` in `component/list-hub/icon` | 24px circle, same tokens, 12px check | 24px circle, same tokens, 12px check |
+| X marker | 32px circle, `component/list-hub/x-background`, 16px `rvt-close` in `component/list-hub/icon` | 24px circle, same tokens, 12px close | 24px circle, same tokens, 12px close |
 | Icon alignment (arrow, check, X) | Top-aligned to the first line of the title (`align-items: flex-start`), never centered on the whole title. The arrow sits in a 24px-tall box (the title's line height), centered. The 32px marker is taller than the 24px line, so the title gets `spacing/4` (4px) top padding to center line one on the marker | Top-aligned to the first line of the title. Arrow and 24px marker sit in a 24px-tall box (the title's line height), centered | Top-aligned to the first line of the title. Arrow and 24px marker sit in a 24px-tall box (the title's line height), centered |
 | Gap, arrow to title | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/4` (4px) |
 | Gap, marker to title | `spacing/12` (12px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Gap, metadata to title | `spacing/4` (4px), below | `spacing/4` (4px), below | `spacing/4` (4px), below |
-| Title | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/lg/strong` (16 / 24px), `text/strong` |
+| Title | `action/xl/strong-fixed` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, up to 800px wide | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` |
+| Hover (links only) | Title `text/accent` + underline, arrow `icon/accent`, 150ms; same size | Same | Same |
 | Arrow text indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/20` (20px), left |
 | Checklist text indent | 44px (32px marker + 12px gap), left | `spacing/40` (32px), left | `spacing/32` (32px) Desktop, `spacing/40` (32px) Mobile, left |
-| Gap, title to description | `spacing/12` (12px), above | `spacing/8` (8px), above | `spacing/4` (4px), above |
-| Description | `body/sm/regular` (16 / 24px) | `body/sm/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
-| Gap, description to list items | `spacing/12` (12px), above | `spacing/12` (12px), above | `spacing/8` (8px), above |
-| List item lines | Label `body/sm/strong`, value `body/sm/regular` (16 / 24px) | Label `body/sm/strong`, value `body/sm/regular` (16 / 24px) | 14 / 20px |
+| Gap, title to description | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/8` (8px), above | `spacing/4` (4px), above |
+| Description | `body/base/regular` (18 / 28px, width 110%), `text/default`, up to 750px wide including the indent | `body/base/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
+| Gap, description to list items | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/12` (12px), above | `spacing/8` (8px), above |
+| List item lines | Label `body/sm/strong`, value `body/sm/regular` (16 / 24px), `text/default` | Same | Label `body/xs/strong`, value `body/xs/regular` (14 / 20px) |
 | Gap between list item lines | `spacing/4` (4px) | `spacing/4` (4px) | `spacing/4` (4px) |
-| Gap, above badge | `spacing/16` (16px) | `spacing/16` (16px) | `spacing/16` (16px) |
+| Gap, above badge | `spacing/16` (16px); badges `spacing/12` (12px) apart | `spacing/16` (16px) | `spacing/16` (16px) |
