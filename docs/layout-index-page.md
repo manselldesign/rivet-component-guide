@@ -62,7 +62,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Quick links are part of the end of the page. Always place them right above the footer, or above related content or a contact card if the page has one
 - Keep quick links simple: links only, with no description under them
-- Show three cards in a row. Every card in a row is as tall as the tallest one. On tablets the cards stack so they never get squeezed
+- Show three cards in a row. Every card in a row is as tall as the tallest one. On tablets the cards go two across so they never get squeezed
 - Cards have 24px of padding on every side
 - When a section starts with its own heading, it gets more space above it so the page reads in clear chunks
 
@@ -101,13 +101,13 @@ Check these before the page goes live. Each one names who owns it.
 | Section that opens with a section heading | Section intros and list hubs: `spacing/96` above (96px) | `spacing/96` (72px) |
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links use the full content width, so every section shares the same left and right edges | Full content width |
 | Stat group | Default type: four across, with stickers and the note. Its lines run edge to edge; content is flush left with the page | Stacked |
-| Featured cards | Section intro (Featured card grid, Left): meta, title, body, then the button on the right, bottom-aligned, `spacing/64` from the text. Three `rvt-card-feature` (Image) cards, `spacing/40` apart (40px), `spacing/40` below the intro, no Featured badge. When the row is narrower than 960px (tablets, or beside the side menu on smaller screens), the cards stack one per row, `spacing/16` apart | Stacked, button below the text, cards `spacing/16` apart (16px) |
+| Featured cards | Section intro (Featured card grid, Left): meta, title, body, then the button on the right, bottom-aligned, `spacing/64` from the text. Three `rvt-card-feature` (Image) cards, `spacing/40` apart (40px), `spacing/40` below the intro, no Featured badge. When the row is narrower than 960px (tablets, or beside the side menu on smaller screens), the cards go two across and a third card wraps below, flush left, the same width as the first. Under 600px they stack one per row, `spacing/16` apart | Stacked, button below the text, cards `spacing/16` apart (16px) |
 | Crimson band | One band holds the text essay and the image hub. Crimson on a Light page; on Dark and Crimson pages it follows the page. Text essay: `spacing/128` above (128px). Image hub: `spacing/128` above, `spacing/80` below (80px) | Same tokens (96px, 96px, 64px) |
 | Text essay | One column, centered: sticker (96px), eyebrow, title, paragraphs and up to two buttons. Keep it simple: no subheading or list. The title spans the full content width. Body text stops at `layout/reading-width` (800px), centered under the title, left-aligned | Full width, sticker 64px |
 | Image hub | Landscape, Start, with intro and caption. Lines up with the content on the left and runs `spacing/40` (40px) into the right margin; beside the side menu, `spacing/16` (16px) | Full content width |
 | List hub, text with links | Intro (kicker, `h2` headline, lede, button) on the left and the "On this page" links on the right. Links only | Stacked |
 | Billboards | Two billboards, `spacing/64` apart (64px): the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, `spacing/64` apart (48px) |
-| News cards | Section intro (Default card grid, Centered): meta, title and button, stacked and centered, `spacing/40` apart. Three `rvt-card-news` (Image, Outlined) cards, `spacing/40` apart, with the external link arrow, the date and no tag badges. Under 960px of row width they stack, `spacing/24` apart | Stacked, `spacing/24` apart (24px) |
+| News cards | Section intro (Default card grid, Centered): meta, title and button, stacked and centered, `spacing/40` apart. Three `rvt-card-news` (Image, Outlined) cards, `spacing/40` apart, with the external link arrow, the date and no tag badges. Under 960px of row width they go two across (a third wraps below, flush left); under 600px they stack, `spacing/24` apart | Stacked, `spacing/24` apart (24px) |
 | Quote | Background runs edge to edge; content is flush left with the other sections. Crimson on a Light page; follows the page on Dark and Crimson | Same |
 | Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, eyebrow "Quick links", links only. Always the last section before the footer | Stacked |
