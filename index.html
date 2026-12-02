@@ -2966,14 +2966,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    Left: text on the left, the button on the right, bottom-aligned, spacing/64 apart. Centered: stacked and centered, spacing/40 to the button. */
 .rvt-section-intro__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--rvt-spacing-64)}
 .rvt-section-intro__text{min-width:0;max-width:920px}
-.rvt-section-intro__meta{margin:0;padding-bottom:var(--rvt-spacing-12);color:var(--rvt-text-brand);
+.rvt-section-intro__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-section-intro__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-section-intro__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
-  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-section-intro__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-section-intro__head>.rvt-link{flex:none}
-.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-40);text-align:center}
+.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-32);text-align:center}
+.rvt-section-intro--centered .rvt-section-intro__text{max-width:none;width:100%}
+.rvt-section-intro--centered .rvt-section-intro__title{max-width:920px;margin-inline:auto}
+/* Image layout: an rvt-image-hub (Landscape, Start, no intro or caption) spacing/40 below the intro (spacing/32 = 24px on Mobile).
+   Default card grid: one horizontal rvt-card-event (Date) across the full width, then three rvt-card-news, spacing/40 apart (24px on Mobile). */
+.rvt-section-intro__media{margin-top:var(--rvt-spacing-40)}
+.rvt-section-intro__event{margin-top:var(--rvt-spacing-40)}
+.rvt-section-intro__event>*{width:100%}
 .rvt-section-intro--centered .rvt-section-intro__body{margin-inline:auto}
 .rvt-section-intro{container-type:inline-size}
 .rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-40);margin:var(--rvt-spacing-40) 0 0;padding:0;list-style:none;align-items:stretch}
@@ -2990,6 +2997,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
 }
 @media (max-width:767px){
+  .rvt-section-intro__media,.rvt-section-intro__event{margin-top:var(--rvt-spacing-32)}
   .rvt-section-intro__head,.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-32)}
   .rvt-section-intro--centered .rvt-section-intro__head{align-items:center}
   .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-32)}
@@ -4563,7 +4571,68 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const tagName = checklist ? 'section' : 'nav';
     return `<div class="rvt-list-hub-wrap"><${tagName} class="${cls}" aria-labelledby="lh-eyebrow">${lead}${list}</${tagName}></div>`;
   };
+  /* rvt-section-intro, Default type example (2026-12-02). Sample copy per Layout; the cards drop the Featured badge and tags, as in Figma
+     (event card: no date row in the details, time and place only; news cards: date only). */
+  const SECTION_INTRO = {
+    plain: {meta: 'Campus visits', title: 'See IU Bloomington for yourself',
+      body: 'Take a guided tour with a current student and see where you’d live, learn and eat. Tours run Monday through Saturday.', link: 'Plan your visit'},
+    image: {meta: 'Student life', title: 'Commencement starts here',
+      body: 'Every spring, thousands of Hoosiers cross the stage at Memorial Stadium. Here’s how to get ready for your big day.', link: 'Commencement details'},
+    featured: {meta: 'Explore IU', title: 'There’s a place for you here',
+      body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'},
+    default: {meta: 'News and events', title: 'What’s happening at IU',
+      body: 'Catch up on campus news and save the date for admitted student day.', link: 'All news'}
+  };
+  const SI_FEATURES = [
+    {eyebrow: 'Academics', title: 'Choose from 200+ majors', desc: 'Study what you love, from nursing to music to business, with faculty who know your name.', img: 'img/layout-career-classroom.jpg', focus: '30% 30%'},
+    {eyebrow: 'Campus life', title: 'Find your people', desc: 'Play a club sport, start a band or lead a cause in more than 750 student groups.', img: 'img/layout-details-nursing-study.jpg', focus: '60% 30%'},
+    {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.', img: 'img/layout-details-diploma.jpg', focus: '50% 30%'}
+  ];
+  const SI_NEWS = [
+    [{tag: 'Commencement', title: 'Winter graduates celebrate at Assembly Hall on December 19', iso: '2026-12-01', date: 'Dec 1, 2026', tags: []},
+      'img/layout-career-graduates.jpg', 'A graduate photographs two classmates in caps and gowns.'],
+    [{tag: 'Campus life', title: 'Record number of first-year students join a living-learning community', iso: '2026-11-12', date: 'Nov 12, 2026', tags: []},
+      'img/layout-details-nursing-study.webp', 'Four IU students in crimson scrubs study together at a table by a large window.'],
+    [{tag: 'Careers', title: 'More than 200 employers come to campus for the fall career fair', iso: '2026-10-30', date: 'Oct 30, 2026', tags: []},
+      'img/layout-details-career-fair.webp', 'Students lean over a table to sign in at a campus career fair.']
+  ];
+  const noBadge = (html, cls) => html.replace(new RegExp(`\\s*<span class="rvt-badge ${cls}">[\\s\\S]*?<\/span>`), '');
+  const siFeature = f => noBadge(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('vertical', 'image')), f.img, '', f.focus), 'rvt-card-feature__badge');
+  const siNews = n => noBadge(lpWith(NEWS, 'image', n[0], () => cardNewsEl('vertical', 'image', 'outlined'))
+    .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${n[1]}" alt="${esc(n[2])}"`)
+    .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, ''), 'rvt-card-news__featured');
+  const siEvent = () => noBadge(cardEventEl('horizontal', 'date', 'outlined'), 'rvt-card-event__featured')
+    .replace(/\s*<li class="rvt-card-event__detail">[^\n]*?Date: [\s\S]*?<\/li>/, '')
+    .replace(/\s*<div class="rvt-card-event__foot">[\s\S]*?<\/div>/, '');
+  const sectionIntroEl = (layout, align) => {
+    const s = {...SECTION_INTRO[layout], align};
+    if (layout === 'image') return lpSectionIntro({...s, media: imageHubEl('landscape', 'start')
+      .replace(/\s*<p class="rvt-image-hub__intro">[\s\S]*?<\/p>/, '').replace(/\s*<figcaption[\s\S]*?<\/figcaption>/, '')});
+    if (layout === 'featured') return lpSectionIntro(s, SI_FEATURES.map(siFeature), 'featured');
+    if (layout === 'default') return lpSectionIntro({...s, event: siEvent()}, SI_NEWS.map(siNews), 'default');
+    return lpSectionIntro(s);
+  };
   const demos = {
+    /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
+       Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own
+       padding is left to the page, as in the Index Page layout. */
+    'section-intro-default': {
+      maxWidth: 1280, // content width, like the Details and Index Page layouts (Figma Breakpoint=Desktop frames: 1600px incl. the 80px gutters)
+      variantLabel: 'Select layout', // the dropdown picks the Layout
+      variants: [
+        {id: 'plain', label: 'Plain'},
+        {id: 'image', label: 'Image'},
+        {id: 'featured', label: 'Featured card grid'},
+        {id: 'default', label: 'Default card grid'}
+      ],
+      option: {id: 'alignment', label: 'Alignment', choices: [
+        {id: 'left', label: 'Left'},
+        {id: 'centered', label: 'Centered'}
+      ]},
+      html: (v, align) => sectionIntroEl(v || 'plain', align || 'left'),
+      /* Sample links stay on the page. */
+      wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
       maxWidth: 1280, // content width, like the Details Page layout: lines up with the content on the left and runs into the right margin (spacing/16 beside the side menu, spacing/40 without). Photos are the layout's 1x exports (1320 x 660 and 656 x 656).
@@ -5286,7 +5355,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   const lpH = (html, cls, level) => html.replace(new RegExp(`<h3 class="(${cls})">([\\s\\S]*?)</h3>`), `<h${level} class="$1">$2</h${level}>`);
   const lpImg = (html, src, alt, focus) => html.replace(/<img([^>]*?) src="img\/billboard-example\.jpg" width="900" height="900" alt="[^"]*">/, (m, pre) => `<img${pre} src="${esc(src)}" alt="${esc(alt)}"${focus ? ` style="--rvt-image-focus:${focus}"` : ''}>`);
   const lpArrow = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg>`;
-  /* rvt-section-intro, Default type, built from its Developer spec checklist. grid: 'featured' (rvt-card-feature) or 'default' (rvt-card-news). */
+  /* rvt-section-intro, Default type, built from its Developer spec checklist. grid: 'featured' (rvt-card-feature) or 'default' (rvt-card-news), or none (Plain).
+     s.media: an image hub below the intro (Image layout). s.event: the full-width event card above the news cards (Default card grid). */
   const lpSectionIntro = (s, cards, grid) => `<div class="rvt-section-intro rvt-section-intro--${s.align || 'left'}">
       <div class="rvt-section-intro__head">
         <div class="rvt-section-intro__text">
@@ -5296,7 +5366,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         </div>
         ${s.link ? `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(s.link)}${lpArrow}</a>` : ''}
       </div>
-      <ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${cards.map(c => `<li>${c}</li>`).join('')}</ul>
+      ${s.media ? `<div class="rvt-section-intro__media">${s.media}</div>` : ''}
+      ${s.event ? `<div class="rvt-section-intro__event">${s.event}</div>` : ''}
+      ${grid ? `<ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${cards.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
     </div>`;
   /* rvt-text-essay, Columns=1, built from its Developer spec checklist. The layout example keeps it simple: sticker, eyebrow, title,
      two paragraphs and two buttons (subheadings and the bulleted list are optional and left out). */
