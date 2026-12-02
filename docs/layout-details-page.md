@@ -49,6 +49,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 ## Layout tips
 
 - Keep text, cards, tables and lists at text width so lines stay easy to read
+- Keep paragraphs to about 16 words a line. Long text stops at the reading width on its own, so don't stretch it
 - Let images and stats use the full content width
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Start with the hero (its breadcrumbs are built in), end with the footer
@@ -89,6 +90,7 @@ Check these before the page goes live. Each one names who owns it.
 | Space above each section | `spacing/64` (64px). Applies to the quote and footer too, outside their background | `spacing/64` (48px) |
 | Section that opens with a section heading | No space added. The heading's own `spacing/96` above is the gap (96px) | Same (72px) |
 | Text width | Text blocks, tables, list hubs, the contact card and cards that sit with text (two side by side, or cards in a text block) are capped at 920px | Full content width |
+| Reading width | Long body text (paragraphs, list hub and accordion text, hero intros) stops at `layout/reading-width` (640px), about 16 words a line or fewer. Small 14px body text uses `layout/reading-width-sm` (512px). Only the text is capped: its section, images, tables and cards keep their widths, and text stays flush left | Fills the screen (narrower than the cap) |
 | Card grids | A row of three or more cards (like a section intro card grid) uses the full content width; every card in the row is as tall as the tallest one | Stacked, full content width |
 | Content width | Stat groups use the full content width. Image hubs line up with the content on the left and run 40px into the right margin, so photos sit a little wider than the text. Beside the side menu they run 16px into it and stop 24px from the window edge, the same distance the logo and side menu sit from the left edge | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |

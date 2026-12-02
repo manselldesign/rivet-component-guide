@@ -80,7 +80,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Title colors | Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger`, Default `text/brand` | Same |
 | Close button | 16px icon, `icon/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 | Description and list indent | 36px left (28px icon + `spacing/8`), flush with the title text | Same |
-| Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, max width 850px | Same |
+| Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, text max width `layout/reading-width` (640px) | Same |
 | List | `body/sm/regular` (16 / 24px), `text/default`, items `spacing/8` (8px) apart, each item 24px tall, bullet 6px `icon/default` centered in a 24px slot, `spacing/8` (8px) bullet to text, max width 920px | Same |
 | Height with title, description and 3 list items | 212px (276px with buttons) | 244px (364px with buttons, stacked) at 327px wide |
 

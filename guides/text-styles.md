@@ -74,6 +74,20 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Link | 14–18 | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
 
+## Reading width
+
+Long body text stops at a set width so lines stay comfortable, about 16 words or fewer (most lines land around 11–14).
+
+| Token | Value | Use it on |
+| --- | --- | --- |
+| `layout/reading-width` (`--rvt-layout-reading-width`) | 640px | Paragraphs in `body/base` (18px) and `body/sm` (16px): text blocks, hero intros, accordion and tab panels, callout, alert and list hub descriptions |
+| `layout/reading-width-sm` (`--rvt-layout-reading-width-sm`) | 512px | Paragraphs in `body/xs` (14px): disclosure text, compact list hub descriptions, small card text in wide cards |
+
+- **Cap the text, not the layout:** set `max-width` on the paragraph itself. Containers, grids, images, tables and cards keep their own widths.
+- **Fill up to the cap:** text still fills narrower spaces, so mobile and small columns don't change.
+- **Flush left:** capped text stays aligned with the content on the left. Centered heroes keep it centered.
+- **Leave out:** headings, display and editorial text (quotes), short one-line labels and tables.
+
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
 
