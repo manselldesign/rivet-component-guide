@@ -91,7 +91,7 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 
 | Element | Default | Compact |
 | --- | --- | --- |
-| Card padding | `spacing/32` all sides (24px on Mobile) | `spacing/16` all sides |
+| Card padding | `spacing/24` all sides (24px), Desktop and Mobile | `spacing/16` all sides |
 | Background | `background/raised` | `background/raised` |
 | Image (Vertical) | 3:2, full width, `spacing/32` below (24px on Mobile) | 3:2, full width, `spacing/24` below |
 | Image (Horizontal, Desktop) | 3:2 (240 × 160px), `spacing/32` to text | Same |

@@ -1,0 +1,115 @@
+## What it is
+
+The front door of a site or a section. A hero sets the tone, then rows of stats, cards, stories, billboards and news show what the place is like and point readers to the pages inside it, down to the footer. It works like a home page: its job is to make people want to explore.
+
+- A campus home page, like IU Bloomington's, written for prospective students
+- A school or college home page, like "Kelley School of Business"
+- A section landing page, like "Admissions" or "Campus life"
+- Any page whose main job is to welcome readers and send them deeper into the site
+
+## When to use it
+
+- Use it for a home page or the first page of a section, when readers need an overview and a way in
+- Use it when the section has several kinds of content to show: programs, stories, news and quick links
+- Use it with side navigation when the section has its own menu of pages
+
+## When not to use it
+
+- Don't use it for one topic that needs long explanation. Use the Details Page instead
+- Don't use it for a long list of items to browse. Use a card grid page instead
+- Don't use it for a person. Use a profile page instead
+
+## Types
+
+- **With side navigation:** The site or section menu sits on the left and stays in place while the page scrolls. The menu title is this page, so no item in the menu is marked current
+- **Without side navigation:** The page content is centered under a full-width header
+
+On Mobile both types look the same: one column, no side navigation.
+
+### Hero types
+
+- **Statement, one, two or three images:** A centered headline over one wide photo or a row of photos, with an optional card for a deadline or news item. Use it when photos tell the story
+- **Feature:** A headline with an "On this page" list beside a wide photo. Use it when readers need a quick way to jump down the page
+- **Split:** Text on one side and a tall photo on the other, with an "On this page" list. Use it for a section with a strong single image
+
+Index pages are top-level pages, so the hero has no breadcrumbs.
+
+## What goes where
+
+Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero always starts the page. Quick links and the footer always end it, in that order.
+
+| Section | Width | Can reorder? | Optional? |
+| --- | --- | --- | --- |
+| Hero (Statement, Feature or Split) | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Section intro with featured cards, three across | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Text essay, one column | Content width, centered, on a Crimson band. Body text stays at the reading width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Image hub | Content width, on the same Crimson band | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| List hub, text with links | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Billboards | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Section intro with news cards, three across | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Quote | Full width, edge to edge | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Callout | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| List hub, quick links | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
+| Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+
+## Layout tips
+
+- Line every section up on the same left and right edges. Card rows, list hubs, billboards, the callout and quick links all use the full content width
+- Keep long lines comfortable to read. Long text stops at the reading width on its own, so don't stretch it
+- Keep the text essay short: a title, one or two paragraphs and up to two buttons. Its title can run the full content width; its paragraphs stop at the reading width
+- Write for the people you most want to reach. On a home page, that's usually prospective students: lead with what life at IU is like, then how to visit and apply
+- Let the quote run edge to edge. Its text still lines up with the rest of the page
+- Quick links are part of the end of the page. Always place them right above the footer, or above related content or a contact card if the page has one
+- Keep quick links simple: links only, with no description under them
+- Show three cards in a row. Every card in a row is as tall as the tallest one. On tablets the cards stack so they never get squeezed
+- Cards have 24px of padding on every side
+- When a section starts with its own heading, it gets more space above it so the page reads in clear chunks
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Headings go in order, with one page title in the hero and one heading for each section
+- **Design:** Text on the Crimson band meets WCAG 2.1 AA contrast in every theme
+- **Design:** Nothing is cut off or overlapping at any screen width
+- **Content:** Every photo has alt text that says what matters in it. Photos beside a title that already says what they show can have empty alt text
+- **Content:** Link and button text says where it goes, like "See all majors", not "Read more"
+- **Developer:** Header, side navigation, main content and footer are separate landmarks
+- **Developer:** Reading and tab order follow the single column, top to bottom
+- **Developer:** Each card is one link, so it is one tab stop
+
+## Developer spec checklist
+
+### Page shell
+
+| Element | Desktop, with side navigation | Desktop, without side navigation | Mobile |
+| --- | --- | --- | --- |
+| Header | Full width, stays at the top | Same | Same |
+| Side navigation | Pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge. No item is current: the menu title is this page | None | None |
+| Content column | Fills the space to the right of the side navigation | Full width | Full width |
+| Page container | Sections capped at 1180px, flush left. Extra space on wide screens goes to the right | 1440px, centered (1280px of content) | Full width |
+| Gutter | `spacing/64` left (64px), `spacing/40` right (40px) | `spacing/80` left and right (80px) | `spacing/16` left and right (16px) |
+
+### Sections
+
+| Element | Desktop | Mobile |
+| --- | --- | --- |
+| Order | One column: hero, stat group, featured cards, Crimson band (text essay, image hub), list hub, billboards, news cards, quote, callout, quick links, footer | Same |
+| Hero | Statement (one, two or three images), Feature or Split, with every optional part on. The headline is the page's `h1`. No breadcrumbs | Same |
+| Spacing rule | Top only. Every section carries the space above it and nothing has space below, so sections can be added, removed or reordered | Same |
+| Space above each section | `spacing/64` (64px). Applies to the Crimson band, quote and footer too, outside their background | `spacing/64` (48px) |
+| Section that opens with a section heading | Section intros and list hubs: `spacing/96` above (96px) | `spacing/96` (72px) |
+| Content width | Stat group, card rows, list hubs, billboards, callout and quick links use the full content width, so every section shares the same left and right edges | Full content width |
+| Stat group | Default type: four across, with stickers and the note. Its lines run edge to edge; content is flush left with the page | Stacked |
+| Featured cards | Section intro (Featured card grid, Left): meta, title, body, then the button on the right, bottom-aligned, `spacing/64` from the text. Three `rvt-card-feature` (Image) cards, `spacing/40` apart (40px), `spacing/40` below the intro, no Featured badge. When the row is narrower than 960px (tablets, or beside the side menu on smaller screens), the cards stack one per row, `spacing/16` apart | Stacked, button below the text, cards `spacing/16` apart (16px) |
+| Crimson band | One band holds the text essay and the image hub. Crimson on a Light page; on Dark and Crimson pages it follows the page. Text essay: `spacing/128` above (128px). Image hub: `spacing/128` above, `spacing/80` below (80px) | Same tokens (96px, 96px, 64px) |
+| Text essay | One column, centered: sticker (96px), eyebrow, title, paragraphs and up to two buttons. Keep it simple: no subheading or list. The title spans the full content width. Body text stops at `layout/reading-width` (800px), centered under the title, left-aligned | Full width, sticker 64px |
+| Image hub | Landscape, Start, with intro and caption. Lines up with the content on the left and runs `spacing/40` (40px) into the right margin; beside the side menu, `spacing/16` (16px) | Full content width |
+| List hub, text with links | Intro (kicker, `h2` headline, lede, button) on the left and the "On this page" links on the right. Links only | Stacked |
+| Billboards | Two billboards, `spacing/64` apart (64px): the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, `spacing/64` apart (48px) |
+| News cards | Section intro (Default card grid, Centered): meta, title and button, stacked and centered, `spacing/40` apart. Three `rvt-card-news` (Image, Outlined) cards, `spacing/40` apart, with the external link arrow, the date and no tag badges. Under 960px of row width they stack, `spacing/24` apart | Stacked, `spacing/24` apart (24px) |
+| Quote | Background runs edge to edge; content is flush left with the other sections. Crimson on a Light page; follows the page on Dark and Crimson | Same |
+| Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
+| Quick links | List hub, image with links, eyebrow "Quick links", links only. Always the last section before the footer | Stacked |
+| Footer | Light footer: it follows the page theme. With side navigation: in the main content column, flush left with the other sections. Without side navigation: content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
+| Reading width | Long body text (section intro bodies, text essay paragraphs, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |

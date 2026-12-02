@@ -89,7 +89,7 @@ Shared rules: items are separated by a 1px `border/default` line between items; 
 
 | Element | Default, Desktop | Default, Mobile | Compact |
 | --- | --- | --- | --- |
-| Item padding | `spacing/20` (20px) top and bottom, `spacing/16` (16px) sides | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
+| Item padding | `spacing/20` (20px) top and bottom, 0 sides: items sit flush with their divider lines | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
 | Last item | No divider line below it and no padding below it (`padding-bottom: 0`) | Same | Same |
 | Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` (4px) below, indented like the description | Same | Same |
 | Arrow | `rvt-arrow-right` (16px), `icon/strong`, in a 16 × 24px box | `rvt-arrow-right` (16px), in a 16 × 24px box | `rvt-arrow-right-12` (12px), centered in the same 16 × 24px box |

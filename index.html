@@ -1700,7 +1700,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-card-set--vertical .rvt-card-set__item{flex:1 1 300px;max-width:440px} /* Figma Breakpoint=Desktop, Orientation=Vertical frame width */
 .rvt-card-set__label{contain:inline-size;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
-.rvt-card{--card-pad:var(--rvt-spacing-32);--card-media-gap:var(--rvt-spacing-32);--card-sticker:80px;--card-sticker-gap:var(--rvt-spacing-24);
+.rvt-card{--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-32);--card-sticker:80px;--card-sticker-gap:var(--rvt-spacing-24);
   --card-text-gap:var(--rvt-spacing-16);--card-foot-gap:var(--rvt-spacing-24);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--card-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
@@ -1776,7 +1776,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border or shadow stays.
    Focus: 2px border/accent-strong ring right outside the card. Mobile (under 768px): spacing/24 padding and media gap, and Horizontal cards stack like Vertical ones. */
-.rvt-card-event{--ce-pad:var(--rvt-spacing-32);--ce-media-gap:var(--rvt-spacing-32);
+.rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-32);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--ce-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
 .rvt-card-event--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow 150ms ease}
@@ -1838,7 +1838,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding and image gap, 64px sticker spacing/16 below, and Horizontal cards stack like Vertical ones. */
-.rvt-card-news{--cn-pad:var(--rvt-spacing-32);--cn-media-gap:var(--rvt-spacing-32);--cn-sticker:80px;--cn-sticker-gap:var(--rvt-spacing-24);
+.rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-32);--cn-sticker:80px;--cn-sticker-gap:var(--rvt-spacing-24);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cn-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
 .rvt-card-news--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow 150ms ease}
@@ -1899,7 +1899,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding, 64px avatar spacing/16 below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
-.rvt-card-profile{--cp-pad:var(--rvt-spacing-32);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-24);--cp-guard:12px;
+.rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-24);--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
 .rvt-card-profile--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow 150ms ease}
@@ -1966,7 +1966,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    The arrow box fills with the same hover. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): padding spacing/32 top and sides (24px) and spacing/64 bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/40),
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
-.rvt-card-feature{--cf-pad:var(--rvt-spacing-32);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
+.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-background-raised);border-radius:0}
 .rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
@@ -1975,6 +1975,8 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-card-feature__sticker{display:flex;align-items:center;justify-content:center;background:var(--rvt-component-card-sticker-background);color:var(--rvt-color-brand-main)}
 .rvt-card-feature__sticker svg{display:block;flex:none;width:var(--cf-sticker);height:var(--cf-sticker);fill:currentColor}
 .rvt-card-feature__body{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:var(--cf-pad)}
+/* Keep text clear of the arrow box (2026-12-02, padding 24 all around): the last text block stops spacing/8 before the box (40 - 24 + 8 = 24px in from the padding edge), Desktop and Mobile. */
+.rvt-card-feature__body>:last-child{padding-right:calc(var(--cf-arrow) - var(--cf-pad) + var(--rvt-spacing-8))}
 .rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16)}
 .rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
@@ -2016,10 +2018,10 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
       font-size:var(--cf-title);line-height:round(nearest,calc(var(--cf-title) * 1.23),4px)}
   }
   /* Keep text clear of the arrow box: the last text block stops spacing/8 before the box (40 - 32 + 8 = 16px in from the padding edge). */
-  .rvt-card-feature__body>:last-child{padding-right:calc(var(--cf-arrow) - var(--rvt-spacing-32) + var(--rvt-spacing-8))}
+
 }
 @media (max-width:767px){
-  .rvt-card-feature{--cf-pad:var(--rvt-spacing-32) var(--rvt-spacing-32) var(--rvt-spacing-64);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-4)}
+  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-4)}
 }
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
@@ -2039,7 +2041,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
      spacing/8 to the 16px arrow (Internal = arrow right, External = arrow up-right), 1px border/accent drawn inside, action/lg/strong text/accent.
      Hover border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus 2px border/accent-strong, no offset.
    Under 768px Horizontal stacks exactly like Vertical. */
-.rvt-card-contact{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:var(--rvt-spacing-32);
+.rvt-card-contact{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:var(--rvt-spacing-24);
   --cc-media:80px;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-md);border-radius:0;color:var(--rvt-text-default)}
 .rvt-card-contact__media{flex:none;display:flex;padding-bottom:var(--rvt-spacing-24)}
 .rvt-card-contact .rvt-avatar{--avatar-size:var(--cc-media)}
@@ -2636,7 +2638,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    description and metadata spacing/8 above. Mobile and Compact: 24px circle, 12px glyph, spacing/8 to the title (indent 32px).
    Hover (links only): the title turns text/accent and underlines, the arrow turns icon/accent, 150ms. The size never changes. */
 .rvt-list-hub-wrap{container-type:inline-size}
-.rvt-list-hub{--lh-pad-y:var(--rvt-spacing-20);--lh-pad-x:var(--rvt-spacing-16);--lh-indent:var(--rvt-spacing-24);--lh-gap:var(--rvt-spacing-8);
+.rvt-list-hub{--lh-pad-y:var(--rvt-spacing-20);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-24);--lh-gap:var(--rvt-spacing-8);
   --lh-desc-gap:var(--rvt-spacing-12);--lh-meta-gap:var(--rvt-spacing-12);--lh-eyebrow-gap:var(--rvt-spacing-12)}
 .rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-20);--lh-gap:var(--rvt-spacing-4);
   --lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
@@ -2644,7 +2646,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-32);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
 .rvt-list-hub__eyebrow{margin:0 0 var(--lh-eyebrow-gap,var(--rvt-spacing-12));font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
 .rvt-list-hub__items{list-style:none;margin:0;padding:0}
-.rvt-list-hub__item{margin:0;padding:var(--lh-pad-y,var(--rvt-spacing-20)) var(--lh-pad-x,var(--rvt-spacing-16));border-top:1px solid var(--rvt-border-default)}
+.rvt-list-hub__item{margin:0;padding:var(--lh-pad-y,var(--rvt-spacing-20)) var(--lh-pad-x,0px);border-top:1px solid var(--rvt-border-default)}
 /* Every list hub, every size and breakpoint: the last item has no rule below it and no padding below it. */
 .rvt-list-hub__items>.rvt-list-hub__item:last-child{border-bottom:0;padding-bottom:0}
 .rvt-list-hub__tag{margin:0;padding:0 0 var(--rvt-spacing-4) var(--lh-indent);color:var(--rvt-text-brand);
@@ -2944,6 +2946,66 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 @media (max-width:767px){
   .lp-row{grid-template-columns:1fr;gap:var(--rvt-spacing-24)}
   .lp-ph{min-height:calc(var(--ph-h,240px) * .6)}
+}
+
+/* ---------- Index Page layout (2026-12-02) ----------
+   Rule for the Index Page (Figma and here): card rows, the "Text with links" list hub, billboards, the callout and quick links all use the full content width,
+   so every section's left and right edges line up. Only the text essay stays at text width, centered in its band.
+   A section that opens with a section heading (section intros, list hubs) has spacing/96 above it; everything else spacing/64. */
+.lp-sec--head{padding-top:var(--rvt-spacing-96)}
+.lp-band--crimson{margin-top:var(--rvt-spacing-64)}
+.lp-band--crimson .lp-te{padding-top:var(--rvt-spacing-128)}
+.lp-band--crimson .lp-ih{padding-top:var(--rvt-spacing-128);padding-bottom:var(--rvt-spacing-80)}
+.lp-stack--billboards{gap:var(--rvt-spacing-64)}
+/* rvt-section-intro (Default type: Featured card grid and Default card grid), in a layout. The section's own padding is set to 0; the layout spacing does the work.
+   Left: text on the left, the button on the right, bottom-aligned, spacing/64 apart. Centered: stacked and centered, spacing/40 to the button. */
+.rvt-section-intro__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--rvt-spacing-64)}
+.rvt-section-intro__text{min-width:0;max-width:920px}
+.rvt-section-intro__meta{margin:0;padding-bottom:var(--rvt-spacing-12);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-section-intro__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
+  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-section-intro__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-section-intro__head>.rvt-link{flex:none}
+.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-40);text-align:center}
+.rvt-section-intro--centered .rvt-section-intro__body{margin-inline:auto}
+.rvt-section-intro{container-type:inline-size}
+.rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-40);margin:var(--rvt-spacing-40) 0 0;padding:0;list-style:none;align-items:stretch}
+.rvt-section-intro__grid>li{display:flex;min-width:0}
+.rvt-section-intro__grid>li>*{flex:1 1 auto;min-width:0}
+/* Tablet and narrow columns (2026-12-02): under 960px of row width three cards get squeezed, so the cards stack, one per row. */
+@container (max-width:959px){
+  .rvt-section-intro__grid{grid-template-columns:1fr}
+  .rvt-section-intro__grid--default{gap:var(--rvt-spacing-24)}
+  .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
+}
+@media (max-width:767px){
+  .rvt-section-intro__head,.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-32)}
+  .rvt-section-intro--centered .rvt-section-intro__head{align-items:center}
+  .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-32)}
+  .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
+}
+/* rvt-text-essay, Columns=1 (centered), in a layout band: content width, so the title can run the full width. Sticker, eyebrow, title and subheadings are centered; body text stays left-aligned
+   and stops at the reading width (800px), centered under the title. Space between parts sits on top of the part below it. */
+.rvt-text-essay{text-align:center} /* the title spans the full content width (Jenn, 2026-12-02); body text stays at the reading width */
+.rvt-text-essay .rvt-stat__sticker{width:96px;height:96px;margin:0 auto var(--rvt-spacing-32)}
+.rvt-text-essay__eyebrow{margin:0 0 var(--rvt-spacing-12);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-text-essay__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay__body{max-width:var(--rvt-layout-reading-width);margin:var(--rvt-spacing-48) auto 0;text-align:left}
+.rvt-text-essay__subheading{margin:0 0 var(--rvt-spacing-24);color:var(--rvt-text-brand);text-align:center;
+  font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay__body p{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xl-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay__body p+p{margin-top:var(--rvt-spacing-24)}
+.rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-48)}
+@media (max-width:767px){
+  .rvt-text-essay .rvt-stat__sticker{width:64px;height:64px;margin-bottom:var(--rvt-spacing-20)}
+  .rvt-text-essay__body{margin-top:var(--rvt-spacing-40)}
+  .rvt-text-essay__subheading{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+  .rvt-text-essay__actions{margin-top:var(--rvt-spacing-40)}
 }
 </style>
 </head>
@@ -3326,17 +3388,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     </div></figure>`;
   };
   const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Parking and game day guide'];
-  const billboardEl = (reversed, multiple) => `<div class="rvt-billboard-wrap"><div class="rvt-billboard${reversed ? ' rvt-billboard--reversed' : ''}">
-      <div class="rvt-billboard__media"><img src="img/billboard-example.jpg" width="900" height="900" alt="An Indiana football player in a crimson number 80 jersey points ahead during a game."></div>
+  /* Sample content; a layout passes its own (same shape) as the third argument. */
+  const BILLBOARD = {img: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.', focus: '',
+    eyebrow: 'Athletics', title: 'Game day starts at Memorial Stadium', desc: 'Join thousands of Hoosier fans this fall. Student, single-game, and season tickets are on sale now.',
+    button: 'Get tickets', links: BILLBOARD_LINKS, level: 3};
+  const billboardEl = (reversed, multiple, b = BILLBOARD) => `<div class="rvt-billboard-wrap"><div class="rvt-billboard${reversed ? ' rvt-billboard--reversed' : ''}">
+      <div class="rvt-billboard__media"><img src="${esc(b.img)}" width="900" height="900" alt="${esc(b.alt)}"${b.focus ? ` style="--rvt-image-focus:${b.focus}"` : ''}></div>
       <div class="rvt-billboard__content">
         <div class="rvt-billboard__text">
-          <p class="rvt-billboard__eyebrow">Athletics</p>
-          <h3 class="rvt-billboard__title">Game day starts at Memorial Stadium</h3>
-          <p class="rvt-billboard__desc">Join thousands of Hoosier fans this fall. Student, single-game, and season tickets are on sale now.</p>
+          <p class="rvt-billboard__eyebrow">${esc(b.eyebrow)}</p>
+          <h${b.level} class="rvt-billboard__title">${esc(b.title)}</h${b.level}>
+          <p class="rvt-billboard__desc">${esc(b.desc)}</p>
         </div>
         <div class="rvt-billboard__actions">${multiple
-          ? `<ul class="rvt-billboard__links">${BILLBOARD_LINKS.map(t => `<li><a class="rvt-billboard__link" href="#billboard"><span class="rvt-billboard__arrow" aria-hidden="true">${icon12('arrowRight')}</span><span class="rvt-billboard__link-text">${esc(t)}</span></a></li>`).join('')}</ul>`
-          : `<a class="rvt-billboard__button" href="#billboard">Get tickets<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`}</div>
+          ? `<ul class="rvt-billboard__links">${b.links.map(t => `<li><a class="rvt-billboard__link" href="#billboard"><span class="rvt-billboard__arrow" aria-hidden="true">${icon12('arrowRight')}</span><span class="rvt-billboard__link-text">${esc(t)}</span></a></li>`).join('')}</ul>`
+          : `<a class="rvt-billboard__button" href="#billboard">${esc(b.button)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`}</div>
       </div>
     </div></div>`;
   /* rvt-breadcrumbs example: the earlier pages above "Deadlines" on an admissions site. */
@@ -5205,7 +5271,134 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         ['Friday', '8:00am – 5:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']],
       buttons: [{label: 'Schedule an appointment', external: false}, {label: 'Get directions', external: true}]}
   };
+
+  /* Index Page helpers (2026-12-02). lpSwap: like lpWith, but swaps several keys of a sample-data object for one call. */
+  const lpSwap = (obj, data, fn) => { const old = {...obj}; Object.assign(obj, data); try { return fn(); } finally { Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, old); } };
+  const lpH = (html, cls, level) => html.replace(new RegExp(`<h3 class="(${cls})">([\\s\\S]*?)</h3>`), `<h${level} class="$1">$2</h${level}>`);
+  const lpImg = (html, src, alt, focus) => html.replace(/<img([^>]*?) src="img\/billboard-example\.jpg" width="900" height="900" alt="[^"]*">/, (m, pre) => `<img${pre} src="${esc(src)}" alt="${esc(alt)}"${focus ? ` style="--rvt-image-focus:${focus}"` : ''}>`);
+  const lpArrow = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg>`;
+  /* rvt-section-intro, Default type, built from its Developer spec checklist. grid: 'featured' (rvt-card-feature) or 'default' (rvt-card-news). */
+  const lpSectionIntro = (s, cards, grid) => `<div class="rvt-section-intro rvt-section-intro--${s.align || 'left'}">
+      <div class="rvt-section-intro__head">
+        <div class="rvt-section-intro__text">
+          ${s.meta ? `<p class="rvt-section-intro__meta">${esc(s.meta)}</p>` : ''}
+          <h2 class="rvt-section-intro__title">${esc(s.title)}</h2>
+          ${s.body ? `<p class="rvt-section-intro__body">${esc(s.body)}</p>` : ''}
+        </div>
+        ${s.link ? `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(s.link)}${lpArrow}</a>` : ''}
+      </div>
+      <ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${cards.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>`;
+  /* rvt-text-essay, Columns=1, built from its Developer spec checklist. The layout example keeps it simple: sticker, eyebrow, title,
+     two paragraphs and two buttons (subheadings and the bulleted list are optional and left out). */
+  const lpTextEssay = t => `<div class="rvt-text-essay">
+      ${statSticker(t.sticker)}
+      <p class="rvt-text-essay__eyebrow">${esc(t.eyebrow)}</p>
+      <h2 class="rvt-text-essay__title">${esc(t.title)}</h2>
+      <div class="rvt-text-essay__body">
+        ${t.subheading ? `<h3 class="rvt-text-essay__subheading">${esc(t.subheading)}</h3>` : ''}
+        ${t.body.map(p => `<p>${esc(p)}</p>`).join('')}
+      </div>
+      <div class="rvt-text-essay__actions">${t.actions.map(a => `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(a)}${lpArrow}</a>`).join('')}</div>
+    </div>`;
+  /* Index Page sample content: the IU Bloomington home page, written for prospective students. Photos are placeholders until Jenn picks images for this copy. */
+  const LP_ACAD = {
+    hero: {meta: 'Indiana University Bloomington', title: 'Make your mark at IU',
+      body: 'Join students from all 50 states and more than 160 countries on a campus known for its limestone buildings, wooded paths and unforgettable game days.',
+      actions: ['Apply now', 'Plan a visit'], listTitle: 'On this page',
+      links: ['Why IU', 'Academics', 'Campus life', 'Visit and apply', 'News'],
+      card: {tag: 'Deadline', title: 'Apply by November 1 for early action and full scholarship consideration'}},
+    photos: {
+      study: {src: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.'},
+      nurse: {src: 'img/layout-details-nursing-study.jpg', alt: 'Four IU students in crimson scrubs study together at a table by a large window.', focus: '60% 30%'},
+      classroom: {src: 'img/layout-career-graduates.jpg', alt: 'A graduate photographs two classmates in caps and gowns in front of a screen that reads Congratulations, Graduates!', focus: '40% 30%'}
+    }
+  };
+  const lpHero = type => {
+    const H = LP_ACAD.hero, ph = LP_ACAD.photos;
+    if (type === 'feature') return lpImg(lpH(lpSwap(HERO_FEATURE, H, () => heroFeatureEl('list')), 'rvt-hero-feature__title', 1), ph.classroom.src, ph.classroom.alt, ph.classroom.focus);
+    if (type === 'split') return lpImg(lpH(lpSwap(HERO_SPLIT, H, () => heroSplitEl('list')), 'rvt-hero-split__title', 1), ph.nurse.src, ph.nurse.alt, ph.nurse.focus);
+    const layout = (type || '').replace('statement-', '');
+    const photos = [ph.study, ph.nurse, ph.classroom].map(p => ({src: p.src, w: 900, alt: p.alt}));
+    return lpH(lpSwap(HERO_STATEMENT, {...H, photos}, () => heroStatementEl(['single', 'double', 'triple'].includes(layout) ? layout : 'single')), 'rvt-hero-statement__title', 1);
+  };
   const layoutPages = {
+
+    /* Index Page (2026-12-02), in the order of the layout: hero (Statement with one, two or three images, Feature or Split, picked with the "Hero type" dropdown),
+       stat group, featured cards, text essay and image hub in one Crimson band, list hub (text with links), billboards, news cards, quote, callout,
+       quick links, footer. Card rows, the list hub, billboards, the callout and quick links all use the full content width, so every edge lines up.
+       Index pages are top-level pages: no breadcrumbs, and with side navigation no menu item is marked current (the menu title is this page).
+       Sample content: the IU Bloomington home page, written for prospective students. Photos are placeholders until Jenn picks images for this copy. */
+    'layout-index-page': (q = new URLSearchParams()) => {
+      const news = [
+        [{tag: 'Commencement', title: 'Winter graduates celebrate at Assembly Hall on December 19', iso: '2026-12-01', date: 'Dec 1, 2026', tags: []},
+          'img/layout-career-graduates.jpg', 'A graduate photographs two classmates in caps and gowns in front of a screen that reads Congratulations, Graduates!'],
+        [{tag: 'Campus life', title: 'Record number of first-year students join a living-learning community', iso: '2026-11-12', date: 'Nov 12, 2026', tags: []},
+          'img/layout-details-nursing-study.webp', 'Four IU students in crimson scrubs study together at a table by a large window.'],
+        [{tag: 'Careers', title: 'More than 200 employers come to campus for the fall career fair', iso: '2026-10-30', date: 'Oct 30, 2026', tags: []},
+          'img/layout-details-career-fair.webp', 'Students lean over a table to sign in at a campus career fair.']
+      ];
+      const features = [
+        {eyebrow: 'Academics', title: 'Choose from more than 200 majors', desc: 'Study what you love, from nursing to music to business, with faculty who know your name.',
+          img: 'img/layout-career-classroom.jpg', focus: '30% 30%'},
+        {eyebrow: 'Campus life', title: 'Find your people in 750+ student groups', desc: 'Play a club sport, start a band or lead a cause. Your community is already here.',
+          img: 'img/layout-details-nursing-study.jpg', focus: '60% 30%'},
+        {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.',
+          img: 'img/layout-details-diploma.jpg', focus: '50% 30%'}
+      ];
+      const featureCard = f => {
+        const html = lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('vertical', 'image')), f.img, '', f.focus);
+        return html.replace(/\s*<span class="rvt-badge rvt-card-feature__badge">[\s\S]*?<\/span>/, '');
+      };
+      const newsCard = n => lpNews(n[0], n[1], n[2]).replace(/\s*<span class="rvt-badge rvt-card-news__featured">[\s\S]*?<\/span>/, '');
+      const linksOnly = titles => titles.map(title => ({title}));
+      const applyHub = lpSwap(LIST_HUB, {
+        text: {kicker: 'Admissions', headline: 'Start your IU story', lede: 'Everything you need to apply, visit and plan how to pay for college, all in one place.', link: 'How to apply'},
+        links: {eyebrow: 'Get started', items: linksOnly(['Apply to IU', 'Visit campus', 'Tuition and financial aid', 'Housing and dining'])}
+      }, () => listHubEl('text', false, false)).replace(/lh-eyebrow/g, 'lh-plan').replace(/<h3 class="rvt-list-hub__headline">([\s\S]*?)<\/h3>/, '<h2 class="rvt-list-hub__headline">$1</h2>');
+      const quickLinks = lpSwap(LIST_HUB, {
+        links: {eyebrow: 'Quick links', items: linksOnly(['Apply now', 'Request information', 'Tuition and costs', 'Talk to an admissions counselor'])},
+        image: {src: 'img/layout-details-graduate-hug.webp', alt: 'A smiling graduate in a decorated cap hugs a young girl in a red dress at commencement.'}
+      }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick');
+      const callout = lpH(lpSwap(CALLOUTS, {sticker: {eyebrow: 'Visit', title: 'See IU for yourself',
+        desc: 'Walk campus with a current student, sit in on a class and meet an admissions counselor. Tours run most weekdays and select Saturdays.',
+        links: ['Schedule a visit', 'Take a virtual tour']}}, () => calloutEl('left-sticker', 'strong')), 'rvt-callout__title', 2);
+      const imageHub = lpSwap(IMAGE_HUB, {wide: {...IMAGE_HUB.wide,
+        intro: 'From your first <a href="#">welcome week</a> to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin. <a href="#">Explore student life</a>.'}},
+        () => imageHubEl('landscape', 'start'));
+      return `<main class="lp">
+      <div class="wrap">${lpHero(q.get('hero') || 'statement-single')}</div>
+      ${lpSection(statGroupEl('default', [
+        {sticker: 'cap', number: '200+', label: 'Majors to choose from'},
+        {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
+        {sticker: 'globe', number: '160+', label: 'Countries our students come from'},
+        {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'}
+      ], '*Statistics are current as of 2024'))}
+      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
+        body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
+      <div class="lp-band lp-band--crimson" data-band>
+        <section class="wrap lp-te">${lpTextEssay({sticker: 'campus-center', eyebrow: 'Why IU', title: 'A big university that feels like home',
+          body: ['IU Bloomington has the resources of a major research university and the feel of a college town. You can walk from class to a concert to your favorite coffee shop in minutes.',
+            'Advisors, mentors and new friends help you find your way from your first day, so you never feel lost in the crowd.'],
+          actions: ['Visit campus', 'Take a virtual tour']})}</section>
+        <section class="wrap lp-ih">${imageHub}</section>
+      </div>
+      <section class="wrap lp-sec lp-sec--head">${applyHub}</section>
+      ${lpSection(`<div class="lp-stack lp-stack--billboards">
+        ${billboardEl(false, true, {...BILLBOARD, eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
+          desc: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
+          links: ['Student tickets', 'Little 500', 'IU traditions', 'Join the Marching Hundred']})}
+        ${billboardEl(true, false, {...BILLBOARD, img: 'img/layout-career-signing.jpg', alt: 'A graduate in a cap and gown signs his name at a table during a senior celebration.', focus: '60% 30%',
+          eyebrow: 'Careers', title: 'Graduate ready for what’s next', level: 2,
+          desc: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.', button: 'See where Hoosiers go'})}
+      </div>`)}
+      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({align: 'centered', meta: 'News', title: 'What’s happening at IU', link: 'All news'}, news.map(newsCard), 'default')}</section>
+      <section class="lp-band lp-band--quote" data-band>${lpQuote('I came for the campus and stayed for the people. I met my best friends my first week.', 'Priya Shah', 'Class of 2027, Kelley School of Business')}</section>
+      ${lpSection(callout)}
+      <section class="wrap lp-sec lp-sec--head">${quickLinks}</section>
+      <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
+    </main>`;
+    },
     /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, images, text, quote (full width), news cards,
        heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
        Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
@@ -5293,10 +5486,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     </main>`
   };
   /* Responsive: no Breakpoint choice. On wide screens the 1440px Desktop page is scaled to fit; under 768px the frame is the stage's real width, so the page shows its Mobile layout. */
-  const layoutFrame = (slug, type) => {
-    const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}&theme=${encodeURIComponent(getTheme())}`;
+  const layoutFrame = (slug, type, hero) => {
+    const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}${hero ? `&hero=${encodeURIComponent(hero)}` : ''}&theme=${encodeURIComponent(getTheme())}`;
+    const name = ((layouts || []).find(l => l.slug === slug) || {name: 'Page'}).name;
     return `<div class="layout-example">
-      <div class="layout-frame"><iframe data-layout-frame title="Details Page layout, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
+      <div class="layout-frame"><iframe data-layout-frame title="${esc(name)} layout, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
     </div>`;
   };
   const wireLayoutFrame = stage => {
@@ -5332,6 +5526,25 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     html: type => layoutFrame('layout-details-page', type || 'sidenav'),
     wire: wireLayoutFrame
   };
+  /* Index Page: Type is the dropdown (with or without side navigation); "Hero type" switches the hero, like the layout's hero options. */
+  demos['layout-index-page'] = {
+    note: 'Shows how I envision the layout in all its glory. 🤘',
+    variantLabel: 'Select type',
+    variants: [
+      {id: 'sidenav', label: 'With side navigation'},
+      {id: 'full', label: 'Without side navigation'}
+    ],
+    select2: {label: 'Hero type', choices: [
+      {id: 'statement-single', label: 'Statement, one image'},
+      {id: 'statement-double', label: 'Statement, two images'},
+      {id: 'statement-triple', label: 'Statement, three images'},
+      {id: 'feature', label: 'Feature'},
+      {id: 'split', label: 'Split'}
+    ]},
+    action: 'Open full size',
+    html: (type, opt, hero) => layoutFrame('layout-index-page', type || 'sidenav', hero || 'statement-single'),
+    wire: wireLayoutFrame
+  };
   const demoSection = c => {
     const d = demos[c.slug];
     if (!d) return '';
@@ -5344,16 +5557,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <div class="demo-controls">
         <div class="demo-control">${themeTabs()}</div>
         ${v ? `<div class="demo-control">${variantSelect(d, v)}</div>` : ''}
+        ${d.select2 ? `<div class="demo-control">${select2El(d)}</div>` : ''}
         ${o ? `<div class="demo-control" id="demo-option-control"${v && v.noOption ? ' hidden' : ''}>${optionRadios(d, o)}</div>` : ''}
         ${d.action ? `<div class="demo-control demo-control--end"><a class="btn demo-action" id="demo-action" href="#" target="_blank" rel="noopener">${esc(d.action)}${icon('arrowUpRight')}</a></div>` : ''}
       </div>
-      <div class="demo-stage" id="demo-stage" role="tabpanel" tabindex="-1" aria-label="${esc(c.name)} example"${max ? ` style="--demo-max:${max}px"` : ''}>${d.html(v && v.id, o && o.id)}</div>
+      <div class="demo-stage" id="demo-stage" role="tabpanel" tabindex="-1" aria-label="${esc(c.name)} example"${max ? ` style="--demo-max:${max}px"` : ''}>${d.html(v && v.id, o && o.id, d.select2 && d.select2.choices[0].id)}</div>
     </section>`;
   };
   /* rvt-select-input: "Select type", shown only when a component has more than one type. A native <select>, so keyboard and screen reader support come for free. */
   const variantSelect = (d, v) => `<label class="demo-switch-label" for="demo-variant">${esc(d.variantLabel || 'Select type')}</label>
     <span class="rvt-select"><select class="rvt-select__input" id="demo-variant" aria-controls="demo-stage">${d.variants.map(o =>
       `<option value="${esc(o.id)}"${o.id === v.id ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select><span class="rvt-select__icon" aria-hidden="true">${icon('chevronDown')}</span></span>`;
+  /* rvt-select-input: an optional second dropdown (demos.<slug>.select2, e.g. the Index Page's "Hero type"). Every visit starts on its first choice. */
+  const select2El = d => `<label class="demo-switch-label" for="demo-select2">${esc(d.select2.label)}</label>
+    <span class="rvt-select"><select class="rvt-select__input" id="demo-select2" aria-controls="demo-stage">${d.select2.choices.map((o, i) =>
+      `<option value="${esc(o.id)}"${i === 0 ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select><span class="rvt-select__icon" aria-hidden="true">${icon('chevronDown')}</span></span>`;
   /* rvt-radio, Inline: an optional second control (demos.<slug>.option) beside "Select type". Native radios, so arrow keys move between options. */
   const optionRadios = (d, o) => `<p class="demo-switch-label" id="demo-option-label">${esc(d.option.label)}</p>
     <div class="rvt-radio-group" role="radiogroup" aria-labelledby="demo-option-label">${d.option.choices.map(ch =>
@@ -5372,17 +5590,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     }
     const stage = sec.querySelector('#demo-stage');
     if (d.wire) d.wire(stage);
-    const sel = sec.querySelector('#demo-variant');
+    const sel = sec.querySelector('#demo-variant'), sel2 = sec.querySelector('#demo-select2');
     const opt = () => { const r = sec.querySelector('input[name="demo-option"]:checked'); return r ? r.value : undefined; };
     const rerender = () => {
       const v = d.variants ? (d.variants.find(o => o.id === (sel && sel.value)) || d.variants[0]) : {};
       const max = (v.maxWidthByOption && v.maxWidthByOption[opt()]) || v.maxWidth || d.maxWidth;
       if (max) stage.style.setProperty('--demo-max', max + 'px'); else stage.style.removeProperty('--demo-max');
       const oc = sec.querySelector('#demo-option-control'); if (oc) oc.hidden = !!v.noOption; // a variant can hide the option radios (e.g. Link Social has no Style)
-      stage.innerHTML = d.html(v.id, opt());
+      stage.innerHTML = d.html(v.id, opt(), sel2 ? sel2.value : undefined);
       if (d.wire) d.wire(stage);
     };
     if (sel) sel.addEventListener('change', rerender);
+    if (sel2) sel2.addEventListener('change', rerender);
     sec.querySelectorAll('input[name="demo-option"]').forEach(r => r.addEventListener('change', rerender));
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5974,8 +6193,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     document.body.classList.add('is-frame');
     document.title = 'Layout example';
     const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = 'Bloomington';
+    const isIndex = frameSlug === 'layout-index-page'; /* the Index Page example is the site's home page: no section is current */
     document.querySelector('.site-nav').innerHTML = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map((t, i) =>
-      `<a class="site-nav__link" href="#"${i === 1 ? ' aria-current="true"' : ''}>${t}</a>`).join('');
+      `<a class="site-nav__link" href="#"${i === 1 && !isIndex ? ' aria-current="true"' : ''}>${t}</a>`).join('');
     document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
     /* Header tools, as in the v1.4 Bloomington prototype: Visit and Apply CTAs, then Search (before the side menu's Menu button). */
     document.getElementById('rail-toggle').insertAdjacentHTML('beforebegin', `<div class="site-header__tools">
@@ -5983,20 +6203,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <button type="button" class="site-header__search"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg><span class="sr-only">Search</span></button>
     </div>`);
     if (frameQuery.get('sidenav') !== '0') {
-      list = ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries'].map((name, i) => ({slug: 'page-' + i, name}));
+      list = (isIndex ? ['Admissions', 'Academics', 'Campus life', 'Athletics', 'Research', 'About IU'] : ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries']).map((name, i) => ({slug: 'page-' + i, name}));
       buildRail();
       document.body.classList.add('has-rail');
       document.querySelector('#rail').setAttribute('aria-label', 'Section menu');
-      document.querySelector('#rail .rail-title-label').textContent = 'Academics';
-      markRail('page-1');
+      document.querySelector('#rail .rail-title-label').textContent = isIndex ? 'IU Bloomington' : 'Academics';
+      markRail(isIndex ? null : 'page-1'); /* an index page is the section's top page: the menu title, so no item is current */
       railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
     }
     /* Mobile menu in the example: the sample sections; Academics opens its pages (with the side menu), the others are plain links. */
     if (!railToggle) { railToggle = document.getElementById('rail-toggle'); railToggle.hidden = false; railToggle.addEventListener('click', () => setDrawer(true)); desktop.addEventListener('change', () => setDrawer(false)); }
-    const academics = frameQuery.get('sidenav') !== '0' ? list.map(c => ({slug: c.slug, name: c.name, href: '#'})) : [];
+    const academics = frameQuery.get('sidenav') !== '0' && !isIndex ? list.map(c => ({slug: c.slug, name: c.name, href: '#'})) : [];
     buildDrawer(['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map(t => ({id: t, name: t, href: '#', items: t === 'Academics' ? academics : []})), 'Bloomington home');
-    drawerHere('Academics', academics.length ? 'page-1' : null, false);
-    app.innerHTML = layoutPages[frameSlug]();
+    if (isIndex) drawerHere(null, null, true); /* home page: the menu opens on the top level, nothing current */
+    else drawerHere('Academics', academics.length ? 'page-1' : null, false);
+    app.innerHTML = layoutPages[frameSlug](frameQuery);
     /* The quote band is Crimson on a Light page (as in the layout); on Dark and Crimson pages it follows the page. The footer always follows the page (Light footer on a Light page). */
     const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); };
     frameTheme(frameQuery.get('theme') || DEFAULT_THEME);

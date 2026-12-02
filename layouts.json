@@ -7,6 +7,14 @@
       "status": "working",
       "updated": "2026-12-02",
       "figma": "https://www.figma.com/design/3ztBUj7Onj0SwC8XoHy99h/03-Details-Page-Type?node-id=12216-4765"
+    },
+    {
+      "slug": "layout-index-page",
+      "name": "Index Page",
+      "summary": "Introduce a section of a site and point readers to the pages inside it.",
+      "status": "working",
+      "updated": "2026-12-02",
+      "figma": "https://www.figma.com/design/aa3wJu68nA3YBh9YIIWf8E/01-Index-Page?node-id=10254-24206"
     }
   ]
 }

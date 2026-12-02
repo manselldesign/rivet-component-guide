@@ -81,7 +81,7 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Card padding | `spacing/32` all sides (32px) | `spacing/24` all sides (24px) |
+| Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
 | Image (Vertical) | Full width, 3:2, `spacing/32` below | Full width, 3:2, `spacing/24` below |
 | Image (Horizontal) | 180 × 180px, `spacing/32` gap to text column | Stacks like Vertical |
 | Date tile (Vertical) | `rvt-calendar-tile` content at 150% (month and year 24 / 36px, day 63 / 66px), centered on a 3:2 `color/brand/extra-light` block, `spacing/32` below | Same, `spacing/24` below |

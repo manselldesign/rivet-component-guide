@@ -75,7 +75,7 @@ Department pages work the same way. Each one ends with a Contact card for its ma
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Surface | `background/raised`, `shadow/md`, no border, no corner radius | Same |
-| Card padding | `spacing/32` all sides (32px) | `spacing/24` all sides (24px) |
+| Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
 | Sticker (Default) | 80×80 sticker, Crimson, contained | 64×64 |
 | Photo (Avatar) | `rvt-avatar` Image, 80px, Crimson | 64px |
 | Sticker or photo, vertical | `spacing/24` below (24px) | `spacing/16` below (16px) |
