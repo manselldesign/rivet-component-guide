@@ -1435,7 +1435,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Photo: 4:5, auto crop (object-fit: cover at --rvt-image-focus), spacing/40 above and below, spacing/64 to its left. It sets the hero's height.
    With list hub: the text sits at the bottom of its column (spacing/96 top), the list hub under it (spacing/64 above, spacing/32 below); the photo sits at the bottom.
    Without list hub: the text is centered in its column, spacing/48 top and bottom; the photo is centered.
-   Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width. Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default, spacing/24 above, fluid.
+   Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width. Headline display/lg/caps text/brand, fluid. Body body/base/regular text/default, spacing/24 above, fluid.
    Buttons side by side, spacing/48 above, spacing/16 apart; they wrap when the column is narrow. */
 .rvt-hero-split-wrap{container-type:inline-size}
 .rvt-hero-split{display:grid;grid-template-columns:minmax(0,672fr) minmax(0,720fr);grid-template-rows:1fr auto;grid-template-areas:"text media" "list media";
@@ -1446,7 +1446,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 .rvt-hero-split__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-split__title{margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+  font:var(--rvt-font-weight-825) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-split__body{max-width:920px;margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-48)}
@@ -1493,22 +1493,22 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
      spacing/40 top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/40 above), photo (spacing/32 above), then the list hub
      (spacing/8 + spacing/32 above, 32px). Photo 4:5, the same as Desktop. */
   .rvt-hero-split{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-spacing-64:48px;--rvt-spacing-96:72px;
-    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
+    --rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
     grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "media" "list";padding:var(--rvt-spacing-40) 0}
   .rvt-hero-split--none{grid-template-areas:"text" "media"}
   .rvt-hero-split__text,.rvt-hero-split--none .rvt-hero-split__text{align-self:start;padding:0}
-  .rvt-hero-split__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
+  .rvt-hero-split__title{font-size:var(--rvt-type-size-29-48);line-height:var(--rvt-type-line-height-32-52)}
   .rvt-hero-split__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
   .rvt-hero-split__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-40)}
   .rvt-hero-split__media{padding:var(--rvt-spacing-32) 0 0}
   .rvt-hero-split__list{padding:calc(var(--rvt-spacing-8) + var(--rvt-spacing-32)) 0 0}
 }
-/* Headline, fluid: 36px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
-   Line height is 1.04 times the size, snapped to the 4px grid (36/36 ... 54/56), the same as Hero – Feature. It follows the hero's own width, not the screen.
+/* Headline display/lg/caps, fluid: 29px when the hero has 375px of room up to 48px at 1024px or more, in a straight line between, always a whole pixel.
+   Line height is 1.08 times the size, snapped to the 4px grid (29/32 ... 48/52). It follows the hero's own width, not the screen.
    Browsers without round() keep the two fixed sizes. */
 @supports (font-size:round(nearest,1px,1px)){
-  .rvt-hero-split__title{--hs-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0277350),54px),1px);
-    font-size:var(--hs-title);line-height:round(nearest,calc(var(--hs-title) * 1.04),4px)}
+  .rvt-hero-split__title{--hs-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0292758),48px),1px);
+    font-size:var(--hs-title);line-height:round(nearest,calc(var(--hs-title) * 1.08),4px)}
   /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28), the same as every hero. */
   .rvt-hero-split__body{--hs-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
     font-size:var(--hs-body);line-height:round(nearest,calc(var(--hs-body) * 1.5),4px)}
@@ -1595,7 +1595,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 /* Fluid type, the same rule as every hero: Mobile size at 375px of hero width up to the Desktop size at 1024px or more, in a straight line, always a whole pixel,
    line height snapped to the 4px grid. It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. The tag stays 14 / 20px at every width. */
 @supports (font-size:round(nearest,1px,1px)){
-  /* Headline 36px up to 54px, line height 1.04 times the size (36/36 ... 54/56), the same as Hero – Feature and Hero – Split. */
+  /* Headline 36px up to 54px, line height 1.04 times the size (36/36 ... 54/56), the same as Hero – Feature. */
   .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0277350),54px),1px);
     font-size:var(--hst-title);line-height:round(nearest,calc(var(--hst-title) * 1.04),4px)}
   /* Body 16px up to 18px (16/24, 17/24, 18/28), the same as Hero – Feature and Hero – Split. */
