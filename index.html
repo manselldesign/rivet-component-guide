@@ -91,7 +91,7 @@ a{color:var(--text-accent);text-underline-offset:3px;text-decoration-thickness:1
 a:hover{text-decoration-thickness:2px}
 /* Underlines, everywhere (site chrome and every example): match the IU Bloomington prototypes (v1.3).
    Every underline is 1px, at the font's own underline position, with no offset, at rest, on hover and on focus. */
-html body *{text-decoration-thickness:1px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
+html body *{text-decoration-thickness:2px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
 :focus-visible{outline:2px solid var(--input-focus);outline-offset:2px}
 svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
 /* Page container (2026-12-02, one gutter): header, content, images and footer all share ONE right edge, the header's Search button.
@@ -725,7 +725,7 @@ html{scroll-padding-top:var(--header-h)}
 .rvt-accordion__body a:hover{text-decoration-thickness:2px}
 /* Underlines, everywhere (site chrome and every example): match the IU Bloomington prototypes (v1.3).
    Every underline is 1px, at the font's own underline position, with no offset, at rest, on hover and on focus. */
-html body *{text-decoration-thickness:1px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
+html body *{text-decoration-thickness:2px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
 
 /* ---------- rvt-disclosure (Disclosure page, Developer spec checklist) ----------
    Box: 1px border/default drawn inside (box-shadow inset, so closed = 56px and open = 112px, like the Figma symbols), no fill, no radius, spacing/16 all sides.
@@ -2557,6 +2557,7 @@ body.drawer-open{overflow:hidden}
 /* Hover: text/brand-strong (a shade darker) and the underline thickens from 1px to 3px over 150ms. This is the one place that overrides the site-wide 1px underline rule. */
 .rvt-image-hub__intro a{transition:color .15s ease-out,text-decoration-thickness .15s ease-out}
 .rvt-image-hub__intro a:hover{color:var(--rvt-text-brand-strong)}
+html body .rvt-image-hub__intro a{text-decoration-thickness:1px!important}
 html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 @media (prefers-reduced-motion:reduce){.rvt-image-hub__intro a{transition:none}}
 .rvt-image-hub__intro a:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
