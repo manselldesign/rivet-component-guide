@@ -40,7 +40,7 @@ Shared rules: no background, border or shadow on the block or its rows. Rows are
 | Tag, optional part of the section heading | `tag/lg/regular` (16 / 24px), `text/strong`. Sits above the title, `spacing/8` between them (8px). The heading's `spacing/96` then sits above the tag. With no tag there is no leftover gap | Same |
 | H2 | `heading/2xl/strong` (29 / 36px), `text/strong`, `spacing/48` above (48px) | `heading/2xl/strong` (23 / 32px), `spacing/48` above (36px) |
 | H3 | `heading/lg/strong` (23 / 28px), `text/strong`, `spacing/40` above (40px) | `heading/lg/strong` (20 / 24px), `spacing/40` above (32px) |
-| Paragraph | `body/base/regular` (18 / 28px), `text/default`, `spacing/20` above (20px), max width `layout/reading-width` (640px); images, tables, cards and other components keep the full content width | `body/base/regular` (16 / 24px), `spacing/20` above (20px) |
+| Paragraph | `body/base/regular` (18 / 28px), `text/default`, `spacing/20` above (20px), max width `layout/reading-width` (720px); images, tables, cards and other components keep the full content width | `body/base/regular` (16 / 24px), `spacing/20` above (20px) |
 | Paragraph after a paragraph | `spacing/24` above (24px) | `spacing/24` above (24px) |
 | List | `spacing/16` above (16px); `spacing/16` between lists (16px); list Size Large | `spacing/16` above (16px); `spacing/12` between lists (12px); list Size Medium |
 | CTA group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` apart (16px); button Link, Subtle, Extra-large | Same |

@@ -5423,7 +5423,7 @@
       {
         "name": "layout/reading-width",
         "css": "--rvt-layout-reading-width",
-        "value": 640,
+        "value": 720,
         "codeToday": null,
         "action": "add",
         "note": "Max width for long body text (body/base, body/sm). Text fills its container up to this width."
@@ -5431,7 +5431,7 @@
       {
         "name": "layout/reading-width-sm",
         "css": "--rvt-layout-reading-width-sm",
-        "value": 512,
+        "value": 576,
         "codeToday": null,
         "action": "add",
         "note": "Max width for long small body text (body/xs)."

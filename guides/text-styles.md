@@ -73,12 +73,12 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 
 ## Reading width
 
-Long body text stops at a set width so lines stay comfortable, about 16 words or fewer (most lines land around 11–14).
+Long body text stops at a set width so lines stay comfortable, about 16 words or fewer (most lines land around 12–14).
 
 | Token | Value | Use it on |
 | --- | --- | --- |
-| `layout/reading-width` (`--rvt-layout-reading-width`) | 640px | Paragraphs in `body/base` (18px) and `body/sm` (16px): text blocks, hero intros, accordion and tab panels, callout, alert and list hub descriptions |
-| `layout/reading-width-sm` (`--rvt-layout-reading-width-sm`) | 512px | Paragraphs in `body/xs` (14px): disclosure text, compact list hub descriptions, small card text in wide cards |
+| `layout/reading-width` (`--rvt-layout-reading-width`) | 720px | Paragraphs in `body/base` (18px) and `body/sm` (16px): text blocks, hero intros, accordion and tab panels, callout, alert and list hub descriptions |
+| `layout/reading-width-sm` (`--rvt-layout-reading-width-sm`) | 576px | Paragraphs in `body/xs` (14px): disclosure text, compact list hub descriptions, small card text in wide cards |
 
 - **Cap the text, not the layout:** set `max-width` on the paragraph itself. Containers, grids, images, tables and cards keep their own widths.
 - **Fill up to the cap:** text still fills narrower spaces, so mobile and small columns don't change.

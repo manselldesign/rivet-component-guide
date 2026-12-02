@@ -104,7 +104,7 @@ Shared rules: items are separated by a 1px `border/default` line between items; 
 | Arrow text indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/20` (20px), left |
 | Checklist text indent | 44px (32px marker + 12px gap), left | `spacing/40` (32px), left | `spacing/32` (32px) Desktop, `spacing/40` (32px) Mobile, left |
 | Gap, title to description | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/8` (8px), above | `spacing/4` (4px), above |
-| Description | `body/base/regular` (18 / 28px, width 110%), `text/default`, text max width `layout/reading-width` (640px) plus the indent (compact: max width `layout/reading-width-sm` (512px)) | `body/base/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
+| Description | `body/base/regular` (18 / 28px, width 110%), `text/default`, text max width `layout/reading-width` (720px) plus the indent (compact: max width `layout/reading-width-sm` (576px)) | `body/base/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
 | Gap, description to list items | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/12` (12px), above | `spacing/8` (8px), above |
 | List item lines | Label `body/sm/strong`, value `body/sm/regular` (16 / 24px), `text/default` | Same | Label `body/xs/strong`, value `body/xs/regular` (14 / 20px) |
 | Gap between list item lines | `spacing/4` (4px) | `spacing/4` (4px) | `spacing/4` (4px) |

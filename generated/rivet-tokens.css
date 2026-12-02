@@ -144,8 +144,8 @@
 	--rvt-font-axes-heading: "YTAS" 720, "YTLC" 530;
 	--rvt-font-axes-display-caps: "slnt" var(--rvt-font-slant-standard);
 	/* Reading width: max width for long body text so lines stay around 16 words or fewer. Body/base and body/sm use the default; body/xs uses -sm. */
-	--rvt-layout-reading-width: 640px;
-	--rvt-layout-reading-width-sm: 512px;
+	--rvt-layout-reading-width: 720px;
+	--rvt-layout-reading-width-sm: 576px;
 	--rvt-component-button-height-sm: 24px;
 	--rvt-component-button-height-md: 32px;
 	--rvt-component-button-height-lg: 40px;
