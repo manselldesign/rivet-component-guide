@@ -2876,8 +2876,12 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Image hub in a layout (2026-12-01): lines up with the content on the left and runs into the right margin, so photos sit a little wider than the text.
    Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
    so it stops 24px from the window edge, the same as the logo and side menu sit from the left edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
-@media (min-width:768px){.lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-40) * -1)}}
-@media (min-width:1024px){body.has-rail .lp .rvt-image-hub{margin-right:calc(var(--rvt-spacing-16) * -1)}}
+/* Component examples (2026-12-02): the image hub example follows the same rule, so it shows at the size it has on a real page. */
+@media (min-width:768px){.lp .rvt-image-hub,.demo-stage .rvt-image-hub{margin-right:calc(var(--rvt-spacing-40) * -1)}}
+@media (min-width:1024px){body.has-rail .lp .rvt-image-hub,body.has-rail .demo-stage .rvt-image-hub{margin-right:calc(var(--rvt-spacing-16) * -1)}}
+/* Quote example (2026-12-02): like the Details Page layout, the background runs edge to edge (from the side menu's border to the window edge) and the content stays flush left with the main content. */
+#app:has(.demo-stage .rvt-quote){overflow-x:clip}
+.demo-stage .rvt-quote{border-image:conic-gradient(var(--rvt-background-default) 0 0) fill 0 / 0 / 0 100vw}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
@@ -4301,10 +4305,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     wide: {
       intro: 'Every spring, thousands of Hoosiers cross the stage at <a href="#">commencement</a> and step into what comes next. <a href="#">Explore our degree programs</a>.',
       caption: 'Photos: Indiana University. Graduates celebrate commencement in Bloomington.',
-      main: {src: 'img/layout-career-commencement.jpg', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
+      main: {src: 'img/layout-details-commencement.webp', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
       small: [
-        {src: 'img/layout-career-signing.jpg', alt: 'A graduate in a cap and gown signs a table covered in signatures.'},
-        {src: 'img/layout-career-graduates.jpg', alt: 'Two graduates pose for a photo in front of a screen that reads Congratulations, Graduates.'}
+        {src: 'img/layout-details-stadium.webp', alt: 'Graduates in caps and gowns walk into Memorial Stadium for commencement.'},
+        {src: 'img/layout-details-diploma.webp', alt: 'A smiling graduate holds up a crimson Indiana University diploma cover.'}
       ]
     },
     tall: {
@@ -4427,7 +4431,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         <ul class="rvt-list-hub__items" aria-labelledby="lh-eyebrow">${data.items.map(it => listHubItem(it, checklist, compact)).join('')}</ul>
       </div>`;
     const lead = layout === 'image'
-      ? `<figure class="rvt-list-hub__media"><img src="${LIST_HUB.image.src}" alt="${esc(LIST_HUB.image.alt)}" width="1260" height="630"></figure>`
+      ? `<figure class="rvt-list-hub__media"><img src="${LIST_HUB.image.src}" alt="${esc(LIST_HUB.image.alt)}" width="1320" height="660"></figure>`
       : layout === 'text'
         ? `<div class="rvt-list-hub__intro"><div class="rvt-list-hub__intro-text"><p class="rvt-list-hub__kicker">${esc(LIST_HUB.text.kicker)}</p><h3 class="rvt-list-hub__headline">${esc(LIST_HUB.text.headline)}</h3><p class="rvt-list-hub__lede">${esc(LIST_HUB.text.lede)}</p></div>
           <a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(LIST_HUB.text.link)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a></div>`
@@ -4438,7 +4442,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   const demos = {
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
-      maxWidth: 1280, // the widest it gets on a real page: the /build-layout page content container on full-width pages (1180px with side navigation). The Figma Desktop frames are 850px.
+      maxWidth: 1280, // content width, like the Details Page layout: lines up with the content on the left and runs into the right margin (spacing/16 beside the side menu, spacing/40 without). Photos are the layout's 1x exports (1320 x 660 and 656 x 656).
       variantLabel: 'Select layout', // the dropdown picks the Layout and Position
       variants: [
         {id: 'landscape-start', label: 'Landscape, Start'},
@@ -4642,7 +4646,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        TOC has no Checklist). Size (Default, Compact) is the radio. Capped at each Figma Breakpoint=Desktop frame: 1400px, except Single list hub Compact (480px)
        and TOC (800px). */
     'list-hub': {
-      maxWidth: 1400, // Figma rvt-list-hub, Breakpoint=Desktop frame width (Single list hub, Image with links, Text with links; Default and Checklist)
+      maxWidth: 920, // text width, like the Details Page layout (Figma Desktop frame is 1400px)
       variantLabel: 'Select type',
       variants: [
         {id: 'single', label: 'Single list hub', maxWidthByOption: {compact: 480}}, // Figma Breakpoint=Desktop, Single list hub, Size=Compact frame: 480px
@@ -4722,9 +4726,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       maxWidth: 440, // Figma rvt-card-contact, Breakpoint=Desktop, Orientation=Vertical frame width
       variants: [
         {id: 'vertical-default', label: 'Vertical, Default'},
-        {id: 'horizontal-default', label: 'Horizontal, Default', maxWidth: 960}, // Figma rvt-card-contact, Breakpoint=Desktop, Orientation=Horizontal frame width
+        {id: 'horizontal-default', label: 'Horizontal, Default', maxWidth: 920}, // text width, like the Details Page layout (Figma Horizontal frame is 960px)
         {id: 'vertical-avatar', label: 'Vertical, Avatar'},
-        {id: 'horizontal-avatar', label: 'Horizontal, Avatar', maxWidth: 960}
+        {id: 'horizontal-avatar', label: 'Horizontal, Avatar', maxWidth: 920}
       ],
       html: v => cardContactEl(v || 'vertical-default'),
       wire: stage => {
@@ -5011,7 +5015,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        The stage stacks the second axis, Striped: the Not striped table, then the Striped one, each with a small label under it.
        Capped at the Figma Desktop frame width (every Breakpoint=Desktop variant is 1232px). On Mobile the header row and the first item stay in place. */
     table: {
-      maxWidth: 1232, // Figma rvt-table, Breakpoint=Desktop frame width (all Desktop variants)
+      maxWidth: 920, // text width, like the Details Page layout (Figma Desktop frame is 1232px)
       variants: [
         {id: 'default', label: 'Default'},
         {id: 'app', label: 'App'}
