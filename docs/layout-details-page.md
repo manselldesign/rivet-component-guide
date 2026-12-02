@@ -75,7 +75,7 @@ Check these before the page goes live. Each one names who owns it.
 | Element | Desktop, with side navigation | Desktop, without side navigation | Mobile |
 | --- | --- | --- | --- |
 | Header | Full width, stays at the top | Same | Same |
-| Side navigation | 260px wide, pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge | None | None |
+| Side navigation | 280px wide, pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
 | Page container | Sections capped at 1180px, flush left. Extra space on wide screens goes to the right | 1440px, centered (1280px of content) | Full width |
 | Gutter | `spacing/64` left (64px), `spacing/40` right (40px) | `spacing/80` left and right (80px) | `spacing/16` left and right (16px) |

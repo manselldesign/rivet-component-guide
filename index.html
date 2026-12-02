@@ -96,7 +96,7 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
 svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
 /* Page margins = the /build-layout page layouts (Details Page rebuild, Figma 03 Details Page Type):
    Mobile (under 768px) spacing/16 left and right. Desktop without the side menu: spacing/80 left and right in a 1440px container, centered
-   (1280px of content). Desktop with the side menu (1024px and up, component pages): the 260px side menu, then a content column up to 1180px
+   (1280px of content). Desktop with the side menu (1024px and up, component pages): the 280px side menu, then a content column up to 1180px
    (1440 minus the menu), spacing/64 on the left and spacing/40 on the right (the Bloomington prototype's 60 / 40, snapped to tokens), flush against the menu. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-80);--gutter-r:var(--rvt-spacing-80)}}
@@ -414,7 +414,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 }
 .load{padding-block:64px;color:var(--text-muted)}
 /* ---------- Component rail (Prototype v1.1 sidebar-v2-children sidenav, Dark mode) ----------
-   Ported from prototype-hub v1.1/sidebar-v2-children: 260px rail, 24px inner pad, full height, 1px rule on the right edge.
+   Ported from prototype-hub v1.1/sidebar-v2-children: 280px rail (v1.4 A6), 24px inner pad, full height, 1px rule on the right edge.
    Back (v1.1): 14px rvt-arrow-left + action/sm/strong 14/20 wght 600, 8px gap, 12px under the header; title sits 28px below it (20px on mobile).
    Persistent title = action/sm/strong 14/20 wght 600, accent, 12px below, 1px rule.
    Rows = sidenav-item on a 44px pitch: 12px top/bottom, action/sm/regular 14/20 wght 350,
@@ -427,13 +427,13 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    Always dark, in both page themes, like the hero. Below 1024px the rail becomes the prototype's
    in-flow disclosure under a compact bar (400ms max-height ease, content pushes down). */
 #rail-shell{--rail-pad:24px;--rail-bg:#1f2528;--rail-rule:#000000;--rail-text:#ffffff;--rail-ink:#ffffff;--rail-accent:#faf6ef;--rail-strong:#efdfc8;color-scheme:dark}
-:root{--rail-w:260px}
+:root{--rail-w:280px} /* v1.4 Bloomington A6: 280px so fewer labels wrap (2026-12-02; was 260) */
 body:not(.has-rail) #rail-shell{display:none}
 #rail{background:var(--rail-bg);color:var(--rail-text)}
 #rail ul{list-style:none;margin:0;padding:0}
 #rail li{border-bottom:1px solid var(--rail-rule)}
 @media (max-width:1023.98px){#rail li:last-child{border-bottom:0}}
-.rail-back{display:flex;width:max-content;align-items:center;gap:8px;height:24px;color:var(--rail-text);text-decoration:none;
+.rail-back{display:flex;width:max-content;align-items:center;gap:4px;height:24px;color:var(--rail-text);text-decoration:none;
   font-size:14px;line-height:20px;font-weight:600}
 .rail-back svg{width:12px;height:12px;display:block;flex:none;fill:currentColor} /* rvt-arrow-left-12 (14px is not a Rivet icon size) */
 .rail-back:hover,.rail-back:focus-visible{color:var(--rail-strong);text-decoration:none}
@@ -442,14 +442,14 @@ body:not(.has-rail) #rail-shell{display:none}
 .rail-title{display:flex;width:100%;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--rail-rule);
   color:var(--rail-ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:600} /* text/strong: only the page you are on is accent (crimson) */
 .rail-title-label{min-width:0;flex:1;text-decoration:none;text-decoration-thickness:1px;text-underline-offset:3px}
-.rail-title:hover,.rail-title:focus-visible{color:var(--rail-ink);text-decoration:none} /* hover: underline only, no color shift (A7) */
+.rail-title:hover,.rail-title:focus-visible{color:var(--rail-accent);text-decoration:none} /* hover: crimson + underline, like every link (v1.4 A6) */
 .rail-title:hover .rail-title-label,.rail-title:focus-visible .rail-title-label{text-decoration:underline}
 .rail-item{display:flex;align-items:center;gap:8px;padding:12px 0;color:var(--rail-text);text-decoration:none;
   font-size:14px;line-height:20px;font-weight:350}
 .rail-label{min-width:0;flex:1;white-space:normal}
 .rail-chev{display:block;width:12px;height:12px;flex:none}
 .rail-chev svg{width:12px;height:12px;display:block;fill:currentColor}
-.rail-item[aria-current="page"]{color:var(--rail-accent)}
+.rail-item[aria-current="page"]{color:var(--rail-accent);font-weight:600} /* the page you are on: crimson + underline + strong (v1.4 A6) */
 .rail-item[aria-current="page"] .rail-label{text-decoration:underline;text-underline-position:from-font;text-decoration-thickness:1px}
 .rail-item[aria-current="page"] .rail-chev{color:var(--rail-accent)} /* icon/accent: chevron stays, changes color with the label */
 .rail-item:active,.rail-item:focus-visible{color:var(--rail-strong);text-decoration:none}
@@ -500,7 +500,6 @@ html{scroll-padding-top:var(--header-h)}
   -webkit-appearance:none;appearance:none;transition:border-color .15s ease-out,color .15s ease-out}
 .site-header__menu:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
 .site-header__menu[hidden]{display:none}
-body:not(.has-rail) .site-header__menu{display:none}
 .site-header__menu svg{width:16px;height:16px;fill:currentColor;display:block}
 .site-header__menu .rail-ic-close{display:none}
 .site-header__menu[aria-expanded="true"] .rail-ic-menu{display:none}
@@ -520,7 +519,7 @@ body:not(.has-rail) .site-header__menu{display:none}
   #rail-nav{padding-top:12px}
 }
 /* Desktop side menu = prototype-hub v1.3-bloomington A6 (Children only): a 1px rule under the title and under every row.
-   Rail 260px: 20px above Back, 24px sides and bottom. Back: 12px rvt-arrow-left-12, 8px gap, 14/20 weight 600.
+   Rail 280px (v1.4 A6): 20px above Back, 24px sides and bottom. Back: 12px rvt-arrow-left-12, 4px gap, 14/20 weight 600.
    Title 20px under Back: 16 / 24px, weight 600 (2026-11-30: up from 14 / 20 so it reads as the menu's heading), 11px + the 1px rule under it.
    Rows: 14/20, 12px above and below, a 1px rule under each. Current row: accent with an underline from the font. Hover/focus: accent + underline. */
 @media (min-width:1024px){
@@ -2418,8 +2417,11 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   padding:0 var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
 @media (min-width:1024px){.site-nav{max-width:none;padding-inline:var(--rvt-spacing-24)}}
 .site-nav__link{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;padding:2px 0}
-.site-nav__link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.site-nav__link[aria-current="page"]{font-weight:var(--rvt-font-weight-600);text-decoration:none}
+/* v1.4 Bloomington A6 (2026-12-02): hover = text/accent + underline. The section you are in has two states:
+   on the section's own page (aria-current="page") text/accent + underline + weight 600; deeper inside it (aria-current="true") text/strong weight 600. */
+.site-nav__link:hover{color:var(--rvt-text-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-position:from-font}
+.site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-600)}
+.site-nav__link[aria-current="page"]{color:var(--rvt-text-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-position:from-font}
 #rail [data-rail][hidden]{display:none}
 
 /* ---------- Layout examples ----------
@@ -2470,6 +2472,53 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
 @media (max-width:1023px){body.is-frame{--header-h:128px}body.is-frame .site-nav{display:none}}
+/* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
+   Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
+   Panel: the header's theme (background/default, text/strong), covers the window, opens at once (no slide), page scroll locked.
+   Head: the trident mark (links Home) and a 32px Close button, in the same spots as the lockup and Menu button so nothing jumps.
+   Body: spacing/16 under the head, page gutter at the sides.
+   Main menu: one row per section, 56px, 20/24 weight 600, a 16px chevron at the right end of a 32px box; the row opens that section.
+   Section: Back ("Main menu") = outlined 32px button, spacing/12 sides, 12px arrow, spacing/8 gap, action/sm/strong. Title 40px under it:
+   20/24 weight 700, 16px arrow-right, spacing/24 above, spacing/16 below; it links to the section page. Rows 52px, 16/24 weight 350.
+   1px border/default above and below every row. The page you are on: text/accent + underline + weight 600 (the title too, on the section page).
+   Hover and focus: text/accent + underline. Opens on the section you are in; on pages outside a section it opens on the main menu. */
+@media (max-width:1023.98px){:root{--header-h:80px}.site-nav{display:none}#rail-shell{display:none}}
+.site-drawer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);visibility:hidden;pointer-events:none}
+.site-drawer.is-open{visibility:visible;pointer-events:auto}
+@media (min-width:1024px){.site-drawer{display:none}}
+body.drawer-open{overflow:hidden}
+.site-drawer__head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
+.site-drawer__home{display:block;flex:none}
+.site-drawer__home svg{display:block;width:auto;height:44px}
+.site-drawer .site-drawer__close{display:flex}
+.site-drawer__close svg{width:16px;height:16px;fill:currentColor;display:block}
+.site-drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--rvt-spacing-16) var(--gutter-r) var(--rvt-spacing-24) var(--gutter-l)}
+.site-drawer :focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.drawer-back{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:32px;margin:0 0 var(--rvt-spacing-8);padding:0 var(--rvt-spacing-12);cursor:pointer;
+  border:1px solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-component-button-form-text);
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);-webkit-appearance:none;appearance:none}
+.drawer-back svg{width:12px;height:12px;flex:none;display:block;fill:currentColor}
+@media (hover:hover){.drawer-back:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}}
+.drawer-title{display:flex;align-items:center;gap:var(--rvt-spacing-8);margin-top:var(--rvt-spacing-8);padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-16);
+  color:var(--rvt-text-strong);text-decoration:none;font-size:20px;line-height:24px;font-weight:700;font-stretch:100%}
+.drawer-title svg{width:16px;height:16px;flex:none;display:block;fill:currentColor}
+.drawer-list{list-style:none;margin:0;padding:0}
+.drawer-list li{margin-bottom:-1px;border-top:1px solid var(--rvt-border-default);border-bottom:1px solid var(--rvt-border-default)}
+.drawer-row{display:flex;align-items:center;gap:var(--rvt-spacing-8);box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:14px 0;border:0;border-radius:0;background:transparent;cursor:pointer;
+  color:var(--rvt-text-strong);text-align:left;text-decoration:none;font-family:inherit;font-size:16px;line-height:24px;font-weight:350;font-stretch:var(--rvt-font-width-semi-expanded);-webkit-appearance:none;appearance:none}
+.drawer-row--top{min-height:56px;padding:16px 0;font-size:20px;line-height:24px;font-weight:600}
+.drawer-label{flex:1;min-width:0}
+.drawer-chev{display:flex;align-items:center;justify-content:flex-end;flex:none;width:32px;height:32px}
+.drawer-chev svg{width:16px;height:16px;display:block;fill:currentColor}
+.drawer-row[aria-current="page"],.drawer-title[aria-current="page"]{color:var(--rvt-text-accent);font-weight:600}
+.drawer-title[aria-current="page"]{font-weight:700}
+.drawer-row[aria-current="page"] .drawer-label,.drawer-title[aria-current="page"] .drawer-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-position:from-font}
+.drawer-row:focus-visible,.drawer-title:focus-visible{color:var(--rvt-text-accent)}
+.drawer-row:focus-visible .drawer-label,.drawer-title:focus-visible .drawer-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-position:from-font}
+@media (hover:hover){
+  .drawer-row:hover,.drawer-title:hover{color:var(--rvt-text-accent)}
+  .drawer-row:hover .drawer-label,.drawer-title:hover .drawer-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-position:from-font}
+}
 /* ---------- Components used in layout examples (built from each component's Developer spec checklist) ----------
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
    Landscape: a 2:1 main image across both columns, two square images under it (above it for Position End). */
@@ -2908,10 +2957,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <svg class="rvt-lockup__mark" viewBox="0 0 41 48" width="41" height="48" aria-hidden="true" focusable="false"><path class="rvt-lockup__tab" d="M41 0H0V48H41V0Z"/><path class="rvt-lockup__trident" d="M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z"/></svg>
       <span class="rvt-lockup__title">Component Guide</span>
     </a>
-    <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="rail" hidden>
+    <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
       <svg class="rail-ic-close" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.50003 2.08578L8.00003 6.58578L12.5 2.08578L13.9142 3.5L9.41424 8L13.9142 12.5L12.5 13.9142L8.00003 9.41421L3.50003 13.9142L2.08582 12.5L6.58582 8L2.08582 3.5L3.50003 2.08578Z"/></svg>
-      <span class="sr-only">All components</span>
+      <span class="sr-only">Menu</span>
     </button>
   </div>
   <nav class="site-nav" aria-label="Guide sections">
@@ -5732,14 +5781,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     railToggle = document.getElementById('rail-toggle');
     railPanel = document.getElementById('rail');
     railNav = document.getElementById('rail-nav');
-    railToggle.addEventListener('click', () => setRailOpen(railToggle.getAttribute('aria-expanded') !== 'true'));
+    railToggle.addEventListener('click', () => setDrawer(true));
     shell.addEventListener('keydown', e => {
       if (e.key === 'Escape' && railToggle.getAttribute('aria-expanded') === 'true') { setRailOpen(false); railToggle.focus(); }
     });
-    desktop.addEventListener('change', () => setRailOpen(false));
+    desktop.addEventListener('change', () => { setRailOpen(false); setDrawer(false); });
   }
   function setRailOpen(open) {
-    if (!railToggle) return;
+    if (!railToggle || drawerEl) return; /* the mobile menu is the drawer now; the old drop-down is not used */
     railToggle.setAttribute('aria-expanded', String(open));
     railPanel.classList.toggle('is-open', open);
     railPanel.style.maxHeight = open ? railNav.offsetHeight + 'px' : '';
@@ -5772,6 +5821,87 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     }
   }
 
+
+  /* ---------- Mobile menu (below 1024px): the v1.4 Bloomington A6 drawer ----------
+     Sections: [{id, name, href, items: [{slug, name, href}]}]. A section with items opens its list; one without is a plain link.
+     drawerAt = {section, slug, landing}: the section you are in, the page you are on, and whether that page is the section's own page. */
+  const ARROW_R16 = 'M1 7.00001L11.8439 7.00001L7.73661 2.14595L9.26339 0.854065L15.31 8.00001L9.26339 15.1459L7.73661 13.8541L11.8439 9.00001L1 9.00001L1 7.00001Z';
+  const CLOSE16 = 'M3.50003 2.08578L8.00003 6.58578L12.5 2.08578L13.9142 3.5L9.41424 8L13.9142 12.5L12.5 13.9142L8.00003 9.41421L3.50003 13.9142L2.08582 12.5L6.58582 8L2.08582 3.5L3.50003 2.08578Z';
+  let drawerEl = null, drawerSections = [], drawerLevel = null, drawerAt = {section: null, slug: null, landing: false};
+  const svg = (d, vb) => `<svg viewBox="0 0 ${vb} ${vb}" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+  function buildDrawer(sections, homeLabel) {
+    drawerSections = sections;
+    if (drawerEl) return;
+    const mark = document.querySelector('.site-header .rvt-lockup__mark').outerHTML;
+    drawerEl = document.createElement('div');
+    drawerEl.className = 'site-drawer';
+    drawerEl.id = 'site-drawer';
+    drawerEl.setAttribute('role', 'dialog');
+    drawerEl.setAttribute('aria-modal', 'true');
+    drawerEl.setAttribute('aria-label', 'Menu');
+    drawerEl.innerHTML = `<div class="site-drawer__head">
+        <a class="site-drawer__home" href="#" aria-label="${esc(homeLabel)}">${mark}</a>
+        <button type="button" class="site-header__menu site-drawer__close">${svg(CLOSE16, 16)}<span class="sr-only">Close menu</span></button>
+      </div>
+      <div class="site-drawer__body"><nav aria-label="Main"></nav></div>`;
+    document.getElementById('site-header').appendChild(drawerEl);
+    drawerEl.querySelector('.site-drawer__close').addEventListener('click', () => setDrawer(false, true));
+    drawerEl.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { setDrawer(false, true); return; }
+      if (e.key !== 'Tab') return;
+      /* Keep focus inside the open menu. */
+      const f = [...drawerEl.querySelectorAll('a[href],button')].filter(x => x.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    drawerEl.addEventListener('click', e => {
+      const down = e.target.closest('[data-drawer-down]');
+      const up = e.target.closest('[data-drawer-up]');
+      if (down) { drawerLevel = down.dataset.drawerDown; renderDrawer(); focusDrawerStart(); return; }
+      if (up) { drawerLevel = null; renderDrawer(); focusDrawerStart(); return; }
+      if (e.target.closest('a')) setDrawer(false);
+    });
+  }
+  function renderDrawer() {
+    if (!drawerEl) return;
+    const nav = drawerEl.querySelector('nav');
+    const sec = drawerSections.find(x => x.id === drawerLevel);
+    if (!sec) {
+      nav.innerHTML = `<ul class="drawer-list">${drawerSections.map(x => {
+        const cur = x.id === drawerAt.section && drawerAt.landing && !(x.items && x.items.length);
+        return `<li>${x.items && x.items.length
+          ? `<button type="button" class="drawer-row drawer-row--top" data-drawer-down="${esc(x.id)}"><span class="drawer-label">${esc(x.name)}<span class="sr-only">, open submenu</span></span><span class="drawer-chev">${svg(CHEV, 16)}</span></button>`
+          : `<a class="drawer-row drawer-row--top" href="${esc(x.href)}"${cur ? ' aria-current="page"' : ''}><span class="drawer-label">${esc(x.name)}</span></a>`}</li>`;
+      }).join('')}</ul>`;
+      return;
+    }
+    const onLanding = sec.id === drawerAt.section && drawerAt.landing;
+    nav.innerHTML = `<button type="button" class="drawer-back" data-drawer-up>${svg(BACK12, 12)}<span><span class="sr-only">Back to </span>Main menu</span></button>
+      <a class="drawer-title" href="${esc(sec.href)}"${onLanding ? ' aria-current="page"' : ''}><span class="drawer-label">${esc(sec.name)}</span>${svg(ARROW_R16, 16)}</a>
+      <ul class="drawer-list">${sec.items.map(it => {
+        const cur = sec.id === drawerAt.section && it.slug === drawerAt.slug;
+        return `<li><a class="drawer-row" href="${esc(it.href)}"${cur ? ' aria-current="page"' : ''}><span class="drawer-label">${esc(it.name)}</span></a></li>`;
+      }).join('')}</ul>`;
+  }
+  function focusDrawerStart() { const f = drawerEl.querySelector('.site-drawer__body a[href],.site-drawer__body button'); if (f) f.focus(); }
+  function setDrawer(open, returnFocus) {
+    if (!drawerEl) return;
+    if (open && desktop.matches) return;
+    if (open) {
+      /* Opens on the section you are in (with items); otherwise on the main menu. */
+      const s = drawerSections.find(x => x.id === drawerAt.section);
+      drawerLevel = s && s.items && s.items.length ? s.id : null;
+      renderDrawer();
+    }
+    drawerEl.classList.toggle('is-open', open);
+    document.body.classList.toggle('drawer-open', open);
+    if (railToggle) railToggle.setAttribute('aria-expanded', String(open));
+    if (open) drawerEl.querySelector('.site-drawer__close').focus();
+    else if (returnFocus && railToggle) railToggle.focus();
+  }
+  function drawerHere(section, slug, landing) { drawerAt = {section, slug, landing}; if (drawerEl && drawerEl.classList.contains('is-open')) renderDrawer(); }
+
   let themePage = null; // the example page whose theme choice is current
   function route() {
     const slug = decodeURIComponent(location.hash.slice(1));
@@ -5779,7 +5909,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     const onDoc = slug !== 'token-changes' && !!c;
     /* Header links and the side menu follow the section you are in. */
     const inLayouts = slug === 'layouts' || !!(c && c.layout);
-    document.querySelectorAll('.site-nav__link').forEach(a => { if ((a.dataset.nav === 'layouts') === inLayouts) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    /* aria-current="page" on the section's own page (Home for Components, the Layouts index for Layouts), "true" deeper inside it. */
+    const section = inLayouts ? 'layouts' : 'components';
+    const landing = slug === '' || slug === 'layouts';
+    document.querySelectorAll('.site-nav__link').forEach(a => { if (a.dataset.nav === section) a.setAttribute('aria-current', landing ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
+    drawerHere(section, onDoc ? c.slug : null, landing);
     document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
     /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark, even straight from another
        example page; the choice holds only while you stay on that page (themePage), and leaving it clears the choice. */
@@ -5841,7 +5975,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     document.title = 'Layout example';
     const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = 'Bloomington';
     document.querySelector('.site-nav').innerHTML = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map((t, i) =>
-      `<a class="site-nav__link" href="#"${i === 1 ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+      `<a class="site-nav__link" href="#"${i === 1 ? ' aria-current="true"' : ''}>${t}</a>`).join('');
     document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
     /* Header tools, as in the v1.4 Bloomington prototype: Visit and Apply CTAs, then Search (before the side menu's Menu button). */
     document.getElementById('rail-toggle').insertAdjacentHTML('beforebegin', `<div class="site-header__tools">
@@ -5854,10 +5988,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       document.body.classList.add('has-rail');
       document.querySelector('#rail').setAttribute('aria-label', 'Section menu');
       document.querySelector('#rail .rail-title-label').textContent = 'Academics';
-      document.querySelector('#rail-toggle .sr-only').textContent = 'Section menu';
       markRail('page-1');
       railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
     }
+    /* Mobile menu in the example: the sample sections; Academics opens its pages (with the side menu), the others are plain links. */
+    if (!railToggle) { railToggle = document.getElementById('rail-toggle'); railToggle.hidden = false; railToggle.addEventListener('click', () => setDrawer(true)); desktop.addEventListener('change', () => setDrawer(false)); }
+    const academics = frameQuery.get('sidenav') !== '0' ? list.map(c => ({slug: c.slug, name: c.name, href: '#'})) : [];
+    buildDrawer(['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map(t => ({id: t, name: t, href: '#', items: t === 'Academics' ? academics : []})), 'Bloomington home');
+    drawerHere('Academics', academics.length ? 'page-1' : null, false);
     app.innerHTML = layoutPages[frameSlug]();
     /* The quote band is Crimson on a Light page (as in the layout); on Dark and Crimson pages it follows the page. The footer always follows the page (Light footer on a Light page). */
     const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); };
@@ -5870,7 +6008,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     return;
   }
 
-  loadManifest().then(() => { buildRail(); route(); window.addEventListener('hashchange', route); })
+  loadManifest().then(() => {
+    buildRail();
+    buildDrawer([
+      {id: 'components', name: 'Components', href: '#', items: list.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
+      {id: 'layouts', name: 'Layouts', href: '#layouts', items: layouts.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))}
+    ], 'Component Guide home');
+    route(); window.addEventListener('hashchange', route);
+  })
     .catch(() => { app.innerHTML = '<div class="wrap load">The component list could not be loaded. Try reloading the page.</div>'; });
 })();
 
