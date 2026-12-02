@@ -65,17 +65,17 @@ A section that gathers related links in one place, each with a title and optiona
 
 ## Developer spec checklist
 
-Shared rules: items are separated by a 1px `border/default` line between items; the last item has no line and no padding below it (not in TOC, whose items have no lines). On hover (links only) the title turns `text/accent` and underlines and the arrow turns `icon/accent`, 150ms; the title never changes size. Checklist titles are not links. The tag above a title uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. Image with links and Text with links put the introduction or image and the list in two equal columns; when the list hub is under 768px wide they stack, introduction or image first. Badges use `rvt-badge` (Default, Strong), the main button uses `rvt-link` (Normal, Extra-large) and images are 3:2, cropped to fill (`object-fit: cover`).
+Shared rules: items are separated by a 1px `border/default` line between items; the last item has no line and no padding below it (not in TOC, whose items have no lines). On hover (links only) the title turns `text/accent` and underlines and the arrow turns `icon/accent`, 150ms; the title never changes size. Checklist titles are not links. The tag above a title uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. The Text with links introduction uses the same text styles and spacing as Section intro – Default, so the two read as one system. Image with links and Text with links put the introduction or image and the list in two equal columns; when the list hub is under 768px wide they stack, introduction or image first. Badges use `rvt-badge` (Default, Strong), the main button uses `rvt-link` (Normal, Extra-large) and images are 3:2, cropped to fill (`object-fit: cover`).
 
 ### Hub
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Intro tag | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/12` (12px) below | `spacing/8` (8px) below |
-| Headline | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`, `YTAS 720 / YTLC 530`), `text/brand` | `display/sm/strong` (29 / 36px), `text/brand` |
-| Gap, headline to intro text | `spacing/24` (24px), above | `spacing/20` (20px), above |
-| Intro text | `body/md/regular` (20 / 28px, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `body/md/regular` (18 / 24px) |
-| Gap, intro text to button | `spacing/40` (40px) | `spacing/32` (24px) |
+| Intro tag | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` (8px) below | Same |
+| Headline | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`, `YTAS 720 / YTLC 530`), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
+| Gap, headline to intro text | `spacing/12` (12px), above | Same |
+| Intro text | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`) | Same, full width |
+| Gap, intro text to button | `spacing/32` (32px) | `spacing/32` (24px) |
 | Image | 3:2, fills its column | 3:2, full width |
 | Gap, introduction or image to list | `spacing/64` (64px), side by side, two equal columns | `spacing/32` (24px), stacked |
 | List column, space above | `spacing/4` (4px), Image with links and Text with links only | Same |
