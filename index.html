@@ -2719,12 +2719,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Text with links introduction: same text styles and spacing as rvt-section-intro (meta spacing/8 below, title display/md/strong, body body/sm/regular spacing/12 above, spacing/32 to the button). */
 .rvt-list-hub__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-32);min-width:0;overflow-wrap:break-word}
 .rvt-list-hub__intro-text{align-self:stretch}
-.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
-  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
-.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--rvt-text-default);
-  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* .rvt-list-hub__kicker / __headline / __lede share the rvt-section-intro rules (shared intro block: meta, title, body). */
 @container (max-width:767px){
   .rvt-list-hub--split{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-32)}
 }
@@ -2983,13 +2978,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-stack--billboards{gap:var(--rvt-spacing-64)}
 /* rvt-section-intro (Default type: Featured card grid and Default card grid), in a layout. The section's own padding is set to 0; the layout spacing does the work.
    Left: text on the left, the button on the right, bottom-aligned, spacing/64 apart. Centered: stacked and centered, spacing/40 to the button. */
+/* Shared intro block (meta, title, body): used by rvt-section-intro and rvt-list-hub Text with links. Change it here to change both. */
 .rvt-section-intro__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--rvt-spacing-64)}
 .rvt-section-intro__text{min-width:0;max-width:920px}
-.rvt-section-intro__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+.rvt-section-intro__meta,.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
-.rvt-section-intro__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
+.rvt-section-intro__title,.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-section-intro__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--rvt-text-default);
+.rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-section-intro__head>.rvt-link{flex:none}
 .rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-32);text-align:center}
@@ -3024,9 +3020,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 }
 /* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
    page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
-   Centered: one column capped at 920px (Figma container), sticker, eyebrow, title and subheadings centered, body and list left-aligned.
+   Centered: one column capped at 640px (layout/reading-width-sm), sticker, eyebrow, title and subheadings centered, body and list left-aligned.
    Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/64 apart) at 768px and wider. */
-.rvt-text-essay{--te-max:920px;--te-title-max:none;--te-body-top:var(--rvt-spacing-48);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
+.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-48);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
   --te-list:var(--rvt-spacing-32);--te-section:var(--rvt-spacing-48);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-48)}
 .rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-40);--te-head-gap:var(--rvt-spacing-16);
   --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-40);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-32)} /* title cap: Figma title-wrapper max 960px */
@@ -3040,8 +3036,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay__body{margin-top:var(--te-body-top)}
-/* Centered type (2026-12-02): the body sits in a centered 800px column (layout/reading-width), text left aligned, so long copy stays near 14 words a line and the paragraphs line up under the headline instead of running wider than it. The headline keeps the 920px cap. */
-.rvt-text-essay:not(.rvt-text-essay--two-col) .rvt-text-essay__body{max-width:var(--rvt-layout-reading-width);margin-inline:auto}
+/* Centered type (2026-12-02, v2): ONE container holds everything (sticker, eyebrow, title, body, buttons), centered and capped at 640px
+   (layout/reading-width-sm), matching the width of Red Antler's About intro. Nothing inside has its own cap; every part fills the container. */
 .rvt-text-essay__body>*{margin:0}
 .rvt-text-essay__body>*+*{margin-top:var(--te-para)}
 .rvt-text-essay__body>.rvt-text-essay__subheading+*{margin-top:var(--te-head-gap)}
