@@ -3016,26 +3016,56 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-32)}
   .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
 }
-/* rvt-text-essay, Columns=1 (centered), in a layout band: content width, so the title can run the full width. Sticker, eyebrow, title and subheadings are centered; body text stays left-aligned
-   and stops at the reading width (800px), centered under the title. Space between parts sits on top of the part below it. */
-.rvt-text-essay{text-align:center} /* the title spans the full content width (Jenn, 2026-12-02); body text stays at the reading width */
-.rvt-text-essay .rvt-stat__sticker{width:96px;height:96px;margin:0 auto var(--rvt-spacing-32)}
+/* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
+   page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
+   Centered: one column capped at 920px (Figma container), sticker, eyebrow, title and subheadings centered, body and list left-aligned.
+   Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/64 apart) at 768px and wider. */
+.rvt-text-essay{--te-max:920px;--te-title-max:none;--te-body-top:var(--rvt-spacing-48);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
+  --te-list:var(--rvt-spacing-32);--te-section:var(--rvt-spacing-48);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-48)}
+.rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-40);--te-head-gap:var(--rvt-spacing-16);
+  --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-40);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-32)} /* title cap: Figma title-wrapper max 960px */
+.rvt-text-essay__inner{max-width:var(--te-max);margin-inline:auto}
+.rvt-text-essay__head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rvt-text-essay--two-col .rvt-text-essay__head{align-items:flex-start;text-align:left}
+.rvt-text-essay .rvt-stat__sticker{width:96px;height:96px;margin:0 0 var(--rvt-spacing-32)}
+.rvt-text-essay--two-col .rvt-stat__sticker{width:80px;height:80px;margin-bottom:var(--rvt-spacing-24)}
 .rvt-text-essay__eyebrow{margin:0 0 var(--rvt-spacing-12);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
-.rvt-text-essay__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
+.rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-text-essay__body{max-width:var(--rvt-layout-reading-width);margin:var(--rvt-spacing-48) auto 0;text-align:left}
-.rvt-text-essay__subheading{margin:0 0 var(--rvt-spacing-24);color:var(--rvt-text-brand);text-align:center;
+.rvt-text-essay__body{margin-top:var(--te-body-top)}
+.rvt-text-essay__body>*{margin:0}
+.rvt-text-essay__body>*+*{margin-top:var(--te-para)}
+.rvt-text-essay__body>.rvt-text-essay__subheading+*{margin-top:var(--te-head-gap)}
+.rvt-text-essay__body>*+.rvt-text-essay__list{margin-top:var(--te-list)}
+.rvt-text-essay__body>*+.rvt-text-essay__subheading{margin-top:var(--te-section)}
+.rvt-text-essay__subheading{color:var(--rvt-text-brand);text-align:center;break-after:avoid;
   font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-text-essay__body p{margin:0;color:var(--rvt-text-default);
-  font:var(--rvt-font-body-xl-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-text-essay__body p+p{margin-top:var(--rvt-spacing-24)}
-.rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-48)}
+.rvt-text-essay--two-col .rvt-text-essay__subheading{text-align:left;
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay__body p,.rvt-text-essay__list li{color:var(--rvt-text-default);orphans:2;widows:2;
+  font:var(--rvt-font-body-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay--two-col .rvt-text-essay__body p,.rvt-text-essay--two-col .rvt-text-essay__list li{
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay--two-col .rvt-text-essay__body p{max-width:var(--rvt-layout-reading-width)}
+/* Bullets: squares in component/list/marker, centered on the first line in a fixed 16px column. */
+.rvt-text-essay__list{padding:0;list-style:none}
+.rvt-text-essay__list li{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:var(--te-marker-gap);break-inside:avoid}
+.rvt-text-essay__list li+li{margin-top:var(--rvt-spacing-8)}
+.rvt-text-essay__list li::before{content:"";justify-self:center;width:var(--te-marker);height:var(--te-marker);margin-top:calc((1lh - var(--te-marker)) / 2);background:var(--rvt-component-list-marker)}
+.rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-24);margin-top:var(--te-actions-top)}
+.rvt-text-essay--two-col .rvt-text-essay__actions{justify-content:flex-start}
+@media (min-width:768px){
+  .rvt-text-essay--two-col .rvt-text-essay__body{columns:2;column-gap:var(--rvt-spacing-64)}
+}
 @media (max-width:767px){
-  .rvt-text-essay .rvt-stat__sticker{width:64px;height:64px;margin-bottom:var(--rvt-spacing-20)}
-  .rvt-text-essay__body{margin-top:var(--rvt-spacing-40)}
-  .rvt-text-essay__subheading{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-  .rvt-text-essay__actions{margin-top:var(--rvt-spacing-40)}
+  .rvt-text-essay{--te-body-top:var(--rvt-spacing-40);--te-actions-top:var(--rvt-spacing-40)} /* Centered on phones: 32px above the body and the buttons */
+  .rvt-text-essay--two-col{--te-actions-top:var(--rvt-spacing-32)}
+  .rvt-text-essay .rvt-stat__sticker,.rvt-text-essay--two-col .rvt-stat__sticker{width:64px;height:64px;margin-bottom:var(--rvt-spacing-20)}
+  .rvt-text-essay__subheading{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-text-essay--two-col .rvt-text-essay__subheading{font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-text-essay__actions{flex-direction:column}
+  .rvt-text-essay--two-col .rvt-text-essay__actions{align-items:flex-start}
 }
 </style>
 </head>
@@ -5184,6 +5214,20 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       wire: wireEmptyState
     },
     /* rvt-stat-group: Type is the dropdown (Default, Grid), each capped at its own Breakpoint=Desktop frame width. Stickers and the note are on, like the Figma default. */
+    /* rvt-text-essay: Type is the dropdown (Figma order: Centered = Columns 1, Two columns = Columns 2). Shown at the content width, like the Index Page
+       layout: the Figma Breakpoint=Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own padding is left to
+       the page. Centered caps its own column at 920px inside it. */
+    'text-essay': {
+      maxWidth: 1280, // content width, like the Index Page layout (Figma Breakpoint=Desktop frames: 1600px incl. the 80px gutters)
+      variantLabel: 'Select type', // the dropdown picks the Type (Columns)
+      variants: [
+        {id: 'centered', label: 'Centered'},
+        {id: 'two-col', label: 'Two columns'}
+      ],
+      html: v => textEssayEl(v || 'centered', TEXT_ESSAY[v || 'centered']),
+      /* Sample links stay on the page. */
+      wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
     'stat-group': {
       maxWidth: 1600, // Figma rvt-stat, Breakpoint=Desktop, Type=Default frame width
       variantLabel: 'Select type', // the dropdown picks the Type
@@ -5383,18 +5427,44 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ${s.event ? `<div class="rvt-section-intro__event">${s.event}</div>` : ''}
       ${grid ? `<ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${cards.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
     </div>`;
-  /* rvt-text-essay, Columns=1, built from its Developer spec checklist. The layout example keeps it simple: sticker, eyebrow, title,
-     two paragraphs and two buttons (subheadings and the bulleted list are optional and left out). */
-  const lpTextEssay = t => `<div class="rvt-text-essay">
-      ${statSticker(t.sticker)}
-      <p class="rvt-text-essay__eyebrow">${esc(t.eyebrow)}</p>
-      <h2 class="rvt-text-essay__title">${esc(t.title)}</h2>
-      <div class="rvt-text-essay__body">
-        ${t.subheading ? `<h3 class="rvt-text-essay__subheading">${esc(t.subheading)}</h3>` : ''}
-        ${t.body.map(p => `<p>${esc(p)}</p>`).join('')}
+  /* rvt-text-essay, built from its Developer spec checklist. type: 'centered' (Columns=1) or 'two-col' (Columns=2). Every part but the title is
+     optional. body is one stream of blocks: {h} subheading, {p} paragraph, {ul: [...]} bulleted list. The author picks the heading levels. */
+  const textEssayEl = (type, t) => `<div class="rvt-text-essay rvt-text-essay--${type === 'two-col' ? 'two-col' : 'centered'}">
+      <div class="rvt-text-essay__inner">
+        <div class="rvt-text-essay__head">
+          ${t.sticker ? statSticker(t.sticker) : ''}
+          ${t.eyebrow ? `<p class="rvt-text-essay__eyebrow">${esc(t.eyebrow)}</p>` : ''}
+          <h${t.level || 2} class="rvt-text-essay__title">${esc(t.title)}</h${t.level || 2}>
+        </div>
+        ${t.body && t.body.length ? `<div class="rvt-text-essay__body">${t.body.map(b => b.h ? `<h${(t.level || 2) + 1} class="rvt-text-essay__subheading">${esc(b.h)}</h${(t.level || 2) + 1}>`
+          : b.ul ? `<ul class="rvt-text-essay__list" role="list">${b.ul.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(b.p)}</p>`).join('')}</div>` : ''}
+        ${t.actions && t.actions.length ? `<div class="rvt-text-essay__actions">${t.actions.map(a => `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(a)}${lpArrow}</a>`).join('')}</div>` : ''}
       </div>
-      <div class="rvt-text-essay__actions">${t.actions.map(a => `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(a)}${lpArrow}</a>`).join('')}</div>
     </div>`;
+  /* Index Page layout: Centered, with sticker, eyebrow, title, paragraphs and two buttons (an optional subheading; the list is left out). */
+  const lpTextEssay = t => textEssayEl('centered', {...t, body: [...(t.subheading ? [{h: t.subheading}] : []), ...t.body.map(p => ({p}))]});
+  /* Text Essay page example content: Office of Admissions (Centered) and student services (Two columns), every optional part on. */
+  const TEXT_ESSAY = {
+    centered: {sticker: 'cap', eyebrow: 'Office of Admissions', title: 'Your path to IU starts here', body: [
+      {h: 'Our commitment to you'},
+      {p: 'At IU Bloomington, every application gets a full, personal review. Our counselors look at your whole story, not just your grades and test scores.'},
+      {p: 'From your first campus visit to move-in day, we’re here to answer your questions, explain your options and make sure nothing falls through the cracks.'},
+      {ul: ['A personal review of every application', 'An admissions counselor for your region', 'Financial aid estimates before you commit', 'Campus visits in person or online, all year']},
+      {h: 'Making college affordable'},
+      {p: 'More than 70 percent of first-year students receive financial aid. Apply by November 1 and you’re automatically considered for merit scholarships, with no separate application.'},
+      {p: 'The Office of Student Financial Assistance can walk you through grants, scholarships, work-study and loans, so you can plan with confidence.'}
+    ], actions: ['Apply now', 'Plan a visit']},
+    'two-col': {sticker: 'globe', eyebrow: 'Student services', title: 'Support for every step of college', body: [
+      {h: 'Academic advising'},
+      {p: 'Every student is paired with an academic advisor who helps you choose classes, explore majors and stay on track to graduate in four years.'},
+      {p: 'Meet in person or online, and check your progress anytime in your degree planner.'},
+      {ul: ['Schedule advising appointments online', 'Get help declaring or changing your major', 'Plan study abroad without falling behind']},
+      {h: 'Health and wellness'},
+      {p: 'The IU Health Center offers medical care, counseling and wellness programs, most at no extra cost to enrolled students.'},
+      {p: 'Same-day appointments are available, and support is open around the clock by phone.'},
+      {ul: ['Book a visit through the student portal', 'Talk to a counselor the same day', 'Join free fitness and nutrition workshops']}
+    ], actions: ['Find your advisor', 'Visit the Health Center']}
+  };
   /* Index Page sample content: the IU Bloomington home page, written for prospective students. Photos are placeholders until Jenn picks images for this copy. */
   const LP_ACAD = {
     hero: {meta: 'Indiana University Bloomington', title: 'Make your mark at IU',
