@@ -5113,7 +5113,15 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
     .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
     .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
-  const lpCardGrid = cards => `<ul class="rvt-card-grid">${cards.map(c => `<li>${lpCardCompact(c)}</li>`).join('')}</ul>`;
+  /* Compact sticker cards in a layout text block (2026-12-01): raised, a Rivet 3 sticker that fits the topic, then the title and description only
+     (no eyebrow, Featured badge, list, meta or tags). Stickers reuse the Rivet 3 Stickers art from the stat group. */
+  const lpCardSticker = c => lpWith(CARDS, 'sticker', {eyebrow: '', title: c.title, desc: c.desc, list: [], meta: '', tags: []}, () => cardEl('vertical', 'sticker', 'compact', 'raised'))
+    .replace(/<span class="rvt-card__sticker">[\s\S]*?<\/svg><\/span>/, `<span class="rvt-card__sticker"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${STAT_STICKER[c.sticker].fill.map(d => `<path class="fill" d="${d}"/>`).join('')}${STAT_STICKER[c.sticker].art.map(d => `<path class="art" fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg></span>`)
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<p class="rvt-card__eyebrow">[\s\S]*?<\/p>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
+  const lpCardGrid = cards => `<ul class="rvt-card-grid">${cards.map(c => `<li>${c.sticker ? lpCardSticker(c) : lpCardCompact(c)}</li>`).join('')}</ul>`;
   /* Accordion in a layout: the Accordion example's markup with the layout's own questions. */
   const lpAccordion = items => { const old = ACCORDION_ITEMS.slice(); ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...items);
     try { return demos.accordion.html(); } finally { ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...old); } };
@@ -5147,7 +5155,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   const layoutPages = {
     /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, images, text, quote (full width), news cards,
        heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
-       Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. The last text block (Build your plan) ends with 3 compact plain cards in a card grid; a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
+       Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
       ${lpSection(lpImageHub('single', [{src: 'img/layout-details-nursing-study.webp', alt: 'Four IU nursing students in crimson scrubs study together at a table by a large window.'}], 'Photo: Indiana University'))}
@@ -5210,12 +5218,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         ${lpAccordion(LP_CAREER.faq)}
       </div>`)}
       ${lpNarrow(`<div class="rvt-text-block">
-        <h2 class="rvt-text-block__h1">Build your plan, year by year</h2>
-        <p>You don’t have to do everything at once. Focus on a few things each year. Your career center can help at every step, and for a year after you graduate.</p>
+        <h2 class="rvt-text-block__h1">Explore your options</h2>
+        <p>Not sure where to start? These are good first steps, and your career center can help with each one.</p>
         ${lpCardGrid([
-          {eyebrow: 'First year', title: 'Meet your coach and explore majors', desc: 'Book your first appointment in the fall. You don’t need a plan yet.', list: [], meta: '', tags: []},
-          {eyebrow: 'Sophomore and junior years', title: 'Get hands-on experience in your field', desc: 'Look for an internship, part-time job or practicum.', list: [], meta: '', tags: []},
-          {eyebrow: 'Senior year', title: 'Apply, interview and compare offers', desc: 'Practice interviews and get help weighing job offers.', list: [], meta: '', tags: []}
+          {sticker: 'cap', title: 'Choose a major that fits your goals', desc: 'Compare majors and talk with an advisor about where each one can lead.'},
+          {sticker: 'dollar-sign', title: 'Find a paid internship', desc: 'Earn money and build skills in your field before you graduate.'},
+          {sticker: 'globe', title: 'Gain experience abroad', desc: 'Study, intern or volunteer in another country for a semester or a summer.'}
         ])}
       </div>`)}
       ${lpNarrow(lpListHub([
