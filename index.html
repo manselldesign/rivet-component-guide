@@ -94,13 +94,16 @@ a:hover{text-decoration-thickness:2px}
 html body *{text-decoration-thickness:1px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
 :focus-visible{outline:2px solid var(--input-focus);outline-offset:2px}
 svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
-/* Page margins = the /build-layout page layouts (Details Page rebuild, Figma 03 Details Page Type):
-   Mobile (under 768px) spacing/16 left and right. Desktop without the side menu: spacing/80 left and right in a 1440px container, centered
-   (1280px of content). Desktop with the side menu (1024px and up, component pages): the 280px side menu, then a content column up to 1180px
-   (1440 minus the menu), spacing/64 on the left and spacing/40 on the right (the Bloomington prototype's 60 / 40, snapped to tokens), flush against the menu. */
+/* Page container (2026-12-02, one gutter): header, content, images and footer all share ONE right edge, the header's Search button.
+   Gutter: spacing/16 under 768px, spacing/24 from 768px up, on every page and layout.
+   Without the side menu: one 1440px page box, centered, spacing/24 each side (1392px of content). The header bar and footer sit in the same box,
+   so the edges line up at every screen width.
+   With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/64 left (from the menu's border)
+   and spacing/24 right (1072px of content), flush against the menu.
+   Inside the content: full-width items (heroes, images, cards, stats) fill it; text caps at the reading width (800px) or 920px. Nothing runs into the gutter. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
-@media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-80);--gutter-r:var(--rvt-spacing-80)}}
-@media (min-width:1024px){body.has-rail{--page:1180px;--gutter-l:var(--rvt-spacing-64);--gutter-r:var(--rvt-spacing-40)}body.has-rail #app .wrap{margin-left:0}}
+@media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
+@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-64);--gutter-r:var(--rvt-spacing-24)}body.has-rail #app .wrap{margin-left:0}}
 .wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter-l) var(--gutter-r)}
 
 /* ---------- rvt-hero-callout, Dark mode ----------
@@ -486,7 +489,7 @@ html{scroll-padding-top:var(--header-h)}
   max-width:1440px;margin-inline:auto;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
 /* The lockup and header links sit spacing/24 from the left and right edges from 768px up (Desktop and tablet), with or without a side menu,
    so the header never shifts between pages or widths (2026-11-30; tablet added 2026-12-02). spacing/16 on Mobile (under 768px). */
-@media (min-width:768px){.site-header__bar{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+@media (min-width:768px){.site-header__bar{max-width:1440px;padding-inline:var(--rvt-spacing-24)}body.has-rail .site-header__bar{max-width:none}} /* no side menu: the 1440 page box, so the buttons line up with the content at any width */
 /* Desktop with the links row (2026-12-02): spacing/12 between the lockup and the links, and spacing/12 under the links, so the links row has the same space above and below. */
 @media (min-width:1024px){.site-header__bar{padding-bottom:var(--rvt-spacing-12)}}
 .rvt-lockup{display:inline-flex;align-items:center;gap:6px;color:var(--rvt-text-strong);text-decoration:none;min-width:0}
@@ -2433,7 +2436,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .site-header .rvt-lockup__mark{width:auto;height:44px}
 .site-nav{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-24);max-width:1440px;margin-inline:auto;
   padding:0 var(--gutter-r) var(--rvt-spacing-12) var(--gutter-l)}
-@media (min-width:1024px){.site-nav{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+@media (min-width:1024px){.site-nav{padding-inline:var(--rvt-spacing-24)}body.has-rail .site-nav{max-width:none}}
 .site-nav__link{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;padding:2px 0}
 /* v1.4 Bloomington A6 (2026-12-02): hover = text/accent + underline. The section you are in has two states:
    on the section's own page (aria-current="page") text/accent + underline + weight 600; deeper inside it (aria-current="true") text/strong weight 600. */
@@ -2453,8 +2456,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .layout-example .layout-frame{align-self:stretch}
 
 /* The page inside the frame (index.html?frame=...). Sections sit in .wrap, so they get the same container and gutters as the guide:
-   with side navigation spacing/64 left and spacing/40 right, capped at 1180px, flush left; without it spacing/80 each side in a 1440px
-   container (1280px of content), centered; spacing/16 on Mobile. spacing/64 below each section (spacing/48 on Mobile).
+   with side navigation spacing/64 left and spacing/24 right, capped at 1160px, flush left; without it spacing/24 each side in a 1440px
+   container (1392px of content), centered; spacing/16 on Mobile. spacing/64 below each section (spacing/48 on Mobile).
    Text, card, table and list sections are capped at 920px; images and stats use the full content width; the quote runs edge to edge. */
 body.is-frame .site-header{position:sticky;top:0}
 /* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
@@ -2933,7 +2936,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Footer in a layout (2026-11-30). Without side navigation it follows the header's rules: on Desktop its content sits spacing/24 from the left
    and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
    With side navigation it stays in the main content column, flush left with the other sections. */
-@media (min-width:1024px){body:not(.has-rail) .lp-band--footer .wrap{max-width:none;margin-inline:0;padding-inline:var(--rvt-spacing-24)}}
+/* 2026-12-02: the footer now uses the page box like everything else (spacing/24 gutter), so no override is needed. */
 /* Footer in a layout, one block (2026-11-30): no divider between the resource links and the social row (Desktop) or on top of the bottom bar (Mobile).
    Spacing without the line: links spacing/32 top, spacing/16 + the social row's spacing/16 = 32px to the icons, spacing/32 under the legal row, so top and bottom match.
    The top border always shows, whatever is in the footer. With side navigation it runs left through the page gutter to meet the side menu's border;
@@ -2946,8 +2949,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
    so it stops 24px from the window edge, the same as the logo and side menu sit from the left edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
 /* Component examples (2026-12-02): the image hub example follows the same rule, so it shows at the size it has on a real page. */
-@media (min-width:768px){.lp .rvt-image-hub,.demo-stage .rvt-image-hub{margin-right:calc(var(--rvt-spacing-40) * -1)}}
-@media (min-width:1024px){body.has-rail .lp .rvt-image-hub,body.has-rail .demo-stage .rvt-image-hub{margin-right:calc(var(--rvt-spacing-16) * -1)}}
+/* 2026-12-02: retired. With one spacing/24 gutter the image hub fills the content width and ends at the header buttons: 1392px without the side menu, 1072px beside it. */
+
 /* Quote example (2026-12-02): like the Details Page layout, the background runs edge to edge (from the side menu's border to the window edge) and the content stays flush left with the main content. */
 #app:has(.demo-stage .rvt-quote){overflow-x:clip}
 .demo-stage .rvt-quote{border-image:conic-gradient(var(--rvt-background-default) 0 0) fill 0 / 0 / 0 100vw}
@@ -4660,7 +4663,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own
        padding is left to the page, as in the Index Page layout. */
     'section-intro-default': {
-      maxWidth: 1280, // content width, like the Details and Index Page layouts (Figma Breakpoint=Desktop frames: 1600px incl. the 80px gutters)
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout
       variants: [
         {id: 'plain', label: 'Plain'},
@@ -4678,7 +4681,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     },
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
-      maxWidth: 1280, // content width, like the Details Page layout: lines up with the content on the left and runs into the right margin (spacing/16 beside the side menu, spacing/40 without). Photos are the layout's 1x exports (1320 x 660 and 656 x 656).
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout and Position
       variants: [
         {id: 'landscape-start', label: 'Landscape, Start'},
@@ -5140,14 +5143,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     /* rvt-hero-callout: one layout, so no dropdown and no Style radio. The card sits beside the text when there is room (1200px or more)
        and wraps under it otherwise; under 768px the hero switches to Mobile (container query, so it follows the room it has). */
     'hero-callout': {
-      maxWidth: 1280, // the /build-layout page content container (full-width pages, no side nav), centered; Figma Desktop frames are 1600px including their 80px gutters
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       html: () => heroCalloutEl('side'),
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-hero-callout a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-hero-feature: Type is the dropdown (With list hub, Without list hub). Under 768px of room the hero switches to Mobile (container query). */
     'hero-feature': {
-      maxWidth: 1280, // the /build-layout page content container (full-width pages, no side nav), centered; Figma Desktop frames are 1600px including their 80px gutters
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
         {id: 'list', label: 'With list hub'},
@@ -5160,7 +5163,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     /* rvt-hero-profile: Layout is the dropdown (Default, Contact). Under 768px of room the hero switches to Mobile (container query).
        Width (Full width, With sidebar) only changes the page gutter, which the dochub content column already provides, so it is not a choice here. */
     'hero-profile': {
-      maxWidth: 1280, // the /build-layout page content container (full-width pages, no side nav), centered; Figma Desktop frames are 1600px including their 80px gutters
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout
       variants: [
         {id: 'default', label: 'Default'},
@@ -5180,7 +5183,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     },
     /* rvt-hero-split: Type is the dropdown (With list hub, Without list hub). Under 768px of room the hero switches to Mobile (container query). */
     'hero-split': {
-      maxWidth: 1280, // the /build-layout page content container (full-width pages, no side nav), centered; Figma Desktop frames are 1600px including their 80px gutters
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
         {id: 'list', label: 'With list hub'},
@@ -5192,7 +5195,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     },
     /* rvt-hero-statement: Layout is the dropdown (Single image, Double image, Triple image). Under 768px of room the hero switches to Mobile (container query). */
     'hero-statement': {
-      maxWidth: 1280, // the /build-layout page content container (full-width pages, no side nav), centered; Figma Desktop frames are 1600px including their 80px gutters
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout
       variants: [
         {id: 'single', label: 'Single image'},
@@ -5218,7 +5221,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        layout: the Figma Breakpoint=Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own padding is left to
        the page. Centered caps its own column at 920px inside it. */
     'text-essay': {
-      maxWidth: 1280, // content width, like the Index Page layout (Figma Breakpoint=Desktop frames: 1600px incl. the 80px gutters)
+      maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select type', // the dropdown picks the Type (Columns)
       variants: [
         {id: 'centered', label: 'Centered'},

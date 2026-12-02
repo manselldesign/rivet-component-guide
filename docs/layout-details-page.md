@@ -77,8 +77,8 @@ Check these before the page goes live. Each one names who owns it.
 | Header | Full width, stays at the top | Same | Same |
 | Side navigation | 280px wide, pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
-| Page container | Sections capped at 1180px, flush left. Extra space on wide screens goes to the right | 1440px, centered (1280px of content) | Full width |
-| Gutter | `spacing/64` left (64px), `spacing/40` right (40px) | `spacing/80` left and right (80px) | `spacing/16` left and right (16px) |
+| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), flush left (1072px of content) | 1440px page box, centered, shared by the header, content and footer (1392px of content) | Full width |
+| Gutter | `spacing/64` left (64px, from the side menu), `spacing/24` right (24px) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
 
 ### Sections
 
@@ -92,9 +92,9 @@ Check these before the page goes live. Each one names who owns it.
 | Text width | Text blocks, tables, list hubs, the contact card and cards that sit with text (two side by side, or cards in a text block) are capped at 920px | Full content width |
 | Reading width | Long body text (paragraphs, list hub and accordion text, hero intros) stops at `layout/reading-width` (800px), so lines stay comfortable to read. Small 14px body text uses `layout/reading-width-sm` (640px). Only the text is capped: its section, images, tables and cards keep their widths, and text stays flush left | Fills the screen (narrower than the cap) |
 | Card grids | A row of three or more cards (like a section intro card grid) uses the full content width; every card in the row is as tall as the tallest one | Stacked, full content width |
-| Content width | Stat groups use the full content width. Image hubs line up with the content on the left and run 40px into the right margin, so photos sit a little wider than the text. Beside the side menu they run 16px into it and stop 24px from the window edge, the same distance the logo and side menu sit from the left edge | Image hubs use the full content width |
+| Content width | Stat groups use the full content width. Image hubs use the full content width too. Everything ends at the same right edge as the header buttons (24px from the edge) | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
-| Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: in the main content column, flush left with the other sections. Without side navigation: follows the header, content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
+| Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: in the main content column, flush left with the other sections. Without side navigation: in the same 1440px page box as everything else, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
 | Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |
 | Side by side | Two cards in a row, `spacing/40` apart (40px) | Stacked, `spacing/24` apart (24px) |
 | Cards in a text block | Compact, Raised cards (Plain or Sticker, the eyebrow is optional), three across, `spacing/16` apart (16px), each row as tall as its tallest card. `spacing/32` above (32px). No more than 6 cards on the page | Stacked, `spacing/16` apart (16px). `spacing/32` above (24px) |

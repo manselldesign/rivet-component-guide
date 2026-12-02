@@ -42,7 +42,7 @@ Shared rules: Background `background/default`. Quote, name and title use `text/b
 
 | Element | Desktop Impact | Desktop Compact | Mobile Impact | Mobile Compact |
 | --- | --- | --- | --- | --- |
-| Padding | `spacing/160` top and bottom (160px); sides follow the page container (80px gutter) | `spacing/160` top and bottom (160px); sides follow the page container (80px gutter) | `spacing/80` top and bottom (60px); sides follow the page container (24px gutter) | `spacing/80` top and bottom (60px); sides follow the page container (24px gutter) |
+| Padding | `spacing/160` top and bottom (160px); sides follow the page container (24px gutter) | `spacing/160` top and bottom (160px); sides follow the page container (24px gutter) | `spacing/80` top and bottom (60px); sides follow the page container (24px gutter) | `spacing/80` top and bottom (60px); sides follow the page container (24px gutter) |
 | Quote icon | 85 × 64px | 64 × 48px | 53 × 40px | 53 × 40px |
 | Avatar | 128px | 80px | 64px | 64px |
 | Gap from icon or avatar to quote | `spacing/24` (24px) | `spacing/20` (20px) | `spacing/16` (16px) | `spacing/20` (20px) |

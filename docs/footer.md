@@ -54,7 +54,7 @@ Shared rules: Where the footer's content sits depends on the page. On a full wid
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Side padding | Full width page (no side navigation): same as the header, `spacing/24` left and right (24px), flush left with the header lockup, no max width. Page with side navigation: the main content column's gutter, `spacing/64` left and `spacing/40` right (64px, 40px), flush left with the main content, capped at 1180px. The footer adds no padding of its own | The page's layout gutter, `spacing/20` left and right (20px, below 768px) |
+| Side padding | Full width page (no side navigation): the page gutter, `spacing/24` left and right (24px), in the same 1440px page box as the header, flush left with the header lockup. Page with side navigation: the main content column's gutter, `spacing/64` left and `spacing/24` right (64px, 24px), flush left with the main content, capped at 1160px. The footer adds no padding of its own | The page's layout gutter, `spacing/20` left and right (20px, below 768px) |
 | Breakpoints | One row from a 810px window. From 540px to 809px: contact on top, the three groups in a row below, `spacing/24` apart with `spacing/32` above them; Desktop spacing and bottom bar. In one row, groups are `spacing/24` apart until the footer is 880px wide, then `spacing/64` | Under 540px: contact on top, groups two across, `spacing/24` apart, `spacing/40` between rows; bottom bar centered |
 | Between sections | None | `spacing/24` gap (24px) |
 | Resource links area | `spacing/32` top (32px), `spacing/16` bottom (16px), so links to social icons is 32px with the social row's top padding; groups in a row, `spacing/64` gap (64px) | `spacing/40` top (32px); groups stacked, `spacing/40` gap (32px) |

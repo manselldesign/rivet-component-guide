@@ -87,8 +87,8 @@ Check these before the page goes live. Each one names who owns it.
 | Header | Full width, stays at the top | Same | Same |
 | Side navigation | Pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge. No item is current: the menu title is this page | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
-| Page container | Sections capped at 1180px, flush left. Extra space on wide screens goes to the right | 1440px, centered (1280px of content) | Full width |
-| Gutter | `spacing/64` left (64px), `spacing/40` right (40px) | `spacing/80` left and right (80px) | `spacing/16` left and right (16px) |
+| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), flush left (1072px of content) | 1440px page box, centered, shared by the header, content and footer (1392px of content) | Full width |
+| Gutter | `spacing/64` left (64px, from the side menu), `spacing/24` right (24px) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
 
 ### Sections
 
@@ -104,12 +104,12 @@ Check these before the page goes live. Each one names who owns it.
 | Featured cards | Section intro (Featured card grid, Left): meta, title, body, then the button on the right, bottom-aligned, `spacing/64` from the text. Three `rvt-card-feature` (Image) cards, `spacing/24` apart (24px), `spacing/40` below the intro, no Featured badge. When the row is narrower than 960px (tablets, or beside the side menu on smaller screens), the cards go two across and a third card wraps below, flush left, the same width as the first. Under 600px they stack one per row, `spacing/16` apart | Stacked, button below the text, cards `spacing/16` apart (16px) |
 | Crimson band | One band holds the text essay and the image hub. Crimson on a Light page; on Dark and Crimson pages it follows the page. Text essay: `spacing/128` above (128px). Image hub: `spacing/128` above, `spacing/80` below (80px) | Same tokens (96px, 96px, 64px) |
 | Text essay | One column, centered: sticker (96px), eyebrow, title, paragraphs and up to two buttons. Keep it simple: no subheading or list. Everything sits in one 920px column, centered; body text is left-aligned | Full width, sticker 64px |
-| Image hub | Landscape, Start, with intro and caption. Lines up with the content on the left and runs `spacing/40` (40px) into the right margin; beside the side menu, `spacing/16` (16px) | Full content width |
+| Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |
 | List hub, text with links | Intro (kicker, `h2` headline, lede, button) on the left and the "On this page" links on the right. Links only | Stacked |
 | Billboards | Two billboards, `spacing/64` apart (64px): the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, `spacing/64` apart (48px) |
 | News cards | Section intro (Default card grid, Centered): meta, title and button, stacked and centered, `spacing/40` apart. Three `rvt-card-news` (Image, Outlined) cards, `spacing/24` apart (24px), with the external link arrow, the date and no tag badges. Under 960px of row width they go two across (a third wraps below, flush left); under 600px they stack, `spacing/24` apart | Stacked, `spacing/24` apart (24px) |
 | Quote | Background runs edge to edge; content is flush left with the other sections. Crimson on a Light page; follows the page on Dark and Crimson | Same |
 | Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, eyebrow "Quick links", links only. Always the last section before the footer | Stacked |
-| Footer | Light footer: it follows the page theme. With side navigation: in the main content column, flush left with the other sections. Without side navigation: content `spacing/24` from the left and right edges (24px), flush left with the header lockup, no max width | Page gutter, same as the header |
+| Footer | Light footer: it follows the page theme. With side navigation: in the main content column, flush left with the other sections. Without side navigation: in the same 1440px page box as everything else, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
 | Reading width | Long body text (section intro bodies, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |
