@@ -484,8 +484,11 @@ html{scroll-padding-top:var(--header-h)}
 .site-header.rvt-theme-dark,.site-header.rvt-theme-crimson{color-scheme:dark}
 .site-header__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16);
   max-width:1440px;margin-inline:auto;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
-/* Desktop: the lockup and header links sit spacing/24 from the left edge on every page, with or without a side menu, so the header never shifts between pages (2026-11-30). */
-@media (min-width:1024px){.site-header__bar{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+/* The lockup and header links sit spacing/24 from the left and right edges from 768px up (Desktop and tablet), with or without a side menu,
+   so the header never shifts between pages or widths (2026-11-30; tablet added 2026-12-02). spacing/16 on Mobile (under 768px). */
+@media (min-width:768px){.site-header__bar{max-width:none;padding-inline:var(--rvt-spacing-24)}}
+/* Desktop with the links row (2026-12-02): spacing/12 between the lockup and the links, and spacing/12 under the links, so the links row has the same space above and below. */
+@media (min-width:1024px){.site-header__bar{padding-bottom:var(--rvt-spacing-12)}}
 .rvt-lockup{display:inline-flex;align-items:center;gap:6px;color:var(--rvt-text-strong);text-decoration:none;min-width:0}
 .rvt-lockup__mark{display:block;flex:none;width:41px;height:48px}
 .rvt-lockup__tab{fill:var(--rvt-icon-on-brand-fixed)}
@@ -2413,10 +2416,10 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Row 2 (40px): the guide's sections, Components then Layouts: body/xs/regular (14 / 20px, weight 350, width 110%), text/strong,
    2px above and below each label, spacing/24 apart, spacing/16 under the row. Hover: underline. The section you are in: weight 600, no underline.
    120px in total, with the 1px border/default line drawn inside along the bottom. --header-h is what the side menu sits under. */
-:root{--header-h:120px}
+:root{--header-h:112px} /* 20 + 44 lockup + 12 + 24 links + 12 (2026-12-02) */
 .site-header .rvt-lockup__mark{width:auto;height:44px}
 .site-nav{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-24);max-width:1440px;margin-inline:auto;
-  padding:0 var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
+  padding:0 var(--gutter-r) var(--rvt-spacing-12) var(--gutter-l)}
 @media (min-width:1024px){.site-nav{max-width:none;padding-inline:var(--rvt-spacing-24)}}
 .site-nav__link{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;padding:2px 0}
 /* v1.4 Bloomington A6 (2026-12-02): hover = text/accent + underline. The section you are in has two states:
@@ -2449,7 +2452,7 @@ body.is-frame .site-header{position:sticky;top:0}
    and the CTAs move to their own row, right aligned, spacing/16 below the lockup and spacing/8 apart. */
 .site-header__tools{display:none}
 body.is-frame .site-header__tools{display:contents}
-.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-16)}
+.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-24)} /* same space as between the header links (2026-12-02) */
 .site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow .15s ease-out,color .15s ease-out}
@@ -2464,7 +2467,7 @@ body.is-frame .site-header__tools{display:contents}
 @media (prefers-reduced-motion:reduce){.site-header__cta,.site-header__cta svg,.site-header__search{transition:none}}
 @media (min-width:1024px){
   body.is-frame .site-header__ctas{margin-left:auto}
-  body.is-frame .site-header__search{margin-left:var(--rvt-spacing-16)}
+  body.is-frame .site-header__search{margin-left:var(--rvt-spacing-8)} /* + the bar's spacing/16 gap = 24px, the same as between Visit and Apply and between the links */
 }
 @media (max-width:1023px){
   body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:var(--rvt-spacing-16)}
@@ -2495,6 +2498,8 @@ body.drawer-open{overflow:hidden}
 .site-drawer .site-drawer__close{display:flex}
 .site-drawer__close svg{width:16px;height:16px;fill:currentColor;display:block}
 .site-drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--rvt-spacing-16) var(--gutter-r) var(--rvt-spacing-24) var(--gutter-l)}
+/* Tablet (768–1023px): the menu uses the header's spacing/24 sides, so the mark and Close button sit exactly where the lockup and Menu button were (2026-12-02). */
+@media (min-width:768px){.site-drawer__head,.site-drawer__body{padding-inline:var(--rvt-spacing-24)}}
 .site-drawer :focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 .drawer-back{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:32px;margin:0 0 var(--rvt-spacing-8);padding:0 var(--rvt-spacing-12);cursor:pointer;
   border:1px solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-component-button-form-text);
