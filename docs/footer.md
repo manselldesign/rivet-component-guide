@@ -25,8 +25,10 @@ The footer is the band at the bottom of every page with the university's contact
 - **Dark:** Use it when the site's header or design is dark
 
 ### Breakpoint
-- **Desktop:** Link groups sit side by side in columns
-- **Mobile:** Link groups stack in one column
+The footer follows the same breakpoints as the Rivet build, so it only gets roomier as the screen widens:
+- **Desktop (810px and wider):** The contact details and the link groups sit side by side in one row
+- **Tablet (540px to 809px):** The contact details run across the top, with the three link groups side by side below them. The social icons and legal links sit on the left, as on Desktop
+- **Mobile (narrower than 540px):** The contact details run across the top, with the link groups two across below them (a third group wraps below, on the left). The social icons and legal links are centered
 
 ### Footer items
 - **Title:** The heading for a group of links, like "Students". Group headings aren't links. The university name at the top of the contact details is the exception: it links to the site's home page
@@ -53,6 +55,7 @@ Shared rules: Where the footer's content sits depends on the page. On a full wid
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Side padding | Full width page (no side navigation): same as the header, `spacing/24` left and right (24px), flush left with the header lockup, no max width. Page with side navigation: the main content column's gutter, `spacing/64` left and `spacing/40` right (64px, 40px), flush left with the main content, capped at 1180px. The footer adds no padding of its own | The page's layout gutter, `spacing/20` left and right (20px, below 768px) |
+| Breakpoints | One row from a 810px window. From 540px to 809px: contact on top, the three groups in a row below, `spacing/24` apart with `spacing/32` above them; Desktop spacing and bottom bar. In one row, groups are `spacing/24` apart until the footer is 880px wide, then `spacing/64` | Under 540px: contact on top, groups two across, `spacing/24` apart, `spacing/40` between rows; bottom bar centered |
 | Between sections | None | `spacing/24` gap (24px) |
 | Resource links area | `spacing/32` top (32px), `spacing/16` bottom (16px), so links to social icons is 32px with the social row's top padding; groups in a row, `spacing/64` gap (64px) | `spacing/40` top (32px); groups stacked, `spacing/40` gap (32px) |
 | Contact group | `spacing/16` name to details (16px), `spacing/8` between lines (8px) | `spacing/8` gap plus `spacing/8` top padding on the details (16px total), `spacing/8` between lines (8px) |

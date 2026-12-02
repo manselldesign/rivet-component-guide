@@ -2347,11 +2347,11 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    No side padding of its own. On a full width page (no side menu) the footer follows the header: content spacing/24 from the left and right edges on Desktop, flush left
    with the header lockup, no max width (set where the footer is placed, see .lp-band--footer). Beside the side menu it sits in the main content column (1180px), flush left with the main content. The page's
    layout gutter (spacing/80 from 768px up, spacing/16 below; spacing/64 left and spacing/40 right beside the side menu) is already there in the dochub content column.
-   Desktop (footer 880px wide and up): resource links spacing/32 top and bottom, contact column 348px then three link groups
+   Desktop (footer 880px wide and up; see the breakpoint note below: window 540 and 810): resource links spacing/32 top and bottom, contact column 348px then three link groups
    sharing the rest, spacing/64 apart (the contact column gives up width first when space is tight); contact spacing/16 name to details,
    spacing/8 between lines; groups spacing/20 title to links, spacing/8 between links. Social row spacing/16 top and bottom, icons spacing/8 apart.
    Bottom bar: no top padding, spacing/16 bottom; trident 22 x 28 icon/brand, then the legal links, spacing/24 apart; legal links spacing/16 apart.
-   Mobile (narrower than 880px): one column, spacing/24 between the resource links and the bottom bar. Resource links spacing/40
+   Mobile (window narrower than 540px): contact full width, link groups two across, spacing/24 between the resource links and the bottom bar. Resource links spacing/40
    top, groups spacing/40 apart; contact spacing/8 plus spacing/8 top on the details; groups spacing/16 title to links, spacing/12 between links.
    Bottom bar centered: spacing/16 top and bottom; social row spacing/8 top and bottom, icons spacing/12 apart; legal links stacked spacing/8 apart,
    spacing/8 below the social row; trident spacing/20 below.
@@ -2367,7 +2367,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer *{box-sizing:border-box}
 .rvt-footer :where(ul){margin:0;padding:0;list-style:none}
 .rvt-footer :where(li,p,address){display:flex;margin:0;font-style:normal}
-.rvt-footer__resources{display:flex;flex-direction:column;gap:var(--rvt-spacing-40);padding:var(--rvt-spacing-40) var(--rvt-footer-inline) 0}
+.rvt-footer__resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40) var(--rvt-spacing-24);align-items:start;padding:var(--rvt-spacing-40) var(--rvt-footer-inline) 0}
+.rvt-footer__contact{grid-column:1 / -1} /* Narrow: the contact block runs full width, link groups two across (a third wraps below, flush left), like the Rivet build */
 .rvt-footer__contact{display:flex;flex-direction:column;gap:var(--rvt-spacing-8)}
 .rvt-footer__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-8)}
 .rvt-footer__group{display:flex;flex-direction:column;gap:var(--rvt-spacing-16)}
@@ -2394,12 +2395,16 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer__social-link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:1px}
 .rvt-footer__legal{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);text-align:center}
 .rvt-footer__trident{display:block;flex:none;width:22px;height:28px;fill:var(--rvt-icon-brand)}
-@container rvt-footer (min-width:880px){
-  .rvt-footer__resources{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-64);padding:var(--rvt-spacing-32) var(--rvt-footer-inline);position:relative}
+/* Breakpoints match the Rivet build's footer (2026-12-02), on the window width, so the footer only ever gets roomier as the window widens:
+   - Narrow (window under 540px): contact full width, link groups two across, bottom bar centered (the Mobile spacing above).
+   - Medium (540px and up): contact full width on top, the three link groups in a row below; Desktop spacing and bottom bar.
+   - Wide (810px and up): contact and the three groups in one row, spacing/24 apart; spacing/64 apart once the footer itself is 880px wide. */
+@media (min-width:540px){
+  .rvt-footer__resources{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-32) var(--rvt-spacing-24);padding:var(--rvt-spacing-32) var(--rvt-footer-inline);position:relative}
   .rvt-footer__resources{padding-bottom:var(--rvt-spacing-16)} /* no divider above the social row (2026-11-30): spacing/16 + the social row's spacing/16 = 32px */
-  .rvt-footer__contact{flex:0 1 348px;min-width:min-content;align-self:stretch;gap:var(--rvt-spacing-16)}
+  .rvt-footer__contact{gap:var(--rvt-spacing-16)}
   .rvt-footer__details{padding-top:0}
-  .rvt-footer__group{flex:1 1 0;min-width:min-content;gap:var(--rvt-spacing-20)}
+  .rvt-footer__group{gap:var(--rvt-spacing-20)}
   .rvt-footer__list{gap:var(--rvt-spacing-8)}
   .rvt-footer__bottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 var(--rvt-spacing-24);
     margin-top:0;padding:0 var(--rvt-footer-inline) var(--rvt-spacing-32)}
@@ -2408,6 +2413,14 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-footer__social{grid-column:1 / -1;grid-row:1;justify-content:flex-start;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-16) 0}
   .rvt-footer__trident{grid-column:1;grid-row:2}
   .rvt-footer__legal{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:var(--rvt-spacing-16);row-gap:var(--rvt-spacing-8);text-align:left}
+}
+@media (min-width:810px){
+  .rvt-footer__resources{display:flex;flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-24)}
+  .rvt-footer__contact{flex:0 1 348px;min-width:min-content;align-self:stretch}
+  .rvt-footer__group{flex:1 1 0;min-width:min-content}
+}
+@container rvt-footer (min-width:880px){
+  .rvt-footer__resources{gap:var(--rvt-spacing-64)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-footer__home,.rvt-footer__link,.rvt-footer__social-link,.rvt-footer__social-link svg{transition:none}}
 
@@ -2452,7 +2465,7 @@ body.is-frame .site-header{position:sticky;top:0}
    and the CTAs move to their own row, right aligned, spacing/16 below the lockup and spacing/8 apart. */
 .site-header__tools{display:none}
 body.is-frame .site-header__tools{display:contents}
-.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-24)} /* same space as between the header links (2026-12-02) */
+.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-16)} /* Visit, Apply and Search all spacing/16 apart (2026-12-02) */
 .site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow .15s ease-out,color .15s ease-out}
@@ -2467,7 +2480,7 @@ body.is-frame .site-header__tools{display:contents}
 @media (prefers-reduced-motion:reduce){.site-header__cta,.site-header__cta svg,.site-header__search{transition:none}}
 @media (min-width:1024px){
   body.is-frame .site-header__ctas{margin-left:auto}
-  body.is-frame .site-header__search{margin-left:var(--rvt-spacing-8)} /* + the bar's spacing/16 gap = 24px, the same as between Visit and Apply and between the links */
+  body.is-frame .site-header__search{margin-left:0} /* the bar's spacing/16 gap only: 16px, the same as between Visit and Apply */
 }
 @media (max-width:1023px){
   body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:var(--rvt-spacing-16)}
