@@ -98,13 +98,16 @@ svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
    Gutter: spacing/16 under 768px, spacing/24 from 768px up, on every page and layout.
    Without the side menu: one 1440px page box, centered, spacing/24 each side (1392px of content). The header bar and footer sit in the same box,
    so the edges line up at every screen width.
-   With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/64 left (from the menu's border)
-   and spacing/24 right (1072px of content), flush against the menu.
+   With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/48 left (from the menu's border)
+   and spacing/24 right (1088px of content), flush against the menu.
    Inside the content: full-width items (heroes, images, cards, stats) fill it; text caps at the reading width (800px) or 920px. Nothing runs into the gutter. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
-@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-64);--gutter-r:var(--rvt-spacing-24)}body.has-rail #app .wrap{margin-left:0}}
+@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-48);--gutter-r:var(--rvt-spacing-24)}body.has-rail #app .wrap{margin-left:0}}
 .wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter-l) var(--gutter-r)}
+/* Hero photos run edge to edge on phones: they pull out past the page gutters. 0 above 767px, so a narrow hero beside a side rail on a big screen never bleeds into the rail. */
+:root{--hero-bleed-l:0px;--hero-bleed-r:0px}
+@media (max-width:767px){:root{--hero-bleed-l:var(--gutter-l);--hero-bleed-r:var(--gutter-r)}}
 
 /* ---------- rvt-hero-callout, Dark mode ----------
    Spacing from Figma rvt-hero-callout, on spacing tokens (their mobile values switch below 768px):
@@ -1526,6 +1529,8 @@ html body *{text-decoration-thickness:1px!important;text-underline-position:from
    Buttons rvt-link Extra-large, Strong first then Normal, centered side by side, spacing/48 above, spacing/16 apart (also between wrapped rows).
    Photos in a row, spacing/8 apart, spacing/40 below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
    Card (_rvt-hero-statement-card): 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges. */
+/* Mobile, every hero with a photo (Feature, Split, Statement): the photo fills the full screen width, no white space left or right (2026-12-02). */
+@container (max-width:767px){.rvt-hero-feature .rvt-hero-feature__photo,.rvt-hero-split .rvt-hero-split__photo,.rvt-hero-statement .rvt-hero-statement__photos{margin-inline:calc(var(--hero-bleed-l) * -1) calc(var(--hero-bleed-r) * -1)}}
 .rvt-hero-statement-wrap{container-type:inline-size}
 .rvt-hero-statement{box-sizing:border-box;padding:0 0 var(--rvt-spacing-40);background:var(--rvt-background-default)}
 .rvt-hero-statement__text{display:flex;flex-direction:column;align-items:center;padding:var(--rvt-spacing-128) 0 var(--rvt-spacing-48);text-align:center;overflow-wrap:break-word}
@@ -2949,7 +2954,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
    so it stops 24px from the window edge, the same as the logo and side menu sit from the left edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
 /* Component examples (2026-12-02): the image hub example follows the same rule, so it shows at the size it has on a real page. */
-/* 2026-12-02: retired. With one spacing/24 gutter the image hub fills the content width and ends at the header buttons: 1392px without the side menu, 1072px beside it. */
+/* 2026-12-02: retired. With one spacing/24 gutter the image hub fills the content width and ends at the header buttons: 1392px without the side menu, 1088px beside it. */
 
 /* Quote example (2026-12-02): like the Details Page layout, the background runs edge to edge (from the side menu's border to the window edge) and the content stays flush left with the main content. */
 #app:has(.demo-stage .rvt-quote){overflow-x:clip}
