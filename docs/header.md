@@ -1,8 +1,5 @@
 # Header
 
-> [!warning] This may change
-> The header is still being worked on as part of the navigation updates. Check back before you build or launch a new site.
-
 ## What it is
 The header is the bar at the top of every page. It shows the IU logo with your site's name, the main links of your site and a search button, so people always know where they are and how to get around.
 

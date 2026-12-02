@@ -1,11 +1,5 @@
 # Hero – Callout
 
-> [!info] Quick note
-> A part of this hero changed. Please double-check:
->
-> - **Hero card:** The card is now the smaller, compact card, with tighter spacing and smaller text
-> - **Breadcrumbs:** The breadcrumbs now sit where the metadata label was, 8px above the headline. There is no separate breadcrumbs row under the hero anymore
-
 ## What it is
 The callout hero is the default hero, the banner at the top of most pages. It shows the page title and a short intro, with an optional card that highlights one thing, like a deadline or an upcoming event.
 

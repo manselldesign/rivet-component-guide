@@ -1,11 +1,5 @@
 # Text block — internal use
 
-> [!note] For our team, not an official component
-> Text block is not part of the published Rivet library. It is the set of spacing rules we use to stack real Rivet components into the body of a page. It lives here so design, code and page layouts all follow the same numbers.
-
-> [!default] See it in use
-> The [Details Page layout](#layout-details-page) shows text blocks stacked with other components on a full page.
-
 ## How the spacing works
 
 - **Every row owns one number:** the space above it. That number never changes, wherever the row sits

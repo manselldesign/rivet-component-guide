@@ -9,9 +9,6 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 | Reading | **18**, 20, 23, 26, 29 | About **1.125×** each step (a "major second"), rounded to whole pixels. Close steps keep long pages calm and even |
 | Display | 36, 48, 54 | Bigger jumps, so display text stands clearly apart from headings |
 
-> [!note] Odd numbers are on purpose
-> Sizes like 23 and 29 come from the scale. Don't round them to 24 or 30. If you need a new size, take the next step on the scale rather than picking a round number.
-
 ## Line height
 - Every line height sits on a **4px grid**, so text lines up with the spacing tokens
 - **One line height per size.** 12px text is always 16, 14px is 20, 16px is 24, 18px is 28, whatever the style group. Tags, actions, body and small headings at the same size all line up

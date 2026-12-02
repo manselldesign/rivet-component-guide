@@ -25,9 +25,6 @@ Two things tell people which one they are looking at. The **arrow** is the main 
 | Starts a process | "Export," "Download image" | Button (black, no arrow) |
 | Takes the person somewhere: another page, another website, or a different spot on this page | "Apply now," "See deadlines," "Visit the Bursar" | Link (crimson, with arrow) |
 
-> [!default] On Dark and Crimson themes
-> Color only helps on light pages. On Dark and Crimson themes, Buttons and Links both switch to the theme's colors and can look alike. The arrow still works everywhere, which is why it matters more: no arrow means "do something," an arrow means "go somewhere." Keep Button labels clear too: start with a verb that says what happens ("Save," "Apply filters").
-
 ## Button Styles
 
 * **Strong:** Used for the primary or highest-priority action on a screen. Use these sparingly (ideally one main strong button per section) so the user instantly knows the most important next step.

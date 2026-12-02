@@ -25,9 +25,6 @@ Two things tell people which one they are looking at. The **arrow** is the main 
 | Makes a key next step stand out more than a plain text link would | "Go to your dashboard" | Link (crimson, with arrow) |
 | Does something right here: submits, saves, deletes, filters, or opens a menu or popup | "Submit application," "Apply filters," "Delete row" | Button (black, no arrow) |
 
-> [!default] On Dark and Crimson themes
-> Color only helps on light pages. On Dark and Crimson themes, Buttons and Links both switch to the theme's colors and can look alike. The arrow still works everywhere, which is why it matters more: an arrow means "go somewhere," no arrow means "do something." That is also why every Link with words keeps its arrow.
-
 ## Link Types
 A Link with words ends in an arrow. The arrow is not decoration. It tells people what kind of trip they are about to take, so use the right one.
 

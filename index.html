@@ -5375,11 +5375,20 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   }
   const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#', items: list};
 
+  /* ---------- Review note: the one page note, shown on the Components and Layouts index pages only ---------- */
+  const reviewNote = what => `<div class="prose index-note">
+          <div class="rvt-alert rvt-alert--danger rvt-alert--note" role="note">
+            <div class="rvt-alert__block"><div class="rvt-alert__head"><span class="rvt-alert__badge" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P[ALERT_ICON.danger]}"/></svg></span><p class="rvt-alert__title">Everything here needs a review</p></div>
+            <p class="rvt-alert__desc">All ${what} need to be reviewed. Please check each page and its specs before you build.</p></div>
+          </div>
+        </div>`;
+
   /* ---------- Layouts index: the same page as the component index, listing the page layouts ---------- */
   function renderLayoutsIndex() {
     document.title = 'Layouts · Rivet 3 Component Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Layouts', intro: 'How Rivet 3 components come together into full pages.'}) + `
       <main class="wrap index">
+        ${reviewNote('layouts')}
         <div class="field">
           <label class="field-label" for="filter">Filter layouts</label>
           <input id="filter" type="search" autocomplete="off">
@@ -5416,12 +5425,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         <p class="hero-compact-desc">How Rivet sets type, and how to read any token name.</p>
       </a>`}) + `
       <main class="wrap index">
-        <div class="prose index-note">
-          <div class="rvt-alert rvt-alert--danger rvt-alert--note" role="note">
-            <div class="rvt-alert__block"><div class="rvt-alert__head"><span class="rvt-alert__badge" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P[ALERT_ICON.danger]}"/></svg></span><p class="rvt-alert__title">Some things were optimized</p></div>
-            <p class="rvt-alert__desc">While organizing the Figma file, I cleaned up parts of some components and may not have noted every change. When you have time, please go through each component and check the specs section.</p></div>
-          </div>
-        </div>
+        ${reviewNote('components')}
         <div class="field">
           <label class="field-label" for="filter">Filter components</label>
           <input id="filter" type="search" autocomplete="off">

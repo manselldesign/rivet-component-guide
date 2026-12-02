@@ -1,8 +1,5 @@
 # Sidenav – Drilldown
 
-> [!warning] This may change
-> The sidenav drilldown may change based on the navigation work that's in progress.
-
 ## What it is
 A side menu that shows the pages in one section of a site, one level at a time. A back link at the top returns readers to the parent section, and items with an arrow open their own set of pages.
 

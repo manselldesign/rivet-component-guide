@@ -1,8 +1,5 @@
 # Sidenav – Tree
 
-> [!warning] This may change
-> The sidenav tree may change based on the navigation work that's in progress.
-
 ## What it is
 A side menu that shows the pages in one section of a site as an expanding outline. Readers open a page's group to see the pages under it, so they can see the whole path to the page they're on.
 
