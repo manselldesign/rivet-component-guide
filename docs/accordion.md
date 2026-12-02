@@ -61,6 +61,6 @@ Check these before the page goes live. Each one names who owns it.
 | Icon | `rvt-plus` (closed) / `rvt-minus` (open), 16px, `--rvt-icon-strong`, `spacing/4` above (4px) to align with first line of title | Same |
 | Whole header is the click target | Yes, rendered as a `button` | Same |
 | Body padding (open only) | `spacing/24` left, right and bottom (24px); none on top | Same |
-| Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-default` (`#343c42`), text max width `layout/reading-width` (720px) | `body/base/regular` (16 / 24px) |
+| Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-default` (`#343c42`), text max width `layout/reading-width` (740px) | `body/base/regular` (16 / 24px) |
 | Background, hover | `--rvt-background-tint` (`#fdfaf7`), applies to whole item, open or closed | Same |
 | Focus | 2px `--rvt-border-accent-strong` outline, 2px offset, around the header button (global `:focus-visible`) | Same |

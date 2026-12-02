@@ -835,11 +835,11 @@
         },
         "layout/reading-width": {
           "type": "FLOAT",
-          "value": 720
+          "value": 740
         },
         "layout/reading-width-sm": {
           "type": "FLOAT",
-          "value": 576
+          "value": 592
         }
       }
     },
