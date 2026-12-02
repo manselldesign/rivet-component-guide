@@ -3037,6 +3037,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay__body{margin-top:var(--te-body-top)}
+/* Centered type (2026-12-02): the body sits in a centered 800px column (layout/reading-width), text left aligned, so long copy stays near 14 words a line and the paragraphs line up under the headline instead of running wider than it. The headline keeps the 920px cap. */
+.rvt-text-essay:not(.rvt-text-essay--two-col) .rvt-text-essay__body{max-width:var(--rvt-layout-reading-width);margin-inline:auto}
 .rvt-text-essay__body>*{margin:0}
 .rvt-text-essay__body>*+*{margin-top:var(--te-para)}
 .rvt-text-essay__body>.rvt-text-essay__subheading+*{margin-top:var(--te-head-gap)}
@@ -4536,6 +4538,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   /* rvt-stat-group stickers (Rivet 3 Stickers, Color=Crimson, Container=True, 64 x 64): color/brand/light circle, color/base/ultra-light fill, color/brand/main art.
      They keep these colors in every theme, like the Figma Dark and Crimson demos. */
   const STAT_STICKER = {
+    lightbulb: {fill: ['M32 14.4C25.814 14.4 20.8 19.415 20.8 25.6C20.8 28.408 21.832 30.972 23.538 32.938C25.013 34.637 26.4 36.788 26.4 39.28V40H28.8V32.145L26.938 27.179C26.179 27.054 25.6 26.394 25.6 25.6C25.6 24.716 26.316 24 27.2 24C27.792 24 28.309 24.322 28.586 24.8H35.414C35.691 24.322 36.208 24 36.8 24C37.684 24 38.4 24.716 38.4 25.6C38.4 26.394 37.821 27.054 37.062 27.179L35.2 32.145V40H37.6V39.28C37.6 36.788 38.987 34.637 40.462 32.938C42.168 30.972 43.2 28.408 43.2 25.6C43.2 19.415 38.186 14.4 32 14.4Z', 'M25.6 42.4C25.6 41.958 25.958 41.6 26.4 41.6H37.6C38.042 41.6 38.4 41.958 38.4 42.4V43.2H25.6V42.4Z', 'M33.6 31.855V40H30.4V31.855L28.436 26.617C28.491 26.549 28.542 26.477 28.586 26.4H35.414C35.458 26.477 35.509 26.549 35.564 26.617L33.6 31.855Z', 'M32 50.4C30.675 50.4 29.6 49.326 29.6 48H34.4C34.4 49.326 33.326 50.4 32 50.4Z', 'M25.6 44.8V45.6C25.6 46.042 25.958 46.4 26.4 46.4H37.6C38.042 46.4 38.4 46.042 38.4 45.6V44.8H25.6Z'],
+      art: ['M24.8 40.611V39.28C24.8 37.381 23.734 35.604 22.33 33.987C20.381 31.741 19.2 28.807 19.2 25.6C19.2 18.531 24.931 12.8 32 12.8C39.069 12.8 44.8 18.531 44.8 25.6C44.8 28.807 43.619 31.741 41.67 33.987C40.266 35.604 39.2 37.381 39.2 39.28V40.611C39.691 41.051 40 41.689 40 42.4V45.6C40 46.926 38.926 48 37.6 48H36C36 50.209 34.209 52 32 52C29.791 52 28 50.209 28 48H26.4C25.075 48 24 46.926 24 45.6V42.4C24 41.689 24.309 41.051 24.8 40.611ZM20.8 25.6C20.8 19.415 25.814 14.4 32 14.4C38.186 14.4 43.2 19.415 43.2 25.6C43.2 28.408 42.168 30.972 40.462 32.938C38.987 34.637 37.6 36.788 37.6 39.28V40H35.2V32.145L37.062 27.179C37.821 27.054 38.4 26.394 38.4 25.6C38.4 24.716 37.684 24 36.8 24C36.208 24 35.691 24.322 35.414 24.8H28.586C28.309 24.322 27.792 24 27.2 24C26.316 24 25.6 24.716 25.6 25.6C25.6 26.394 26.179 27.054 26.938 27.179L28.8 32.145V40H26.4V39.28C26.4 36.788 25.013 34.637 23.538 32.938C21.832 30.972 20.8 28.408 20.8 25.6ZM26.4 41.6C25.958 41.6 25.6 41.958 25.6 42.4V43.2H38.4V42.4C38.4 41.958 38.042 41.6 37.6 41.6H26.4ZM30.4 40H33.6V31.855L35.564 26.617C35.509 26.549 35.458 26.477 35.414 26.4H28.586C28.542 26.477 28.491 26.549 28.436 26.617L30.4 31.855V40ZM29.6 48C29.6 49.326 30.675 50.4 32 50.4C33.326 50.4 34.4 49.326 34.4 48H29.6ZM25.6 45.6V44.8H38.4V45.6C38.4 46.042 38.042 46.4 37.6 46.4H26.4C25.958 46.4 25.6 46.042 25.6 45.6Z']}, // Rivet 3 Stickers lightbulb, Color=Crimson, Container=True (from the 96px Figma export, scaled to 64)
     'campus-center': {fill: ['M44 47.2H35.2V34.4H44V47.2Z', 'M49.218 30.4L48.258 32.8H29.342L28.382 30.4H49.218Z', 'M33.6 34.4V47.2H28.8V38.4H20V32.8H27.506L28.07 33.928L28.258 34.4H33.6Z', 'M45.6 34.4V47.2H48V34.4H45.6Z', 'M34.4 28.8H37.6V12H34.4V28.8Z', 'M39.2 28.8H44V20H39.2V28.8Z', 'M27.2 47.2H15.2V40H27.2V47.2Z'],
       art: ['M39.2 10.4H32.8V28.8H26.018L26.978 31.2H18.4V38.4H13.6V48.8H49.6V33.754L51.582 28.8H45.6V18.4H39.2V10.4ZM35.2 47.2H44V34.4H35.2V47.2ZM48.258 32.8L49.218 30.4H28.382L29.342 32.8H48.258ZM33.6 47.2V34.4H28.258L28.07 33.928L27.506 32.8H20V38.4H28.8V47.2H33.6ZM45.6 47.2V34.4H48V47.2H45.6ZM37.6 28.8H34.4V12H37.6V28.8ZM44 28.8H39.2V20H44V28.8ZM15.2 47.2H27.2V40H15.2V47.2Z']},
     cap: {fill: ['M44.279 29.638L48.11 27.2L32 16.948L15.89 27.2L32 37.452L42.912 30.508C42.321 29.038 40.882 28 39.2 28H32V26.4H39.2C41.449 26.4 43.388 27.726 44.279 29.638Z', 'M43.2 38.747V32.221L32 39.348L20.8 32.221V38.747L32 45.467L43.2 38.747Z'],
@@ -5235,8 +5239,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       maxWidth: 1600, // Figma rvt-stat, Breakpoint=Desktop, Type=Default frame width
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
-        {id: 'default', label: 'Default', maxWidth: 1600}, // Figma Breakpoint=Desktop, Type=Default: 1600px
-        {id: 'grid', label: 'Grid', maxWidth: 940} // Figma Breakpoint=Desktop, Type=Grid: 940px
+        {id: 'default', label: 'Full width', maxWidth: 1600}, // Figma Breakpoint=Desktop, Type=Full width: 1600px (pages with no side nav)
+        {id: 'grid', label: 'Side nav', maxWidth: 940} // Figma Breakpoint=Desktop, Type=Side nav: 940px (pages with a side nav)
       ],
       html: type => statGroupEl(type === 'grid' ? 'grid' : 'default', STAT_DEMO, '*Statistics are current as of 2024')
     },
@@ -5342,7 +5346,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         ${it.desc ? `<p class="rvt-list-hub__desc">${esc(it.desc)}</p>` : ''}
       </li>`).join('')}</ul>
     </nav>`;
-  const lpStats = (stats, note) => statGroupEl('grid', stats, note); // the Details Page layout uses Type=Grid with stickers, like its Figma instance
+  /* Stat group rule (2026-12-02): a page with no side nav (single column) uses Type=Full width (four across, the 'default' build); a page with a side nav uses Type=Side nav (two by two, the 'grid' build). Every layout follows this. */
+  const lpStats = (stats, note) => statGroupEl(new URLSearchParams(location.search).get('sidenav') === '0' ? 'default' : 'grid', stats, note);
   const lpQuote = (text, name, title) => `<figure class="rvt-quote" style="margin:0"><div class="wrap rvt-quote__inner">
       ${QUOTE_ICON}
       <blockquote class="rvt-quote__text">${esc(text)}</blockquote>
@@ -5535,7 +5540,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         () => imageHubEl('landscape', 'start'));
       return `<main class="lp">
       <div class="wrap">${lpHero(q.get('hero') || 'statement-single')}</div>
-      ${lpSection(statGroupEl('default', [
+      ${lpSection(lpStats([
         {sticker: 'cap', number: '200+', label: 'Majors to choose from'},
         {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
         {sticker: 'globe', number: '160+', label: 'Countries our students come from'},
@@ -5544,10 +5549,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
         body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
       <div class="lp-band lp-band--crimson" data-band>
-        <section class="wrap lp-te">${lpTextEssay({sticker: 'campus-center', eyebrow: 'Why IU', title: 'A big university that feels like home',
-          body: ['IU Bloomington has the resources of a major research university and the feel of a college town. You can walk from class to a concert to your favorite coffee shop in minutes.',
-            'Advisors, mentors and new friends help you find your way from your first day, so you never feel lost in the crowd.'],
-          actions: ['Visit campus', 'Take a virtual tour']})}</section>
+        <section class="wrap lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
+          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from people who have lived inside their fields — scientists who have reshaped disciplines, policymakers who have navigated real crises, artists who have performed on world stages — and who carry the hard-won wisdom of what it felt like when the stakes were real.',
+            'No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here — in seminar rooms, research labs, and a town built entirely around curiosity, where Nobel laureates and first-year students share the same coffee shops and the same questions.',
+            'The world doesn’t need more information. It needs people who know what to do with it. That’s what IU Bloomington has always built — and in a world reshaped by AI, it matters more than ever.'],
+          actions: ['Go beyond the classroom']})}</section>
         <section class="wrap lp-ih">${imageHub}</section>
       </div>
       <section class="wrap lp-sec lp-sec--head">${applyHub}</section>

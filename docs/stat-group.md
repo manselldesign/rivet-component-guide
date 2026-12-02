@@ -19,22 +19,20 @@ A row or grid of big numbers that each sum up one fact, like enrollment or job p
 - Don't use it for numbers that need a lot of explaining. Write them into the page copy instead
 
 ## Types
-- **Default:** Four stats side by side. Use it for a quick overview across a wide page
-- **Grid:** Four stats in two rows of two. Use it in the main column of a details page, or when the stats need longer descriptions
+The page decides the type. Match it to the page's layout:
 
-On phones, both types stack the stats in one column. When a Default group has less room than it needs (under 960px wide), it shows two by two like Grid so the numbers never squeeze.
+- **Full width:** Four stats side by side. Use it on single-column pages with no side menu
+- **Side nav:** Four stats in two rows of two. Use it on pages with a side menu, where the main column is narrower
 
-## Default or Grid?
-**Ask: how much room does each stat need to explain itself?**
+On phones, both types stack the stats in one column. When a Full width group has less room than it needs (under 960px wide), it shows two by two so the numbers never squeeze.
 
-| Behind the stats | Examples | Use |
+## Which type?
+**Ask: does the page have a side menu?**
+
+| The page | Examples | Use |
 | --- | --- | --- |
-| A wide page with short, punchy figures | "750+ student organizations" on an About IU page | Default |
-| A campus overview that readers scan in one line | Enrollment, campuses, countries represented | Default |
-| A landing page banner of headline facts | "94% of graduates working or in grad school" on an admissions page | Default |
-| The main column beside a side menu | Career outcomes on a Career prep details page | Grid |
-| Descriptions that run two lines or more | "Of first-year students receive financial aid" | Grid |
-| Stats that pair up naturally | Internships and employers, scholarships and grants | Grid |
+| Single column, no side menu | A homepage, an About IU page, a landing page | Full width |
+| A side menu beside the main column | A Career prep details page, a program page inside a section | Side nav |
 
 ## Optional parts
 - **Sticker:** Add a small illustration above each number only when it helps readers tell the stats apart. Pick one that matches the stat, like a graduation cap for degrees
@@ -57,7 +55,7 @@ Shared rules: The group has a `background/default` fill. Its content sits flush 
 | --- | --- | --- |
 | Group | `background/default`, no side padding; content flush left with the page content | Same |
 | Horizontal lines | 1px `border/default` at the top, between rows, above the note and at the bottom; they run past the group to the side menu's border on the left (or the page edge without one) and to the page edge on the right | Same, edge to edge |
-| Columns | Default: four across (two by two when the group is under 960px wide). Grid: two across | One column |
+| Columns | Full width: four across (two by two when the group is under 960px wide). Side nav: two across | One column |
 | Dividers between stats | 1px `border/default` between columns; no outer left or right border | None; stacked stats are separated by the horizontal lines |
 | Stat padding | `spacing/64` top and bottom (64px); `spacing/32` (32px) after a divider and on the right; none before the first stat in a row | `spacing/64` top and bottom (48px), no side padding |
 | Sticker (optional) | 64 x 64px, `color/brand/light` circle, `color/base/ultra-light` fill, `color/brand/main` art; the same in every theme. Decorative, hidden from screen readers | Same |
