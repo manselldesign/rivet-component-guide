@@ -2438,7 +2438,38 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Text, card, table and list sections are capped at 920px; images and stats use the full content width; the quote runs edge to edge. */
 body.is-frame .site-header{position:sticky;top:0}
 /* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
-@media (max-width:1023px){body.is-frame{--header-h:80px}body.is-frame .site-nav{display:none}}
+/* Layout example header tools (2026-12-01), matching the v1.4 Bloomington prototype: Visit and Apply CTAs and a Search button.
+   CTAs: Normal CTA button, Medium (component/button/height-md, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
+   hover text/brand-strong and border/accent-strong. spacing/16 between the CTAs and spacing/16 before Search. Search: 32px icon-only button, 16px magnifying glass,
+   same outline as the Menu button. Desktop: all in the lockup row, right aligned. Under 1024px: Search (and Menu with a side menu) sit in the lockup row,
+   and the CTAs move to their own row, right aligned, spacing/16 below the lockup and spacing/8 apart. */
+.site-header__tools{display:none}
+body.is-frame .site-header__tools{display:contents}
+.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-16)}
+.site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
+  box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow .15s ease-out,color .15s ease-out}
+.site-header__cta svg{display:block;flex:none;width:12px;height:12px;fill:var(--rvt-icon-accent);transition:fill .15s ease-out}
+.site-header__cta:hover{box-shadow:inset 0 0 0 1px var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.site-header__cta:hover svg{fill:var(--rvt-icon-accent-strong)}
+.site-header__search{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:32px;height:32px;padding:0;margin:0;cursor:pointer;
+  border:1px solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-component-button-form-text);
+  -webkit-appearance:none;appearance:none;transition:border-color .15s ease-out,color .15s ease-out}
+.site-header__search:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
+.site-header__search svg{width:16px;height:16px;fill:currentColor;display:block}
+@media (prefers-reduced-motion:reduce){.site-header__cta,.site-header__cta svg,.site-header__search{transition:none}}
+@media (min-width:1024px){
+  body.is-frame .site-header__ctas{margin-left:auto}
+  body.is-frame .site-header__search{margin-left:var(--rvt-spacing-16)}
+}
+@media (max-width:1023px){
+  body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:var(--rvt-spacing-16)}
+  body.is-frame .site-header__bar>.rvt-lockup{grid-column:1;grid-row:1}
+  body.is-frame .site-header__search{grid-column:2;grid-row:1}
+  body.is-frame .site-header__menu,body.is-frame:not(.has-rail) .site-header__menu[hidden]{display:flex;grid-column:3;grid-row:1} /* Menu always shows on Mobile, as in the prototype (it opens nothing in the example without a side menu) */
+  body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
+}
+@media (max-width:1023px){body.is-frame{--header-h:128px}body.is-frame .site-nav{display:none}}
 /* ---------- Components used in layout examples (built from each component's Developer spec checklist) ----------
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
    Landscape: a 2:1 main image across both columns, two square images under it (above it for Position End). */
@@ -2482,12 +2513,12 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
 .rvt-text-block>p+p{margin-top:var(--rvt-spacing-24)}
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-32)}
-/* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up) spacing/40 apart, stacked below that spacing/16 apart.
+/* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.
    Cards in a row share the tallest card's height. Use no more than 6 cards on a Details page (two rows); more than that belongs in a card grid layout. */
 .rvt-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
 .rvt-card-grid>li{display:flex;margin:0;padding:0}
 .rvt-card-grid>li>.rvt-card{flex:1 1 auto;min-width:0}
-@media (min-width:1024px){.rvt-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-40)}}
+@media (min-width:1024px){.rvt-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
 /* rvt-list (Figma rvt-list). Every list is a column with spacing/8 between items. Size sets the type and the marker:
    Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/64.
@@ -5796,6 +5827,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     document.querySelector('.site-nav').innerHTML = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map((t, i) =>
       `<a class="site-nav__link" href="#"${i === 1 ? ' aria-current="page"' : ''}>${t}</a>`).join('');
     document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
+    /* Header tools, as in the v1.4 Bloomington prototype: Visit and Apply CTAs, then Search (before the side menu's Menu button). */
+    document.getElementById('rail-toggle').insertAdjacentHTML('beforebegin', `<div class="site-header__tools">
+      <div class="site-header__ctas">${['Visit', 'Apply'].map(t => `<a class="site-header__cta" href="#">${t}${icon12('arrowRight')}</a>`).join('')}</div>
+      <button type="button" class="site-header__search"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg><span class="sr-only">Search</span></button>
+    </div>`);
     if (frameQuery.get('sidenav') !== '0') {
       list = ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries'].map((name, i) => ({slug: 'page-' + i, name}));
       buildRail();
