@@ -66,5 +66,5 @@ Shared rules: the section uses a `background/default` fill. On Mobile, everythin
 | Featured card grid | Three `rvt-card-feature` (Vertical, Image), no badge, equal width | Stacked, full width |
 | Default card grid | One `rvt-card-event` (Horizontal, Date, Outlined, time and place only, no badge or tags) across the full width, then three `rvt-card-news` (Vertical, Image, Outlined, date only, no badge or tags) | Stacked, full width |
 | Gap, event card to news cards | `spacing/40` (40px) | `spacing/24` (24px) |
-| Gap between cards, default grid | `spacing/40` (40px) | `spacing/24` (24px) |
-| Gap between cards, featured grid | `spacing/40` (40px) | `spacing/16` (16px) |
+| Gap between cards, default grid | `spacing/24` (24px) | `spacing/24` (24px) |
+| Gap between cards, featured grid | `spacing/24` (24px) | `spacing/16` (16px) |
