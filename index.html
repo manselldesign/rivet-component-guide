@@ -2523,7 +2523,9 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__menu,body.is-frame:not(.has-rail) .site-header__menu[hidden]{display:flex;grid-column:3;grid-row:1} /* Menu always shows on Mobile, as in the prototype (it opens nothing in the example without a side menu) */
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
-@media (max-width:1023px){body.is-frame{--header-h:122px}body.is-frame .site-nav{display:none}}
+@media (max-width:1023px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}
+  body.is-frame .site-header__cta{height:var(--rvt-component-button-height-sm)} /* Mobile: Visit and Apply 4px less padding top and bottom = button-height-sm (24px); header 8px shorter (2026-12-03) */
+}
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
    Panel: the header's theme (background/default, text/strong), covers the window, opens at once (no slide), page scroll locked.
