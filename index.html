@@ -3018,14 +3018,15 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-32);text-align:center}
 .rvt-section-intro--centered .rvt-section-intro__text{max-width:none;width:100%}
 .rvt-section-intro--centered .rvt-section-intro__title{max-width:920px;margin-inline:auto}
-/* Image layout: an rvt-image-hub (Landscape, Start, no intro or caption) spacing/40 below the intro (spacing/32 = 24px on Mobile).
+/* Intro to component: spacing/32 (2026-12-03; was spacing/40). Image layout: an rvt-image-hub (Landscape, Start, no intro or caption) spacing/32 below the intro (spacing/32 = 24px on Mobile).
    Default card grid: one horizontal rvt-card-event (Date) across the full width, then three rvt-card-news, spacing/40 apart (24px on Mobile). */
-.rvt-section-intro__media{margin-top:var(--rvt-spacing-40)}
-.rvt-section-intro__event{margin-top:var(--rvt-spacing-40)}
+.rvt-section-intro__media{margin-top:var(--rvt-spacing-32)}
+.rvt-section-intro__event{margin-top:var(--rvt-spacing-32)}
 .rvt-section-intro__event>*{width:100%}
 .rvt-section-intro--centered .rvt-section-intro__body{margin-inline:auto}
 .rvt-section-intro{container-type:inline-size}
-.rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-24);margin:var(--rvt-spacing-40) 0 0;padding:0;list-style:none;align-items:stretch}
+.rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-24);margin:var(--rvt-spacing-32) 0 0;padding:0;list-style:none;align-items:stretch}
+.rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-40)}
 .rvt-section-intro__grid>li{display:flex;min-width:0}
 .rvt-section-intro__grid>li>*{flex:1 1 auto;min-width:0}
 /* Tablet and narrow columns (2026-12-02): under 960px of row width the cards go two across (a third card wraps below, flush left, the same width as the first);
@@ -3043,6 +3044,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-section-intro__head,.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-32)}
   .rvt-section-intro--centered .rvt-section-intro__head{align-items:center}
   .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-32)}
+  .rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-32)}
   .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
 }
 /* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
