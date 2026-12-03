@@ -44,6 +44,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | List hub, quick links | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Heading and cards, two side by side (related content) | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Card-contact | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
+| Quote | Size follows the columns: **Impact** on one-column pages (no side navigation), **Compact** beside the side navigation. Background runs edge to edge; content is flush left with the other sections | Impact (mobile is always one column) |
 | Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 ## Layout tips

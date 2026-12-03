@@ -23,6 +23,7 @@ A quote pulls out a short statement from a real person, with their name and titl
 ### Size
 - **Impact:** Large type with lots of space around it. Use it as a standalone moment between sections
 - **Compact:** Smaller type and tighter spacing. Use it inside a story or next to other content
+- **On a page layout:** one-column pages (no side navigation, and every page on mobile) use Impact; pages with side navigation use Compact on desktop
 
 ### Layout
 - **Default:** Shows a quotation mark icon above the quote. Use it when you don't have a good photo of the person

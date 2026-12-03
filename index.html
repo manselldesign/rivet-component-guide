@@ -3145,6 +3145,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp-band--footer{margin-top:60px}
   .lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
 }
+
+/* Quote in a layout beside the side menu: Compact from 1024px up (two columns); below that the page is one column, so it uses Impact. */
+@media (max-width:1023px){
+  .rvt-quote--lp-rail .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--lp-rail .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
+  .rvt-quote--lp-rail .rvt-quote__text{max-width:1160px;font:var(--rvt-font-editorial-xl-strong);margin-bottom:var(--rvt-spacing-32)}
+}
 </style>
 </head>
 <body>
@@ -5421,7 +5427,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     </nav>`;
   /* Stat group rule (2026-12-02): a page with no side nav (single column) uses Type=Full width (four across, the 'default' build); a page with a side nav uses Type=Side nav (two by two, the 'grid' build). Every layout follows this. */
   const lpStats = (stats, note) => statGroupEl(new URLSearchParams(location.search).get('sidenav') === '0' ? 'default' : 'grid', stats, note);
-  const lpQuote = (text, name, title) => `<figure class="rvt-quote" style="margin:0"><div class="wrap rvt-quote__inner">
+  /* Quote size rule (2026-12-03): one column (no side navigation, and every page on mobile) uses Impact; beside the side menu, Compact. */
+  const lpQuoteSize = () => new URLSearchParams(location.search).get('sidenav') === '0' ? ' rvt-quote--impact' : ' rvt-quote--lp-rail';
+  const lpQuote = (text, name, title) => `<figure class="rvt-quote${lpQuoteSize()}" style="margin:0"><div class="wrap rvt-quote__inner">
       ${QUOTE_ICON}
       <blockquote class="rvt-quote__text">${esc(text)}</blockquote>
       <figcaption class="rvt-quote__by"><span class="rvt-quote__name">${esc(name)}</span><span class="rvt-quote__title">${esc(title)}</span></figcaption>
