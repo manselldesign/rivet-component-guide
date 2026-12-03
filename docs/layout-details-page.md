@@ -78,8 +78,8 @@ Check these before the page goes live. Each one names who owns it.
 | Header | Full width, stays at the top | Same | Same |
 | Side navigation | 280px wide, pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
-| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), 1088px of content. On screens wider than 1440px the column centers in the space to the right of the menu; the header spans the window and the footer spans the space beside the menu | 1440px page box (1392px of content), centered in the window on screens wider than 1440px. The header and footer span the full window (content at the `spacing/24` gutter), so they grow past the page box; color bands also run the full window width | Full width |
-| Gutter | `spacing/48` left (48px, from the side menu), `spacing/24` right (24px) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
+| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), 1080px of content. On screens wider than 1440px the column centers in the space to the right of the menu; the header spans the window and the footer spans the space beside the menu | 1440px page box (1392px of content), centered in the window on screens wider than 1440px. The header and footer span the full window (content at the `spacing/24` gutter), so they grow past the page box; color bands also run the full window width | Full width |
+| Gutter | `spacing/40` left and right (40px; left is measured from the side menu's border) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
 
 ### Sections
 
