@@ -77,7 +77,7 @@ Check these before the page goes live. Each one names who owns it.
 | Header | Full width, stays at the top | Same | Same |
 | Side navigation | 280px wide, pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
-| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), flush left (1088px of content) | 1440px page box (1392px of content), centered in the window on screens wider than 1440px. The header and footer span the full window (content at the `spacing/24` gutter), so they grow past the page box; color bands also run the full window width | Full width |
+| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), 1088px of content. On screens wider than 1440px the column centers in the space to the right of the menu; the header spans the window and the footer spans the space beside the menu | 1440px page box (1392px of content), centered in the window on screens wider than 1440px. The header and footer span the full window (content at the `spacing/24` gutter), so they grow past the page box; color bands also run the full window width | Full width |
 | Gutter | `spacing/48` left (48px, from the side menu), `spacing/24` right (24px) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
 
 ### Sections
@@ -95,7 +95,7 @@ Check these before the page goes live. Each one names who owns it.
 | Card grids | A row of three or more cards (like a section intro card grid) uses the full content width; every card in the row is as tall as the tallest one | Stacked, full content width |
 | Content width | Stat groups use the full content width. Image hubs use the full content width too. Everything ends at the same right edge as the header buttons (24px from the edge) | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
-| Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: in the main content column, flush left with the other sections. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
+| Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: spans the whole space to the right of the menu (from the menu border to the window edge), content at the page gutter. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
 | Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |
 | Side by side | Two cards in a row, `spacing/40` apart (40px) | Stacked, `spacing/24` apart (24px) |
 | Cards in a text block | Compact, Raised cards (Plain or Sticker, the eyebrow is optional), three across, `spacing/16` apart (16px), each row as tall as its tallest card. `spacing/32` above (32px). No more than 6 cards on the page | Stacked, `spacing/16` apart (16px). `spacing/32` above (24px) |

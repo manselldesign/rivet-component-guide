@@ -87,7 +87,7 @@ Check these before the page goes live. Each one names who owns it.
 | Header | Full width, stays at the top | Same | Same |
 | Side navigation | Pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge. No item is current: the menu title is this page | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
-| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), flush left (1088px of content) | 1440px page box (1392px of content), centered in the window on screens wider than 1440px. The header and footer span the full window (content at the `spacing/24` gutter), so they grow past the page box; color bands also run the full window width | Full width |
+| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), 1088px of content. On screens wider than 1440px the column centers in the space to the right of the menu; the header spans the window and the footer spans the space beside the menu | 1440px page box (1392px of content), centered in the window on screens wider than 1440px. The header and footer span the full window (content at the `spacing/24` gutter), so they grow past the page box; color bands also run the full window width | Full width |
 | Gutter | `spacing/48` left (48px, from the side menu), `spacing/24` right (24px) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
 
 ### Sections
@@ -112,5 +112,5 @@ Check these before the page goes live. Each one names who owns it.
 | Quote | Background runs edge to edge; content is flush left with the other sections. Crimson on a Light page; follows the page on Dark and Crimson | Same |
 | Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, eyebrow "Quick links", links only. Always the last section before the footer | Stacked |
-| Footer | Light footer: it follows the page theme. With side navigation: in the main content column, flush left with the other sections. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
+| Footer | Light footer: it follows the page theme. With side navigation: spans the whole space to the right of the menu (from the menu border to the window edge), content at the page gutter. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
 | Reading width | Long body text (section intro bodies, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |

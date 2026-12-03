@@ -113,6 +113,14 @@ svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
 body.is-frame:not(.has-rail) .wrap{margin-inline:auto}
 /* The header and footer still span the whole window (content edges at the spacing/24 gutter), so they grow past the centered page box. */
 body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
+/* With side navigation (2026-12-03): the menu stays at the left edge and the 1160px content column centers in the space to its right
+   as the window grows past 1440px. The footer spans that whole space, like the header spans the window. The hero's bottom rule still
+   runs left to meet the menu's border (anything past the border is clipped by #app). */
+@media (min-width:1024px){
+  body.is-frame.has-rail #app .lp .wrap{margin-inline:auto}
+  body.is-frame.has-rail #app .lp-band--footer>.wrap{max-width:none}
+  body.is-frame.has-rail .rvt-hero-callout__inner::after,body.is-frame.has-rail .rvt-hero-profile--default .rvt-hero-profile__inner::after{left:-100vw}
+}
 /* Hero photos run edge to edge on phones: they pull out past the page gutters. 0 above 767px, so a narrow hero beside a side rail on a big screen never bleeds into the rail. */
 :root{--hero-bleed-l:0px;--hero-bleed-r:0px}
 @media (max-width:767px){:root{--hero-bleed-l:var(--gutter-l);--hero-bleed-r:var(--gutter-r)}}
