@@ -89,8 +89,8 @@ h1,h2,h3,h4,h5,h6,td,th,dt,dd,caption,label,.hub-link{text-wrap:balance}
 p,li,figcaption,blockquote,address{text-wrap:pretty}
 a{color:var(--text-accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-/* Underlines, everywhere (site chrome and every example): match the IU Bloomington prototypes (v1.3).
-   Every underline is 1px, at the font's own underline position, with no offset, at rest, on hover and on focus. */
+/* Underlines, everywhere (site chrome and every example), decided 2026-12-02: every text underline is 2px, at the font's own
+   underline position, with no offset, at rest, on hover and on focus. Exception: image hub intro links (1px at rest, 3px on hover). */
 html body *{text-decoration-thickness:2px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
 :focus-visible{outline:2px solid var(--input-focus);outline-offset:2px}
 svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
@@ -731,8 +731,8 @@ body.is-frame .site-header__badge{display:none}
 .rvt-accordion__body>*+*{margin-top:var(--rvt-spacing-16)}
 .rvt-accordion__body a{color:var(--rvt-text-link);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .15s ease-out}
 .rvt-accordion__body a:hover{text-decoration-thickness:2px}
-/* Underlines, everywhere (site chrome and every example): match the IU Bloomington prototypes (v1.3).
-   Every underline is 1px, at the font's own underline position, with no offset, at rest, on hover and on focus. */
+/* Underlines, everywhere (site chrome and every example), decided 2026-12-02: every text underline is 2px, at the font's own
+   underline position, with no offset, at rest, on hover and on focus. Exception: image hub intro links (1px at rest, 3px on hover). */
 html body *{text-decoration-thickness:2px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
 
 /* ---------- rvt-disclosure (Disclosure page, Developer spec checklist) ----------

@@ -11,10 +11,10 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 
 ## Line height
 - Every line height sits on a **4px grid**, so text lines up with the spacing tokens
-- **One line height per size.** 12px text is always 16, 14px is 20, 16px is 24, 18px is 28, whatever the style group. Tags, actions, body and small headings at the same size all line up
-- **Body text** gets room to breathe: about 1.4–1.55× its size (18/28, 16/24, 14/20)
-- **Headings** are tighter: about 1.2–1.25× (29/36, 20/24)
-- **Display text** is tightest: about 1.05–1.1× (54/56, 48/52), so big lines read as one block
+- **Body, action, tag and link text share one line height per size:** 12px is 16, 14px is 20, 16px is 24, 18px is 28. Headings at the same size are tighter (16/20, 20/24, 23/28), and single-line component text can match its size
+- **Body text** gets room to breathe: about 1.35–1.55× its size (18/28, 16/24, 14/20, 29/40)
+- **Headings** are tighter: about 1.1–1.25× (36/40, 29/36, 20/24)
+- **Large display text** (36–54px) is tightest: about 1.05–1.1× (54/56, 48/52, 36/40), so big lines read as one block. Smaller display sizes (23–29px) use heading line heights
 - **Single-line component text** (avatar initials, lockups, required marker) mostly uses a line height equal to its size, so it centers exactly in its container
 
 ## Mobile sizes
@@ -24,8 +24,8 @@ Sizes 16px and under never change. Larger text shrinks so it fits a narrow scree
 | --- | --- | --- |
 | Body | Drops one step | 18 → 16, 20 → 18, 29 → 26 |
 | Heading | Settles at 20–23px | 36 → 23, 26 → 23, 23 → 20 |
-| Display and editorial | Shrinks the most; nothing is larger than 36px | 54 → 36, 48 → 29, 36 → 23 |
-| Action, tag, small text | Stays the same | 16 → 16, 14 → 14 |
+| Display and editorial | Shrinks the most; nothing is larger than 36px. `display/sm` and `editorial/md` (29px) stay 29 | 54 → 36, 48 → 29, 36 → 23, 26 → 20, 23 → 20 |
+| Action, tag, small text | Stays the same, except `action/xl/strong` (20 → 18). `action/xl/strong-fixed` stays 20 | 16 → 16, 14 → 14 |
 
 ## Fonts
 | Font | Used for | Why |
@@ -50,7 +50,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 | Component: avatar | 600 | 100% | none | none | as written |
 | Component: number | 825 strong, 350 regular | 150% | none | none | as written |
 
-**Underlines, everywhere:** every underline (links at rest, hover, focus, selected and current-page states) is 1px, at the font's own underline position, with no offset: `text-decoration-thickness: 1px; text-underline-position: from-font; text-underline-offset: 0`. This matches the IU Bloomington prototypes.
+**Underlines, everywhere:** every text underline (links at rest, hover, focus, selected and current-page states) is 2px, at the font's own underline position, with no offset: `text-decoration-thickness: 2px; text-underline-position: from-font; text-underline-offset: 0`. One exception: the image hub intro links stay 1px at rest and thicken to 3px on hover.
 
 - **Weights** are exact numbers: 350 regular, 600 strong, 700 bold (headings and display), 825 extra-heavy (caps accents and big numbers)
 - **Width 110%** on headings, body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph. Display stays at 100% so the biggest text holds together
@@ -68,8 +68,32 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Action | 14–20 | For buttons and controls. Semibold signals "you can click this." `strong-fixed` has tighter leading for compact controls |
 | Tag | 12–16 | Mono with added letter spacing (1px, 2px for caps) for badges, labels and metadata. Same line heights as body text at each size (12/16, 14/20, 16/24) |
 | Editorial | 23–54 | Serif voice for storytelling: quotes, pull quotes and feature intros |
-| Link | 14–18 | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph |
+| Link | 14–18, plus `serif-xl` (54) | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph. `link/serif-xl/strong` matches `editorial/xl/strong` for links inside large editorial intros |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
+
+## Spacing
+Every gap, padding and margin uses a `spacing/*` token (`--rvt-spacing-*`). Small steps are fixed; from 28 up they shrink on Mobile (under 768px) on their own, so don't add your own mobile overrides.
+
+| Token | Desktop | Mobile |
+| --- | --- | --- |
+| `spacing/0`, `/4`, `/8`, `/12`, `/16`, `/20`, `/24` | 0, 4, 8, 12, 16, 20, 24 | Same |
+| `spacing/28` | 28 | 24 |
+| `spacing/32` | 32 | 24 |
+| `spacing/36` | 36 | 28 |
+| `spacing/40` | 40 | 32 |
+| `spacing/48` | 48 | 36 |
+| `spacing/56` | 56 | 44 |
+| `spacing/64` | 64 | 48 |
+| `spacing/80` | 80 | 60 |
+| `spacing/96` | 96 | 72 |
+| `spacing/128` | 128 | 96 |
+| `spacing/160` | 160 | 120 |
+| `spacing/192` | 192 | 144 |
+
+- **Page gutters** use `spacing/16` (Mobile) and `spacing/24` (768px and up). Both are fixed, so gutters never shrink by surprise.
+- **Space goes on top:** each item adds space above itself (`margin-top` / `padding-top`), never below, so any component paired with text stays consistent.
+- **Paragraph spacing** (`--rvt-type-paragraph-spacing-step-01` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs in a text style.
+- **Radius:** `border-radius/sm` 2, `/md` 4, `/lg` 8, `/full` (pills, circles).
 
 ## Page containers
 

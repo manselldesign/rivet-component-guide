@@ -146,6 +146,13 @@
 	/* Reading width: max width for long body text so lines stay comfortable to read. Body/base and body/sm use the default; body/xs uses -sm. */
 	--rvt-layout-reading-width: 800px;
 	--rvt-layout-reading-width-sm: 640px;
+	/* Paragraph spacing: space between paragraphs, bound to each text style in Figma. Steps 03 and 04 drop on Mobile. */
+	--rvt-type-paragraph-spacing-step-01: 16px;
+	--rvt-type-paragraph-spacing-step-02: 24px;
+	--rvt-type-paragraph-spacing-step-03: 32px;
+	--rvt-type-paragraph-spacing-step-04: 40px;
+	--rvt-type-paragraph-spacing-step-05: 48px;
+	--rvt-type-paragraph-spacing-step-06: 64px;
 	--rvt-component-button-height-sm: 24px;
 	--rvt-component-button-height-md: 32px;
 	--rvt-component-button-height-lg: 40px;
@@ -223,6 +230,8 @@
 		--rvt-type-line-height-64-72: 64px;
 		--rvt-type-line-height-72-80: 72px;
 		--rvt-font-width-expanded: 125%;
+		--rvt-type-paragraph-spacing-step-03: 24px;
+		--rvt-type-paragraph-spacing-step-04: 32px;
 	}
 }
 
