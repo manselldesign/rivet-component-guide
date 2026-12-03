@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rivet 3 Component Guide</title>
+<title>Rivet 3 Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
@@ -3081,7 +3081,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   <div class="site-header__bar">
     <a class="rvt-lockup" href="#">
       <svg class="rvt-lockup__mark" viewBox="0 0 41 48" width="41" height="48" aria-hidden="true" focusable="false"><path class="rvt-lockup__tab" d="M41 0H0V48H41V0Z"/><path class="rvt-lockup__trident" d="M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z"/></svg>
-      <span class="rvt-lockup__title">Component Guide</span>
+      <span class="rvt-lockup__title">Rivet 3 Guide</span>
     </a>
     <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
@@ -5825,7 +5825,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
   /* ---------- Layouts index: the same page as the component index, listing the page layouts ---------- */
   function renderLayoutsIndex() {
-    document.title = 'Layouts · Rivet 3 Component Guide';
+    document.title = 'Layouts · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Layouts', intro: 'How Rivet 3 components come together into full pages.'}) + `
       <main class="wrap index">
         ${reviewNote('layouts')}
@@ -5858,8 +5858,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
   /* ---------- Index ---------- */
   function renderIndex() {
-    document.title = 'Rivet 3 Component Guide';
-    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Component Guide', intro: 'Design notes and build specs for each Rivet 3 component.', actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a><a class="btn" href="downloads/rivet-icons-12x12.zip" download="rivet-icons-12x12.zip">Download 12x12 icons${icon('download')}</a>`,
+    document.title = 'Rivet 3 Guide';
+    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Rivet 3 Guide', intro: 'Design notes and build specs for each Rivet 3 component.', actions: `<span class="rvt-badge">${icon12('bell')}<span>v3.0</span></span>`,
       below: `<a class="hero-compact" href="#text-styles">
         <span class="hero-compact-head"><span class="hero-compact-title">Text styles and tokens</span><span class="hero-compact-arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z"/></svg></span></span>
         <p class="hero-compact-desc">How Rivet sets type, and how to read any token name.</p>
@@ -6021,7 +6021,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
   /* ---------- Detail ---------- */
   async function renderDoc(c) {
-    document.title = c.name + ' · Rivet 3 Component Guide';
+    document.title = c.name + ' · Rivet 3 Guide';
     const actions = (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : '') + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
     const sect = sectionOf(c);
     app.innerHTML = hero({tag: `<a href="${sect.href}">${sect.label}</a>`, title: c.name, intro: c.summary, actions}) + `
@@ -6084,7 +6084,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   /* ---------- Token changes (JSON viewer) ---------- */
   let tokenJson = null;
   async function renderTokens() {
-    document.title = 'Token guide · Rivet 3 Component Guide';
+    document.title = 'Token guide · Rivet 3 Guide';
     app.innerHTML = hero({tag: '<a href="#">Components</a>', title: 'Figma to code token guide', intro: 'Figma is the source of truth. Every token has one name, used the same way in Figma and in code: --rvt- plus the Figma name. Start with toDo.',
       actions: `<button class="btn" type="button" id="copy-json">Copy JSON</button><button class="btn" type="button" id="copy-css">Copy tokens CSS</button><span id="copy-msg" role="status" style="color:#ffffff;font-size:14px"></span>`,
       aside: `<aside class="hero-card" aria-labelledby="naming-title">
@@ -6126,7 +6126,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   /* ---------- Text styles and tokens (guides/text-styles.md) ---------- */
   let typeMd = null;
   async function renderTextStyles(jumpToTokens = false) {
-    document.title = 'Text styles and tokens · Rivet 3 Component Guide';
+    document.title = 'Text styles and tokens · Rivet 3 Guide';
     app.innerHTML = hero({tag: '<a href="#">Components</a>', title: 'Text styles and tokens', intro: 'The type scale, the math behind each size, the reasoning for each group of text styles, and how the tokens are organized.',
       actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a>`}) + `
       <nav class="wrap crumbs" aria-label="Breadcrumb"><ol>
@@ -6406,7 +6406,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     buildDrawer([
       {id: 'components', name: 'Components', href: '#', items: list.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
       {id: 'layouts', name: 'Layouts', href: '#layouts', items: layouts.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))}
-    ], 'Component Guide home');
+    ], 'Rivet 3 Guide home');
     route(); window.addEventListener('hashchange', route);
   })
     .catch(() => { app.innerHTML = '<div class="wrap load">The component list could not be loaded. Try reloading the page.</div>'; });
