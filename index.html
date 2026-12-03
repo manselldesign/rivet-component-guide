@@ -107,6 +107,11 @@ svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
 @media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-48);--gutter-r:var(--rvt-spacing-24)}body.has-rail #app .wrap{margin-left:0}}
 .wrap{max-width:var(--page);margin-inline:0 auto;padding-inline:var(--gutter-l) var(--gutter-r)}
+/* Layouts without side navigation (2026-12-03): on screens wider than the 1440px page box, the page box centers in the window, header included,
+   so the content never sits against the left edge with empty space on the right. Bands keep their full-width color; their content centers inside.
+   With side navigation the page stays flush left beside the menu. Gutters are unchanged. */
+body.is-frame:not(.has-rail) .wrap{margin-inline:auto}
+body.is-frame:not(.has-rail) .site-header__bar,body.is-frame:not(.has-rail) .site-nav{box-sizing:border-box;max-width:var(--page);margin-inline:auto}
 /* Hero photos run edge to edge on phones: they pull out past the page gutters. 0 above 767px, so a narrow hero beside a side rail on a big screen never bleeds into the rail. */
 :root{--hero-bleed-l:0px;--hero-bleed-r:0px}
 @media (max-width:767px){:root{--hero-bleed-l:var(--gutter-l);--hero-bleed-r:var(--gutter-r)}}
