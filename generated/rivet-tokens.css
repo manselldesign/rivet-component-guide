@@ -706,6 +706,7 @@
 :root {
 	--rvt-font-display-xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-sans-display);
 	--rvt-font-display-xl-strong: var(--rvt-font-weight-700) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-sans-display);
+	--rvt-font-display-lg-caps: var(--rvt-font-weight-825) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display);
 	--rvt-font-display-lg-strong: var(--rvt-font-weight-700) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display);
 	--rvt-font-display-md-strong: var(--rvt-font-weight-700) var(--rvt-type-size-26-36)/var(--rvt-type-line-height-28-40) var(--rvt-font-family-sans-display);
 	--rvt-font-display-sm-strong: var(--rvt-font-weight-700) var(--rvt-type-size-29)/var(--rvt-type-line-height-36) var(--rvt-font-family-sans-display);
@@ -787,7 +788,7 @@
 	/* Each --rvt-font-<style> shorthand sets weight, size/line-height and family only. Every Roboto Flex style also sets its width,
 	   and some set extra axes. Declare these AFTER the font shorthand, which resets font-stretch:
 	   display strong        font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-heading)
-	   display/xl/caps       font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase
+	   display xl, lg caps   font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase
 	   heading               font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)
 	   body, action          font-stretch: var(--rvt-font-width-semi-expanded)
 	   link/base, /sm, /xs   font-stretch: var(--rvt-font-width-semi-expanded); text-decoration: underline

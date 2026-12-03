@@ -3,7 +3,7 @@
     "file": "Rivet 3 Components (cleaning)",
     "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
   },
-  "syncedAt": "2026-12-01T00:00Z",
+  "syncedAt": "2026-12-03T00:00Z",
   "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
   "variables": {
     "Foundation": {
@@ -1922,6 +1922,24 @@
         "fontWeight": "font/weight/700"
       },
       "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+    },
+    "display/lg/caps": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Bold",
+      "fontSize": 48,
+      "lineHeight": 52,
+      "letterSpacing": 0,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/29-48",
+        "fontFamily": "font/family/sans-display",
+        "paragraphSpacing": "type/paragraph-spacing/step-03",
+        "lineHeight": "type/line-height/32-52",
+        "fontWeight": "font/weight/825"
+      },
+      "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10"
     },
     "display/lg/strong": {
       "fontFamily": "Roboto Flex",
