@@ -26,7 +26,7 @@ A feature hero is the large banner at the top of a page, with a wide headline an
 - **Without list hub:** The photo runs the full width. Use it when the page has one main path
 
 ### Breakpoint
-- **Desktop:** Headline and intro on the left, buttons on the right, photo below
+- **Desktop:** Headline across the full width, intro below it with the buttons on the right, photo below
 - **Mobile:** Everything stacks: text, buttons, photo, then the list hub
 
 ### Optional parts
@@ -52,11 +52,11 @@ Shared rules: background `background/default`. The left and right outer padding 
 | --- | --- | --- |
 | Outer padding | `spacing/40` bottom (40px) | `spacing/40` top and bottom (32px) |
 | Text row padding | `spacing/128` top (128px), `spacing/80` left and right (80px), `spacing/48` bottom (48px) | `spacing/24` left and right on each block (24px) |
-| Text row layout | Text fills the row; buttons sit on the right, aligned to the bottom of the text, at least `spacing/64` (64px) from it. When the text would get narrower than 560px, the buttons wrap under it, left aligned | Stacked |
+| Text row layout | Two rows. Metadata and headline span the full width (headline up to 950px), so short headlines stay on one line and long ones break evenly. Below them, the body sits on the left and the buttons on the right, aligned to the bottom of the body, at least `spacing/64` (64px) apart. Under 920px of room, the buttons move under the body, left aligned. With no body, the buttons sit under the headline, left aligned, `spacing/24` above (24px) | Stacked |
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
 | Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`. Fluid: 36px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (36 / 36, 45 / 48, 54 / 56px) | `display/xl/caps` (36 / 36px) at 375px |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`; `spacing/24` above (24px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
-| Buttons | Side by side, `spacing/48` above (48px), `spacing/16` gap (16px); `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked, each button hugs its label, left aligned, `spacing/40` above (32px), `spacing/16` gap (16px) |
+| Buttons | Side by side. Beside the body they line up with its bottom edge (no extra space above); under the body (narrow screens), `spacing/48` above (48px); with no body, `spacing/24` below the headline (24px); `spacing/16` gap (16px); `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked, each button hugs its label, left aligned, `spacing/40` above (32px), `spacing/16` gap (16px) |
 | Photo, without list hub | Full width inside `spacing/80` left and right (80px), 2:1 | `spacing/32` above (24px), full width, 3:2 |
 | Photo, with list hub | Right side, `spacing/80` right (80px), 2:1 | Same as without |
 | List hub | Left of the photo, aligned to its bottom; `spacing/40` right (40px). The photo takes 986 of 1440 parts of the width, the list hub the rest. With less than 900px of room it moves under the photo, as on Mobile | Below the photo, `spacing/8` gap plus `spacing/32` top padding (32px total) |
