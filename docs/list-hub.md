@@ -77,7 +77,7 @@ Shared rules: items are separated by a 1px `border/default` line between items; 
 | Intro text | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`) | Same, full width |
 | Gap, intro text to button | `spacing/32` (32px) | `spacing/32` (24px) |
 | Image | 3:2, fills its column | 3:2, full width |
-| Gap, introduction or image to list | `spacing/64` (64px), side by side, two equal columns | `spacing/32` (24px), stacked |
+| Gap, introduction or image to list | `spacing/48` (48px), side by side, two equal columns | `spacing/32` (24px), stacked |
 | List column, space above | `spacing/4` (4px), Image with links and Text with links only | Same |
 | Eyebrow, space below | `spacing/12` (12px); Compact `spacing/8` (8px) | `spacing/8` (8px) |
 | TOC border | 1px `border/default`, all sides, drawn inside | Same |
