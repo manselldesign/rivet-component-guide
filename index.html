@@ -96,15 +96,17 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
 /* Page container (2026-12-02, one gutter): header, content, images and footer all share ONE right edge, the header's Search button.
    Gutter: spacing/16 under 768px, spacing/24 from 768px up, on every page and layout.
-   Without the side menu: one 1440px page box, centered, spacing/24 each side (1392px of content). The header bar and footer sit in the same box,
-   so the edges line up at every screen width.
+   Header and footer (2026-12-03): always span the full window, spacing/24 from each edge (spacing/16 under 768px), on every page.
+   They never move between pages or widths; only the space between their left and right ends grows.
+   Without the side menu: one 1440px page box, flush left with the header lockup (not centered), spacing/24 each side (1392px of content).
+   On screens wider than 1440px the extra space falls on the right, the same as pages with the side menu.
    With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/48 left (from the menu's border)
    and spacing/24 right (1088px of content), flush against the menu.
    Inside the content: full-width items (heroes, images, cards, stats) fill it; text caps at the reading width (800px) or 920px. Nothing runs into the gutter. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
 @media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-48);--gutter-r:var(--rvt-spacing-24)}body.has-rail #app .wrap{margin-left:0}}
-.wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter-l) var(--gutter-r)}
+.wrap{max-width:var(--page);margin-inline:0 auto;padding-inline:var(--gutter-l) var(--gutter-r)}
 /* Hero photos run edge to edge on phones: they pull out past the page gutters. 0 above 767px, so a narrow hero beside a side rail on a big screen never bleeds into the rail. */
 :root{--hero-bleed-l:0px;--hero-bleed-r:0px}
 @media (max-width:767px){:root{--hero-bleed-l:var(--gutter-l);--hero-bleed-r:var(--gutter-r)}}
@@ -123,6 +125,8 @@ svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
 .hero-inner>*{max-width:936px}
 .hero .tag{font-family:var(--font-mono);font-size:14px;line-height:20px;letter-spacing:2px;text-transform:uppercase;margin:0 0 var(--rvt-spacing-8);color:#ffffff}
 .hero .tag a{color:inherit;text-decoration:none}
+/* Hero breadcrumbs (2026-12-03): in the eyebrow's spot, spacing/8 below it, no separate breadcrumbs row under the hero. */
+.hero .hero-crumbs{padding-top:0;margin:0 0 var(--rvt-spacing-8)}
 .hero .tag a:hover{text-decoration:underline}
 /* Tag: tag/md/caps 14/20 at every size. The all-caps tag does not scale down; 14px is its smallest size. */
 /* display/lg/strong: 48/52 desktop, 29/32 mobile. Fluid in between (below): 29px on a 375px screen up to 48px at 1200px,
@@ -236,7 +240,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .hub{list-style:none;margin:0;padding:0}
 .hub-item{position:relative;display:grid;padding:16px;border-top:1px solid var(--table-border);grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
 .hub-item>*{grid-column:1}
-.hub-item:last-child{border-bottom:1px solid var(--table-border)}
+.hub-item:last-child{padding-bottom:0} /* list hub rule (2026-12-03): no rule and no space below the last item */
 /* Grouped items (cards, heroes, section intros) use the rvt-table Striped row fill, background/tint; the fill stays within the list width; every item is inset 16px so all items line up */
 .hub-item.is-grouped{background:var(--row-tint)}
 .hub-tag{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--text-brand);margin:0;padding:0 0 4px 24px;font-variant-numeric:tabular-nums}
@@ -489,10 +493,10 @@ html{scroll-padding-top:var(--header-h)}
 .site-header.rvt-theme-light{color-scheme:light}
 .site-header.rvt-theme-dark,.site-header.rvt-theme-crimson{color-scheme:dark}
 .site-header__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16);
-  max-width:1440px;margin-inline:auto;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
+  max-width:none;margin-inline:0;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
 /* The lockup and header links sit spacing/24 from the left and right edges from 768px up (Desktop and tablet), with or without a side menu,
    so the header never shifts between pages or widths (2026-11-30; tablet added 2026-12-02). spacing/16 on Mobile (under 768px). */
-@media (min-width:768px){.site-header__bar{max-width:1440px;padding-inline:var(--rvt-spacing-24)}body.has-rail .site-header__bar{max-width:none}} /* no side menu: the 1440 page box, so the buttons line up with the content at any width */
+@media (min-width:768px){.site-header__bar{padding-inline:var(--rvt-spacing-24)}} /* full window on every page, so the lockup, links and badge never move */
 /* Desktop with the links row (2026-12-02): spacing/12 between the lockup and the links, and spacing/12 under the links, so the links row has the same space above and below. */
 @media (min-width:1024px){.site-header__bar{padding-bottom:var(--rvt-spacing-12)}}
 .rvt-lockup{display:inline-flex;align-items:center;gap:6px;color:var(--rvt-text-strong);text-decoration:none;min-width:0}
@@ -2443,9 +2447,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    120px in total, with the 1px border/default line drawn inside along the bottom. --header-h is what the side menu sits under. */
 :root{--header-h:112px} /* 20 + 44 lockup + 12 + 24 links + 12 (2026-12-02) */
 .site-header .rvt-lockup__mark{width:auto;height:44px}
-.site-nav{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-24);max-width:1440px;margin-inline:auto;
+.site-nav{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-24);max-width:none;margin-inline:0;
   padding:0 var(--gutter-r) var(--rvt-spacing-12) var(--gutter-l)}
-@media (min-width:1024px){.site-nav{padding-inline:var(--rvt-spacing-24)}body.has-rail .site-nav{max-width:none}}
+@media (min-width:1024px){.site-nav{padding-inline:var(--rvt-spacing-24)}}
 .site-nav__link{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;padding:2px 0}
 /* v1.4 Bloomington A6 (2026-12-02): hover = text/accent + underline. The section you are in has two states:
    on the section's own page (aria-current="page") text/accent + underline + weight 600; deeper inside it (aria-current="true") text/strong weight 600. */
@@ -4566,17 +4570,17 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'},
     {sticker: 'globe', number: '160+', label: 'Countries our students come from'}
   ];
-  /* rvt-list-hub example content: what an admitted IU Bloomington student does next (Default, links), and what you need to apply (Checklist).
+  /* rvt-list-hub example content: IU Bloomington degrees and majors with the degree level as the badge (Default, links), and what you need to apply (Checklist).
      Every item shows every optional part (tag, description, two metadata lines, a badge), the same parts on every item. */
   const LIST_HUB = {
     links: {
-      eyebrow: 'Next steps for admitted students',
+      eyebrow: 'Degrees and majors',
       items: [
-        {tag: 'Enrollment', title: 'Confirm your enrollment', desc: 'Pay your enrollment deposit to save your place in the fall class.', meta: [['Deadline:', 'May 1'], ['Where:', 'One.IU']], badge: 'Required'},
-        {tag: 'Housing', title: 'Apply for campus housing', desc: 'Pick your residence hall and roommate preferences once you’ve confirmed.', meta: [['Opens:', 'February 1'], ['Where:', 'One.IU']], badge: 'Required'},
-        {tag: 'Financial aid', title: 'Review your financial aid offer', desc: 'See your grants, scholarships and loans, then accept the aid you want to use.', meta: [['Available:', 'Mid-April'], ['Where:', 'One.IU']], badge: 'Recommended'},
-        {tag: 'Orientation', title: 'Sign up for New Student Orientation', desc: 'Meet your advisor, plan your first classes and pick up your CrimsonCard.', meta: [['Sessions:', 'June and July'], ['Length:', 'Two days']], badge: 'Required'},
-        {tag: 'Health', title: 'Send your immunization records', desc: 'Upload proof of the required vaccines before you move in.', meta: [['Deadline:', 'August 1'], ['Where:', 'IU Health Center portal']], badge: 'Required'}
+        {tag: 'Kelley School of Business', title: 'Finance', desc: 'Learn how companies raise, invest and manage money, with hands-on work in Kelley’s trading room.', meta: [['Degree:', 'B.S. in Business'], ['Format:', 'On campus']], badge: 'Bachelor’s'},
+        {tag: 'Luddy School of Informatics, Computing, and Engineering', title: 'Computer Science', desc: 'Build software, study algorithms and pick a focus like AI, security or systems.', meta: [['Degree:', 'B.S.'], ['Format:', 'On campus']], badge: 'Bachelor’s'},
+        {tag: 'The Media School', title: 'Journalism', desc: 'Report, write and produce stories for IU Student Media from your first semester.', meta: [['Degree:', 'B.A. in Journalism'], ['Format:', 'On campus']], badge: 'Bachelor’s'},
+        {tag: 'O’Neill School of Public and Environmental Affairs', title: 'Public Affairs', desc: 'Prepare to lead in government and nonprofits, with a concentration you choose.', meta: [['Degree:', 'M.P.A.'], ['Format:', 'On campus']], badge: 'Master’s'},
+        {tag: 'Jacobs School of Music', title: 'Music Performance', desc: 'Train with Jacobs faculty and perform in recitals, ensembles and operas each year.', meta: [['Degree:', 'D.M.'], ['Format:', 'On campus']], badge: 'Doctoral'}
       ]
     },
     checklist: {
@@ -4590,7 +4594,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       ]
     },
     toc: ['Admission requirements', 'How to apply', 'Deadlines', 'Cost and financial aid', 'Visit campus'],
-    text: {kicker: 'Admissions', headline: 'Start your IU story', lede: 'Everything you need to finish enrolling at IU Bloomington, from your deposit to your first day of class.', link: 'See all steps'},
+    text: {kicker: 'Academics', headline: 'Find your program', lede: 'Browse IU Bloomington degrees by school and level, from bachelor’s to doctoral.', link: 'See all programs'},
     image: {src: 'img/layout-details-nursing-study.webp', alt: 'Four IU nursing students in crimson scrubs study together at a table by a sunny window.'}
   };
   const listHubItem = (it, checklist, compact) => {
@@ -5795,9 +5799,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     if (key === 'ready-for-dev') return `<span class="badge has-label" data-s="${key}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${P[ic]}"/></svg>Ready</span>`;
     return `<span class="badge" data-s="${key}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${P[ic]}"/></svg><span class="sr-only">${STATUS[key]}</span></span>`;
   };
-  const hero = ({tag, title, intro, actions, aside, below}) => {
+  /* Breadcrumbs take the eyebrow's spot on inner pages (never on top-level pages), like Hero – Callout and Hero – Profile. */
+  const siteCrumbs = trail => `<nav class="crumbs hero-crumbs" aria-label="Breadcrumb"><ol>
+        <li><a class="home" href="#" aria-label="Rivet 3 Guide home">${icon('home')}</a></li>
+        ${trail.map((t, i) => i === trail.length - 1 ? `<li><span aria-current="page">${esc(t.label)}</span></li>` : `<li><a href="${esc(t.href)}">${esc(t.label)}</a></li>`).join('')}
+      </ol></nav>`;
+  const hero = ({tag, crumbs, title, intro, actions, aside, below}) => {
     const main = `
-      <p class="tag">${tag}</p>
+      ${crumbs ? siteCrumbs(crumbs) : `<p class="tag">${tag}</p>`}
       <h1>${esc(title)}</h1>
       ${intro ? `<p class="intro">${esc(intro)}</p>` : ''}
       ${actions ? `<div class="actions">${actions}</div>` : ''}
@@ -6030,12 +6039,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     document.title = c.name + ' · Rivet 3 Guide';
     const actions = (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : '') + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
     const sect = sectionOf(c);
-    app.innerHTML = hero({tag: `<a href="${sect.href}">${sect.label}</a>`, title: c.name, intro: c.summary, actions}) + `
-      <nav class="wrap crumbs" aria-label="Breadcrumb"><ol>
-        <li><a class="home" href="#" aria-label="Components home">${icon('home')}</a></li>
-        <li><a href="${sect.href}">${sect.label}</a></li>
-        <li><span aria-current="page">${esc(c.name)}</span></li>
-      </ol></nav>
+    app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions}) + `
       <main class="wrap detail">
         <article class="doc">${demoSection(c)}<div class="prose" id="prose"><p class="load">Loading…</p></div>
           ${seriesNav(c)}
@@ -6091,18 +6095,13 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   let tokenJson = null;
   async function renderTokens() {
     document.title = 'Token guide · Rivet 3 Guide';
-    app.innerHTML = hero({tag: '<a href="#">Components</a>', title: 'Figma to code token guide', intro: 'Figma is the source of truth. Every token has one name, used the same way in Figma and in code: --rvt- plus the Figma name. Start with toDo.',
+    app.innerHTML = hero({crumbs: [{label: 'Foundations', href: '#foundations'}, {label: 'Token guide'}], title: 'Figma to code token guide', intro: 'Figma is the source of truth. Every token has one name, used the same way in Figma and in code: --rvt- plus the Figma name. Start with toDo.',
       actions: `<button class="btn" type="button" id="copy-json">Copy JSON</button><button class="btn" type="button" id="copy-css">Copy tokens CSS</button><span id="copy-msg" role="status" style="color:#ffffff;font-size:14px"></span>`,
       aside: `<aside class="hero-card" aria-labelledby="naming-title">
         <h2 class="hero-card-title" id="naming-title">Naming adjustments</h2>
         <p class="hero-card-desc">Want a different name? Add it to the template and send it to Jenn. She'll rename it in Figma, and this guide and the tokens CSS will update to match.</p>
         <a class="btn btn-subtle" id="dl-template" href="rename-suggestions.json" download="rename-suggestions.json">Download the template${icon('arrowDown')}</a><p class="hero-card-msg" id="dl-msg" role="status"></p>
       </aside>`}) + `
-      <nav class="wrap crumbs" aria-label="Breadcrumb"><ol>
-        <li><a class="home" href="#" aria-label="Components home">${icon('home')}</a></li>
-        <li><a href="#">Components</a></li>
-        <li><span aria-current="page">Token guide</span></li>
-      </ol></nav>
       <main class="wrap detail"><div class="prose"><pre id="json-view" tabindex="0" aria-label="Token guide JSON"><code>Loading…</code></pre></div></main>`;
     const view = document.querySelector('#json-view code');
     try {

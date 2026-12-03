@@ -87,7 +87,7 @@ Check these before the page goes live. Each one names who owns it.
 | Header | Full width, stays at the top | Same | Same |
 | Side navigation | Pinned to the left under the header, full height, 1px `--rvt-border-default` on its right edge. No item is current: the menu title is this page | None | None |
 | Content column | Fills the space to the right of the side navigation | Full width | Full width |
-| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), flush left (1088px of content) | 1440px page box, centered, shared by the header, content and footer (1392px of content) | Full width |
+| Page container | 1160px column after the 280px side menu (280 + 1160 = 1440), flush left (1088px of content) | 1440px page box, flush left with the header lockup (header and footer span the full window) (1392px of content) | Full width |
 | Gutter | `spacing/48` left (48px, from the side menu), `spacing/24` right (24px) | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/16` left and right (16px) |
 
 ### Sections

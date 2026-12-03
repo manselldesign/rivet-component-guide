@@ -73,41 +73,92 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 
 ## Page containers
 
-Every page uses the same box, so the header, content, images and footer all end at the same right edge (lined up with the header's last button).
+How every page is built, from the outside in: the window, the header and footer, the page box, then the content and text inside it. Same rules on every page and every layout.
 
-| | Without side menu | With side menu (1024px and up) | Mobile (under 768px) |
+### Breakpoints
+
+| Name | Window width | What changes |
+| --- | --- | --- |
+| Mobile | under 768px | 16px gutters. Header shows the Menu button; the section links and side menu move into the full-screen menu |
+| Tablet | 768px to 1023px | 24px gutters. Still no side menu |
+| Desktop | 1024px and up | 24px gutters. Section links show in the header; pages that have one show the 280px side menu |
+
+### Header and footer
+
+- Always `width: 100%` of the window. **No `max-width`, no centering.** They scale with the window and never shift between pages or widths.
+- Side padding: `padding-inline: var(--rvt-spacing-24)` (`--rvt-spacing-16` under 768px). The lockup sits 24px from the left edge and the last header item 24px from the right edge on every page.
+- The footer uses the same padding, so its left edge lines up with the header lockup.
+
+### Page box (the main content)
+
+| | No side menu | With side menu (1024px and up) | Mobile |
 | --- | --- | --- | --- |
-| Page box | 1440px, centered. The header, content and footer share it | 280px side menu + 1160px column (280 + 1160 = 1440), flush left | Full width |
-| Gutter | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/48` left (from the side menu), `spacing/24` right | `spacing/16` left and right |
-| Content width | 1392px | 1088px | Window width minus 32px |
-| Side menu | None | 280px, pinned under the header, 1px `border/default` on its right | Full-screen menu instead |
+| Box | `max-width: 1440px`, flush left (`margin-inline: 0 auto`) | 280px side menu, then a column `max-width: 1160px`, flush against the menu | `width: 100%` |
+| Padding | 24px left, 24px right | 48px left (from the menu's border), 24px right | 16px left, 16px right |
+| Content width (max) | 1392px | 1088px | window − 32px |
 
-Inside the content, some things stop narrower so pages stay easy to read:
+- The page box is **flush left, not centered**, so content always starts in line with the header lockup. On windows wider than 1440px the extra space falls on the right.
+- Only the page box has side padding. **Components and sections never add their own side padding**; they fill the content width (`width: 100%`).
+- The side menu is `position: sticky` under the header, full height, with a 1px `--rvt-border-default` on its right edge.
 
-| Container | Width | Use it on |
+```css
+:root {
+  --page-max: 1440px;          /* page box, no side menu */
+  --page-max-with-menu: 1160px; /* column after the side menu */
+  --side-menu: 280px;
+  --gutter: var(--rvt-spacing-16);
+}
+@media (min-width: 768px) { :root { --gutter: var(--rvt-spacing-24); } }
+
+.site-header, .site-footer { padding-inline: var(--gutter); }   /* full width, no max-width */
+
+.page {
+  max-width: var(--page-max);
+  margin-inline: 0 auto;                                          /* flush left */
+  padding-inline: var(--gutter);
+}
+@media (min-width: 1024px) {
+  .has-side-menu { display: grid; grid-template-columns: var(--side-menu) minmax(0, var(--page-max-with-menu)); }
+  .has-side-menu .page { padding-inline: var(--rvt-spacing-48) var(--rvt-spacing-24); }
+}
+```
+
+### Inside the content: what fills and what stops
+
+Wide things fill the content width. Text stops at a cap so it stays easy to read. The cap goes on the element itself, never on the page box.
+
+| What | `max-width` | Use it on |
 | --- | --- | --- |
-| Text width | 920px | Text blocks, tables, list hubs, the contact card and cards that sit with text |
-| Form column | 640px | Forms: the column sets the width and form controls fill it |
-| Reading width | 800px / 640px | Long paragraphs (see Reading width below) |
+| Full width | none (`width: 100%`) | Heroes, image hubs, card rows and grids, stat groups, the quote band, section intros with cards |
+| Text column | `920px` | Text blocks, tables, list hubs, the contact card, and cards that sit with text |
+| Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in `body/base` (18px) and `body/sm` (16px) |
+| Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in `body/xs` (14px), and the form column |
+| Forms | `640px` on the form column | Form controls and their alerts are `width: 100%` of the column |
 
-- **One box, one edge:** never add extra side padding inside a section. The gutter does that job.
-- **Flush left:** containers narrower than the content stay flush left with it, unless the component is centered (like the text essay).
-- **Full-bleed bands:** backgrounds (quote, stat group lines, hero borders) can run past the gutter, but their content stays in the containers above.
-- **Tokens:** gutters use spacing tokens. The page, column, text width and form column are fixed values for now; reading widths have their own tokens.
+```css
+.text-block, .table-wrap, .list-hub { max-width: 920px; }
+.text-block p { max-width: var(--rvt-layout-reading-width); }
+.form-column { max-width: var(--rvt-layout-reading-width-sm); }
+.form-column input, .form-column select, .form-column textarea { width: 100%; }
+```
 
-## Reading width
+**How to handle text**
+- **Cap paragraphs, not containers.** `max-width` goes on the `p` (or the description element). Grids, images, tables and cards keep their own widths.
+- **Fill up to the cap.** Text is `width: 100%` until it hits the cap, so phones and narrow columns need no extra rules.
+- **Flush left.** Capped text stays left-aligned with the content. Only centered components (text essay, Hero – Statement) center it, with `margin-inline: auto`.
+- **No cap on:** headings, display text, quotes and other editorial text, short one-line labels, and table cells. Headings wrap with `text-wrap: balance`.
+- **About 13–15 words a line** at 800px. Don't widen the cap to fit more text; let it wrap.
 
-Long body text stops at a set width so lines stay comfortable to read (most lines land around 13–15 words).
+### Full-bleed bands
 
-| Token | Value | Use it on |
-| --- | --- | --- |
-| `layout/reading-width` (`--rvt-layout-reading-width`) | 800px | Paragraphs in `body/base` (18px) and `body/sm` (16px): text blocks, hero intros, accordion and tab panels, callout, alert and list hub descriptions |
-| `layout/reading-width-sm` (`--rvt-layout-reading-width-sm`) | 640px | Paragraphs in `body/xs` (14px): disclosure text, compact list hub descriptions, small card text in wide cards |
+Some backgrounds and rules run past the gutter (the quote band, stat group lines, the hero bottom rule). Draw the band on a wrapper or a pseudo-element; the **content inside stays in the page box** and lines up with everything else.
+- Without a side menu: edge to edge of the window.
+- With a side menu: from the menu's right border to the window's right edge. Never under the side menu.
+- Hero bottom rule: starts flush with the content on the left; only the right end runs to the window edge.
 
-- **Cap the text, not the layout:** set `max-width` on the paragraph itself. Containers, grids, images, tables and cards keep their own widths.
-- **Fill up to the cap:** text still fills narrower spaces, so mobile and small columns don't change.
-- **Flush left:** capped text stays aligned with the content on the left. Centered heroes keep it centered.
-- **Leave out:** headings, display and editorial text (quotes), short one-line labels and tables.
+### Tokens
+
+Gutters and reading widths are tokens (`--rvt-spacing-16/24/48`, `--rvt-layout-reading-width`, `--rvt-layout-reading-width-sm`). The page box (1440), column (1160), side menu (280) and text column (920) don't have tokens yet: keep them as the local custom properties above so they can be swapped for tokens later without hunting for numbers.
 
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
