@@ -1,4 +1,4 @@
-# Text styles and tokens
+# Foundations
 
 ## The type scale
 Rivet uses one size scale for all text. The base is **18px body text** on desktop.
@@ -70,6 +70,30 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Editorial | 23–54 | Serif voice for storytelling: quotes, pull quotes and feature intros |
 | Link | 14–18 | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
+
+## Page containers
+
+Every page uses the same box, so the header, content, images and footer all end at the same right edge (lined up with the header's last button).
+
+| | Without side menu | With side menu (1024px and up) | Mobile (under 768px) |
+| --- | --- | --- | --- |
+| Page box | 1440px, centered. The header, content and footer share it | 280px side menu + 1160px column (280 + 1160 = 1440), flush left | Full width |
+| Gutter | `spacing/24` left and right (24px). Tablet (768 to 1023px) too | `spacing/48` left (from the side menu), `spacing/24` right | `spacing/16` left and right |
+| Content width | 1392px | 1088px | Window width minus 32px |
+| Side menu | None | 280px, pinned under the header, 1px `border/default` on its right | Full-screen menu instead |
+
+Inside the content, some things stop narrower so pages stay easy to read:
+
+| Container | Width | Use it on |
+| --- | --- | --- |
+| Text width | 920px | Text blocks, tables, list hubs, the contact card and cards that sit with text |
+| Form column | 640px | Forms: the column sets the width and form controls fill it |
+| Reading width | 800px / 640px | Long paragraphs (see Reading width below) |
+
+- **One box, one edge:** never add extra side padding inside a section. The gutter does that job.
+- **Flush left:** containers narrower than the content stay flush left with it, unless the component is centered (like the text essay).
+- **Full-bleed bands:** backgrounds (quote, stat group lines, hero borders) can run past the gutter, but their content stays in the containers above.
+- **Tokens:** gutters use spacing tokens. The page, column, text width and form column are fixed values for now; reading widths have their own tokens.
 
 ## Reading width
 
