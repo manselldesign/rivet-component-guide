@@ -2965,12 +2965,10 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    and moves down to center at 90px too (36px under Back instead of 20px); 15px under the title keeps the menu rows' spacing. Without the side menu and on Mobile
    the hero keeps its normal top space (96 / 32). */
 @media (min-width:1024px){
-  body.is-frame.has-rail .lp>.wrap:first-child{padding-top:var(--rvt-spacing-80)}
   body.is-frame.has-rail .rail-after-back{padding-top:var(--rvt-spacing-36)}
   body.is-frame.has-rail .rail-title{line-height:20px;padding-bottom:15px}
 }
 .lp-sec{padding-top:var(--rvt-spacing-64)}
-.lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
 .lp-band--quote,.lp-band--footer{margin-top:var(--rvt-spacing-64)}
 /* Footer in a layout (2026-11-30). Without side navigation it follows the header's rules: on Desktop its content sits spacing/24 from the left
    and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
@@ -3127,11 +3125,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-hero-split__media{padding-top:0;padding-bottom:0}
 .rvt-hero-split__list{padding-bottom:0}
 .lp>.wrap:first-child{padding-top:var(--rvt-spacing-96)}
-@media (min-width:1024px){body.is-frame.has-rail .lp>.wrap:first-child{padding-top:var(--rvt-spacing-80)}}
 .lp-sec{padding-top:var(--rvt-spacing-80)}
 .lp-sec--head,.lp-band--crimson+.lp-sec,.lp-band--quote+.lp-sec{padding-top:var(--rvt-spacing-128)}
-.lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
-.rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-128)}
+.rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-80)}
+.rvt-text-block>:first-child{margin-top:0}
 .lp-band--crimson,.lp-band--quote{margin-top:var(--rvt-spacing-128)}
 .lp-band--footer{margin-top:var(--rvt-spacing-80)}
 .lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
@@ -3139,8 +3136,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp>.wrap:first-child{padding-top:32px}
   .lp-sec{padding-top:60px}
   .lp-sec--head,.lp-band--crimson+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
-  .lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
-  .rvt-text-block__h1,.rvt-text-block__heading{margin-top:96px}
+  .rvt-text-block__h1,.rvt-text-block__heading{margin-top:60px}
   .lp-band--crimson,.lp-band--quote{margin-top:96px}
   .lp-band--footer{margin-top:60px}
   .lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
@@ -3158,7 +3154,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp-band--theme{margin-top:var(--rvt-spacing-128);padding-block:var(--rvt-spacing-128);background:var(--rvt-background-default)}
 .lp-band--theme>:first-child{padding-top:0}
 .lp>.lp-band--theme:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
-@media (min-width:1024px){body.is-frame.has-rail .lp>.lp-band--theme:first-child{padding-top:var(--rvt-spacing-80)}}
 .lp-band--theme+.lp-sec{padding-top:var(--rvt-spacing-128)}
 .lp-band--theme .lp-ih{padding:0}
 .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme{margin-top:0}
@@ -3168,6 +3163,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp-band--theme+.lp-sec{padding-top:96px}
   .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme{margin-top:0}
 }
+
+/* Space above the hero is spacing/96 on every layout, with or without the side menu (2026-12-03). Beside the menu, the menu content starts
+   spacing/36 under the header (was 20), so the menu title lines up with the hero's first line, 96 below the header. Mobile stays 32. */
+@media (min-width:1024px){body.is-frame.has-rail #rail-nav{padding-top:var(--rvt-spacing-36)}}
 </style>
 </head>
 <body>
@@ -5428,7 +5427,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
      layoutPages.<name>() returns the page that sits under the header. Built components are the real thing; a section whose component
      has no example in this guide yet shows a labelled placeholder at about its real height, so the spacing and widths still read true. */
   const lpPlaceholder = (name, h) => `<div class="lp-ph" style="--ph-h:${h}px"><p class="lp-ph__tag">${esc(name)}</p><p class="lp-ph__note">Example not built in this guide yet</p></div>`;
-  const lpSection = inner => `<section class="wrap lp-sec">${inner}</section>`;
+  const lpSection = inner => `<section class="wrap lp-sec${/^\s*(<div class="lp-narrow">)?\s*<div class="rvt-text-block">\s*<(h2 class="rvt-text-block__h1"|div class="rvt-text-block__heading")/.test(inner) ? ' lp-sec--head' : ''}">${inner}</section>`;
   const lpNarrow = inner => lpSection(`<div class="lp-narrow">${inner}</div>`);
   /* Small builders for the components a layout uses that have no example of their own yet. Each follows its Developer spec checklist. */
   const lpImageHub = (kind, images, caption) => `<figure class="rvt-image-hub rvt-image-hub--${kind}">
