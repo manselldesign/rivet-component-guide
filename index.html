@@ -3183,6 +3183,32 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp-band--theme+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
   .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme,.lp-band--quote+.lp-band--quote{margin-top:0;padding-top:0}
 }
+
+/* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/32 at 1024px windows and wider, spacing/24 below.
+   Columns follow the row's own width, not the window, so a row beside the side menu gets fewer, wider cards:
+   1 column under 600px of row width, 2 from 600, 3 from 960, 4 from 1280 (4-column grids only). Sidebar split (1/3 + 2/3) from 960.
+   A leftover card wraps below, flush left, the same width as the others. Intro to cards: spacing/32 (24 below 1024).
+   Same numbers as the developer's rvt-grid; only the measuring stick changes (row width instead of window width). */
+:has(> .rvt-grid),:has(> .rvt-card-grid),:has(> .lp-row){container-type:inline-size}
+.rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-24);align-items:stretch}
+.rvt-grid{margin:0;padding:0;list-style:none}
+.rvt-grid>li{display:flex;min-width:0}
+.rvt-grid>li>*{flex:1 1 auto;min-width:0}
+.rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-24)}
+@media (min-width:1024px){
+  .rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{gap:var(--rvt-spacing-32)}
+  .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-32)}
+}
+@container (min-width:600px){
+  .rvt-grid--2,.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (min-width:960px){
+  .rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rvt-grid--sidebar{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+}
+@container (min-width:1280px){
+  .rvt-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>

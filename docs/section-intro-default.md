@@ -61,10 +61,10 @@ Shared rules: the tag, title and body are the shared intro block, also used by L
 | Body | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/12` (12px) above | Same, full width |
 | Button | `rvt-link`, Normal, Extra-large: 48px tall (`component/button/height-xl`), `spacing/16` (16px) sides, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, 1px `border/accent` drawn inside, 16px arrow `spacing/8` (8px) after the label | Same |
 | Gap, text to button | Left: `spacing/64` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/32` (32px), stacked | `spacing/32` (24px), stacked |
-| Gap, intro to image or cards | `spacing/40` (40px) | `spacing/32` (24px) |
+| Gap, intro to image or cards | `spacing/32` (32px) | `spacing/24` (24px) |
 | Image layout | `rvt-image-hub`, Landscape, Start, no intro or caption | Same |
 | Featured card grid | Three `rvt-card-feature` (Vertical, Image), no badge, equal width | Stacked, full width |
 | Default card grid | One `rvt-card-event` (Horizontal, Date, Outlined, time and place only, no badge or tags) across the full width, then three `rvt-card-news` (Vertical, Image, Outlined, date only, no badge or tags) | Stacked, full width |
-| Gap, event card to news cards | `spacing/40` (40px) | `spacing/24` (24px) |
-| Gap between cards, default grid | `spacing/24` (24px) | `spacing/24` (24px) |
-| Gap between cards, featured grid | `spacing/24` (24px) | `spacing/16` (16px) |
+| Gap, event card to news cards | `spacing/32` (32px) | `spacing/24` (24px) |
+| Gap between cards (rows and columns), both grids | `spacing/32` (32px) at 1024px windows and wider | `spacing/24` (24px) |
+| Columns | Follow the row's own width: 3 across from 960px, 2 across from 600px (a third card wraps below, flush left, the same width), 1 under 600px | 1 across |
