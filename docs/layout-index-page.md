@@ -98,7 +98,7 @@ Check these before the page goes live. Each one names who owns it.
 | Hero | Statement (one, two or three images), Feature or Split, with every optional part on. The headline is the page's `h1`. No breadcrumbs | Same |
 | Spacing rule | Top only. Every section carries the space above it and nothing has space below, so sections can be added, removed or reordered | Same |
 | Space above each section | `spacing/80` (80px). The page sets it, always on top; components have no outside space. Next to a Crimson band (above the band and above whatever follows it): `spacing/128` (128px). Crimson next to Crimson: 0 | `spacing/80` (60px); next to Crimson `spacing/128` (96px) |
-| Space above the hero | `spacing/96` (96px); with side navigation `spacing/80` (80px), so the hero lines up with the menu title. The hero itself has no top or bottom space | 32px |
+| Space above the hero | `spacing/96` (96px), with or without side navigation; with side navigation the menu starts `spacing/36` below the header so its title lines up with the hero's first line. The hero itself has no top or bottom space | 32px |
 | Section that opens with a section heading | Section intros and list hubs: `spacing/128` above (128px) | `spacing/128` (96px) |
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links use the full content width, so every section shares the same left and right edges | Full content width |
 | Stat group | Full width type without side navigation (four across); Side nav type with it (two by two). Stickers and the note on. Its lines run edge to edge; content is flush left with the page | Stacked |
