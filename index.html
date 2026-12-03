@@ -2956,7 +2956,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    and moves down to center at 90px too (36px under Back instead of 20px); 15px under the title keeps the menu rows' spacing. Without the side menu and on Mobile
    the hero keeps its normal top space (96 / 32). */
 @media (min-width:1024px){
-  body.is-frame.has-rail .lp>.wrap:first-child .rvt-hero-callout{padding-top:var(--rvt-spacing-80)}
+  body.is-frame.has-rail .lp>.wrap:first-child{padding-top:var(--rvt-spacing-80)}
   body.is-frame.has-rail .rail-after-back{padding-top:var(--rvt-spacing-36)}
   body.is-frame.has-rail .rail-title{line-height:20px;padding-bottom:15px}
 }
@@ -3105,6 +3105,36 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-text-essay--two-col .rvt-text-essay__subheading{font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-text-essay__actions{flex-direction:column}
   .rvt-text-essay--two-col .rvt-text-essay__actions{align-items:flex-start}
+}
+
+/* ---------- Page spacing rules (2026-12-03, Index and Details layouts, matches Figma) ----------
+   Components carry only their inside spacing. The page sets the space between them, always on top:
+   regular gap spacing/80 (60 mobile); big gap spacing/128 (96 mobile) above section intros and text section headings,
+   and next to a crimson band (above it and above whatever follows it); crimson next to crimson 0.
+   Space above the hero: spacing/96, spacing/80 beside the side menu (so the breadcrumbs line up with the menu title), 32 on mobile.
+   Heroes have no outside space of their own (top and bottom 0). */
+.rvt-hero-callout,.rvt-hero-profile,.rvt-hero-feature,.rvt-hero-statement,.rvt-hero-split{padding-top:0;padding-bottom:0}
+.rvt-hero-statement__text,.rvt-hero-split__text{padding-top:0}
+.rvt-hero-split__media{padding-top:0;padding-bottom:0}
+.rvt-hero-split__list{padding-bottom:0}
+.lp>.wrap:first-child{padding-top:var(--rvt-spacing-96)}
+@media (min-width:1024px){body.is-frame.has-rail .lp>.wrap:first-child{padding-top:var(--rvt-spacing-80)}}
+.lp-sec{padding-top:var(--rvt-spacing-80)}
+.lp-sec--head,.lp-band--crimson+.lp-sec,.lp-band--quote+.lp-sec{padding-top:var(--rvt-spacing-128)}
+.lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
+.rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-128)}
+.lp-band--crimson,.lp-band--quote{margin-top:var(--rvt-spacing-128)}
+.lp-band--footer{margin-top:var(--rvt-spacing-80)}
+.lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
+@media (max-width:767px){
+  .lp>.wrap:first-child{padding-top:32px}
+  .lp-sec{padding-top:60px}
+  .lp-sec--head,.lp-band--crimson+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
+  .lp-sec:has(.rvt-text-block>:is(.rvt-text-block__h1,.rvt-text-block__heading):first-child){padding-top:0}
+  .rvt-text-block__h1,.rvt-text-block__heading{margin-top:96px}
+  .lp-band--crimson,.lp-band--quote{margin-top:96px}
+  .lp-band--footer{margin-top:60px}
+  .lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
 }
 </style>
 </head>
