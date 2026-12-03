@@ -2496,7 +2496,7 @@ body.is-frame .site-header{position:sticky;top:0}
    CTAs: Normal CTA button, Medium (component/button/height-md, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
    hover text/brand-strong and border/accent-strong. spacing/16 between the CTAs and spacing/16 before Search. Search: 32px icon-only button, 16px magnifying glass,
    same outline as the Menu button. Desktop: all in the lockup row, right aligned. Under 1024px: Search (and Menu with a side menu) sit in the lockup row,
-   and the CTAs move to their own row, right aligned, spacing/16 below the lockup and spacing/8 apart. */
+   and the CTAs move to their own row, right aligned, spacing/8 apart, with spacing/16 between them and the Search/Menu buttons (matching the spacing/16 below them). */
 .site-header__tools{display:none}
 body.is-frame .site-header__tools{display:contents}
 .site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-16)} /* Visit, Apply and Search all spacing/16 apart (2026-12-02) */
@@ -2517,13 +2517,13 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__search{margin-left:0} /* the bar's spacing/16 gap only: 16px, the same as between Visit and Apply */
 }
 @media (max-width:1023px){
-  body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:var(--rvt-spacing-16)}
+  body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:10px} /* 10px + the 6px under the 32px buttons in the 44px lockup row = 16px, the same as the bar's bottom padding under Visit and Apply (2026-12-03) */
   body.is-frame .site-header__bar>.rvt-lockup{grid-column:1;grid-row:1}
   body.is-frame .site-header__search{grid-column:2;grid-row:1}
   body.is-frame .site-header__menu,body.is-frame:not(.has-rail) .site-header__menu[hidden]{display:flex;grid-column:3;grid-row:1} /* Menu always shows on Mobile, as in the prototype (it opens nothing in the example without a side menu) */
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
-@media (max-width:1023px){body.is-frame{--header-h:128px}body.is-frame .site-nav{display:none}}
+@media (max-width:1023px){body.is-frame{--header-h:122px}body.is-frame .site-nav{display:none}}
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
    Panel: the header's theme (background/default, text/strong), covers the window, opens at once (no slide), page scroll locked.
