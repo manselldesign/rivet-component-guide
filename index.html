@@ -449,6 +449,9 @@ body:not(.has-rail) #rail-shell{display:none}
 .rail-back:hover,.rail-back:focus-visible{color:var(--rail-strong);text-decoration:none}
 .rail-after-back{padding-top:20px}
 @media (min-width:1024px){.rail-after-back{padding-top:28px}}
+/* Hero breadcrumbs line up with the side menu title (2026-12-03), like the Details Page layout: with the side menu the hero's top space is
+   spacing/80 and the menu title sits spacing/36 under Back, so both center 90px below the header. */
+@media (min-width:1024px){body.has-rail:not(.is-frame) .hero{padding-top:var(--rvt-spacing-80)}body.has-rail:not(.is-frame) .rail-after-back{padding-top:var(--rvt-spacing-36)}}
 .rail-title{display:flex;width:100%;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--rail-rule);
   color:var(--rail-ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:600} /* text/strong: only the page you are on is accent (crimson) */
 .rail-title-label{min-width:0;flex:1;text-decoration:none;text-decoration-thickness:1px;text-underline-offset:3px}
