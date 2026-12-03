@@ -2517,15 +2517,14 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__search{margin-left:0} /* the bar's spacing/16 gap only: 16px, the same as between Visit and Apply */
 }
 @media (max-width:1023px){
-  body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:10px} /* 10px + the 6px under the 32px buttons in the 44px lockup row = 16px, the same as the bar's bottom padding under Visit and Apply (2026-12-03) */
+  body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:6px;padding-bottom:var(--rvt-spacing-12)} /* 6px + the 6px under the 32px buttons in the 44px lockup row = 12px above Visit and Apply, spacing/12 below (2026-12-03; was 16 and 16) */
   body.is-frame .site-header__bar>.rvt-lockup{grid-column:1;grid-row:1}
   body.is-frame .site-header__search{grid-column:2;grid-row:1}
   body.is-frame .site-header__menu,body.is-frame:not(.has-rail) .site-header__menu[hidden]{display:flex;grid-column:3;grid-row:1} /* Menu always shows on Mobile, as in the prototype (it opens nothing in the example without a side menu) */
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
-@media (max-width:1023px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}
-  body.is-frame .site-header__cta{height:var(--rvt-component-button-height-sm)} /* Mobile: Visit and Apply 4px less padding top and bottom = button-height-sm (24px); header 8px shorter (2026-12-03) */
-}
+@media (max-width:1023px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
+
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
    Panel: the header's theme (background/default, text/strong), covers the window, opens at once (no slide), page scroll locked.
