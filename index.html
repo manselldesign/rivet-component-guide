@@ -2821,7 +2821,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Compact (default): icon 64 x 48, avatar 80px; spacing/20 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
    Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/32 (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
    Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
-.rvt-quote{padding-block:var(--rvt-spacing-160);background:var(--rvt-background-default);color:var(--rvt-text-brand)}
+/* 2026-12-04: no outside padding (matches the library). The page sets the space around it: a colour band, or the normal section gaps. */
+.rvt-quote{padding-block:0;background:var(--rvt-background-default);color:var(--rvt-text-brand)}
 .rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start}
 .rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-20)}
 .rvt-quote__icon{display:block;flex:none;width:64px;height:48px;fill:none;stroke:var(--rvt-icon-brand);stroke-width:2;overflow:visible}
@@ -2917,7 +2918,6 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-stat,.rvt-stat-group--grid .rvt-stat:nth-child(odd),.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(odd){padding-inline:0}
   .rvt-stat+.rvt-stat,.rvt-stat-group--grid .rvt-stat+.rvt-stat,.rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat+.rvt-stat{border-left:0;border-top:1px solid var(--rvt-border-default)}
   .rvt-stat+.rvt-stat::before{display:block;top:-1px}
-  .rvt-quote{padding-block:var(--rvt-spacing-80)}
   .rvt-quote__icon,.rvt-quote--impact .rvt-quote__icon{width:53px;height:40px}
   .rvt-quote__avatar,.rvt-quote--impact .rvt-quote__avatar{--avatar-size:64px}
   .rvt-quote--impact .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--impact .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
@@ -3189,6 +3189,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp>.lp-band--theme:first-child{margin-top:0;padding-top:32px}
   .lp-band--theme+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
   .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme,.lp-band--quote+.lp-band--quote{margin-top:0;padding-top:0}
+}
+
+/* Colour-band rule v3.1 (2026-12-04): no colour change, no band. A band only exists when its colour differs from the page.
+   When the section's colour matches the page (Dark and Crimson pages), the page adds no band spacing: the section takes the normal gaps,
+   spacing/80 above (60 on phones), spacing/128 above a section with a heading (96 on phones), nothing below. The top section keeps the space above the hero (96 / 32). */
+.lp>.lp-band.lp-band--plain{margin-top:0;padding-top:var(--rvt-spacing-80);padding-bottom:0}
+.lp>.lp-band.lp-band--plain:first-child{padding-top:var(--rvt-spacing-96)}
+.lp-band--plain+.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-spacing-80)}
+@media (max-width:767px){
+  .lp>.lp-band.lp-band--plain{padding-top:60px}
+  .lp>.lp-band.lp-band--plain:first-child{padding-top:32px}
+  .lp-band--plain+.lp-sec:not(.lp-sec--head){padding-top:60px}
 }
 
 /* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/32 at 1024px windows and wider, spacing/24 below.
@@ -6537,7 +6549,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     else drawerHere('Academics', academics.length ? 'page-1' : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
     /* The quote band is Crimson on a Light page (as in the layout); on Dark and Crimson pages it follows the page. The footer always follows the page (Light footer on a Light page). */
-    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); };
+    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => { el.classList.toggle('rvt-theme-crimson', getTheme() === 'light'); el.classList.toggle('lp-band--plain', getTheme() !== 'light'); }); };
     frameTheme(frameQuery.get('theme') || DEFAULT_THEME);
     demos['card-contact'].wire(app);
     demos.accordion.wire(app);
