@@ -89,7 +89,8 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Actions row | `spacing/8` (8px) top padding, 36px left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, 36px left indent, buttons stacked, `spacing/16` (16px) apart |
-| Buttons | `rvt-button` Form, Large, no style overrides. Primary = Style Strong, Secondary = Style Normal | Same |
+| Buttons | `rvt-button` Form, Large, no style overrides. Primary = Style Strong, Secondary = Style Normal. The primary button is always shown with the row; the secondary button is optional | Same |
+| Row hidden | When the alert has no buttons, the whole row is removed, including its top padding, so nothing is left below the text | Same |
 | Button height | `component/button/height-lg` (40px) | Same |
 | Button padding | `spacing/16` (16px) left and right | Same |
 | Button label | `action/lg/strong` (16 / 24px) | Same |
