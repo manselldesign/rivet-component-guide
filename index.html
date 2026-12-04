@@ -3216,6 +3216,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
      headings); 0 next to an edged component (own full-width lines: stat group), so the colour ends on the component's own line
    - header to the first section (hero): layout/page-top (96 / 60)
    Classes set by script (applySectionEdges): lp-edge-top / lp-edge-bottom where the theme changes; lp-edged-top / lp-edged-bottom where the component at that end is edged.
+   - quote: always layout/section-edge above it and above the section after it, even with no theme change (script adds lp-edge-top)
    Overrides the older band rules above (v2, v3, v3.1). No phone overrides: the tokens carry the phone values. */
 .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80));padding-bottom:0}
 .lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80))}
@@ -6599,11 +6600,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
     const applySectionEdges = base => {
       const EDGED = '.rvt-stat-group';
+      /* Quote rule (2026-12-04): the quote always gets layout/section-edge (128 / 72) above it and above the section after it, whatever the themes, so it never feels squished on a page where nothing changes colour. */
+      const FEATURE = '.lp-band--quote';
+      const feature = el => !!el && el.matches(FEATURE);
       const themeOf = el => (el.className.match(/rvt-theme-(light|dark|crimson)/) || [])[1] || base;
       const edged = el => !!el && (el.matches(EDGED) || !!el.querySelector(EDGED));
       document.querySelectorAll('.lp').forEach(lp => { const kids = [...lp.children]; kids.forEach((el, i) => {
         const prev = kids[i - 1], next = kids[i + 1];
-        el.classList.toggle('lp-edge-top', !!prev && themeOf(prev) !== themeOf(el));
+        el.classList.toggle('lp-edge-top', !!prev && (themeOf(prev) !== themeOf(el) || ((feature(el) || feature(prev)) && !el.classList.contains('lp-band--footer'))));
         el.classList.toggle('lp-edge-bottom', !!next && themeOf(next) !== themeOf(el) && !next.classList.contains('lp-band--footer'));
         el.classList.toggle('lp-edged-top', edged(el.firstElementChild));
         el.classList.toggle('lp-edged-bottom', edged(el.lastElementChild));

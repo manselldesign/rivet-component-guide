@@ -106,8 +106,9 @@ The page, not the component, sets the space between sections, always on top of t
 | `layout/section-gap-heading` | Same theme, the section starts with a heading (section intro, list hub) | 96 | 60 |
 | `layout/section-edge` | The theme changes: each section pads its own side, next to an open component (text, photos, cards) | 128 | 72 |
 | none (0) | The theme changes next to an edged component (own full-width lines: stat group): the colour ends on its line | 0 | 0 |
+| `layout/section-edge` | The quote, always: above it and above the section after it, even when the theme doesn't change | 128 | 72 |
 
-In code: compare each section's theme with the section before and after it, and add `--rvt-layout-section-edge` only where it differs.
+In code: compare each section's theme with the section before and after it, and add `--rvt-layout-section-edge` only where it differs. The quote is the one exception: it always gets `--rvt-layout-section-edge` above it and above the section after it.
 
 ## Page containers
 
