@@ -32,6 +32,7 @@ Landscape and Portrait only.
 
 ### Optional parts
 - **Intro:** a one or two sentence statement with a link. Use it only on landing-like pages
+- **Space around it on a page:** with an intro, the page always gives the image hub `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it. Without an intro (a photo in running text) it gets the normal gaps
 - **Caption:** a photo credit or a short description of the photos as a group
 - Landscape and Portrait always use all three photos
 

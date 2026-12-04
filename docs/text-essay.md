@@ -34,6 +34,7 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 ## Types
 - **Centered:** One focused column in the middle of the page. Use it for a short statement you want people to stop and read
 - **Two columns:** The text flows into two columns that line up with other content on the page. On phones it becomes one column. Use it for longer context or two related ideas
+- **Space around it on a page:** the page always gives the text essay `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished
 
 ## Optional parts
 - Always keep the title. It's the one required part
