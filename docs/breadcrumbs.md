@@ -38,6 +38,8 @@ A short trail of links at the top of a page that shows where the page sits in yo
 
 ## Developer spec checklist
 
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+
 ### Trail
 
 | Element | Spec |

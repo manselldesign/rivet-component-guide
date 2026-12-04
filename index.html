@@ -2387,6 +2387,35 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-dialog__close{transition:none}
   dialog.rvt-dialog[open],dialog.rvt-dialog[open]::backdrop{animation:none}
 }
+/* ---------- rvt-loader (Loading indicator page example, Developer spec checklist) ----------
+   Eight circles in a ring. One at a time, clockwise, each circle grows from 60% to full size and from 50% to full opacity, then eases back.
+   Sizes: Sm 24px, Md 48px (default), Lg 64px. Each circle is 20% of the ring's size; circle centers sit 40% of the size from the middle.
+   Color icon/accent (crimson on Light, light brand tones on Dark and Crimson), so it follows the theme.
+   One loop is 1.6s with an even ease-in-out (cubic-bezier(.45,0,.55,1)); each circle starts 0.2s after the one before it.
+   Reduced motion (prefers-reduced-motion: reduce): circles stay at 80% size and only fade, 35% to full opacity, in a slower 2.4s wave.
+   Accessibility: the wrapper is role="status" with a visually hidden "Loading" label, so screen readers announce it once; the circles are aria-hidden.
+   .rvt-loader--reduced is for the dochub example only (the "Motion" radio); the real component switches on the media query. */
+.rvt-loader{--loader-size:48px;--loader-dur:1.6s;position:relative;display:inline-block;flex:none;width:var(--loader-size);height:var(--loader-size);color:var(--rvt-icon-accent)}
+.rvt-loader--sm{--loader-size:24px}
+.rvt-loader--lg{--loader-size:64px}
+.rvt-loader__arm{position:absolute;inset:0;transform:rotate(calc(var(--i) * 45deg))}
+.rvt-loader__dot{position:absolute;top:0;left:50%;width:calc(var(--loader-size) * .2);height:calc(var(--loader-size) * .2);margin-left:calc(var(--loader-size) * -.1);
+  border-radius:var(--rvt-border-radius-full);background:currentColor;opacity:.5;transform:scale(.6);
+  animation:rvt-loader-wave var(--loader-dur) cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc((var(--i) / 8 - 1) * var(--loader-dur))}
+@keyframes rvt-loader-wave{0%{transform:scale(.6);opacity:.5}25%{transform:scale(1);opacity:1}50%,100%{transform:scale(.6);opacity:.5}}
+@keyframes rvt-loader-fade{0%,100%{opacity:.35}30%{opacity:1}}
+.rvt-loader--reduced{--loader-dur:2.4s}
+.rvt-loader--reduced .rvt-loader__dot{transform:scale(.8);animation-name:rvt-loader-fade}
+@media (prefers-reduced-motion:reduce){
+  .rvt-loader{--loader-dur:2.4s}
+  .rvt-loader .rvt-loader__dot{transform:scale(.8);animation-name:rvt-loader-fade}
+}
+.rvt-loader-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-64);margin:0;padding:0;list-style:none}
+.rvt-loader-item{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);margin:0}
+.rvt-loader-item__label{display:block;contain:inline-size;align-self:stretch;margin:0;text-align:center;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
+/* Reduced motion, site-wide gaps: these hover fades had no reduced-motion rule yet. */
+@media (prefers-reduced-motion:reduce){.rvt-accordion__body a,.rvt-list-hub__link,.rvt-list-hub__arrow{transition:none}}
 /* ---------- rvt-footer (Footer page example, Developer spec checklist) ----------
    The footer's Color (Light, Crimson, Dark) is the theme: it follows the page theme through its tokens, so the theme tabs pick it.
    Background background/default (white on Light, color/base/main on Dark, color/brand/main on Crimson). Every color is a theme token.
@@ -3256,8 +3285,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
-<!-- Site Checker Idea (prototype): header link, form and before/after styles. Variables to restyle the link and button live here. -->
-<link rel="stylesheet" href="site-checker/site-checker.css">
 </head>
 <body>
 
@@ -3269,7 +3296,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <svg class="rvt-lockup__mark" viewBox="0 0 41 48" width="41" height="48" aria-hidden="true" focusable="false"><path class="rvt-lockup__tab" d="M41 0H0V48H41V0Z"/><path class="rvt-lockup__trident" d="M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z"/></svg>
       <span class="rvt-lockup__title">Rivet 3 Guide</span>
     </a>
-    <a class="site-header__cta site-header__checker" href="#site-checker">Site Checker Idea<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z"/></svg></a>
     <span class="rvt-badge site-header__badge"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M8 5a2 2 0 1 0-4 0v1.764c0 .31-.072.617-.21.894L3.617 8h4.764l-.171-.342A2 2 0 0 1 8 6.764zm2 1.764L10.618 8H12v2H0V8h1.382L2 6.764V5a4 4 0 0 1 3-3.874V0h2v1.126c1.725.444 3 2.01 3 3.874z"/></svg><span><span class="sr-only">Version </span>v3.0</span></span>
     <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
@@ -3290,7 +3316,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
 <script src="lib/marked.min.js"></script>
 <script src="lib/purify.min.js"></script>
-<script src="site-checker/site-checker.js"></script>
 <script>
 (() => {
   const app = document.getElementById('app');
@@ -4869,6 +4894,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     if (content === 'stats') return lpSectionIntro({...s, meta: 'Why IU', title: 'IU by the numbers', body: 'A big campus with the support to make it feel small.', link: 'About IU', media: statGroupEl('default', STAT_DEMO, '*Statistics are current as of 2024')});
     return lpSectionIntro(s);
   };
+  /* rvt-loader markup: role="status" + a visually hidden "Loading" label; the eight circles are decoration (aria-hidden). */
+  const loaderEl = (size = 'md', reduced = false, label = 'Loading') =>
+    `<span class="rvt-loader${size === 'md' ? '' : ' rvt-loader--' + size}${reduced ? ' rvt-loader--reduced' : ''}" role="status">` +
+    Array.from({length: 8}, (_, i) => `<span class="rvt-loader__arm" style="--i:${i}" aria-hidden="true"><span class="rvt-loader__dot"></span></span>`).join('') +
+    `<span class="sr-only">${label}</span></span>`;
   const demos = {
     /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
        Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own
@@ -5417,6 +5447,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       html: layout => heroStatementEl(['single', 'double', 'triple'].includes(layout) ? layout : 'single'),
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-hero-statement a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
+    },
+    /* rvt-loader: all three sizes side by side (Sm, Md, Lg), each labelled underneath. The "Motion" radio shows the Default wave or the
+       Reduced motion version (in the real component the media query picks it). No Breakpoint=Desktop frame: the row is 24 + 48 + 64 plus two
+       spacing/64 gaps = 264px, so the stage is capped at 270px. */
+    'loading-indicator': {
+      maxWidth: 270, // measured row width 264px (Sm 24 + Md 48 + Lg 64 + 2 x spacing/64), rounded up
+      option: {id: 'motion', label: 'Motion', choices: [
+        {id: 'default', label: 'Default'},
+        {id: 'reduced', label: 'Reduced motion'}
+      ]},
+      html: (_, motion) => `<ul class="rvt-loader-row">${[['sm', 'Sm'], ['md', 'Md'], ['lg', 'Lg']].map(([sz, lbl]) =>
+        `<li class="rvt-loader-item">${loaderEl(sz, motion === 'reduced')}<span class="rvt-loader-item__label" aria-hidden="true">${lbl}</span></li>`).join('')}</ul>`
     },
     'empty-state': {
       maxWidth: 1024, // Figma rvt-empty-state, Breakpoint=Desktop frame width (Files Added=False and True are both 1024px)
@@ -6513,36 +6555,30 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   }
   function drawerHere(section, slug, landing) { drawerAt = {section, slug, landing}; if (drawerEl && drawerEl.classList.contains('is-open')) renderDrawer(); }
 
-  /* Site Checker Idea (prototype, site-checker/site-checker.js) builds its page and its before/after view with these, so nothing is restyled or reinvented. */
-  window.RivetGuide = {esc, icon, icon12, P, P12, hero, themeTabs, wireThemeTabs, getTheme, setTheme, wireLayoutFrame,
-    heroCalloutEl, lpH, lpNarrow, lpSection, lpListHub, lpQuote, lpPlaceholder, esSticker};
   const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details'];
   let themePage = null; // the example page whose theme choice is current
   function route() {
     const slug = decodeURIComponent(location.hash.slice(1));
     const c = slug && (list.find(x => x.slug === slug) || layouts.find(x => x.slug === slug));
     const onDoc = slug !== 'token-changes' && !!c;
-    const isChecker = slug === 'site-checker' || slug.startsWith('site-checker/'); // site-checker/r=... is a shared report
     /* Header links and the side menu follow the section you are in. */
     const inLayouts = slug === 'layouts' || !!(c && c.layout);
     /* Foundations (#foundations; the old #text-styles and #token-details links still work) and the token guide it links to. */
     const inFoundations = FOUNDATION_SLUGS.includes(slug) || slug === 'token-changes';
     /* aria-current="page" on the section's own page (Home for Components, the Layouts index for Layouts), "true" deeper inside it. */
-    const section = isChecker ? 'site-checker' : inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
-    const landing = slug === '' || isChecker || slug === 'layouts' || FOUNDATION_SLUGS.includes(slug);
+    const section = inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
+    const landing = slug === '' || slug === 'layouts' || FOUNDATION_SLUGS.includes(slug);
     document.querySelectorAll('.site-nav__link').forEach(a => { if (a.dataset.nav === section) a.setAttribute('aria-current', landing ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
-    document.querySelectorAll('.site-header__checker').forEach(a => { if (isChecker) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     drawerHere(section, onDoc ? c.slug : null, landing);
     document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
     /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark, even straight from another
        example page; the choice holds only while you stay on that page (themePage), and leaving it clears the choice. */
     if (c && demos[c.slug]) { if (themePage !== c.slug) setTheme(DEFAULT_THEME); themePage = c.slug; }
-    else if (isChecker) { if (themePage !== 'site-checker') setTheme(DEFAULT_THEME); themePage = 'site-checker'; } // the checker's before/after view has the theme switcher
     else { clearTheme(); themePage = null; }
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (isChecker && window.SiteChecker) window.SiteChecker.render(app); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (c) renderDoc(c); else renderIndex();
+    if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (c) renderDoc(c); else renderIndex();
     window.scrollTo(0, 0);
   }
 
@@ -6590,19 +6626,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
      The header shows sample site sections; with side navigation the guide's own side menu stands in for the section menu. */
   const frameQuery = new URLSearchParams(location.search);
   const frameSlug = frameQuery.get('frame');
-  if (frameSlug === 'site-checker-view' && window.SiteChecker) {
-    /* Site Checker Idea: the checked page, before or after the edits, in Rivet components. No sample site sections, no side menu. */
-    document.body.classList.add('is-frame');
-    document.title = 'Site Checker: before and after';
-    const nav = document.querySelector('.site-nav'); if (nav) nav.style.display = 'none';
-    const st = window.SiteChecker.frameState();
-    const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = (st && st.siteName) || 'Site Checker';
-    app.innerHTML = window.SiteChecker.framePage(frameQuery);
-    setTheme(frameQuery.get('theme') || DEFAULT_THEME);
-    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
-    window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.rvtTheme) setTheme(e.data.rvtTheme); });
-    return;
-  }
   if (frameSlug && layoutPages[frameSlug]) {
     document.body.classList.add('is-frame');
     document.title = 'Layout example';
@@ -6674,8 +6697,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     buildDrawer([
       {id: 'components', name: 'Components', href: '#', items: list.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
       {id: 'layouts', name: 'Layouts', href: '#layouts', items: layouts.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
-      {id: 'foundations', name: 'Foundations', href: '#foundations'},
-      {id: 'site-checker', name: 'Site Checker Idea', href: '#site-checker'}
+      {id: 'foundations', name: 'Foundations', href: '#foundations'}
     ], 'Rivet 3 Guide home');
     route(); window.addEventListener('hashchange', route);
   })

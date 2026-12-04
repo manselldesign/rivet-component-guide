@@ -71,6 +71,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll shadow at the edge appears and disappears instantly, with no fade.
+
 Shared rules: header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right; in a `<table>` add it to the first and last cell's own padding. On Mobile the table is `width: 100%` and scrolls sideways only when its columns overflow, and down inside itself only when it's taller than 80% of the screen; never add scrolling when everything fits. The table cell is the hidden `_rvt-table-cell` component.
 
 | Element | Desktop Default | Mobile Default | Compact (both devices) |

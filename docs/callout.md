@@ -47,6 +47,8 @@ A highlighted box that draws attention to one thing on a page, like an upcoming 
 
 ## Developer spec checklist
 
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+
 ### Layout by device
 
 | Element | Desktop | Mobile |

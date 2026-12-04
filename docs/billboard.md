@@ -70,6 +70,8 @@ A large block that pairs a big image with a short title, a sentence or two, and 
 
 ## Developer spec checklist
 
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+
 Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow and description are optional; the image, title and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
 
 Breakpoint: the billboard switches between its two layouts on its own width, not the screen's. Side by side at 800px wide or more; stacked under 800px. The stacked layout always uses the Mobile token values (the Mobile column below), even on a wide screen.

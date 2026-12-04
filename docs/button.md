@@ -81,6 +81,8 @@ An application section might use every button size:
 
 ## Developer spec checklist
 
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+
 Buttons inside app components (Alert buttons, Dialog, File input, Empty state) are always Large (`component/button/height-lg`, 40px), never Extra-large.
 
 Buttons keep the same height on Desktop and Mobile: every size uses its own fixed `component/button/height-*` token, so nothing shrinks on phones.
