@@ -199,6 +199,33 @@ Some backgrounds and rules run past the gutter (the quote band, stat group lines
 
 Gutters, reading widths and page spacing are tokens (`--rvt-spacing-16/24/48`, `--rvt-layout-reading-width`, `--rvt-layout-reading-width-sm`, `--rvt-layout-page-top`, `--rvt-layout-section-gap`, `--rvt-layout-section-gap-heading`, `--rvt-layout-section-edge`). The page box (1440), column (1160), side menu (280) and text column (920) don't have tokens yet: keep them as the local custom properties above so they can be swapped for tokens later without hunting for numbers.
 
+## Theming
+
+Every component works in all three themes: Light, Dark and Crimson. That doesn't mean every component gets a theme setting. In Site Builder, editors pick a theme for a **section**, and everything inside that section follows it.
+
+### Who gets a theme setting
+
+| Group | Theme setting for editors | Components |
+| --- | --- | --- |
+| Section-level | Yes: Light, Dark or Crimson | Heroes, stat group, quote, text essay, image hub, billboard, callout, list hub, section intro (with its card row) |
+| Inside a section | No: follows its section | Cards, buttons, links, badges, form fields, alerts, tables, accordion, tabs, steps, timeline, breadcrumbs, pagination, contact card, empty state |
+| Page frame | No: fixed rule | Header bar and side menu: Light, unless the whole page is set to Dark. Footer: follows the page |
+
+### Why sections, not components
+- Editors only see a theme choice on the big blocks they move around, where colour shapes the page
+- Nobody can make one crimson card in a row of white cards, or a dark button on a crimson band
+- The page spacing rules compare sections, so they keep working however the page is rearranged
+- A page type can turn the setting off. Details pages may allow few or no section themes (still to be decided)
+
+### Open and edged components
+When the theme changes between two sections, each side gets `layout/section-edge` (128px, 72px on phones) of its own colour. Only the stat group is edged: its own full-width lines start and end it, so the colour ends right on its line, with no space. Every other component is open, including the callout and billboard: their boxes keep their own darker fill inside a coloured section.
+
+### Rules for builders
+- One theme class on the section wrapper (`rvt-theme-light`, `rvt-theme-dark` or `rvt-theme-crimson`). Everything inside uses `--rvt-` theme tokens, so it switches on its own
+- Components never carry their own colour choice. The table header, the footer and the cards all follow the theme they sit in
+- Check text and borders against WCAG 2.1 AA in all three themes
+- In Figma, the theme is a variable mode set on the section frame or instance, never a "Color" option inside a component
+
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
 
