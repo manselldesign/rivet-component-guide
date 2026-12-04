@@ -12,6 +12,7 @@ The front door of a site or a section. A hero sets the tone, then rows of stats,
 - Use it for a home page or the first page of a section, when readers need an overview and a way in
 - Use it when the section has several kinds of content to show: programs, stories, news and quick links
 - Use it with side navigation when the section has its own menu of pages
+- The home page (the site's root) is always one column. Never add side navigation to it
 
 ## When not to use it
 
@@ -21,8 +22,8 @@ The front door of a site or a section. A hero sets the tone, then rows of stats,
 
 ## Types
 
-- **With side navigation:** The site or section menu sits on the left and stays in place while the page scrolls. The menu title is this page, so no item in the menu is marked current
-- **Without side navigation:** The page content is centered under a full-width header
+- **Home page, without side navigation:** The page content is centered under a full-width header. The home page (the site's root) always uses this type. The header already lists the top-level sections, so a side menu would only repeat it
+- **Section page, with side navigation:** For the first page of a section, like "Admissions". The section's menu sits on the left and stays in place while the page scrolls. The menu title is this page, so no item in the menu is marked current. The section is current in the header
 
 On Mobile both types look the same: one column, no side navigation.
 

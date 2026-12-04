@@ -5898,13 +5898,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     html: type => layoutFrame('layout-details-page', type || 'sidenav'),
     wire: wireLayoutFrame
   };
-  /* Index Page: Type is the dropdown (with or without side navigation); "Hero type" switches the hero, like the layout's hero options. */
+  /* Index Page: Type is the dropdown. The home page (site root) is always one column, so it comes first; a section index page (Admissions) shows the side navigation.
+     "Hero type" switches the hero, like the layout's hero options. */
   demos['layout-index-page'] = {
     note: 'Shows how I envision the layout in all its glory. 🤘',
     variantLabel: 'Select type',
     variants: [
-      {id: 'sidenav', label: 'With side navigation'},
-      {id: 'full', label: 'Without side navigation'}
+      {id: 'full', label: 'Home page, without side navigation'},
+      {id: 'sidenav', label: 'Section page, with side navigation'}
     ],
     select2: {label: 'Hero type', choices: [
       {id: 'statement-single', label: 'Statement, one image'},
@@ -5914,7 +5915,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       {id: 'split', label: 'Split'}
     ]},
     action: 'Open full size',
-    html: (type, opt, hero) => layoutFrame('layout-index-page', type || 'sidenav', hero || 'statement-single'),
+    html: (type, opt, hero) => layoutFrame('layout-index-page', type || 'full', hero || 'statement-single'),
     wire: wireLayoutFrame
   };
   const demoSection = c => {
@@ -6558,9 +6559,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     document.body.classList.add('is-frame');
     document.title = 'Layout example';
     const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = 'Bloomington';
-    const isIndex = frameSlug === 'layout-index-page'; /* the Index Page example is the site's home page: no section is current */
+    const isIndex = frameSlug === 'layout-index-page';
+    /* Rule: the home page (site root) is always one column. So the Index Page without side navigation is the IU Bloomington home page (no section current),
+       and with side navigation it is the Admissions section's index page: Admissions is current in the header and its children fill the side menu (2026-12-04). */
+    const isHome = isIndex && frameQuery.get('sidenav') === '0';
+    const ADMISSIONS = ['Admissions Paths', 'Apply', 'Class profile', 'Meet Your Admissions Counselors', 'Orientation', 'Planning for IU', 'Precollege Opportunities', 'Steps to Enroll', 'Visit IU'];
+    const current = isHome ? -1 : isIndex ? 0 : 1;
     document.querySelector('.site-nav').innerHTML = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map((t, i) =>
-      `<a class="site-nav__link" href="#"${i === 1 && !isIndex ? ' aria-current="true"' : ''}>${t}</a>`).join('');
+      `<a class="site-nav__link" href="#"${i === current ? ' aria-current="true"' : ''}>${t}</a>`).join('');
     document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
     /* Header tools, as in the v1.4 Bloomington prototype: Visit and Apply CTAs, then Search (before the side menu's Menu button). */
     document.getElementById('rail-toggle').insertAdjacentHTML('beforebegin', `<div class="site-header__tools">
@@ -6568,20 +6574,22 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <button type="button" class="site-header__search"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg><span class="sr-only">Search</span></button>
     </div>`);
     if (frameQuery.get('sidenav') !== '0') {
-      list = (isIndex ? ['Admissions', 'Academics', 'Campus life', 'Athletics', 'Research', 'About IU'] : ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries']).map((name, i) => ({slug: 'page-' + i, name}));
+      list = (isIndex ? ADMISSIONS : ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries']).map((name, i) => ({slug: 'page-' + i, name}));
       buildRail();
       document.body.classList.add('has-rail');
       document.querySelector('#rail').setAttribute('aria-label', 'Section menu');
-      document.querySelector('#rail .rail-title-label').textContent = isIndex ? 'IU Bloomington' : 'Academics';
+      document.querySelector('#rail .rail-title-label').textContent = isIndex ? 'Admissions' : 'Academics';
       markRail(isIndex ? null : 'page-1'); /* an index page is the section's top page: the menu title, so no item is current */
       railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
     }
     /* Mobile menu in the example: the sample sections; Academics opens its pages (with the side menu), the others are plain links. */
     if (!railToggle) { railToggle = document.getElementById('rail-toggle'); railToggle.hidden = false; railToggle.addEventListener('click', () => setDrawer(true)); desktop.addEventListener('change', () => setDrawer(false)); }
-    const academics = frameQuery.get('sidenav') !== '0' && !isIndex ? list.map(c => ({slug: c.slug, name: c.name, href: '#'})) : [];
-    buildDrawer(['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map(t => ({id: t, name: t, href: '#', items: t === 'Academics' ? academics : []})), 'Bloomington home');
-    if (isIndex) drawerHere(null, null, true); /* home page: the menu opens on the top level, nothing current */
-    else drawerHere('Academics', academics.length ? 'page-1' : null, false);
+    const section = isIndex ? 'Admissions' : 'Academics';
+    const pages = frameQuery.get('sidenav') !== '0' ? list.map(c => ({slug: c.slug, name: c.name, href: '#'})) : [];
+    buildDrawer(['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map(t => ({id: t, name: t, href: '#', items: t === section ? pages : []})), 'Bloomington home');
+    if (isHome) drawerHere(null, null, true); /* home page: the menu opens on the top level, nothing current */
+    else if (isIndex) drawerHere('Admissions', null, false); /* section index: opens on Admissions, no page current */
+    else drawerHere('Academics', pages.length ? 'page-1' : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
     /* Theme presets: Light = the feature sections (hero + stats, image hub, quote: [data-band]) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
     const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); applySectionEdges(getTheme()); };
