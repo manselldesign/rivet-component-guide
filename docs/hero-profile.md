@@ -27,6 +27,7 @@ A profile hero opens a person's page with their photo, name, credentials and job
 ### Width
 - **Full width:** Use it on pages with no sidebar
 - **With sidebar:** A narrower version for pages with a side menu
+- On phones, both widths stack into one column, so there is no separate phone version of either
 
 ### Optional parts
 - **Breadcrumbs:** The trail to this page, above the name. Leave them out only on top-level pages

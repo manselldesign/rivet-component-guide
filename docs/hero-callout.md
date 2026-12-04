@@ -21,6 +21,7 @@ The callout hero is the default hero, the banner at the top of most pages. It sh
 ### Layout
 - **Side by side:** Text on the left, card on the right. Use it in full-width pages
 - **Stacked:** The card sits under the text. Use it in narrower content areas
+- On phones, both layouts stack into one column, so there is no separate phone version of either
 
 ### Breakpoint
 - **Desktop:** Buttons sit side by side
