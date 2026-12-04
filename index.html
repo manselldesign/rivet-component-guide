@@ -2387,32 +2387,32 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-dialog__close{transition:none}
   dialog.rvt-dialog[open],dialog.rvt-dialog[open]::backdrop{animation:none}
 }
-/* ---------- rvt-loader (Loading indicator page example, Developer spec checklist) ----------
+/* ---------- rvt-loading-indicator (Loading indicator page example, Developer spec checklist) ----------
    Eight circles in a ring. One at a time, clockwise, each circle grows from 60% to full size and from 50% to full opacity, then eases back.
    Sizes: Sm 24px, Md 48px (default), Lg 64px. Each circle is 20% of the ring's size; circle centers sit 40% of the size from the middle.
    Color icon/accent (crimson on Light, light brand tones on Dark and Crimson), so it follows the theme.
    One loop is 1.6s with an even ease-in-out (cubic-bezier(.45,0,.55,1)); each circle starts 0.2s after the one before it.
    Reduced motion (prefers-reduced-motion: reduce): circles stay at 80% size and only fade, 35% to full opacity, in a slower 2.4s wave.
    Accessibility: the wrapper is role="status" with a visually hidden "Loading" label, so screen readers announce it once; the circles are aria-hidden.
-   .rvt-loader--reduced is for the dochub example only (the "Motion" radio); the real component switches on the media query. */
-.rvt-loader{--loader-size:48px;--loader-dur:1.6s;position:relative;display:inline-block;flex:none;width:var(--loader-size);height:var(--loader-size);color:var(--rvt-icon-accent)}
-.rvt-loader--sm{--loader-size:24px}
-.rvt-loader--lg{--loader-size:64px}
-.rvt-loader__arm{position:absolute;inset:0;transform:rotate(calc(var(--i) * 45deg))}
-.rvt-loader__dot{position:absolute;top:0;left:50%;width:calc(var(--loader-size) * .2);height:calc(var(--loader-size) * .2);margin-left:calc(var(--loader-size) * -.1);
+   .rvt-loading-indicator--reduced is for the dochub example only (the "Motion" radio); the real component switches on the media query. */
+.rvt-loading-indicator{--loader-size:48px;--loader-dur:1.6s;position:relative;display:inline-block;flex:none;width:var(--loader-size);height:var(--loader-size);color:var(--rvt-icon-accent)}
+.rvt-loading-indicator--sm{--loader-size:24px}
+.rvt-loading-indicator--lg{--loader-size:64px}
+.rvt-loading-indicator__arm{position:absolute;inset:0;transform:rotate(calc(var(--i) * 45deg))}
+.rvt-loading-indicator__dot{position:absolute;top:0;left:50%;width:calc(var(--loader-size) * .2);height:calc(var(--loader-size) * .2);margin-left:calc(var(--loader-size) * -.1);
   border-radius:var(--rvt-border-radius-full);background:currentColor;opacity:.5;transform:scale(.6);
-  animation:rvt-loader-wave var(--loader-dur) cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc((var(--i) / 8 - 1) * var(--loader-dur))}
-@keyframes rvt-loader-wave{0%{transform:scale(.6);opacity:.5}25%{transform:scale(1);opacity:1}50%,100%{transform:scale(.6);opacity:.5}}
-@keyframes rvt-loader-fade{0%,100%{opacity:.35}30%{opacity:1}}
-.rvt-loader--reduced{--loader-dur:2.4s}
-.rvt-loader--reduced .rvt-loader__dot{transform:scale(.8);animation-name:rvt-loader-fade}
+  animation:rvt-loading-indicator-wave var(--loader-dur) cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc((var(--i) / 8 - 1) * var(--loader-dur))}
+@keyframes rvt-loading-indicator-wave{0%{transform:scale(.6);opacity:.5}25%{transform:scale(1);opacity:1}50%,100%{transform:scale(.6);opacity:.5}}
+@keyframes rvt-loading-indicator-fade{0%,100%{opacity:.35}30%{opacity:1}}
+.rvt-loading-indicator--reduced{--loader-dur:2.4s}
+.rvt-loading-indicator--reduced .rvt-loading-indicator__dot{transform:scale(.8);animation-name:rvt-loading-indicator-fade}
 @media (prefers-reduced-motion:reduce){
-  .rvt-loader{--loader-dur:2.4s}
-  .rvt-loader .rvt-loader__dot{transform:scale(.8);animation-name:rvt-loader-fade}
+  .rvt-loading-indicator{--loader-dur:2.4s}
+  .rvt-loading-indicator .rvt-loading-indicator__dot{transform:scale(.8);animation-name:rvt-loading-indicator-fade}
 }
-.rvt-loader-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-64);margin:0;padding:0;list-style:none}
-.rvt-loader-item{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);margin:0}
-.rvt-loader-item__label{display:block;contain:inline-size;align-self:stretch;margin:0;text-align:center;color:var(--rvt-text-default);
+.rvt-loading-indicator-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-64);margin:0;padding:0;list-style:none}
+.rvt-loading-indicator-item{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);margin:0}
+.rvt-loading-indicator-item__label{display:block;contain:inline-size;align-self:stretch;margin:0;text-align:center;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
 /* Reduced motion, site-wide gaps: these hover fades had no reduced-motion rule yet. */
 @media (prefers-reduced-motion:reduce){.rvt-accordion__body a,.rvt-list-hub__link,.rvt-list-hub__arrow{transition:none}}
@@ -4894,10 +4894,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     if (content === 'stats') return lpSectionIntro({...s, meta: 'Why IU', title: 'IU by the numbers', body: 'A big campus with the support to make it feel small.', link: 'About IU', media: statGroupEl('default', STAT_DEMO, '*Statistics are current as of 2024')});
     return lpSectionIntro(s);
   };
-  /* rvt-loader markup: role="status" + a visually hidden "Loading" label; the eight circles are decoration (aria-hidden). */
+  /* rvt-loading-indicator markup: role="status" + a visually hidden "Loading" label; the eight circles are decoration (aria-hidden). */
   const loaderEl = (size = 'md', reduced = false, label = 'Loading') =>
-    `<span class="rvt-loader${size === 'md' ? '' : ' rvt-loader--' + size}${reduced ? ' rvt-loader--reduced' : ''}" role="status">` +
-    Array.from({length: 8}, (_, i) => `<span class="rvt-loader__arm" style="--i:${i}" aria-hidden="true"><span class="rvt-loader__dot"></span></span>`).join('') +
+    `<span class="rvt-loading-indicator${size === 'md' ? '' : ' rvt-loading-indicator--' + size}${reduced ? ' rvt-loading-indicator--reduced' : ''}" role="status">` +
+    Array.from({length: 8}, (_, i) => `<span class="rvt-loading-indicator__arm" style="--i:${i}" aria-hidden="true"><span class="rvt-loading-indicator__dot"></span></span>`).join('') +
     `<span class="sr-only">${label}</span></span>`;
   const demos = {
     /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
@@ -5448,7 +5448,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-hero-statement a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
-    /* rvt-loader: all three sizes side by side (Sm, Md, Lg), each labelled underneath. The "Motion" radio shows the Default wave or the
+    /* rvt-loading-indicator: all three sizes side by side (Sm, Md, Lg), each labelled underneath. The "Motion" radio shows the Default wave or the
        Reduced motion version (in the real component the media query picks it). No Breakpoint=Desktop frame: the row is 24 + 48 + 64 plus two
        spacing/64 gaps = 264px, so the stage is capped at 270px. */
     'loading-indicator': {
@@ -5457,8 +5457,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
         {id: 'default', label: 'Default'},
         {id: 'reduced', label: 'Reduced motion'}
       ]},
-      html: (_, motion) => `<ul class="rvt-loader-row">${[['sm', 'Sm'], ['md', 'Md'], ['lg', 'Lg']].map(([sz, lbl]) =>
-        `<li class="rvt-loader-item">${loaderEl(sz, motion === 'reduced')}<span class="rvt-loader-item__label" aria-hidden="true">${lbl}</span></li>`).join('')}</ul>`
+      html: (_, motion) => `<ul class="rvt-loading-indicator-row">${[['sm', 'Sm'], ['md', 'Md'], ['lg', 'Lg']].map(([sz, lbl]) =>
+        `<li class="rvt-loading-indicator-item">${loaderEl(sz, motion === 'reduced')}<span class="rvt-loading-indicator-item__label" aria-hidden="true">${lbl}</span></li>`).join('')}</ul>`
     },
     'empty-state': {
       maxWidth: 1024, // Figma rvt-empty-state, Breakpoint=Desktop frame width (Files Added=False and True are both 1024px)
