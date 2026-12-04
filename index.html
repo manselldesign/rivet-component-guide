@@ -6611,7 +6611,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
     const applySectionEdges = base => {
-      const EDGED = '.rvt-stat-group';
+      const EDGED = '.rvt-stat-group'; /* the only edged component (decided 2026-12-04): callout, list hubs and card rows are open */
       /* Feature sections (2026-12-04): the quote, the text essay and an image hub with an intro always get layout/section-edge (128 / 72) above them and above
          the section after them, whatever the themes, so they never feel squished on a page where nothing changes colour. A plain photo image hub (no intro,
          as in Details running text) keeps the normal gaps. */

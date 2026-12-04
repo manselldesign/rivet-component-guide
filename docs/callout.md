@@ -49,6 +49,8 @@ A highlighted box that draws attention to one thing on a page, like an upcoming 
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
+In a page layout: the callout has no outside space and is an open component. When its section's theme differs from the section next to it, the page adds `layout/section-edge` (128px, 72px on phones) of the section's colour around it. On a Crimson section the box keeps its own darker fill inside the crimson.
+
 ### Layout by device
 
 | Element | Desktop | Mobile |

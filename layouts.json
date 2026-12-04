@@ -5,7 +5,7 @@
       "name": "Details Page",
       "summary": "Present long-form, detailed information about a single topic.",
       "status": "working",
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "figma": "https://www.figma.com/design/3ztBUj7Onj0SwC8XoHy99h/03-Details-Page-Type?node-id=12216-4765"
     },
     {
@@ -13,7 +13,7 @@
       "name": "Index Page",
       "summary": "Introduce a section of a site and point readers to the pages inside it.",
       "status": "working",
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "figma": "https://www.figma.com/design/aa3wJu68nA3YBh9YIIWf8E/01-Index-Page?node-id=10254-24206"
     }
   ]
