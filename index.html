@@ -3203,6 +3203,33 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp-band--plain+.lp-sec:not(.lp-sec--head){padding-top:60px}
 }
 
+/* Section-theme spacing rule v4 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
+   The page compares each section with its neighbours. Same theme: the normal gap, always on top (spacing/80; spacing/128 above a section with a heading;
+   60 / 96 on phones). Different theme (a colour edge): each side of the edge pads its own side, by the component at that end:
+   open components (bare text or photos: image hub, quote, text essay, card rows, headings) spacing/128 (96 on phones); edged components (with their own
+   full-width lines: stat group) spacing/48 (36 on phones). The first section starts with the space above the hero (96 / 32).
+   Classes set by script (applySectionEdges): lp-edge-top / lp-edge-bottom where the theme changes; lp-edged-top / lp-edged-bottom where the component at that end is edged.
+   Replaces the band rules above (v3, v3.1). */
+.lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-spacing-80);padding-bottom:0}
+.lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-spacing-80)}
+.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-spacing-128)}
+.lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-spacing-128)}
+.lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-spacing-128)}
+.lp>.lp-edge-top.lp-edged-top{padding-top:var(--rvt-spacing-48)}
+.lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:var(--rvt-spacing-48)}
+.lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
+.lp>.lp-edge-bottom+.lp-band--footer{margin-top:0}
+@media (max-width:767px){
+  .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{padding-top:60px}
+  .lp>.lp-sec:not(.lp-sec--head){padding-top:60px}
+  .lp>.lp-sec.lp-sec--head{padding-top:96px}
+  .lp>.lp-edge-top.lp-edge-top{padding-top:96px}
+  .lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:96px}
+  .lp>.lp-edge-top.lp-edged-top{padding-top:36px}
+  .lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:36px}
+  .lp>:first-child:first-child{padding-top:32px}
+}
+
 /* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/32 at 1024px windows and wider, spacing/24 below.
    Columns follow the row's own width, not the window, so a row beside the side menu gets fewer, wider cards:
    1 column under 600px of row width, 2 from 600, 3 from 900 (so 920px text-width rows get 3), 4 from 1280 (4-column grids only). Sidebar split (1/3 + 2/3) from 900.
@@ -6549,7 +6576,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     else drawerHere('Academics', academics.length ? 'page-1' : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
     /* The quote band is Crimson on a Light page (as in the layout); on Dark and Crimson pages it follows the page. The footer always follows the page (Light footer on a Light page). */
-    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => { el.classList.toggle('rvt-theme-crimson', getTheme() === 'light'); el.classList.toggle('lp-band--plain', getTheme() !== 'light'); }); };
+    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() !== 'crimson')); applySectionEdges(getTheme()); };
+    /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
+       between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
+    const applySectionEdges = base => {
+      const EDGED = '.rvt-stat-group';
+      const themeOf = el => (el.className.match(/rvt-theme-(light|dark|crimson)/) || [])[1] || base;
+      const edged = el => !!el && (el.matches(EDGED) || !!el.querySelector(EDGED));
+      document.querySelectorAll('.lp').forEach(lp => { const kids = [...lp.children]; kids.forEach((el, i) => {
+        const prev = kids[i - 1], next = kids[i + 1];
+        el.classList.toggle('lp-edge-top', !!prev && themeOf(prev) !== themeOf(el));
+        el.classList.toggle('lp-edge-bottom', !!next && themeOf(next) !== themeOf(el) && !next.classList.contains('lp-band--footer'));
+        el.classList.toggle('lp-edged-top', edged(el.firstElementChild));
+        el.classList.toggle('lp-edged-bottom', edged(el.lastElementChild));
+      }); });
+    };
     frameTheme(frameQuery.get('theme') || DEFAULT_THEME);
     demos['card-contact'].wire(app);
     demos.accordion.wire(app);
