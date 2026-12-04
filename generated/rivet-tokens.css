@@ -255,6 +255,7 @@
 	--rvt-background-danger-strong: var(--rvt-color-status-danger-main);
 	--rvt-background-danger-subtle: var(--rvt-color-status-danger-background);
 	--rvt-background-default: var(--rvt-color-base-ultra-light);
+	--rvt-background-overlay: var(--rvt-color-base-ultra-dark);
 	--rvt-background-info-container: var(--rvt-color-status-info-container);
 	--rvt-background-info-strong: var(--rvt-color-status-info-main);
 	--rvt-background-info-subtle: var(--rvt-color-status-info-background);
@@ -414,6 +415,7 @@
 	--rvt-background-danger-strong: var(--rvt-color-status-danger-main);
 	--rvt-background-danger-subtle: var(--rvt-color-base-ultra-dark);
 	--rvt-background-default: var(--rvt-color-base-main);
+	--rvt-background-overlay: var(--rvt-color-base-ultra-dark);
 	--rvt-background-info-container: var(--rvt-color-status-info-container);
 	--rvt-background-info-strong: var(--rvt-color-status-info-main);
 	--rvt-background-info-subtle: var(--rvt-color-base-ultra-dark);
@@ -573,6 +575,7 @@
 	--rvt-background-danger-strong: var(--rvt-color-status-danger-main);
 	--rvt-background-danger-subtle: var(--rvt-color-brand-ultra-dark);
 	--rvt-background-default: var(--rvt-color-brand-main);
+	--rvt-background-overlay: var(--rvt-color-base-ultra-dark);
 	--rvt-background-info-container: var(--rvt-color-status-info-container);
 	--rvt-background-info-strong: var(--rvt-color-status-info-main);
 	--rvt-background-info-subtle: var(--rvt-color-brand-ultra-dark);

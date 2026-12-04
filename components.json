@@ -140,7 +140,7 @@
       "name": "Dialog",
       "summary": "A dialog is a small window that opens over the page to ask for a decision or a few details, like confirming a deletion or saving changes before leaving a form.",
       "status": "ready-for-dev",
-      "updated": "2026-11-24",
+      "updated": "2026-12-04",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-21"
     },
     {
@@ -180,7 +180,7 @@
       "name": "Footer",
       "summary": "The band at the bottom of every page with IU contact details, key links, social media links and required legal links.",
       "status": "ready-for-dev",
-      "updated": "2026-11-24",
+      "updated": "2026-12-04",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-16"
     },
     {

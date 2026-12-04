@@ -55,7 +55,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a full-screen `color/base/ultra-dark` overlay at 85% behind the dialog, the same in every theme. Close button: 16px `rvt-close` in `icon/strong`, `spacing/16` from the top and right edges.
+Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a full-screen `background/overlay` overlay (`color/base/ultra-dark`) at 85% behind the dialog, the same in every theme. Close button: 16px `rvt-close` in `icon/strong`, `spacing/16` from the top and right edges.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

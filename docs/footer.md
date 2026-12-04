@@ -19,7 +19,8 @@ The footer is the band at the bottom of every page with the university's contact
 
 ## Types
 
-### Color
+### Theme
+The footer takes the theme of the area it sits in, like every other component, so there is one footer for all three:
 - **Light:** Use it on most sites
 - **Crimson:** Use it for a stronger brand look, like an admissions or campaign site
 - **Dark:** Use it when the site's header or design is dark

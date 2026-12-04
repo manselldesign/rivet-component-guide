@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -703,6 +703,21 @@
             },
             "replaces": "--rvt-color-theme-background",
             "action": "add (replaces --rvt-color-theme-background)"
+          },
+          {
+            "name": "background/overlay",
+            "css": "--rvt-background-overlay",
+            "light": "#000000",
+            "dark": "#000000",
+            "crimson": "#000000",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-dark",
+              "dark": "--rvt-color-base-ultra-dark",
+              "crimson": "--rvt-color-base-ultra-dark"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-04: new theme token for the dimmed page behind a modal dialog (was the raw primitive color/base/ultra-dark)."
           },
           {
             "name": "background/info-container",
