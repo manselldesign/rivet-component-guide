@@ -3001,7 +3001,6 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   body.is-frame.has-rail .rail-title{line-height:20px;padding-bottom:15px}
 }
 .lp-sec{padding-top:var(--rvt-spacing-64)}
-.lp-band--quote,.lp-band--footer{margin-top:var(--rvt-spacing-64)}
 /* Footer in a layout (2026-11-30). Without side navigation it follows the header's rules: on Desktop its content sits spacing/24 from the left
    and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
    With side navigation it stays in the main content column, flush left with the other sections. */
@@ -3045,9 +3044,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    so every section's left and right edges line up. Only the text essay stays at text width, centered in its band.
    A section that opens with a section heading (section intros, list hubs) has spacing/96 above it; everything else spacing/64. */
 .lp-sec--head{padding-top:var(--rvt-spacing-96)}
-.lp-band--crimson{margin-top:var(--rvt-spacing-64)}
-.lp-band--crimson .lp-te{padding-top:var(--rvt-spacing-128)}
-.lp-band--crimson .lp-ih{padding-top:var(--rvt-spacing-128);padding-bottom:var(--rvt-spacing-80)}
 .lp-stack--billboards{gap:var(--rvt-spacing-64)}
 /* rvt-section-intro (Default type: Featured card grid and Default card grid), in a layout. The section's own padding is set to 0; the layout spacing does the work.
    Left: text on the left, the button on the right, bottom-aligned, spacing/64 apart. Centered: stacked and centered, spacing/40 to the button. */
@@ -3161,20 +3157,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-hero-split__list{padding-bottom:0}
 .lp>.wrap:first-child{padding-top:var(--rvt-spacing-96)}
 .lp-sec{padding-top:var(--rvt-spacing-80)}
-.lp-sec--head,.lp-band--crimson+.lp-sec,.lp-band--quote+.lp-sec{padding-top:var(--rvt-spacing-128)}
+.lp-sec--head{padding-top:var(--rvt-spacing-128)}
 .rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-80)}
 .rvt-text-block>:first-child{margin-top:0}
-.lp-band--crimson,.lp-band--quote{margin-top:var(--rvt-spacing-128)}
-.lp-band--footer{margin-top:var(--rvt-spacing-80)}
-.lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
 @media (max-width:767px){
   .lp>.wrap:first-child{padding-top:32px}
   .lp-sec{padding-top:60px}
-  .lp-sec--head,.lp-band--crimson+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
+  .lp-sec--head{padding-top:96px}
   .rvt-text-block__h1,.rvt-text-block__heading{margin-top:60px}
-  .lp-band--crimson,.lp-band--quote{margin-top:96px}
-  .lp-band--footer{margin-top:60px}
-  .lp-band--crimson+.lp-band--quote,.lp-band--quote+.lp-band--crimson{margin-top:0}
 }
 
 /* Quote in a layout beside the side menu: Compact from 1024px up (two columns); below that the page is one column, so it uses Impact. */
@@ -3183,60 +3173,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-quote--lp-rail .rvt-quote__text{max-width:1160px;font:var(--rvt-font-editorial-xl-strong);margin-bottom:var(--rvt-spacing-32)}
 }
 
-/* Theme bands (2026-12-03, Index Page): a run of sections in one colour (hero + stats; the image hub). Inside the band, 128 of its colour
-   at the top and bottom; outside it, the neighbours keep their 128 big gap in the page colour, so a colour change always has space on both sides.
-   Crimson next to crimson: no gap. The band at the very top starts under the header with the space above the hero (96 / 80 side menu / 32 mobile). */
-.lp-band--theme{margin-top:var(--rvt-spacing-128);padding-block:var(--rvt-spacing-128);background:var(--rvt-background-default)}
-.lp-band--theme>:first-child{padding-top:0}
-.lp>.lp-band--theme:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
-.lp-band--theme+.lp-sec{padding-top:var(--rvt-spacing-128)}
-.lp-band--theme .lp-ih{padding-block:0} /* keep the page gutter left and right (beside the side menu: spacing/40), so the image hub never touches the menu */
-.lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme{margin-top:0}
-@media (max-width:767px){
-  .lp-band--theme{margin-top:96px;padding-block:96px}
-  .lp>.lp-band--theme:first-child{margin-top:0;padding-top:32px}
-  .lp-band--theme+.lp-sec{padding-top:96px}
-  .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme{margin-top:0}
-}
-
 /* Space above the hero is spacing/96 on every layout, with or without the side menu (2026-12-03). Beside the menu, the menu content starts
    spacing/36 under the header (was 20), so the menu title lines up with the hero's first line, 96 below the header. Mobile stays 32. */
 @media (min-width:1024px){body.is-frame.has-rail #rail-nav{padding-top:var(--rvt-spacing-36)}}
 
-/* Colour-band rule v3 (2026-12-04). A component never brings outside space; the page sets it. When a section's colour differs from the
-   page, the page wraps it in a band. Outside the band: spacing/128 of page colour (96 on phones). Inside, at each end, the band's padding
-   depends on the component at that end:
-   - open components (bare text or photos: image hub, quote, text essay): spacing/128 (96 on phones), the default
-   - edged components (with their own lines or boxes: stat group): spacing/48 (36 on phones)
-   Bands of the same colour next to each other merge into one: no gap, and the second band adds no top padding.
-   The top band starts with the space above the hero (96 / 32) instead. */
-.lp-band--theme,.lp-band--quote{margin-top:var(--rvt-spacing-128);padding-block:var(--rvt-spacing-128)}
-.lp-band--theme:has(>:last-child .rvt-stat-group){padding-bottom:var(--rvt-spacing-48)}
-.lp-band--theme:has(>:first-child .rvt-stat-group){padding-top:var(--rvt-spacing-48)}
-.lp>.lp-band--theme:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
+/* Inside a section band, the component at the top never adds its own space above (the band sets it); kept from the older band rules (2026-12-04 cleanup). */
+.lp-band--theme>:first-child{padding-top:0}
+.lp-band--theme .lp-ih{padding-block:0} /* keep the page gutter left and right (beside the side menu: spacing/40), so the image hub never touches the menu */
 .lp-band--quote .rvt-quote{padding-block:0}
-.lp-band--theme+.lp-sec,.lp-band--quote+.lp-sec{padding-top:var(--rvt-spacing-128)}
-.lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme,.lp-band--quote+.lp-band--quote{margin-top:0;padding-top:0}
-@media (max-width:767px){
-  .lp-band--theme,.lp-band--quote{margin-top:96px;padding-block:96px}
-  .lp-band--theme:has(>:last-child .rvt-stat-group){padding-bottom:36px}
-  .lp-band--theme:has(>:first-child .rvt-stat-group){padding-top:36px}
-  .lp>.lp-band--theme:first-child{margin-top:0;padding-top:32px}
-  .lp-band--theme+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
-  .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme,.lp-band--quote+.lp-band--quote{margin-top:0;padding-top:0}
-}
-
-/* Colour-band rule v3.1 (2026-12-04): no colour change, no band. A band only exists when its colour differs from the page.
-   When the section's colour matches the page (Dark and Crimson pages), the page adds no band spacing: the section takes the normal gaps,
-   spacing/80 above (60 on phones), spacing/128 above a section with a heading (96 on phones), nothing below. The top section keeps the space above the hero (96 / 32). */
-.lp>.lp-band.lp-band--plain{margin-top:0;padding-top:var(--rvt-spacing-80);padding-bottom:0}
-.lp>.lp-band.lp-band--plain:first-child{padding-top:var(--rvt-spacing-96)}
-.lp-band--plain+.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-spacing-80)}
-@media (max-width:767px){
-  .lp>.lp-band.lp-band--plain{padding-top:60px}
-  .lp>.lp-band.lp-band--plain:first-child{padding-top:32px}
-  .lp-band--plain+.lp-sec:not(.lp-sec--head){padding-top:60px}
-}
 
 /* Section-theme spacing rule v4.2 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
    The page compares each section with its neighbours and sets all space between sections with four layout tokens (each has its own Desktop / Mobile value):
@@ -3247,7 +3191,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    - header to the first section (hero): layout/page-top (96 / 60)
    Classes set by script (applySectionEdges): lp-edge-top / lp-edge-bottom where the theme changes; lp-edged-top / lp-edged-bottom where the component at that end is edged.
    - feature sections (quote, text essay, image hub with an intro): always layout/section-edge above them and above the section after them, even with no theme change (script adds lp-edge-top)
-   Overrides the older band rules above (v2, v3, v3.1). No phone overrides: the tokens carry the phone values. */
+   No phone overrides: the tokens carry the phone values. */
 .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80));padding-bottom:0}
 .lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80))}
 .lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-96))}
