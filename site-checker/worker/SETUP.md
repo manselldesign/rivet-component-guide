@@ -2,24 +2,22 @@
 
 Two parts, about 15 minutes total. You do this once.
 
-## Part 1: Get a Gemini key (5 minutes)
+## Part 1: Get a Claude API key (5 minutes)
 
-A key is like a password that lets the checker use Gemini.
+A key is like a password that lets the checker use Claude. It's separate from your claude.ai subscription.
 
-1. Go to **aistudio.google.com/apikey**
-2. Sign in with your IU Google account.
-   - If it says your account can't use it, sign in with a personal Google account instead. That's fine: the checker only reads public web pages.
-3. Click **Create API key**.
-4. If it asks you to pick a project, choose any one, or click **Create project**.
-5. Click **Copy** next to the key. It's a long string of letters and numbers.
-6. Paste it somewhere private for a minute, like a note to yourself. Don't email it or post it.
+1. Go to **platform.claude.com** and sign in. Your usual email is fine.
+2. Add money: click **Billing**, then **Buy credits**. The smallest amount is $5, which covers about 70 page checks.
+3. Click **API keys**, then **Create key**. Name it `site-checker`.
+4. Click **Copy**. The key starts with `sk-ant-`.
+5. Paste it into a private note for a minute. Don't email it or post it. You won't be able to see it again in the Console.
 
 ## Part 2: Make the Worker (10 minutes)
 
-The Worker is a small helper that reads the page and talks to Gemini, so your key never shows up on the dochub.
+The Worker is a small helper that reads the page and talks to Claude, so your key never shows up on the dochub.
 
 1. Go to **dash.cloudflare.com** and click **Sign up**. Use any email. It's free.
-2. In the left menu, click **Compute (Workers)** or **Workers & Pages**.
+2. In the left menu, click **Workers & Pages** (it may say **Compute (Workers)**).
 3. Click **Create**, then **Start with Hello World!** (or **Create Worker**).
 4. Name it `rivet-site-checker` and click **Deploy**.
 5. Click **Edit code**.
@@ -28,8 +26,8 @@ The Worker is a small helper that reads the page and talks to Gemini, so your ke
 8. Go back to your Worker's page and open **Settings**, then **Variables and Secrets**.
 9. Click **Add**:
    - Type: **Secret**
-   - Name: `GEMINI_API_KEY`
-   - Value: paste your Gemini key
+   - Name: `ANTHROPIC_API_KEY`
+   - Value: paste your Claude key
    - Click **Deploy** (or **Save**).
 10. At the top of the Worker's page, copy its address. It looks like `https://rivet-site-checker.yourname.workers.dev`.
 
@@ -40,7 +38,8 @@ Send that address to Claude, and Claude will connect it to the dochub.
 (Or do it yourself: open `site-checker/config.json` in the dochub folder and paste the address between the quotes: `"workerUrl": "https://rivet-site-checker.yourname.workers.dev"`.)
 
 ## Good to know
-- The Gemini key stays on Cloudflare. Nobody visiting the dochub can see it.
+- The key stays on Cloudflare. Nobody visiting the dochub can see it.
 - The Worker only answers the dochub.
-- Google's free tier has a daily limit. If you hit it, the checker still runs its rule checks without Gemini.
-- To turn it all off, delete the Worker in Cloudflare.
+- Each check costs about 7 cents. When the credits run out, the checker still runs its rule checks without Claude.
+- To turn it all off, delete the Worker in Cloudflare, or delete the key in the Claude Console.
+- Gemini still works too: add a `GEMINI_API_KEY` secret instead of the Claude one.

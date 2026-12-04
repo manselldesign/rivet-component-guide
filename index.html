@@ -2354,9 +2354,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Types: Empty (bell sticker) and With files (check sticker, removable file chips). Both Desktop frames are 1024px wide.
    background/strong fill; 2px dashed border/default drawn inside (outline with a -2px offset), so it never adds size (Desktop 364px / 412px tall). No radius.
    Desktop: spacing/64 padding; sticker 80px, spacing/16 below; content spacing/40 between the text and the buttons.
-   Title heading/md/strong (20 / 24px) text/strong; body body/base/regular text/default, spacing/8 below the title; text column up to 750px, centered.
+   Title heading/md/strong (20 / 24px) text/strong; body body/base/regular text/default, spacing/16 below the title (Desktop and Mobile); text column up to 750px, centered.
    File chips: the rvt-button itself (Form, Small, Normal, leading 12px rvt-close), so they share its size, hover, pressed and focus states;
-   spacing/16 above the row, spacing/12 apart. Each is named "Remove <file>".
+   spacing/12 above the row on Desktop (spacing/8 on Mobile), so the row sits 28px (24px) under the body; spacing/12 apart. Each is named "Remove <file>".
    Buttons: rvt-button Form, Large (40px), Strong first then Normal, spacing/16 apart, so the reading and keyboard order match what people see on every screen.
    Sticker: Crimson, with container, the same in every theme.
    Mobile (under 768px): spacing/48 top and bottom (36px), spacing/24 sides; content spacing/32 (24px); body 16 / 24px;
@@ -2368,18 +2368,19 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-empty-state__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-empty-state__sticker .art{fill:currentColor}
 .rvt-empty-state__content{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-40);width:100%}
-.rvt-empty-state__text{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);width:100%;max-width:750px}
+.rvt-empty-state__text{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-16);width:100%;max-width:750px}
 .rvt-empty-state__title{margin:0;color:var(--rvt-text-strong);overflow-wrap:break-word;
   font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-empty-state__title:focus{outline:none}
 .rvt-empty-state__body{margin:0;color:var(--rvt-text-default);overflow-wrap:break-word;
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-empty-state__files{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rvt-spacing-12);margin:0;padding:var(--rvt-spacing-16) 0 0;list-style:none}
+.rvt-empty-state__files{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rvt-spacing-12);margin:0;padding:var(--rvt-spacing-12) 0 0;list-style:none}
 .rvt-empty-state__files li{display:flex;margin:0}
 .rvt-empty-state__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);width:100%}
 @media (max-width:767px){
   .rvt-empty-state{padding:var(--rvt-spacing-48) var(--rvt-spacing-24)}
   .rvt-empty-state__content{gap:var(--rvt-spacing-32)}
+  .rvt-empty-state__files{padding-top:var(--rvt-spacing-8)}
   .rvt-empty-state__actions{flex-direction:column;gap:var(--rvt-spacing-8)}
 }
 @media (prefers-reduced-motion:reduce){

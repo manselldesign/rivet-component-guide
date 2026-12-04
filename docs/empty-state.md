@@ -62,7 +62,7 @@ Shared rules: `background/strong` fill, 2px dashed `border/default` border, no r
 | Sticker | 80px (`bell` empty, `check` files added), `spacing/16` below | Same |
 | Content | `spacing/40` between text and buttons (40px) | `spacing/32` (24px) |
 | Title | `heading/lg/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `heading/lg/strong` (20 / 24px) |
-| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/8` below the title, up to 750px wide | `body/base/regular` (16 / 24px) |
-| File chips | `rvt-button` Form, Small, Normal (`component/button/height-sm`, 24px tall) with a leading 12px `rvt-close` icon, `spacing/16` above the row, `spacing/12` apart | Same |
+| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/16` below the title, up to 750px wide | `body/base/regular` (16 / 24px), `spacing/16` below the title |
+| File chips | `rvt-button` Form, Small, Normal (`component/button/height-sm`, 24px tall) with a leading 12px `rvt-close` icon, `spacing/12` above the row, `spacing/12` apart | `spacing/8` above the row, `spacing/12` apart |
 | File chip states | Same as the Normal button: hover, pressed and focus come from `rvt-button`. Each chip is a button named "Remove" plus the file name | Same |
 | Buttons | `rvt-button` Form, Large (`component/button/height-lg`, 40px tall), side by side, Strong first, `spacing/16` gap | Same height (40px), stacked and centered in the same order (Strong on top), each button hugs its label, `spacing/8` gap |

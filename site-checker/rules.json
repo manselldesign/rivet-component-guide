@@ -1,5 +1,5 @@
 {
-  "about": "Content rules for the Site Checker Idea. Each rule says what it checks, why it matters and where the guidance comes from. Sources are listed once under sources and referred to by id. Edit the wording here; the page and the Gemini prompt both read this file.",
+  "about": "Content rules for the Site Checker Idea. Each rule says what it checks, why it matters and where the guidance comes from. Sources are listed once under sources and referred to by id. Edit the wording here; the page and the AI prompt both read this file.",
   "sources": {
     "dh-link": {"group": "Rivet dochub", "label": "Link: writing link labels", "url": "https://manselldesign.github.io/rivet-component-guide/#link"},
     "dh-button": {"group": "Rivet dochub", "label": "Button: strong vs normal", "url": "https://manselldesign.github.io/rivet-component-guide/#button"},

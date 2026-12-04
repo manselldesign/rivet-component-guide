@@ -3,7 +3,7 @@
    1. Get the page: the Cloudflare Worker fetches it (browsers can't load another site's HTML), or the person pastes the HTML.
    2. Pull the main content out into blocks (headings, paragraphs, lists, link lists, button-style links, images, quotes, tables).
    3. Run the rules in site-checker/rules.json in code.
-   4. Ask Gemini (through the Worker) for the analysis, edits and checklist, grounded in the same rules and sources.
+   4. Ask the AI (Claude, or Gemini, through the Worker) for the analysis, edits and checklist, grounded in the same rules and sources.
    5. Check every edit for content integrity (no new numbers, no dropped links, no banned phrases, no lost content) and hold back any that fail.
    6. Render the results with the guide's own styles, and the before and after pages with the guide's own components (frame mode).
    Helpers from index.html come in through window.RivetGuide, set just before route(). */
@@ -279,7 +279,7 @@
       const site = page.siteName && t.toLowerCase().includes(page.siteName.toLowerCase()) && t.trim().toLowerCase() !== page.siteName.toLowerCase();
       add('title-tag', !t ? 'warn' : (sep || site) ? 'warn' : 'pass', !t ? 'No browser tab title.' : (sep || site) ? `“${t}” includes more than the page name.` : `“${t}”`); }
 
-    // page-type (a first guess; Gemini refines it)
+    // page-type (a first guess; the AI refines it)
     { const pW = paras.reduce((a, p) => a + words(plain(p.html)), 0);
       const linkItems = B.filter(b => b.type === 'links').reduce((a, g) => a + g.items.length, 0);
       const stepish = heads.filter(h => /^(step\s*\d|\d{4}\b)/i.test(plain(h.html))).length >= 3 || B.some(b => b.type === 'list' && b.ordered && b.items.length >= 4);
@@ -290,9 +290,9 @@
     return F;
   }
 
-  /* ---------- 4. Gemini through the Worker ---------- */
-  async function askGemini(page, findings) {
-    if (!worker()) return {skipped: 'The Worker isn’t connected, so Gemini wasn’t asked. You’re seeing the rule checks only.'};
+  /* ---------- 4. The AI (Claude or Gemini) through the Worker ---------- */
+  async function askAI(page, findings) {
+    if (!worker()) return {skipped: 'The Worker isn’t connected, so the AI wasn’t asked. You’re seeing the rule checks only.'};
     const slim = page.blocks.map(b => {
       const x = {...b};
       if (x.html) x.html = x.html.slice(0, 2400);
@@ -309,9 +309,9 @@
     try {
       const r = await fetch(worker() + '/analyze', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
       const data = await r.json().catch(() => ({}));
-      if (!r.ok) return {skipped: (data.error || 'Gemini didn’t answer.') + ' You’re seeing the rule checks only.'};
-      return {model: data.model, ...data.result};
-    } catch (e) { return {skipped: 'Gemini couldn’t be reached. You’re seeing the rule checks only.'}; }
+      if (!r.ok) return {skipped: (data.error || 'The AI didn’t answer.') + ' You’re seeing the rule checks only.'};
+      return {provider: data.provider || 'AI', model: data.model, ...data.result};
+    } catch (e) { return {skipped: 'The AI couldn’t be reached. You’re seeing the rule checks only.'}; }
   }
 
   /* ---------- 5. Edits: integrity checks, then apply ---------- */
@@ -475,7 +475,7 @@
   }
 
   /* Share link: the whole report, compressed, after #site-checker/r= in the address. The part after # never leaves the browser,
-     so nothing is stored on a server and opening the link doesn't call Gemini again. */
+     so nothing is stored on a server and opening the link doesn't call the AI again. */
   const SHARE = 'site-checker/r=';
   const b64url = bytes => { let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   const unb64url = str => { const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(bin, c => c.charCodeAt(0)); };
@@ -570,8 +570,8 @@
       const page = extract(html, finalUrl);
       if (!page.blocks.length) throw new Error('No readable content was found on that page. If it builds its content with JavaScript, paste the HTML from the browser’s Elements panel instead.');
       const findings = runRules(page);
-      setStatus(alertBox('info', worker() ? 'Asking Gemini for edits…' : 'Running the rule checks…', 'This usually takes 10 to 30 seconds.'));
-      const ai = await askGemini(page, findings);
+      setStatus(alertBox('info', worker() ? 'Reading the page and writing edits…' : 'Running the rule checks…', 'This usually takes 10 to 30 seconds.'));
+      const ai = await askAI(page, findings);
       const ruleFixes = findings.flatMap(f => f.fixes || []);
       const edits = normalizeEdits(ai, ruleFixes, page.blocks);
       state = {url: finalUrl, siteName: page.siteName, title: page.title, words: page.words, description: page.description,
@@ -599,12 +599,12 @@
     const fails = F.filter(f => f.status === 'fail' || f.status === 'warn');
     const passes = F.filter(f => f.status === 'pass');
 
-    /* What works: rules that pass, plus Gemini's notes */
+    /* What works: rules that pass, plus the AI's notes */
     const works = [
       ...(ai.works || []).map(w => ({title: plain(w.title), detail: plain(w.detail), sources: w.sources})),
       ...passes.map(f => { const r = ruleById(f.ruleId); return {title: r.title, detail: f.note, sources: r.sources}; })
     ];
-    /* What needs work: Gemini issues (merged with the rule they name), then the rule findings Gemini didn't cover. Highest severity first. */
+    /* What needs work: the AI's issues (merged with the rule they name), then the rule findings it didn't cover. Highest severity first. */
     const covered = new Set((ai.issues || []).map(i => i.rule).filter(Boolean));
     const sev = {high: 0, fail: 0, medium: 1, warn: 1, low: 2};
     const issues = [
@@ -625,7 +625,7 @@
     ]);
     const held = edits.filter(e => e.held).length;
 
-    /* Checklist: Gemini's, or built from the rule findings */
+    /* Checklist: the AI's, or built from the rule findings */
     const checklist = (ai.checklist && ai.checklist.length ? ai.checklist.map(c => ({item: plain(c.item), why: plain(c.why), sources: (c.sources || []).filter(x => rulesDoc.sources[x]), area: (ruleById(c.rule) || {}).area || 'Content'}))
       : fails.map(f => { const r = ruleById(f.ruleId); return {item: r.title, why: r.why, sources: r.sources, area: r.area}; }));
 
@@ -638,7 +638,7 @@
       ['Content', `${s.words} words, ${s.counts.headings} headings, ${s.counts.links} links, ${s.counts.images} images`],
       ['Rule checks', `${passes.length} pass, ${fails.length} to fix`],
       ['Edits', `${edits.length} suggested${held ? `, ${held} held back for review` : ''}`],
-      ['Checked with', ai.skipped ? 'Rule checks only' : `Rule checks and Gemini (${esc(ai.model || 'Gemini')})`]
+      ['Checked with', ai.skipped ? 'Rule checks only' : `Rule checks and ${esc(ai.provider || 'AI')} (${esc(ai.model || '')})`]
     ];
     const groups = {};
     Object.values(rulesDoc.sources).forEach(src => (groups[src.group] = groups[src.group] || []).push(src));

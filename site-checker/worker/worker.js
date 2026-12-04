@@ -3,22 +3,22 @@
   ------------------------------------
   Two jobs, nothing else:
     POST /fetch    { url }       -> fetches one public web page and returns its HTML (browsers can't do this from the dochub themselves)
-    POST /analyze  { page, ... } -> asks Gemini for the content analysis and edits, using the prompt built here
+    POST /analyze  { page, ... } -> asks Claude (or Gemini) for the content analysis and edits, using the prompt built here
 
-  The Gemini key lives only here, as a Worker secret (GEMINI_API_KEY). It is never sent to the browser.
-  The Worker builds the prompt itself and only accepts the page data the checker sends, so it can't be used as a general Gemini proxy.
+  The API key lives only here, as a Worker secret. It is never sent to the browser.
+  The Worker builds the prompt itself and only accepts the page data the checker sends, so it can't be used as a general AI proxy.
 
-  Settings (Cloudflare dashboard > Worker > Settings > Variables and secrets):
-    GEMINI_API_KEY   secret, required
-    GEMINI_MODEL     optional, defaults to gemini-flash-latest
-    ALLOWED_ORIGINS  optional, comma separated, defaults to the dochub
+  Settings (Cloudflare dashboard > Worker > Settings > Variables and secrets). Add ONE key:
+    ANTHROPIC_API_KEY  secret: uses Claude (model CLAUDE_MODEL, default claude-sonnet-5-5)
+    GEMINI_API_KEY     secret: uses Gemini (model GEMINI_MODEL, default gemini-flash-latest), only if there's no Claude key
+    ALLOWED_ORIGINS    optional, comma separated, defaults to the dochub
 */
 
 const DEFAULT_ORIGINS = ['https://manselldesign.github.io'];
 const MAX_HTML = 3_000_000;      // bytes of page HTML we'll pass back
 const MAX_PAYLOAD = 400_000;     // bytes of page data we'll send to Gemini
 const FETCH_TIMEOUT = 15_000;
-const GEMINI_TIMEOUT = 90_000;
+const AI_TIMEOUT = 90_000;
 
 export default {
   async fetch(request, env) {
@@ -36,7 +36,7 @@ export default {
 
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors});
     const path = new URL(request.url).pathname.replace(/\/+$/, '');
-    if (request.method === 'GET' && (path === '' || path === '/health')) return json({ok: true, gemini: !!env.GEMINI_API_KEY, model: env.GEMINI_MODEL || 'gemini-flash-latest'});
+    if (request.method === 'GET' && (path === '' || path === '/health')) { const ai = provider(env); return json({ok: true, ai: ai ? ai.name : null, model: ai ? ai.model : null}); }
     if (request.method !== 'POST') return json({error: 'Use POST.'}, 405);
     if (!okOrigin) return json({error: 'This checker only answers the Rivet dochub.'}, 403);
 
@@ -46,7 +46,7 @@ export default {
     try {
       if (path === '/fetch') return json(await fetchPage(body.url));
       if (path === '/analyze') {
-        if (!env.GEMINI_API_KEY) return json({error: 'The Gemini key is not set on the Worker yet.'}, 501);
+        if (!provider(env)) return json({error: 'No AI key is set on the Worker yet.'}, 501);
         return json(await analyze(body, env));
       }
       return json({error: 'Unknown path.'}, 404);
@@ -92,30 +92,49 @@ async function analyze(body, env) {
   const page = body.page || {};
   if (!Array.isArray(page.blocks) || !page.blocks.length) throw httpError(400, 'No page content was sent.');
 
-  const model = env.GEMINI_MODEL || 'gemini-flash-latest';
+  const ai = provider(env);
   const prompt = buildPrompt(body);
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), GEMINI_TIMEOUT);
-  let res;
-  try {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST', signal: ctrl.signal,
-      headers: {'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY},
-      body: JSON.stringify({
-        systemInstruction: {parts: [{text: SYSTEM}]},
-        contents: [{role: 'user', parts: [{text: prompt}]}],
-        generationConfig: {responseMimeType: 'application/json'}
-      })
-    });
-  } catch (e) {
-    throw httpError(504, e.name === 'AbortError' ? 'Gemini took too long to answer.' : 'Gemini could not be reached.');
-  } finally { clearTimeout(timer); }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw httpError(502, 'Gemini error: ' + ((data.error && data.error.message) || res.status));
-  const text = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
+  const text = ai.name === 'Claude' ? await askClaude(env, ai.model, prompt) : await askGemini(env, ai.model, prompt);
   const parsed = parseJson(text);
-  if (!parsed) throw httpError(502, 'Gemini sent back something that was not readable. Try again.');
-  return {model, result: parsed};
+  if (!parsed) throw httpError(502, `${ai.name} sent back something that was not readable. Try again.`);
+  return {provider: ai.name, model: ai.model, result: parsed};
+}
+
+/* Which AI to use: Claude if its key is set, otherwise Gemini. */
+function provider(env) {
+  if (env.ANTHROPIC_API_KEY) return {name: 'Claude', model: env.CLAUDE_MODEL || 'claude-sonnet-5-5'};
+  if (env.GEMINI_API_KEY) return {name: 'Gemini', model: env.GEMINI_MODEL || 'gemini-flash-latest'};
+  return null;
+}
+
+async function timed(url, init, who) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), AI_TIMEOUT);
+  let res;
+  try { res = await fetch(url, {...init, signal: ctrl.signal}); }
+  catch (e) { throw httpError(504, e.name === 'AbortError' ? `${who} took too long to answer.` : `${who} could not be reached.`); }
+  finally { clearTimeout(timer); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw httpError(502, `${who} error: ` + ((data.error && data.error.message) || res.status));
+  return data;
+}
+
+async function askClaude(env, model, prompt) {
+  const data = await timed('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01'},
+    body: JSON.stringify({model, max_tokens: 8000, system: SYSTEM, messages: [{role: 'user', content: prompt}]})
+  }, 'Claude');
+  return (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+}
+
+async function askGemini(env, model, prompt) {
+  const data = await timed(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY},
+    body: JSON.stringify({systemInstruction: {parts: [{text: SYSTEM}]}, contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {responseMimeType: 'application/json'}})
+  }, 'Gemini');
+  return (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
 }
 
 const SYSTEM = `You are a senior content strategist reviewing ONE page of an Indiana University website for the Rivet 3 design system team.
@@ -135,7 +154,7 @@ How you write (strict):
 - No filler, no hype, no throat-clearing. Never use: delve, tapestry, testament, game-changer, "in today's fast-paced world", "it's important to note", unlock, elevate, seamless, leverage, embark, robust, myriad, plethora, "dive in".
 - No em dashes. No groups of three adjectives for rhythm. No exclamation marks.
 
-Answer with JSON only, matching the schema in the request.`;
+Answer with one JSON object only, matching the schema in the request: no markdown fences, no text before or after it.`;
 
 function buildPrompt(body) {
   const {page, findings = [], rules = [], sources = {}} = body;
