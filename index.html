@@ -3255,6 +3255,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
+<!-- Site Checker Idea (prototype): header link, form and before/after styles. Variables to restyle the link and button live here. -->
+<link rel="stylesheet" href="site-checker/site-checker.css">
 </head>
 <body>
 
@@ -3266,6 +3268,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <svg class="rvt-lockup__mark" viewBox="0 0 41 48" width="41" height="48" aria-hidden="true" focusable="false"><path class="rvt-lockup__tab" d="M41 0H0V48H41V0Z"/><path class="rvt-lockup__trident" d="M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z"/></svg>
       <span class="rvt-lockup__title">Rivet 3 Guide</span>
     </a>
+    <a class="site-header__cta site-header__checker" href="#site-checker">Site Checker Idea<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z"/></svg></a>
     <span class="rvt-badge site-header__badge"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M8 5a2 2 0 1 0-4 0v1.764c0 .31-.072.617-.21.894L3.617 8h4.764l-.171-.342A2 2 0 0 1 8 6.764zm2 1.764L10.618 8H12v2H0V8h1.382L2 6.764V5a4 4 0 0 1 3-3.874V0h2v1.126c1.725.444 3 2.01 3 3.874z"/></svg><span><span class="sr-only">Version </span>v3.0</span></span>
     <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
@@ -3286,6 +3289,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
 <script src="lib/marked.min.js"></script>
 <script src="lib/purify.min.js"></script>
+<script src="site-checker/site-checker.js"></script>
 <script>
 (() => {
   const app = document.getElementById('app');
@@ -6508,30 +6512,36 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   }
   function drawerHere(section, slug, landing) { drawerAt = {section, slug, landing}; if (drawerEl && drawerEl.classList.contains('is-open')) renderDrawer(); }
 
+  /* Site Checker Idea (prototype, site-checker/site-checker.js) builds its page and its before/after view with these, so nothing is restyled or reinvented. */
+  window.RivetGuide = {esc, icon, icon12, P, P12, hero, themeTabs, wireThemeTabs, getTheme, setTheme, wireLayoutFrame,
+    heroCalloutEl, lpH, lpNarrow, lpSection, lpListHub, lpQuote, lpPlaceholder, esSticker};
   const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details'];
   let themePage = null; // the example page whose theme choice is current
   function route() {
     const slug = decodeURIComponent(location.hash.slice(1));
     const c = slug && (list.find(x => x.slug === slug) || layouts.find(x => x.slug === slug));
     const onDoc = slug !== 'token-changes' && !!c;
+    const isChecker = slug === 'site-checker' || slug.startsWith('site-checker/'); // site-checker/r=... is a shared report
     /* Header links and the side menu follow the section you are in. */
     const inLayouts = slug === 'layouts' || !!(c && c.layout);
     /* Foundations (#foundations; the old #text-styles and #token-details links still work) and the token guide it links to. */
     const inFoundations = FOUNDATION_SLUGS.includes(slug) || slug === 'token-changes';
     /* aria-current="page" on the section's own page (Home for Components, the Layouts index for Layouts), "true" deeper inside it. */
-    const section = inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
-    const landing = slug === '' || slug === 'layouts' || FOUNDATION_SLUGS.includes(slug);
+    const section = isChecker ? 'site-checker' : inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
+    const landing = slug === '' || isChecker || slug === 'layouts' || FOUNDATION_SLUGS.includes(slug);
     document.querySelectorAll('.site-nav__link').forEach(a => { if (a.dataset.nav === section) a.setAttribute('aria-current', landing ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('.site-header__checker').forEach(a => { if (isChecker) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     drawerHere(section, onDoc ? c.slug : null, landing);
     document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
     /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark, even straight from another
        example page; the choice holds only while you stay on that page (themePage), and leaving it clears the choice. */
     if (c && demos[c.slug]) { if (themePage !== c.slug) setTheme(DEFAULT_THEME); themePage = c.slug; }
+    else if (isChecker) { if (themePage !== 'site-checker') setTheme(DEFAULT_THEME); themePage = 'site-checker'; } // the checker's before/after view has the theme switcher
     else { clearTheme(); themePage = null; }
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (c) renderDoc(c); else renderIndex();
+    if (isChecker && window.SiteChecker) window.SiteChecker.render(app); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (c) renderDoc(c); else renderIndex();
     window.scrollTo(0, 0);
   }
 
@@ -6579,6 +6589,19 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
      The header shows sample site sections; with side navigation the guide's own side menu stands in for the section menu. */
   const frameQuery = new URLSearchParams(location.search);
   const frameSlug = frameQuery.get('frame');
+  if (frameSlug === 'site-checker-view' && window.SiteChecker) {
+    /* Site Checker Idea: the checked page, before or after the edits, in Rivet components. No sample site sections, no side menu. */
+    document.body.classList.add('is-frame');
+    document.title = 'Site Checker: before and after';
+    const nav = document.querySelector('.site-nav'); if (nav) nav.style.display = 'none';
+    const st = window.SiteChecker.frameState();
+    const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = (st && st.siteName) || 'Site Checker';
+    app.innerHTML = window.SiteChecker.framePage(frameQuery);
+    setTheme(frameQuery.get('theme') || DEFAULT_THEME);
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+    window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.rvtTheme) setTheme(e.data.rvtTheme); });
+    return;
+  }
   if (frameSlug && layoutPages[frameSlug]) {
     document.body.classList.add('is-frame');
     document.title = 'Layout example';
@@ -6650,7 +6673,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     buildDrawer([
       {id: 'components', name: 'Components', href: '#', items: list.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
       {id: 'layouts', name: 'Layouts', href: '#layouts', items: layouts.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
-      {id: 'foundations', name: 'Foundations', href: '#foundations'}
+      {id: 'foundations', name: 'Foundations', href: '#foundations'},
+      {id: 'site-checker', name: 'Site Checker Idea', href: '#site-checker'}
     ], 'Rivet 3 Guide home');
     route(); window.addEventListener('hashchange', route);
   })

@@ -1,0 +1,90 @@
+/* Site Checker Idea (prototype). Only what the checker adds; everything else uses the guide's own component CSS in index.html.
+   Restyle the header link and the submit button with the variables below. Every default is a Rivet token. */
+
+/* ---------- Header link: "Site Checker Idea" ----------
+   Built on the header CTA (.site-header__cta, as Visit and Apply in the v1.4 prototype). Change the look here. */
+.site-header__checker{
+  --checker-link-text:var(--rvt-text-accent);
+  --checker-link-text-hover:var(--rvt-text-brand-strong);
+  --checker-link-bg:transparent;
+  --checker-link-bg-hover:transparent;
+  --checker-link-border:var(--rvt-border-accent);
+  --checker-link-border-hover:var(--rvt-border-accent-strong);
+  --checker-link-icon:var(--rvt-icon-accent);
+  --checker-link-icon-hover:var(--rvt-icon-accent-strong);
+  --checker-link-height:var(--rvt-component-button-height-md);
+  --checker-link-padding-x:var(--rvt-spacing-12);
+  margin-left:auto;height:var(--checker-link-height);padding:0 var(--checker-link-padding-x);
+  background:var(--checker-link-bg);color:var(--checker-link-text);box-shadow:inset 0 0 0 1px var(--checker-link-border)}
+.site-header__checker svg{fill:var(--checker-link-icon)}
+.site-header__checker:hover{background:var(--checker-link-bg-hover);color:var(--checker-link-text-hover);box-shadow:inset 0 0 0 1px var(--checker-link-border-hover)}
+.site-header__checker:hover svg{fill:var(--checker-link-icon-hover)}
+.site-header__checker:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+/* Current page (you are on the checker): text, arrow and border all step up to the strong accent together, so the arrow always matches the text */
+.site-header__checker[aria-current="page"]{--checker-link-border:var(--rvt-border-accent-strong);--checker-link-text:var(--rvt-text-brand-strong);--checker-link-icon:var(--rvt-icon-accent-strong)}
+.site-header__checker+.site-header__badge{margin-left:var(--rvt-spacing-16)} /* the link takes the badge's push to the right */
+body.is-frame .site-header__checker{display:none}
+@media (max-width:767px){.site-header__checker{display:none}} /* phones: the link lives in the Menu instead, so the lockup never gets covered */
+
+/* ---------- Submit button ----------
+   rvt-button, Extra-large (48px, to match the Large input group), Strong, appended to the input group. Change the look here; hover and disabled follow. */
+.rvt-button.sc-submit{
+  --sc-submit-bg:var(--rvt-component-button-form-background);
+  --sc-submit-bg-hover:var(--rvt-component-button-form-background-hover);
+  --sc-submit-text:var(--rvt-text-on-brand-alt);
+  --sc-submit-border:transparent;
+  --sc-submit-height:var(--rvt-component-button-height-xl);
+  --sc-submit-padding-x:var(--rvt-spacing-16);
+  --btn-bg:var(--sc-submit-bg);--btn-text:var(--sc-submit-text);--btn-ring:var(--sc-submit-border);--btn-h:var(--sc-submit-height);--btn-px:var(--sc-submit-padding-x)}
+.rvt-button.sc-submit:hover:not(:disabled),.rvt-button.sc-submit:active:not(:disabled){--btn-bg:var(--sc-submit-bg-hover)}
+.rvt-button.sc-submit:disabled{opacity:.4;cursor:progress}
+
+/* ---------- Section / Hero: layout/space-above-hero (96px; 72px on mobile) above, the page gutter at the sides, the empty state filling the container ---------- */
+.sc-hero{padding-top:var(--rvt-spacing-96)}
+@media (max-width:767px){.sc-hero{padding-top:72px}}
+.sc-empty{width:100%;margin:0} /* the page sets the space around it, not the component */
+.sc-empty .rvt-empty-state__title{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+/* rvt-input-group, Large, button appended: 640px wide in the design, full width when the screen is narrower */
+.sc-input{width:640px;max-width:100%}
+.sc-input .rvt-input-group__field{padding-right:0}
+.sc-body{padding-top:var(--rvt-spacing-32)}
+.sc-paste{max-width:var(--rvt-layout-reading-width)}
+.sc-paste__label{display:block;margin:var(--rvt-spacing-16) 0 var(--rvt-spacing-8)}
+.sc-paste__input{height:200px;font-family:var(--font-mono, monospace);font-size:13px;line-height:20px}
+#sc-status:not(:empty){margin-top:var(--rvt-spacing-32)}
+
+/* ---------- Report bar: which page, and "Copy link to report" (rvt-button, Large, Normal) ---------- */
+.sc-report-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16);
+  padding:var(--rvt-spacing-16) 0;border-top:1px solid var(--rvt-border-default);border-bottom:1px solid var(--rvt-border-default)}
+.prose .sc-report-bar__page{margin:0;color:var(--rvt-text-default);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.prose>.sc-report-bar+h2{margin-top:var(--rvt-spacing-64)}
+
+/* ---------- Results ---------- */
+.sc .rvt-alert--note{margin-bottom:var(--rvt-spacing-32)}
+.sc-detail{display:block;margin-top:var(--rvt-spacing-4);color:var(--rvt-text-default);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)} /* like the list hub's description under its title */
+#sc-results:not(:empty){margin-top:var(--rvt-spacing-64)}
+@media (max-width:560px){#sc-results:not(:empty){margin-top:var(--rvt-spacing-48)}}
+.sc .table-wrap td:first-child{overflow-wrap:normal;word-break:normal;hyphens:none}
+.sc-src{display:block;margin-top:var(--rvt-spacing-4);color:var(--rvt-text-default);font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.sc-src::before{content:"Source: "}
+.sc-where{color:var(--rvt-text-default);font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.sc-where::before{content:"("}.sc-where::after{content:")"}
+/* Copy button under each suggestion: rvt-button, Small, Normal, spacing/12 below the suggested text */
+.sc-copy-row{display:block;margin-top:var(--rvt-spacing-12)}
+.sc-copy__label{min-width:7ch;text-align:left}
+.sc-held{display:block;margin-top:var(--rvt-spacing-8)}
+.sc .table-wrap table th:first-child,.sc .table-wrap table td:first-child{width:22%}
+.sc .table-wrap[aria-label="Suggested edits"] table th:first-child{width:18%}
+.sc .table-wrap[aria-label="Suggested edits"] table{min-width:760px}
+.prose>.sc-actions{display:flex;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--rvt-spacing-24)}
+.sc-copied{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.prose>.sc-demo{margin-top:var(--rvt-spacing-40);margin-bottom:0}
+
+/* ---------- Before and after page (frame mode) ----------
+   Button-style links in a row, as the Link docs say: Desktop side by side with the Strong one last, spacing/16 apart;
+   Mobile stacked with the Strong one first, spacing/8 apart; each one hugs its label. */
+.sc-link-group{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16)}
+.rvt-text-block>.sc-link-group{margin-top:var(--rvt-spacing-32)}
+@media (max-width:767px){.sc-link-group{flex-direction:column-reverse;align-items:flex-start;gap:var(--rvt-spacing-8)}}
+.rvt-text-block>.rvt-image-hub img{max-width:100%;height:auto}
+.sc-frame-empty{margin:var(--rvt-spacing-96) 0}
