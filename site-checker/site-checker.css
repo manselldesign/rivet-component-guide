@@ -41,6 +41,8 @@ body.is-frame .site-header__checker{display:none}
 
 /* ---------- Section / Hero: layout/space-above-hero (96px; 72px on mobile) above, the page gutter at the sides, the empty state filling the container ---------- */
 .sc-hero{padding-top:var(--rvt-spacing-96)}
+/* Layout rule (pages without side navigation): past 1440px the 1440px page box centers in the window; the header still spans the window */
+.sc-page>.wrap{margin-inline:auto}
 @media (max-width:767px){.sc-hero{padding-top:72px}}
 .sc-empty{width:100%;margin:0} /* the page sets the space around it, not the component */
 .sc-empty .rvt-empty-state__title{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
