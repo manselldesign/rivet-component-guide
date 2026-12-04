@@ -5654,25 +5654,31 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       {ul: ['Book a visit through the student portal', 'Talk to a counselor the same day', 'Join free fitness and nutrition workshops']}
     ], actions: ['Find your advisor', 'Visit the Health Center']}
   };
-  /* Index Page sample content: the IU Bloomington home page, written for prospective students. Photos are placeholders until Jenn picks images for this copy. */
+  /* Index Page sample content: the IU Bloomington home page, written for prospective students. Photos come from the Figma Index Page dochub image assets frame (2026-12-04). */
   const LP_ACAD = {
     hero: {meta: 'Indiana University Bloomington', title: 'Make your mark at IU',
       body: 'Join students from all 50 states and more than 160 countries on a campus known for its limestone buildings, wooded paths and unforgettable game days.',
       actions: ['Apply now', 'Plan a visit'], listTitle: 'On this page',
       links: ['Why IU', 'Academics', 'Campus life', 'Visit and apply', 'News'],
       card: {tag: 'Deadline', title: 'Apply by November 1 for early action and full scholarship consideration'}},
+    /* Photos from the Figma Index Page dochub image assets frame (2026-12-04), one set per hero type, already cropped to each frame. WebP, 1x display size. */
     photos: {
-      study: {src: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.'},
-      nurse: {src: 'img/layout-details-nursing-study.jpg', alt: 'Four IU students in crimson scrubs study together at a table by a large window.', focus: '60% 30%'},
-      classroom: {src: 'img/layout-career-graduates.jpg', alt: 'A graduate photographs two classmates in caps and gowns in front of a screen that reads Congratulations, Graduates!', focus: '40% 30%'}
+      trophy: 'Indiana football players celebrate the national championship as the quarterback raises the trophy.',
+      lab: 'An IU School of Medicine student in a white coat holds up a sample tray in a sunlit lab.',
+      violin: 'A Jacobs School of Music student plays the violin in a concert hall.',
+      single: [{src: 'img/index-hero-statement-single.webp'}],
+      double: [{src: 'img/index-hero-statement-double-01.webp'}, {src: 'img/index-hero-statement-double-02.webp', alt: 'lab'}],
+      triple: [{src: 'img/index-hero-statement-triple-01.webp'}, {src: 'img/index-hero-statement-triple-02.webp', alt: 'lab'}, {src: 'img/index-hero-statement-triple-03.webp', alt: 'violin'}],
+      feature: {src: 'img/index-hero-feature.webp'},
+      split: {src: 'img/index-hero-split.webp'}
     }
   };
   const lpHero = type => {
     const H = LP_ACAD.hero, ph = LP_ACAD.photos;
-    if (type === 'feature') return lpImg(lpH(lpSwap(HERO_FEATURE, H, () => heroFeatureEl('list')), 'rvt-hero-feature__title', 1), ph.classroom.src, ph.classroom.alt, ph.classroom.focus);
-    if (type === 'split') return lpImg(lpH(lpSwap(HERO_SPLIT, H, () => heroSplitEl('list')), 'rvt-hero-split__title', 1), ph.nurse.src, ph.nurse.alt, ph.nurse.focus);
-    const layout = (type || '').replace('statement-', '');
-    const photos = [ph.study, ph.nurse, ph.classroom].map(p => ({src: p.src, w: 900, alt: p.alt}));
+    if (type === 'feature') return lpImg(lpH(lpSwap(HERO_FEATURE, H, () => heroFeatureEl('list')), 'rvt-hero-feature__title', 1), ph.feature.src, ph.trophy);
+    if (type === 'split') return lpImg(lpH(lpSwap(HERO_SPLIT, H, () => heroSplitEl('list')), 'rvt-hero-split__title', 1), ph.split.src, ph.trophy);
+    const layout = ['double', 'triple'].includes((type || '').replace('statement-', '')) ? (type || '').replace('statement-', '') : 'single';
+    const photos = ph[layout].map(p => ({src: p.src, w: 900, alt: ph[p.alt || 'trophy']}));
     return lpH(lpSwap(HERO_STATEMENT, {...H, photos}, () => heroStatementEl(['single', 'double', 'triple'].includes(layout) ? layout : 'single')), 'rvt-hero-statement__title', 1);
   };
   const layoutPages = {
@@ -5681,23 +5687,23 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        stat group, featured cards, text essay and image hub in one Crimson band, list hub (text with links), billboards, news cards, quote, callout,
        quick links, footer. Card rows, the list hub, billboards, the callout and quick links all use the full content width, so every edge lines up.
        Index pages are top-level pages: no breadcrumbs, and with side navigation no menu item is marked current (the menu title is this page).
-       Sample content: the IU Bloomington home page, written for prospective students. Photos are placeholders until Jenn picks images for this copy. */
+       Sample content: the IU Bloomington home page, written for prospective students. Photos come from the Figma Index Page dochub image assets frame (2026-12-04). */
     'layout-index-page': (q = new URLSearchParams()) => {
       const news = [
         [{tag: 'Commencement', title: 'Winter graduates celebrate at Assembly Hall on December 19', iso: '2026-12-01', date: 'Dec 1, 2026', tags: []},
-          'img/layout-career-graduates.jpg', 'A graduate photographs two classmates in caps and gowns in front of a screen that reads Congratulations, Graduates!'],
+          'img/index-card-news-01.webp', 'Graduates fill the floor of Assembly Hall for commencement, seen from the upper seats.'],
         [{tag: 'Campus life', title: 'Record number of first-year students join a living-learning community', iso: '2026-11-12', date: 'Nov 12, 2026', tags: []},
-          'img/layout-details-nursing-study.webp', 'Four IU students in crimson scrubs study together at a table by a large window.'],
+          'img/index-card-news-02.webp', 'Two students in crimson shirts sit on the floor of their residence hall room, looking at a notebook together.'],
         [{tag: 'Careers', title: 'More than 200 employers come to campus for the fall career fair', iso: '2026-10-30', date: 'Oct 30, 2026', tags: []},
-          'img/layout-details-career-fair.webp', 'Students lean over a table to sign in at a campus career fair.']
+          'img/index-card-news-03.webp', 'An employer talks with two students at a campus career fair.']
       ];
       const features = [
         {eyebrow: 'Academics', title: 'Choose from more than 200 majors', desc: 'Study what you love, from nursing to music to business, with faculty who know your name.',
-          img: 'img/layout-career-classroom.jpg', focus: '30% 30%'},
+          img: 'img/index-card-feature-01.webp', focus: ''},
         {eyebrow: 'Campus life', title: 'Find your people in 750+ student groups', desc: 'Play a club sport, start a band or lead a cause. Your community is already here.',
-          img: 'img/layout-details-nursing-study.jpg', focus: '60% 30%'},
+          img: 'img/index-card-feature-02.webp', focus: ''},
         {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.',
-          img: 'img/layout-details-diploma.jpg', focus: '50% 30%'}
+          img: 'img/index-card-feature-03.webp', focus: ''}
       ];
       const featureCard = f => {
         const html = lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('vertical', 'image')), f.img, '', f.focus);
@@ -5711,12 +5717,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       }, () => listHubEl('text', false, false)).replace(/lh-eyebrow/g, 'lh-plan').replace(/<h3 class="rvt-list-hub__headline">([\s\S]*?)<\/h3>/, '<h2 class="rvt-list-hub__headline">$1</h2>');
       const quickLinks = lpSwap(LIST_HUB, {
         links: {eyebrow: 'Quick links', items: linksOnly(['Apply now', 'Request information', 'Tuition and costs', 'Talk to an admissions counselor'])},
-        image: {src: 'img/layout-details-graduate-hug.webp', alt: 'A smiling graduate in a decorated cap hugs a young girl in a red dress at commencement.'}
+        image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
       }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick');
       const callout = lpH(lpSwap(CALLOUTS, {sticker: {eyebrow: 'Visit', title: 'See IU for yourself',
         desc: 'Walk campus with a current student, sit in on a class and meet an admissions counselor. Tours run most weekdays and select Saturdays.',
         links: ['Schedule a visit', 'Take a virtual tour']}}, () => calloutEl('left-sticker', 'strong')), 'rvt-callout__title', 2);
       const imageHub = lpSwap(IMAGE_HUB, {wide: {...IMAGE_HUB.wide,
+        caption: 'Photos: Indiana University. Hoosiers on game day and at commencement.',
+        main: {src: 'img/index-image-hub-main.webp', alt: 'Four smiling IU students in crimson and cream pose together at a game day tailgate.'},
+        small: [
+          {src: 'img/index-image-hub-02.webp', alt: 'A student in a crimson Indiana hoodie dances with friends in the afternoon sun on game day.'},
+          {src: 'img/index-image-hub-03.webp', alt: 'A graduate wears a mortarboard decorated with a glittering crimson IU trident.'}
+        ],
         intro: 'From your first <a href="#">welcome week</a> to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin. <a href="#">Explore student life</a>.'}},
         () => imageHubEl('landscape', 'start'));
       return `<main class="lp">
@@ -5739,10 +5751,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <div class="lp-band lp-band--theme" data-band><section class="wrap lp-ih">${imageHub}</section></div>
       <section class="wrap lp-sec lp-sec--head">${applyHub}</section>
       ${lpSection(`<div class="lp-stack lp-stack--billboards">
-        ${billboardEl(false, true, {...BILLBOARD, eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
+        ${billboardEl(false, true, {...BILLBOARD, img: 'img/index-billboard-01.webp', alt: 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.', focus: '', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
           desc: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
           links: ['Student tickets', 'Little 500', 'IU traditions', 'Join the Marching Hundred']})}
-        ${billboardEl(true, false, {...BILLBOARD, img: 'img/layout-career-signing.jpg', alt: 'A graduate in a cap and gown signs his name at a table during a senior celebration.', focus: '60% 30%',
+        ${billboardEl(true, false, {...BILLBOARD, img: 'img/index-billboard-02.webp', alt: 'A professor talks with a student outside the U.S. Capitol in Washington, D.C.', focus: '',
           eyebrow: 'Careers', title: 'Graduate ready for what’s next', level: 2,
           desc: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.', button: 'See where Hoosiers go'})}
       </div>`)}
