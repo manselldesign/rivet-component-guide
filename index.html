@@ -5684,7 +5684,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   const layoutPages = {
 
     /* Index Page (2026-12-02), in the order of the layout: hero (Statement with one, two or three images, Feature or Split, picked with the "Hero type" dropdown),
-       stat group, featured cards, text essay and image hub in one Crimson band, list hub (text with links), billboards, news cards, quote, callout,
+       stat group, featured cards, text essay, image hub, list hub (text with links) and billboards (Crimson, 2026-12-04), news cards, quote, callout,
        quick links, footer. Card rows, the list hub, billboards, the callout and quick links all use the full content width, so every edge lines up.
        Index pages are top-level pages: no breadcrumbs, and with side navigation no menu item is marked current (the menu title is this page).
        Sample content: the IU Bloomington home page, written for prospective students. Photos come from the Figma Index Page dochub image assets frame (2026-12-04). */
@@ -5748,16 +5748,16 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
             'No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here — in seminar rooms, research labs, and a town built entirely around curiosity, where Nobel laureates and first-year students share the same coffee shops and the same questions.',
             'The world doesn’t need more information. It needs people who know what to do with it. That’s what IU Bloomington has always built — and in a world reshaped by AI, it matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>
-      <div class="lp-band lp-band--theme" data-band><section class="wrap lp-ih">${imageHub}</section></div>
-      <section class="wrap lp-sec lp-sec--head">${applyHub}</section>
-      ${lpSection(`<div class="lp-stack lp-stack--billboards">
+      <section class="wrap lp-sec lp-ih">${imageHub}</section>
+      <div class="lp-band lp-band--theme" data-band><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
+      <div class="lp-band lp-band--theme" data-band>${lpSection(`<div class="lp-stack lp-stack--billboards">
         ${billboardEl(false, true, {...BILLBOARD, img: 'img/index-billboard-01.webp', alt: 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.', focus: '', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
           desc: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
           links: ['Student tickets', 'Little 500', 'IU traditions', 'Join the Marching Hundred']})}
         ${billboardEl(true, false, {...BILLBOARD, img: 'img/index-billboard-02.webp', alt: 'A professor talks with a student outside the U.S. Capitol in Washington, D.C.', focus: '',
           eyebrow: 'Careers', title: 'Graduate ready for what’s next', level: 2,
           desc: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.', button: 'See where Hoosiers go'})}
-      </div>`)}
+      </div>`)}</div>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({align: 'centered', meta: 'News', title: 'What’s happening at IU', link: 'All news'}, news.map(newsCard), 'default')}</section>
       <section class="lp-band lp-band--quote" data-band>${lpQuote('I came for the campus and stayed for the people. I met my best friends my first week.', 'Priya Shah', 'Class of 2027, Kelley School of Business')}</section>
       ${lpSection(callout)}
