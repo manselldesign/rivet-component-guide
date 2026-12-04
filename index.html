@@ -3206,33 +3206,25 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp-band--plain+.lp-sec:not(.lp-sec--head){padding-top:60px}
 }
 
-/* Section-theme spacing rule v4 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
-   The page compares each section with its neighbours. Same theme: the normal gap, always on top (spacing/80; spacing/128 above a section with a heading;
-   60 / 96 on phones). Different theme (a colour edge): each side of the edge pads its own side, by the component at that end:
-   open components (bare text or photos: image hub, quote, text essay, card rows, headings) spacing/128 (96 on phones); edged components (with their own
-   full-width lines: stat group) 0, so the colour ends exactly on the component's own line (2026-12-04). The first section starts with the space above the hero, spacing/96 (96 / 72).
+/* Section-theme spacing rule v4.2 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
+   The page compares each section with its neighbours and sets all space between sections with four layout tokens (each has its own Desktop / Mobile value):
+   - same theme as the section above: layout/section-gap (80 / 48), on top of the lower section
+   - same theme, the section starts with a heading: layout/section-gap-heading (128 / 72)
+   - theme changes: each side pads its own side by layout/section-edge (128 / 72) next to an open component (image hub, quote, text essay, cards,
+     headings); 0 next to an edged component (own full-width lines: stat group), so the colour ends on the component's own line
+   - header to the first section (hero): layout/page-top (96 / 60)
    Classes set by script (applySectionEdges): lp-edge-top / lp-edge-bottom where the theme changes; lp-edged-top / lp-edged-bottom where the component at that end is edged.
-   Replaces the band rules above (v3, v3.1). */
-.lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-spacing-80);padding-bottom:0}
-.lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-spacing-80)}
-.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-spacing-128)}
-.lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-spacing-128)}
-.lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-spacing-128)}
+   Overrides the older band rules above (v2, v3, v3.1). No phone overrides: the tokens carry the phone values. */
+.lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap);padding-bottom:0}
+.lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap)}
+.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading)}
+.lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-layout-section-edge)}
+.lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-layout-section-edge)}
 .lp>.lp-edge-top.lp-edged-top{padding-top:0}
 .lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:0}
-.lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
-.lp>.lp-edge-bottom+.lp-band--footer{margin-top:0}
-@media (max-width:767px){
-  .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{padding-top:60px}
-  .lp>.lp-sec:not(.lp-sec--head){padding-top:60px}
-  .lp>.lp-sec.lp-sec--head{padding-top:96px}
-  .lp>.lp-edge-top.lp-edge-top{padding-top:96px}
-  .lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:96px}
-  .lp>.lp-edge-top.lp-edged-top{padding-top:0}
-  .lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:0}
-  /* Space above the hero: spacing/96 at every size (72px on phones, bigger than the 60px normal gap) (2026-12-04). */
-  .lp>:first-child:first-child{padding-top:var(--rvt-spacing-96)}
-}
+.lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-layout-page-top)}
+.lp>.lp-band.lp-band--footer{margin-top:var(--rvt-layout-section-gap)}
+.lp>.lp-edge-bottom+.lp-band.lp-band--footer{margin-top:0}
 
 /* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/32 at 1024px windows and wider, spacing/24 below.
    Columns follow the row's own width, not the window, so a row beside the side menu gets fewer, wider cards:

@@ -146,6 +146,10 @@
 	/* Reading width: max width for long body text so lines stay comfortable to read. Body/base and body/sm use the default; body/xs uses -sm. */
 	--rvt-layout-reading-width: 800px;
 	--rvt-layout-reading-width-sm: 640px;
+	--rvt-layout-section-gap: var(--rvt-spacing-80);
+	--rvt-layout-section-gap-heading: var(--rvt-spacing-128);
+	--rvt-layout-section-edge: var(--rvt-spacing-128);
+	--rvt-layout-page-top: var(--rvt-spacing-96);
 	/* Paragraph spacing: space between paragraphs, bound to each text style in Figma. Steps 03 and 04 drop on Mobile. */
 	--rvt-type-paragraph-spacing-step-01: 16px;
 	--rvt-type-paragraph-spacing-step-02: 24px;
@@ -189,6 +193,10 @@
 		--rvt-spacing-128: 96px;
 		--rvt-spacing-160: 120px;
 		--rvt-spacing-192: 144px;
+		--rvt-layout-section-gap: var(--rvt-spacing-64);
+		--rvt-layout-section-gap-heading: var(--rvt-spacing-96);
+		--rvt-layout-section-edge: var(--rvt-spacing-96);
+		--rvt-layout-page-top: var(--rvt-spacing-80);
 		--rvt-type-size-12-14: 12px;
 		--rvt-type-size-16-18: 16px;
 		--rvt-type-size-18-20: 18px;

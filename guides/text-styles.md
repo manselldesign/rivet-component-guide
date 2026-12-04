@@ -95,6 +95,20 @@ Every gap, padding and margin uses a `spacing/*` token (`--rvt-spacing-*`). Smal
 - **Paragraph spacing** (`--rvt-type-paragraph-spacing-step-01` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs in a text style.
 - **Radius:** `border-radius/sm` 2, `/md` 4, `/lg` 8, `/full` (pills, circles).
 
+### Page spacing (between sections)
+
+The page, not the component, sets the space between sections, always on top of the lower section. Every section has its own theme (Light, Dark or Crimson). Use these four layout tokens; each carries its own Mobile value, so there are no mobile overrides.
+
+| Token | When | Desktop | Mobile |
+| --- | --- | --- | --- |
+| `layout/page-top` | Header to the first section (hero) | 96 | 60 |
+| `layout/section-gap` | Same theme as the section above | 80 | 48 |
+| `layout/section-gap-heading` | Same theme, the section starts with a heading (section intro, list hub) | 128 | 72 |
+| `layout/section-edge` | The theme changes: each section pads its own side, next to an open component (text, photos, cards) | 128 | 72 |
+| none (0) | The theme changes next to an edged component (own full-width lines: stat group): the colour ends on its line | 0 | 0 |
+
+In code: compare each section's theme with the section before and after it, and add `--rvt-layout-section-edge` only where it differs.
+
 ## Page containers
 
 How every page is built, from the outside in: the window, the header and footer, the page box, then the content and text inside it. Same rules on every page and every layout.
@@ -182,7 +196,7 @@ Some backgrounds and rules run past the gutter (the quote band, stat group lines
 
 ### Tokens
 
-Gutters and reading widths are tokens (`--rvt-spacing-16/24/48`, `--rvt-layout-reading-width`, `--rvt-layout-reading-width-sm`). The page box (1440), column (1160), side menu (280) and text column (920) don't have tokens yet: keep them as the local custom properties above so they can be swapped for tokens later without hunting for numbers.
+Gutters, reading widths and page spacing are tokens (`--rvt-spacing-16/24/48`, `--rvt-layout-reading-width`, `--rvt-layout-reading-width-sm`, `--rvt-layout-page-top`, `--rvt-layout-section-gap`, `--rvt-layout-section-gap-heading`, `--rvt-layout-section-edge`). The page box (1440), column (1160), side menu (280) and text column (920) don't have tokens yet: keep them as the local custom properties above so they can be swapped for tokens later without hunting for numbers.
 
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
