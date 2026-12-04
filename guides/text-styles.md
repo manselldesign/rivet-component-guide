@@ -103,7 +103,7 @@ The page, not the component, sets the space between sections, always on top of t
 | --- | --- | --- | --- |
 | `layout/page-top` | Header to the first section (hero) | 96 | 60 |
 | `layout/section-gap` | Same theme as the section above | 80 | 48 |
-| `layout/section-gap-heading` | Same theme, the section starts with a heading (section intro, list hub) | 128 | 72 |
+| `layout/section-gap-heading` | Same theme, the section starts with a heading (section intro, list hub) | 96 | 60 |
 | `layout/section-edge` | The theme changes: each section pads its own side, next to an open component (text, photos, cards) | 128 | 72 |
 | none (0) | The theme changes next to an edged component (own full-width lines: stat group): the colour ends on its line | 0 | 0 |
 

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-04-layout">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-04-heading96">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -3211,7 +3211,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* Section-theme spacing rule v4.2 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
    The page compares each section with its neighbours and sets all space between sections with four layout tokens (each has its own Desktop / Mobile value):
    - same theme as the section above: layout/section-gap (80 / 48), on top of the lower section
-   - same theme, the section starts with a heading: layout/section-gap-heading (128 / 72)
+   - same theme, the section starts with a heading: layout/section-gap-heading (96 / 60)
    - theme changes: each side pads its own side by layout/section-edge (128 / 72) next to an open component (image hub, quote, text essay, cards,
      headings); 0 next to an edged component (own full-width lines: stat group), so the colour ends on the component's own line
    - header to the first section (hero): layout/page-top (96 / 60)
@@ -3219,7 +3219,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    Overrides the older band rules above (v2, v3, v3.1). No phone overrides: the tokens carry the phone values. */
 .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80));padding-bottom:0}
 .lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80))}
-.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-128))}
+.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-96))}
 .lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-layout-section-edge,var(--rvt-spacing-128))}
 .lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-layout-section-edge,var(--rvt-spacing-128))}
 .lp>.lp-edge-top.lp-edged-top{padding-top:0}

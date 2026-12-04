@@ -47,4 +47,4 @@ Shared rules: no background, border or shadow on the block or its rows. Rows are
 | Component row: image hub, quote, note, list hub, table, accordion, stats, cards | `spacing/32` above (32px) | `spacing/32` above (24px) |
 | Cards | Card Compact, Raised, Plain or Sticker (optional eyebrow, title, description). Grid of 3 columns when the row is 900px or wider, 2 from 600px, 1 below (columns follow the row's own width). `spacing/24` apart (24px), cards stretch to the tallest in the row. No more than 6 per page | One column, `spacing/24` apart (24px) |
 | Nested types | Image hub Single; quote Default, Compact; alert Default; list hub Compact, Single; table Crimson, Default, not striped; stat Grid | Same, Mobile breakpoint |
-| Section on a page | `spacing/80` above (80px). `spacing/128` above (128px) when the section opens with a section heading | 60px; 96px when it opens with a section heading |
+| Section on a page | `layout/section-gap` above (80px). `layout/section-gap-heading` above (96px) when the section opens with a section heading | 48px; 60px when it opens with a section heading |
