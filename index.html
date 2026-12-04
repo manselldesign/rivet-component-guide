@@ -3168,17 +3168,24 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    spacing/36 under the header (was 20), so the menu title lines up with the hero's first line, 96 below the header. Mobile stays 32. */
 @media (min-width:1024px){body.is-frame.has-rail #rail-nav{padding-top:var(--rvt-spacing-36)}}
 
-/* Colour-band rule v2 (2026-12-03). A component never brings outside space. When a section's colour differs from the page, the page wraps it
-   in a band: spacing/80 of the band colour inside at the top and bottom (60 on phones), spacing/128 of page colour outside (96 on phones).
-   Bands of the same colour next to each other merge into one: no gap between them, and the second band adds no top padding, so the
-   first band's 80 bottom is the normal gap between the two sections. Replaces the 128-inside theme bands and the quote's own 160 padding. */
-.lp-band--theme,.lp-band--quote{margin-top:var(--rvt-spacing-128);padding-block:var(--rvt-spacing-80)}
+/* Colour-band rule v3 (2026-12-04). A component never brings outside space; the page sets it. When a section's colour differs from the
+   page, the page wraps it in a band. Outside the band: spacing/128 of page colour (96 on phones). Inside, at each end, the band's padding
+   depends on the component at that end:
+   - open components (bare text or photos: image hub, quote, text essay): spacing/128 (96 on phones), the default
+   - edged components (with their own lines or boxes: stat group): spacing/48 (36 on phones)
+   Bands of the same colour next to each other merge into one: no gap, and the second band adds no top padding.
+   The top band starts with the space above the hero (96 / 32) instead. */
+.lp-band--theme,.lp-band--quote{margin-top:var(--rvt-spacing-128);padding-block:var(--rvt-spacing-128)}
+.lp-band--theme:has(>:last-child .rvt-stat-group){padding-bottom:var(--rvt-spacing-48)}
+.lp-band--theme:has(>:first-child .rvt-stat-group){padding-top:var(--rvt-spacing-48)}
 .lp>.lp-band--theme:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
 .lp-band--quote .rvt-quote{padding-block:0}
 .lp-band--theme+.lp-sec,.lp-band--quote+.lp-sec{padding-top:var(--rvt-spacing-128)}
 .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme,.lp-band--quote+.lp-band--quote{margin-top:0;padding-top:0}
 @media (max-width:767px){
-  .lp-band--theme,.lp-band--quote{margin-top:96px;padding-block:60px}
+  .lp-band--theme,.lp-band--quote{margin-top:96px;padding-block:96px}
+  .lp-band--theme:has(>:last-child .rvt-stat-group){padding-bottom:36px}
+  .lp-band--theme:has(>:first-child .rvt-stat-group){padding-top:36px}
   .lp>.lp-band--theme:first-child{margin-top:0;padding-top:32px}
   .lp-band--theme+.lp-sec,.lp-band--quote+.lp-sec{padding-top:96px}
   .lp-band--theme+.lp-band--quote,.lp-band--quote+.lp-band--theme,.lp-band--theme+.lp-band--theme,.lp-band--quote+.lp-band--quote{margin-top:0;padding-top:0}
