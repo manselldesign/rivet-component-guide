@@ -88,7 +88,7 @@ Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab
 | Contained tab row | Horizontal, tabs share the width equally, 1px gap | Tabs stack vertically, full width, 1px gap |
 | Contained panel padding | `spacing/48` all sides (48px) | `spacing/32` all sides (24px) |
 | Contained panel border | 1px `border/default` left, right and bottom; none on top | Same |
-| Contained side padding | None | `spacing/24` left and right (24px) |
+| Contained side padding | None (the page gutter sets it) | None (the page gutter sets it) |
 | Panel heading | `heading/lg/strong` (23 / 28px), `text/strong` | `heading/lg/strong` (20 / 24px) |
 | Panel body | `body/base/regular` (18 / 28px), `text/default`, max width `layout/reading-width` (800px) | `body/base/regular` (16 / 24px) |
 | Panel gap, heading to body to list | `spacing/24` (24px) | `spacing/24` (24px) |
