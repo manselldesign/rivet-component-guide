@@ -6583,8 +6583,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     if (isIndex) drawerHere(null, null, true); /* home page: the menu opens on the top level, nothing current */
     else drawerHere('Academics', academics.length ? 'page-1' : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
-    /* The quote band is Crimson on a Light page (as in the layout); on Dark and Crimson pages it follows the page. The footer always follows the page (Light footer on a Light page). */
-    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() !== 'crimson')); applySectionEdges(getTheme()); };
+    /* Theme presets: Light = the feature sections (hero + stats, image hub, quote: [data-band]) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
+    const frameTheme = id => { setTheme(id); document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); applySectionEdges(getTheme()); };
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
     const applySectionEdges = base => {
