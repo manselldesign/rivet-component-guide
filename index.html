@@ -3062,9 +3062,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 }
 /* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
    page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
-   Centered: one column capped at 640px (layout/reading-width-sm), sticker, eyebrow, title and subheadings centered, body and list left-aligned.
+   Centered: one column capped at 920px, sticker, eyebrow, title, subheadings and body centered; the list block stays left-aligned (Figma 2026-12-04).
    Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/64 apart) at 768px and wider. */
-.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-48);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
+.rvt-text-essay{--te-max:920px;--te-title-max:none;--te-body-top:var(--rvt-spacing-48);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
   --te-list:var(--rvt-spacing-32);--te-section:var(--rvt-spacing-48);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-48)}
 .rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-40);--te-head-gap:var(--rvt-spacing-16);
   --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-40);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-32)} /* title cap: Figma title-wrapper max 960px */
@@ -3078,8 +3078,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay__body{margin-top:var(--te-body-top)}
-/* Centered type (2026-12-02, v2): ONE container holds everything (sticker, eyebrow, title, body, buttons), centered and capped at 640px
-   (layout/reading-width-sm), matching the width of Red Antler's About intro. Nothing inside has its own cap; every part fills the container. */
+/* Centered type (2026-12-04, matches Figma): ONE container holds everything (sticker, eyebrow, title, body, buttons), centered and capped at 920px.
+   Nothing inside has its own cap; every part fills the container. Body text is centered; all text (body and list too) is text/brand. */
 .rvt-text-essay__body>*{margin:0}
 .rvt-text-essay__body>*+*{margin-top:var(--te-para)}
 .rvt-text-essay__body>.rvt-text-essay__subheading+*{margin-top:var(--te-head-gap)}
@@ -3089,11 +3089,12 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay--two-col .rvt-text-essay__subheading{text-align:left;
   font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-text-essay__body p,.rvt-text-essay__list li{color:var(--rvt-text-default);orphans:2;widows:2;
+.rvt-text-essay__body p,.rvt-text-essay__list li{color:var(--rvt-text-brand);orphans:2;widows:2;
   font:var(--rvt-font-body-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay--two-col .rvt-text-essay__body p,.rvt-text-essay--two-col .rvt-text-essay__list li{
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-text-essay--two-col .rvt-text-essay__body p{max-width:var(--rvt-layout-reading-width)}
+.rvt-text-essay__body p{text-align:center}
+.rvt-text-essay--two-col .rvt-text-essay__body p{max-width:var(--rvt-layout-reading-width);text-align:left}
 /* Bullets: squares in component/list/marker, centered on the first line in a fixed 16px column. */
 .rvt-text-essay__list{padding:0;list-style:none}
 .rvt-text-essay__list li{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:var(--te-marker-gap);break-inside:avoid}
