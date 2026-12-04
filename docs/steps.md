@@ -32,7 +32,7 @@ A numbered row of steps that shows readers where they are in a longer process an
 - **Danger:** A step with a problem the reader must fix, like a missing document
 
 ### Step style
-- **Number:** Shows the step's number. Figma calls it Type=Default on the step item
+- **Number:** Shows the step's number
 - **Icon:** Shows an icon instead, like a check mark for a finished step
 
 ### Selected
