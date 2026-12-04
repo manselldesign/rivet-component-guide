@@ -1,38 +1,51 @@
 # Section intro – Default
 
 ## What it is
-A heading block that opens a section of a page, with an optional tag, short introduction and button. It can also introduce an image or a grid of cards that sits below it.
+A heading block that opens a section of a page, with an optional tag, short introduction and button. The content it introduces, like a row of cards, a list or stats, sits right below it and moves with it.
 
-- Start a new topic on a long page
-- Introduce a group of cards, like upcoming events
-- Lead into a photo or image hub
-- Point to a page with more, like "See all programs"
+- News and events on a college home page
+- Featured programs on an admissions page
+- A list of degrees on a school page
+- Campus facts on a "Why IU" page
 
 ## When to use it
 - Use it to start a new topic on a long page, like "Student life" on a campus home page
-- Use it to introduce a group of cards, like upcoming events or recent news
-- Use it to point readers to a page with more, like "See all programs"
+- Use it to introduce a row of cards, like recent news or featured programs
+- Use it to introduce a list or a set of stats, like degrees offered or campus numbers
+- Use it to point readers to a page with more, like "See all events"
 
 ## When not to use it
 - Don't use it at the top of a page. Use a hero instead
 - Don't use it for a small heading inside text. Use a regular heading instead
+- Don't use it for the page's one big marketing message. Use Section intro – Feature instead
 - Don't stack two section intros with nothing between them
 
 ## Types
 
-### Layout
-- **Plain:** Use it when the heading and introduction are enough, like a short section on a department page
-- **Image:** Use it when one large image or video sets the scene, like a campus tour
-- **Featured card grid:** Use it to show three highlights side by side, like featured programs.
-- **Default card grid:** Use it for one main event plus recent news, like a college news section.
+### Content
+- **Card row:** Use it to show a few items side by side, like featured programs or recent news
+- **List hub:** Use it for a longer list of links, like degrees and majors
+- **Stat group:** Use it for a few big numbers, like class size or financial aid
+- **Intro only:** Use it when the heading and introduction are enough, like a short section on a department page
+
+### Cards
+Pick one kind of card for the whole row. Don't mix kinds in one row.
+- **Feature cards:** Use them for big, image-led highlights, like "Find your people"
+- **News cards:** Use them for stories with a date, like campus news
+- **Default cards:** Use them for resources and services, like advising or housing
+
+### Columns
+- **3 columns:** Use it for most rows. It fits three to six cards
+- **2 columns:** Use it for two big items, like a pair of programs
+- **4 columns:** Use it for many small items on a page with no side menu
+- **Sidebar:** Use it for one item next to a bigger one, like an event beside a news story
 
 ### Alignment
 - **Left:** Use it for most sections. The button sits to the right of the text on desktop
-- **Centered:** Use it for short, high-level sections, like a page's closing call to action
+- **Centered:** Use it for short, high-level sections, like news on a home page
 
 ### Optional parts
-- **Meta:** a short tag above the title, like "Admissions"
-- **Title:** the section heading. Keep it on in almost every case
+- **Tag:** a short label above the title, like "Admissions"
 - **Body:** one or two sentences of introduction
 - **Button:** one link to see more
 - Add only the parts you have content for
@@ -48,23 +61,28 @@ A heading block that opens a section of a page, with an optional tag, short intr
 
 ## Developer spec checklist
 
-Shared rules: the tag, title and body are the shared intro block, also used by List hub (Text with links), so a change to one changes both. The section uses a `background/default` fill. On Mobile, everything stacks and the button sits below the text. Cards use `rvt-card-feature`, `rvt-card-event` and `rvt-card-news`. Images use `rvt-image-hub`. The button is `rvt-link`, sized to its label on Desktop and Mobile.
+Shared rules: the section intro has no outside space. The page sets the space above and below it (see the layout spacing rules). The tag, title and body are the shared intro block, also used by List hub (Text with links), so a change to one changes both. The intro and its content are one unit, so a CMS editor can't separate them. The content area holds one card row, one `rvt-list-hub` or one `rvt-stat-group`, or nothing. The button is `rvt-link`, sized to its label on Desktop and Mobile.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Section padding, top | `spacing/160` (160px) | `spacing/64` (48px) |
-| Section padding, bottom | `spacing/160` (160px). Image layout: `spacing/80` (80px) | `spacing/64` (48px). Image layout: `spacing/32` (24px) |
-| Section padding, sides | `spacing/80` (80px) | `spacing/24` (24px) |
-| Text width | Title up to 920px wide, body up to 800px | Full width |
+| Section padding | None (`spacing/0`). The page sets the space around it | Same |
 | Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `--rvt-font-tracking-xl`, all caps), `text/brand`, `spacing/8` (8px) below | Same |
-| Title | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`, heading axes), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
+| Title | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
 | Body | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/12` (12px) above | Same, full width |
-| Button | `rvt-link`, Normal, Extra-large: 48px tall (`component/button/height-xl`), `spacing/16` (16px) sides, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, 1px `border/accent` drawn inside, 16px arrow `spacing/8` (8px) after the label | Same |
 | Gap, text to button | Left: `spacing/64` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/32` (32px), stacked | `spacing/32` (24px), stacked |
-| Gap, intro to image or cards | `spacing/32` (32px) | `spacing/24` (24px) |
-| Image layout | `rvt-image-hub`, Landscape, Start, no intro or caption | Same |
-| Featured card grid | Three `rvt-card-feature` (Vertical, Image), no badge, equal width | Stacked, full width |
-| Default card grid | One `rvt-card-event` (Horizontal, Date, Outlined, time and place only, no badge or tags) across the full width, then three `rvt-card-news` (Vertical, Image, Outlined, date only, no badge or tags) | Stacked, full width |
-| Gap, event card to news cards | `spacing/32` (32px) | `spacing/24` (24px) |
-| Gap between cards (rows and columns), both grids | `spacing/24` (24px) | `spacing/24` (24px) |
-| Columns | Follow the row's own width: 3 across from 900px, 2 across from 600px (a third card wraps below, flush left, the same width), 1 under 600px | 1 across |
+| Button | `rvt-link`, Normal, Extra-large: 48px tall (`component/button/height-xl`), `spacing/16` (16px) sides, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, 1px `border/accent` drawn inside, 16px arrow `spacing/8` (8px) after the label | Same |
+| Gap, intro to content | `spacing/32` (32px) | `spacing/32` (24px) |
+| Intro hidden | Content starts at the top, no space above | Same |
+| Content hidden | Intro only, no space below | Same |
+
+### Card row
+
+The card row is part of the section intro, not a component editors pick on its own. Every card in a row is the same kind: `rvt-card` (Vertical, Image, Outlined), `rvt-card-feature` (Vertical, Image) or `rvt-card-news` (Vertical, Image, Outlined). Cards drop the Featured badge and tags. Each card fills its cell, and cards in a row share the tallest card's height. Use CSS grid.
+
+| Element | Desktop | Mobile |
+| --- | --- | --- |
+| Gap between cards, rows and columns | `spacing/24` (24px) | `spacing/24` (24px) |
+| Columns | Follow the row's own width, not the window: 1 under 600px, 2 from 600px, 3 from 900px, 4 from 1280px (4-column rows only) | 1 |
+| Sidebar | From 900px of row width: 1/3 + 2/3 (`1fr 2fr`). The wide cell holds a horizontal `rvt-card` | 1, stacked |
+| Leftover card | Wraps below, flush left, the same width as the others | Full width |
+| Card padding | `spacing/24` (24px) all sides | Same |

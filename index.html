@@ -4844,25 +4844,46 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     if (layout === 'default') return lpSectionIntro({...s, event: siEvent()}, SI_NEWS.map(siNews), 'default');
     return lpSectionIntro(s);
   };
+  /* rvt-section-intro with its Content slot (2026-12-04): one card row (Feature, News or Default cards, every card the same kind), a list hub, a stat group, or nothing. */
+  const SI_DEFAULTS = [
+    {eyebrow: 'Advising', title: 'Meet with your academic advisor', desc: 'Plan your classes, add a minor or check your progress toward graduation.', img: 'img/layout-career-classroom.jpg'},
+    {eyebrow: 'Housing', title: 'Find a place to live on campus', desc: 'Compare residence halls, meal plans and living-learning communities.', img: 'img/layout-details-nursing-study.jpg'},
+    {eyebrow: 'Health', title: 'Get care at the Student Health Center', desc: 'See a doctor, get a flu shot or talk to a counselor, all on campus.', img: 'img/layout-details-diploma.jpg'}
+  ];
+  const siDefault = d => lpImg(lpWith(CARDS, 'image', {eyebrow: d.eyebrow, title: d.title, desc: d.desc, list: [], meta: '', tags: []}, () => cardEl('vertical', 'image', 'default', 'outlined')), d.img, '')
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
+  const sectionIntroSlotEl = (content, align) => {
+    const copy = {feature: 'featured', news: 'default', default: 'plain', list: 'plain', stats: 'image', intro: 'plain'}[content];
+    const s = {...SECTION_INTRO[copy], align};
+    if (content === 'feature') return lpSectionIntro(s, SI_FEATURES.map(siFeature), 'featured');
+    if (content === 'news') return lpSectionIntro(s, SI_NEWS.map(siNews), 'default');
+    if (content === 'default') return lpSectionIntro({...s, meta: 'Student services', title: 'Help when you need it', body: 'From advising to housing to health care, these offices are here for you.', link: 'All student services'}, SI_DEFAULTS.map(siDefault), 'cards');
+    if (content === 'list') return lpSectionIntro({...s, meta: 'Academics', title: 'Find your major', body: 'Explore a few of the more than 200 majors at IU Bloomington.', link: 'All degrees', media: listHubEl('single', false, false)});
+    if (content === 'stats') return lpSectionIntro({...s, meta: 'Why IU', title: 'IU by the numbers', body: 'A big campus with the support to make it feel small.', link: 'About IU', media: statGroupEl('default', STAT_DEMO, '*Statistics are current as of 2024')});
+    return lpSectionIntro(s);
+  };
   const demos = {
     /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
        Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own
        padding is left to the page, as in the Index Page layout. */
     'section-intro-default': {
       maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
-      variantLabel: 'Select layout', // the dropdown picks the Layout
+      variantLabel: 'Select content', // the dropdown picks what sits in the Content area (2026-12-04)
       variants: [
-        {id: 'plain', label: 'Plain'},
-        {id: 'image', label: 'Image'},
-        {id: 'featured', label: 'Featured card grid'},
-        {id: 'default', label: 'Default card grid'}
+        {id: 'feature', label: 'Feature cards'},
+        {id: 'news', label: 'News cards'},
+        {id: 'default', label: 'Default cards'},
+        {id: 'list', label: 'List hub'},
+        {id: 'stats', label: 'Stat group'},
+        {id: 'intro', label: 'Intro only'}
       ],
       option: {id: 'alignment', label: 'Alignment', choices: [
         {id: 'left', label: 'Left'},
         {id: 'centered', label: 'Centered'}
       ]},
-      html: (v, align) => sectionIntroEl(v || 'plain', align || 'left'),
-      /* Sample links stay on the page. */
+      html: (v, align) => sectionIntroSlotEl(v || 'feature', align || 'left'),
       wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */

@@ -24,7 +24,7 @@ A quote pulls out a short statement from a real person, with their name and titl
 - **Impact:** Large type with lots of space around it. Use it as a standalone moment between sections
 - **Compact:** Smaller type and tighter spacing. Use it inside a story or next to other content
 - **On a page layout:** one-column pages (no side navigation, and every page on mobile) use Impact; pages with side navigation use Compact on desktop
-- **Space around it on a page:** the page always gives the quote `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished
+- **Space around it on a page:** the page always gives the quote `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished. When the quote is on its own colour (for example Crimson on a Light page), it also gets `layout/section-edge` inside the colour at the top and bottom, including when it is the last section before the footer
 
 ### Layout
 - **Default:** Shows a quotation mark icon above the quote. Use it when you don't have a good photo of the person
