@@ -38,7 +38,7 @@
 
   /* ---------- 1. Get the page ---------- */
   async function getPage(url) {
-    if (!worker()) throw new Error('The Worker isn’t connected yet, so the page can’t be fetched. Paste the page’s HTML below instead, or follow site-checker/worker/SETUP.md.');
+    if (!worker()) throw new Error('The checker isn’t connected yet, so it can’t read pages. Set up the Worker in site-checker/worker/SETUP.md, then try again.');
     const r = await fetch(worker() + '/fetch', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url})});
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || 'The page could not be fetched.');
@@ -519,17 +519,6 @@
           </div>
         </section>
         <div class="wrap detail sc-body"><article class="doc"><div class="prose sc">
-          <div class="rvt-disclosure sc-paste" data-rvt-disclosure>
-            <button class="rvt-disclosure__toggle" type="button" id="sc-paste-toggle" aria-expanded="false" aria-controls="sc-paste-panel">
-              <span class="rvt-disclosure__icon" aria-hidden="true"><svg class="is-right" viewBox="0 0 16 16" focusable="false"><path d="M6.263 15.146 12.31 8 6.263.854 4.737 2.146 9.69 8l-4.953 5.854 1.526 1.292Z"/></svg><svg class="is-down" viewBox="0 0 16 16" focusable="false"><path d="${R.P.chevronDown}"/></svg></span>
-              <span class="rvt-disclosure__title">Page behind a login? Paste its HTML instead</span>
-            </button>
-            <div class="rvt-disclosure__panel" id="sc-paste-panel" aria-hidden="true"><div>
-              <p class="rvt-disclosure__body">Open the page in your browser, choose View Page Source, copy everything and paste it here. Keep the page address above so its links still work, then select Check page.</p>
-              <label class="field-label sc-paste__label" for="sc-html">Page HTML</label>
-              <textarea class="rvt-dialog__textarea sc-paste__input" id="sc-html" spellcheck="false"></textarea>
-            </div></div>
-          </div>
           <div id="sc-status" role="status" aria-live="polite"></div>
           <div id="sc-results" class="prose"></div>
         </div></article></div>
@@ -551,12 +540,6 @@
 
   function wire(app) {
     const form = app.querySelector('#sc-form');
-    const tog = app.querySelector('#sc-paste-toggle'), panel = app.querySelector('#sc-paste-panel');
-    tog.addEventListener('click', () => {
-      const open = tog.getAttribute('aria-expanded') !== 'true';
-      tog.setAttribute('aria-expanded', String(open)); panel.classList.toggle('is-open', open);
-      if (open) panel.removeAttribute('aria-hidden'); else panel.setAttribute('aria-hidden', 'true');
-    });
     form.addEventListener('submit', e => { e.preventDefault(); run(); });
   }
   function wireShare(share) {
@@ -574,7 +557,7 @@
   async function run() {
     const urlEl = document.getElementById('sc-url'), htmlEl = document.getElementById('sc-html'), btn = document.getElementById('sc-submit');
     let url = (urlEl.value || '').trim();
-    const pasted = (htmlEl.value || '').trim();
+    const pasted = htmlEl ? (htmlEl.value || '').trim() : '';
     if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
     try { if (url) new URL(url); } catch (e) { url = ''; }
     if (!url && !pasted) { setStatus(alertBox('warning', 'Add a page address', 'Type the full address of the page, starting with https://.')); urlEl.focus(); return; }

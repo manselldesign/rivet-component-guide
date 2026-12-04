@@ -48,10 +48,7 @@ body.is-frame .site-header__checker{display:none}
 .sc-input{width:640px;max-width:100%}
 .sc-input .rvt-input-group__field{padding-right:0}
 .sc-body{padding-top:var(--rvt-spacing-32)}
-.sc-paste{max-width:var(--rvt-layout-reading-width)}
-.sc-paste__label{display:block;margin:var(--rvt-spacing-16) 0 var(--rvt-spacing-8)}
-.sc-paste__input{height:200px;font-family:var(--font-mono, monospace);font-size:13px;line-height:20px}
-#sc-status:not(:empty){margin-top:var(--rvt-spacing-32)}
+#sc-status>:first-child{margin-top:0}
 
 /* ---------- Report bar: which page, and "Copy link to report" (rvt-button, Large, Normal) ---------- */
 .sc-report-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16);
