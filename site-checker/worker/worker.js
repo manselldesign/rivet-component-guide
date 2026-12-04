@@ -10,7 +10,7 @@
 
   Settings (Cloudflare dashboard > Worker > Settings > Variables and secrets). Add ONE key:
     ANTHROPIC_API_KEY  secret: uses Claude (model CLAUDE_MODEL, default claude-sonnet-5-5)
-    GEMINI_API_KEY     secret: uses Gemini (model GEMINI_MODEL, default gemini-flash-latest), only if there's no Claude key
+    GEMINI_API_KEY     secret: uses Gemini (model GEMINI_MODEL, default gemini-3.5-flash-lite), only if there's no Claude key
     ALLOWED_ORIGINS    optional, comma separated, defaults to the dochub
 */
 
@@ -18,7 +18,7 @@ const DEFAULT_ORIGINS = ['https://manselldesign.github.io'];
 const MAX_HTML = 3_000_000;      // bytes of page HTML we'll pass back
 const MAX_PAYLOAD = 400_000;     // bytes of page data we'll send to Gemini
 const FETCH_TIMEOUT = 15_000;
-const AI_TIMEOUT = 90_000;
+const AI_TIMEOUT = 60_000;
 
 export default {
   async fetch(request, env) {
@@ -94,7 +94,7 @@ async function analyze(body, env) {
 
   const ai = provider(env);
   const prompt = buildPrompt(body);
-  const text = ai.name === 'Claude' ? await askClaude(env, ai.model, prompt) : await askGemini(env, ai.model, prompt);
+  const text = ai.name === 'Claude' ? await askClaude(env, ai.model, prompt) : await askGeminiWithFallback(env, ai, prompt);
   const parsed = parseJson(text);
   if (!parsed) throw httpError(502, `${ai.name} sent back something that was not readable. Try again.`);
   return {provider: ai.name, model: ai.model, result: parsed};
@@ -103,7 +103,7 @@ async function analyze(body, env) {
 /* Which AI to use: Claude if its key is set, otherwise Gemini. */
 function provider(env) {
   if (env.ANTHROPIC_API_KEY) return {name: 'Claude', model: env.CLAUDE_MODEL || 'claude-sonnet-5-5'};
-  if (env.GEMINI_API_KEY) return {name: 'Gemini', model: env.GEMINI_MODEL || 'gemini-flash-latest'};
+  if (env.GEMINI_API_KEY) return {name: 'Gemini', model: env.GEMINI_MODEL || 'gemini-3.5-flash-lite'};
   return null;
 }
 
@@ -126,6 +126,28 @@ async function askClaude(env, model, prompt) {
     body: JSON.stringify({model, max_tokens: 8000, system: SYSTEM, messages: [{role: 'user', content: prompt}]})
   }, 'Claude');
   return (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+}
+
+/* Gemini's free tier often answers "high demand" (503) or "too many requests" (429). Try the chosen model, then other free models,
+   with a short wait between tries, and stop after ~100 seconds in total. ai.model is updated to the one that answered. */
+const GEMINI_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest'];
+async function askGeminiWithFallback(env, ai, prompt) {
+  const models = [...new Set([ai.model, ...GEMINI_FALLBACKS])];
+  const start = Date.now();
+  let last;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (Date.now() - start > 100_000) break;
+      try { const text = await askGemini(env, model, prompt); ai.model = model; return text; }
+      catch (e) {
+        last = e;
+        const busy = /high demand|overloaded|unavailable|resource.?exhausted|quota|rate limit|429|503/i.test(e.message);
+        if (!busy) break;                      // too slow, missing or refused: try the next model
+        await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
+      }
+    }
+  }
+  throw last || httpError(502, 'Gemini did not answer.');
 }
 
 async function askGemini(env, model, prompt) {
