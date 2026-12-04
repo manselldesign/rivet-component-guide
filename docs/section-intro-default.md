@@ -66,5 +66,5 @@ Shared rules: the tag, title and body are the shared intro block, also used by L
 | Featured card grid | Three `rvt-card-feature` (Vertical, Image), no badge, equal width | Stacked, full width |
 | Default card grid | One `rvt-card-event` (Horizontal, Date, Outlined, time and place only, no badge or tags) across the full width, then three `rvt-card-news` (Vertical, Image, Outlined, date only, no badge or tags) | Stacked, full width |
 | Gap, event card to news cards | `spacing/32` (32px) | `spacing/24` (24px) |
-| Gap between cards (rows and columns), both grids | `spacing/32` (32px) at 1024px windows and wider | `spacing/24` (24px) |
+| Gap between cards (rows and columns), both grids | `spacing/24` (24px) | `spacing/24` (24px) |
 | Columns | Follow the row's own width: 3 across from 900px, 2 across from 600px (a third card wraps below, flush left, the same width), 1 under 600px | 1 across |

@@ -2598,8 +2598,10 @@ body.drawer-open{overflow:hidden}
 /* Hover: text/brand-strong (a shade darker) and the underline thickens from 1px to 3px over 150ms. This is the one place that overrides the site-wide 1px underline rule. */
 .rvt-image-hub__intro a{transition:color .15s ease-out,text-decoration-thickness .15s ease-out}
 .rvt-image-hub__intro a:hover{color:var(--rvt-text-brand-strong)}
-html body .rvt-image-hub__intro a{text-decoration-thickness:1px!important}
-html body .rvt-image-hub__intro a:hover{text-decoration-thickness:3px!important}
+/* Image hub intro links (2026-12-04): the underline scales with the large serif text so it reads as a link: 7.5% of the text size at rest
+   (4px at the 54px Desktop size), 11% on hover (6px), rounded to whole pixels. Was 1px / 3px. */
+html body .rvt-image-hub__intro a{text-decoration-thickness:4px!important;text-decoration-thickness:round(nearest,.075em,1px)!important}
+html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;text-decoration-thickness:round(nearest,.11em,1px)!important}
 @media (prefers-reduced-motion:reduce){.rvt-image-hub__intro a{transition:none}}
 .rvt-image-hub__intro a:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-image-hub__images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-8)}
@@ -3226,7 +3228,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp>.lp-band.lp-band--footer{margin-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80))}
 .lp>.lp-edge-bottom+.lp-band.lp-band--footer{margin-top:0}
 
-/* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/32 at 1024px windows and wider, spacing/24 below.
+/* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/24 at every width (was 32 from 1024px; changed 2026-12-04).
    Columns follow the row's own width, not the window, so a row beside the side menu gets fewer, wider cards:
    1 column under 600px of row width, 2 from 600, 3 from 900 (so 920px text-width rows get 3), 4 from 1280 (4-column grids only). Sidebar split (1/3 + 2/3) from 900.
    A leftover card wraps below, flush left, the same width as the others. Intro to cards: spacing/32 (24 below 1024).
@@ -3238,7 +3240,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-grid>li>*{flex:1 1 auto;min-width:0}
 .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-24)}
 @media (min-width:1024px){
-  .rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{gap:var(--rvt-spacing-32)}
+  .rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{gap:var(--rvt-spacing-24)} /* card grid gap is spacing/24 at every width (was 32 from 1024px, 2026-12-04) */
   .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-32)}
 }
 @container (min-width:600px){
