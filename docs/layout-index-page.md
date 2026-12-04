@@ -43,7 +43,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | Hero (Statement, Feature or Split) | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Section intro with featured cards, three across | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Text essay, one column | Centered on a Crimson band, in its own 920px column | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Text essay, one column | Centered on a Crimson band, in its own 640px column | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Image hub | Content width, on the same Crimson band | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | List hub, text with links | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Billboards | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -57,7 +57,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 
 - Line every section up on the same left and right edges. Card rows, list hubs, billboards, the callout and quick links all use the full content width
 - Keep long lines comfortable to read. Long text stops at the reading width on its own, so don't stretch it
-- Keep the text essay short: a title, one or two paragraphs and up to two buttons. It stays in its own 920px column, centered on the page
+- Keep the text essay short: a title, one or two paragraphs and up to two buttons. It stays in its own 640px column, centered on the page
 - Write for the people you most want to reach. On a home page, that's usually prospective students: lead with what life at IU is like, then how to visit and apply
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Quick links are part of the end of the page. Always place them right above the footer, or above related content or a contact card if the page has one
@@ -104,7 +104,7 @@ Check these before the page goes live. Each one names who owns it.
 | Stat group | Full width type without side navigation (four across); Side nav type with it (two by two). Stickers and the note on. Its lines run edge to edge; content is flush left with the page | Stacked |
 | Featured cards | Section intro (Featured card grid, Left): meta, title, body, then the button on the right, bottom-aligned, `spacing/64` from the text. Three `rvt-card-feature` (Image) cards, `spacing/32` apart (32px), `spacing/32` below the intro, no Featured badge. Columns follow the row's own width: under 900px (tablets, or beside the side menu on smaller screens) the cards go two across and a third card wraps below, flush left, the same width as the first; under 600px they stack | Stacked, button below the text, cards `spacing/24` apart (24px) |
 | Section themes | There is no page theme: each section picks its own, like in the CMS. In this example the hero and stat group, the image hub and the quote are Crimson; everything else uses the example's theme (Light or Dark). On the Crimson example every section is Crimson, so nothing changes colour and only the normal gaps apply. Where two neighbouring sections have different themes, both sides get edge space, set by the component at that end: **open** components (bare text, photos or cards: image hub, quote, text essay, card rows) `spacing/128` (128px); **edged** components (with their own full-width lines: stat group) no edge space: the colour stops exactly on the component's own line. Neighbours with the same theme never add edge space. The first section starts with the space above the hero instead. Developer view: each section has a theme setting; compare it with the section before and after, and add edge space only where it differs | Open 96px, edged 0 |
-| Text essay | One column, centered: sticker (96px), eyebrow, title, paragraphs and up to two buttons. Keep it simple: no subheading or list. Everything sits in one 920px column, centered, including the body text | Full width, sticker 64px |
+| Text essay | One column, centered: sticker (96px), eyebrow, title, paragraphs and up to two buttons. Keep it simple: no subheading or list. Everything sits in one 640px column, centered, including the body text | Full width, sticker 64px |
 | Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |
 | List hub, text with links | Intro (kicker, `h2` headline, lede, button) on the left and the "On this page" links on the right. Links only | Stacked |
 | Billboards | Two billboards, `spacing/64` apart (64px): the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, `spacing/64` apart (48px) |
