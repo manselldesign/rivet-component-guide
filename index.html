@@ -3207,7 +3207,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    The page compares each section with its neighbours. Same theme: the normal gap, always on top (spacing/80; spacing/128 above a section with a heading;
    60 / 96 on phones). Different theme (a colour edge): each side of the edge pads its own side, by the component at that end:
    open components (bare text or photos: image hub, quote, text essay, card rows, headings) spacing/128 (96 on phones); edged components (with their own
-   full-width lines: stat group) spacing/48 (36 on phones). The first section starts with the space above the hero (96 / 32).
+   full-width lines: stat group) 0, so the colour ends exactly on the component's own line (2026-12-04). The first section starts with the space above the hero (96 / 32).
    Classes set by script (applySectionEdges): lp-edge-top / lp-edge-bottom where the theme changes; lp-edged-top / lp-edged-bottom where the component at that end is edged.
    Replaces the band rules above (v3, v3.1). */
 .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-spacing-80);padding-bottom:0}
@@ -3215,8 +3215,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-spacing-128)}
 .lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-spacing-128)}
 .lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-spacing-128)}
-.lp>.lp-edge-top.lp-edged-top{padding-top:var(--rvt-spacing-48)}
-.lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:var(--rvt-spacing-48)}
+.lp>.lp-edge-top.lp-edged-top{padding-top:0}
+.lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:0}
 .lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-spacing-96)}
 .lp>.lp-edge-bottom+.lp-band--footer{margin-top:0}
 @media (max-width:767px){
@@ -3225,8 +3225,6 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .lp>.lp-sec.lp-sec--head{padding-top:96px}
   .lp>.lp-edge-top.lp-edge-top{padding-top:96px}
   .lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:96px}
-  .lp>.lp-edge-top.lp-edged-top{padding-top:36px}
-  .lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:36px}
   .lp>:first-child:first-child{padding-top:32px}
 }
 
