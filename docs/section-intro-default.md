@@ -81,7 +81,7 @@ The card row is part of the section intro, not a component editors pick on its o
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Gap between cards, rows and columns | `spacing/24` (24px) | `spacing/24` (24px) |
+| Gap between cards, rows and columns | `spacing/16` (16px) | `spacing/16` (16px) |
 | Columns | Follow the row's own width, not the window: 1 under 600px, 2 from 600px, 3 from 900px, 4 from 1280px (4-column rows only) | 1 |
 | Sidebar | From 900px of row width: 1/3 + 2/3 (`1fr 2fr`). The wide cell holds a horizontal `rvt-card` | 1, stacked |
 | Leftover card | Wraps below, flush left, the same width as the others | Full width |
