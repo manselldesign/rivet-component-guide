@@ -52,12 +52,12 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `border/accent-strong` ring drawn right against the item's outside edge, with no gap. The current page uses a `background/brand` fill, a 1px `border/accent` border and `text/inverse` text. Arrows and the ellipsis use `icon/strong`. The ellipsis is not a link. On the first page, First and Back stay in place but do nothing (`aria-disabled="true"`, no hover fill); the same goes for Forward and Last on the last page.
+Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `border/accent-strong` ring, 2px outside the item. The current page uses a `background/brand` fill, a 1px `border/accent` line drawn outside the item and `text/inverse` text. Arrows and the ellipsis use `icon/strong`. The ellipsis is not a link and always has a `background/tint` fill. On the first page, First and Back stay in place but do nothing (`aria-disabled="true"`, no hover fill); the same goes for Forward and Last on the last page.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Item order | First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. Each Ellipsis shows only on a side where pages are skipped | Same |
-| Item size | 48 × 48px; First and Last are 48px tall and as wide as their content | 36 × 36px; First and Last are 36px tall and as wide as their content |
+| Item size | 40 × 40px; First and Last are 40px tall and as wide as their content | 36 × 36px; First and Last are 36px tall and as wide as their content |
 | Gap between items | `spacing/8` (8px) | `spacing/4` (4px) |
 | First and Last padding | `spacing/16` (16px), left and right | `spacing/12` (12px), left and right |
 | Icons | 16px (`rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis` and right-facing pairs) | 12px (the `-12` versions) |
@@ -65,5 +65,6 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | First and Last text | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` |
 | Page number text | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
-| Current page | `background/brand` fill, 1px `border/accent` border, `text/inverse` text, `aria-current="page"` | Same |
-| Focus | 2px `border/accent-strong` ring against the outside edge, no gap | Same |
+| Current page | `background/brand` fill, 1px `border/accent` line outside the item (the item stays 40px), `text/inverse` text, `aria-current="page"` | Same (stays 36px) |
+| Focus | 2px `border/accent-strong` ring, 2px outside the item | Same |
+| Ellipsis | `background/tint` fill, 1px `border/default` border, not a link | Same |

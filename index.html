@@ -3231,23 +3231,26 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
 /* ---------- Card Grid Page layout (2026-12-05) ---------- */
 /* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
-   Desktop: 48px items, spacing/8 apart, 16px icons. Mobile: 36px items, spacing/4 apart, 12px icons. First and Last carry a label next to their icon. */
+   Desktop: 40px items, spacing/8 apart, 16px icons (40px since 2026-12-05). Mobile: 36px items, spacing/4 apart, 12px icons. First and Last carry a label next to their icon. */
 .rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
-.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);min-width:48px;height:48px;padding:0;
+.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);min-width:40px;height:40px;padding:0;
   border:1px solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
 .rvt-pagination__icon{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-strong)}
 .rvt-pagination__icon--sm{display:none;width:12px;height:12px}
+/* The Ellipsis is not a link; it rests on a background/tint fill so it reads as a gap, not a page. */
+.rvt-pagination__item--gap{background:var(--rvt-background-tint)}
 a.rvt-pagination__item{transition:background-color 150ms ease-out}
 a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
-/* Focus ring: 2px border/accent-strong drawn right against the item's outer edge, no gap (Figma State=Focus). */
-a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+/* Focus ring: 2px border/accent-strong, 2px outside the item on every item, the current page included (Figma State=Focus). */
+a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 /* First and Back on the first page, Forward and Last on the last page: they stay in place (the row never shifts) but do nothing, so no hover fill. */
 a.rvt-pagination__item[aria-disabled="true"]{cursor:default}
 a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 @media (prefers-reduced-motion:reduce){a.rvt-pagination__item{transition:none}}
-.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent);color:var(--rvt-text-inverse)}
+/* Current page: background/brand fill with its 1px border/accent line drawn outside the item (it stays 40px / 36px; the line sits in the gap). */
+.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border:0;box-shadow:0 0 0 1px var(--rvt-border-accent);background:var(--rvt-background-brand);color:var(--rvt-text-inverse)}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
   .rvt-pagination__item{min-width:36px;height:36px;gap:var(--rvt-spacing-4)}
@@ -5557,7 +5560,7 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
        (page number, First and Last, Back and Forward, Ellipsis) are the parts of one row. Page 1 is current on every visit.
        Shows four page numbers around the current page; an Ellipsis appears only on a side where pages are skipped. */
     pagination: {
-      maxWidth: 633, // Figma rvt-pagination, Breakpoint=Desktop frame width
+      maxWidth: 569, // Figma rvt-pagination, Breakpoint=Desktop frame width (40px items, 2026-12-05)
       html: () => pgDemoEl(1),
       wire: wirePgDemo
     }
@@ -5917,7 +5920,7 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
      (section intro + six cards), card grid 2 (section intro + three cards), pagination, quick links, related content (two cards), contact card, footer.
      "Card type" picks which cards fill both grids: Category (feature cards with images or stickers), Default, Event, News or Profile. Each card type is its own
      sample page with "fake real" IU Bloomington content. Card photos are decorative stand-ins from this guide (Jenn picks final images). */
-  /* rvt-pagination, built from its Developer spec checklist: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 48px items Desktop, 36px Mobile. */
+  /* rvt-pagination, built from its Developer spec checklist: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 40px items Desktop, 36px Mobile. */
   const PG_ICON = {
     first: ['M0.585785 8.00015L7 14.4144L8.41421 13.0002L3.41421 8.00015L8.41421 3.00015L7 1.58594L0.585785 8.00015Z', 'M6.58578 8.00015L13 14.4144L14.4142 13.0002L9.41421 8.00015L14.4142 3.00015L13 1.58594L6.58578 8.00015Z'],
     back: ['M9.73661 0.854492L3.69005 8.00044L9.73661 15.1464L11.2634 13.8545L6.30995 8.00044L11.2634 2.14638L9.73661 0.854492Z'],
