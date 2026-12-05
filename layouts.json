@@ -15,6 +15,14 @@
       "status": "working",
       "updated": "2026-12-04",
       "figma": "https://www.figma.com/design/aa3wJu68nA3YBh9YIIWf8E/01-Index-Page?node-id=10254-24206"
+    },
+    {
+      "slug": "layout-card-grid-page",
+      "name": "Card Grid Page",
+      "summary": "Let readers browse many items of one kind, like programs, events, news or people.",
+      "status": "working",
+      "updated": "2026-12-05",
+      "figma": "https://www.figma.com/design/XGqM4xZ21b2232Z2YDEDRI/02-Card-Grid-Page-Type?node-id=12131-81"
     }
   ]
 }

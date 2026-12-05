@@ -3228,6 +3228,32 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 @container (min-width:1280px){
   .rvt-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* ---------- Card Grid Page layout (2026-12-05) ---------- */
+/* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
+   Desktop: 48px items, spacing/8 apart, 16px icons. Mobile: 36px items, spacing/4 apart, 12px icons. First and Last carry a label next to their icon. */
+.rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);min-width:48px;height:48px;padding:0;
+  border:1px solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
+.rvt-pagination__icon{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-strong)}
+.rvt-pagination__icon--sm{display:none;width:12px;height:12px}
+a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
+a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent);color:var(--rvt-text-inverse)}
+@media (max-width:767px){
+  .rvt-pagination__list{gap:var(--rvt-spacing-4)}
+  .rvt-pagination__item{min-width:36px;height:36px;gap:var(--rvt-spacing-4)}
+  .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
+  .rvt-pagination__icon{display:none}
+  .rvt-pagination__icon--sm{display:block}
+}
+/* Contact card: 920px wide, flush left with the page content on every type (it is not centered like the Details Page text). */
+.lp.lp--card-grid .lp-narrow{margin-inline:0}
+/* Related content: two cards side by side (one per row under 600px of row width). */
+@container (min-width:600px){.rvt-section-intro__grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.rvt-section-intro__grid--two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -5872,9 +5898,244 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`
   };
+  /* ---------- Card Grid Page (2026-12-05) ----------
+     One page for browsing many items of one kind. Order (as in the layout): hero (Hero callout, on a Crimson section), featured card (Horizontal), card grid
+     (section intro + six cards), card grid 2 (section intro + three cards), pagination, quick links, related content (two cards), contact card, footer.
+     "Card type" picks which cards fill both grids: Category (feature cards with images or stickers), Default, Event, News or Profile. Each card type is its own
+     sample page with "fake real" IU Bloomington content. Card photos are decorative stand-ins from this guide (Jenn picks final images). */
+  /* rvt-pagination, built from its Developer spec checklist: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 48px items Desktop, 36px Mobile. */
+  const PG_ICON = {
+    first: ['M0.585785 8.00015L7 14.4144L8.41421 13.0002L3.41421 8.00015L8.41421 3.00015L7 1.58594L0.585785 8.00015Z', 'M6.58578 8.00015L13 14.4144L14.4142 13.0002L9.41421 8.00015L14.4142 3.00015L13 1.58594L6.58578 8.00015Z'],
+    back: ['M9.73661 0.854492L3.69005 8.00044L9.73661 15.1464L11.2634 13.8545L6.30995 8.00044L11.2634 2.14638L9.73661 0.854492Z'],
+    ellipsis: ['M4 8C4 9.10457 3.10457 10 2 10C0.895431 10 0 9.10457 0 8C0 6.89543 0.895431 6 2 6C3.10457 6 4 6.89543 4 8Z', 'M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z', 'M14 10C15.1046 10 16 9.10457 16 8C16 6.89543 15.1046 6 14 6C12.8954 6 12 6.89543 12 8C12 9.10457 12.8954 10 14 10Z'],
+    forward: ['M6.26341 15.1464L12.31 8.00043L6.26341 0.854492L4.73663 2.14638L9.69007 8.00043L4.73663 13.8545L6.26341 15.1464Z'],
+    last: ['M9.41418 8.00015L2.99997 1.58594L1.58575 3.00015L6.58576 8.00015L1.58575 13.0002L2.99997 14.4144L9.41418 8.00015Z', 'M15.4142 8.00015L8.99997 1.58594L7.58575 3.00015L12.5858 8.00015L7.58576 13.0002L8.99997 14.4144L15.4142 8.00015Z']
+  };
+  const PG_ICON12 = {
+    first: ['M7.03906 2.25L3.28906 6L7.03906 9.75L5.625 11.1641L0.460938 6L5.625 0.835938L7.03906 2.25Z', 'M11.5391 2.25L7.78906 6L11.5391 9.75L10.125 11.1641L4.96094 6L10.125 0.835938L11.5391 2.25Z'],
+    back: ['M9.10156 1.77148L5.52246 6.00098L9.10156 10.2305L7.57422 11.5215L2.90332 6.00098L7.57422 0.480469L9.10156 1.77148Z'],
+    ellipsis: ['M3 6C3 6.82843 2.32843 7.5 1.5 7.5C0.671573 7.5 0 6.82843 0 6C0 5.17157 0.671573 4.5 1.5 4.5C2.32843 4.5 3 5.17157 3 6Z', 'M7.5 6C7.5 6.82843 6.82843 7.5 6 7.5C5.17157 7.5 4.5 6.82843 4.5 6C4.5 5.17157 5.17157 4.5 6 4.5C6.82843 4.5 7.5 5.17157 7.5 6Z', 'M12 6C12 6.82843 11.3284 7.5 10.5 7.5C9.67157 7.5 9 6.82843 9 6C9 5.17157 9.67157 4.5 10.5 4.5C11.3284 4.5 12 5.17157 12 6Z'],
+    forward: ['M9.09668 6.00098L4.42578 11.5215L2.89844 10.2305L6.47656 6.00098L2.89844 1.77148L4.42578 0.480469L9.09668 6.00098Z'],
+    last: ['M11.5391 6L6.375 11.1641L4.96094 9.75L8.71094 6L4.96094 2.25L6.375 0.835938L11.5391 6Z', 'M7.03906 6L1.875 11.1641L0.460938 9.75L4.21094 6L0.460938 2.25L1.875 0.835938L7.03906 6Z']
+  };
+  /* Both icon sizes are in the markup; CSS shows the 16px set from 768px up and the 12px set on phones. */
+  const pgIcon = name => `<svg class="rvt-pagination__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${PG_ICON[name].map(d => `<path d="${d}"/>`).join('')}</svg>`
+    + `<svg class="rvt-pagination__icon rvt-pagination__icon--sm" viewBox="0 0 12 12" aria-hidden="true" focusable="false">${PG_ICON12[name].map(d => `<path d="${d}"/>`).join('')}</svg>`;
+  const paginationEl = (current, pages, last, label) => `<nav class="rvt-pagination" aria-label="${esc(label)}">
+      <ul class="rvt-pagination__list" role="list">
+        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="First page">${pgIcon('first')}<span aria-hidden="true">First</span></a></li>
+        <li><a class="rvt-pagination__item" href="#" aria-label="Previous page">${pgIcon('back')}</a></li>
+        <li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>
+        ${pages.map(n => n === current
+          ? `<li><a class="rvt-pagination__item rvt-pagination__item--current" href="#" aria-current="page"><span class="sr-only">Page </span>${n}</a></li>`
+          : `<li><a class="rvt-pagination__item" href="#"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
+        <li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>
+        <li><a class="rvt-pagination__item" href="#" aria-label="Next page">${pgIcon('forward')}</a></li>
+        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="Last page, page ${last}"><span aria-hidden="true">Last</span>${pgIcon('last')}</a></li>
+      </ul>
+    </nav>`;
+  /* Card builders for the grids. Every card drops the Featured badge; titles stay h3 under the section intro's h2. */
+  const cgPhotos = ['img/index-card-feature-01.webp', 'img/index-card-feature-02.webp', 'img/index-card-feature-03.webp', 'img/index-card-news-01.webp',
+    'img/index-card-news-02.webp', 'img/index-card-news-03.webp', 'img/layout-details-nursing-study.webp', 'img/layout-details-career-fair.webp', 'img/layout-details-commencement.webp'];
+  const cgCategory = (c, i) => siFeature({...c, img: cgPhotos[i % cgPhotos.length], focus: ''});
+  const cgSticker = c => noBadge(lpSwap(FEATURES, {sticker: {eyebrow: c.eyebrow, title: c.title, desc: c.desc}}, () => cardFeatureEl('vertical', 'sticker')), 'rvt-card-feature__badge')
+    .replace(/<svg viewBox="0 0 80 80" focusable="false"><path d="[^"]*"\/><\/svg>/, `<svg viewBox="0 0 64 64" focusable="false">${STAT_STICKER[c.sticker].art.map(d => `<path fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg>`);
+  const cgDefault = (c, i) => lpImg(lpWith(CARDS, 'image', {eyebrow: c.eyebrow, title: c.title, desc: c.desc, list: [], meta: c.meta, tags: []}, () => cardEl('vertical', 'image', 'default', 'outlined')), cgPhotos[i % cgPhotos.length], '')
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<ul class="rvt-card__tags"[\s\S]*?<\/ul>/, '');
+  const cgEvent = (e, i) => noBadge(lpWith(EVENTS, 'image', e, () => cardEventEl('vertical', 'image', 'outlined')), 'rvt-card-event__featured')
+    .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${cgPhotos[i % cgPhotos.length]}" alt=""`)
+    .replace(/ce-tags/g, `ce-tags-${e.id}`);
+  const cgNews = (n, i) => noBadge(lpNews(n, cgPhotos[i % cgPhotos.length], ''), 'rvt-card-news__featured');
+  const cgProfile = p => lpWith(PROFILES, 'image', p, () => cardProfileEl('vertical', 'image', 'outlined')).replace(/cp-tags-image/g, `cp-tags-${p.id}`);
+  /* Related content: Plain, Raised, with eyebrow, title, description and the date or category under it (no badge, list or tags). */
+  const cgRelated = c => lpWith(CARDS, 'plain', {eyebrow: c.eyebrow, title: c.title, desc: c.desc, list: [], meta: c.meta, tags: []}, () => cardEl('vertical', 'plain', 'default', 'raised'))
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<ul class="rvt-card__tags"[\s\S]*?<\/ul>/, '');
+  const CG_HOURS = [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
+    ['Friday', '8:00am – 5:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']];
+  const cgEv = (id, tag, title, iso, date, time, place, tags) => ({id, tag, title, iso, date, time, place, tags,
+    month: date.slice(0, 3), day: date.replace(/\D*(\d+),.*/, '$1'), year: iso.slice(0, 4)});
+  const cgPerson = (id, tag, name, role, user, phone, pronouns, tags) => ({id, tag, name, role, email: `${user}@iu.edu`, phone, web: 'admissions.indiana.edu/counselors', pronouns, tags});
+  /* Sample pages, one per card type. nav: the header section that is current and the side menu (its items; the current page is marked). Facts are invented. */
+  const CATEGORY_PAGE = {
+    nav: {section: 'Academics', items: ['Majors and degrees', 'Areas of study', 'Advising', 'Honors', 'Study abroad', 'Libraries'], current: 1},
+    hero: {crumbs: [['Academics'], 'Areas of study'], title: 'Explore areas of study',
+      body: 'With more than 200 majors across 16 schools, there’s room to follow what you love. Start with a broad area, then narrow it down.',
+      actions: ['Browse all majors', 'Talk to an advisor'],
+      card: {eyebrow: 'Not sure yet?', title: 'Take the major match quiz', desc: 'Answer 12 quick questions and see majors that fit your interests.'}},
+    featured: {eyebrow: 'Most popular', title: 'Business and management', img: 'img/layout-details-career-fair.webp',
+      desc: 'Study finance, marketing, accounting and more at the Kelley School of Business, with real client projects starting in your first year.'},
+    grid1: {meta: 'Areas of study', title: 'Find the right fit for you', body: 'Pick an area to see its majors, minors and certificates.', cards: [
+      {eyebrow: 'Area of study', title: 'Arts and design', desc: 'Music, theatre, fine arts, fashion and interior design.', sticker: 'lightbulb'},
+      {eyebrow: 'Area of study', title: 'Health and medicine', desc: 'Nursing, public health, kinesiology and pre-med paths.', sticker: 'campus-center'},
+      {eyebrow: 'Area of study', title: 'Science and technology', desc: 'Biology, chemistry, computer science and data science.', sticker: 'lightbulb'},
+      {eyebrow: 'Area of study', title: 'Education and teaching', desc: 'Elementary, secondary and special education degrees.', sticker: 'cap'},
+      {eyebrow: 'Area of study', title: 'Media and communication', desc: 'Journalism, film, game design and public relations.', sticker: 'campus-center'},
+      {eyebrow: 'Area of study', title: 'World languages and cultures', desc: 'More than 70 languages and area studies programs.', sticker: 'globe'}]},
+    grid2: {meta: 'Beyond your major', title: 'Add to your degree', body: 'Round out your studies with programs that pair with any major.', cards: [
+      {eyebrow: 'Add-on', title: 'Minors', desc: 'Pick from more than 150 minors to explore a second interest.', sticker: 'cap'},
+      {eyebrow: 'Add-on', title: 'Certificates', desc: 'Show employers a focused skill in as few as five courses.', sticker: 'lightbulb'},
+      {eyebrow: 'Add-on', title: 'Paying for a second degree', desc: 'See how scholarships and aid work if you add a major.', sticker: 'dollar-sign'}]},
+    pages: [3, 4, 5, 6], page: 4, last: 12,
+    quick: ['Request information', 'Schedule a campus visit', 'Find your academic advisor', 'Apply to IU'],
+    related: [
+      {eyebrow: 'Admissions', title: 'What you need to apply to a major with extra requirements', desc: 'Some programs, like nursing and music, ask for an audition or a separate application.', meta: 'Admissions'},
+      {eyebrow: 'Financial aid', title: 'Scholarships for students in every school', desc: 'Most schools at IU offer their own scholarships on top of campus awards.', meta: 'Financial aid'}],
+    contact: {tag: 'Bloomington campus', title: 'University Division Advising', address: ['Maxwell Hall, Room 100', 'Bloomington, IN 47405'],
+      email: 'advise@iu.edu', phone: '(812) 555-0187', web: 'advising.indiana.edu', hours: CG_HOURS,
+      buttons: [{label: 'Book an advising appointment', external: false}, {label: 'Get directions', external: true}]}
+  };
+  const CARD_GRID = {
+    'category-images': CATEGORY_PAGE,
+    'category-stickers': CATEGORY_PAGE,
+    default: {
+      nav: {section: 'Campus life', items: ['Housing', 'Dining', 'Student services', 'Health and wellness', 'Student groups', 'Getting around'], current: 2},
+      hero: {crumbs: [['Campus life'], 'Student services'], title: 'Student services',
+        body: 'Get help with classes, money, health and everyday life. Most services are free for enrolled students.',
+        actions: ['Find a service', 'Get help now'],
+        card: {eyebrow: 'One-stop help', title: 'Start at Student Central', desc: 'Ask about bills, financial aid and registration in one place.'}},
+      featured: {eyebrow: 'New this year', title: 'Student Success Center', img: 'img/layout-details-nursing-study.webp',
+        desc: 'Free tutoring, study groups and academic coaching, now together on the first floor of Wells Library.'},
+      grid1: {meta: 'Student services', title: 'Help when you need it', body: 'Find the office that fits your question.', cards: [
+        {eyebrow: 'Academics', title: 'Meet with your academic advisor', desc: 'Plan your classes, add a minor or check your progress toward graduation.', meta: 'Appointments online'},
+        {eyebrow: 'Housing', title: 'Find a place to live on campus', desc: 'Compare residence halls, meal plans and living-learning communities.', meta: 'Applications open Oct 1'},
+        {eyebrow: 'Health', title: 'Get care at the Student Health Center', desc: 'See a doctor, get a flu shot or fill a prescription on campus.', meta: 'Open weekdays'},
+        {eyebrow: 'Money', title: 'Get help paying for college', desc: 'Talk to a financial aid advisor about grants, loans and work-study.', meta: 'Walk-ins welcome'},
+        {eyebrow: 'Access', title: 'Request disability accommodations', desc: 'Set up note-takers, testing support or accessible housing.', meta: 'Appointments online'},
+        {eyebrow: 'Careers', title: 'Find an internship or job', desc: 'Get your resume reviewed and search openings in the career portal.', meta: 'Walk-ins welcome'}]},
+      grid2: {meta: 'Everyday life', title: 'Get around and stay connected', body: 'The basics that make life on campus easier.', cards: [
+        {eyebrow: 'Transportation', title: 'Ride the campus bus for free', desc: 'Buses run every 10 minutes on weekdays during fall and spring.', meta: 'Free with your student ID'},
+        {eyebrow: 'Dining', title: 'Pick a meal plan', desc: 'Eat at dining halls, food courts and cafés across campus.', meta: 'Change it by Sep 15'},
+        {eyebrow: 'Technology', title: 'Get tech help', desc: 'Set up Wi-Fi, fix your laptop or reset your password.', meta: 'Help 24/7'}]},
+      pages: [3, 4, 5, 6], page: 4, last: 9,
+      quick: ['Pay your bill', 'Book a health appointment', 'Report a lost student ID', 'Contact Student Central'],
+      related: [
+        {eyebrow: 'Campus life', title: 'Your first week on campus: a checklist', desc: 'Pick up your ID, set up your accounts and find your classes before the first day.', meta: 'Aug 10, 2026'},
+        {eyebrow: 'Health', title: 'Free wellness workshops this semester', desc: 'Learn to manage stress, sleep better and cook on a budget.', meta: 'Sep 2, 2026'}],
+      contact: {tag: 'Bloomington campus', title: 'Student Central', address: ['Franklin Hall, Room 208', 'Bloomington, IN 47405'],
+        email: 'studentcentral@iu.edu', phone: '(812) 555-0114', web: 'studentcentral.indiana.edu', hours: CG_HOURS,
+        buttons: [{label: 'Ask a question', external: false}, {label: 'Get directions', external: true}]}
+    },
+    event: {
+      nav: {section: 'Campus life', items: ['Housing', 'Dining', 'Events', 'Arts and culture', 'Student groups', 'Recreation'], current: 2},
+      hero: {crumbs: [['Campus life'], 'Events'], title: 'Events at IU Bloomington',
+        body: 'Concerts, games, talks and traditions happen on campus every week. Most are free for students.',
+        actions: ['See this week’s events', 'Submit an event'],
+        card: {eyebrow: 'Coming up', title: 'Little 500 race day is April 24', desc: 'Get tickets for the biggest college bike race in the country.'}},
+      featured: {eyebrow: 'Signature event', title: 'Welcome Week', img: 'img/index-card-news-02.webp',
+        desc: 'Start your first year with a week of free concerts, cookouts and traditions before fall classes begin.'},
+      grid1: {meta: 'Upcoming events', title: 'What’s happening this month', body: 'Save the date for talks, games and performances on campus.', cards: [
+        cgEv('1', 'Bloomington', 'Holiday concert with the Jacobs School choirs', '2026-12-11', 'Dec 11, 2026', '7:30 PM – 9:00 PM', 'Musical Arts Center', ['Music', 'Free']),
+        cgEv('2', 'Bloomington', 'Hoosiers basketball vs. Purdue at Assembly Hall', '2026-12-13', 'Dec 13, 2026', '6:00 PM – 8:30 PM', 'Simon Skjodt Assembly Hall', ['Athletics', 'Students']),
+        cgEv('3', 'Bloomington', 'Finals week study break with free pancakes', '2026-12-15', 'Dec 15, 2026', '9:00 PM – 11:00 PM', 'Indiana Memorial Union', ['Students', 'Free']),
+        cgEv('4', 'Bloomington', 'Winter commencement for December graduates', '2026-12-19', 'Dec 19, 2026', '10:00 AM – 12:00 PM', 'Simon Skjodt Assembly Hall', ['Commencement']),
+        cgEv('5', 'Bloomington', 'Lunch talk: what AI means for your career', '2027-01-14', 'Jan 14, 2027', '12:00 PM – 1:00 PM', 'Wells Library', ['Careers', 'Talks']),
+        cgEv('6', 'Bloomington', 'Spring involvement fair for student groups', '2027-01-20', 'Jan 20, 2027', '4:00 PM – 7:00 PM', 'Indiana Memorial Union', ['Student groups', 'Free'])]},
+      grid2: {meta: 'Arts and performances', title: 'On stage this season', body: 'Student tickets start at $10 for most shows.', cards: [
+        cgEv('7', 'Bloomington', 'IU Theatre presents a new musical premiere', '2027-02-05', 'Feb 5, 2027', '7:30 PM – 10:00 PM', 'Wells-Metz Theatre', ['Theatre', 'Students']),
+        cgEv('8', 'Bloomington', 'Eskenazi Museum of Art late night open house', '2027-02-12', 'Feb 12, 2027', '6:00 PM – 9:00 PM', 'Eskenazi Museum of Art', ['Art', 'Free']),
+        cgEv('9', 'Bloomington', 'Jacobs School opera: The Magic Flute', '2027-02-19', 'Feb 19, 2027', '7:30 PM – 10:30 PM', 'Musical Arts Center', ['Music', 'Opera'])]},
+      pages: [3, 4, 5, 6], page: 4, last: 15,
+      quick: ['See the full calendar', 'Buy student tickets', 'Submit an event', 'Get the weekly events email'],
+      related: [
+        {eyebrow: 'Traditions', title: 'Ten IU traditions to try before you graduate', desc: 'From the Little 500 to Hoosier Hysteria, here’s where to start.', meta: 'Traditions'},
+        {eyebrow: 'Student groups', title: 'How to start your own student group', desc: 'Find three friends and an advisor, then register with the Office of Student Life.', meta: 'Student life'}],
+      contact: {tag: 'Bloomington campus', title: 'Office of Student Life', address: ['Indiana Memorial Union, Suite 270', 'Bloomington, IN 47405'],
+        email: 'studentlife@iu.edu', phone: '(812) 555-0129', web: 'studentlife.indiana.edu', hours: CG_HOURS,
+        buttons: [{label: 'Ask about an event', external: false}, {label: 'Get directions', external: true}]}
+    },
+    news: {
+      nav: {section: 'About', items: ['Leadership', 'News', 'Facts and figures', 'History', 'Visit Bloomington', 'Contact IU'], current: 1},
+      hero: {crumbs: [['About'], 'News'], title: 'IU Bloomington news',
+        body: 'Stories about the students, faculty and research that make IU Bloomington what it is.',
+        actions: ['Get the daily email', 'Media contacts'],
+        card: {eyebrow: 'For reporters', title: 'Find an IU expert', desc: 'Search faculty experts by topic for interviews and comment.'}},
+      featured: {eyebrow: 'Top story', title: 'Winter graduates celebrate at Assembly Hall', img: 'img/index-card-news-01.webp',
+        desc: 'More than 1,800 students will cross the stage on December 19. Here’s what to know before you go.'},
+      grid1: {meta: 'Latest news', title: 'What’s new at IU', body: 'The latest stories from across campus.', cards: [
+        {tag: 'Research', title: 'IU scientists map how the brain stores new words', iso: '2026-12-03', date: 'Dec 3, 2026', tags: []},
+        {tag: 'Campus life', title: 'Record number of first-year students join a living-learning community', iso: '2026-11-12', date: 'Nov 12, 2026', tags: []},
+        {tag: 'Careers', title: 'More than 200 employers come to campus for the fall career fair', iso: '2026-10-30', date: 'Oct 30, 2026', tags: []},
+        {tag: 'Athletics', title: 'Hoosiers clinch a spot in the Big Ten title game', iso: '2026-11-29', date: 'Nov 29, 2026', tags: []},
+        {tag: 'Arts', title: 'Jacobs School students win three national music awards', iso: '2026-11-20', date: 'Nov 20, 2026', tags: []},
+        {tag: 'Health', title: 'New nursing lab lets students practice in a model hospital ward', iso: '2026-11-04', date: 'Nov 4, 2026', tags: []}]},
+      grid2: {meta: 'From the schools', title: 'Stories from across IU', body: 'News from IU Bloomington’s schools and colleges.', cards: [
+        {tag: 'Kelley School of Business', title: 'Students manage a $3 million investment fund for the first time', iso: '2026-11-18', date: 'Nov 18, 2026', tags: []},
+        {tag: 'Media School', title: 'Student filmmakers premiere their documentaries downtown', iso: '2026-11-10', date: 'Nov 10, 2026', tags: []},
+        {tag: 'O’Neill School', title: 'Class project helps Bloomington plan new bike lanes', iso: '2026-10-27', date: 'Oct 27, 2026', tags: []}]},
+      pages: [3, 4, 5, 6], page: 4, last: 48,
+      quick: ['Subscribe to IU Today', 'Find an IU expert', 'Download IU photos and logos', 'Contact the news office'],
+      related: [
+        {eyebrow: 'Research', title: 'IU research by the numbers', desc: 'See how much IU spends on research and which fields lead the way.', meta: 'Facts and figures'},
+        {eyebrow: 'About IU', title: 'A short history of IU Bloomington', desc: 'From one building in 1820 to a campus of more than 47,000 students.', meta: 'History'}],
+      contact: {tag: 'Bloomington campus', title: 'IU News Office', address: ['Bryan Hall, Room 300', 'Bloomington, IN 47405'],
+        email: 'iunews@iu.edu', phone: '(812) 555-0156', web: 'news.iu.edu', hours: CG_HOURS,
+        buttons: [{label: 'Send a story idea', external: false}, {label: 'Get directions', external: true}]}
+    },
+    profile: {
+      nav: {section: 'Admissions', items: ['Admissions Paths', 'Apply', 'Class profile', 'Meet Your Admissions Counselors', 'Orientation', 'Planning for IU', 'Precollege Opportunities', 'Steps to Enroll', 'Visit IU'], current: 3},
+      hero: {crumbs: [['Admissions'], 'Meet your admissions counselors'], title: 'Meet your admissions counselors',
+        body: 'Your counselor knows your school and region. Ask them about applying, visiting and paying for IU.',
+        actions: ['Find your counselor', 'Plan a visit'],
+        card: {eyebrow: 'Transferring?', title: 'Meet the transfer team', desc: 'Get help moving your credits to IU Bloomington.'}},
+      featured: {eyebrow: 'Start here', title: 'Find your counselor by state', img: 'img/index-card-feature-02.webp',
+        desc: 'Pick your state, or your country if you live outside the U.S., to see who works with students from your area.'},
+      grid1: {meta: 'Indiana', title: 'Counselors for Indiana students', body: 'Each counselor works with high schools in one part of the state.', cards: [
+        cgPerson('1', 'Northern Indiana', 'Maya Torres', 'Admissions Counselor', 'mtorres', '(812) 555-0101', 'She/her', ['South Bend', 'Fort Wayne', 'Campus visits']),
+        cgPerson('2', 'Central Indiana', 'Jordan Morgan', 'Senior Admissions Counselor', 'jomorgan', '(812) 555-0102', 'They/them', ['Indianapolis', 'Transfer students']),
+        cgPerson('3', 'Southern Indiana', 'Ethan Brooks', 'Admissions Counselor', 'ebrooks', '(812) 555-0103', 'He/him', ['Evansville', 'First-generation students']),
+        cgPerson('4', 'Northwest Indiana', 'Grace Kim', 'Admissions Counselor', 'gkim', '(812) 555-0104', 'She/her', ['Gary', 'Valparaiso', 'Scholarships']),
+        cgPerson('5', 'East Central Indiana', 'Luis Ramirez', 'Admissions Counselor', 'lramirez', '(812) 555-0105', 'He/him', ['Muncie', 'Richmond', 'Spanish-speaking families']),
+        cgPerson('6', 'Bloomington area', 'Hannah Lee', 'Assistant Director of Admissions', 'hlee', '(812) 555-0106', 'She/her', ['Monroe County', 'Campus visits'])]},
+      grid2: {meta: 'Outside Indiana', title: 'Out-of-state and international', body: 'Counselors for students applying from other states and countries.', cards: [
+        cgPerson('7', 'Midwest', 'Owen Carter', 'Admissions Counselor', 'ocarter', '(812) 555-0107', 'He/him', ['Illinois', 'Ohio', 'Michigan']),
+        cgPerson('8', 'East and West Coast', 'Priya Nair', 'Admissions Counselor', 'pnair', '(812) 555-0108', 'She/her', ['New York', 'California']),
+        cgPerson('9', 'International', 'Samuel Okafor', 'International Admissions Counselor', 'sokafor', '(812) 555-0109', 'He/him', ['Visas', 'English proficiency'])]},
+      pages: [1, 2, 3], page: 1, last: 3,
+      quick: ['Apply to IU', 'Schedule a campus visit', 'Check your application status', 'Request information'],
+      related: [
+        {eyebrow: 'Apply', title: 'Application deadlines for fall 2027', desc: 'Apply by November 1 for early action and full scholarship consideration.', meta: 'Admissions'},
+        {eyebrow: 'Visit', title: 'Plan your campus visit', desc: 'Tours run most weekdays and select Saturdays, with an admissions talk.', meta: 'Visit IU'}],
+      contact: {tag: 'Bloomington campus', title: 'Office of Admissions', address: ['940 E. Seventh St., Room 100', 'Bloomington, IN 47405'],
+        email: 'admissions@iu.edu', phone: '(812) 555-0161', web: 'admissions.indiana.edu', hours: CG_HOURS,
+        buttons: [{label: 'Schedule a campus visit', external: false}, {label: 'Get directions', external: true}]}
+    }
+  };
+  const CG_TYPES = ['category-images', 'category-stickers', 'default', 'event', 'news', 'profile'];
+  const cgType = q => CG_TYPES.includes(q.get('card')) ? q.get('card') : 'category-images';
+  layoutPages['layout-card-grid-page'] = (q = new URLSearchParams()) => {
+    const type = cgType(q), d = CARD_GRID[type];
+    const card = type === 'category-images' ? cgCategory : type === 'category-stickers' ? cgSticker : type === 'default' ? cgDefault
+      : type === 'event' ? cgEvent : type === 'news' ? cgNews : cgProfile;
+    const hero = lpH(heroCalloutEl('side', d.hero), 'rvt-hero-callout__title', 1).replace(/<h4 class="rvt-card__title">([\s\S]*?)<\/h4>/, '<h2 class="rvt-card__title">$1</h2>');
+    const f = d.featured;
+    const featured = lpH(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('horizontal', 'image')), f.img, '', ''), 'rvt-card-feature__title', 2);
+    const grid = (g, offset) => lpSectionIntro({meta: g.meta, title: g.title, body: g.body}, g.cards.map((c, i) => card(c, i + offset)), 'cards');
+    const quick = lpSwap(LIST_HUB, {
+      links: {eyebrow: 'Quick links', items: d.quick.map(title => ({title}))},
+      image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
+    }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick');
+    return `<main class="lp lp--card-grid">
+      <div class="lp-band lp-band--theme" data-band><div class="wrap">${hero}</div></div>
+      <section class="wrap lp-sec">${featured}</section>
+      <section class="wrap lp-sec lp-sec--head">${grid(d.grid1, 0)}</section>
+      <section class="wrap lp-sec lp-sec--head">${grid(d.grid2, 6)}</section>
+      <section class="wrap lp-sec">${paginationEl(d.page, d.pages, d.last, `${d.grid1.title}, pages`)}</section>
+      <section class="wrap lp-sec lp-sec--head">${quick}</section>
+      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: 'Related content'}, d.related.map(cgRelated), 'two')}</section>
+      ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
+      <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
+    </main>`;
+  };
+  /* Frame-mode navigation for the Card Grid Page: the card type decides which sample section and page it is. */
+  const layoutNav = (slug, q) => slug === 'layout-card-grid-page' ? CARD_GRID[cgType(q)].nav : null;
   /* Responsive: no Breakpoint choice. On wide screens the 1440px Desktop page is scaled to fit; under 768px the frame is the stage's real width, so the page shows its Mobile layout. */
-  const layoutFrame = (slug, type, hero) => {
-    const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}${hero ? `&hero=${encodeURIComponent(hero)}` : ''}&theme=${encodeURIComponent(getTheme())}`;
+  /* key: the query name of the second dropdown's choice (hero on the Index Page, card on the Card Grid Page). */
+  const layoutFrame = (slug, type, hero, key = 'hero') => {
+    const src = `?frame=${encodeURIComponent(slug)}&sidenav=${type === 'full' ? 0 : 1}${hero ? `&${key}=${encodeURIComponent(hero)}` : ''}&theme=${encodeURIComponent(getTheme())}`;
     const name = ((layouts || []).find(l => l.slug === slug) || {name: 'Page'}).name;
     return `<div class="layout-example">
       <div class="layout-frame"><iframe data-layout-frame title="${esc(name)} layout, ${type === 'full' ? 'without' : 'with'} side navigation" src="${src}"></iframe></div>
@@ -5931,6 +6192,27 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
     ]},
     action: 'Open full size',
     html: (type, opt, hero) => layoutFrame('layout-index-page', type || 'full', hero || 'statement-single'),
+    wire: wireLayoutFrame
+  };
+  /* Card Grid Page: Type is the dropdown (with or without side navigation). "Card type" picks the cards in both grids, like the layout's card page options;
+     each card type is its own sample page (Category, Default, Event, News, Profile). */
+  demos['layout-card-grid-page'] = {
+    note: 'Shows how I envision the layout in all its glory. 🤘',
+    variantLabel: 'Select type',
+    variants: [
+      {id: 'sidenav', label: 'With side navigation'},
+      {id: 'full', label: 'Without side navigation'}
+    ],
+    select2: {label: 'Card type', choices: [
+      {id: 'category-images', label: 'Category, images'},
+      {id: 'category-stickers', label: 'Category, stickers'},
+      {id: 'default', label: 'Default'},
+      {id: 'event', label: 'Event'},
+      {id: 'news', label: 'News'},
+      {id: 'profile', label: 'Profile'}
+    ]},
+    action: 'Open full size',
+    html: (type, opt, card) => layoutFrame('layout-card-grid-page', type || 'sidenav', card || 'category-images', 'card'),
     wire: wireLayoutFrame
   };
   const demoSection = c => {
@@ -6579,8 +6861,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
        and with side navigation it is the Admissions section's index page: Admissions is current in the header and its children fill the side menu (2026-12-04). */
     const isHome = isIndex && frameQuery.get('sidenav') === '0';
     const ADMISSIONS = ['Admissions Paths', 'Apply', 'Class profile', 'Meet Your Admissions Counselors', 'Orientation', 'Planning for IU', 'Precollege Opportunities', 'Steps to Enroll', 'Visit IU'];
-    const current = isHome ? -1 : isIndex ? 0 : 1;
-    document.querySelector('.site-nav').innerHTML = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map((t, i) =>
+    /* Layouts with their own sample section (Card Grid Page: one per card type): layoutNav gives the current header section and the side menu. */
+    const nav = layoutNav(frameSlug, frameQuery);
+    const SECTIONS = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'];
+    const current = nav ? SECTIONS.indexOf(nav.section) : isHome ? -1 : isIndex ? 0 : 1;
+    document.querySelector('.site-nav').innerHTML = SECTIONS.map((t, i) =>
       `<a class="site-nav__link" href="#"${i === current ? ' aria-current="true"' : ''}>${t}</a>`).join('');
     document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
     /* Header tools, as in the v1.4 Bloomington prototype: Visit and Apply CTAs, then Search (before the side menu's Menu button). */
@@ -6589,22 +6874,22 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
       <button type="button" class="site-header__search"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg><span class="sr-only">Search</span></button>
     </div>`);
     if (frameQuery.get('sidenav') !== '0') {
-      list = (isIndex ? ADMISSIONS : ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries']).map((name, i) => ({slug: 'page-' + i, name}));
+      list = (nav ? nav.items : isIndex ? ADMISSIONS : ['Majors and degrees', 'Career prep', 'Advising', 'Research', 'Study abroad', 'Libraries']).map((name, i) => ({slug: 'page-' + i, name}));
       buildRail();
       document.body.classList.add('has-rail');
       document.querySelector('#rail').setAttribute('aria-label', 'Section menu');
-      document.querySelector('#rail .rail-title-label').textContent = isIndex ? 'Admissions' : 'Academics';
-      markRail(isIndex ? null : 'page-1'); /* an index page is the section's top page: the menu title, so no item is current */
+      document.querySelector('#rail .rail-title-label').textContent = nav ? nav.section : isIndex ? 'Admissions' : 'Academics';
+      markRail(nav ? 'page-' + nav.current : isIndex ? null : 'page-1'); /* an index page is the section's top page: the menu title, so no item is current */
       railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
     }
     /* Mobile menu in the example: the sample sections; Academics opens its pages (with the side menu), the others are plain links. */
     if (!railToggle) { railToggle = document.getElementById('rail-toggle'); railToggle.hidden = false; railToggle.addEventListener('click', () => setDrawer(true)); desktop.addEventListener('change', () => setDrawer(false)); }
-    const section = isIndex ? 'Admissions' : 'Academics';
+    const section = nav ? nav.section : isIndex ? 'Admissions' : 'Academics';
     const pages = frameQuery.get('sidenav') !== '0' ? list.map(c => ({slug: c.slug, name: c.name, href: '#'})) : [];
     buildDrawer(['Admissions', 'Academics', 'Campus life', 'Research', 'About'].map(t => ({id: t, name: t, href: '#', items: t === section ? pages : []})), 'Bloomington home');
     if (isHome) drawerHere(null, null, true); /* home page: the menu opens on the top level, nothing current */
     else if (isIndex) drawerHere('Admissions', null, false); /* section index: opens on Admissions, no page current */
-    else drawerHere('Academics', pages.length ? 'page-1' : null, false);
+    else drawerHere(section, pages.length ? 'page-' + (nav ? nav.current : 1) : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
     /* Theme presets: Light = the feature sections (hero + stats, image hub, quote: [data-band]) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
     const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); applySectionEdges(getTheme()); };
