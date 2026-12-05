@@ -6634,13 +6634,20 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
           target.focus({preventScroll: true});
-          /* A long smooth scroll can stop short while the layout example and images are still loading
-             (they change the page height). Once scrolling settles, snap to the heading if it isn't there. */
-          let settle;
-          const land = () => { clearTimeout(settle); window.removeEventListener('scroll', onScroll);
-            if (Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop || 0)) > 8) target.scrollIntoView({behavior: 'auto', block: 'start'}); };
-          const onScroll = () => { clearTimeout(settle); settle = setTimeout(land, 250); };
+          /* Content above the heading (the layout example, images, tables) can still change height while
+             the page scrolls, which moves the heading. Once scrolling settles, snap to the heading, then keep it
+             in place for a moment while the page finishes loading. Any wheel, touch or key press hands control back. */
+          let home = null; // where the heading sits once scrolled into place (accounts for the sticky header)
+          const snap = () => { const top = target.getBoundingClientRect().top;
+            if (home === null || Math.abs(top - home) > 8) { target.scrollIntoView({behavior: 'auto', block: 'start'}); home = target.getBoundingClientRect().top; } };
+          let settle, ro, stopT;
+          const stop = () => { clearTimeout(settle); clearTimeout(stopT); if (ro) ro.disconnect();
+            window.removeEventListener('scroll', onScroll); ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); };
+          const land = () => { window.removeEventListener('scroll', onScroll); snap();
+            ro = new ResizeObserver(snap); ro.observe(document.body); stopT = setTimeout(stop, 3000); };
+          const onScroll = () => { clearTimeout(settle); settle = setTimeout(land, 200); };
           window.addEventListener('scroll', onScroll, {passive: true});
+          ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, {passive: true}));
           settle = setTimeout(land, 400);
         });
       };
