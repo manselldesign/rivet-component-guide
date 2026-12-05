@@ -2017,7 +2017,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    The arrow box fills with the same hover. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): padding spacing/32 top and sides (24px) and spacing/64 bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/40),
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
-.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-4);
+.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-background-raised);border-radius:0}
 .rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
@@ -2072,7 +2072,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 
 }
 @media (max-width:767px){
-  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-0,0px)} /* eyebrow to title 4px tighter (2026-12-05): Desktop spacing/4, Mobile spacing/0 */
+  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-8)} /* eyebrow to title matches billboard: spacing/8 on Desktop and Mobile */
 }
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
