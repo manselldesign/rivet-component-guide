@@ -103,3 +103,142 @@ Check these before the page goes live. Each one names who owns it.
 | Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |
 | Side by side | Two cards in a row, `spacing/16` apart (16px); they stack when the row is under 600px wide | Stacked, `spacing/16` apart (16px) |
 | Cards in a text block | Compact, Raised cards (Plain or Sticker, the eyebrow is optional), three across, `spacing/16` apart (16px), each row as tall as its tallest card. `spacing/32` above (32px). No more than 6 cards on the page | Stacked, `spacing/16` apart (16px). `spacing/32` above (24px) |
+
+## CMS setup
+
+How to set up this layout's edit form in the WCMS (Cascade CMS). Each table is one group on the form, top to bottom. Fields marked ↳ only appear after the choice above them is turned on. The page basics (name, title, description, navigation and search settings) stay as they are today.
+
+### Hero
+
+Always first. Can't be moved or removed.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Theme | Dropdown: Light, Dark, Crimson | <span class="rvt-badge">Required</span> | Background colour of the hero |
+| Title | Text | | Under 40 characters. Left blank, the page's Display Name is used |
+| Teaser | Rich text (bold, italic, link) | | One short paragraph |
+| Show links (buttons)? | Checkbox | | Adds links styled as buttons under the teaser |
+| ↳ Links, 1 to 2 | Label + Link | <span class="rvt-badge">Required</span> | Start the label with a verb, like "Apply now". Add a second only for a real second action |
+| Show callout card? | Checkbox | | For something timely, like a deadline or event |
+| ↳ Eyebrow | Text | | 1–2 words |
+| ↳ Title | Text | <span class="rvt-badge">Required</span> | Under 78 characters |
+| ↳ Teaser | Rich text (bold, italic, link) | | One or two short sentences |
+| ↳ Link | Link | | Page or External Link |
+
+### Page content
+
+Sections editors can add, move, duplicate and delete, in any order. Every section starts with these fields:
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Component | Dropdown | <span class="rvt-badge">Required</span> | Text block, Image hub, Stat group, Quote, Table, Accordion or Card grid |
+| Theme | Dropdown: Light, Dark, Crimson | <span class="rvt-badge">Required</span> | Use colour sparingly |
+| Section heading | Text | | Listed in the table of contents |
+| Tag | Text | | Small label above the heading, 1–3 words |
+
+Then the fields for the chosen component:
+
+#### Text block
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Body | Rich text (headings, lists, links) | <span class="rvt-badge">Required</span> | Start headings at H2 |
+
+#### Image hub
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Type | Dropdown: Landscape, Portrait, Single | <span class="rvt-badge">Required</span> | Landscape for wide photos, Portrait for tall ones, Single when one photo says enough |
+| ↳ Position | Dropdown: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Start puts the main photo first |
+| ↳ Shape | Dropdown: Square, 3:2, 2:1, 4:5 | <span class="rvt-badge">Required</span> | Single only |
+| Images, 3 (1 for Single) | Image + Alt text | <span class="rvt-badge">Required</span> | Alt text says what the photo shows |
+| Intro | Rich text (bold, italic, link) | | One or two sentences ending with a link |
+| Caption | Text | | Photo credit or short description |
+
+#### Stat group
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Stats, exactly 4 | Number + Description | <span class="rvt-badge">Required</span> | Short numbers, like "94%". One line saying what it counts |
+| Sticker | Image | | Use on all four stats or none |
+| Note | Text | | Like "Statistics are current as of 2026" |
+
+#### Quote
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Quote | Text area | <span class="rvt-badge">Required</span> | One or two sentences, in the person's exact words |
+| Name | Text | <span class="rvt-badge">Required</span> | Full name |
+| Title | Text | | Title, class year or school |
+| Show photo? | Checkbox | | Shows the person's photo instead of the quotation mark |
+| ↳ Photo | Image | <span class="rvt-badge">Required</span> | A clear headshot. No alt text needed |
+
+#### Table
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Table | Rich text, table only | <span class="rvt-badge">Required</span> | First row is the header. Item names in the first column |
+| Striped? | Checkbox | | For long or wide tables |
+
+#### Accordion
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Items, 2 or more | Title + Content (rich text) | <span class="rvt-badge">Required</span> | Title is a short question or topic |
+
+#### Card grid
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Card type | Dropdown (below) | <span class="rvt-badge">Required</span> | Every card in the grid uses it |
+| Cards per row | Dropdown: 2, 3, 4 | <span class="rvt-badge">Required</span> | Phones always stack the cards |
+| Intro text | Rich text (bold, italic, link) | | One or two sentences under the section heading |
+| Intro link | Link | | Like "See all news" |
+| Cards, up to 6 per page | Fields below | <span class="rvt-badge">Required</span> | The whole card is the link. More than 6? Use a Card Grid Page |
+
+**Card type dropdown.** Each option shows its note so editors can tell them apart. The contact card isn't here; it has its own spot at the end of the page.
+
+| Card type | Note in the dropdown |
+| --- | --- |
+| Compact | Small text-only card. Best for Details pages and short lists of links |
+| Default | All-purpose card with a photo. Use for pages, programs or resources |
+| Feature | Large card for a topic or category, like an area of study |
+| News | A story or announcement, with its date |
+| Event | An upcoming event, with its date, time and place |
+| Profile | A person, like a faculty or staff member |
+
+**Card fields.** Only the fields for the chosen card type appear.
+
+| Field | Shows for | Required |
+| --- | --- | --- |
+| Image + Alt text | All but Compact | <span class="rvt-badge">Required</span> |
+| Eyebrow | All | |
+| Title | All | <span class="rvt-badge">Required</span> |
+| Description | All but Profile | |
+| Date | News, Event | <span class="rvt-badge">Required</span> |
+| Time and place | Event | |
+| Job title | Profile | |
+| Link | All | <span class="rvt-badge">Required</span> |
+
+### End of page
+
+Always after the page content, in this order. Can't be moved.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Show quick links? | Checkbox | | |
+| ↳ Links, 2 to 8 | Label + Link | <span class="rvt-badge">Required</span> | Links only, no descriptions |
+| Show related content? | Checkbox | | |
+| ↳ Heading | Text | <span class="rvt-badge">Required</span> | Defaults to "Related content" |
+| ↳ Card type + 2 cards | Same as Card grid | <span class="rvt-badge">Required</span> | |
+| Show contact card? | Checkbox | | Sits right above the footer |
+| ↳ Contact | Shared block | <span class="rvt-badge">Required</span> | Edit the block once to update every page that uses it |
+
+### Set by the template (no fields)
+
+- **Spacing:** all space between sections comes from the page rules above
+- **Breadcrumbs:** built from where the page sits in the site; hidden on top-level pages
+- **Side navigation, table of contents and page theme:** page options, kept with the page basics
+- **Hero layout, stat group type and quote size:** follow whether the side navigation shows
+- **Table colours:** follow the section's theme
+- **Footer:** comes from the site

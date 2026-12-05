@@ -6582,7 +6582,11 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
   /* ---------- Detail ---------- */
   async function renderDoc(c) {
     document.title = c.name + ' · Rivet 3 Guide';
-    const actions = (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : '') + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
+    const isLayoutPage = c.slug.startsWith('layout-'); // layouts: the hero links down to the CMS setup section instead of Figma (2026-12-05)
+    const actions = (isLayoutPage
+        ? `<button class="btn" type="button" id="jump-cms" hidden>Jump to CMS setup${icon('arrowDown')}</button>`
+        : (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : ''))
+      + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
     const sect = sectionOf(c);
     app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions}) + `
       <main class="wrap detail">
@@ -6620,17 +6624,20 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
         });
       }
       prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
-      const devH = [...prose.querySelectorAll('h2')].find(h => /developer spec/i.test(h.textContent));
-      const jump = document.getElementById('jump-dev');
-      if (devH && jump) {
-        jump.hidden = false;
-        jump.addEventListener('click', () => {
-          devH.setAttribute('tabindex', '-1');
+      const wireJump = (btnId, re) => {
+        const target = [...prose.querySelectorAll('h2')].find(h => re.test(h.textContent));
+        const btn = document.getElementById(btnId);
+        if (!target || !btn) return;
+        btn.hidden = false;
+        btn.addEventListener('click', () => {
+          target.setAttribute('tabindex', '-1');
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          devH.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
-          devH.focus({preventScroll: true});
+          target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+          target.focus({preventScroll: true});
         });
-      }
+      };
+      wireJump('jump-dev', /developer spec/i);
+      wireJump('jump-cms', /^\s*cms setup/i);
     } catch (e) {
       prose.innerHTML = `<p>This page's notes could not be loaded (docs/${esc(c.slug)}.md). Republish the component with <code>/doc-publish ${esc(c.slug)}</code>.</p>`;
     }
