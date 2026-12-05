@@ -114,6 +114,7 @@ Always first. Can't be moved or removed.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
 | Theme | Dropdown: Light, Dark, Crimson | <span class="rvt-badge">Required</span> | Background colour of the hero |
 | Title | Text | | Under 40 characters. Left blank, the page's Display Name is used |
 | Teaser | Rich text (bold, italic, link) | | One short paragraph |
@@ -142,12 +143,14 @@ Then the fields for the chosen component:
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
 | Body | Rich text (headings, lists, links) | <span class="rvt-badge">Required</span> | Start headings at H2 |
 
 #### Image hub
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Only with an intro. Without one it follows the page theme |
 | Type | Dropdown: Landscape, Portrait, Single | <span class="rvt-badge">Required</span> | Landscape for wide photos, Portrait for tall ones, Single when one photo says enough |
 | ↳ Position | Dropdown: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Start puts the main photo first |
 | ↳ Shape | Dropdown: Square, 3:2, 2:1, 4:5 | <span class="rvt-badge">Required</span> | Single only |
@@ -159,6 +162,7 @@ Then the fields for the chosen component:
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the section's Theme field |
 | Stats, exactly 4 | Number + Description | <span class="rvt-badge">Required</span> | Short numbers, like "94%". One line saying what it counts |
 | Sticker | Image | | Use on all four stats or none |
 | Note | Text | | Like "Statistics are current as of 2026" |
@@ -167,6 +171,7 @@ Then the fields for the chosen component:
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the section's Theme field |
 | Quote | Text area | <span class="rvt-badge">Required</span> | One or two sentences, in the person's exact words |
 | Name | Text | <span class="rvt-badge">Required</span> | Full name |
 | Title | Text | | Title, class year or school |
@@ -177,6 +182,7 @@ Then the fields for the chosen component:
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme. Table colours follow the section |
 | Table | Rich text, table only | <span class="rvt-badge">Required</span> | First row is the header. Item names in the first column |
 | Striped? | Checkbox | | For long or wide tables |
 
@@ -184,12 +190,14 @@ Then the fields for the chosen component:
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
 | Items, 2 or more | Title + Content (rich text) | <span class="rvt-badge">Required</span> | Title is a short question or topic |
 
 #### Card grid
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the section's Theme field |
 | Card type | Dropdown (below) | <span class="rvt-badge">Required</span> | Every card in the grid uses it |
 | Cards per row | Dropdown: 2, 3, 4 | <span class="rvt-badge">Required</span> | Phones always stack the cards |
 | Intro text | Rich text (bold, italic, link) | | One or two sentences under the section heading |
@@ -226,6 +234,7 @@ Always after the page content, in this order. Can't be moved.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
 | Show quick links? | Checkbox | | |
 | ↳ Links, 2 to 8 | Label + Link | <span class="rvt-badge">Required</span> | Links only, no descriptions |
 | Show related content? | Checkbox | | |

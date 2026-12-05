@@ -209,6 +209,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
 .prose h2:focus{outline:none}
 .prose h2{scroll-margin-top:24px}
+.prose .cms-sub{display:block;padding-left:var(--rvt-spacing-8)} /* sub-field rows (↳) in the CMS setup tables, 8px in */
 
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------
    Default = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
@@ -6624,6 +6625,13 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
         });
       }
       prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      /* CMS setup tables: a field that only appears after the choice above it starts with ↳ and sits 8px in (2026-12-05) */
+      prose.querySelectorAll('table tbody tr > :first-child').forEach(cell => {
+        if (!cell.textContent.trim().startsWith('↳')) return;
+        const inner = document.createElement('span'); inner.className = 'cms-sub';
+        while (cell.firstChild) inner.appendChild(cell.firstChild);
+        cell.appendChild(inner);
+      });
       const wireJump = (btnId, re) => {
         const target = [...prose.querySelectorAll('h2')].find(h => re.test(h.textContent));
         const btn = document.getElementById(btnId);
