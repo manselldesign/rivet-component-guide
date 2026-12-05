@@ -3239,8 +3239,14 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
 .rvt-pagination__icon{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-strong)}
 .rvt-pagination__icon--sm{display:none;width:12px;height:12px}
+a.rvt-pagination__item{transition:background-color 150ms ease-out}
 a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
-a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+/* Focus ring: 2px border/accent-strong drawn right against the item's outer edge, no gap (Figma State=Focus). */
+a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+/* First and Back on the first page, Forward and Last on the last page: they stay in place (the row never shifts) but do nothing, so no hover fill. */
+a.rvt-pagination__item[aria-disabled="true"]{cursor:default}
+a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
+@media (prefers-reduced-motion:reduce){a.rvt-pagination__item{transition:none}}
 .rvt-pagination__item--current,a.rvt-pagination__item--current:hover{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent);color:var(--rvt-text-inverse)}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
@@ -5546,6 +5552,14 @@ a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-s
         return `<div class="rvt-list-stack">${[false, true].map(alert =>
           `<figure class="rvt-list-example">${listEl(kind, size, alert)}<figcaption class="rvt-list-example__label" aria-hidden="true">${alert ? 'Alert' : 'Default'}</figcaption></figure>`).join('')}</div>`;
       }
+    },
+    /* rvt-pagination: one working row of event listing pages (12 pages). No type dropdown: Breakpoint is responsive and the item types
+       (page number, First and Last, Back and Forward, Ellipsis) are the parts of one row. Page 1 is current on every visit.
+       Shows four page numbers around the current page; an Ellipsis appears only on a side where pages are skipped. */
+    pagination: {
+      maxWidth: 633, // Figma rvt-pagination, Breakpoint=Desktop frame width
+      html: () => pgDemoEl(1),
+      wire: wirePgDemo
     }
   };
   /* ---------- Layouts ----------
@@ -5934,6 +5948,46 @@ a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-s
         <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="Last page, page ${last}"><span aria-hidden="true">Last</span>${pgIcon('last')}</a></li>
       </ul>
     </nav>`;
+  /* Pagination example on its details page: a working row. Every item is a real link (href="?page=N"); the example stops the link and
+     re-renders instead. The current page has aria-current="page"; a visually hidden live line tells screen readers the new page. */
+  const PG_TOTAL = 12;
+  const pgDemoEl = current => {
+    const start = Math.max(1, Math.min(current - 1, PG_TOTAL - 3)), end = start + 3;
+    const pages = Array.from({length: end - start + 1}, (_, k) => start + k);
+    const a = (go, cls, label, inner, key) => {
+      const off = go === current;
+      return `<li><a class="rvt-pagination__item${cls}" href="?page=${go}" data-pg="${go}" data-pg-key="${key}" aria-label="${label}"${off ? ' aria-disabled="true"' : ''}>${inner}</a></li>`;
+    };
+    const gap = `<li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>`;
+    return `<nav class="rvt-pagination" aria-label="Events, pages">
+      <ul class="rvt-pagination__list" role="list">
+        ${a(1, ' rvt-pagination__item--text', 'First page', `${pgIcon('first')}<span aria-hidden="true">First</span>`, 'first')}
+        ${a(Math.max(1, current - 1), '', 'Previous page', pgIcon('back'), 'back')}
+        ${start > 1 ? gap : ''}
+        ${pages.map(n => n === current
+          ? `<li><a class="rvt-pagination__item rvt-pagination__item--current" href="?page=${n}" data-pg="${n}" data-pg-key="p${n}" aria-current="page"><span class="sr-only">Page </span>${n}</a></li>`
+          : `<li><a class="rvt-pagination__item" href="?page=${n}" data-pg="${n}" data-pg-key="p${n}"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
+        ${end < PG_TOTAL ? gap : ''}
+        ${a(Math.min(PG_TOTAL, current + 1), '', 'Next page', pgIcon('forward'), 'forward')}
+        ${a(PG_TOTAL, ' rvt-pagination__item--text', `Last page, page ${PG_TOTAL}`, `<span aria-hidden="true">Last</span>${pgIcon('last')}`, 'last')}
+      </ul>
+    </nav>
+    <p class="sr-only" aria-live="polite" data-pg-status></p>`;
+  };
+  function wirePgDemo(stage) {
+    stage.addEventListener('click', e => {
+      const link = e.target.closest('a[data-pg]');
+      if (!link || !stage.contains(link)) return;
+      e.preventDefault();
+      if (link.getAttribute('aria-disabled') === 'true' || link.hasAttribute('aria-current')) return;
+      const go = +link.dataset.pg, key = link.dataset.pgKey;
+      stage.innerHTML = pgDemoEl(go);
+      /* Keep the keyboard where the reader was: on the arrow or First/Last they used, or on the new current page. */
+      const again = /^p\d+$/.test(key) ? stage.querySelector('[aria-current="page"]') : stage.querySelector(`[data-pg-key="${key}"]`);
+      if (again) again.focus();
+      stage.querySelector('[data-pg-status]').textContent = `Page ${go} of ${PG_TOTAL}`;
+    });
+  }
   /* Card builders for the grids. Every card drops the Featured badge; titles stay h3 under the section intro's h2. */
   const cgPhotos = ['img/index-card-feature-01.webp', 'img/index-card-feature-02.webp', 'img/index-card-feature-03.webp', 'img/index-card-news-01.webp',
     'img/index-card-news-02.webp', 'img/index-card-news-03.webp', 'img/layout-details-nursing-study.webp', 'img/layout-details-career-fair.webp', 'img/layout-details-commencement.webp'];
