@@ -5824,7 +5824,7 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`;
     },
-    /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, images, text, quote (full width), news cards,
+    /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, callout (Default: Strong, Left, Sticker; the only callout type on Details pages), images, text, quote (full width), news cards,
        heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
        Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
@@ -5865,6 +5865,9 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
         <p>If your career path calls for an advanced degree, start planning early. Talk with your advisor about the courses, research, and test scores your programs will expect.</p>
         <p>Your career center can help you choose schools, write your personal statement, and ask for letters of recommendation. Most applications are due in the fall or winter before you plan to start.</p>
       </div>`)}
+      ${lpSection(lpH(lpSwap(CALLOUTS, {sticker: {eyebrow: 'Deadline', title: 'Fall career fair is September 17',
+        desc: 'Bring your resume and meet more than 200 employers hiring for internships and full-time jobs.',
+        links: ['Register for the fair', 'Get your resume reviewed']}}, () => calloutEl('left-sticker', 'strong')), 'rvt-callout__title', 2))}
       ${lpSection(lpImageHub('landscape', [
         {src: 'img/layout-details-commencement.webp', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
         {src: 'img/layout-details-stadium.webp', alt: 'Graduates in caps and gowns walk into Memorial Stadium for commencement.'},

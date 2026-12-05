@@ -36,6 +36,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text block | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Callout, Default only (Strong, Left, Sticker) | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Quote | Full width, edge to edge | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Card-news, two side by side | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Heading and table | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -52,6 +53,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 - Keep text, cards, tables and lists at text width so lines stay easy to read
 - Keep long lines comfortable to read. Long text stops at the reading width on its own, so don't stretch it
 - Let images and stats use the full content width
+- Use only the Default callout (Strong tone, sticker on the left) on Details pages. It uses the full content width
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Start with the hero (its breadcrumbs are built in), end with the footer
 - Quick links are part of the end of the page. Always place them right above related content, the contact card or the footer, whichever comes first. This applies to every layout
@@ -132,8 +134,8 @@ Sections editors can add, move, duplicate and delete, in any order. Every sectio
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| Component | Dropdown | <span class="rvt-badge">Required</span> | Text block, Image hub, Stat group, Quote, Table, Accordion or Card grid |
-| ↳ Theme | Dropdown: Light, Dark, Crimson | <span class="rvt-badge">Required</span> | Only for Stat group, Quote, Card grid, and Image hub with an intro. Use colour sparingly |
+| Component | Dropdown | <span class="rvt-badge">Required</span> | Text block, Image hub, Stat group, Callout, Quote, Table, Accordion or Card grid |
+| ↳ Theme | Dropdown: Light, Dark, Crimson | <span class="rvt-badge">Required</span> | Only for Stat group, Callout, Quote, Card grid, and Image hub with an intro. Use colour sparingly |
 | Section heading | Text | | Listed in the table of contents |
 | Tag | Text | | Small label above the heading, 1–3 words |
 
@@ -166,6 +168,19 @@ Then the fields for the chosen component:
 | Stats, exactly 4 | Number + Description | <span class="rvt-badge">Required</span> | Short numbers, like "94%". One line saying what it counts |
 | Sticker | Image | | Use on all four stats or none |
 | Note | Text | | Like "Statistics are current as of 2026" |
+
+#### Callout
+
+Always the Default callout: Strong tone, sticker on the left. Editors don't pick a type.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the section's Theme field |
+| Eyebrow | Text | | 1–2 words, like "Deadline" |
+| Title | Text | <span class="rvt-badge">Required</span> | Under 40 characters |
+| Description | Rich text (bold, italic, link) | | One or two short sentences |
+| Sticker | Sticker picker | <span class="rvt-badge">Required</span> | Pick one that matches the message |
+| Links, 0 to 2 | Label + Link | | Start the label with a verb. Add a second only for a real second action |
 
 #### Quote
 
