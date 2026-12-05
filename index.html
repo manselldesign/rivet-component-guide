@@ -2017,7 +2017,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    The arrow box fills with the same hover. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): padding spacing/32 top and sides (24px) and spacing/64 bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/40),
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
-.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
+.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-4);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-background-raised);border-radius:0}
 .rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
@@ -2072,7 +2072,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 
 }
 @media (max-width:767px){
-  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-4)}
+  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-0,0px)} /* eyebrow to title 4px tighter (2026-12-05): Desktop spacing/4, Mobile spacing/0 */
 }
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
@@ -6896,7 +6896,7 @@ a.rvt-pagination__item:focus-visible{outline:2px solid var(--rvt-border-accent-s
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
     const applySectionEdges = base => {
-      const EDGED = '.rvt-stat-group'; /* the only edged component (decided 2026-12-04): callout, list hubs and card rows are open */
+      const EDGED = '.rvt-stat-group, .rvt-hero-callout'; /* edged components: the stat group (2026-12-04) and the hero callout (its own bottom line, 2026-12-05). Callout, list hubs and card rows are open */
       /* Feature sections (2026-12-04): the quote, the text essay and an image hub with an intro always get layout/section-edge (128 / 72) above them and above
          the section after them, whatever the themes, so they never feel squished on a page where nothing changes colour. A plain photo image hub (no intro,
          as in Details running text) keeps the normal gaps. */
