@@ -65,7 +65,7 @@ Everything under the header sits in one column, top to bottom in this order. The
 - **Keep cards even:** Write titles and descriptions of about the same length, so rows look tidy. Every card in a row is as tall as the tallest one
 - **Use page numbers for long lists:** Show the current page with a page on each side, plus First and Last
 - **End the page the same way every time:** Quick links, then related content, then the contact card. Quick links are links only, with no description
-- **Let the hero breathe:** The hero sits on a Crimson section, so the page gets extra space where the colour changes
+- **Let the hero end on its line:** On a Crimson or Dark section, the colour stops on the hero's own bottom line, like the stat group. The section after it gets the extra space
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -96,7 +96,7 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- | --- |
 | Spacing rule | Top only. Every section carries the space above it, so sections can be added, removed or reordered | Same |
 | Hero | Hero callout with breadcrumbs (in the eyebrow's spot), headline as the page's `h1`, body, two buttons and the callout card. Its section is Crimson on a Light page and follows the page on Dark and Crimson. `layout/page-top` (96px) above it | `layout/page-top` (60px) |
-| Space after the hero | The hero's section is Crimson and the next one is not, so each side gets `layout/section-edge` (128px): inside the crimson below the hero, and above the featured card | `layout/section-edge` (72px) |
+| Space after the hero | The hero callout is edged, like the stat group: its own bottom line ends it. Where the theme changes below it, the colour stops exactly on that line (0), and the next section gets `layout/section-edge` (128px) above it. Same theme below: `layout/section-gap` (80px) | Same, with `layout/section-edge` (72px) or `layout/section-gap` (48px) |
 | Featured card | `rvt-card-feature`, Horizontal, Image, with the Featured badge, eyebrow, title (`h2`), description and arrow. Full content width | Vertical, full width |
 | Card grids | Section intro (meta, `h2` title, body; no button), then the cards, `spacing/32` below the intro. Three across, `spacing/24` apart in both directions. Under 900px of row width, two across; under 600px, one per row. `layout/section-gap-heading` (96px) above each | Stacked, `spacing/24` apart. `layout/section-gap-heading` (60px) above |
 | Cards | One card type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Image, Outlined; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; every detail and expertise tags) | Same |
@@ -105,4 +105,4 @@ Check these before the page goes live. Each one names who owns it.
 | Related content | Section intro with the title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; eyebrow, title, description, meta), side by side, `spacing/24` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. Up to 920px wide, flush left with the page content. `layout/section-gap` (80px) above | Full width. 48px above |
 | Footer | Light footer: it follows the page theme. `layout/section-gap` (80px) above | 48px above |
-| Section themes | Each section picks its own theme. The example's theme switcher shows three setups: **Light**: the hero is Crimson, everything else Light. **Dark**: every section is Dark. **Crimson**: every section is Crimson; nothing changes colour, so only the normal gaps apply | Same |
+| Section themes | Each section picks its own theme. The example's theme switcher shows three setups: **Light**: the hero is Crimson, everything else Light. **Dark**: every section is Dark. **Crimson**: every section is Crimson; nothing changes colour, so only the normal gaps apply. Edged components (stat group, hero callout) have no edge space on their lined side | Same |
