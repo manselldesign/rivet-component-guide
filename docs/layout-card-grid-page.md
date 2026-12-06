@@ -84,6 +84,7 @@ The header, side navigation, breadcrumbs and footer come from the site and the t
 - **Group the cards:** Split a long list into card grids with their own short heading, like "Indiana" and "Outside Indiana"
 - **Keep cards even:** Write titles and descriptions of about the same length, so rows look tidy. Every card in a row is as tall as the tallest one
 - **Use page numbers for long lists:** Show the current page with a page on each side, plus First and Last
+- **Line up the bottom of every card:** Cards in a row are the same height, and each card's bottom group (meta, tags) sits at the card's bottom, so it starts on the same line across the row
 - **End the page the same way every time:** Quick links, then related content, then the contact card. Quick links are links only, with no description
 - **Let the hero end on its line:** On a Crimson or Dark section, the colour stops on the hero's own bottom line, like the stat group. The section after it gets the extra space
 
@@ -120,9 +121,9 @@ Check these before the page goes live. Each one names who owns it.
 | Featured card | `rvt-card-feature`, Horizontal, Image, with the Featured badge, eyebrow, title (`h2`), description and arrow. Full content width | Vertical, full width |
 | Card grids | Section intro (meta, `h2` title, body; no button), then the cards, `spacing/32` below the intro. Three across, `spacing/16` apart in both directions. Under 900px of row width, two across; under 600px, one per row. `layout/section-gap-heading` (96px) above each | Stacked, `spacing/24` apart. `layout/section-gap-heading` (60px) above |
 | Cards | One card type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Image, Outlined; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; every detail and expertise tags) | Same |
-| Pagination | `rvt-pagination`, flush left: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 48px items, `spacing/8` apart. `layout/section-gap` (80px) above | 36px items, `spacing/4` apart; the row wraps. `layout/section-gap` (48px) above |
+| Pagination | `rvt-pagination`, centered in the content column: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 48px items, `spacing/8` apart. `layout/section-gap` (80px) above | 36px items, `spacing/4` apart; the row wraps. `layout/section-gap` (48px) above |
 | Quick links | `rvt-list-hub`, Image with links, eyebrow "Quick links", four links, no descriptions. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
-| Related content | Section intro with the title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; eyebrow, title, description, meta), side by side, `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
+| Related content | Section intro with the title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; the section eyebrow and title only), side by side, `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. Up to 920px wide, flush left with the page content. `layout/section-gap` (80px) above | Full width. 48px above |
 | Footer | Light footer: it follows the page theme. `layout/section-gap` (80px) above | 48px above |
 | Section themes | Each section picks its own theme. The example's theme switcher shows three setups: **Light**: the hero is Crimson, everything else Light. **Dark**: every section is Dark. **Crimson**: every section is Crimson; nothing changes colour, so only the normal gaps apply. Edged components (stat group, hero callout) have no edge space on their lined side | Same |

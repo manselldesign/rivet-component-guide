@@ -3261,6 +3261,12 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 }
 /* Contact card: 920px wide, flush left with the page content on every type (it is not centered like the Details Page text). */
 .lp.lp--card-grid .lp-narrow{margin-inline:0}
+/* Pagination: centered in the content column (2026-12-06). */
+.lp.lp--card-grid .lp-sec--pagination .rvt-pagination__list{justify-content:center}
+/* Card grids (every layout, 2026-12-06): cards in a row are the same height, and each card's bottom group (meta, tags) is pushed to the card's bottom,
+   so it starts on the same line across the row no matter how long the text above it is. */
+:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-news__body,.rvt-card-profile__body){flex:1 1 auto}
+:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-news__foot,.rvt-card-profile__foot){margin-top:auto}
 /* Related content: two cards side by side (one per row under 600px of row width). */
 @container (min-width:600px){.rvt-section-intro__grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.rvt-section-intro__grid--two{grid-template-columns:1fr}}
@@ -6010,11 +6016,8 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
     .replace(/ce-tags/g, `ce-tags-${e.id}`);
   const cgNews = (n, i) => noBadge(lpNews(n, cgPhotos[i % cgPhotos.length], ''), 'rvt-card-news__featured');
   const cgProfile = p => lpWith(PROFILES, 'image', p, () => cardProfileEl('vertical', 'image', 'outlined')).replace(/cp-tags-image/g, `cp-tags-${p.id}`);
-  /* Related content: Plain, Raised, with eyebrow, title, description and the date or category under it (no badge, list or tags). */
-  const cgRelated = c => lpWith(CARDS, 'plain', {eyebrow: c.eyebrow, title: c.title, desc: c.desc, list: [], meta: c.meta, tags: []}, () => cardEl('vertical', 'plain', 'default', 'raised'))
-    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
-    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
-    .replace(/\s*<ul class="rvt-card__tags"[\s\S]*?<\/ul>/, '');
+  /* Related content: Plain, Raised, with the section eyebrow and the title only (no badge, description, list, meta or tags), like the Details Page. */
+  const cgRelated = c => lpCard({eyebrow: c.eyebrow, title: c.title, desc: '', list: [], meta: '', tags: []});
   const CG_HOURS = [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
     ['Friday', '8:00am – 5:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']];
   const cgEv = (id, tag, title, iso, date, time, place, tags) => ({id, tag, title, iso, date, time, place, tags,
@@ -6030,16 +6033,16 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
     featured: {eyebrow: 'Most popular', title: 'Business and management', img: 'img/layout-details-career-fair.webp',
       desc: 'Study finance, marketing, accounting and more at the Kelley School of Business, with real client projects starting in your first year.'},
     grid1: {meta: 'Areas of study', title: 'Find the right fit for you', body: 'Pick an area to see its majors, minors and certificates.', cards: [
-      {eyebrow: 'Area of study', title: 'Arts and design', desc: 'Music, theatre, fine arts, fashion and interior design.', sticker: 'lightbulb'},
-      {eyebrow: 'Area of study', title: 'Health and medicine', desc: 'Nursing, public health, kinesiology and pre-med paths.', sticker: 'campus-center'},
-      {eyebrow: 'Area of study', title: 'Science and technology', desc: 'Biology, chemistry, computer science and data science.', sticker: 'lightbulb'},
-      {eyebrow: 'Area of study', title: 'Education and teaching', desc: 'Elementary, secondary and special education degrees.', sticker: 'cap'},
-      {eyebrow: 'Area of study', title: 'Media and communication', desc: 'Journalism, film, game design and public relations.', sticker: 'campus-center'},
-      {eyebrow: 'Area of study', title: 'World languages and cultures', desc: 'More than 70 languages and area studies programs.', sticker: 'globe'}]},
+      {eyebrow: 'Music, theatre and fine arts', title: 'Arts and design', desc: 'Find your voice on world-class stages and in working studios.', sticker: 'lightbulb'},
+      {eyebrow: 'Nursing and public health', title: 'Health and medicine', desc: 'Train in real clinics for a career spent caring for others.', sticker: 'campus-center'},
+      {eyebrow: 'Biology, chemistry and computing', title: 'Science and technology', desc: 'Do real research in top labs, starting your first year.', sticker: 'lightbulb'},
+      {eyebrow: 'Elementary and secondary education', title: 'Education and teaching', desc: 'Lead a classroom of your own before you graduate.', sticker: 'cap'},
+      {eyebrow: 'Journalism, film and games', title: 'Media and communication', desc: 'Tell stories that matter, on every screen and platform.', sticker: 'campus-center'},
+      {eyebrow: 'More than 70 languages', title: 'World languages and cultures', desc: 'Speak to the world and see it from a new side.', sticker: 'globe'}]},
     grid2: {meta: 'Beyond your major', title: 'Add to your degree', body: 'Round out your studies with programs that pair with any major.', cards: [
-      {eyebrow: 'Add-on', title: 'Minors', desc: 'Pick from more than 150 minors to explore a second interest.', sticker: 'cap'},
-      {eyebrow: 'Add-on', title: 'Certificates', desc: 'Show employers a focused skill in as few as five courses.', sticker: 'lightbulb'},
-      {eyebrow: 'Add-on', title: 'Paying for a second degree', desc: 'See how scholarships and aid work if you add a major.', sticker: 'dollar-sign'}]},
+      {eyebrow: 'More than 150 choices', title: 'Minors', desc: 'Pair your major with a second passion and stand out.', sticker: 'cap'},
+      {eyebrow: 'As few as five courses', title: 'Certificates', desc: 'Show employers the focused skills they look for.', sticker: 'lightbulb'},
+      {eyebrow: 'Scholarships and aid', title: 'Paying for a second degree', desc: 'Add a major without adding stress. Your aid comes with you.', sticker: 'dollar-sign'}]},
     pages: [3, 4, 5, 6], page: 4, last: 12,
     quick: ['Request information', 'Schedule a campus visit', 'Find your academic advisor', 'Apply to IU'],
     related: [
@@ -6184,7 +6187,7 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
       <section class="wrap lp-sec">${featured}</section>
       <section class="wrap lp-sec lp-sec--head">${grid(d.grid1, 0)}</section>
       <section class="wrap lp-sec lp-sec--head">${grid(d.grid2, 6)}</section>
-      <section class="wrap lp-sec">${paginationEl(d.page, d.pages, d.last, `${d.grid1.title}, pages`)}</section>
+      <section class="wrap lp-sec lp-sec--pagination">${paginationEl(d.page, d.pages, d.last, `${d.grid1.title}, pages`)}</section>
       <section class="wrap lp-sec lp-sec--head">${quick}</section>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: 'Related content'}, d.related.map(cgRelated), 'two')}</section>
       ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
