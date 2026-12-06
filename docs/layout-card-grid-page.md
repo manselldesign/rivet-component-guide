@@ -54,7 +54,7 @@ Everything under the header sits in one column, top to bottom in this order. The
 | 5 | Pagination | Content width |
 | 6 | Related content: heading and two cards | Content width |
 | 7 | Contact card, up to 3 | Content width with side navigation; up to 920px, flush left, without it |
-| 8 | Quick links: single list hub | Up to 920px, flush left |
+| 8 | Quick links: list hub with an image | Content width |
 | 9 | Footer | Full width |
 
 ## CMS suggestions
@@ -105,10 +105,10 @@ The same on every layout. It always ends the page, in this order. Every part is 
 | --- | --- | --- | --- | --- |
 | [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Contact card](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow. One universal list or set per page | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> |
 | [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide: one theme for the whole site |
 
-Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. Quick links can be one universal list, set once with the important links people might want at the bottom of every page, or set page by page. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
 
 ## Layout tips
 
@@ -118,7 +118,7 @@ Up to 3 contact cards. One shows as the wide horizontal card; two or three switc
 - **Keep cards even:** Write titles and descriptions of about the same length, so rows look tidy. Every card in a row is as tall as the tallest one
 - **Use page numbers for long lists:** Show the current page with a page on each side, plus First and Last
 - **Line up the bottom of every card:** Cards in a row are the same height, and each card's bottom group (meta, tags) sits at the card's bottom, so it starts on the same line across the row
-- **End the page the same way every time:** The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links are titles only, with the arrow
+- **End the page the same way every time:** The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links use the list hub with an image, titles with the arrow only. They can be one universal list for the whole site or set per page
 - **Let the hero end on its line:** On a Crimson or Dark section, the colour stops on the hero's own bottom line, like the stat group. The section after it gets the extra space
 
 ## Accessibility checklist
@@ -157,6 +157,6 @@ Check these before the page goes live. Each one names who owns it.
 | Pagination | `rvt-pagination`, centered in the content column: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 48px items, `spacing/8` apart. `layout/section-gap` (80px) above | 36px items, `spacing/4` apart; the row wraps. `layout/section-gap` (48px) above |
 | Related content | Section intro with the title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; the section eyebrow and title only), side by side, `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. With side navigation, the full content width, like the card grids and related content. Without it, up to 920px wide, flush left with the page content. `layout/section-gap` (80px) above | Full width. 48px above |
-| Quick links | `rvt-list-hub`, single list hub, eyebrow "Quick links", titles with the arrow only. Up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
+| Quick links | `rvt-list-hub`, Image with links, eyebrow "Quick links", titles with the arrow only. Full content width. `layout/section-gap` (80px) above. One universal list for the site, or set per page | Stacked. 48px above |
 | Footer | Footer theme is one site-wide setting (Light, Dark or Crimson), so every page inherits it; Light in these examples. `layout/section-gap` (80px) above | 48px above |
 | Section themes | Each section picks its own theme. The example's theme switcher shows three setups: **Light**: the hero is Crimson, everything else Light. **Dark**: every section is Dark. **Crimson**: every section is Crimson; nothing changes colour, so only the normal gaps apply. Edged components (stat group, hero callout) have no edge space on their lined side | Same |

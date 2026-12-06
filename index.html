@@ -255,7 +255,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
      title SemiBold 20/28 desktop, 18/24 mobile, text/strong.
    Description: Body/extra-small/regular 14/20, text/default, 8px above, 24px indent. Badge slot 16px above, 24px indent.
    Hover: title text/accent + underline (as rvt-card), arrow icon/accent. */
-.index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-64);display:grid;gap:var(--rvt-spacing-48)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 64) */
+.index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-64);display:grid;gap:var(--rvt-spacing-48)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 48) */
 .empty{padding-block:24px;color:var(--text-muted);font-size:16px}
 .hub-title{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:var(--text-brand);margin:0;padding-bottom:16px}
 .hub{list-style:none;margin:0;padding:0}
@@ -5837,7 +5837,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, callout (Default: Strong, Left, Sticker; the only callout type on Details pages), images, text, quote (full width), news cards,
        heading and table, heading and accordion, text, then the footer block.
-       Footer block, the same on every layout (2026-12-06): related content (cards show the tag and title only), contact card (one: horizontal; two or three: vertical, side by side), quick links (titles with the arrow only), footer. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
+       Footer block, the same on every layout (2026-12-06): related content (cards show the tag and title only), contact card (one: horizontal; two or three: vertical, side by side), quick links (list hub with an image, titles with the arrow only; one universal list or set per page), footer. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
       ${lpSection(lpImageHub('single', [{src: 'img/layout-details-nursing-study.webp', alt: 'Four IU nursing students in crimson scrubs study together at a table by a large window.'}], 'Photo: Indiana University'))}
@@ -5922,11 +5922,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
       </div>`)}
       ${lpNarrow(lpWith(CONTACTS, 'default', LP_CAREER.contact, () => cardContactEl('horizontal-default')))}
-      ${lpNarrow(lpListHub([
-        {title: 'Book a career coaching appointment'},
-        {title: 'Find your school’s career center'},
-        {title: 'Sign up for the career newsletter'}
-      ], {eyebrow: 'Quick links'}))}
+      <section class="wrap lp-sec lp-sec--head">${lpSwap(LIST_HUB, {
+        links: {eyebrow: 'Quick links', items: [{title: 'Book a career coaching appointment'}, {title: 'Find your school’s career center'}, {title: 'Sign up for the career newsletter'}]},
+        image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
+      }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick')}</section>
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`
   };
@@ -6191,7 +6190,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <section class="wrap lp-sec lp-sec--pagination">${paginationEl(d.page, d.pages, d.last, `${d.grid1.title}, pages`)}</section>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: 'Related content'}, d.related.map(cgRelated), 'two')}</section>
       ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
-      ${lpNarrow(lpListHub(d.quick.map(title => ({title})), {eyebrow: 'Quick links'}))}
+      <section class="wrap lp-sec lp-sec--head">${lpSwap(LIST_HUB, {
+        links: {eyebrow: 'Quick links', items: d.quick.map(title => ({title}))},
+        image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
+      }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick')}</section>
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`;
   };

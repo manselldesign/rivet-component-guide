@@ -102,10 +102,10 @@ The same on every layout. It always ends the page, in this order. Every part is 
 | --- | --- | --- | --- | --- |
 | [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Contact card](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow. One universal list or set per page | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> |
 | [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide: one theme for the whole site |
 
-Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. Quick links can be one universal list, set once with the important links people might want at the bottom of every page, or set page by page. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
 
 ## Layout tips
 
@@ -115,7 +115,7 @@ Up to 3 contact cards. One shows as the wide horizontal card; two or three switc
 - Use only the Default callout (Strong tone, sticker on the left) on Details pages. It uses the full content width
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Start with the hero (its breadcrumbs are built in), end with the footer
-- The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links are titles only, with the arrow
+- The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links use the list hub with an image, titles with the arrow only. They can be one universal list for the whole site or set per page
 - Use up to 12 cards in one card grid. If you need more, use a Card Grid Page instead
 - When a section starts with its own heading, don't add extra space above it
 
@@ -160,6 +160,6 @@ Check these before the page goes live. Each one names who owns it.
 | Content width | Stat groups use the full content width. Image hubs use the full content width too. Everything ends at the same right edge as the header buttons (24px from the edge) | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
 | Footer | Footer theme is one site-wide setting (Light, Dark or Crimson), so every page inherits it; Light in these examples. With side navigation: spans the whole space to the right of the menu (from the menu border to the window edge), content at the page gutter. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
-| Footer block | Same on every layout, in this order: related content (two Default cards, tag and title only), contact card (one: Horizontal; two or three: Vertical, side by side, `spacing/16` apart, wrapping under 280px each), quick links (single list hub, titles and arrows only), footer. Each part keeps its own space above | Same; contact cards stack |
+| Footer block | Same on every layout, in this order: related content (two Default cards, tag and title only), contact card (one: Horizontal; two or three: Vertical, side by side, `spacing/16` apart, wrapping under 280px each), quick links (list hub with an image, titles and arrows only; one universal list or set per page), footer. Each part keeps its own space above | Same; contact cards stack |
 | Side by side | Two cards in a row, `spacing/16` apart (16px); they stack when the row is under 600px wide | Stacked, `spacing/16` apart (16px) |
 | Cards in a text block | Compact, Raised cards (Plain or Sticker, the eyebrow is optional), three across, `spacing/16` apart (16px), each row as tall as its tallest card. `spacing/32` above (32px). No more than 12 cards in one grid | Stacked, `spacing/16` apart (16px). `spacing/32` above (24px) |

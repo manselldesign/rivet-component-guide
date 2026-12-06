@@ -109,10 +109,10 @@ The same on every layout. It always ends the page, in this order. Every part is 
 | --- | --- | --- | --- | --- |
 | [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Contact card](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow. One universal list or set per page | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> |
 | [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide: one theme for the whole site |
 
-Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. Quick links can be one universal list, set once with the important links people might want at the bottom of every page, or set page by page. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
 
 ## Layout tips
 
@@ -121,7 +121,7 @@ Up to 3 contact cards. One shows as the wide horizontal card; two or three switc
 - Keep the text essay short: a title, one or two paragraphs and up to two buttons. It stays in its own 640px column, centered on the page
 - Write for the people you most want to reach. On a home page, that's usually prospective students: lead with what life at IU is like, then how to visit and apply
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
-- The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links are titles only, with the arrow
+- The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links use the list hub with an image, titles with the arrow only. They can be one universal list for the whole site or set per page
 - Show three cards in a row. Every card in a row is as tall as the tallest one. On tablets the cards go two across so they never get squeezed
 - Cards have 24px of padding on every side
 - When a section starts with its own heading, it gets more space above it so the page reads in clear chunks
