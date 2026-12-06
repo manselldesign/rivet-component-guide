@@ -169,7 +169,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
    Tag: tag/sm/regular mono 12/16, text/brand. Title: action/xl/strong SemiBold 20/28 (18/24 mobile), text/strong.
    Description: body/base/regular 18/28 (16/24 mobile), text/default, 16px above. Columns: 64px gap. */
 .hero-inner>.hero-cols{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:var(--rvt-spacing-64);align-items:start}
-.hero-inner>.hero-cols:has(>.hero-card[hidden]){grid-template-columns:minmax(0,1fr)} /* CMS card waits until the page has a CMS suggestions section */
+.hero-inner>.hero-cols:has(>.hero-card[hidden]),.hero-inner>.hero-cols:has(>.hero-compact[hidden]){grid-template-columns:minmax(0,1fr)} /* CMS card waits until the page has a CMS suggestions section */
 .hero-main>*{max-width:936px}
 .hero-card{background:#14181a;box-shadow:0 2px 6px 0 rgb(0 0 0 / 20%);padding:32px;color:#ffffff}
 .hero-card-tag{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:0;padding:0 0 4px 2px;color:#ffffff}
@@ -196,10 +196,13 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero-compact-arrow{flex:none;width:12px;height:24px;display:flex;align-items:center;justify-content:center;padding-top:.5px;color:#ffffff}
 .hero-compact-arrow svg{width:12px;height:12px;display:block;fill:currentColor}
 .hero-compact-desc{margin:0;padding-top:8px;font-size:14px;line-height:20px;color:#ffffff}
+.hero-compact-desc{display:block}
+.hero-compact--side{margin-top:0;max-width:none;border:0;text-align:left;font-family:var(--font-sans);cursor:pointer}
+.hero-compact[hidden]{display:none}
 .hero-compact:hover .hero-compact-title{color:#fdfaf7;text-decoration:underline;text-underline-offset:3px}
 .hero-compact:hover .hero-compact-arrow{color:#fdfaf7}
 .hero-compact:focus-visible{outline:2px solid #efdfc8;outline-offset:2px}
-@media (max-width:767px){.hero-compact{margin-top:var(--rvt-spacing-48)}}
+@media (max-width:767px){.hero-compact{margin-top:var(--rvt-spacing-48)}.hero-compact--side{margin-top:0}}
 @media (max-width:900px){.hero-inner>.hero-cols{grid-template-columns:1fr;gap:var(--rvt-spacing-64)}}
 @media (max-width:767px){.hero-card{padding:24px}.hero-card-title{font-size:18px;line-height:24px}.hero-card-desc{font-size:16px;line-height:24px}}
 /* rvt-button: CTA, Normal, Extra-large (Dark mode). Link type External = rvt-arrow-up-right; In-page = rvt-arrow-down */
@@ -6607,11 +6610,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const cmsText = isLayoutPage
       ? 'A suggested starting setup for this page type in the CMS. These are just suggestions.'
       : 'Ideas for how this component could be set up in the CMS. These are just suggestions.';
-    const aside = `<aside class="hero-card" id="cms-card" hidden aria-labelledby="cms-card-title">
-        <h2 class="hero-card-title" id="cms-card-title">CMS suggestions</h2>
-        <p class="hero-card-desc">${cmsText}</p>
-        <button class="hero-card-link" type="button" id="jump-cms" hidden>See the suggestions${icon('arrowDown')}</button>
-      </aside>`;
+    /* Compact card (2026-12-06): the whole card is the button that jumps to the CMS suggestions. */
+    const aside = `<button class="hero-compact hero-compact--side" type="button" id="jump-cms" hidden>
+        <span class="hero-compact-head"><span class="hero-compact-title">CMS suggestions</span><span class="hero-compact-arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 11.6768L0.415039 6.65039L1.58496 5.34961L5.125 8.53516V0.625H6.875V8.53516L10.415 5.34961L11.585 6.65039L6 11.6768Z"/></svg></span></span>
+        <span class="hero-compact-desc">${cmsText}</span>
+      </button>`;
     const sect = sectionOf(c);
     app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions, aside}) + `
       <main class="wrap detail">
@@ -6688,7 +6691,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       };
       wireJump('jump-dev', /developer spec/i);
       wireJump('jump-cms', /^\s*cms (setup|suggestions)/i);
-      { const b = document.getElementById('jump-cms'), card = document.getElementById('cms-card'); if (b && card && !b.hidden) card.hidden = false; }
+      /* The compact CMS card is the jump button itself, so wireJump shows it. */
       /* Opened as #slug/cms: go straight to the CMS setup section once the notes are in */
       if (hashSub() === 'cms') { const b = document.getElementById('jump-cms'); if (b && !b.hidden) b.click(); }
     } catch (e) {
