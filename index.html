@@ -430,6 +430,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose>hr{margin-top:var(--rvt-layout-section-gap-heading)}
 .prose>hr+h2{margin-top:0} /* the invisible hr before "Developer spec checklist" already carries the 96px section gap; do not stack the h2 gap on top of it */
 .prose>h2+h3{margin-top:var(--rvt-spacing-24)}
+.prose>h2+p,.prose>h3+p{margin-top:var(--rvt-spacing-16)} /* heading to the paragraph right under it: spacing/16 (2026-12-06) */
 .prose>:first-child{margin-top:0}
 /* Mobile = under 768px, the same breakpoint as the layouts and the tokens (spacing values scale on their own) */
 @media (max-width:767px){
@@ -603,7 +604,7 @@ body.is-frame .site-header__badge{display:none}
 .demo{margin:0}
 .demo+.prose{padding-top:var(--rvt-layout-section-gap-heading)}
 .demo-title{font-size:36px;line-height:40px;font-weight:var(--w-black);color:var(--text-strong);margin:0;text-wrap:balance}
-.demo-note{margin:var(--rvt-spacing-24) 0 0;max-width:var(--read)}
+.demo-note{margin:var(--rvt-spacing-16) 0 0;max-width:var(--read)}
 .demo .demo-controls{margin-top:var(--rvt-spacing-40)}
 @media (max-width:767px){.demo-title{font-size:26px;line-height:28px}}
 /* Same label style as rvt-text-input (.field-label): 16/20 SemiBold, text/strong, spacing/8 above the control */
@@ -2664,8 +2665,8 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 .rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-spacing-96)}
 .rvt-text-block__heading>*{margin:0}
 .rvt-text-block__tag{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-strong)}
-.rvt-text-block>p{max-width:var(--rvt-layout-reading-width);margin-top:var(--rvt-spacing-20);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
-.rvt-text-block>p+p{margin-top:var(--rvt-spacing-24)}
+.rvt-text-block>p{max-width:var(--rvt-layout-reading-width);margin-top:var(--rvt-spacing-16);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+/* Paragraph row: spacing/16 above, wherever it sits (2026-12-06, matches Figma; no paragraph-after-paragraph rule) */
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-32)}
 /* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.
@@ -3316,6 +3317,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   /* Official Rivet icons, exported from the Rivet 3 Components library */
   const P = {
+    linkExternal: 'M15 1H9V3H11.5858L8.58578 6L10 7.41421L13 4.41421V7H15V1Z M7 3H1V15H13V9H11V13H3V5H7V3Z', /* rvt-link-external (Rivet 3 Icons 951:1876): CMS suggestion links (2026-12-06) */
     home: 'M8 0.798157L15 5.46482V15H9V10.5556H7V15H1V5.46482L8 0.798157ZM3 6.53519V13H5V8.55556H11V13H13V6.53519L8 3.20186L3 6.53519Z',
     arrowRight: 'M1 7.00001L11.8439 7.00001L7.73661 2.14595L9.26339 0.854065L15.31 8.00001L9.26339 15.1459L7.73661 13.8541L11.8439 9.00001L1 9.00001L1 7.00001Z',
     arrowDown: 'M7 1L6.99999 11.8439L2.14593 7.73661L0.85405 9.26339L7.99999 15.31L15.1459 9.26339L13.8541 7.73661L8.99999 11.8439L9 1L7 1Z',
@@ -6644,7 +6646,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
       /* Links to a component's CMS setup (#slug/cms, used in the layouts' components tables) open in a new window (2026-12-06) */
       prose.querySelectorAll('a[href$="/cms"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; a.classList.add('cms-link');
-        a.innerHTML = icon('arrowUpRight') + `<span class="cms-link__text">${a.innerHTML}</span><span class="sr-only"> (opens in a new window)</span>`; });
+        a.innerHTML = icon('linkExternal') + `<span class="cms-link__text">${a.innerHTML}</span><span class="sr-only"> (opens in a new window)</span>`; });
       /* CMS setup tables: a field that only appears after the choice above it starts with ↳ and sits 8px in (2026-12-05) */
       prose.querySelectorAll('table tbody tr > :first-child').forEach(cell => {
         if (!cell.textContent.trim().startsWith('↳')) return;
