@@ -74,7 +74,7 @@ Shared rules: 1px `border/default` border drawn inside, on top of the picture, `
 | Title (Horizontal, tablet) | Fluid, following the card's own width: 23 / 28px when the card is 832px or wider, shrinking in a straight line to 20 / 24px at 640px. Size is always a whole pixel; line height moves in 4px steps (24, 28px) | Stacks like Vertical |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/16` (16px) above | Same as Desktop |
 | Description (Horizontal) | Up to 750px wide | Stacks like Vertical |
-| Arrow box | `spacing/40` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `border/default` on top and left, 16px `rvt-arrow-right` in `icon/brand` centered. Decorative | 32 × 32px |
+| Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `border/default` on top and left, 16px `rvt-arrow-right` in `icon/brand` centered. Decorative | 32 × 32px |
 | Arrow box clearance | The last text block (description, or the title if there is none) stops `spacing/8` before the arrow box: `spacing/24` (24px) in from the right padding edge. Long words wrap | Same |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow box fills with `background/tint` on Light, `background/default` on Dark and Crimson (the two fills the accordion uses). Instant, no transition. The arrow color and the borders stay as they are | Same |
 | Focus | 2px `border/accent-strong` ring right outside the card, no gap | Same |

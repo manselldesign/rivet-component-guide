@@ -61,8 +61,8 @@ Shared rules: lists fill their container. Items stack with `spacing/8` (8px) bet
 | Bullet size | 5 × 5px, 8px from the top of the line | 6 × 6px, centered on the line | 6 × 6px, centered on the line |
 | Gap, bullet or number to text | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/12` (12px) |
 | Top-level indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/24` (24px), left |
-| Nested indent, Desktop | `spacing/40` (40px), left | `spacing/40` (40px), left | `spacing/64` (64px), left |
-| Nested indent, Mobile | `spacing/40` (32px), left | `spacing/40` (32px), left | `spacing/64` (48px), left |
+| Nested indent, Desktop | `spacing/responsive/md` (40px), left | `spacing/responsive/md` (40px), left | `spacing/responsive/2xl` (64px), left |
+| Nested indent, Mobile | `spacing/responsive/md` (32px), left | `spacing/responsive/md` (32px), left | `spacing/responsive/2xl` (48px), left |
 | Inline, gap between items | `spacing/24` (24px) | `spacing/24` (24px) | `spacing/24` (24px) |
 | Inline, gap between wrapped lines | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Definition term | `body/xs/strong` (14 / 20px), `text/strong` | `body/sm/strong` (16 / 24px), `text/strong` | `body/base/strong` (18 / 28px), `text/strong` |

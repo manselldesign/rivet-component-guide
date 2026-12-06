@@ -36,7 +36,7 @@
       "name": "Billboard",
       "summary": "A large image paired with a short title, description and links that spotlights one important section of your site.",
       "status": "ready-for-dev",
-      "updated": "2026-11-11",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=2077-13019"
     },
     {
@@ -76,7 +76,7 @@
       "name": "Callout",
       "summary": "A highlighted box that draws attention to one thing on a page, with a short title, description, picture and up to two links.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-5"
     },
     {
@@ -84,7 +84,7 @@
       "name": "Card",
       "summary": "A clickable box that previews one page, like a resource, service or degree program, and links to it.",
       "status": "ready-for-dev",
-      "updated": "2026-12-01",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-10"
     },
     {
@@ -108,7 +108,7 @@
       "name": "Card-event",
       "summary": "A card that previews one event, like a lecture, open house or performance, with its date, time and place.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1651-77507"
     },
     {
@@ -116,7 +116,7 @@
       "name": "Card-feature",
       "summary": "A feature card is a large doorway to a topic, like \"Types of financial aid\" or \"Mental health support\".",
       "status": "ready-for-dev",
-      "updated": "2026-12-01",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=2077-16743"
     },
     {
@@ -124,7 +124,7 @@
       "name": "Card-news",
       "summary": "A news card previews one story, like a research discovery, a faculty award or a campus update.",
       "status": "ready-for-dev",
-      "updated": "2026-12-01",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1658-82209"
     },
     {
@@ -132,7 +132,7 @@
       "name": "Card-profile",
       "summary": "A profile card introduces one person, like a faculty member, advisor or staff contact.",
       "status": "ready-for-dev",
-      "updated": "2026-11-18",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1305-12140"
     },
     {
@@ -148,7 +148,7 @@
       "name": "Dialog",
       "summary": "A dialog is a small window that opens over the page to ask for a decision or a few details, like confirming a deletion or saving changes before leaving a form.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-21"
     },
     {
@@ -172,7 +172,7 @@
       "name": "Empty state",
       "summary": "An empty state fills a space that has nothing in it yet, like a file upload area before anyone adds a file.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-14"
     },
     {
@@ -188,7 +188,7 @@
       "name": "Footer",
       "summary": "The band at the bottom of every page with IU contact details, key links, social media links and required legal links.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-16"
     },
     {
@@ -196,14 +196,14 @@
       "name": "Hero – Split",
       "summary": "A large banner at the top of a page with the headline and intro on one side and a photo on the other.",
       "status": "ready-for-dev",
-      "updated": "2026-12-02"
+      "updated": "2026-12-06"
     },
     {
       "slug": "hero-profile",
       "name": "Hero – Profile",
       "summary": "A profile hero opens a person's page with their photo, name, credentials and job title.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1708-98577"
     },
     {
@@ -211,7 +211,7 @@
       "name": "Header",
       "summary": "The header is the bar at the top of every page.",
       "status": "working",
-      "updated": "2026-11-13",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=2052-2755"
     },
     {
@@ -219,7 +219,7 @@
       "name": "Hero – Callout",
       "summary": "The callout hero is the default hero, the banner at the top of most pages.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=314-3617"
     },
     {
@@ -227,7 +227,7 @@
       "name": "Hero – Statement",
       "summary": "A statement hero opens a page with a bold headline and one to three large photos.",
       "status": "ready-for-dev",
-      "updated": "2026-12-02",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=3551-18446"
     },
     {
@@ -235,7 +235,7 @@
       "name": "Hero – Feature",
       "summary": "A feature hero is the large banner at the top of a page, with a wide headline and intro above a large photo.",
       "status": "ready-for-dev",
-      "updated": "2026-12-02",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=3824-11364"
     },
     {
@@ -243,7 +243,7 @@
       "name": "Quote",
       "summary": "A quote pulls out a short statement from a real person, with their name and title underneath.",
       "status": "ready-for-dev",
-      "updated": "2026-11-12",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-23"
     },
     {
@@ -259,7 +259,7 @@
       "name": "List",
       "summary": "A group of related items shown with bullets, numbers or no markers, so readers can scan them quickly.",
       "status": "ready-for-dev",
-      "updated": "2026-10-27",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-20"
     },
     {
@@ -267,7 +267,7 @@
       "name": "List hub",
       "summary": "A section that gathers related links in one place, each with a title and optional details, so readers can scan and pick where to go next.",
       "status": "ready-for-dev",
-      "updated": "2026-12-02",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1262-10587"
     },
     {
@@ -299,7 +299,7 @@
       "name": "Section intro – Default",
       "summary": "A heading block that opens a section of a page, with an optional tag, short introduction and button.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=3652-7126"
     },
     {
@@ -307,7 +307,7 @@
       "name": "Section intro – Feature",
       "summary": "A large, centered marketing statement that sums up why a page matters.",
       "status": "ready-for-dev",
-      "updated": "2026-10-27",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=3404-19060"
     },
     {
@@ -323,7 +323,7 @@
       "name": "Series nav",
       "summary": "A pair of links at the end of a page that take readers to the previous or next page in a series.",
       "status": "ready-for-dev",
-      "updated": "2026-10-30",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-26"
     },
     {
@@ -339,7 +339,7 @@
       "name": "Sidenav – Tree",
       "summary": "A side menu that shows the pages in one section of a site as an expanding outline.",
       "status": "working",
-      "updated": "2026-10-29",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=11845-53528"
     },
     {
@@ -347,7 +347,7 @@
       "name": "Stat group",
       "summary": "A row or grid of big numbers that each sum up one fact, like enrollment or job placement rates.",
       "status": "ready-for-dev",
-      "updated": "2026-12-01",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-28"
     },
     {
@@ -395,7 +395,7 @@
       "name": "Text Essay",
       "summary": "A text essay presents a mission, vision or editorial statement: a strong title, a few short sentences of supporting text and up to two buttons.",
       "status": "ready-for-dev",
-      "updated": "2026-11-02",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=8437-1619"
     },
     {
@@ -403,7 +403,7 @@
       "name": "Tabs",
       "summary": "A row of labels that switches between related sets of content in the same spot.",
       "status": "ready-for-dev",
-      "updated": "2026-12-04",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-32"
     },
     {
@@ -411,7 +411,7 @@
       "name": "Image hub",
       "summary": "One photo, or a group of three, that shows what a place, program or event feels like.",
       "status": "ready-for-dev",
-      "updated": "2026-11-30",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1747-109787"
     },
     {
@@ -419,7 +419,7 @@
       "name": "Timeline",
       "summary": "A vertical line of steps or events in order, so readers can see what happens first, next and last.",
       "status": "ready-for-dev",
-      "updated": "2026-10-29",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-35"
     },
     {
@@ -427,7 +427,7 @@
       "name": "Text block — internal use",
       "summary": "The spacing rules that stack headings, paragraphs and other components into the body of a page. A working tool for our team, not an official Rivet component.",
       "status": "ready-for-dev",
-      "updated": "2026-12-02",
+      "updated": "2026-12-06",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=4331-11889"
     }
   ]

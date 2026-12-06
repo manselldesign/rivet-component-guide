@@ -64,15 +64,15 @@ Shared rules: Background `background/default`. All text uses `text/brand`: stick
 | Element | Desktop one column | Desktop two columns | Mobile one column | Mobile two columns |
 | --- | --- | --- | --- | --- |
 | Padding | None top and bottom (0); the page sets the space around it. Left and right is the page gutter | Same | Same | Same |
-| Gap between columns | None | `spacing/64` (64px) | None | One column on Mobile |
-| Sticker | 96px, `spacing/32` below (32px) | 80px, `spacing/24` below (24px) | 64px, `spacing/20` below (20px) | 64px, `spacing/20` below (20px) |
+| Gap between columns | None | `spacing/responsive/2xl` (64px) | None | One column on Mobile |
+| Sticker | 96px, `spacing/responsive/xs` below (32px) | 80px, `spacing/24` below (24px) | 64px, `spacing/20` below (20px) | 64px, `spacing/20` below (20px) |
 | Eyebrow | `tag/md/caps` (14 / 20px), `spacing/12` below (12px) | `tag/md/caps` (14 / 20px), `spacing/12` below (12px) | `tag/md/caps` (14 / 20px), `spacing/12` below (12px) | `tag/md/caps` (14 / 20px), `spacing/12` below (12px) |
-| Title | `display/lg/strong` (48 / 52px, weight 700, width 100% `--rvt-font-width-normal`), `spacing/48` below (48px) | `display/lg/strong` (48 / 52px, weight 700, width 100%), up to 960px wide, `spacing/40` below (40px) | `display/lg/strong` (29 / 32px), `spacing/40` below (32px) | `display/lg/strong` (29 / 32px), `spacing/40` below (32px) |
+| Title | `display/lg/strong` (48 / 52px, weight 700, width 100% `--rvt-font-width-normal`), `spacing/responsive/lg` below (48px) | `display/lg/strong` (48 / 52px, weight 700, width 100%), up to 960px wide, `spacing/responsive/md` below (40px) | `display/lg/strong` (29 / 32px), `spacing/responsive/md` below (32px) | `display/lg/strong` (29 / 32px), `spacing/responsive/md` below (32px) |
 | Subheading | `heading/2xl/strong` (29 / 36px), `spacing/24` below (24px) | `display/xs/strong` (26 / 32px), `spacing/16` below (16px) | `heading/lg/strong` (20 / 24px), `spacing/24` below (24px) | `heading/md/strong` (20 / 24px), `spacing/16` below (16px) |
 | Body text | `body/lg/regular` (23 / 32px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `spacing/24` between paragraphs, centered | `body/base/regular` (18 / 28px, weight 350, width 110%), `spacing/24` between paragraphs | `body/lg/regular` (20 / 28px), `spacing/24` between paragraphs, centered | `body/base/regular` (16 / 24px), `spacing/24` between paragraphs |
-| Space above list | `spacing/32` (32px) | `spacing/24` (24px) | `spacing/32` (24px) | `spacing/24` (24px) |
+| Space above list | `spacing/responsive/xs` (32px) | `spacing/24` (24px) | `spacing/responsive/xs` (24px) | `spacing/24` (24px) |
 | List item text | `body/lg/regular` (23 / 32px) | `body/base/regular` (18 / 28px) | `body/lg/regular` (20 / 28px) | `body/base/regular` (16 / 24px) |
 | Gap between list items | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Bullet | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) |
-| Space above second subheading | `spacing/48` (48px) | `spacing/40` (40px) | `spacing/48` (36px) | `spacing/40` (32px) |
-| Buttons | `rvt-link` Normal, Extra-large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/48` above (48px), `spacing/24` between (24px), centered | Below both columns, `spacing/32` above (32px), `spacing/24` between (24px), left-aligned | `spacing/40` above (32px), stacked `spacing/24` apart, centered | Below the body, `spacing/32` above (24px), stacked `spacing/24` apart, left-aligned |
+| Space above second subheading | `spacing/responsive/lg` (48px) | `spacing/responsive/md` (40px) | `spacing/responsive/lg` (36px) | `spacing/responsive/md` (32px) |
+| Buttons | `rvt-link` Normal, Extra-large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/responsive/lg` above (48px), `spacing/24` between (24px), centered | Below both columns, `spacing/responsive/xs` above (32px), `spacing/24` between (24px), left-aligned | `spacing/responsive/md` above (32px), stacked `spacing/24` apart, centered | Below the body, `spacing/responsive/xs` above (24px), stacked `spacing/24` apart, left-aligned |

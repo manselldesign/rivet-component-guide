@@ -78,15 +78,15 @@ Breakpoint: the billboard switches between its two layouts on its own width, not
 
 | Element | Side by side (800px and up) | Stacked (under 800px) |
 | --- | --- | --- |
-| Layout | Two columns, image and content, `spacing/32` (32px) between | Stacked, image above content |
+| Layout | Two columns, image and content, `spacing/responsive/xs` (32px) between | Stacked, image above content |
 | Columns | Image column and content split 824 : 544 (824px and 544px at 1400px wide, an 800px image); content never goes under 280px (the image gives way) | Full width |
 | Reversed | Image column moves to the right | No change (stacked) |
 | Background | `background/strong` | `background/strong` |
 | Image | 1:1, `spacing/24` (24px) top, bottom and outer side | Full width, 3:2, `spacing/20` (20px) top, left, right |
 | Image crop | `object-fit: cover`, anchored at `--rvt-image-focus` (default `50% 25%`, top third centre). Authors never crop by hand; a page can move the focal point per image | Same |
-| Content padding | `spacing/48` (48px) top, outer side and bottom, content bottom-aligned; all `spacing/32` (32px) under 1100px wide. No fixed height: the billboard grows to fit whichever column is taller, so the text never runs past the top edge | `spacing/32` (24px) all sides, so the text block and the links sit inside the same 24px frame |
+| Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned; all `spacing/responsive/xs` (32px) under 1100px wide. No fixed height: the billboard grows to fit whichever column is taller, so the text never runs past the top edge | `spacing/responsive/xs` (24px) all sides, so the text block and the links sit inside the same 24px frame |
 | Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below | Same |
 | Title | `display/xs/strong` (26 / 32px), `text/brand` | `display/xs/strong` (20 / 24px) |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/16` (16px) above | Same as Desktop |
-| Single link | `rvt-link` Extra-large, `component/button/height-xl` (48px), `spacing/32` above | Hugs its label, left aligned, `spacing/32` (24px) sides and below |
-| Multiple links | `rvt-list-hub` Compact, `spacing/32` above; no line below the last item and no padding under it | `rvt-list-hub` Compact, full width, `spacing/32` (24px) sides and below; no line below the last item |
+| Single link | `rvt-link` Extra-large, `component/button/height-xl` (48px), `spacing/responsive/xs` above | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
+| Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above; no line below the last item and no padding under it | `rvt-list-hub` Compact, full width, `spacing/responsive/xs` (24px) sides and below; no line below the last item |

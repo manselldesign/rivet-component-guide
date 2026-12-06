@@ -32,7 +32,7 @@ Shared rules: no background, border or shadow on the grid itself. No outside mar
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Intro | Optional. Tag, `h2` title, description and button. Left or Centered. `spacing/32` between the intro and the cards (32px) | `spacing/32` (24px) |
+| Intro | Optional. Tag, `h2` title, description and button. Left or Centered. `spacing/responsive/xs` between the intro and the cards (32px) | `spacing/responsive/xs` (24px) |
 | Cards | One card type for the whole grid. CSS grid, 2, 3 or 4 columns, `spacing/16` apart in both directions (16px). Every card in a row stretches to the tallest one | One column, `spacing/16` apart (16px) |
 | Wrapping | Follows the row's own width: 900px or wider shows the chosen columns (3 or 4), 600 to 899px two across, under 600px one | One across |
 | Card limit | Up to 12 cards in one grid (4 across × 3 rows at most) | Same |

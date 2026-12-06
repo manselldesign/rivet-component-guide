@@ -77,18 +77,18 @@ Every gap, padding and margin uses a `spacing/*` token (`--rvt-spacing-*`). Smal
 | Token | Desktop | Mobile |
 | --- | --- | --- |
 | `spacing/0`, `/4`, `/8`, `/12`, `/16`, `/20`, `/24` | 0, 4, 8, 12, 16, 20, 24 | Same |
-| `spacing/28` | 28 | 24 |
-| `spacing/32` | 32 | 24 |
-| `spacing/36` | 36 | 28 |
-| `spacing/40` | 40 | 32 |
-| `spacing/48` | 48 | 36 |
-| `spacing/56` | 56 | 44 |
-| `spacing/64` | 64 | 48 |
-| `spacing/80` | 80 | 60 |
-| `spacing/96` | 96 | 72 |
-| `spacing/128` | 128 | 96 |
-| `spacing/160` | 160 | 120 |
-| `spacing/192` | 192 | 144 |
+| `spacing/responsive/2xs` | 28 | 24 |
+| `spacing/responsive/xs` | 32 | 24 |
+| `spacing/responsive/sm` | 36 | 28 |
+| `spacing/responsive/md` | 40 | 32 |
+| `spacing/responsive/lg` | 48 | 36 |
+| `spacing/responsive/xl` | 56 | 44 |
+| `spacing/responsive/2xl` | 64 | 48 |
+| `spacing/responsive/3xl` | 80 | 60 |
+| `spacing/responsive/4xl` | 96 | 72 |
+| `spacing/responsive/5xl` | 128 | 96 |
+| `spacing/responsive/6xl` | 160 | 120 |
+| `spacing/responsive/7xl` | 192 | 144 |
 
 - **Page gutters** use `spacing/16` (Mobile) and `spacing/24` (768px and up). Both are fixed, so gutters never shrink by surprise.
 - **Space goes on top:** each item adds space above itself (`margin-top` / `padding-top`), never below, so any component paired with text stays consistent.
@@ -158,7 +158,7 @@ How every page is built, from the outside in: the window, the header and footer,
 }
 @media (min-width: 1024px) {
   .has-side-menu { display: grid; grid-template-columns: var(--side-menu) minmax(0, var(--page-max-with-menu)); }
-  .has-side-menu .page { padding-inline: var(--rvt-spacing-48) var(--rvt-spacing-24); }
+  .has-side-menu .page { padding-inline: var(--rvt-spacing-responsive-lg) var(--rvt-spacing-24); }
 }
 ```
 

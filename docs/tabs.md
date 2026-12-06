@@ -71,7 +71,7 @@ Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab
 | --- | --- | --- |
 | Height, Large | `component/tabs/container-height-lg` (48px) | `component/tabs/segmented-height-lg` (32px) |
 | Height, Small | `component/tabs/container-height-sm` (40px) | `component/tabs/segmented-height-sm` (32px) |
-| Label padding | `spacing/32` left and right (32px Desktop, 24px Mobile) | `spacing/16` left and right (16px) |
+| Label padding | `spacing/responsive/xs` left and right (32px Desktop, 24px Mobile) | `spacing/16` left and right (16px) |
 | Label, Large | `action/lg/regular` (16 / 24px), `text/strong` | Same |
 | Label, Small | `action/sm/regular` (14 / 20px), `text/strong` | Same |
 | Border | 1px `border/default`, all sides | None |
@@ -88,13 +88,13 @@ Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Contained tab row | Horizontal, tabs share the width equally, 1px gap | Tabs stack vertically, full width, 1px gap |
-| Contained panel padding | `spacing/48` all sides (48px) | `spacing/32` all sides (24px) |
+| Contained panel padding | `spacing/responsive/lg` all sides (48px) | `spacing/responsive/xs` all sides (24px) |
 | Contained panel border | 1px `border/default` left, right and bottom; none on top | Same |
 | Contained side padding | None (the page gutter sets it) | None (the page gutter sets it) |
 | Panel heading | `heading/lg/strong` (23 / 28px), `text/strong` | `heading/lg/strong` (20 / 24px) |
 | Panel body | `body/base/regular` (18 / 28px), `text/default`, max width `layout/reading-width` (800px) | `body/base/regular` (16 / 24px) |
 | Panel gap, heading to body to list | `spacing/24` (24px) | `spacing/24` (24px) |
-| Panel list (optional) | `body/sm/regular` (16 / 24px), `text/default`; 6px square bullet `icon/brand` at `spacing/24`, `spacing/8` to the text; nested items at `spacing/40` (40px) with a 1px outline bullet; `spacing/24` between items | Same, nested items at `spacing/40` (32px) |
+| Panel list (optional) | `body/sm/regular` (16 / 24px), `text/default`; 6px square bullet `icon/brand` at `spacing/24`, `spacing/8` to the text; nested items at `spacing/responsive/md` (40px) with a 1px outline bullet; `spacing/24` between items | Same, nested items at `spacing/responsive/md` (32px) |
 | Segmented group height | 40px total (32px tabs + 4px padding top and bottom); the border is drawn inside and doesn't add to it | Same |
 | Segmented group padding | `spacing/4` all sides (4px) | Same |
 | Segmented group fill and border | `background/tint`, 1px `component/input/border`, drawn inside | Same |

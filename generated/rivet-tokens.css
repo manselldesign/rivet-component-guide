@@ -40,12 +40,15 @@
 	--rvt-color-status-danger-deep: #ab0723;
 	--rvt-color-status-danger-hover: #760518;
 	--rvt-spacing-0: 0px;
+	--rvt-spacing-2: 2px;
 	--rvt-spacing-4: 4px;
+	--rvt-spacing-6: 6px;
 	--rvt-spacing-8: 8px;
 	--rvt-spacing-12: 12px;
 	--rvt-spacing-16: 16px;
 	--rvt-spacing-20: 20px;
 	--rvt-spacing-24: 24px;
+	/* Fixed spacing: the number is the size on every screen. */
 	--rvt-spacing-28: 28px;
 	--rvt-spacing-32: 32px;
 	--rvt-spacing-36: 36px;
@@ -58,6 +61,19 @@
 	--rvt-spacing-128: 128px;
 	--rvt-spacing-160: 160px;
 	--rvt-spacing-192: 192px;
+	/* Responsive spacing: tightens on Mobile (see the mobile block). Use for space between big blocks. */
+	--rvt-spacing-responsive-2xs: 28px;
+	--rvt-spacing-responsive-xs: 32px;
+	--rvt-spacing-responsive-sm: 36px;
+	--rvt-spacing-responsive-md: 40px;
+	--rvt-spacing-responsive-lg: 48px;
+	--rvt-spacing-responsive-xl: 56px;
+	--rvt-spacing-responsive-2xl: 64px;
+	--rvt-spacing-responsive-3xl: 80px;
+	--rvt-spacing-responsive-4xl: 96px;
+	--rvt-spacing-responsive-5xl: 128px;
+	--rvt-spacing-responsive-6xl: 160px;
+	--rvt-spacing-responsive-7xl: 192px;
 	--rvt-border-radius-sm: 2px;
 	--rvt-border-radius-md: 4px;
 	--rvt-border-radius-lg: 8px;
@@ -146,10 +162,10 @@
 	/* Reading width: max width for long body text so lines stay comfortable to read. Body/base and body/sm use the default; body/xs uses -sm. */
 	--rvt-layout-reading-width: 800px;
 	--rvt-layout-reading-width-sm: 640px;
-	--rvt-layout-section-gap: var(--rvt-spacing-80);
-	--rvt-layout-section-gap-heading: var(--rvt-spacing-96);
-	--rvt-layout-section-edge: var(--rvt-spacing-128);
-	--rvt-layout-page-top: var(--rvt-spacing-96);
+	--rvt-layout-section-gap: var(--rvt-spacing-responsive-3xl);
+	--rvt-layout-section-gap-heading: var(--rvt-spacing-responsive-4xl);
+	--rvt-layout-section-edge: var(--rvt-spacing-responsive-5xl);
+	--rvt-layout-page-top: var(--rvt-spacing-responsive-4xl);
 	/* Paragraph spacing: space between paragraphs, bound to each text style in Figma. Steps 03 and 04 drop on Mobile. */
 	--rvt-type-paragraph-spacing-step-01: 16px;
 	--rvt-type-paragraph-spacing-step-02: 24px;
@@ -181,22 +197,22 @@
 /* Mobile values (Figma "Mobile" mode). Adjust the breakpoint to your --rvt-breakpoint for small screens. */
 @media (max-width: 767px) {
 	:root {
-		--rvt-spacing-28: 24px;
-		--rvt-spacing-32: 24px;
-		--rvt-spacing-36: 28px;
-		--rvt-spacing-40: 32px;
-		--rvt-spacing-48: 36px;
-		--rvt-spacing-56: 44px;
-		--rvt-spacing-64: 48px;
-		--rvt-spacing-80: 60px;
-		--rvt-spacing-96: 72px;
-		--rvt-spacing-128: 96px;
-		--rvt-spacing-160: 120px;
-		--rvt-spacing-192: 144px;
-		--rvt-layout-section-gap: var(--rvt-spacing-64);
-		--rvt-layout-section-gap-heading: var(--rvt-spacing-80);
-		--rvt-layout-section-edge: var(--rvt-spacing-96);
-		--rvt-layout-page-top: var(--rvt-spacing-80);
+		--rvt-spacing-responsive-2xs: 24px;
+		--rvt-spacing-responsive-xs: 24px;
+		--rvt-spacing-responsive-sm: 28px;
+		--rvt-spacing-responsive-md: 32px;
+		--rvt-spacing-responsive-lg: 36px;
+		--rvt-spacing-responsive-xl: 44px;
+		--rvt-spacing-responsive-2xl: 48px;
+		--rvt-spacing-responsive-3xl: 60px;
+		--rvt-spacing-responsive-4xl: 72px;
+		--rvt-spacing-responsive-5xl: 96px;
+		--rvt-spacing-responsive-6xl: 120px;
+		--rvt-spacing-responsive-7xl: 144px;
+		--rvt-layout-section-gap: var(--rvt-spacing-responsive-2xl);
+		--rvt-layout-section-gap-heading: var(--rvt-spacing-responsive-3xl);
+		--rvt-layout-section-edge: var(--rvt-spacing-responsive-4xl);
+		--rvt-layout-page-top: var(--rvt-spacing-responsive-3xl);
 		--rvt-type-size-12-14: 12px;
 		--rvt-type-size-16-18: 16px;
 		--rvt-type-size-18-20: 18px;
@@ -848,11 +864,11 @@
 	--rvt-spacing-xs: var(--rvt-spacing-8);
 	--rvt-spacing-sm: var(--rvt-spacing-16);
 	--rvt-spacing-md: var(--rvt-spacing-24);
-	--rvt-spacing-lg: var(--rvt-spacing-32);
-	--rvt-spacing-xl: var(--rvt-spacing-40);
-	--rvt-spacing-xxl: var(--rvt-spacing-64);
-	--rvt-spacing-3-xl: var(--rvt-spacing-128);
-	--rvt-spacing-4-xl: var(--rvt-spacing-192);
+	--rvt-spacing-lg: var(--rvt-spacing-responsive-xs);
+	--rvt-spacing-xl: var(--rvt-spacing-responsive-md);
+	--rvt-spacing-xxl: var(--rvt-spacing-responsive-2xl);
+	--rvt-spacing-3-xl: var(--rvt-spacing-responsive-5xl);
+	--rvt-spacing-4-xl: var(--rvt-spacing-responsive-7xl);
 	--rvt-spacing-base: var(--rvt-spacing-8);
 	--rvt-border-radius-circle: var(--rvt-border-radius-full);
 	--rvt-font-weight-normal: var(--rvt-font-weight-350);

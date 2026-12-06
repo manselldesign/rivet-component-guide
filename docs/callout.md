@@ -55,15 +55,15 @@ In a page layout: the callout has no outside space and is an open component. Whe
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Container padding | `spacing/80` (80px) all sides | `spacing/32` (24px) top and sides, `spacing/40` (32px) bottom |
+| Container padding | `spacing/responsive/3xl` (80px) all sides | `spacing/responsive/xs` (24px) top and sides, `spacing/responsive/md` (32px) bottom |
 | Sticker | 80px, Crimson, with container | 64px, Crimson, with container |
 | Avatar | `rvt-avatar` 80px, same size as the sticker | `rvt-avatar` 64px, same size as the sticker |
-| Media-to-text gap | Left: `spacing/32` (32px). Top: `spacing/24` (24px) | `spacing/20` (20px) |
+| Media-to-text gap | Left: `spacing/responsive/xs` (32px). Top: `spacing/24` (24px) | `spacing/20` (20px) |
 | Text column offset (Left only) | `spacing/8` above | None |
 | Eyebrow (tag) | `tag/sm/caps` (12 / 16px), `font/tracking/xl` (2px), `spacing/8` below | Same |
 | Title | `display/xs/strong` (26 / 32px, weight 700, width 100% `--rvt-font-width-normal`) | `display/xs/strong` (20 / 24px) |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `spacing/16` (16px) above, max width `layout/reading-width` (800px) | Same |
-| Button row | `spacing/32` (32px) above | `spacing/32` (24px on Mobile) above |
+| Button row | `spacing/responsive/xs` (32px) above | `spacing/responsive/xs` (24px on Mobile) above |
 | Buttons | `rvt-link` Normal, Extra-large, side by side, `spacing/16` gap | Stacked, each button hugs its label, left aligned, `spacing/16` gap |
 | Optional parts | Eyebrow, description, primary and secondary button can each be hidden | Same |
 

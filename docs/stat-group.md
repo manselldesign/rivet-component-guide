@@ -57,7 +57,7 @@ Shared rules: The group has a `background/default` fill. Its content sits flush 
 | Horizontal lines | 1px `border/default` at the top, between rows, above the note and at the bottom; they run past the group to the side menu's border on the left (or the page edge without one) and to the page edge on the right | Same, edge to edge |
 | Columns | Full width: four across (two by two when the group is under 960px wide). Side nav: two across | One column |
 | Dividers between stats | 1px `border/default` between columns; no outer left or right border | None; stacked stats are separated by the horizontal lines |
-| Stat padding | `spacing/64` top and bottom (64px); `spacing/32` (32px) after a divider and on the right; none before the first stat in a row | `spacing/64` top and bottom (48px), no side padding |
+| Stat padding | `spacing/responsive/2xl` top and bottom (64px); `spacing/responsive/xs` (32px) after a divider and on the right; none before the first stat in a row | `spacing/responsive/2xl` top and bottom (48px), no side padding |
 | Sticker (optional) | 64 x 64px, `color/brand/light` circle, `color/base/ultra-light` fill, `color/brand/main` art; the same in every theme. Decorative, hidden from screen readers | Same |
 | Sticker to number | `spacing/24` (24px) | `spacing/24` (24px) |
 | Number | `component/number/strong` (42 / 44px, weight 825, width 150%), `text/brand`; trimmed to cap height and baseline (`text-box: trim-both cap alphabetic`), so it measures 30px tall | Same |

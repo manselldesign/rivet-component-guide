@@ -46,5 +46,5 @@ Shared rules: Each link is a `_rvt-series-nav-item` with a `background/default` 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Layout | Side by side, equal widths | Stacked, Previous on top |
-| Link padding | `spacing/24` top and bottom (24px), `spacing/32` left and right (32px) | `spacing/32` all sides (24px) |
+| Link padding | `spacing/24` top and bottom (24px), `spacing/responsive/xs` left and right (32px) | `spacing/responsive/xs` all sides (24px) |
 | Label to title | `spacing/12` (12px) | `spacing/8` (8px) |

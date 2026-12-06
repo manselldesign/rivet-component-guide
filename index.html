@@ -100,12 +100,12 @@ svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
    They never move between pages or widths; only the space between their left and right ends grows.
    Without the side menu: one 1440px page box, flush left with the header lockup (not centered), spacing/24 each side (1392px of content).
    On screens wider than 1440px the extra space falls on the right, the same as pages with the side menu.
-   With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/40 left (from the menu's border)
-   and spacing/40 right (1080px of content; equal margins, 2026-12-03). Above 1440px the column centers beside the menu.
+   With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/responsive/md left (from the menu's border)
+   and spacing/responsive/md right (1080px of content; equal margins, 2026-12-03). Above 1440px the column centers beside the menu.
    Inside the content: full-width items (heroes, images, cards, stats) fill it; text caps at the reading width (800px) or 920px. Nothing runs into the gutter. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
-@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-40);--gutter-r:var(--rvt-spacing-40)}body.has-rail #app .wrap{margin-left:0}}
+@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-responsive-md);--gutter-r:var(--rvt-spacing-responsive-md)}body.has-rail #app .wrap{margin-left:0}}
 .wrap{max-width:var(--page);margin-inline:0 auto;padding-inline:var(--gutter-l) var(--gutter-r)}
 /* Layouts without side navigation (2026-12-03): on screens wider than the 1440px page box, the page box centers in the window,
    so the content never sits against the left edge with empty space on the right. The header and footer keep spanning the window. Bands keep their full-width color; their content centers inside.
@@ -127,14 +127,14 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 
 /* ---------- rvt-hero-callout, Dark mode ----------
    Spacing from Figma rvt-hero-callout, on spacing tokens (their mobile values switch below 768px):
-   Desktop spacing/96 top and bottom; Mobile spacing/40 top (32px), spacing/48 bottom (36px).
-   Metadata spacing/8 below. Body spacing/16 above. Buttons spacing/40 above (Mobile 32px), spacing/16 gap,
-   stacked on Mobile, each button hugging its label. Text to card spacing/64 (Mobile spacing/48, 36px). */
-.hero{background:#1f2528;color:#ffffff;padding-top:var(--rvt-spacing-96)}
+   Desktop spacing/responsive/4xl top and bottom; Mobile spacing/responsive/md top (32px), spacing/responsive/lg bottom (36px).
+   Metadata spacing/8 below. Body spacing/16 above. Buttons spacing/responsive/md above (Mobile 32px), spacing/16 gap,
+   stacked on Mobile, each button hugging its label. Text to card spacing/responsive/2xl (Mobile spacing/responsive/lg, 36px). */
+.hero{background:#1f2528;color:#ffffff;padding-top:var(--rvt-spacing-responsive-4xl)}
 .hero{overflow-x:clip}
 /* The bottom rule starts flush with the page content on the left and runs past the page padding to the right edge (only the right end scales infinitely).
    Drawn in the border's own 1px space, stretched 100vw to the right and clipped by .hero. */
-.hero-inner{--hero-rule:#000000;position:relative;padding-bottom:var(--rvt-spacing-96);border-bottom:1px solid transparent}
+.hero-inner{--hero-rule:#000000;position:relative;padding-bottom:var(--rvt-spacing-responsive-4xl);border-bottom:1px solid transparent}
 .hero-inner::after{content:"";position:absolute;left:0;right:-100vw;bottom:-1px;height:1px;background:var(--hero-rule);pointer-events:none}
 .hero-inner>*{max-width:936px}
 .hero .tag{font-family:var(--font-mono);font-size:14px;line-height:20px;letter-spacing:2px;text-transform:uppercase;margin:0 0 var(--rvt-spacing-8);color:#ffffff}
@@ -157,10 +157,10 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
   .hero .intro{--hero-intro:round(nearest,clamp(16px,calc(16px + (100vw - 375px) * 0.0024242),18px),1px);
     font-size:var(--hero-intro);line-height:round(nearest,calc(var(--hero-intro) * 1.5),4px)}
 }
-.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--rvt-spacing-40)}
+.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--rvt-spacing-responsive-md)}
 @media (max-width:767px){
-  .hero{padding-top:var(--rvt-spacing-40)}
-  .hero-inner{padding-bottom:var(--rvt-spacing-48)}
+  .hero{padding-top:var(--rvt-spacing-responsive-md)}
+  .hero-inner{padding-bottom:var(--rvt-spacing-responsive-lg)}
   .hero .actions{flex-direction:column;align-items:flex-start}
 }
 .hero :focus-visible{outline-color:#efdfc8}
@@ -168,7 +168,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
    Card: background/raised #14181a, shadow/sm Dark (0 2px 6px black 20%), 32px padding.
    Tag: tag/sm/regular mono 12/16, text/brand. Title: action/xl/strong SemiBold 20/28 (18/24 mobile), text/strong.
    Description: body/base/regular 18/28 (16/24 mobile), text/default, 16px above. Columns: 64px gap. */
-.hero-inner>.hero-cols{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:var(--rvt-spacing-64);align-items:start}
+.hero-inner>.hero-cols{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:var(--rvt-spacing-responsive-2xl);align-items:start}
 .hero-inner>.hero-cols:has(>.hero-card[hidden]),.hero-inner>.hero-cols:has(>.hero-compact[hidden]){grid-template-columns:minmax(0,1fr)} /* CMS card waits until the page has a CMS suggestions section */
 .hero-main>*{max-width:936px}
 .hero-card{background:#14181a;box-shadow:0 2px 6px 0 rgb(0 0 0 / 20%);padding:32px;color:#ffffff}
@@ -187,10 +187,10 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero-card-msg{margin:8px 0 0;font-size:14px;line-height:20px;color:#ffffff}
 .hero-card-msg:empty{display:none}
 /* rvt-hero-callout Column(s)=2, Dark mode: rvt-card (Size=Compact, Layout=Plain, Style=Raised, Vertical) sits under the actions,
-   spacing/64 below them, 700px wide. Card: background/raised (#14181a on Dark), shadow/sm, spacing/16 padding, no radius; the whole card is the link.
+   spacing/responsive/2xl below them, 700px wide. Card: background/raised (#14181a on Dark), shadow/sm, spacing/16 padding, no radius; the whole card is the link.
    Tag: tag/sm/regular 12/16 text/brand, spacing/4 below, 2px left. Title row: action/lg/strong 16/24 text/strong + rvt-arrow-right-12 in a 12px slot, spacing/16 gap.
    Body: body/xs/regular 14/20 text/default, spacing/8 above. Hover: title text/accent + underline, arrow icon/accent. */
-.hero-compact{display:block;width:100%;max-width:700px;margin-top:var(--rvt-spacing-64);padding:16px;background:#14181a;box-shadow:0 2px 8px 0 rgb(0 0 0 / 24%);color:#ffffff;text-decoration:none}
+.hero-compact{display:block;width:100%;max-width:700px;margin-top:var(--rvt-spacing-responsive-2xl);padding:16px;background:#14181a;box-shadow:0 2px 8px 0 rgb(0 0 0 / 24%);color:#ffffff;text-decoration:none}
 .hero-compact-head{display:flex;align-items:flex-start;gap:16px}
 .hero-compact-title{flex:1 1 auto;min-width:0;margin:0;font-size:16px;line-height:24px;font-weight:var(--w-bold);color:#ffffff}
 .hero-compact-arrow{flex:none;width:12px;height:24px;display:flex;align-items:center;justify-content:center;padding-top:.5px;color:#ffffff}
@@ -202,8 +202,8 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero-compact:hover .hero-compact-title{color:#fdfaf7;text-decoration:underline;text-underline-offset:3px}
 .hero-compact:hover .hero-compact-arrow{color:#fdfaf7}
 .hero-compact:focus-visible{outline:2px solid #efdfc8;outline-offset:2px}
-@media (max-width:767px){.hero-compact{margin-top:var(--rvt-spacing-48)}.hero-compact--side{margin-top:0}}
-@media (max-width:900px){.hero-inner>.hero-cols{grid-template-columns:1fr;gap:var(--rvt-spacing-64)}}
+@media (max-width:767px){.hero-compact{margin-top:var(--rvt-spacing-responsive-lg)}.hero-compact--side{margin-top:0}}
+@media (max-width:900px){.hero-inner>.hero-cols{grid-template-columns:1fr;gap:var(--rvt-spacing-responsive-2xl)}}
 @media (max-width:767px){.hero-card{padding:24px}.hero-card-title{font-size:18px;line-height:24px}.hero-card-desc{font-size:16px;line-height:24px}}
 /* rvt-button: CTA, Normal, Extra-large (Dark mode). Link type External = rvt-arrow-up-right; In-page = rvt-arrow-down */
 .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border:1px solid #fdfaf7;color:#fdfaf7;background:transparent;
@@ -261,7 +261,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
      title SemiBold 20/28 desktop, 18/24 mobile, text/strong.
    Description: Body/extra-small/regular 14/20, text/default, 8px above, 24px indent. Badge slot 16px above, 24px indent.
    Hover: title text/accent + underline (as rvt-card), arrow icon/accent. */
-.index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-64);display:grid;gap:var(--rvt-spacing-48)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 48) */
+.index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-responsive-2xl);display:grid;gap:var(--rvt-spacing-responsive-lg)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 48) */
 .empty{padding-block:24px;color:var(--text-muted);font-size:16px}
 .hub-title{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:var(--text-brand);margin:0;padding-bottom:16px}
 .hub{list-style:none;margin:0;padding:0}
@@ -305,7 +305,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .crumbs [aria-current]{color:var(--text-strong);font-weight:var(--w-bold);text-decoration:none}
 
 /* ---------- Detail ---------- */
-.detail{padding-block:var(--rvt-layout-section-gap-heading) var(--rvt-spacing-64)} /* layout rule: sections that start with a heading get layout/section-gap-heading (96 / 60) */
+.detail{padding-block:var(--rvt-layout-section-gap-heading) var(--rvt-spacing-responsive-2xl)} /* layout rule: sections that start with a heading get layout/section-gap-heading (96 / 60) */
 /* Text stays at the 800px reading width; tables use the full content width so columns have room. */
 .doc{min-width:0}
 .prose>:not(.table-wrap):not(.ex),.doc-foot{max-width:var(--read)}
@@ -396,7 +396,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .ex-item{margin:0;min-width:0}
 .prose .ex-item img{width:100%;height:auto;margin:0;border:1px solid var(--table-border)}
 .prose .ex-item h3{font-size:20px;line-height:28px;margin:24px 0 8px}
-/* rvt-list-hub, Type=Check, Size=Compact, title only: four "where to use it" examples directly under the "What it is" paragraph on every page (spacing/32 above).
+/* rvt-list-hub, Type=Check, Size=Compact, title only: four "where to use it" examples directly under the "What it is" paragraph on every page (spacing/responsive/xs above).
    "When to use it" / "When not to use it" stay plain bullet lists.
    Item: spacing/12 top and bottom, one shared 1px border/default rule between items (top on every item, bottom on the last only).
    Marker: 24px circle, component/list-hub/check-background (Check) or component/list-hub/x-background (X), 12px rvt-check / rvt-close glyph in component/list-hub/icon, spacing/8 to the title.
@@ -410,7 +410,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .rvt-list-hub--x .rvt-list-hub__marker{background:var(--rvt-component-list-hub-x-background)}
 .rvt-list-hub__marker svg{display:block;width:12px;height:12px;fill:currentColor}
 .rvt-list-hub__title{flex:1 1 auto;min-width:0}
-.prose ul.rvt-list-hub--examples{margin-top:var(--rvt-spacing-32)}
+.prose ul.rvt-list-hub--examples{margin-top:var(--rvt-spacing-responsive-xs)}
 /* Examples list: no rule above the first item or below the last; those items drop their outer padding so the 32px above and the section gap below stay true. */
 .prose ul.rvt-list-hub--examples>li:first-child{border-top:0;padding-top:0}
 .prose ul.rvt-list-hub--examples>li:last-child{border-bottom:0;padding-bottom:0}
@@ -427,11 +427,11 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    List 16px (16/24), Note 24px, H3 under H2 24px. */
 .prose>*{margin-top:var(--rvt-spacing-24);margin-bottom:0}
 .prose>h2{margin-top:var(--rvt-layout-section-gap-heading)} /* section-to-section: layout/section-gap-heading (96 / 60), same as the layouts (2026-12-06) */
-.prose>h3{margin-top:var(--rvt-spacing-40)}
-.prose>h4{margin-top:var(--rvt-spacing-32)}
+.prose>h3{margin-top:var(--rvt-spacing-responsive-md)}
+.prose>h4{margin-top:var(--rvt-spacing-responsive-xs)}
 .prose>p{margin-top:var(--rvt-spacing-24)}
 .prose>ul,.prose>ol{margin-top:var(--rvt-spacing-16)}
-.prose>.rvt-alert--note{margin-top:var(--rvt-spacing-32);margin-bottom:0}
+.prose>.rvt-alert--note{margin-top:var(--rvt-spacing-responsive-xs);margin-bottom:0}
 .prose>.table-wrap,.prose>.dd,.prose>.ex,.prose>pre,.prose>blockquote{margin-top:var(--rvt-spacing-24);margin-bottom:0}
 .prose>hr{margin-top:var(--rvt-layout-section-gap-heading)}
 .prose>hr+h2{margin-top:0} /* the invisible hr before "Developer spec checklist" already carries the 96px section gap; do not stack the h2 gap on top of it */
@@ -472,8 +472,8 @@ body:not(.has-rail) #rail-shell{display:none}
 .rail-after-back{padding-top:20px}
 @media (min-width:1024px){.rail-after-back{padding-top:28px}}
 /* Hero breadcrumbs line up with the side menu title (2026-12-03), like the Details Page layout: with the side menu the hero's top space is
-   spacing/80 and the menu title sits spacing/36 under Back, so both center 90px below the header. */
-@media (min-width:1024px){body.has-rail:not(.is-frame) .hero{padding-top:var(--rvt-spacing-80)}body.has-rail:not(.is-frame) .rail-after-back{padding-top:var(--rvt-spacing-36)}}
+   spacing/responsive/3xl and the menu title sits spacing/responsive/sm under Back, so both center 90px below the header. */
+@media (min-width:1024px){body.has-rail:not(.is-frame) .hero{padding-top:var(--rvt-spacing-responsive-3xl)}body.has-rail:not(.is-frame) .rail-after-back{padding-top:var(--rvt-spacing-responsive-sm)}}
 .rail-title{display:flex;width:100%;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--rail-rule);
   color:var(--rail-ink);text-decoration:none;font-size:14px;line-height:20px;font-weight:600} /* text/strong: only the page you are on is accent (crimson) */
 .rail-title-label{min-width:0;flex:1;text-decoration:none;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -586,9 +586,9 @@ body.is-frame .site-header__badge{display:none}
 
 /* Series nav (rvt-series-nav): previous/next component at the bottom of each detail page.
    Item: background/default, 1px border/default, hover background/tint. Label tag/md/strong + 12px icon/accent arrow, spacing/4 gap.
-   Title action/xl/strong-fixed, text/default, 3 lines max. Desktop padding spacing/24 x spacing/32, label to title spacing/12; Mobile spacing/32 (24px) all sides, spacing/8. */
+   Title action/xl/strong-fixed, text/default, 3 lines max. Desktop padding spacing/24 x spacing/responsive/xs, label to title spacing/12; Mobile spacing/responsive/xs (24px) all sides, spacing/8. */
 /* Full content width so its outer edges line up with the spec tables. One shared 1px rule between the two items (no overlap). */
-.series-nav{margin-top:var(--rvt-spacing-48);display:grid;grid-template-columns:1fr 1fr}
+.series-nav{margin-top:var(--rvt-spacing-responsive-lg);display:grid;grid-template-columns:1fr 1fr}
 .series-nav.is-single{grid-template-columns:1fr}
 .sn-item{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 32px;background:var(--bg);border:1px solid var(--table-border);color:var(--text);text-decoration:none;min-width:0}
 .sn-item+.sn-item{border-left:0}
@@ -611,7 +611,7 @@ body.is-frame .site-header__badge{display:none}
 .demo+.prose{padding-top:var(--rvt-layout-section-gap-heading)}
 .demo-title{font-size:36px;line-height:40px;font-weight:var(--w-black);color:var(--text-strong);margin:0;text-wrap:balance}
 .demo-note{margin:var(--rvt-spacing-16) 0 0;max-width:var(--read)}
-.demo .demo-controls{margin-top:var(--rvt-spacing-40)}
+.demo .demo-controls{margin-top:var(--rvt-spacing-responsive-md)}
 @media (max-width:767px){.demo-title{font-size:26px;line-height:28px}}
 /* Same label style as rvt-text-input (.field-label): 16/20 SemiBold, text/strong, spacing/8 above the control */
 .demo-switch-label{display:block;font-size:16px;line-height:20px;font-weight:var(--w-bold);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--text-strong);margin:0 0 var(--rvt-spacing-8)}
@@ -688,16 +688,16 @@ body.is-frame .site-header__badge{display:none}
 
 /* ---------- rvt-tabs, Type=Contained (Tabs page, Developer spec checklist) ----------
    Tab row: tabs share the width equally; one shared 1px border/default rule between tabs (the second tab on drops its touching border).
-   Tab: component/tabs/container-height-lg (48px), spacing/32 sides, action/lg/regular text/strong, label centered.
+   Tab: component/tabs/container-height-lg (48px), spacing/responsive/xs sides, action/lg/regular text/strong, label centered.
    Selected: background/brand fill inside the border, action/lg/strong component/tabs/selected-text. Hover (unselected): background/tint fill, label unchanged.
    Focus: 2px border/accent-strong outline outside the tab, no offset.
-   Panel: spacing/48 padding, 1px border/default left, right and bottom drawn inside (inset shadow), so it doesn't add to the size.
+   Panel: spacing/responsive/lg padding, 1px border/default left, right and bottom drawn inside (inset shadow), so it doesn't add to the size.
    Panel heading heading/lg/strong text/strong, body body/base/regular text/default, list body/sm/regular, spacing/24 between them.
-   Below 768px: tabs stack full width (container-height-sm, 40px; action/sm), the component gets spacing/24 sides, panel padding spacing/32 (24px).
+   Below 768px: tabs stack full width (container-height-sm, 40px; action/sm), the component gets spacing/24 sides, panel padding spacing/responsive/xs (24px).
    Width: every Roboto Flex style here is font/width/semi-expanded (110%), set AFTER each font shorthand; the heading adds the heading axes. */
 .rvt-tabs--contained{display:flex;flex-direction:column;width:100%}
 .rvt-tabs--contained .rvt-tabs__list{display:flex;margin:0;padding:0}
-.rvt-tabs__item{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:var(--rvt-component-tabs-container-height-lg);padding:0 var(--rvt-spacing-32);margin:0;
+.rvt-tabs__item{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:var(--rvt-component-tabs-container-height-lg);padding:0 var(--rvt-spacing-responsive-xs);margin:0;
   border:1px solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-strong);
   font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);white-space:nowrap;text-align:center;
   cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color .15s ease-out,color .15s ease-out}
@@ -705,27 +705,27 @@ body.is-frame .site-header__badge{display:none}
 .rvt-tabs__item:not([aria-selected="true"]):hover{background:var(--rvt-background-tint)}
 .rvt-tabs__item[aria-selected="true"]{background:var(--rvt-background-brand);color:var(--rvt-component-tabs-selected-text);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-tabs__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0;position:relative;z-index:1}
-.rvt-tabs__panel{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);padding:var(--rvt-spacing-48);
+.rvt-tabs__panel{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);padding:var(--rvt-spacing-responsive-lg);
   box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default)}
 .rvt-tabs__panel[hidden]{display:none}
 .rvt-tabs__panel:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-tabs__title{margin:0;color:var(--rvt-text-strong);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-tabs__body{max-width:var(--rvt-layout-reading-width);margin:0;color:var(--rvt-text-default);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* rvt-list, Unordered: 6px square icon/brand bullet at spacing/24, spacing/8 to the text; nested items at spacing/40 with a 1px outline bullet; spacing/24 between items. */
+/* rvt-list, Unordered: 6px square icon/brand bullet at spacing/24, spacing/8 to the text; nested items at spacing/responsive/md with a 1px outline bullet; spacing/24 between items. */
 .rvt-tabs__list-items,.rvt-tabs__list-items ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--rvt-spacing-24)}
 .rvt-tabs__list-items li{position:relative;padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8));color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-tabs__list-items li::before{content:"";position:absolute;left:var(--rvt-spacing-24);top:9px;width:6px;height:6px;background:var(--rvt-icon-brand)}
 .rvt-tabs__list-items ul{margin:var(--rvt-spacing-24) 0 0 calc(-1 * (var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8)))}
-.rvt-tabs__list-items ul li{padding-left:calc(var(--rvt-spacing-40) + 6px + var(--rvt-spacing-8))}
-.rvt-tabs__list-items ul li::before{left:var(--rvt-spacing-40);background:transparent;box-shadow:inset 0 0 0 1px var(--rvt-icon-brand)}
+.rvt-tabs__list-items ul li{padding-left:calc(var(--rvt-spacing-responsive-md) + 6px + var(--rvt-spacing-8))}
+.rvt-tabs__list-items ul li::before{left:var(--rvt-spacing-responsive-md);background:transparent;box-shadow:inset 0 0 0 1px var(--rvt-icon-brand)}
 @media (max-width:767px){
   .rvt-tabs--contained{padding:0 var(--rvt-spacing-24)}
   .rvt-tabs--contained .rvt-tabs__list{flex-direction:column}
   .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-sm);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-tabs__item+.rvt-tabs__item{border-left:1px solid var(--rvt-border-default);border-top:0}
   .rvt-tabs__item[aria-selected="true"]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-  .rvt-tabs__panel{padding:var(--rvt-spacing-32)}
+  .rvt-tabs__panel{padding:var(--rvt-spacing-responsive-xs)}
 }
 /* rvt-tabs, Type=Segmented example: the same Segmented group as the theme switcher, with its panel spacing/16 below. */
 @media (prefers-reduced-motion:reduce){.rvt-tabs__item{transition:none}}
@@ -836,7 +836,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-dropdown__item,.rvt-dropdown__action{box-sizing:border-box;flex:1 1 auto;height:32px;margin:0;border:0;border-radius:0;background:transparent;color:var(--rvt-text-strong);cursor:pointer;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);text-align:left;white-space:nowrap;-webkit-appearance:none;appearance:none}
 .rvt-dropdown__item{display:inline-grid;align-content:center;padding:0 var(--rvt-spacing-16);text-decoration:none}
-.rvt-dropdown--app .rvt-dropdown__item{height:28px} /* Figma _rvt-dropdown-item height (spacing/28): link items sit 4px closer than the 32px rows */
+.rvt-dropdown--app .rvt-dropdown__item{height:28px} /* Figma _rvt-dropdown-item height (spacing/responsive/2xs): link items sit 4px closer than the 32px rows */
 .rvt-dropdown--header .rvt-dropdown__item{padding:0 var(--rvt-spacing-8)}
 /* Hidden bold copy of the label: the item is always as wide as its selected (bold) text. */
 .rvt-dropdown__item::after{content:attr(data-label);height:0;overflow:hidden;visibility:hidden;font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
@@ -1115,32 +1115,32 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 
 /* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
    Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
-     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/32 + 544px content = 1400px), image 1:1 with spacing/24 top, bottom and outer side (800px image at 1400px).
-     Content: spacing/32 from the image, spacing/48 on its outer side, top and bottom (496px of text at 1400px). Between 800px and 1100px wide those drop to spacing/32, and the content column never goes under 280px (the image gives way), so the text keeps room.
+     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/responsive/xs + 544px content = 1400px), image 1:1 with spacing/24 top, bottom and outer side (800px image at 1400px).
+     Content: spacing/responsive/xs from the image, spacing/responsive/lg on its outer side, top and bottom (496px of text at 1400px). Between 800px and 1100px wide those drop to spacing/responsive/xs, and the content column never goes under 280px (the image gives way), so the text keeps room.
      No fixed height: the row grows to whichever column is taller, and the top padding keeps the eyebrow off the top edge when the text is taller than the image.
    Reversed: the image column moves to the right.
-   Stacked (under 800px wide): image above content, full width at 3:2, spacing/20 top and sides; text spacing/32 all sides; links spacing/32 sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
+   Stacked (under 800px wide): image above content, full width at 3:2, spacing/20 top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
    Stacked always uses the Mobile token values (see the container block below), so the type and spacing scale down with the component, not just with the screen.
    Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand (26/32, 20/24 in Mobile mode). Description body/sm/regular text/default, spacing/16 above.
-   Single link: rvt-button Link, Normal, Extra-large, spacing/32 above. Multiple links: rvt-list-hub Compact, full width, spacing/32 above. */
+   Single link: rvt-button Link, Normal, Extra-large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
 .rvt-billboard-wrap{container-type:inline-size}
-.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-32);align-items:end;background:var(--rvt-background-strong)}
+.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:end;background:var(--rvt-background-strong)}
 .rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
 /* Auto crop: the photo is never resized by hand. The slot sets the shape (1:1 beside the text, 3:2 above it) and object-fit: cover fills it,
    trimming the long sides. The crop is anchored at --rvt-image-focus, which defaults to the top centre (50% 0%), so a face near the top of a photo sits lower in the crop with the whole head in view,
    so one landscape photo works in both shapes. A page can move the focal point per image with style="--rvt-image-focus: 30% 50%" when a photo needs it. */
 .rvt-billboard__media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
-.rvt-billboard__content{min-width:0;padding:var(--rvt-spacing-48) var(--rvt-spacing-48) var(--rvt-spacing-48) 0;overflow-wrap:break-word}
+.rvt-billboard__content{min-width:0;padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) 0;overflow-wrap:break-word}
 .rvt-billboard--reversed{grid-template-columns:minmax(280px,544fr) minmax(0,824fr)}
 .rvt-billboard--reversed .rvt-billboard__media{order:2;padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
-.rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-48) 0 var(--rvt-spacing-48) var(--rvt-spacing-48)}
+.rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-lg) 0 var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg)}
 .rvt-billboard__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-8) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-billboard__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__desc{margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-billboard__actions{padding-top:var(--rvt-spacing-32)}
+.rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
 /* rvt-button, Link, Normal, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
    Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px border/accent-strong, 2px offset. */
 .rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
@@ -1169,29 +1169,29 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-billboard__link:hover svg{fill:var(--rvt-icon-accent)}
 .rvt-billboard__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 @container (max-width:1099px){
-  .rvt-billboard__content{padding:var(--rvt-spacing-32) var(--rvt-spacing-32) var(--rvt-spacing-32) 0}
-  .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-32) 0 var(--rvt-spacing-32) var(--rvt-spacing-32)}
+  .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) 0}
+  .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) 0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
 }
 @container (max-width:799px){
-  /* Stacked = the component's Mobile mode, whatever the screen size: the tokens that have a Mobile value in Figma (spacing/32, /64, type size 26 and the 24-32 line height)
+  /* Stacked = the component's Mobile mode, whatever the screen size: the tokens that have a Mobile value in Figma (spacing/responsive/xs, /64, type size 26 and the 24-32 line height)
      take that value here, the same values generated/rivet-tokens.css gives them below 768px. So a billboard squeezed into a narrow column on a wide screen still gets Mobile type and spacing. */
   .rvt-billboard,.rvt-billboard--reversed{display:flex;flex-direction:column;align-items:stretch;
-    --rvt-spacing-32:24px;--rvt-spacing-64:48px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px}
+    --rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-2xl:48px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px}
   .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0}
   /* Stacked image: full width at 3:2, the shape the feature card and the Mobile feature hero use, so a tablet-width column gets a banner instead of a giant square. */
   .rvt-billboard__media img{aspect-ratio:3/2}
   .rvt-billboard__content,.rvt-billboard--reversed .rvt-billboard__content{padding:0}
-  .rvt-billboard__text{padding:var(--rvt-spacing-32)}
+  .rvt-billboard__text{padding:var(--rvt-spacing-responsive-xs)}
   .rvt-billboard__title{font-size:var(--rvt-type-size-26);line-height:var(--rvt-type-line-height-24-32)}
-  .rvt-billboard__actions{padding:0 var(--rvt-spacing-32) var(--rvt-spacing-32)}
+  .rvt-billboard__actions{padding:0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-billboard__button,.rvt-billboard__button svg,.rvt-billboard__link,.rvt-billboard__arrow svg{transition:none}}
 /* ---------- rvt-hero-callout (Hero – Callout page example, Developer spec checklist) ----------
    Background background/default; 1px border/default rule along the bottom (the last thing in the hero), starting flush with the content on the left and running past the right padding to the page edge.
-   Side by side: spacing/96 top, spacing/80 sides (the page gutter: flush with the main content); text and card in a row, spacing/64 apart, card 440px wide, aligned to the bottom.
-   Stacked: spacing/96 top; card under the text, spacing/64 above it, 700px wide.
+   Side by side: spacing/responsive/4xl top, spacing/responsive/3xl sides (the page gutter: flush with the main content); text and card in a row, spacing/responsive/2xl apart, card 440px wide, aligned to the bottom.
+   Stacked: spacing/responsive/4xl top; card under the text, spacing/responsive/2xl above it, 700px wide.
    Metadata tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Headline display/lg/strong text/brand, up to 920px, fluid between its Mobile and Desktop sizes. Body body/base/regular text/default (fluid too), spacing/16 above, up to 800px.
-   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/40 above, spacing/16 apart (also between wrapped rows).
+   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (also between wrapped rows).
    Card: rvt-card Compact, Plain, Raised (the Card example's own classes). */
 /* Breadcrumbs in Hero – Callout and Hero – Profile (2026-12-01): they take the eyebrow's spot, spacing/8 below, so the headline sits where it
    does on every hero. Desktop (768px of hero width or more): one row; a trail too long for the row scrolls sideways (scrollbar hidden,
@@ -1203,10 +1203,10 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   .rvt-hero-crumbs .rvt-breadcrumbs__item{flex:none}
 }
 .rvt-hero-callout-wrap{container-type:inline-size}
-/* The side padding (spacing/80; Stacked spacing/96 left; Mobile spacing/24) is the page's layout gutter, so the hero's content lines up flush left with the main content.
+/* The side padding (spacing/responsive/3xl; Stacked spacing/responsive/4xl left; Mobile spacing/24) is the page's layout gutter, so the hero's content lines up flush left with the main content.
    Inside the dochub content column that gutter is already there, so the example has no side padding of its own. */
-.rvt-hero-callout{box-sizing:border-box;padding:var(--rvt-spacing-96) 0 0;background:var(--rvt-background-default)}
-.rvt-hero-callout__inner{position:relative;display:flex;align-items:flex-end;gap:var(--rvt-spacing-64);padding-bottom:var(--rvt-spacing-96);border-bottom:1px solid transparent}
+.rvt-hero-callout{box-sizing:border-box;padding:var(--rvt-spacing-responsive-4xl) 0 0;background:var(--rvt-background-default)}
+.rvt-hero-callout__inner{position:relative;display:flex;align-items:flex-end;gap:var(--rvt-spacing-responsive-2xl);padding-bottom:var(--rvt-spacing-responsive-4xl);border-bottom:1px solid transparent}
 /* The bottom rule runs edge to edge: past the side padding to both the left and right edges of the page at any width (2026-12-01; it used to start flush with the content on the left).
    It is the 1px border/default line drawn in the border's own space (so the height matches Figma), stretched 100vw each way and clipped at the page edge.
    Beside a side menu it stops at the menu's border instead (see the layout rules). */
@@ -1221,7 +1221,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-40)}
+.rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
 /* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside, square corners.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
@@ -1238,18 +1238,18 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-callout__button:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 /* The card is never wider than 440px, beside the text or on its own line, in Mobile mode too, so its arrow stays close to the title. With less room than that it fills the width. */
 .rvt-hero-callout__card{flex:none;width:440px;max-width:100%}
-/* Side by side needs about 1200px of room (text column at least ~700px beside the 440px card and the spacing/64 gap); with less, the card wraps under the text, as in Stacked. */
+/* Side by side needs about 1200px of room (text column at least ~700px beside the 440px card and the spacing/responsive/2xl gap); with less, the card wraps under the text, as in Stacked. */
 @container (max-width:1199px){
   .rvt-hero-callout__inner{flex-direction:column;align-items:flex-start}
   .rvt-hero-callout__text{flex:none;width:100%}
 }
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size (like the billboard): the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     Padding spacing/40 top (32px), spacing/24 sides; spacing/48 (36px) below the content and above the card.
+     Padding spacing/responsive/md top (32px), spacing/24 sides; spacing/responsive/lg (36px) below the content and above the card.
      Buttons stacked, each hugging its label, spacing/16 apart. Card up to 440px wide. */
-  .rvt-hero-callout,.rvt-hero-callout--stacked{--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
-    padding:var(--rvt-spacing-40) 0 0}
-  .rvt-hero-callout__inner{gap:var(--rvt-spacing-48);padding-bottom:var(--rvt-spacing-48)}
+  .rvt-hero-callout,.rvt-hero-callout--stacked{--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
+    padding:var(--rvt-spacing-responsive-md) 0 0}
+  .rvt-hero-callout__inner{gap:var(--rvt-spacing-responsive-lg);padding-bottom:var(--rvt-spacing-responsive-lg)}
   .rvt-hero-callout__title{font-size:var(--rvt-type-size-29-48);line-height:var(--rvt-type-line-height-32-52)}
   .rvt-hero-callout__body{font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
   .rvt-hero-callout__actions{flex-direction:column;align-items:flex-start}
@@ -1265,18 +1265,18 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-callout__button,.rvt-hero-callout__button svg{transition:none}}
 /* ---------- rvt-hero-feature (Hero – Feature page example, Developer spec checklist) ----------
-   Background background/default, no rule. spacing/128 top, spacing/40 bottom. The 80px side padding is the page's layout gutter, so the example has none of its own (flush left with the main content).
+   Background background/default, no rule. spacing/responsive/5xl top, spacing/responsive/md bottom. The 80px side padding is the page's layout gutter, so the example has none of its own (flush left with the main content).
    Headline row: metadata and headline get the full width of the hero (headline up to 950px), so a short headline stays on one line and a long one
    breaks evenly across the full width (the guide's balanced-heading rule still applies). Body row below: body on the left (reading width),
-   buttons on the right, aligned to the bottom of the body, at least spacing/64 apart, spacing/48 above the buttons; spacing/48 below the row.
-   Under 920px of room the buttons move under the body, left aligned, spacing/48 above. Without a body, the buttons sit under the headline, left aligned, spacing/24 above (the same space the body would have).
+   buttons on the right, aligned to the bottom of the body, at least spacing/responsive/2xl apart, spacing/responsive/lg above the buttons; spacing/responsive/lg below the row.
+   Under 920px of room the buttons move under the body, left aligned, spacing/responsive/lg above. Without a body, the buttons sit under the headline, left aligned, spacing/24 above (the same space the body would have).
    Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width. Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default, spacing/24 above, fluid.
    Photo: 2:1, auto crop (object-fit: cover at --rvt-image-focus). Without list hub it runs the full width. With list hub the photo takes 986 of 1440 parts on the right
-   and the list hub (rvt-list-hub, Single, Compact) sits to its left, aligned to the bottom, spacing/40 before the photo. Under 900px of room the list hub moves under the photo. */
+   and the list hub (rvt-list-hub, Single, Compact) sits to its left, aligned to the bottom, spacing/responsive/md before the photo. Under 900px of room the list hub moves under the photo. */
 .rvt-hero-feature-wrap{container-type:inline-size}
-.rvt-hero-feature{box-sizing:border-box;padding:var(--rvt-spacing-128) 0 var(--rvt-spacing-40);background:var(--rvt-background-default)}
+.rvt-hero-feature{box-sizing:border-box;padding:var(--rvt-spacing-responsive-5xl) 0 var(--rvt-spacing-responsive-md);background:var(--rvt-background-default)}
 .rvt-hero-feature__head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta meta" "title title" "body actions";
-  align-items:end;column-gap:var(--rvt-spacing-64);padding-bottom:var(--rvt-spacing-48);overflow-wrap:break-word}
+  align-items:end;column-gap:var(--rvt-spacing-responsive-2xl);padding-bottom:var(--rvt-spacing-responsive-lg);overflow-wrap:break-word}
 .rvt-hero-feature__meta{grid-area:meta}
 .rvt-hero-feature__title{grid-area:title}
 .rvt-hero-feature__body{grid-area:body;min-width:0}
@@ -1296,7 +1296,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-feature__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-hero-feature__actions{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-48)}
+.rvt-hero-feature__actions{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
@@ -1316,7 +1316,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-feature__photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
 .rvt-hero-feature--list .rvt-hero-feature__media{grid-template-columns:minmax(0,454fr) minmax(0,986fr)}
 .rvt-hero-feature--list .rvt-hero-feature__photo{grid-column:2;grid-row:1}
-.rvt-hero-feature__list{grid-column:1;grid-row:1;min-width:0;padding-right:var(--rvt-spacing-40)}
+.rvt-hero-feature__list{grid-column:1;grid-row:1;min-width:0;padding-right:var(--rvt-spacing-responsive-md)}
 /* rvt-list-hub, Single, Compact, title only. Section title tag/sm/caps text/brand, spacing/8 below.
    Items: 1px border/default rule above every item (one line, never doubled), no rule below the last item; spacing/12 top and bottom, the last item spacing/12 top only,
    so its text ends on the bottom of the photo. rvt-arrow-right-12 (icon/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
@@ -1337,22 +1337,22 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-feature__link:hover svg{fill:var(--rvt-icon-accent)}
 .rvt-hero-feature__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 @container (max-width:899px){
-  /* Not enough room beside the photo: the list hub moves under it, full width, spacing/8 + spacing/32 above (as on Mobile). */
+  /* Not enough room beside the photo: the list hub moves under it, full width, spacing/8 + spacing/responsive/xs above (as on Mobile). */
   .rvt-hero-feature--list .rvt-hero-feature__media{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-8)}
   .rvt-hero-feature--list .rvt-hero-feature__photo,.rvt-hero-feature__list{grid-column:1;grid-row:auto}
-  .rvt-hero-feature__list{padding:var(--rvt-spacing-32) 0 0}
+  .rvt-hero-feature__list{padding:var(--rvt-spacing-responsive-xs) 0 0}
 }
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     spacing/40 top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/40 above), photo at 3:2 (spacing/32 above), list hub. */
-  .rvt-hero-feature{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-spacing-64:48px;--rvt-spacing-128:96px;
+     spacing/responsive/md top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/responsive/md above), photo at 3:2 (spacing/responsive/xs above), list hub. */
+  .rvt-hero-feature{--rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-spacing-responsive-2xl:48px;--rvt-spacing-responsive-5xl:96px;
     --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
-    padding:var(--rvt-spacing-40) 0}
+    padding:var(--rvt-spacing-responsive-md) 0}
   .rvt-hero-feature__head{display:block;padding-bottom:0}
   .rvt-hero-feature__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
   .rvt-hero-feature__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
-  .rvt-hero-feature__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-40)}
-  .rvt-hero-feature__media{padding-top:var(--rvt-spacing-32)}
+  .rvt-hero-feature__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-responsive-md)}
+  .rvt-hero-feature__media{padding-top:var(--rvt-spacing-responsive-xs)}
   .rvt-hero-feature__photo img{aspect-ratio:3/2}
 }
 /* Headline, fluid: 36px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
@@ -1366,26 +1366,26 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-feature__button,.rvt-hero-feature__button svg,.rvt-hero-feature__link,.rvt-hero-feature__arrow svg{transition:none}}
 /* ---------- rvt-hero-profile (Hero – Profile page example, Developer spec checklist) ----------
-   Layout: Default or Contact. Background background/default. Photo (rvt-avatar 224px) with the download button beside it, aligned to its bottom; text beside the photo, spacing/48 apart, top aligned.
+   Layout: Default or Contact. Background background/default. Photo (rvt-avatar 224px) with the download button beside it, aligned to its bottom; text beside the photo, spacing/responsive/lg apart, top aligned.
    Tag tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Name display/lg/strong text/brand, fluid. Credentials display/xs/strong text/brand, spacing/4 above, fluid.
    Job title body/md/regular text/default, spacing/8 above, fluid. Name, credentials and job title up to 920px wide.
-   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/40 above, spacing/16 apart (the same buttons as every hero).
-   Default: spacing/96 below the content, then the 1px border/default rule (flush with the content on the left, running on to the page edge on the right, like Hero – Callout).
-   Contact: spacing/64 below the content, then the details grid (_rvt-factoid), which closes the hero (no rule).
+   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (the same buttons as every hero).
+   Default: spacing/responsive/4xl below the content, then the 1px border/default rule (flush with the content on the left, running on to the page edge on the right, like Hero – Callout).
+   Contact: spacing/responsive/2xl below the content, then the details grid (_rvt-factoid), which closes the hero (no rule).
    Width (Full width / With sidebar) only changes the side padding, which is the page gutter; inside the dochub content column the gutter is already there, so both look the same here. */
 .rvt-hero-profile-wrap{container-type:inline-size}
-.rvt-hero-profile{box-sizing:border-box;padding:var(--rvt-spacing-96) 0 0;background:var(--rvt-background-default)}
-.rvt-hero-profile__inner{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-48);padding-bottom:var(--rvt-spacing-64)}
-.rvt-hero-profile--default .rvt-hero-profile__inner{padding-bottom:var(--rvt-spacing-96);border-bottom:1px solid transparent}
+.rvt-hero-profile{box-sizing:border-box;padding:var(--rvt-spacing-responsive-4xl) 0 0;background:var(--rvt-background-default)}
+.rvt-hero-profile__inner{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-responsive-lg);padding-bottom:var(--rvt-spacing-responsive-2xl)}
+.rvt-hero-profile--default .rvt-hero-profile__inner{padding-bottom:var(--rvt-spacing-responsive-4xl);border-bottom:1px solid transparent}
 /* The bottom rule runs edge to edge, past the side padding on both sides (2026-12-01).
    Drawn in the border's own space (so the height matches Figma), stretched 100vw each way and clipped at the page edge. Beside a side menu it stops at the menu's border. */
 .rvt-hero-profile--default .rvt-hero-profile__inner::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
 #app:has(.rvt-hero-profile--default){overflow-x:clip}
 .rvt-hero-profile__media{flex:none;display:flex;align-items:flex-end}
-/* Desktop (2026-12-01): text on the left, photo on the right, spacing/48 apart, top aligned. Breadcrumbs lead the text column, so they start flush left
+/* Desktop (2026-12-01): text on the left, photo on the right, spacing/responsive/lg apart, top aligned. Breadcrumbs lead the text column, so they start flush left
    like every other hero; the photo's top lines up with the breadcrumbs. The download button sits between text and photo, on the photo's left, lined up with its bottom.
    Mobile: breadcrumbs, photo, then the text, spacing/24 apart; the download button is on the photo's right. */
-.rvt-hero-profile__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"crumbs media" "text media";align-items:start;column-gap:var(--rvt-spacing-48);row-gap:0}
+.rvt-hero-profile__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"crumbs media" "text media";align-items:start;column-gap:var(--rvt-spacing-responsive-lg);row-gap:0}
 .rvt-hero-profile__inner>.rvt-hero-crumbs{grid-area:crumbs;min-width:0}
 .rvt-hero-profile__text{grid-area:text}
 .rvt-hero-profile__media{grid-area:media}
@@ -1418,7 +1418,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__role{max-width:920px;margin:0;padding-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-40)}
+.rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
 /* rvt-link, Extra-large (the same as Hero – Callout): Strong background/brand + on-brand-alt, hover background/accent; Normal 1px border/accent drawn inside,
    text/accent + icon/accent, hover border/accent-strong + text/brand-strong + icon/accent-strong. spacing/8 to the 16px arrow. 150ms ease-out. */
 .rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
@@ -1457,11 +1457,11 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-profile__social-link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     spacing/40 top (32px). Photo (96px) on top, spacing/24 below it, then the text; buttons stacked, each hugging its label.
-     Default: spacing/48 (36px) below the content, then the rule. Contact: spacing/48 (36px), then the details grid in one column, spacing/16 top and bottom in each item. */
-  .rvt-hero-profile{--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px;
-    --rvt-type-size-18-20:18px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-40) 0 0}
-  .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"crumbs" "media" "text";gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-48)}
+     spacing/responsive/md top (32px). Photo (96px) on top, spacing/24 below it, then the text; buttons stacked, each hugging its label.
+     Default: spacing/responsive/lg (36px) below the content, then the rule. Contact: spacing/responsive/lg (36px), then the details grid in one column, spacing/16 top and bottom in each item. */
+  .rvt-hero-profile{--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px;
+    --rvt-type-size-18-20:18px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-responsive-md) 0 0}
+  .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"crumbs" "media" "text";gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-responsive-lg)}
   .rvt-hero-profile__inner>.rvt-hero-crumbs{padding-bottom:0}
   .rvt-hero-profile__media{gap:var(--rvt-spacing-4);flex-direction:row-reverse;justify-content:flex-end}
   .rvt-hero-profile__media .rvt-avatar{--avatar-size:96px}
@@ -1488,27 +1488,27 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-profile__button,.rvt-hero-profile__button svg,.rvt-hero-profile__download,.rvt-hero-profile__value a,.rvt-hero-profile__social-link,.rvt-hero-profile__social-link svg{transition:none}}
 /* ---------- rvt-hero-split (Hero – Split page example, Developer spec checklist) ----------
-   Background background/default, no rule. Text on the left, photo on the right; spacing/48 between the two columns. The 80px side padding is the page's layout gutter,
+   Background background/default, no rule. Text on the left, photo on the right; spacing/responsive/lg between the two columns. The 80px side padding is the page's layout gutter,
    so the example has none of its own (flush left with the main content, photo flush right).
-   Columns share the row 672 : 720 (the text column and the photo column with its spacing/64 left padding), so at 1440px the text is 672px and the photo 656px.
-   Photo: 4:5, auto crop (object-fit: cover at --rvt-image-focus), spacing/40 above and below, spacing/64 to its left. It sets the hero's height.
-   With list hub: the text sits at the bottom of its column (spacing/96 top), the list hub under it (spacing/64 above, spacing/32 below); the photo sits at the bottom.
-   Without list hub: the text is centered in its column, spacing/48 top and bottom; the photo is centered.
+   Columns share the row 672 : 720 (the text column and the photo column with its spacing/responsive/2xl left padding), so at 1440px the text is 672px and the photo 656px.
+   Photo: 4:5, auto crop (object-fit: cover at --rvt-image-focus), spacing/responsive/md above and below, spacing/responsive/2xl to its left. It sets the hero's height.
+   With list hub: the text sits at the bottom of its column (spacing/responsive/4xl top), the list hub under it (spacing/responsive/2xl above, spacing/responsive/xs below); the photo sits at the bottom.
+   Without list hub: the text is centered in its column, spacing/responsive/lg top and bottom; the photo is centered.
    Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width. Headline display/lg/caps text/brand, fluid. Body body/base/regular text/default, spacing/24 above, fluid.
-   Buttons side by side, spacing/48 above, spacing/16 apart; they wrap when the column is narrow. */
+   Buttons side by side, spacing/responsive/lg above, spacing/16 apart; they wrap when the column is narrow. */
 .rvt-hero-split-wrap{container-type:inline-size}
 .rvt-hero-split{display:grid;grid-template-columns:minmax(0,672fr) minmax(0,720fr);grid-template-rows:1fr auto;grid-template-areas:"text media" "list media";
-  column-gap:var(--rvt-spacing-48);background:var(--rvt-background-default)}
+  column-gap:var(--rvt-spacing-responsive-lg);background:var(--rvt-background-default)}
 .rvt-hero-split--none{grid-template-rows:1fr;grid-template-areas:"text media"}
-.rvt-hero-split__text{grid-area:text;align-self:end;min-width:0;padding-top:var(--rvt-spacing-96);overflow-wrap:break-word}
-.rvt-hero-split--none .rvt-hero-split__text{align-self:center;padding:var(--rvt-spacing-48) 0}
+.rvt-hero-split__text{grid-area:text;align-self:end;min-width:0;padding-top:var(--rvt-spacing-responsive-4xl);overflow-wrap:break-word}
+.rvt-hero-split--none .rvt-hero-split__text{align-self:center;padding:var(--rvt-spacing-responsive-lg) 0}
 .rvt-hero-split__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-split__title{margin:0;color:var(--rvt-text-brand);
   font:var(--rvt-font-weight-825) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-split__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-48)}
+.rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
@@ -1523,15 +1523,15 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-split__button--strong svg,.rvt-hero-split__button--strong:hover svg{fill:var(--rvt-icon-on-brand-alt)}
 .rvt-hero-split__button--strong:hover{background:var(--rvt-background-accent)}
 .rvt-hero-split__button:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
-.rvt-hero-split__media{grid-area:media;display:flex;align-items:flex-end;min-width:0;padding:var(--rvt-spacing-40) 0 var(--rvt-spacing-40) var(--rvt-spacing-64)}
+.rvt-hero-split__media{grid-area:media;display:flex;align-items:flex-end;min-width:0;padding:var(--rvt-spacing-responsive-md) 0 var(--rvt-spacing-responsive-md) var(--rvt-spacing-responsive-2xl)}
 .rvt-hero-split--none .rvt-hero-split__media{align-items:center}
 .rvt-hero-split__photo{flex:1 1 auto;min-width:0;margin:0}
 .rvt-hero-split__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
-/* rvt-list-hub, Single, Compact, title only, under the text: spacing/64 above, spacing/32 below. Section title tag/sm/caps text/brand, spacing/8 below.
+/* rvt-list-hub, Single, Compact, title only, under the text: spacing/responsive/2xl above, spacing/responsive/xs below. Section title tag/sm/caps text/brand, spacing/8 below.
    Items: 1px border/default rule above every item (one line, never doubled), no rule below the last item; spacing/12 top and bottom, the last item spacing/12 top only.
    rvt-arrow-right-12 (icon/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
    Hover: title text/accent + underline, arrow icon/accent (150ms). Focus: 2px border/accent-strong, 2px outside. */
-.rvt-hero-split__list{grid-area:list;min-width:0;padding:var(--rvt-spacing-64) 0 var(--rvt-spacing-32)}
+.rvt-hero-split__list{grid-area:list;min-width:0;padding:var(--rvt-spacing-responsive-2xl) 0 var(--rvt-spacing-responsive-xs)}
 .rvt-hero-split__list-title{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-split__links{margin:0;padding:0;list-style:none}
@@ -1549,18 +1549,18 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-split__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     spacing/40 top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/40 above), photo (spacing/32 above), then the list hub
-     (spacing/8 + spacing/32 above, 32px). Photo 4:5, the same as Desktop. */
-  .rvt-hero-split{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-spacing-64:48px;--rvt-spacing-96:72px;
+     spacing/responsive/md top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/responsive/md above), photo (spacing/responsive/xs above), then the list hub
+     (spacing/8 + spacing/responsive/xs above, 32px). Photo 4:5, the same as Desktop. */
+  .rvt-hero-split{--rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-spacing-responsive-2xl:48px;--rvt-spacing-responsive-4xl:72px;
     --rvt-type-size-29-48:29px;--rvt-type-line-height-32-52:32px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;
-    grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "media" "list";padding:var(--rvt-spacing-40) 0}
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "media" "list";padding:var(--rvt-spacing-responsive-md) 0}
   .rvt-hero-split--none{grid-template-areas:"text" "media"}
   .rvt-hero-split__text,.rvt-hero-split--none .rvt-hero-split__text{align-self:start;padding:0}
   .rvt-hero-split__title{font-size:var(--rvt-type-size-29-48);line-height:var(--rvt-type-line-height-32-52)}
   .rvt-hero-split__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
-  .rvt-hero-split__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-40)}
-  .rvt-hero-split__media{padding:var(--rvt-spacing-32) 0 0}
-  .rvt-hero-split__list{padding:calc(var(--rvt-spacing-8) + var(--rvt-spacing-32)) 0 0}
+  .rvt-hero-split__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-responsive-md)}
+  .rvt-hero-split__media{padding:var(--rvt-spacing-responsive-xs) 0 0}
+  .rvt-hero-split__list{padding:calc(var(--rvt-spacing-8) + var(--rvt-spacing-responsive-xs)) 0 0}
 }
 /* Headline display/lg/caps, fluid: 29px when the hero has 375px of room up to 48px at 1024px or more, in a straight line between, always a whole pixel.
    Line height is 1.08 times the size, snapped to the 4px grid (29/32 ... 48/52). It follows the hero's own width, not the screen.
@@ -1575,23 +1575,23 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 @media (prefers-reduced-motion:reduce){.rvt-hero-split__button,.rvt-hero-split__button svg,.rvt-hero-split__link,.rvt-hero-split__arrow svg{transition:none}}
 /* ---------- rvt-hero-statement (Hero – Statement page example, Developer spec checklist) ----------
    Layout: Single, Double or Triple image. Background background/default, no rule. The 80px side padding is the page's layout gutter, so the example has none of its own.
-   Text block centered: spacing/128 top, spacing/48 below. Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width.
+   Text block centered: spacing/responsive/5xl top, spacing/responsive/lg below. Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width.
    Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default (the same as Hero – Feature and Hero – Split), up to 1000px, spacing/24 above, fluid.
-   Buttons rvt-link Extra-large, Strong first then Normal, centered side by side, spacing/48 above, spacing/16 apart (also between wrapped rows).
-   Photos in a row, spacing/8 apart, spacing/40 below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
+   Buttons rvt-link Extra-large, Strong first then Normal, centered side by side, spacing/responsive/lg above, spacing/16 apart (also between wrapped rows).
+   Photos in a row, spacing/8 apart, spacing/responsive/md below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
    Card (_rvt-hero-statement-card): 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges. */
 /* Mobile, every hero with a photo (Feature, Split, Statement): the photo fills the full screen width, no white space left or right (2026-12-02). */
 @container (max-width:767px){.rvt-hero-feature .rvt-hero-feature__photo,.rvt-hero-split .rvt-hero-split__photo,.rvt-hero-statement .rvt-hero-statement__photos{margin-inline:calc(var(--hero-bleed-l) * -1) calc(var(--hero-bleed-r) * -1)}}
 .rvt-hero-statement-wrap{container-type:inline-size}
-.rvt-hero-statement{box-sizing:border-box;padding:0 0 var(--rvt-spacing-40);background:var(--rvt-background-default)}
-.rvt-hero-statement__text{display:flex;flex-direction:column;align-items:center;padding:var(--rvt-spacing-128) 0 var(--rvt-spacing-48);text-align:center;overflow-wrap:break-word}
+.rvt-hero-statement{box-sizing:border-box;padding:0 0 var(--rvt-spacing-responsive-md);background:var(--rvt-background-default)}
+.rvt-hero-statement__text{display:flex;flex-direction:column;align-items:center;padding:var(--rvt-spacing-responsive-5xl) 0 var(--rvt-spacing-responsive-lg);text-align:center;overflow-wrap:break-word}
 .rvt-hero-statement__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
   font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-48)}
+.rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
@@ -1637,16 +1637,16 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-statement__card-arrow svg{display:block;width:12px;height:12px;fill:var(--rvt-icon-on-brand-fixed)}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     spacing/40 top and bottom (32px). Text centered from the top; buttons stacked and centered, each hugging its label, spacing/40 above (32px).
-     Photos spacing/32 above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
+     spacing/responsive/md top and bottom (32px). Text centered from the top; buttons stacked and centered, each hugging its label, spacing/responsive/md above (32px).
+     Photos spacing/responsive/xs above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
      Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
-  .rvt-hero-statement{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-spacing-48:36px;--rvt-spacing-128:96px;
-    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-40) 0}
+  .rvt-hero-statement{--rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-spacing-responsive-5xl:96px;
+    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-responsive-md) 0}
   .rvt-hero-statement__text{padding:0}
   .rvt-hero-statement__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
   .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
-  .rvt-hero-statement__actions{flex-direction:column;padding-top:var(--rvt-spacing-40)}
-  .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-32)}
+  .rvt-hero-statement__actions{flex-direction:column;padding-top:var(--rvt-spacing-responsive-md)}
+  .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-responsive-xs)}
   .rvt-hero-statement__photos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .rvt-hero-statement--single .rvt-hero-statement__photos{grid-template-columns:minmax(0,1fr)}
   .rvt-hero-statement--single .rvt-hero-statement__photo img{aspect-ratio:8/5}
@@ -1686,16 +1686,16 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-callout (Callout page example, Developer spec checklist) ----------
    One box: picture (sticker or avatar) plus text column (eyebrow, title, description, up to two links).
    Tone Strong: background/strong, no border; description text/brand. Tone Normal: background/default with a 1px border/default drawn inside (so it doesn't add to the size); description text/default.
-   Desktop: spacing/80 padding all sides. Left: picture beside the text, items top-aligned and centered as a group, text column max 850px with spacing/8 above.
-     Gap spacing/32. Top: picture above the text, gap spacing/24.
+   Desktop: spacing/responsive/3xl padding all sides. Left: picture beside the text, items top-aligned and centered as a group, text column max 850px with spacing/8 above.
+     Gap spacing/responsive/xs. Top: picture above the text, gap spacing/24.
    Sticker and avatar: the same size, 80px on Desktop and 64px on Mobile. Sticker: Crimson, with container (color/brand-light circle, color/brand-main art, white fill); the same in every theme.
    Avatar: rvt-avatar (photo).
    Text block matches the billboard: eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand (26/32, 20/24 on Mobile).
    Description body/sm/regular (16/24), spacing/16 above.
-   Links: rvt-button Link, Normal, Extra-large, side by side spacing/16 apart, spacing/32 above. */
+   Links: rvt-button Link, Normal, Extra-large, side by side spacing/16 apart, spacing/responsive/xs above. */
 .rvt-callout-wrap{container-type:inline-size}
-.rvt-callout{box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;gap:var(--callout-gap);padding:var(--rvt-spacing-80);
-  --callout-gap:var(--rvt-spacing-32);--callout-desc:var(--rvt-text-default);--callout-media:80px;
+.rvt-callout{box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;gap:var(--callout-gap);padding:var(--rvt-spacing-responsive-3xl);
+  --callout-gap:var(--rvt-spacing-responsive-xs);--callout-desc:var(--rvt-text-default);--callout-media:80px;
   background:var(--rvt-background-default);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .rvt-callout--strong{--callout-desc:var(--rvt-text-brand);background:var(--rvt-background-strong);box-shadow:none}
 .rvt-callout--top{flex-direction:column;justify-content:flex-start;--callout-gap:var(--rvt-spacing-24)}
@@ -1713,7 +1713,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__desc{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--callout-desc);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-32)}
+.rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-xs)}
 /* rvt-button, Link, Normal, Extra-large (same as the billboard's single link): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
    Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px border/accent-strong, 2px offset. */
 .rvt-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
@@ -1727,11 +1727,11 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 @container (max-width:799px){
   /* Stacked = the component's Mobile mode, whatever the screen size (like the billboard): the tokens with a Mobile value take it here,
      the same values generated/rivet-tokens.css gives them below 768px. Everything stacks, whatever the orientation.
-     Padding spacing/32 (24px) top and sides, spacing/40 (32px) bottom. Gap spacing/20.
+     Padding spacing/responsive/xs (24px) top and sides, spacing/responsive/md (32px) bottom. Gap spacing/20.
      Sticker and avatar 64px. Title 20/24. Description unchanged (16/24, spacing/20 above). Links stacked, each hugging its label, spacing/16 apart. */
-  .rvt-callout{--rvt-spacing-32:24px;--rvt-spacing-40:32px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px;
+  .rvt-callout{--rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-md:32px;--rvt-type-size-26:20px;--rvt-type-line-height-24-32:24px;
     flex-direction:column;align-items:stretch;justify-content:flex-start;--callout-gap:var(--rvt-spacing-20);
-    padding:var(--rvt-spacing-32) var(--rvt-spacing-32) var(--rvt-spacing-40);--callout-media:64px}
+    padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-md);--callout-media:64px}
   .rvt-callout--top{--callout-gap:var(--rvt-spacing-20)}
   .rvt-callout__media{align-self:flex-start}
   .rvt-callout__body,.rvt-callout--top .rvt-callout__body{flex:none;width:100%;padding-top:0}
@@ -1747,7 +1747,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-card (Card page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border). Each type shows both sizes, Default then Compact, labelled underneath: side by side for Vertical, stacked for Horizontal.
-   Default: spacing/32 padding; Image 3:2 spacing/32 below (Horizontal 240 x 160, spacing/32 to text); Sticker 80px spacing/24 below / to text;
+   Default: spacing/responsive/xs padding; Image 3:2 spacing/responsive/xs below (Horizontal 240 x 160, spacing/responsive/xs to text); Sticker 80px spacing/24 below / to text;
      title action/xl/strong with the 16px arrow; description and list body/sm/regular, spacing/16 above; footer spacing/24 above.
    Compact: spacing/16 padding; Image spacing/24 below; Sticker 48px spacing/8 below / to text; title action/lg/strong with the 12px arrow;
      description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
@@ -1755,14 +1755,14 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    arrow icon/accent, instantly (no transition); the border stays.
    Focus: 2px border/accent-strong ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 64px spacing/16 below
    (Compact unchanged), and Horizontal cards stack like Vertical ones. Sticker colors are the Rivet sticker colors, the same in every theme. */
-.rvt-card-set{display:flex;align-items:flex-start;gap:var(--rvt-spacing-24) var(--rvt-spacing-32);margin:0;padding:0;list-style:none}
+.rvt-card-set{display:flex;align-items:flex-start;gap:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);margin:0;padding:0;list-style:none}
 .rvt-card-set--vertical{flex-wrap:wrap}
 .rvt-card-set--horizontal{flex-direction:column;align-items:stretch;gap:var(--rvt-spacing-24)}
 .rvt-card-set__item{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
 .rvt-card-set--vertical .rvt-card-set__item{flex:1 1 300px;max-width:440px} /* Figma Breakpoint=Desktop, Orientation=Vertical frame width */
 .rvt-card-set__label{contain:inline-size;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
-.rvt-card{--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-32);--card-sticker:80px;--card-sticker-gap:var(--rvt-spacing-24);
+.rvt-card{--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-responsive-xs);--card-sticker:80px;--card-sticker-gap:var(--rvt-spacing-24);
   --card-text-gap:var(--rvt-spacing-16);--card-foot-gap:var(--rvt-spacing-24);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--card-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
@@ -1816,7 +1816,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 @media (min-width:768px){
   .rvt-card--horizontal{flex-direction:row;align-items:flex-start;gap:var(--card-media-gap)}
   .rvt-card--horizontal .rvt-card__media{margin:0}
-  .rvt-card--horizontal.rvt-card--image{--card-media-gap:var(--rvt-spacing-32)}
+  .rvt-card--horizontal.rvt-card--image{--card-media-gap:var(--rvt-spacing-responsive-xs)}
   .rvt-card--horizontal.rvt-card--sticker{gap:var(--card-sticker-gap)}
   .rvt-card--horizontal .rvt-card__image{width:240px;height:160px;aspect-ratio:auto}
   .rvt-card--horizontal .rvt-card__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
@@ -1829,16 +1829,16 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 /* ---------- rvt-card-event (Card-event page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Date, Plain). Style radio: Outlined (1px border/default, drawn inside)
-   or Raised (shadow/sm, no border). background/raised fill, no radius, spacing/32 padding.
-   Image: 3:2, spacing/32 below (Horizontal 180 x 180, spacing/32 to the text). Date: rvt-calendar-tile at 150% centered on a 3:2 block in the tile's own background,
-   spacing/32 below (Horizontal: the 128px tile alone, spacing/24 to the text). Plain: no media.
+   or Raised (shadow/sm, no border). background/raised fill, no radius, spacing/responsive/xs padding.
+   Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Date: rvt-calendar-tile at 150% centered on a 3:2 block in the tile's own background,
+   spacing/responsive/xs below (Horizontal: the 128px tile alone, spacing/24 to the text). Plain: no media.
    Strong badge spacing/12 below; top metadata tag/sm/regular text/brand spacing/4 below; title action/xl/strong text/strong, cut off after three lines
    (Horizontal: up to 800px wide), with the 16px arrow spacing/16 to its right. Details: 24px above (spacing/12 + spacing/12), rows spacing/12 apart,
    16px icon/default glyph centered on the first text line, spacing/8 to body/sm/regular text/default. Footer: spacing/24 above, "Tags:" label, subtle badges.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border or shadow stays.
    Focus: 2px border/accent-strong ring right outside the card. Mobile (under 768px): spacing/24 padding and media gap, and Horizontal cards stack like Vertical ones. */
-.rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-32);
+.rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-responsive-xs);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--ce-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
 .rvt-card-event--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow 150ms ease}
@@ -1878,7 +1878,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-event__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
 /* Horizontal (Desktop): media beside the text; the text column starts spacing/4 down and the title is up to 800px wide. */
 @media (min-width:768px){
-  .rvt-card-event--horizontal{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-32)}
+  .rvt-card-event--horizontal{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs)}
   .rvt-card-event--horizontal.rvt-card-event--date{gap:var(--rvt-spacing-24)}
   .rvt-card-event--horizontal .rvt-card-event__media{margin:0}
   .rvt-card-event--horizontal .rvt-card-event__image{width:180px;height:180px;aspect-ratio:auto}
@@ -1892,15 +1892,15 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 /* ---------- rvt-card-news (Card-news page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). Style radio: Outlined (1px border/default, drawn inside)
-   or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/32 padding.
-   Image: 3:2, spacing/32 below (Horizontal 180 x 180, spacing/32 to the text). Sticker: 80px contained sticker, spacing/24 below (Horizontal: spacing/24 to the text).
+   or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
+   Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Sticker: 80px contained sticker, spacing/24 below (Horizontal: spacing/24 to the text).
    Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
    20/24 on Mobile) text/strong (Horizontal: up to 750px wide), with the 16px arrow icon/strong spacing/16 to its right, centered on the first title line.
    Bottom group: spacing/24 above, spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding and image gap, 64px sticker spacing/16 below, and Horizontal cards stack like Vertical ones. */
-.rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-32);--cn-sticker:80px;--cn-sticker-gap:var(--rvt-spacing-24);
+.rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-responsive-xs);--cn-sticker:80px;--cn-sticker-gap:var(--rvt-spacing-24);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cn-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 1px var(--rvt-border-default);border-radius:0}
 .rvt-card-news--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow 150ms ease}
@@ -1951,8 +1951,8 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 /* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
-   or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/32 padding.
-   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, spacing/24 below; Horizontal 128px beside the text, spacing/32 (Image) or spacing/24 (No Image).
+   or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
+   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, spacing/24 below; Horizontal 128px beside the text, spacing/responsive/xs (Image) or spacing/24 (No Image).
    Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
    (Horizontal: up to 800px wide) with the 16px arrow icon/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
    Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
@@ -2003,7 +2003,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-profile__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
 /* Horizontal (Desktop): 128px avatar beside the text; the text column starts spacing/4 down and the name is up to 800px wide. */
 @media (min-width:768px){
-  .rvt-card-profile--horizontal{--cp-avatar:128px;flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-32)}
+  .rvt-card-profile--horizontal{--cp-avatar:128px;flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs)}
   .rvt-card-profile--horizontal.rvt-card-profile--no-image{gap:var(--rvt-spacing-24)}
   .rvt-card-profile--horizontal .rvt-card-profile__media{margin:0}
   .rvt-card-profile--horizontal .rvt-card-profile__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
@@ -2018,17 +2018,17 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    Picture runs edge to edge, outside the text padding. Image: 3:2 (Horizontal: 650 x 467 beside the text, the text centered next to it).
    Sticker: bare 148px sticker in color/brand/main centered on a 3:2 component/card/sticker-background block (Horizontal: 466 x 311 block, 154px sticker,
    as tall as the card). The block and sticker are the same in every theme. Plain: no picture.
-   Text padding: spacing/32 all sides (32px) on every type above phones (Vertical and Horizontal).
+   Text padding: spacing/responsive/xs all sides (32px) on every type above phones (Vertical and Horizontal).
    Strong badge spacing/16 below; eyebrow tag/sm/caps text/brand, 2px in, spacing/8 below; title display/2xs/strong text/brand (23/28, 20/24 on Mobile);
    description body/sm/regular text/default spacing/16 above (Horizontal: up to 750px wide).
    Arrow box clearance (above phones): the last text block stops spacing/8 short of the arrow box (16px in from the right padding edge), so text never touches it.
-   Arrow box: spacing/40 (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px border/default on its top and left (drawn inside), 16px arrow in icon/brand. Decorative.
+   Arrow box: spacing/responsive/md (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px border/default on its top and left (drawn inside), 16px arrow in icon/brand. Decorative.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    and the arrow box fills (background/tint on Light, background/default on Dark and Crimson), instantly (no transition); the arrow color and the borders stay as they are.
    The arrow box fills with the same hover. Focus: 2px border/accent-strong ring right outside the card.
-   Mobile (under 768px): padding spacing/32 top and sides (24px) and spacing/64 bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/40),
+   Mobile (under 768px): padding spacing/responsive/xs top and sides (24px) and spacing/responsive/2xl bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/responsive/md),
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
-.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
+.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-background-raised);border-radius:0}
 .rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
@@ -2083,11 +2083,11 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 
 }
 @media (max-width:767px){
-  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-40);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-8)} /* eyebrow to title matches billboard: spacing/8 on Desktop and Mobile */
+  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-8)} /* eyebrow to title matches billboard: spacing/8 on Desktop and Mobile */
 }
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
-   Surface: background/raised, shadow/md, no border, no radius; spacing/32 padding (the token is 24px on phones).
+   Surface: background/raised, shadow/md, no border, no radius; spacing/responsive/xs padding (the token is 24px on phones).
    Picture: 80px (64px under 768px). Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
    in every theme. Avatar = rvt-avatar Image. Vertical: picture spacing/24 above the text (spacing/16 on phones). Horizontal: picture spacing/24 beside the text.
    Text: tag tag/sm/regular text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
@@ -2195,7 +2195,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    Box 20px, no radius, nudged 1.5px down so it centers on the 24px label line (optical). Unchecked: 1px border/strong inside, no fill.
    Checked: background/brand, 1px border/accent, 16px rvt-check in icon/on-brand-alt. Disabled: the box at 40% opacity; unchecked shows the 16px rvt-minus in icon/strong.
    Focus: 2px border/accent-strong ring right outside the box (24px), no offset. No hover state. No separate Mobile values. */
-/* Each status group sits 32px from the next on every screen (spacing/24 + spacing/8; spacing/32 drops to 24px on phones), so every type has room to breathe. */
+/* Each status group sits 32px from the next on every screen (spacing/24 + spacing/8; spacing/responsive/xs drops to 24px on phones), so every type has room to breathe. */
 .rvt-checkbox-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
 .rvt-checkbox{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
 .rvt-checkbox__legend{margin:0;color:var(--rvt-text-strong);
@@ -2231,10 +2231,10 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 /* ---------- rvt-dialog (example on the Dialog page) ----------
    Built from Figma "rvt-dialog" (Breakpoint=Desktop, 640px wide; Mobile under 768px). Type: Default (the dialog by itself) or Modal (over the dimmed page).
-   Box: background/raised, shadow/md, no radius. Title bar (Default, Form): spacing/24 top and bottom, spacing/40 sides, background/brand-subtle,
-   1px border/brand bottom rule drawn inside. Title area (confirmations): spacing/40 all sides, spacing/16 gap, 80px status sticker (64px on mobile),
+   Box: background/raised, shadow/md, no radius. Title bar (Default, Form): spacing/24 top and bottom, spacing/responsive/md sides, background/brand-subtle,
+   1px border/brand bottom rule drawn inside. Title area (confirmations): spacing/responsive/md all sides, spacing/16 gap, 80px status sticker (64px on mobile),
    status subtle fill + status border. Title: heading/md/strong. Close: 16px rvt-close, spacing/16 from the top right corner.
-   Content: spacing/40 padding, spacing/32 gap. Body: body/base/regular, text/default. Buttons: rvt-button Form Large, secondary then primary,
+   Content: spacing/responsive/md padding, spacing/responsive/xs gap. Body: body/base/regular, text/default. Buttons: rvt-button Form Large, secondary then primary,
    spacing/16 apart, spacing/8 above (centered; left-aligned in Form). Mobile: stacked full width in the same order, spacing/8 apart.
    Modal: a native dialog element opened with showModal(), so focus stays inside, the page behind is inert and focus returns to the button that opened it.
    Overlay: color/base/ultra-dark at 85%, the same in every theme. Sticker colors are the Rivet sticker colors, the same in every theme. */
@@ -2249,9 +2249,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   --dlg-sticker:var(--rvt-color-status-warning-container);--dlg-sticker-art:var(--rvt-color-base-main)}
 .rvt-dialog--danger{--dlg-fill:var(--rvt-background-danger-subtle);--dlg-rule:var(--rvt-border-danger);--dlg-title:var(--rvt-text-danger);
   --dlg-sticker:var(--rvt-color-status-danger-container);--dlg-sticker-art:var(--rvt-color-status-danger-main)}
-.rvt-dialog__header{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-24) var(--rvt-spacing-40);
+.rvt-dialog__header{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-24) var(--rvt-spacing-responsive-md);
   background:var(--dlg-fill);box-shadow:inset 0 -1px 0 var(--dlg-rule)}
-.rvt-dialog--confirm .rvt-dialog__header{flex-direction:column;justify-content:center;padding:var(--rvt-spacing-40);text-align:center}
+.rvt-dialog--confirm .rvt-dialog__header{flex-direction:column;justify-content:center;padding:var(--rvt-spacing-responsive-md);text-align:center}
 .rvt-dialog__sticker{flex:none;display:block;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--dlg-sticker);color:var(--dlg-sticker-art)}
 .rvt-dialog__sticker svg{display:block;width:100%;height:100%}
 .rvt-dialog__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
@@ -2265,12 +2265,12 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-dialog__close svg{display:block;width:100%;height:100%;fill:currentColor}
 .rvt-dialog__close:hover{color:var(--rvt-component-button-form-text-hover)}
 .rvt-dialog__close:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
-.rvt-dialog__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-32);padding:var(--rvt-spacing-40)}
+.rvt-dialog__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-xs);padding:var(--rvt-spacing-responsive-md)}
 .rvt-dialog__body{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-dialog__actions{display:flex;justify-content:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-8)}
 .rvt-dialog--form .rvt-dialog__actions{justify-content:flex-start}
-/* Form fields: rvt-select-input Large, rvt-textarea and rvt-checkbox, spacing/32 apart (the content gap). Every field label is heading/sm/strong (16 / 20px), the same as the checkbox group label. */
+/* Form fields: rvt-select-input Large, rvt-textarea and rvt-checkbox, spacing/responsive/xs apart (the content gap). Every field label is heading/sm/strong (16 / 20px), the same as the checkbox group label. */
 .rvt-dialog__field{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
 .rvt-dialog__label{margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
@@ -2284,9 +2284,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   border:1px solid var(--rvt-component-input-border);border-radius:0;background:transparent;color:var(--rvt-component-input-text);resize:vertical;
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-dialog__textarea:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
-/* Type=Modal: centered over the overlay, spacing/48 from the screen edges (spacing/24 on mobile); long dialogs scroll inside. */
-dialog.rvt-dialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 2 * var(--rvt-spacing-48)));max-width:none;height:fit-content;
-  max-height:calc(100dvh - 2 * var(--rvt-spacing-48));overflow:auto;overscroll-behavior:contain}
+/* Type=Modal: centered over the overlay, spacing/responsive/lg from the screen edges (spacing/24 on mobile); long dialogs scroll inside. */
+dialog.rvt-dialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 2 * var(--rvt-spacing-responsive-lg)));max-width:none;height:fit-content;
+  max-height:calc(100dvh - 2 * var(--rvt-spacing-responsive-lg));overflow:auto;overscroll-behavior:contain}
 dialog.rvt-dialog:not([open]){display:none}
 dialog.rvt-dialog:focus{outline:none}
 dialog.rvt-dialog::backdrop{background:color-mix(in srgb,var(--rvt-color-base-ultra-dark) 85%,transparent)}
@@ -2364,21 +2364,21 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 /* ---------- rvt-empty-state (Empty state page example, Developer spec checklist) ----------
    Types: Empty (bell sticker) and With files (check sticker, removable file chips). Both Desktop frames are 1024px wide.
    background/strong fill; 2px dashed border/default drawn inside (outline with a -2px offset), so it never adds size (Desktop 364px / 412px tall). No radius.
-   Desktop: spacing/64 padding; sticker 80px, spacing/16 below; content spacing/40 between the text and the buttons.
+   Desktop: spacing/responsive/2xl padding; sticker 80px, spacing/16 below; content spacing/responsive/md between the text and the buttons.
    Title heading/md/strong (20 / 24px) text/strong; body body/base/regular text/default, spacing/16 below the title (Desktop and Mobile); text column up to 750px, centered.
    File chips: the rvt-button itself (Form, Small, Normal, leading 12px rvt-close), so they share its size, hover, pressed and focus states;
    spacing/12 above the row on Desktop (spacing/8 on Mobile), so the row sits 28px (24px) under the body; spacing/12 apart. Each is named "Remove <file>".
    Buttons: rvt-button Form, Large (40px), Strong first then Normal, spacing/16 apart, so the reading and keyboard order match what people see on every screen.
    Sticker: Crimson, with container, the same in every theme.
-   Mobile (under 768px): spacing/48 top and bottom (36px), spacing/24 sides; content spacing/32 (24px); body 16 / 24px;
+   Mobile (under 768px): spacing/responsive/lg top and bottom (36px), spacing/24 sides; content spacing/responsive/xs (24px); body 16 / 24px;
    buttons stack in the same order (Strong on top), each hugging its label, spacing/8 apart. */
 .rvt-empty-state{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-16);
-  padding:var(--rvt-spacing-64);background:var(--rvt-background-strong);outline:2px dashed var(--rvt-border-default);outline-offset:-2px;text-align:center}
+  padding:var(--rvt-spacing-responsive-2xl);background:var(--rvt-background-strong);outline:2px dashed var(--rvt-border-default);outline-offset:-2px;text-align:center}
 .rvt-empty-state__sticker{flex:none;display:block;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
 .rvt-empty-state__sticker svg{display:block;width:100%;height:100%}
 .rvt-empty-state__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-empty-state__sticker .art{fill:currentColor}
-.rvt-empty-state__content{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-40);width:100%}
+.rvt-empty-state__content{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-responsive-md);width:100%}
 .rvt-empty-state__text{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-16);width:100%;max-width:750px}
 .rvt-empty-state__title{margin:0;color:var(--rvt-text-strong);overflow-wrap:break-word;
   font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
@@ -2389,8 +2389,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-empty-state__files li{display:flex;margin:0}
 .rvt-empty-state__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);width:100%}
 @media (max-width:767px){
-  .rvt-empty-state{padding:var(--rvt-spacing-48) var(--rvt-spacing-24)}
-  .rvt-empty-state__content{gap:var(--rvt-spacing-32)}
+  .rvt-empty-state{padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-24)}
+  .rvt-empty-state__content{gap:var(--rvt-spacing-responsive-xs)}
   .rvt-empty-state__files{padding-top:var(--rvt-spacing-8)}
   .rvt-empty-state__actions{flex-direction:column;gap:var(--rvt-spacing-8)}
 }
@@ -2421,7 +2421,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-loading-indicator{--loader-dur:2.4s}
   .rvt-loading-indicator .rvt-loading-indicator__dot{transform:scale(.8);animation-name:rvt-loading-indicator-fade}
 }
-.rvt-loading-indicator-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-64);margin:0;padding:0;list-style:none}
+.rvt-loading-indicator-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-responsive-2xl);margin:0;padding:0;list-style:none}
 .rvt-loading-indicator-item{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);margin:0}
 .rvt-loading-indicator-item__label{display:block;contain:inline-size;align-self:stretch;margin:0;text-align:center;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
@@ -2435,13 +2435,13 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    drawn inside the footer's own space (1px lines stretched 100vw to the right and clipped at the page edge), so they never add height.
    No side padding of its own. On a full width page (no side menu) the footer follows the header: content spacing/24 from the left and right edges on Desktop, flush left
    with the header lockup, no max width (set where the footer is placed, see .lp-band--footer). Beside the side menu it sits in the main content column (1180px), flush left with the main content. The page's
-   layout gutter (spacing/80 from 768px up, spacing/16 below; spacing/64 left and spacing/40 right beside the side menu) is already there in the dochub content column.
-   Desktop (footer 880px wide and up; see the breakpoint note below: window 540 and 810): resource links spacing/32 top and bottom, contact column 348px then three link groups
-   sharing the rest, spacing/64 apart (the contact column gives up width first when space is tight); contact spacing/16 name to details,
+   layout gutter (spacing/responsive/3xl from 768px up, spacing/16 below; spacing/responsive/2xl left and spacing/responsive/md right beside the side menu) is already there in the dochub content column.
+   Desktop (footer 880px wide and up; see the breakpoint note below: window 540 and 810): resource links spacing/responsive/xs top and bottom, contact column 348px then three link groups
+   sharing the rest, spacing/responsive/2xl apart (the contact column gives up width first when space is tight); contact spacing/16 name to details,
    spacing/8 between lines; groups spacing/20 title to links, spacing/8 between links. Social row spacing/16 top and bottom, icons spacing/8 apart.
    Bottom bar: no top padding, spacing/16 bottom; trident 22 x 28 icon/brand, then the legal links, spacing/24 apart; legal links spacing/16 apart.
-   Mobile (window narrower than 540px): contact full width, link groups two across, spacing/24 between the resource links and the bottom bar. Resource links spacing/40
-   top, groups spacing/40 apart; contact spacing/8 plus spacing/8 top on the details; groups spacing/16 title to links, spacing/12 between links.
+   Mobile (window narrower than 540px): contact full width, link groups two across, spacing/24 between the resource links and the bottom bar. Resource links spacing/responsive/md
+   top, groups spacing/responsive/md apart; contact spacing/8 plus spacing/8 top on the details; groups spacing/16 title to links, spacing/12 between links.
    Bottom bar centered: spacing/16 top and bottom; social row spacing/8 top and bottom, icons spacing/12 apart; legal links stacked spacing/8 apart,
    spacing/8 below the social row; trident spacing/20 below.
    Group title heading/sm/strong (16 / 20px) text/strong; "Indiana University" is a link to the home page with the same hover as the other links. Links and contact text action/sm/regular (14 / 20px) text/link-subtle.
@@ -2456,7 +2456,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer *{box-sizing:border-box}
 .rvt-footer :where(ul){margin:0;padding:0;list-style:none}
 .rvt-footer :where(li,p,address){display:flex;margin:0;font-style:normal}
-.rvt-footer__resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40) var(--rvt-spacing-24);align-items:start;padding:var(--rvt-spacing-40) var(--rvt-footer-inline) 0}
+.rvt-footer__resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-responsive-md) var(--rvt-spacing-24);align-items:start;padding:var(--rvt-spacing-responsive-md) var(--rvt-footer-inline) 0}
 .rvt-footer__contact{grid-column:1 / -1} /* Narrow: the contact block runs full width, link groups two across (a third wraps below, flush left), like the Rivet build */
 .rvt-footer__contact{display:flex;flex-direction:column;gap:var(--rvt-spacing-8)}
 .rvt-footer__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-8)}
@@ -2487,16 +2487,16 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 /* Breakpoints match the Rivet build's footer (2026-12-02), on the window width, so the footer only ever gets roomier as the window widens:
    - Narrow (window under 540px): contact full width, link groups two across, bottom bar centered (the Mobile spacing above).
    - Medium (540px and up): contact full width on top, the three link groups in a row below; Desktop spacing and bottom bar.
-   - Wide (810px and up): contact and the three groups in one row, spacing/24 apart; spacing/64 apart once the footer itself is 880px wide. */
+   - Wide (810px and up): contact and the three groups in one row, spacing/24 apart; spacing/responsive/2xl apart once the footer itself is 880px wide. */
 @media (min-width:540px){
-  .rvt-footer__resources{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-32) var(--rvt-spacing-24);padding:var(--rvt-spacing-32) var(--rvt-footer-inline);position:relative}
+  .rvt-footer__resources{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-24);padding:var(--rvt-spacing-responsive-xs) var(--rvt-footer-inline);position:relative}
   .rvt-footer__resources{padding-bottom:var(--rvt-spacing-16)} /* no divider above the social row (2026-11-30): spacing/16 + the social row's spacing/16 = 32px */
   .rvt-footer__contact{gap:var(--rvt-spacing-16)}
   .rvt-footer__details{padding-top:0}
   .rvt-footer__group{gap:var(--rvt-spacing-20)}
   .rvt-footer__list{gap:var(--rvt-spacing-8)}
   .rvt-footer__bottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 var(--rvt-spacing-24);
-    margin-top:0;padding:0 var(--rvt-footer-inline) var(--rvt-spacing-32)}
+    margin-top:0;padding:0 var(--rvt-footer-inline) var(--rvt-spacing-responsive-xs)}
   .rvt-footer__bottom::before{content:none}
   .rvt-footer__links{display:contents}
   .rvt-footer__social{grid-column:1 / -1;grid-row:1;justify-content:flex-start;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-16) 0}
@@ -2509,7 +2509,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-footer__group{flex:1 1 0;min-width:min-content}
 }
 @container rvt-footer (min-width:880px){
-  .rvt-footer__resources{gap:var(--rvt-spacing-64)}
+  .rvt-footer__resources{gap:var(--rvt-spacing-responsive-2xl)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-footer__home,.rvt-footer__link,.rvt-footer__social-link,.rvt-footer__social-link svg{transition:none}}
 
@@ -2542,8 +2542,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .layout-example .layout-frame{align-self:stretch}
 
 /* The page inside the frame (index.html?frame=...). Sections sit in .wrap, so they get the same container and gutters as the guide:
-   with side navigation spacing/64 left and spacing/24 right, capped at 1160px, flush left; without it spacing/24 each side in a 1440px
-   container (1392px of content), centered; spacing/16 on Mobile. spacing/64 below each section (spacing/48 on Mobile).
+   with side navigation spacing/responsive/2xl left and spacing/24 right, capped at 1160px, flush left; without it spacing/24 each side in a 1440px
+   container (1392px of content), centered; spacing/16 on Mobile. spacing/responsive/2xl below each section (spacing/responsive/lg on Mobile).
    Text, card, table and list sections are capped at 920px; images and stats use the full content width; the quote runs edge to edge. */
 body.is-frame .site-header{position:sticky;top:0}
 /* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
@@ -2633,8 +2633,8 @@ body.drawer-open{overflow:hidden}
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
    Landscape: a 2:1 main image across both columns, two square images under it (above it for Position End). */
 .rvt-image-hub{margin:0}
-/* Intro: editorial xl strong (54 / 56px, 36 / 36px on Mobile) text/brand, spacing/48 below (36px on Mobile). Its links: link serif xl strong, the same size, line height and weight as the text around them, text/accent, underlined. */
-.rvt-image-hub__intro{margin:0 0 var(--rvt-spacing-48);max-width:1160px;font:var(--rvt-font-editorial-xl-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
+/* Intro: editorial xl strong (54 / 56px, 36 / 36px on Mobile) text/brand, spacing/responsive/lg below (36px on Mobile). Its links: link serif xl strong, the same size, line height and weight as the text around them, text/accent, underlined. */
+.rvt-image-hub__intro{margin:0 0 var(--rvt-spacing-responsive-lg);max-width:1160px;font:var(--rvt-font-editorial-xl-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
 .rvt-image-hub__intro a{font:var(--rvt-font-link-serif-xl-strong);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent);text-decoration:underline}
 /* Hover: text/brand-strong (a shade darker) and the underline thickens from 1px to 3px over 150ms. This is the one place that overrides the site-wide 1px underline rule. */
 .rvt-image-hub__intro a{transition:color .15s ease-out,text-decoration-thickness .15s ease-out}
@@ -2659,16 +2659,16 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 
 /* rvt-text-block (internal use): rows stack with no gap. Every row carries its own space ABOVE and nothing has space below, so rows can be
    added, removed or reordered and the rhythm holds. No "first row" or "what comes next" exceptions.
-   Section heading (H1 row) heading 3xl strong, spacing/96 above, with an optional tag above the title (spacing/8 apart); H2 heading 2xl strong, spacing/48 above; H3 heading lg strong, spacing/40 above;
+   Section heading (H1 row) heading 3xl strong, spacing/responsive/4xl above, with an optional tag above the title (spacing/8 apart); H2 heading 2xl strong, spacing/responsive/lg above; H3 heading lg strong, spacing/responsive/md above;
    paragraph body base regular, spacing/16 above (spacing/24 right under a section heading); list spacing/16 above; CTA group spacing/24 above;
-   any component row (list hub, table, image hub, quote, note, accordion, stats) spacing/32 above. The tokens scale on Mobile by themselves. */
+   any component row (list hub, table, image hub, quote, note, accordion, stats) spacing/responsive/xs above. The tokens scale on Mobile by themselves. */
 .rvt-text-block>*{margin:0}
 .rvt-text-block__h1,.rvt-text-block__h2,.rvt-text-block__h3{color:var(--rvt-text-strong)}
-.rvt-text-block__h1{margin-top:var(--rvt-spacing-96);font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-.rvt-text-block__h2{margin-top:var(--rvt-spacing-48);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-.rvt-text-block__h3{margin-top:var(--rvt-spacing-40);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-/* Optional tag: part of the section heading, not a row of its own. The heading group carries the spacing/96; the tag sits above the title, spacing/8 apart. */
-.rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-spacing-96)}
+.rvt-text-block__h1{margin-top:var(--rvt-spacing-responsive-4xl);font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block__h2{margin-top:var(--rvt-spacing-responsive-lg);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block__h3{margin-top:var(--rvt-spacing-responsive-md);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+/* Optional tag: part of the section heading, not a row of its own. The heading group carries the spacing/responsive/4xl; the tag sits above the title, spacing/8 apart. */
+.rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-spacing-responsive-4xl)}
 .rvt-text-block__heading>*{margin:0}
 .rvt-text-block__tag{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-strong)}
 .rvt-text-block>p{max-width:var(--rvt-layout-reading-width);margin-top:var(--rvt-spacing-16);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
@@ -2676,7 +2676,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 /* Section heading to its first paragraph: spacing/24 (2026-12-06). Only the paragraph right under a section heading; H3s keep spacing/16. */
 .rvt-text-block__h1+p,.rvt-text-block__heading+p{margin-top:var(--rvt-spacing-24)}
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
-.rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-32)}
+.rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-responsive-xs)}
 /* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.
    Cards in a row share the tallest card's height. Use up to 12 cards in one grid; more than that belongs in a card grid layout. */
 .rvt-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
@@ -2685,18 +2685,18 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 @media (min-width:1024px){.rvt-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
 /* rvt-list (Figma rvt-list). Every list is a column with spacing/8 between items. Size sets the type and the marker:
-   Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/64.
-   Medium (--md): body/sm (16 / 24px), 6px bullet, spacing/8 to the text, nested at spacing/40. Small (--sm): body/xs (14 / 20px), 5px bullet, spacing/8 to the text, nested at spacing/40.
+   Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/responsive/2xl.
+   Medium (--md): body/sm (16 / 24px), 6px bullet, spacing/8 to the text, nested at spacing/responsive/md. Small (--sm): body/xs (14 / 20px), 5px bullet, spacing/8 to the text, nested at spacing/responsive/md.
    Top-level items start at spacing/24. Bullets are squares: filled for top-level items, a 1px outline for nested ones, centered on the first line. Default bullets use icon/brand and numbers text/brand.
    Alert (--alert, Medium only): items start at 0, nested items at spacing/24, bullets icon/default and numbers text/default (they match the alert text).
    Nested lists sit inside their parent <li>, spacing/8 below it. Numbers right-align in a 12px column (wider numbers run into the start space), so every item's text lines up. */
-.rvt-list{--list-indent:var(--rvt-spacing-24);--list-nest:var(--rvt-spacing-64);--list-gap:var(--rvt-spacing-12);--list-bullet:6px;--list-lh:var(--rvt-type-line-height-28);
+.rvt-list{--list-indent:var(--rvt-spacing-24);--list-nest:var(--rvt-spacing-responsive-2xl);--list-gap:var(--rvt-spacing-12);--list-bullet:6px;--list-lh:var(--rvt-type-line-height-28);
   --list-font:var(--rvt-font-body-base-regular);--list-strong:var(--rvt-font-body-base-strong);--list-term-gap:var(--rvt-spacing-8);
   --list-marker:var(--rvt-icon-brand);--list-number:var(--rvt-text-brand);
   display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none;counter-reset:rvt-list}
-.rvt-list--md{--list-nest:var(--rvt-spacing-40);--list-gap:var(--rvt-spacing-8);--list-lh:var(--rvt-type-line-height-24);
+.rvt-list--md{--list-nest:var(--rvt-spacing-responsive-md);--list-gap:var(--rvt-spacing-8);--list-lh:var(--rvt-type-line-height-24);
   --list-font:var(--rvt-font-body-sm-regular);--list-strong:var(--rvt-font-body-sm-strong);--list-term-gap:var(--rvt-spacing-4)}
-.rvt-list--sm{--list-nest:var(--rvt-spacing-40);--list-gap:var(--rvt-spacing-8);--list-bullet:5px;--list-lh:var(--rvt-type-line-height-20);
+.rvt-list--sm{--list-nest:var(--rvt-spacing-responsive-md);--list-gap:var(--rvt-spacing-8);--list-bullet:5px;--list-lh:var(--rvt-type-line-height-20);
   --list-font:var(--rvt-font-body-xs-regular);--list-strong:var(--rvt-font-body-xs-strong);--list-term-gap:var(--rvt-spacing-4)}
 .rvt-list--alert{--list-indent:0px;--list-nest:var(--rvt-spacing-24);--list-marker:var(--rvt-icon-default);--list-number:var(--rvt-text-default)}
 .rvt-list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--list-gap);align-items:start;margin:0;padding-left:var(--list-indent);
@@ -2735,8 +2735,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
 /* rvt-list-hub (List hub page). Every layout shares one item build; the spacing that changes with Size, Type and Breakpoint lives in --lh-* variables.
-   Layout: Single list hub (eyebrow + items); Image with links and Text with links (--split: two equal columns, spacing/64 apart, the list column spacing/4 lower,
-   stacked with spacing/32 when the hub is under 768px wide); TOC (--toc: a box with a 1px border/default edge drawn inside, the eyebrow in its own row above a 1px rule).
+   Layout: Single list hub (eyebrow + items); Image with links and Text with links (--split: two equal columns, spacing/responsive/2xl apart, the list column spacing/4 lower,
+   stacked with spacing/responsive/xs when the hub is under 768px wide); TOC (--toc: a box with a 1px border/default edge drawn inside, the eyebrow in its own row above a 1px rule).
    Eyebrow tag/sm/caps text/brand, spacing/12 below (Compact and Mobile spacing/8). One 1px border/default line above every item; the last item has no line
    and no padding below it (not in TOC, whose items have no lines).
    Item, Default: spacing/20 top and bottom, spacing/16 sides (Mobile spacing/16, no sides). Optional tag tag/sm/regular text/brand, spacing/4 below.
@@ -2756,7 +2756,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-20);--lh-gap:var(--rvt-spacing-4);
   --lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
 .rvt-list-hub--checklist{--lh-indent:calc(32px + var(--rvt-spacing-12));--lh-gap:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-8)}
-.rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-32);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-responsive-xs);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
 .rvt-list-hub__eyebrow{margin:0 0 var(--lh-eyebrow-gap,var(--rvt-spacing-12));font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
 .rvt-list-hub__items{list-style:none;margin:0;padding:0}
 .rvt-list-hub__item{margin:0;padding:var(--lh-pad-y,var(--rvt-spacing-20)) var(--lh-pad-x,0px);border-top:1px solid var(--rvt-border-default)}
@@ -2797,17 +2797,17 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__marker svg{width:12px;height:12px}
 .rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__title{padding-top:0;font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 /* Image with links and Text with links. */
-.rvt-list-hub--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--rvt-spacing-48);align-items:start}
+.rvt-list-hub--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--rvt-spacing-responsive-lg);align-items:start}
 .rvt-list-hub__list{min-width:0}
 .rvt-list-hub--split .rvt-list-hub__list{padding-top:var(--rvt-spacing-4)}
 .rvt-list-hub__media{margin:0;min-width:0}
 .rvt-list-hub__media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
-/* Text with links introduction: same text styles and spacing as rvt-section-intro (meta spacing/8 below, title display/md/strong, body body/sm/regular spacing/12 above, spacing/32 to the button). */
-.rvt-list-hub__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-32);min-width:0;overflow-wrap:break-word}
+/* Text with links introduction: same text styles and spacing as rvt-section-intro (meta spacing/8 below, title display/md/strong, body body/sm/regular spacing/12 above, spacing/responsive/xs to the button). */
+.rvt-list-hub__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs);min-width:0;overflow-wrap:break-word}
 .rvt-list-hub__intro-text{align-self:stretch}
 /* .rvt-list-hub__kicker / __headline / __lede share the rvt-section-intro rules (shared intro block: meta, title, body). */
 @container (max-width:767px){
-  .rvt-list-hub--split{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-32)}
+  .rvt-list-hub--split{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-responsive-xs)}
 }
 /* TOC: both sizes use the Compact item, title only, on Desktop and Mobile (Compact only tightens the space under the eyebrow). Items have no lines. */
 .rvt-list-hub--toc{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-gap:var(--rvt-spacing-4);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
@@ -2824,7 +2824,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Lines (1px border/default): the horizontal ones (top, between rows, above the note, bottom) run past the group on both sides and are clipped by the main
    content area (#app), so beside a side menu they stop at its border on the left and reach the page edge on the right; without one they reach both page edges.
    They are drawn in their own 1px space, so they add no height. There is no outer left or right border; only the dividers between stats.
-   Stat: spacing/64 top and bottom (48px on Mobile), spacing/32 after a divider and on the right (none on Mobile).
+   Stat: spacing/responsive/2xl top and bottom (48px on Mobile), spacing/responsive/xs after a divider and on the right (none on Mobile).
    Optional 64px sticker, spacing/24 above the number. Number component/number/strong (42 / 44px, weight 825, width 150%), trimmed to cap height and baseline;
    description tag/lg/regular (16 / 24px); both text/brand, spacing/16 apart.
    Note: its own row under the stats with a line above it; tag/sm/regular text/accent, spacing/16 above and below, flush left. */
@@ -2835,7 +2835,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-stat-group::after{bottom:0}
 .rvt-stat-group__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:1px 0 0;list-style:none}
 .rvt-stat-group--grid .rvt-stat-group__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.rvt-stat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24);min-width:0;margin:0;padding:var(--rvt-spacing-64) var(--rvt-spacing-32);color:var(--rvt-text-brand)}
+.rvt-stat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24);min-width:0;margin:0;padding:var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-responsive-xs);color:var(--rvt-text-brand)}
 .rvt-stat:first-child{padding-left:0}
 .rvt-stat+.rvt-stat{border-left:1px solid var(--rvt-border-default)}
 .rvt-stat-group--grid .rvt-stat:nth-child(odd){padding-left:0;border-left:0}
@@ -2859,12 +2859,12 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-stat-group:not(.rvt-stat-group--grid) .rvt-stat:nth-child(n+3)::before{display:block}
 }
 
-/* rvt-quote (2026-12-01, Figma Quote page). background/default; spacing/160 top and bottom on Desktop, spacing/80 (60px) on Mobile, every size.
+/* rvt-quote (2026-12-01, Figma Quote page). background/default; spacing/responsive/6xl top and bottom on Desktop, spacing/responsive/3xl (60px) on Mobile, every size.
    One left-aligned column; all text text/brand. The side padding in Figma is the layout gutter: in a layout the background runs edge to edge
    and the content sits in the page container (.wrap); on its own the quote sits flush left with the main content.
    The icon or avatar sits closer to the quote than the quote sits to the name (2026-12-01): Impact 8px closer, Compact 4px closer.
    Compact (default): icon 64 x 48, avatar 80px; spacing/20 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
-   Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/32 (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
+   Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/responsive/xs (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
    Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
 /* 2026-12-04: no outside padding (matches the library). The page sets the space around it: a colour band, or the normal section gaps. */
 .rvt-quote{padding-block:0;background:var(--rvt-background-default);color:var(--rvt-text-brand)}
@@ -2878,7 +2878,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-quote__name{display:block;font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
 .rvt-quote__title{display:block;font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
 .rvt-quote--impact .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--impact .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-24)}
-.rvt-quote--impact .rvt-quote__text{margin-bottom:var(--rvt-spacing-32)}
+.rvt-quote--impact .rvt-quote__text{margin-bottom:var(--rvt-spacing-responsive-xs)}
 .rvt-quote--impact .rvt-quote__icon{width:85px;height:64px}
 .rvt-quote--impact .rvt-quote__avatar{--avatar-size:128px}
 .rvt-quote--impact .rvt-quote__text{max-width:1160px;font:var(--rvt-font-editorial-xl-strong)}
@@ -2950,8 +2950,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 @media (max-width:767px){
   .rvt-list-hub{--lh-pad-y:var(--rvt-spacing-16);--lh-pad-x:0px;--lh-desc-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
   .rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-4)}
-  .rvt-list-hub--checklist{--lh-indent:var(--rvt-spacing-40);--lh-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-12)}
-  .rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-40);--lh-meta-gap:var(--rvt-spacing-8)}
+  .rvt-list-hub--checklist{--lh-indent:var(--rvt-spacing-responsive-md);--lh-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-12)}
+  .rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-responsive-md);--lh-meta-gap:var(--rvt-spacing-8)}
   .rvt-list-hub--checklist .rvt-list-hub__marker{width:24px;height:24px}
   .rvt-list-hub--checklist .rvt-list-hub__marker svg{width:12px;height:12px}
   .rvt-list-hub--checklist .rvt-list-hub__title{padding-top:0}
@@ -3002,24 +3002,24 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-table.rvt-table--app tbody th:not(:first-child){padding-left:var(--rvt-spacing-20)}
 .rvt-table.rvt-table--compact.rvt-table--app tbody th:not(:first-child){padding-left:var(--rvt-spacing-12)}
 .rvt-table.rvt-table--compact.rvt-table--app .rvt-table__user{padding-block:var(--rvt-spacing-8)}
-/* Section spacing is top only: every section has spacing/64 above it (48px on Mobile, the token scales) and nothing below.
-   A section that opens with a section heading adds nothing: the heading's own spacing/96 (72px on Mobile) is the gap.
+/* Section spacing is top only: every section has spacing/responsive/2xl above it (48px on Mobile, the token scales) and nothing below.
+   A section that opens with a section heading adds nothing: the heading's own spacing/responsive/4xl (72px on Mobile) is the gap.
    The quote and footer bands follow the same rule with a margin, so the space sits outside their background. */
 /* Details Page layout with the side menu (Desktop, 1024px and up, 2026-12-01): the breadcrumbs in the hero line up with the menu title.
-   The hero's top space drops from spacing/96 to spacing/80, so the 20px breadcrumb row centers 90px below the header. The menu title sits on a 20px line
+   The hero's top space drops from spacing/responsive/4xl to spacing/responsive/3xl, so the 20px breadcrumb row centers 90px below the header. The menu title sits on a 20px line
    and moves down to center at 90px too (36px under Back instead of 20px); 15px under the title keeps the menu rows' spacing. Without the side menu and on Mobile
    the hero keeps its normal top space (96 / 32). */
 @media (min-width:1024px){
-  body.is-frame.has-rail .rail-after-back{padding-top:var(--rvt-spacing-36)}
+  body.is-frame.has-rail .rail-after-back{padding-top:var(--rvt-spacing-responsive-sm)}
   body.is-frame.has-rail .rail-title{line-height:20px;padding-bottom:15px}
 }
-.lp-sec{padding-top:var(--rvt-spacing-64)}
+.lp-sec{padding-top:var(--rvt-spacing-responsive-2xl)}
 /* Footer in a layout (2026-11-30). Without side navigation it follows the header's rules: on Desktop its content sits spacing/24 from the left
    and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
    With side navigation it stays in the main content column, flush left with the other sections. */
 /* 2026-12-02: the footer now uses the page box like everything else (spacing/24 gutter), so no override is needed. */
 /* Footer in a layout, one block (2026-11-30): no divider between the resource links and the social row (Desktop) or on top of the bottom bar (Mobile).
-   Spacing without the line: links spacing/32 top, spacing/16 + the social row's spacing/16 = 32px to the icons, spacing/32 under the legal row, so top and bottom match.
+   Spacing without the line: links spacing/responsive/xs top, spacing/16 + the social row's spacing/16 = 32px to the icons, spacing/responsive/xs under the legal row, so top and bottom match.
    The top border always shows, whatever is in the footer. With side navigation it runs left through the page gutter to meet the side menu's border;
    the content stays flush left with the main content. */
 /* The divider and spacing change now lives in the footer component itself (matches the Figma library, 2026-11-30). */
@@ -3029,7 +3029,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Hero bottom rule beside a side menu (2026-12-01; layouts with side navigation and the dochub's own examples): runs left through the page gutter to meet the menu's border, like the footer's top border, and never crosses the menu. */
 @media (min-width:1024px){body.has-rail .rvt-hero-callout__inner::after,body.has-rail .rvt-hero-profile--default .rvt-hero-profile__inner::after{left:calc(var(--gutter-l) * -1)}}
 /* Image hub in a layout (2026-12-01): lines up with the content on the left and runs into the right margin, so photos sit a little wider than the text.
-   Without the side menu it runs spacing/40 into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
+   Without the side menu it runs spacing/responsive/md into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
    so it stops 24px from the window edge, the same as the logo and side menu sit from the left edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
 /* Component examples (2026-12-02): the image hub example follows the same rule, so it shows at the size it has on a real page. */
 /* 2026-12-02: retired. With one spacing/24 gutter the image hub fills the content width and ends at the header buttons: 1392px without the side menu, 1080px beside it (was 1088 before the 40/40 gutter). */
@@ -3039,9 +3039,9 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .demo-stage .rvt-quote{border-image:conic-gradient(var(--rvt-background-default) 0 0) fill 0 / 0 / 0 100vw}
 .lp-narrow{max-width:920px}
 body:not(.has-rail) .lp-narrow{margin-inline:auto}
-.lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-40);align-items:stretch}
+.lp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-responsive-md);align-items:stretch}
 .lp-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
-.lp-bleed{background:var(--rvt-background-tint);margin-top:var(--rvt-spacing-64)}
+.lp-bleed{background:var(--rvt-background-tint);margin-top:var(--rvt-spacing-responsive-2xl)}
 .lp-ph{box-sizing:border-box;min-height:var(--ph-h,240px);display:flex;flex-direction:column;justify-content:center;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-24);
   background:var(--rvt-background-tint);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
 .lp-bleed .lp-ph{background:none;box-shadow:none;padding-inline:0}
@@ -3055,13 +3055,13 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* ---------- Index Page layout (2026-12-02) ----------
    Rule for the Index Page (Figma and here): card rows, the "Text with links" list hub, billboards, the callout and quick links all use the full content width,
    so every section's left and right edges line up. Only the text essay stays at text width, centered in its band.
-   A section that opens with a section heading (section intros, list hubs) has spacing/96 above it; everything else spacing/64. */
-.lp-sec--head{padding-top:var(--rvt-spacing-96)}
-.lp-stack--billboards{gap:var(--rvt-spacing-64)}
+   A section that opens with a section heading (section intros, list hubs) has spacing/responsive/4xl above it; everything else spacing/responsive/2xl. */
+.lp-sec--head{padding-top:var(--rvt-spacing-responsive-4xl)}
+.lp-stack--billboards{gap:var(--rvt-spacing-responsive-2xl)}
 /* rvt-section-intro (Default type: Featured card grid and Default card grid), in a layout. The section's own padding is set to 0; the layout spacing does the work.
-   Left: text on the left, the button on the right, bottom-aligned, spacing/64 apart. Centered: stacked and centered, spacing/40 to the button. */
+   Left: text on the left, the button on the right, bottom-aligned, spacing/responsive/2xl apart. Centered: stacked and centered, spacing/responsive/md to the button. */
 /* Shared intro block (meta, title, body): used by rvt-section-intro and rvt-list-hub Text with links. Change it here to change both. */
-.rvt-section-intro__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--rvt-spacing-64)}
+.rvt-section-intro__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--rvt-spacing-responsive-2xl)}
 .rvt-section-intro__text{min-width:0;max-width:920px}
 .rvt-section-intro__meta,.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
@@ -3071,18 +3071,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-section-intro__head>.rvt-link{flex:none}
-.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-32);text-align:center}
+.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-responsive-xs);text-align:center}
 .rvt-section-intro--centered .rvt-section-intro__text{max-width:none;width:100%}
 .rvt-section-intro--centered .rvt-section-intro__title{max-width:920px;margin-inline:auto}
-/* Intro to component: spacing/32 (2026-12-03; was spacing/40). Image layout: an rvt-image-hub (Landscape, Start, no intro or caption) spacing/32 below the intro (spacing/32 = 24px on Mobile).
-   Default card grid: one horizontal rvt-card-event (Date) across the full width, then three rvt-card-news, spacing/40 apart (24px on Mobile). */
-.rvt-section-intro__media{margin-top:var(--rvt-spacing-32)}
-.rvt-section-intro__event{margin-top:var(--rvt-spacing-32)}
+/* Intro to component: spacing/responsive/xs (2026-12-03; was spacing/responsive/md). Image layout: an rvt-image-hub (Landscape, Start, no intro or caption) spacing/responsive/xs below the intro (spacing/responsive/xs = 24px on Mobile).
+   Default card grid: one horizontal rvt-card-event (Date) across the full width, then three rvt-card-news, spacing/responsive/md apart (24px on Mobile). */
+.rvt-section-intro__media{margin-top:var(--rvt-spacing-responsive-xs)}
+.rvt-section-intro__event{margin-top:var(--rvt-spacing-responsive-xs)}
 .rvt-section-intro__event>*{width:100%}
 .rvt-section-intro--centered .rvt-section-intro__body{margin-inline:auto}
 .rvt-section-intro{container-type:inline-size}
-.rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-24);margin:var(--rvt-spacing-32) 0 0;padding:0;list-style:none;align-items:stretch}
-.rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-40)}
+.rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-24);margin:var(--rvt-spacing-responsive-xs) 0 0;padding:0;list-style:none;align-items:stretch}
+.rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-responsive-md)}
 .rvt-section-intro__grid>li{display:flex;min-width:0}
 .rvt-section-intro__grid>li>*{flex:1 1 auto;min-width:0}
 /* Tablet and narrow columns (2026-12-02): under 960px of row width the cards go two across (a third card wraps below, flush left, the same width as the first);
@@ -3096,25 +3096,25 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
 }
 @media (max-width:767px){
-  .rvt-section-intro__media,.rvt-section-intro__event{margin-top:var(--rvt-spacing-32)}
-  .rvt-section-intro__head,.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-32)}
+  .rvt-section-intro__media,.rvt-section-intro__event{margin-top:var(--rvt-spacing-responsive-xs)}
+  .rvt-section-intro__head,.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs)}
   .rvt-section-intro--centered .rvt-section-intro__head{align-items:center}
-  .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-32)}
-  .rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-32)}
+  .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-responsive-xs)}
+  .rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-responsive-xs)}
   .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
 }
 /* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
    page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
    Centered: one column capped at 640px (layout/reading-width-sm, Red Antler line length), sticker, eyebrow, title, subheadings and body centered; the list block stays left-aligned (Figma 2026-12-04).
-   Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/64 apart) at 768px and wider. */
-.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-48);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
-  --te-list:var(--rvt-spacing-32);--te-section:var(--rvt-spacing-48);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-48)}
-.rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-40);--te-head-gap:var(--rvt-spacing-16);
-  --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-40);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-32)} /* title cap: Figma title-wrapper max 960px */
+   Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/responsive/2xl apart) at 768px and wider. */
+.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-responsive-lg);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
+  --te-list:var(--rvt-spacing-responsive-xs);--te-section:var(--rvt-spacing-responsive-lg);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-responsive-lg)}
+.rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-responsive-md);--te-head-gap:var(--rvt-spacing-16);
+  --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-responsive-md);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-responsive-xs)} /* title cap: Figma title-wrapper max 960px */
 .rvt-text-essay__inner{max-width:var(--te-max);margin-inline:auto}
 .rvt-text-essay__head{display:flex;flex-direction:column;align-items:center;text-align:center}
 .rvt-text-essay--two-col .rvt-text-essay__head{align-items:flex-start;text-align:left}
-.rvt-text-essay .rvt-stat__sticker{width:96px;height:96px;margin:0 0 var(--rvt-spacing-32)}
+.rvt-text-essay .rvt-stat__sticker{width:96px;height:96px;margin:0 0 var(--rvt-spacing-responsive-xs)}
 .rvt-text-essay--two-col .rvt-stat__sticker{width:80px;height:80px;margin-bottom:var(--rvt-spacing-24)}
 .rvt-text-essay__eyebrow{margin:0 0 var(--rvt-spacing-12);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
@@ -3146,11 +3146,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-24);margin-top:var(--te-actions-top)}
 .rvt-text-essay--two-col .rvt-text-essay__actions{justify-content:flex-start}
 @media (min-width:768px){
-  .rvt-text-essay--two-col .rvt-text-essay__body{columns:2;column-gap:var(--rvt-spacing-64)}
+  .rvt-text-essay--two-col .rvt-text-essay__body{columns:2;column-gap:var(--rvt-spacing-responsive-2xl)}
 }
 @media (max-width:767px){
-  .rvt-text-essay{--te-body-top:var(--rvt-spacing-40);--te-actions-top:var(--rvt-spacing-40)} /* Centered on phones: 32px above the body and the buttons */
-  .rvt-text-essay--two-col{--te-actions-top:var(--rvt-spacing-32)}
+  .rvt-text-essay{--te-body-top:var(--rvt-spacing-responsive-md);--te-actions-top:var(--rvt-spacing-responsive-md)} /* Centered on phones: 32px above the body and the buttons */
+  .rvt-text-essay--two-col{--te-actions-top:var(--rvt-spacing-responsive-xs)}
   .rvt-text-essay .rvt-stat__sticker,.rvt-text-essay--two-col .rvt-stat__sticker{width:64px;height:64px;margin-bottom:var(--rvt-spacing-20)}
   .rvt-text-essay__subheading{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-text-essay--two-col .rvt-text-essay__subheading{font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
@@ -3160,18 +3160,18 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
 /* ---------- Page spacing rules (2026-12-03, Index and Details layouts, matches Figma) ----------
    Components carry only their inside spacing. The page sets the space between them, always on top:
-   regular gap spacing/80 (60 mobile); big gap spacing/128 (96 mobile) above section intros and text section headings,
+   regular gap spacing/responsive/3xl (60 mobile); big gap spacing/responsive/5xl (96 mobile) above section intros and text section headings,
    and next to a crimson band (above it and above whatever follows it); crimson next to crimson 0.
-   Space above the hero: spacing/96, spacing/80 beside the side menu (so the breadcrumbs line up with the menu title), 32 on mobile.
+   Space above the hero: spacing/responsive/4xl, spacing/responsive/3xl beside the side menu (so the breadcrumbs line up with the menu title), 32 on mobile.
    Heroes have no outside space of their own (top and bottom 0). */
 .rvt-hero-callout,.rvt-hero-profile,.rvt-hero-feature,.rvt-hero-statement,.rvt-hero-split{padding-top:0;padding-bottom:0}
 .rvt-hero-statement__text,.rvt-hero-split__text{padding-top:0}
 .rvt-hero-split__media{padding-top:0;padding-bottom:0}
 .rvt-hero-split__list{padding-bottom:0}
-.lp>.wrap:first-child{padding-top:var(--rvt-spacing-96)}
-.lp-sec{padding-top:var(--rvt-spacing-80)}
-.lp-sec--head{padding-top:var(--rvt-spacing-128)}
-.rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-80)}
+.lp>.wrap:first-child{padding-top:var(--rvt-spacing-responsive-4xl)}
+.lp-sec{padding-top:var(--rvt-spacing-responsive-3xl)}
+.lp-sec--head{padding-top:var(--rvt-spacing-responsive-5xl)}
+.rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-responsive-3xl)}
 .rvt-text-block>:first-child{margin-top:0}
 @media (max-width:767px){
   .lp>.wrap:first-child{padding-top:32px}
@@ -3183,16 +3183,16 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* Quote in a layout beside the side menu: Compact from 1024px up (two columns); below that the page is one column, so it uses Impact. */
 @media (max-width:1023px){
   .rvt-quote--lp-rail .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--lp-rail .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
-  .rvt-quote--lp-rail .rvt-quote__text{max-width:1160px;font:var(--rvt-font-editorial-xl-strong);margin-bottom:var(--rvt-spacing-32)}
+  .rvt-quote--lp-rail .rvt-quote__text{max-width:1160px;font:var(--rvt-font-editorial-xl-strong);margin-bottom:var(--rvt-spacing-responsive-xs)}
 }
 
-/* Space above the hero is spacing/96 on every layout, with or without the side menu (2026-12-03). Beside the menu, the menu content starts
-   spacing/36 under the header (was 20), so the menu title lines up with the hero's first line, 96 below the header. Mobile stays 32. */
-@media (min-width:1024px){body.is-frame.has-rail #rail-nav{padding-top:var(--rvt-spacing-36)}}
+/* Space above the hero is spacing/responsive/4xl on every layout, with or without the side menu (2026-12-03). Beside the menu, the menu content starts
+   spacing/responsive/sm under the header (was 20), so the menu title lines up with the hero's first line, 96 below the header. Mobile stays 32. */
+@media (min-width:1024px){body.is-frame.has-rail #rail-nav{padding-top:var(--rvt-spacing-responsive-sm)}}
 
 /* Inside a section band, the component at the top never adds its own space above (the band sets it); kept from the older band rules (2026-12-04 cleanup). */
 .lp-band--theme>:first-child{padding-top:0}
-.lp-band--theme .lp-ih{padding-block:0} /* keep the page gutter left and right (beside the side menu: spacing/40), so the image hub never touches the menu */
+.lp-band--theme .lp-ih{padding-block:0} /* keep the page gutter left and right (beside the side menu: spacing/responsive/md), so the image hub never touches the menu */
 .lp-band--quote .rvt-quote{padding-block:0}
 
 /* Section-theme spacing rule v4.2 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
@@ -3205,21 +3205,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    Classes set by script (applySectionEdges): lp-edge-top / lp-edge-bottom where the theme changes; lp-edged-top / lp-edged-bottom where the component at that end is edged.
    - feature sections (quote, text essay, image hub with an intro): always layout/section-edge above them and above the section after them, even with no theme change (script adds lp-edge-top)
    No phone overrides: the tokens carry the phone values. */
-.lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80));padding-bottom:0}
-.lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80))}
-.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-96))}
-.lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-layout-section-edge,var(--rvt-spacing-128))}
-.lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-layout-section-edge,var(--rvt-spacing-128))}
+.lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl));padding-bottom:0}
+.lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl))}
+.lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-responsive-4xl))}
+.lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-layout-section-edge,var(--rvt-spacing-responsive-5xl))}
+.lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-layout-section-edge,var(--rvt-spacing-responsive-5xl))}
 .lp>.lp-edge-top.lp-edged-top{padding-top:0}
 .lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:0}
-.lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-layout-page-top,var(--rvt-spacing-96))}
-.lp>.lp-band.lp-band--footer{margin-top:var(--rvt-layout-section-gap,var(--rvt-spacing-80))}
+.lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-layout-page-top,var(--rvt-spacing-responsive-4xl))}
+.lp>.lp-band.lp-band--footer{margin-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl))}
 .lp>.lp-edge-bottom+.lp-band.lp-band--footer{margin-top:0}
 
 /* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/16 at every width (was 24, changed 2026-12-05).
    Columns follow the row's own width, not the window, so a row beside the side menu gets fewer, wider cards:
    1 column under 600px of row width, 2 from 600, 3 from 900 (so 920px text-width rows get 3), 4 from 1280 (4-column grids only). Sidebar split (1/3 + 2/3) from 900.
-   A leftover card wraps below, flush left, the same width as the others. Intro to cards: spacing/32 (24 below 1024).
+   A leftover card wraps below, flush left, the same width as the others. Intro to cards: spacing/responsive/xs (24 below 1024).
    Same numbers as the developer's rvt-grid; only the measuring stick changes (row width instead of window width). */
 :has(> .rvt-grid),:has(> .rvt-card-grid),:has(> .lp-row){container-type:inline-size}
 .rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);align-items:stretch}
@@ -3229,7 +3229,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-24)}
 @media (min-width:1024px){
   .rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{gap:var(--rvt-spacing-16)} /* card grid gap is spacing/16 at every width (was 24, 2026-12-05) */
-  .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-32)}
+  .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-responsive-xs)}
 }
 @container (min-width:600px){
   .rvt-grid--2,.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -4902,7 +4902,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     `<span class="sr-only">${label}</span></span>`;
   const demos = {
     /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
-       Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own
+       Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/responsive/3xl layout gutter), so the section's own
        padding is left to the page, as in the Index Page layout. */
     'section-intro-default': {
       maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
@@ -5179,10 +5179,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       wire: stage => stage.querySelectorAll('.rvt-callout a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-card: Orientation and Layout share the type dropdown (Figma order: Vertical then Horizontal; Image, Sticker, Plain); Style (Outlined, Raised) is the radio.
-       Every type shows both sizes, Default then Compact, labelled underneath. Vertical cards sit side by side: two 440px Breakpoint=Desktop frames, spacing/32 apart (912px).
+       Every type shows both sizes, Default then Compact, labelled underneath. Vertical cards sit side by side: two 440px Breakpoint=Desktop frames, spacing/responsive/xs apart (912px).
        Horizontal cards stack, each capped at its 1200px Breakpoint=Desktop frame. */
     card: {
-      maxWidth: 912, // two Figma rvt-card, Breakpoint=Desktop, Orientation=Vertical frames (440px) spacing/32 apart
+      maxWidth: 912, // two Figma rvt-card, Breakpoint=Desktop, Orientation=Vertical frames (440px) spacing/responsive/xs apart
       variants: [
         {id: 'vertical-image', label: 'Vertical, Image'},
         {id: 'vertical-sticker', label: 'Vertical, Sticker'},
@@ -5451,9 +5451,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-loading-indicator: all three sizes side by side (Sm, Md, Lg), each labelled underneath. The "Motion" radio shows the Default wave or the
        Reduced motion version (in the real component the media query picks it). No Breakpoint=Desktop frame: the row is 24 + 48 + 64 plus two
-       spacing/64 gaps = 264px, so the stage is capped at 270px. */
+       spacing/responsive/2xl gaps = 264px, so the stage is capped at 270px. */
     'loading-indicator': {
-      maxWidth: 270, // measured row width 264px (Sm 24 + Md 48 + Lg 64 + 2 x spacing/64), rounded up
+      maxWidth: 270, // measured row width 264px (Sm 24 + Md 48 + Lg 64 + 2 x spacing/responsive/2xl), rounded up
       option: {id: 'motion', label: 'Motion', choices: [
         {id: 'default', label: 'Default'},
         {id: 'reduced', label: 'Reduced motion'}
@@ -5473,7 +5473,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-stat-group: Type is the dropdown (Default, Grid), each capped at its own Breakpoint=Desktop frame width. Stickers and the note are on, like the Figma default. */
     /* rvt-text-essay: Type is the dropdown (Figma order: Centered = Columns 1, Two columns = Columns 2). Shown at the content width, like the Index Page
-       layout: the Figma Breakpoint=Desktop frames are 1600px (1440px content plus the spacing/80 layout gutter), so the section's own padding is left to
+       layout: the Figma Breakpoint=Desktop frames are 1600px (1440px content plus the spacing/responsive/3xl layout gutter), so the section's own padding is left to
        the page. Centered caps its own column at 920px inside it. */
     'text-essay': {
       maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)

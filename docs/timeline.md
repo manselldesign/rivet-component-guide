@@ -44,15 +44,15 @@ Shared rules: the timeline is an ordered list. Cards use a `background/default` 
 | --- | --- | --- |
 | Marker | 32px ring, 16px dot, beside the card | 24px ring, 12px dot, above the card |
 | Gap, marker to card | `spacing/24` (24px) | Marker sits in a 48px row above the card |
-| Space between steps | `spacing/48` (48px) below each card | Marker row only (48px) |
-| Label bar | `background/brand`; `spacing/24` (24px) top and bottom, `spacing/40` (40px) left | `background/brand`; `spacing/16` (16px) all sides |
+| Space between steps | `spacing/responsive/lg` (48px) below each card | Marker row only (48px) |
+| Label bar | `background/brand`; `spacing/24` (24px) top and bottom, `spacing/responsive/md` (40px) left | `background/brand`; `spacing/16` (16px) all sides |
 | Label | `tag/md/caps` (14 / 20px), `text/on-brand-alt` | Same |
-| Card body padding | `spacing/40` (40px) left, right and bottom | `spacing/24` (24px) left, right and bottom |
-| Title | `heading/md/strong` (20 / 24px), `text/default`; `spacing/40` (40px) above | Same style; `spacing/24` (24px) above |
+| Card body padding | `spacing/responsive/md` (40px) left, right and bottom | `spacing/24` (24px) left, right and bottom |
+| Title | `heading/md/strong` (20 / 24px), `text/default`; `spacing/responsive/md` (40px) above | Same style; `spacing/24` (24px) above |
 | Description | `body/sm/regular` (16 / 24px), `text/default`; `spacing/16` (16px) above | Same |
 | Bullet list | `spacing/16` (16px) above, `spacing/8` (8px) between items | Same |
-| Dates section | `spacing/24` (24px) above | `spacing/32` (24px) above |
+| Dates section | `spacing/24` (24px) above | `spacing/responsive/xs` (24px) above |
 | Dates heading | 16px `rvt-calendar` icon in a 32px `background/strong` circle; `spacing/8` (8px) gap; "Important dates:" in `body/sm/strong` (16 / 24px), `text/accent` | Same |
 | Date lines | 12px below the heading (`spacing/4` + `spacing/8`), `spacing/8` (8px) between lines; name in `body/sm/strong`, date in `body/sm/regular` (16 / 24px), both `text/default` | Same |
-| Buttons | `spacing/32` (32px) above, `spacing/16` (16px) gap, side by side | `spacing/32` (24px) above, `spacing/16` (16px) gap, stacked |
+| Buttons | `spacing/responsive/xs` (32px) above, `spacing/16` (16px) gap, side by side | `spacing/responsive/xs` (24px) above, `spacing/16` (16px) gap, stacked |
 | Centered type | Cards alternate sides of a center line and overlap their neighbors by 32px vertically | Not used |

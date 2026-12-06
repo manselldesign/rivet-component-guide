@@ -60,7 +60,7 @@ Shared rules: Height 96px (Desktop and Mobile): the 48px logo plus `spacing/24` 
 | --- | --- | --- |
 | Logo to navigation | 16px gap, token TBD | — |
 | Navigation links | `spacing/24` between links | Inside the menu |
-| Navigation to buttons | `spacing/32` (32px) | — |
+| Navigation to buttons | `spacing/responsive/xs` (32px) | — |
 | Buttons | `spacing/8` between; search is `rvt-button` Icon, Normal, Medium (32px) | Search and menu buttons, `rvt-button` Icon, Normal, Medium (32 × 32px) with 12px icons (`rvt-magnifying-glass-12`, `rvt-menu-12`) centered, `spacing/8` between |
 | Account button (App) | `rvt-button` Form, Normal, Medium (32px) with the person's initials | Not shown |
 

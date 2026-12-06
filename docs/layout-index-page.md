@@ -146,7 +146,7 @@ Check these before the page goes live.
 | Side navigation | 280px, pinned left under the header, full height. 1px `--rvt-border-default` on the right. No current item: the menu title is this page. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
 | Page container | 1160px column beside the 280px menu (1440 total), 1080px of content. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header, footer and colour bands span the window | Full width |
-| Gutter | `spacing/40` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
+| Gutter | `spacing/responsive/md` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
 
 ### Sections
 
@@ -166,13 +166,13 @@ Check these before the page goes live.
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links all share the same left and right edges | Full content width |
 | Reading width | Long body text (section intros, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |
 | Stat group | Four across without side navigation; two by two with it. Stickers and note on. Lines run edge to edge; content flush left | Stacked |
-| Featured cards | Section intro (Featured card grid, Left): meta, title, body, button on the right, bottom-aligned, `spacing/64` from the text. Three `rvt-card-feature` (Image) cards, `spacing/16` apart, `spacing/32` below the intro, no Featured badge. Under 900px of row width: two across, the third wraps flush left. Under 600px: stacked | Stacked, button below the text, cards 24px apart |
+| Featured cards | Section intro (Featured card grid, Left): meta, title, body, button on the right, bottom-aligned, `spacing/responsive/2xl` from the text. Three `rvt-card-feature` (Image) cards, `spacing/16` apart, `spacing/responsive/xs` below the intro, no Featured badge. Under 900px of row width: two across, the third wraps flush left. Under 600px: stacked | Stacked, button below the text, cards 24px apart |
 | Card padding | 24px on every side | Same |
 | Text essay | Centered, one 640px column: sticker (96px), eyebrow, title, paragraphs, up to two buttons. No subheading or list | Full width, sticker 64px |
 | Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |
 | List hub, text with links | Intro (kicker, `h2` headline, lede, button) on the left, "On this page" links on the right. Links only | Stacked |
-| Billboards | Two, `spacing/64` apart: the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, 48px apart |
-| News cards | Section intro (Default card grid, Centered): meta, title and button, centered, `spacing/32` above the cards. Three `rvt-card-news` (Image, Outlined), `spacing/16` apart, with the external link arrow and date, no tag badges. Under 900px: two across. Under 600px: stacked | Stacked, 24px apart |
+| Billboards | Two, `spacing/responsive/2xl` apart: the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, 48px apart |
+| News cards | Section intro (Default card grid, Centered): meta, title and button, centered, `spacing/responsive/xs` above the cards. Three `rvt-card-news` (Image, Outlined), `spacing/16` apart, with the external link arrow and date, no tag badges. Under 900px: two across. Under 600px: stacked | Stacked, 24px apart |
 | Quote | Impact without side navigation; Compact beside it. Background edge to edge, content flush left. Crimson on a Light page; follows the page on Dark and Crimson | Impact |
 | Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, "Quick links" eyebrow, links only. Always last before the footer | Stacked |

@@ -141,7 +141,7 @@ Check these before the page goes live.
 | Header | Full width, stays at the top. Light unless the whole page is Dark. The page's section is current | Same | Same |
 | Side navigation | 280px, pinned left under the header. 1px `--rvt-border-default` on the right. This page is current. Light unless the whole page is Dark | None | None |
 | Page container | Content column beside the menu, 1080px of content at 1440px. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header and footer span the window | Full width |
-| Gutter | `spacing/40` each side | `spacing/24` each side. Content ends at the header's Search button | `spacing/16` each side |
+| Gutter | `spacing/responsive/md` each side | `spacing/24` each side. Content ends at the header's Search button | `spacing/16` each side |
 
 ### Sections
 
@@ -151,7 +151,7 @@ Check these before the page goes live.
 | Hero | Hero callout: breadcrumbs in the eyebrow's spot, headline as the page's `h1`, body, two buttons, callout card. Crimson on a Light page; follows the page on Dark and Crimson. `layout/page-top` (96px) above | 60px above |
 | Space after the hero | The hero callout is edged. Theme change below: the colour stops on its bottom line (0) and the next section gets `layout/section-edge` (128px). Same theme: `layout/section-gap` (80px) | 72px or 48px |
 | Featured card | `rvt-card-feature`, Horizontal, Image, Featured badge, eyebrow, `h2` title, description, arrow. Full content width | Vertical, full width |
-| Card grids | Intro (meta, `h2` title, body; no button), cards `spacing/32` below. Three across, `spacing/16` apart both ways. Under 900px of row width: two across. Under 600px: one. `layout/section-gap-heading` (96px) above | Stacked, 24px apart. 60px above |
+| Card grids | Intro (meta, `h2` title, body; no button), cards `spacing/responsive/xs` below. Three across, `spacing/16` apart both ways. Under 900px of row width: two across. Under 600px: one. `layout/section-gap-heading` (96px) above | Stacked, 24px apart. 60px above |
 | Cards | One type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Image, Outlined; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; all details, expertise tags). Cards match the tallest in the row; bottom content (meta, tags) lines up across the row | Same |
 | Pagination | `rvt-pagination`, centered: First, Back, Ellipsis, pages, Ellipsis, Forward, Last. 48px items, `spacing/8` apart. `layout/section-gap` (80px) above | 36px items, `spacing/4` apart, wraps. 48px above |
 | Related content | Title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; section eyebrow and title only), `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |

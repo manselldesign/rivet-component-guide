@@ -58,9 +58,9 @@ Shared rules: `background/strong` fill, 2px dashed `border/default` border, no r
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Padding | `spacing/64` all sides (64px) | `spacing/48` top and bottom (36px), `spacing/24` sides (24px) |
+| Padding | `spacing/responsive/2xl` all sides (64px) | `spacing/responsive/lg` top and bottom (36px), `spacing/24` sides (24px) |
 | Sticker | 80px (`bell` empty, `check` files added), `spacing/16` below | Same |
-| Content | `spacing/40` between text and buttons (40px) | `spacing/32` (24px) |
+| Content | `spacing/responsive/md` between text and buttons (40px) | `spacing/responsive/xs` (24px) |
 | Title | `heading/lg/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `heading/lg/strong` (20 / 24px) |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/16` below the title, up to 750px wide | `body/base/regular` (16 / 24px), `spacing/16` below the title |
 | File chips | `rvt-button` Form, Small, Normal (`component/button/height-sm`, 24px tall) with a leading 12px `rvt-close` icon, `spacing/12` above the row, `spacing/12` apart | `spacing/8` above the row, `spacing/12` apart |

@@ -69,9 +69,9 @@ Shared rules: the section intro has no outside space. The page sets the space ab
 | Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `--rvt-font-tracking-xl`, all caps), `text/brand`, `spacing/8` (8px) below | Same |
 | Title | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
 | Body | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/12` (12px) above | Same, full width |
-| Gap, text to button | Left: `spacing/64` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/32` (32px), stacked | `spacing/32` (24px), stacked |
+| Gap, text to button | Left: `spacing/responsive/2xl` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/responsive/xs` (32px), stacked | `spacing/responsive/xs` (24px), stacked |
 | Button | `rvt-link`, Normal, Extra-large: 48px tall (`component/button/height-xl`), `spacing/16` (16px) sides, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, 1px `border/accent` drawn inside, 16px arrow `spacing/8` (8px) after the label | Same |
-| Gap, intro to content | `spacing/32` (32px) | `spacing/32` (24px) |
+| Gap, intro to content | `spacing/responsive/xs` (32px) | `spacing/responsive/xs` (24px) |
 | Intro hidden | Content starts at the top, no space above | Same |
 | Content hidden | Intro only, no space below | Same |
 

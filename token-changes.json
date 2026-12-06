@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -5165,7 +5165,7 @@
       ]
     },
     "spacing": {
-      "note": "Named by px. From 32px up, values are smaller on mobile.",
+      "note": "Two sets. Fixed spacing (spacing/0–192): the number is the size on every screen. Responsive spacing (spacing/responsive/2xs–7xl): tightens on Mobile; use it for space between big blocks. Page-level space between sections uses the layout/* tokens.",
       "tokens": [
         {
           "name": "spacing/0",
@@ -5176,12 +5176,28 @@
           "action": "add"
         },
         {
+          "name": "spacing/2",
+          "css": "--rvt-spacing-2",
+          "desktop": 2,
+          "mobile": 2,
+          "codeToday": null,
+          "action": "add"
+        },
+        {
           "name": "spacing/4",
           "css": "--rvt-spacing-4",
           "desktop": 4,
           "mobile": 4,
           "codeToday": "--rvt-spacing-xxs",
           "action": "rename"
+        },
+        {
+          "name": "spacing/6",
+          "css": "--rvt-spacing-6",
+          "desktop": 6,
+          "mobile": 6,
+          "codeToday": null,
+          "action": "add"
         },
         {
           "name": "spacing/8",
@@ -5227,97 +5243,193 @@
           "name": "spacing/28",
           "css": "--rvt-spacing-28",
           "desktop": 28,
-          "mobile": 24,
+          "mobile": 28,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/32",
           "css": "--rvt-spacing-32",
           "desktop": 32,
-          "mobile": 24,
-          "codeToday": "--rvt-spacing-lg",
-          "action": "rename + add mobile value"
+          "mobile": 32,
+          "codeToday": null,
+          "action": "add"
         },
         {
           "name": "spacing/36",
           "css": "--rvt-spacing-36",
           "desktop": 36,
-          "mobile": 28,
+          "mobile": 36,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/40",
           "css": "--rvt-spacing-40",
           "desktop": 40,
-          "mobile": 32,
-          "codeToday": "--rvt-spacing-xl",
-          "action": "rename + add mobile value"
+          "mobile": 40,
+          "codeToday": null,
+          "action": "add"
         },
         {
           "name": "spacing/48",
           "css": "--rvt-spacing-48",
           "desktop": 48,
-          "mobile": 36,
+          "mobile": 48,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/56",
           "css": "--rvt-spacing-56",
           "desktop": 56,
-          "mobile": 44,
+          "mobile": 56,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/64",
           "css": "--rvt-spacing-64",
           "desktop": 64,
-          "mobile": 48,
-          "codeToday": "--rvt-spacing-xxl",
-          "action": "rename + add mobile value"
+          "mobile": 64,
+          "codeToday": null,
+          "action": "add"
         },
         {
           "name": "spacing/80",
           "css": "--rvt-spacing-80",
           "desktop": 80,
-          "mobile": 60,
+          "mobile": 80,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/96",
           "css": "--rvt-spacing-96",
           "desktop": 96,
-          "mobile": 72,
+          "mobile": 96,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/128",
           "css": "--rvt-spacing-128",
           "desktop": 128,
-          "mobile": 96,
-          "codeToday": "--rvt-spacing-3-xl",
-          "action": "rename + add mobile value"
+          "mobile": 128,
+          "codeToday": null,
+          "action": "add"
         },
         {
           "name": "spacing/160",
           "css": "--rvt-spacing-160",
           "desktop": 160,
-          "mobile": 120,
+          "mobile": 160,
           "codeToday": null,
-          "action": "add (with mobile value)"
+          "action": "add"
         },
         {
           "name": "spacing/192",
           "css": "--rvt-spacing-192",
           "desktop": 192,
+          "mobile": 192,
+          "codeToday": null,
+          "action": "add"
+        },
+        {
+          "name": "spacing/responsive/2xs",
+          "css": "--rvt-spacing-responsive-2xs",
+          "desktop": 28,
+          "mobile": 24,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/xs",
+          "css": "--rvt-spacing-responsive-xs",
+          "desktop": 32,
+          "mobile": 24,
+          "codeToday": "--rvt-spacing-lg",
+          "action": "rename + add mobile value; renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/sm",
+          "css": "--rvt-spacing-responsive-sm",
+          "desktop": 36,
+          "mobile": 28,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/md",
+          "css": "--rvt-spacing-responsive-md",
+          "desktop": 40,
+          "mobile": 32,
+          "codeToday": "--rvt-spacing-xl",
+          "action": "rename + add mobile value; renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/lg",
+          "css": "--rvt-spacing-responsive-lg",
+          "desktop": 48,
+          "mobile": 36,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/xl",
+          "css": "--rvt-spacing-responsive-xl",
+          "desktop": 56,
+          "mobile": 44,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/2xl",
+          "css": "--rvt-spacing-responsive-2xl",
+          "desktop": 64,
+          "mobile": 48,
+          "codeToday": "--rvt-spacing-xxl",
+          "action": "rename + add mobile value; renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/3xl",
+          "css": "--rvt-spacing-responsive-3xl",
+          "desktop": 80,
+          "mobile": 60,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/4xl",
+          "css": "--rvt-spacing-responsive-4xl",
+          "desktop": 96,
+          "mobile": 72,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/5xl",
+          "css": "--rvt-spacing-responsive-5xl",
+          "desktop": 128,
+          "mobile": 96,
+          "codeToday": "--rvt-spacing-3-xl",
+          "action": "rename + add mobile value; renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/6xl",
+          "css": "--rvt-spacing-responsive-6xl",
+          "desktop": 160,
+          "mobile": 120,
+          "codeToday": null,
+          "action": "add (with mobile value); renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "spacing/responsive/7xl",
+          "css": "--rvt-spacing-responsive-7xl",
+          "desktop": 192,
           "mobile": 144,
           "codeToday": "--rvt-spacing-4-xl",
-          "action": "rename + add mobile value"
+          "action": "rename + add mobile value; renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
         }
       ]
     },
@@ -6015,23 +6127,23 @@
       },
       {
         "old": "--rvt-spacing-lg",
-        "new": "--rvt-spacing-32"
+        "new": "--rvt-spacing-responsive-xs"
       },
       {
         "old": "--rvt-spacing-xl",
-        "new": "--rvt-spacing-40"
+        "new": "--rvt-spacing-responsive-md"
       },
       {
         "old": "--rvt-spacing-xxl",
-        "new": "--rvt-spacing-64"
+        "new": "--rvt-spacing-responsive-2xl"
       },
       {
         "old": "--rvt-spacing-3-xl",
-        "new": "--rvt-spacing-128"
+        "new": "--rvt-spacing-responsive-5xl"
       },
       {
         "old": "--rvt-spacing-4-xl",
-        "new": "--rvt-spacing-192"
+        "new": "--rvt-spacing-responsive-7xl"
       },
       {
         "old": "--rvt-spacing-base",
@@ -6732,6 +6844,80 @@
         "after": "font/tracking/lg"
       }
     ],
-    "collection": "Figma variable collection \"Colors\" is now \"Theme\" (modes Light, Dark, Crimson)."
+    "collection": "Figma variable collection \"Colors\" is now \"Theme\" (modes Light, Dark, Crimson).",
+    "spacing": [
+      {
+        "before": "spacing/28",
+        "after": "spacing/responsive/2xs",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/28 added."
+      },
+      {
+        "before": "spacing/32",
+        "after": "spacing/responsive/xs",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/32 added."
+      },
+      {
+        "before": "spacing/36",
+        "after": "spacing/responsive/sm",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/36 added."
+      },
+      {
+        "before": "spacing/40",
+        "after": "spacing/responsive/md",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/40 added."
+      },
+      {
+        "before": "spacing/48",
+        "after": "spacing/responsive/lg",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/48 added."
+      },
+      {
+        "before": "spacing/56",
+        "after": "spacing/responsive/xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/56 added."
+      },
+      {
+        "before": "spacing/64",
+        "after": "spacing/responsive/2xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/64 added."
+      },
+      {
+        "before": "spacing/80",
+        "after": "spacing/responsive/3xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/80 added."
+      },
+      {
+        "before": "spacing/96",
+        "after": "spacing/responsive/4xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/96 added."
+      },
+      {
+        "before": "spacing/128",
+        "after": "spacing/responsive/5xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/128 added."
+      },
+      {
+        "before": "spacing/160",
+        "after": "spacing/responsive/6xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/160 added."
+      },
+      {
+        "before": "spacing/192",
+        "after": "spacing/responsive/7xl",
+        "date": "2026-12-06",
+        "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/192 added."
+      }
+    ]
   }
 }

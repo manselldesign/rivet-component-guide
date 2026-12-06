@@ -48,7 +48,7 @@ Shared rules: Background `background/default`. Quote, name and title use `text/b
 | Quote icon | 85 × 64px | 64 × 48px | 53 × 40px | 53 × 40px |
 | Avatar | 128px | 80px | 64px | 64px |
 | Gap from icon or avatar to quote | `spacing/24` (24px) | `spacing/20` (20px) | `spacing/16` (16px) | `spacing/20` (20px) |
-| Gap from quote to name | `spacing/32` (32px) | `spacing/24` (24px) | `spacing/32` (24px) | `spacing/24` (24px) |
+| Gap from quote to name | `spacing/responsive/xs` (32px) | `spacing/24` (24px) | `spacing/responsive/xs` (24px) | `spacing/24` (24px) |
 | Quote | `editorial/xl/strong` (54 / 56px, weight 600), up to 1160px wide | `editorial/md/strong` (29 / 36px, weight 600), up to 985px wide | `editorial/xl/strong` (36 / 36px, weight 600) | `editorial/md/strong` (29 / 36px, weight 600) |
 | Name | `body/sm/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) |
 | Title or school | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) |

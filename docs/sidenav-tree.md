@@ -57,7 +57,7 @@ Shared rules: The menu has a `background/default` fill and `spacing/24` padding 
 | Level | Left padding (indent) |
 | --- | --- |
 | One | `spacing/16` (16px) |
-| Two | `spacing/32` (32px, 24px on Mobile) |
-| Three | `spacing/48` (48px, 36px on Mobile) |
-| Four | `spacing/64` (64px, 48px on Mobile) |
-| Five | `spacing/80` (80px, 60px on Mobile) |
+| Two | `spacing/responsive/xs` (32px, 24px on Mobile) |
+| Three | `spacing/responsive/lg` (48px, 36px on Mobile) |
+| Four | `spacing/responsive/2xl` (64px, 48px on Mobile) |
+| Five | `spacing/responsive/3xl` (80px, 60px on Mobile) |

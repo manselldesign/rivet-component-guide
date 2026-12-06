@@ -3,7 +3,7 @@
     "file": "Rivet 3 Components (cleaning)",
     "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
   },
-  "syncedAt": "2026-12-03T00:00Z",
+  "syncedAt": "2026-12-06T00:00Z",
   "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
   "variables": {
     "Foundation": {
@@ -406,84 +406,84 @@
           "type": "FLOAT",
           "value": 24
         },
-        "spacing/28": {
+        "spacing/responsive/2xs": {
           "type": "FLOAT",
           "value": {
             "Desktop": 28,
             "Mobile": 24
           }
         },
-        "spacing/32": {
+        "spacing/responsive/xs": {
           "type": "FLOAT",
           "value": {
             "Desktop": 32,
             "Mobile": 24
           }
         },
-        "spacing/36": {
+        "spacing/responsive/sm": {
           "type": "FLOAT",
           "value": {
             "Desktop": 36,
             "Mobile": 28
           }
         },
-        "spacing/40": {
+        "spacing/responsive/md": {
           "type": "FLOAT",
           "value": {
             "Desktop": 40,
             "Mobile": 32
           }
         },
-        "spacing/48": {
+        "spacing/responsive/lg": {
           "type": "FLOAT",
           "value": {
             "Desktop": 48,
             "Mobile": 36
           }
         },
-        "spacing/56": {
+        "spacing/responsive/xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 56,
             "Mobile": 44
           }
         },
-        "spacing/64": {
+        "spacing/responsive/2xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 64,
             "Mobile": 48
           }
         },
-        "spacing/80": {
+        "spacing/responsive/3xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 80,
             "Mobile": 60
           }
         },
-        "spacing/96": {
+        "spacing/responsive/4xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 96,
             "Mobile": 72
           }
         },
-        "spacing/128": {
+        "spacing/responsive/5xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 128,
             "Mobile": 96
           }
         },
-        "spacing/160": {
+        "spacing/responsive/6xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 160,
             "Mobile": 120
           }
         },
-        "spacing/192": {
+        "spacing/responsive/7xl": {
           "type": "FLOAT",
           "value": {
             "Desktop": 192,
@@ -754,7 +754,7 @@
         },
         "font/tracking/2xs": {
           "type": "FLOAT",
-          "value": 0.1
+          "value": 0.10000000149011612
         },
         "component/avatar/type-48": {
           "type": "FLOAT",
@@ -840,6 +840,90 @@
         "layout/reading-width-sm": {
           "type": "FLOAT",
           "value": 640
+        },
+        "layout/section-gap": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": "@spacing/responsive/3xl",
+            "Mobile": "@spacing/responsive/2xl"
+          }
+        },
+        "layout/section-gap-heading": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": "@spacing/responsive/4xl",
+            "Mobile": "@spacing/responsive/3xl"
+          }
+        },
+        "layout/section-edge": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": "@spacing/responsive/5xl",
+            "Mobile": "@spacing/responsive/4xl"
+          }
+        },
+        "layout/page-top": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": "@spacing/responsive/4xl",
+            "Mobile": "@spacing/responsive/3xl"
+          }
+        },
+        "spacing/2": {
+          "type": "FLOAT",
+          "value": 2
+        },
+        "spacing/6": {
+          "type": "FLOAT",
+          "value": 6
+        },
+        "spacing/28": {
+          "type": "FLOAT",
+          "value": 28
+        },
+        "spacing/32": {
+          "type": "FLOAT",
+          "value": 32
+        },
+        "spacing/36": {
+          "type": "FLOAT",
+          "value": 36
+        },
+        "spacing/40": {
+          "type": "FLOAT",
+          "value": 40
+        },
+        "spacing/48": {
+          "type": "FLOAT",
+          "value": 48
+        },
+        "spacing/56": {
+          "type": "FLOAT",
+          "value": 56
+        },
+        "spacing/64": {
+          "type": "FLOAT",
+          "value": 64
+        },
+        "spacing/80": {
+          "type": "FLOAT",
+          "value": 80
+        },
+        "spacing/96": {
+          "type": "FLOAT",
+          "value": 96
+        },
+        "spacing/128": {
+          "type": "FLOAT",
+          "value": 128
+        },
+        "spacing/160": {
+          "type": "FLOAT",
+          "value": 160
+        },
+        "spacing/192": {
+          "type": "FLOAT",
+          "value": 192
         }
       }
     },
@@ -1882,6 +1966,10 @@
         "component/hero/text-hover": {
           "type": "COLOR",
           "value": "@color/brand/extra-light"
+        },
+        "background/overlay": {
+          "type": "COLOR",
+          "value": "@color/base/ultra-dark"
         }
       }
     }

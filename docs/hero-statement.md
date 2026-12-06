@@ -53,15 +53,15 @@ Shared rules: background `background/default`, no rule. The left and right outer
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Outer padding | `spacing/40` bottom (40px); no top padding (the text block has its own) | `spacing/40` top and bottom (32px); `spacing/24` left and right on each block (24px) |
-| Text block | Centered, `spacing/128` top (128px), `spacing/48` bottom (48px) | Centered, starts at the top padding |
+| Outer padding | `spacing/responsive/md` bottom (40px); no top padding (the text block has its own) | `spacing/responsive/md` top and bottom (32px); `spacing/24` left and right on each block (24px) |
+| Text block | Centered, `spacing/responsive/5xl` top (128px), `spacing/responsive/lg` bottom (48px) | Centered, starts at the top padding |
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
 | Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`, full width. Fluid: 36px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (36 / 36, 45 / 48, 54 / 56px) | `display/xl/caps` (36 / 36px) at 375px |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, max width `layout/reading-width` (800px), centered; `spacing/24` above (24px). Fluid: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px), the same as Hero – Feature and Hero – Split | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
-| Buttons | Side by side and centered, `spacing/48` above (48px), `spacing/16` gap (16px), wrapping when there isn't room; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked and centered, each button hugs its label, `spacing/40` above (32px), `spacing/16` gap (16px) |
-| Photos, Single | One photo, 2:1, full width | `spacing/32` above (24px); one photo, 8:5, full width |
-| Photos, Double | Two squares side by side, sharing the width | `spacing/32` above (24px); two squares side by side |
-| Photos, Triple | Three squares side by side, sharing the width | `spacing/32` above (24px); two squares side by side, then one below at the same size, on the left |
+| Buttons | Side by side and centered, `spacing/responsive/lg` above (48px), `spacing/16` gap (16px), wrapping when there isn't room; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked and centered, each button hugs its label, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
+| Photos, Single | One photo, 2:1, full width | `spacing/responsive/xs` above (24px); one photo, 8:5, full width |
+| Photos, Double | Two squares side by side, sharing the width | `spacing/responsive/xs` above (24px); two squares side by side |
+| Photos, Triple | Three squares side by side, sharing the width | `spacing/responsive/xs` above (24px); two squares side by side, then one below at the same size, on the left |
 | Card | 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges; `spacing/16` padding all sides (16px) | Full width below the photos, `spacing/8` above (8px); `spacing/16` padding all sides (16px) |
 | Card sticker | 48px megaphone sticker (Crimson, with container, the same in every theme), to the left of the text; `spacing/8` gap (8px); the text starts `spacing/4` lower (4px) | 48px megaphone, above the text; `spacing/8` below (8px) |
 | Card tag | `tag/sm/regular` (12 / 16px, Roboto Mono, `--rvt-font-tracking-lg`), `text/on-brand-fixed`, 2px inset on the left to line up optically; `spacing/4` below (4px) | Same |

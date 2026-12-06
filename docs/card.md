@@ -93,8 +93,8 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 | --- | --- | --- |
 | Card padding | `spacing/24` all sides (24px), Desktop and Mobile | `spacing/16` all sides |
 | Background | `background/raised` | `background/raised` |
-| Image (Vertical) | 3:2, full width, `spacing/32` below (24px on Mobile) | 3:2, full width, `spacing/24` below |
-| Image (Horizontal, Desktop) | 3:2 (240 × 160px), `spacing/32` to text | Same |
+| Image (Vertical) | 3:2, full width, `spacing/responsive/xs` below (24px on Mobile) | 3:2, full width, `spacing/24` below |
+| Image (Horizontal, Desktop) | 3:2 (240 × 160px), `spacing/responsive/xs` to text | Same |
 | Sticker (Vertical) | 80px, `spacing/24` below (24px); 64px, `spacing/16` below (16px) on Mobile | 48px, `spacing/8` below (8px) |
 | Sticker (Horizontal, Desktop) | 80px, `spacing/24` to text (24px) | 48px, `spacing/8` to text (8px) |
 | Sticker colors | Circle `color/brand/light`, art `color/brand/main`, fill `color/base/ultra-light` (same in every theme) | Same |

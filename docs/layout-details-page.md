@@ -138,7 +138,7 @@ Check these before the page goes live.
 | Side navigation | 280px, pinned left under the header, full height. 1px `--rvt-border-default` on the right. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
 | Page container | 1160px column beside the 280px menu (1440 total), 1080px of content. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header, footer and colour bands span the window | Full width |
-| Gutter | `spacing/40` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
+| Gutter | `spacing/responsive/md` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
 
 ### Sections
 
@@ -147,7 +147,7 @@ Check these before the page goes live.
 | Order | Hero, sections, footer block | Same |
 | Spacing rule | Space goes on top only. Components have no outside space, so sections can be added, removed or reordered | Same |
 | Space above the hero | `layout/page-top` (96px). The hero has no top or bottom space of its own | `layout/page-top` (60px) |
-| Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. One row; long trails scroll sideways. No breadcrumbs row under the hero. With side navigation the menu starts `spacing/36` below the header and its title sits `spacing/36` under Back, lining up with the breadcrumbs | Trail wraps |
+| Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. One row; long trails scroll sideways. No breadcrumbs row under the hero. With side navigation the menu starts `spacing/responsive/sm` below the header and its title sits `spacing/responsive/sm` under Back, lining up with the breadcrumbs | Trail wraps |
 | Gap, same theme | `layout/section-gap` (80px) | 48px |
 | Gap above a section heading | `layout/section-gap-heading` (96px). The heading has no top space of its own | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's colour. 0 next to an edged component: the colour ends on its line | 72px; 0 edged |
@@ -156,7 +156,7 @@ Check these before the page goes live.
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Themes | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
 | Section heading to its first paragraph | `spacing/24` (24px). Other paragraphs, including under H3s, keep `spacing/16` | 24px |
-| Headline inside running text | `spacing/80` above (80px) | 60px |
+| Headline inside running text | `spacing/responsive/3xl` above (80px) | 60px |
 | Text width | 920px cap: text blocks, tables, list hubs, contact cards, and cards that sit with text | Full content width |
 | Reading width | Body text stops at `layout/reading-width` (800px); 14px text at `layout/reading-width-sm` (640px). Only the text is capped; it stays flush left | Fills the screen |
 | Content width | Stat groups and image hubs. Everything ends at the header buttons' right edge (24px from the edge) | Image hubs: full content width |
@@ -164,6 +164,6 @@ Check these before the page goes live.
 | Quote | Impact without side navigation; Compact beside it | Impact |
 | Card rows | Rows of three or more use the full content width. Cards match the tallest in the row | Stacked |
 | Two cards side by side | `spacing/16` apart. Stack under 600px of row width | Stacked, 16px apart |
-| Cards in a text block | Compact, Raised (Plain or Sticker, eyebrow optional), three across, `spacing/16` apart, `spacing/32` above. Rows match the tallest card. Up to 12 per grid | Stacked, 16px apart, 24px above |
+| Cards in a text block | Compact, Raised (Plain or Sticker, eyebrow optional), three across, `spacing/16` apart, `spacing/responsive/xs` above. Rows match the tallest card. Up to 12 per grid | Stacked, 16px apart, 24px above |
 | Footer block | Related content (two Default cards, tag and title only), contact cards, quick links (list hub with an image, titles and arrows only), footer. Contact cards: 1 = Horizontal; 2–3 = Vertical, `spacing/16` apart, wrapping under 280px each | Contact cards stack |
 | Footer | One site-wide theme (Light here). With side navigation: from the menu border to the window edge, content at the page gutter. Without: spans the window, `spacing/24` gutter, flush left with the header lockup | Page gutter |
