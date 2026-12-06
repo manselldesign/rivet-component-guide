@@ -18,7 +18,7 @@ A page for browsing many items of one kind. A hero introduces the topic, one fea
 
 - Don't use it for one topic that needs long explanation. Use the Details Page instead
 - Don't use it for a home page or the first page of a section. Use the Index Page instead
-- Don't use it for six cards or fewer. Put them on a Details Page as a card row instead
+- Don't use it for 12 cards or fewer. Put them on a Details Page as a card grid instead
 - Don't mix kinds of cards in one grid. Every card in a row is the same kind
 
 ## Types
@@ -59,41 +59,56 @@ Everything under the header sits in one column, top to bottom in this order. The
 
 ## CMS suggestions
 
-The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
+Our preferred starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, show or hide parts, and add, move or remove sections. Each name opens that component's CMS suggestions in a new window. **Hide** lists the parts turned off in this setup.
 
 ### Hero
 
 Always first. Can't be moved or removed.
 
-| Component | Type | Theme | Shows | Themeable? |
+| Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Hero – Callout](#hero-callout/cms) | Callout (its only type), breadcrumbs in the eyebrow's spot | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+| [Hero](#hero-callout/cms) | Callout, breadcrumbs in the eyebrow's spot | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
 
 ### Main page content
 
 Sections editors can add, move, repeat and remove, shown in the order of the example.
 
-| Component | Type | Theme | Shows | Themeable? |
+| Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card-feature](#card-feature/cms) | Featured card: Horizontal, Image, with the Featured badge | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Card grid](#card-grid/cms) | One card type for the page, three across, six cards, intro with no button | Light | Everything | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Same card type, three across, three cards | Light | Everything | <span class="rvt-badge">Yes</span> |
-| [Pagination](#pagination/cms) | Default | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card](#card-feature/cms) | Featured card: Feature, Horizontal, Image, with the Featured badge | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card grid](#card-grid/cms) | One card type for the page, three across, intro with no button | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Same card type, three across | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Pagination](#pagination/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
-Card types for the grids: [Card-feature](#card-feature/cms) (Category), [Card](#card/cms) (Default), [Card-event](#card-event/cms), [Card-news](#card-news/cms), [Card-profile](#card-profile/cms). Cards follow their card grid's theme. No more than 6 cards in one grid.
+Up to 12 cards in one card grid. Cards follow their card grid's theme.
+
+### Card types
+
+> [!default] Card notes in the CMS
+> When an editor picks a card type, a quick note shows what that card is for, so the choice is easy.
+
+| Card type | Component | Note in the dropdown |
+| --- | --- | --- |
+| Category | [Card – feature](#card-feature/cms) | A broad topic that leads to more pages, with a photo or sticker |
+| Default | [Card](#card/cms) | All-purpose card with a photo, for pages, programs or resources |
+| Event | [Card – event](#card-event/cms) | An upcoming event, with its date, time and place |
+| News | [Card – news](#card-news/cms) | A story or announcement, with its date |
+| Profile | [Card – profile](#card-profile/cms) | A person, like a faculty or staff member |
+
+The contact card isn't in the card type list. It has its own spot in the footer block.
 
 ### Footer block
 
 The same on every layout. It always ends the page, in this order. Every part is optional except the footer.
 
-| Component | Type | Theme | Shows | Themeable? |
+| Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card](#card/cms) | Default, two across, under a "Related content" heading | Page theme | Tag and title only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Card-contact](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Single list hub, "Quick links" eyebrow | Page theme | Titles with the arrow only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Footer](#footer/cms) | Default | Page theme | Comes from the site | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Contact card](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide: one theme for the whole site |
 
-Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side, so they always line up. The header, side navigation and breadcrumbs come from the site and the template, so editors don't set them up on the page.
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
 
 ## Layout tips
 
@@ -143,5 +158,5 @@ Check these before the page goes live. Each one names who owns it.
 | Related content | Section intro with the title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; the section eyebrow and title only), side by side, `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. With side navigation, the full content width, like the card grids and related content. Without it, up to 920px wide, flush left with the page content. `layout/section-gap` (80px) above | Full width. 48px above |
 | Quick links | `rvt-list-hub`, single list hub, eyebrow "Quick links", titles with the arrow only. Up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
-| Footer | Light footer: it follows the page theme. `layout/section-gap` (80px) above | 48px above |
+| Footer | Footer theme is one site-wide setting (Light, Dark or Crimson), so every page inherits it; Light in these examples. `layout/section-gap` (80px) above | 48px above |
 | Section themes | Each section picks its own theme. The example's theme switcher shows three setups: **Light**: the hero is Crimson, everything else Light. **Dark**: every section is Dark. **Crimson**: every section is Crimson; nothing changes colour, so only the normal gaps apply. Edged components (stat group, hero callout) have no edge space on their lined side | Same |

@@ -18,7 +18,7 @@
 - **List:** Bulleted or numbered points. One row can hold more than one list
 - **CTA group:** One or two buttons for the next step
 - **Component rows:** Image hub, quote, note, list hub, table, accordion, stats and cards
-- **Cards:** Three compact cards side by side. Add a second row for up to 6. Use no more than 6 cards on a Details page; more belongs in a card grid layout
+- **Cards:** Three compact cards side by side. Add more rows for up to 12 cards in one grid; more belongs in a card grid layout
 
 ## On a page
 
@@ -45,6 +45,6 @@ Shared rules: no background, border or shadow on the block or its rows. Rows are
 | List | `spacing/16` above (16px); `spacing/16` between lists (16px); list Size Large | `spacing/16` above (16px); `spacing/12` between lists (12px); list Size Medium |
 | CTA group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` apart (16px); button Link, Subtle, Extra-large | Same |
 | Component row: image hub, quote, note, list hub, table, accordion, stats, cards | `spacing/32` above (32px) | `spacing/32` above (24px) |
-| Cards | Card Compact, Raised, Plain or Sticker (optional eyebrow, title, description). Grid of 3 columns when the row is 900px or wider, 2 from 600px, 1 below (columns follow the row's own width). `spacing/16` apart (16px), cards stretch to the tallest in the row. No more than 6 per page | One column, `spacing/24` apart (24px) |
+| Cards | Card Compact, Raised, Plain or Sticker (optional eyebrow, title, description). Grid of 3 columns when the row is 900px or wider, 2 from 600px, 1 below (columns follow the row's own width). `spacing/16` apart (16px), cards stretch to the tallest in the row. Up to 12 per grid | One column, `spacing/24` apart (24px) |
 | Nested types | Image hub Single; quote Default, Compact; alert Default; list hub Compact, Single; table Crimson, Default, not striped; stat Grid | Same, Mobile breakpoint |
 | Section on a page | `layout/section-gap` above (80px). `layout/section-gap-heading` above (96px) when the section opens with a section heading | 48px; 60px when it opens with a section heading |

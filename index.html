@@ -201,7 +201,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero-compact:focus-visible{outline:2px solid #efdfc8;outline-offset:2px}
 @media (max-width:767px){.hero-compact{margin-top:var(--rvt-spacing-48)}}
 @media (max-width:900px){.hero-inner>.hero-cols{grid-template-columns:1fr;gap:var(--rvt-spacing-64)}}
-@media (max-width:560px){.hero-card{padding:24px}.hero-card-title{font-size:18px;line-height:24px}.hero-card-desc{font-size:16px;line-height:24px}}
+@media (max-width:767px){.hero-card{padding:24px}.hero-card-title{font-size:18px;line-height:24px}.hero-card-desc{font-size:16px;line-height:24px}}
 /* rvt-button: CTA, Normal, Extra-large (Dark mode). Link type External = rvt-arrow-up-right; In-page = rvt-arrow-down */
 .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border:1px solid #fdfaf7;color:#fdfaf7;background:transparent;
   font-family:var(--font-sans);font-size:16px;line-height:24px;font-weight:var(--w-bold);text-decoration:none;white-space:nowrap}
@@ -212,6 +212,9 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
 .prose h2:focus{outline:none}
 .prose h2{scroll-margin-top:24px}
+.prose a.cms-link{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);text-decoration:none} /* links to a component's CMS suggestions: new-window icon on the left, underline only on hover (2026-12-06) */
+.prose a.cms-link:hover .cms-link__text,.prose a.cms-link:focus-visible .cms-link__text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.prose td ul{margin:0;padding-left:20px}
 .prose .cms-sub{display:block;padding-left:var(--rvt-spacing-8)} /* sub-field rows (↳) in the CMS setup tables, 8px in */
 
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------
@@ -252,7 +255,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
      title SemiBold 20/28 desktop, 18/24 mobile, text/strong.
    Description: Body/extra-small/regular 14/20, text/default, 8px above, 24px indent. Badge slot 16px above, 24px indent.
    Hover: title text/accent + underline (as rvt-card), arrow icon/accent. */
-.index{padding-block:48px 64px;display:grid;gap:48px}
+.index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-64);display:grid;gap:var(--rvt-spacing-48)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 64) */
 .empty{padding-block:24px;color:var(--text-muted);font-size:16px}
 .hub-title{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:var(--text-brand);margin:0;padding-bottom:16px}
 .hub{list-style:none;margin:0;padding:0}
@@ -273,7 +276,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .hub-item:focus-within{outline:2px solid var(--input-focus);outline-offset:-2px}
 .hub-desc{font-size:14px;line-height:20px;font-weight:var(--w-normal);margin:0;padding:8px 0 0 24px;color:var(--text);max-width:750px}
 .hub-item>.hub-meta{grid-column:2;grid-row:1 / span 4;align-self:center;padding:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
-@media (max-width:560px){
+@media (max-width:767px){
   .hub-title{padding-bottom:8px}
   .hub-arrow{padding-top:6px}
   .hub-link{font-size:18px;line-height:24px}
@@ -296,11 +299,11 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .crumbs [aria-current]{color:var(--text-strong);font-weight:var(--w-bold);text-decoration:none}
 
 /* ---------- Detail ---------- */
-.detail{padding-block:40px 64px}
+.detail{padding-block:var(--rvt-layout-section-gap-heading) var(--rvt-spacing-64)} /* layout rule: sections that start with a heading get layout/section-gap-heading (96 / 60) */
 /* Text stays at the 800px reading width; tables use the full content width so columns have room. */
 .doc{min-width:0}
 .prose>:not(.table-wrap):not(.ex),.doc-foot{max-width:var(--read)}
-.doc-foot{margin-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
+.doc-foot{margin-top:var(--rvt-spacing-24);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
 .doc-foot p{margin:0;font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:var(--text-muted)}
 
 /* ---------- Prose ---------- */
@@ -356,7 +359,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose td:first-child{font-weight:var(--w-bold);line-height:24px;color:var(--text-strong)}
 .prose th:first-child,.prose td:first-child{padding-left:28px}
 .prose th:last-child,.prose td:last-child{padding-right:28px}
-@media (max-width:560px){
+@media (max-width:767px){
   /* Fill the width; only scroll sideways when the columns can't fit at their minimum width. */
   .prose table{width:100%;table-layout:auto}
   .prose th,.prose td{min-width:180px}
@@ -409,36 +412,30 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    plus an rvt-badge (Subtle, Default) at the end of each item naming who owns that check: Design, Content or Developer. */
 .prose ul.rvt-list-hub--a11y .rvt-badge{flex:none}
 @media (max-width:900px){.ex{grid-template-columns:1fr;gap:40px}}
-@media (max-width:560px){.prose .ex-item h3{font-size:18px;line-height:24px;margin-top:16px}}
+@media (max-width:767px){.prose .ex-item h3{font-size:18px;line-height:24px;margin-top:16px}}
 /* rvt-text-block rhythm (Text Block page, _Text Block Item): no dividers; space ABOVE each element.
    Desktop: H2 48px (Heading/extra-large/strong 29/36), H3 40px (Heading/large/strong 23/28), Paragraph 24px (18/28),
    List 16px (18/28, 12px between items), Note/alert 32px. Tables, Do/Don't and code follow Paragraph (24px).
    H3 directly under an H2 (not in the Text Block layout) gets the Paragraph spacing: 24px desktop, 16px mobile.
    Mobile uses the same spacing tokens; the Breakpoint mode scales them: H2 36px (23/32), H3 32px (20/24), Paragraph 24px (16/24),
    List 16px (16/24), Note 24px, H3 under H2 24px. */
-.prose>*{margin-top:24px;margin-bottom:0}
-.prose>h2{margin-top:96px} /* section-to-section (the Figma H1 section titles): spacing/96 */
-.prose>h3{margin-top:40px}
-.prose>h4{margin-top:32px}
-.prose>p{margin-top:24px}
-.prose>ul,.prose>ol{margin-top:16px}
-.prose>.rvt-alert--note{margin-top:32px;margin-bottom:0}
-.prose>.table-wrap,.prose>.dd,.prose>.ex,.prose>pre,.prose>blockquote{margin-top:24px;margin-bottom:0}
-.prose>hr{margin-top:96px}
+.prose>*{margin-top:var(--rvt-spacing-24);margin-bottom:0}
+.prose>h2{margin-top:var(--rvt-layout-section-gap-heading)} /* section-to-section: layout/section-gap-heading (96 / 60), same as the layouts (2026-12-06) */
+.prose>h3{margin-top:var(--rvt-spacing-40)}
+.prose>h4{margin-top:var(--rvt-spacing-32)}
+.prose>p{margin-top:var(--rvt-spacing-24)}
+.prose>ul,.prose>ol{margin-top:var(--rvt-spacing-16)}
+.prose>.rvt-alert--note{margin-top:var(--rvt-spacing-32);margin-bottom:0}
+.prose>.table-wrap,.prose>.dd,.prose>.ex,.prose>pre,.prose>blockquote{margin-top:var(--rvt-spacing-24);margin-bottom:0}
+.prose>hr{margin-top:var(--rvt-layout-section-gap-heading)}
 .prose>hr+h2{margin-top:0} /* the invisible hr before "Developer spec checklist" already carries the 96px section gap; do not stack the h2 gap on top of it */
-.prose>h2+h3{margin-top:24px}
+.prose>h2+h3{margin-top:var(--rvt-spacing-24)}
 .prose>:first-child{margin-top:0}
-@media (max-width:560px){
+/* Mobile = under 768px, the same breakpoint as the layouts and the tokens (spacing values scale on their own) */
+@media (max-width:767px){
   .prose{font-size:16px;line-height:24px}
   .prose h2{font-size:26px;line-height:28px}
   .prose h3{font-size:20px;line-height:24px}
-  .prose>h2{margin-top:72px}
-  .prose>h3{margin-top:32px}
-  .prose>h4,.prose>.rvt-alert--note{margin-top:24px}
-  .prose>p,.prose>.table-wrap,.prose>.dd,.prose>.ex,.prose>pre,.prose>blockquote{margin-top:24px}
-  .prose>ul,.prose>ol{margin-top:16px}
-  .prose>h2+h3{margin-top:24px}
-  .prose>:first-child{margin-top:0}
 }
 .load{padding-block:64px;color:var(--text-muted)}
 /* ---------- Component rail (Prototype v1.1 sidebar-v2-children sidenav, Dark mode) ----------
@@ -584,7 +581,7 @@ body.is-frame .site-header__badge{display:none}
    Item: background/default, 1px border/default, hover background/tint. Label tag/md/strong + 12px icon/accent arrow, spacing/4 gap.
    Title action/xl/strong-fixed, text/default, 3 lines max. Desktop padding spacing/24 x spacing/32, label to title spacing/12; Mobile spacing/32 (24px) all sides, spacing/8. */
 /* Full content width so its outer edges line up with the spec tables. One shared 1px rule between the two items (no overlap). */
-.series-nav{margin-top:48px;display:grid;grid-template-columns:1fr 1fr}
+.series-nav{margin-top:var(--rvt-spacing-48);display:grid;grid-template-columns:1fr 1fr}
 .series-nav.is-single{grid-template-columns:1fr}
 .sn-item{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 32px;background:var(--bg);border:1px solid var(--table-border);color:var(--text);text-decoration:none;min-width:0}
 .sn-item+.sn-item{border-left:0}
@@ -594,7 +591,7 @@ body.is-frame .site-header__badge{display:none}
 .sn-label svg{width:12px;height:12px;flex:none;fill:var(--icon-accent)}
 .sn-prev .sn-label svg{transform:scaleX(-1)}
 .sn-title{font-size:20px;line-height:24px;font-weight:var(--w-bold);color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:560px){.series-nav{grid-template-columns:1fr}.sn-item{padding:24px;gap:8px}.sn-item+.sn-item{border-left:1px solid var(--table-border);border-top:0}}
+@media (max-width:767px){.series-nav{grid-template-columns:1fr}.sn-item{padding:24px;gap:8px}.sn-item+.sn-item{border-left:1px solid var(--table-border);border-top:0}}
 
 /* ================= Component example (detail pages) =================
    Sits directly below the hero. Everything in here is built from --rvt- tokens only (generated/rivet-tokens.css),
@@ -602,10 +599,13 @@ body.is-frame .site-header__badge{display:none}
    sans and mono point at the site fonts, serif at Crimson Pro (the editorial styles, loaded with the other Google Fonts). */
 :root{--rvt-font-family-sans:var(--font-sans);--rvt-font-family-mono:var(--font-mono);--rvt-font-family-serif:'Crimson Pro',Georgia,serif}
 /* Same rhythm as the Details Page text block: H2 → 24 → paragraph; the next section ("What it is") sits 96 below the example (72 on mobile). */
-.demo{margin:0 0 var(--rvt-spacing-96)}
-.demo-title{font-size:36px;line-height:40px;font-weight:var(--w-black);color:var(--text-strong);margin:0 0 var(--rvt-spacing-24);text-wrap:balance}
-.demo-note{margin:0 0 var(--rvt-spacing-40);max-width:var(--read)}
-@media (max-width:560px){.demo{margin-bottom:72px}.demo-title{font-size:26px;line-height:28px}.demo-note{margin-bottom:var(--rvt-spacing-32)}}
+/* Layout rule (2026-12-06): space only sits on top of each item. The section after the example gets layout/section-gap-heading (96 / 60). */
+.demo{margin:0}
+.demo+.prose{padding-top:var(--rvt-layout-section-gap-heading)}
+.demo-title{font-size:36px;line-height:40px;font-weight:var(--w-black);color:var(--text-strong);margin:0;text-wrap:balance}
+.demo-note{margin:var(--rvt-spacing-24) 0 0;max-width:var(--read)}
+.demo .demo-controls{margin-top:var(--rvt-spacing-40)}
+@media (max-width:767px){.demo-title{font-size:26px;line-height:28px}}
 /* Same label style as rvt-text-input (.field-label): 16/20 SemiBold, text/strong, spacing/8 above the control */
 .demo-switch-label{display:block;font-size:16px;line-height:20px;font-weight:var(--w-bold);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--text-strong);margin:0 0 var(--rvt-spacing-8)}
 /* The stage has no border or padding of its own, so the component's own border is the only frame. */
@@ -2669,7 +2669,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-32)}
 /* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.
-   Cards in a row share the tallest card's height. Use no more than 6 cards on a Details page (two rows); more than that belongs in a card grid layout. */
+   Cards in a row share the tallest card's height. Use up to 12 cards in one grid; more than that belongs in a card grid layout. */
 .rvt-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
 .rvt-card-grid>li{display:flex;margin:0;padding:0}
 .rvt-card-grid>li>.rvt-card{flex:1 1 auto;min-width:0}
@@ -6641,8 +6641,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       }
       prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
       /* Links to a component's CMS setup (#slug/cms, used in the layouts' components tables) open in a new window (2026-12-06) */
-      prose.querySelectorAll('a[href$="/cms"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener';
-        a.insertAdjacentHTML('beforeend', '<span class="sr-only"> (opens in a new window)</span>'); });
+      prose.querySelectorAll('a[href$="/cms"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; a.classList.add('cms-link');
+        a.innerHTML = icon('arrowUpRight') + `<span class="cms-link__text">${a.innerHTML}</span><span class="sr-only"> (opens in a new window)</span>`; });
       /* CMS setup tables: a field that only appears after the choice above it starts with ↳ and sits 8px in (2026-12-05) */
       prose.querySelectorAll('table tbody tr > :first-child').forEach(cell => {
         if (!cell.textContent.trim().startsWith('↳')) return;

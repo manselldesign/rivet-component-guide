@@ -56,46 +56,63 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 
 ## CMS suggestions
 
-The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
+Our preferred starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, show or hide parts, and add, move or remove sections. Each name opens that component's CMS suggestions in a new window. **Hide** lists the parts turned off in this setup.
 
 ### Hero
 
 Always first. Pick one hero type.
 
-| Component | Type | Theme | Shows | Themeable? |
+| Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Hero – Statement](#hero-statement/cms) | One, two or three images (suggested) | Crimson | Everything | <span class="rvt-badge">Yes</span> |
-| [Hero – Feature](#hero-feature/cms) | Wide photo with an "On this page" list | Crimson | Everything | <span class="rvt-badge">Yes</span> |
-| [Hero – Split](#hero-split/cms) | Tall photo with an "On this page" list | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+| [Hero](#hero-statement/cms) | Statement, one image | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+
+Other hero types on this layout: [Hero – Feature](#hero-feature/cms), [Hero – Split](#hero-split/cms).
 
 ### Main page content
 
 Sections editors can add, move, repeat and remove, shown in the order of the example.
 
-| Component | Type | Theme | Shows | Themeable? |
+| Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Four stats and the note | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Feature, Left, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
-| [Text Essay](#text-essay/cms) | One column | Light | Everything | <span class="rvt-badge">Yes</span> |
-| [Image hub](#image-hub/cms) | With an intro | Light | Images, intro and caption | <span class="rvt-badge">Yes</span> only with an intro |
-| [List hub](#list-hub/cms) | Text with links | Crimson | Everything | <span class="rvt-badge">Yes</span> |
-| [Billboard](#billboard/cms) | Stacked | Crimson | Everything | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | News, Centered, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
-| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Quote, name and title | <span class="rvt-badge">Yes</span> |
-| [Callout](#callout/cms) | Default | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Feature, Left, three across, with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Text Essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |
+| [List hub](#list-hub/cms) | Text with links | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+| [Billboard](#billboard/cms) | Stacked | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | News, Centered, three across, with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
+| [Callout](#callout/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> |
+
+Up to 12 cards in one card grid.
+
+### Card types
+
+> [!default] Card notes in the CMS
+> When an editor picks a card type, a quick note shows what that card is for, so the choice is easy.
+
+| Card type | Component | Note in the dropdown |
+| --- | --- | --- |
+| Default | [Card](#card/cms) | All-purpose card with a photo, for pages, programs or resources |
+| Feature | [Card – feature](#card-feature/cms) | Large card for a topic or category, like an area of study |
+| News | [Card – news](#card-news/cms) | A story or announcement, with its date |
+| Event | [Card – event](#card-event/cms) | An upcoming event, with its date, time and place |
+| Profile | [Card – profile](#card-profile/cms) | A person, like a faculty or staff member |
+
+The contact card isn't in the card type list. It has its own spot in the footer block.
 
 ### Footer block
 
 The same on every layout. It always ends the page, in this order. Every part is optional except the footer.
 
-| Component | Type | Theme | Shows | Themeable? |
+| Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card](#card/cms) | Default, two across, under a "Related content" heading | Page theme | Tag and title only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Card-contact](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Single list hub, "Quick links" eyebrow | Page theme | Titles with the arrow only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Footer](#footer/cms) | Default | Page theme | Comes from the site | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Contact card](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide: one theme for the whole site |
 
-Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side, so they always line up. The header, side navigation and breadcrumbs come from the site and the template, so editors don't set them up on the page.
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side. The footer's theme is a single site setting, so every page inherits it. The header, side navigation and breadcrumbs come from the site and the template.
 
 ## Layout tips
 
@@ -157,5 +174,5 @@ Check these before the page goes live. Each one names who owns it.
 | Quote | Size follows the columns: **Impact** on one-column pages (no side navigation), **Compact** beside the side navigation. Background runs edge to edge; content is flush left with the other sections. Crimson on a Light page; follows the page on Dark and Crimson | Impact (mobile is always one column) |
 | Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, eyebrow "Quick links", links only. Always the last section before the footer | Stacked |
-| Footer | Light footer: it follows the page theme. With side navigation: spans the whole space to the right of the menu (from the menu border to the window edge), content at the page gutter. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
+| Footer | Footer theme is one site-wide setting (Light, Dark or Crimson), so every page inherits it; Light in these examples. With side navigation: spans the whole space to the right of the menu (from the menu border to the window edge), content at the page gutter. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
 | Reading width | Long body text (section intro bodies, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |

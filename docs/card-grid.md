@@ -11,7 +11,7 @@ A working tool for our team, not an official Rivet component. It gives every row
 ## Rules
 
 - **One kind of card per grid.** Never mix card types in one row
-- **No more than 6 cards in one grid.** Need more? Use a second grid with its own heading, or a Card Grid Page
+- **Up to 12 cards in one grid.** Need more? Use a second grid with its own heading, or a Card Grid Page
 - **Every card in a row is as tall as the tallest one,** and each card's bottom content (tags, meta) starts at the same place
 - **The whole card is the link,** unless the card has other links inside it
 - **The grid wraps on its own:** 3 or 4 across when the row is 900px or wider, 2 from 600px, 1 below. Columns follow the row's own width, not the screen
@@ -35,6 +35,6 @@ Shared rules: no background, border or shadow on the grid itself. No outside mar
 | Intro | Optional. Tag, `h2` title, description and button. Left or Centered. `spacing/32` between the intro and the cards (32px) | `spacing/32` (24px) |
 | Cards | One card type for the whole grid. CSS grid, 2, 3 or 4 columns, `spacing/16` apart in both directions (16px). Every card in a row stretches to the tallest one | One column, `spacing/16` apart (16px) |
 | Wrapping | Follows the row's own width: 900px or wider shows the chosen columns (3 or 4), 600 to 899px two across, under 600px one | One across |
-| Card limit | No more than 6 cards in one grid (guidance, not built into the grid) | Same |
+| Card limit | Up to 12 cards in one grid (4 across × 3 rows at most) | Same |
 | Theme | Section theme: Light, Dark or Crimson. Cards inherit it | Same |
 | Related content | Two Default cards, two across, tag and title only, intro with the title "Related content" only | Stacked |
