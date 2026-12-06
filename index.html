@@ -175,8 +175,10 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero-card-tag{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:0;padding:0 0 4px 2px;color:#ffffff}
 .hero-card-title{font-size:20px;line-height:28px;font-weight:var(--w-bold);margin:0;color:#ffffff}
 .hero-card-desc{font-size:18px;line-height:28px;margin:0;padding-top:16px;color:#ffffff}
-.hero-card-link{background:none;border:0;padding:0;cursor:pointer;font-family:var(--font-sans);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#fdfaf7;font-size:16px;line-height:24px;font-weight:var(--w-bold)}
-.hero-card-link:hover{color:#efdfc8}
+.hero-card-link{background:none;border:0;padding:0;cursor:pointer;font-family:var(--font-sans);text-decoration:none;text-underline-offset:3px;display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#fdfaf7;font-size:16px;line-height:24px;font-weight:var(--w-bold)}
+.hero-card-link:hover{color:#efdfc8;text-decoration:underline}
+.hero-card-link svg{display:block;flex:none;width:16px;height:16px;fill:currentColor}
+.hero-card-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 /* rvt-button CTA, Style=Subtle (rivet-source .rvt-button--cta.rvt-button--subtle on .rvt-theme-dark):
    no border, transparent background; text accent (brand/ultra-light #fdfaf7) -> accent-strong #efdfc8 on hover. */
 .btn.btn-subtle{border-color:transparent;margin-top:16px}
@@ -6594,12 +6596,12 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* CMS card (2026-12-06): every layout and component page gets a hero card that jumps to its CMS suggestions section.
        It stays hidden until the page's notes have that section. */
     const cmsText = isLayoutPage
-      ? 'Our suggested starting setup for this page type in the CMS. These are just suggestions. Editors can change any of it.'
-      : 'Our thoughts on how this component could be set up in the CMS. These are just suggestions, not final rules.';
+      ? 'A suggested starting setup for this page type in the CMS. These are just suggestions.'
+      : 'Ideas for how this component could be set up in the CMS. These are just suggestions.';
     const aside = `<aside class="hero-card" id="cms-card" hidden aria-labelledby="cms-card-title">
         <h2 class="hero-card-title" id="cms-card-title">CMS suggestions</h2>
         <p class="hero-card-desc">${cmsText}</p>
-        <button class="btn btn-subtle" type="button" id="jump-cms" hidden>See the suggestions${icon('arrowDown')}</button>
+        <button class="hero-card-link" type="button" id="jump-cms" hidden>See the suggestions${icon('arrowDown')}</button>
       </aside>`;
     const sect = sectionOf(c);
     app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions, aside}) + `
