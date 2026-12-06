@@ -1,6 +1,6 @@
 ## What it is
 
-A page for browsing many items of one kind. A hero introduces the topic, one featured card points to the most important item, then rows of cards show the rest, with page numbers when there are more than fit on one page. Quick links, related content and a contact card end the page, above the footer.
+A page for browsing many items of one kind. A hero introduces the topic, one featured card points to the most important item, then rows of cards show the rest, with page numbers when there are more than fit on one page. Related content, a contact card and quick links end the page, above the footer.
 
 - A list of areas of study or programs, like "Explore areas of study"
 - A directory of offices or services, like "Student services"
@@ -43,7 +43,7 @@ The featured card is always a feature card with a photo, whatever the card type.
 
 ## What goes where
 
-Everything under the header sits in one column, top to bottom in this order. The hero always starts the page. Quick links come right after the cards, and the footer always ends the page.
+Everything under the header sits in one column, top to bottom in this order. The hero always starts the page. The footer block always ends the page: related content, the contact card, quick links and the footer.
 
 | Order | Section | Width |
 | --- | --- | --- |
@@ -52,30 +52,48 @@ Everything under the header sits in one column, top to bottom in this order. The
 | 3 | Card grid: section intro and six cards, three across | Content width |
 | 4 | Card grid: section intro and three cards, three across | Content width |
 | 5 | Pagination | Content width |
-| 6 | Quick links: list hub with an image | Content width |
-| 7 | Related content: heading and two cards | Content width |
-| 8 | Contact card | Up to 920px, flush left |
+| 6 | Related content: heading and two cards | Content width |
+| 7 | Contact card, up to 3 | Up to 920px, flush left |
+| 8 | Quick links: single list hub | Up to 920px, flush left |
 | 9 | Footer | Full width |
 
 ## Components on this layout
 
-The components editors can use on this layout. Each name opens its page in a new window, at its CMS setup. Themeable components pick their own theme (Light, Dark or Crimson) in the CMS; the rest follow the page theme.
+The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
 
-| Component | Themeable? | Note |
-| --- | --- | --- |
-| [Hero – Callout](#hero-callout/cms) | <span class="rvt-badge">Yes</span> | Always first |
-| [Card-feature](#card-feature/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | The featured card, and the Category card type. Follows the page theme |
-| [Card grid: section intro](#section-intro-default/cms) | <span class="rvt-badge">Yes</span> | Sets the theme for the cards in it |
-| [Card](#card/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Default card type, and related content. Follows its card grid |
-| [Card-event](#card-event/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Card-news](#card-news/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Card-profile](#card-profile/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Pagination](#pagination/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |  |
-| [List hub](#list-hub/cms) | <span class="rvt-badge">Yes</span> | Quick links, with an image |
-| [Card-contact](#card-contact/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | End of page, right above the footer |
+### Hero
 
-The header, side navigation, breadcrumbs and footer come from the site and the template, so editors don't set them up on the page.
+Always first. Can't be moved or removed.
 
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Hero – Callout](#hero-callout/cms) | Callout (its only type), breadcrumbs in the eyebrow's spot | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+
+### Main page content
+
+Sections editors can add, move, repeat and remove, shown in the order of the example.
+
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Card-feature](#card-feature/cms) | Featured card: Horizontal, Image, with the Featured badge | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card grid](#section-intro-default/cms) | One card type for the page, three across, six cards, intro with no button | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#section-intro-default/cms) | Same card type, three across, three cards | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Pagination](#pagination/cms) | Default | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+
+Card types for the grids: [Card-feature](#card-feature/cms) (Category), [Card](#card/cms) (Default), [Card-event](#card-event/cms), [Card-news](#card-news/cms), [Card-profile](#card-profile/cms). Cards follow their card grid's theme. No more than 6 cards in one grid.
+
+### Footer block
+
+The same on every layout. It always ends the page, in this order. Every part is optional except the footer.
+
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Card](#card/cms) | Default, two across, under a "Related content" heading | Page theme | Tag and title only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card-contact](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Single list hub, "Quick links" eyebrow | Page theme | Titles with the arrow only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Footer](#footer/cms) | Default | Page theme | Comes from the site | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side, so they always line up. The header, side navigation and breadcrumbs come from the site and the template, so editors don't set them up on the page.
 
 ## Layout tips
 
@@ -85,7 +103,7 @@ The header, side navigation, breadcrumbs and footer come from the site and the t
 - **Keep cards even:** Write titles and descriptions of about the same length, so rows look tidy. Every card in a row is as tall as the tallest one
 - **Use page numbers for long lists:** Show the current page with a page on each side, plus First and Last
 - **Line up the bottom of every card:** Cards in a row are the same height, and each card's bottom group (meta, tags) sits at the card's bottom, so it starts on the same line across the row
-- **End the page the same way every time:** Quick links, then related content, then the contact card. Quick links are links only, with no description
+- **End the page the same way every time:** The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links are titles only, with the arrow
 - **Let the hero end on its line:** On a Crimson or Dark section, the colour stops on the hero's own bottom line, like the stat group. The section after it gets the extra space
 
 ## Accessibility checklist
@@ -122,8 +140,8 @@ Check these before the page goes live. Each one names who owns it.
 | Card grids | Section intro (meta, `h2` title, body; no button), then the cards, `spacing/32` below the intro. Three across, `spacing/16` apart in both directions. Under 900px of row width, two across; under 600px, one per row. `layout/section-gap-heading` (96px) above each | Stacked, `spacing/24` apart. `layout/section-gap-heading` (60px) above |
 | Cards | One card type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Image, Outlined; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; every detail and expertise tags) | Same |
 | Pagination | `rvt-pagination`, centered in the content column: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 48px items, `spacing/8` apart. `layout/section-gap` (80px) above | 36px items, `spacing/4` apart; the row wraps. `layout/section-gap` (48px) above |
-| Quick links | `rvt-list-hub`, Image with links, eyebrow "Quick links", four links, no descriptions. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Related content | Section intro with the title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; the section eyebrow and title only), side by side, `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. Up to 920px wide, flush left with the page content. `layout/section-gap` (80px) above | Full width. 48px above |
+| Quick links | `rvt-list-hub`, single list hub, eyebrow "Quick links", titles with the arrow only. Up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
 | Footer | Light footer: it follows the page theme. `layout/section-gap` (80px) above | 48px above |
 | Section themes | Each section picks its own theme. The example's theme switcher shows three setups: **Light**: the hero is Crimson, everything else Light. **Dark**: every section is Dark. **Crimson**: every section is Crimson; nothing changes colour, so only the normal gaps apply. Edged components (stat group, hero callout) have no edge space on their lined side | Same |

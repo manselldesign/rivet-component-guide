@@ -5831,8 +5831,8 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
     </main>`;
     },
     /* Details Page, in the order of the layout: hero (breadcrumbs sit inside it, in the eyebrow's spot), image, text, stats, text, callout (Default: Strong, Left, Sticker; the only callout type on Details pages), images, text, quote (full width), news cards,
-       heading and table, heading and accordion, text, quick links, heading and cards, contact card, footer.
-       Rule for all layouts: quick links are part of the end of the page. They always sit right above related content, the contact card or the footer, whichever comes first. Quick links are links only, with no description. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
+       heading and table, heading and accordion, text, then the footer block.
+       Footer block, the same on every layout (2026-12-06): related content (cards show the tag and title only), contact card (one: horizontal; two or three: vertical, side by side), quick links (titles with the arrow only), footer. The second text block has an unordered list. The last text block (Explore your options) ends with 3 compact sticker cards in a card grid (cap, dollar sign and globe stickers, no eyebrow); a Details page uses no more than 6 cards (more belongs in a card grid layout). Sample content: career preparation at IU Bloomington. */
     'layout-details-page': () => `<main class="lp">
       <div class="wrap">${heroCalloutEl('side', LP_CAREER.hero)}</div>
       ${lpSection(lpImageHub('single', [{src: 'img/layout-details-nursing-study.webp', alt: 'Four IU nursing students in crimson scrubs study together at a table by a large window.'}], 'Photo: Indiana University'))}
@@ -5912,22 +5912,22 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
           {sticker: 'globe', title: 'Gain experience abroad', desc: 'Study, intern or volunteer in another country for a semester or a summer.'}
         ])}
       </div>`)}
-      ${lpNarrow(lpListHub([
-        {title: 'Book a career coaching appointment'},
-        {title: 'Find your school’s career center'},
-        {title: 'Sign up for the career newsletter'}
-      ], {eyebrow: 'Quick links'}))}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Related content</h2>
         <div class="lp-row">${LP_CAREER.cards.map(lpCard).join('')}</div>
       </div>`)}
       ${lpNarrow(lpWith(CONTACTS, 'default', LP_CAREER.contact, () => cardContactEl('horizontal-default')))}
+      ${lpNarrow(lpListHub([
+        {title: 'Book a career coaching appointment'},
+        {title: 'Find your school’s career center'},
+        {title: 'Sign up for the career newsletter'}
+      ], {eyebrow: 'Quick links'}))}
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`
   };
   /* ---------- Card Grid Page (2026-12-05) ----------
      One page for browsing many items of one kind. Order (as in the layout): hero (Hero callout, on a Crimson section), featured card (Horizontal), card grid
-     (section intro + six cards), card grid 2 (section intro + three cards), pagination, quick links, related content (two cards), contact card, footer.
+     (section intro + six cards), card grid 2 (section intro + three cards), pagination, then the footer block: related content (two cards), contact card, quick links, footer.
      "Card type" picks which cards fill both grids: Category (feature cards with images or stickers), Default, Event, News or Profile. Each card type is its own
      sample page with "fake real" IU Bloomington content. Card photos are decorative stand-ins from this guide (Jenn picks final images). */
   /* rvt-pagination, built from its Developer spec checklist: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 40px items Desktop, 36px Mobile. */
@@ -6178,19 +6178,15 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
     const f = d.featured;
     const featured = lpH(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('horizontal', 'image')), f.img, '', ''), 'rvt-card-feature__title', 2);
     const grid = (g, offset) => lpSectionIntro({meta: g.meta, title: g.title, body: g.body}, g.cards.map((c, i) => card(c, i + offset)), 'cards');
-    const quick = lpSwap(LIST_HUB, {
-      links: {eyebrow: 'Quick links', items: d.quick.map(title => ({title}))},
-      image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
-    }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick');
     return `<main class="lp lp--card-grid">
       <div class="lp-band lp-band--theme" data-band><div class="wrap">${hero}</div></div>
       <section class="wrap lp-sec">${featured}</section>
       <section class="wrap lp-sec lp-sec--head">${grid(d.grid1, 0)}</section>
       <section class="wrap lp-sec lp-sec--head">${grid(d.grid2, 6)}</section>
       <section class="wrap lp-sec lp-sec--pagination">${paginationEl(d.page, d.pages, d.last, `${d.grid1.title}, pages`)}</section>
-      <section class="wrap lp-sec lp-sec--head">${quick}</section>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: 'Related content'}, d.related.map(cgRelated), 'two')}</section>
       ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
+      ${lpNarrow(lpListHub(d.quick.map(title => ({title})), {eyebrow: 'Quick links'}))}
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`;
   };

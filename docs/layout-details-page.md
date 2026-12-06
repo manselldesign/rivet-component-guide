@@ -28,7 +28,7 @@ On Mobile both types look the same: one column, no side navigation.
 
 ## What goes where
 
-Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero always starts the page; the breadcrumbs sit inside it, in the eyebrow's spot. Quick links, related content, the contact card and the footer always end it, in that order.
+Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero always starts the page; the breadcrumbs sit inside it, in the eyebrow's spot. The footer block always ends it: related content, the contact card, quick links and the footer, in that order.
 
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
@@ -42,37 +42,54 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | Heading and table | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Heading and accordion | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text block with cards, three across | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| List hub, quick links | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Heading and cards, two side by side (related content) | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Card-contact | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
+| Card-contact, up to 3 | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
+| List hub, quick links | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Quote | Size follows the columns: **Impact** on one-column pages (no side navigation), **Compact** beside the side navigation. Background runs edge to edge; content is flush left with the other sections | Impact (mobile is always one column) |
 | Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 ## Components on this layout
 
-The components editors can use on this layout. Each name opens its page in a new window, at its CMS setup. Themeable components pick their own theme (Light, Dark or Crimson) in the CMS; the rest follow the page theme.
+The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
 
-| Component | Themeable? | Note |
-| --- | --- | --- |
-| [Hero – Callout](#hero-callout/cms) | <span class="rvt-badge">Yes</span> | Always first |
-| [Image hub](#image-hub/cms) | <span class="rvt-badge">Yes</span> | Only with an intro. Without one it follows the page theme |
-| [Text block](#text-block/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |  |
-| [Stat group](#stat-group/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Callout](#callout/cms) | <span class="rvt-badge">Yes</span> | Default only (Strong, Left, Sticker) |
-| [Quote](#quote/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Table](#table/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Table colours follow the section |
-| [Accordion](#accordion/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |  |
-| [Card grid: section intro](#section-intro-default/cms) | <span class="rvt-badge">Yes</span> | Sets the theme for the cards in it. Up to 6 cards on the page |
-| [Card](#card/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Compact and Default. Follows its card grid |
-| [Card-feature](#card-feature/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Card-news](#card-news/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Card-event](#card-event/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Card-profile](#card-profile/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [List hub](#list-hub/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Quick links, end of page. Follows the page theme here |
-| [Card-contact](#card-contact/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | End of page, right above the footer |
+### Hero
 
-The header, side navigation, breadcrumbs and footer come from the site and the template, so editors don't set them up on the page.
+Always first. Can't be moved or removed.
 
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Hero – Callout](#hero-callout/cms) | Callout (its only type), breadcrumbs in the eyebrow's spot | Light | Everything | <span class="rvt-badge">Yes</span> |
+
+### Main page content
+
+Sections editors can add, move, repeat and remove, shown in the order of the example.
+
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Image hub](#image-hub/cms) | Single, photo only (no intro) | Page theme | Image and caption | <span class="rvt-badge">Yes</span> only with an intro |
+| [Text block](#text-block/cms) | Text width | Page theme | Headings, text, lists and links | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Light | Four stats and the note | <span class="rvt-badge">Yes</span> |
+| [Callout](#callout/cms) | Default only: Strong, Left, Sticker | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Quote, name and title | <span class="rvt-badge">Yes</span> |
+| [Card grid](#section-intro-default/cms) | News, two across, no intro | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Table](#table/cms) | Default, under a heading | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Accordion](#accordion/cms) | Default, under a heading | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card grid (in a text block)](#section-intro-default/cms) | Compact, three across, no intro | Light | Sticker, title and description | <span class="rvt-badge">Yes</span> |
+
+No more than 6 cards in one card grid.
+
+### Footer block
+
+The same on every layout. It always ends the page, in this order. Every part is optional except the footer.
+
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Card](#card/cms) | Default, two across, under a "Related content" heading | Page theme | Tag and title only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card-contact](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Single list hub, "Quick links" eyebrow | Page theme | Titles with the arrow only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Footer](#footer/cms) | Default | Page theme | Comes from the site | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side, so they always line up. The header, side navigation and breadcrumbs come from the site and the template, so editors don't set them up on the page.
 
 ## Layout tips
 
@@ -82,8 +99,7 @@ The header, side navigation, breadcrumbs and footer come from the site and the t
 - Use only the Default callout (Strong tone, sticker on the left) on Details pages. It uses the full content width
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
 - Start with the hero (its breadcrumbs are built in), end with the footer
-- Quick links are part of the end of the page. Always place them right above related content, the contact card or the footer, whichever comes first. This applies to every layout
-- Keep quick links simple: links only, with no description under them
+- The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links are titles only, with the arrow
 - Use no more than 6 cards on a Details page (two rows of 3). If you need more, use a card grid layout instead
 - When a section starts with its own heading, don't add extra space above it
 
@@ -128,6 +144,6 @@ Check these before the page goes live. Each one names who owns it.
 | Content width | Stat groups use the full content width. Image hubs use the full content width too. Everything ends at the same right edge as the header buttons (24px from the edge) | Image hubs use the full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Their content lines up flush left with the other sections | Same |
 | Footer | Light footer: it follows the page theme, so it is Light on a Light page (only the quote band turns Crimson). With side navigation: spans the whole space to the right of the menu (from the menu border to the window edge), content at the page gutter. Without side navigation: spans the full window like the header, `spacing/24` gutter, flush left with the header lockup | Page gutter, same as the header |
-| Quick links | Links only, no description. Always the last section before related content, the contact card or the footer, whichever comes first. Same on every layout | Same |
+| Footer block | Same on every layout, in this order: related content (two Default cards, tag and title only), contact card (one: Horizontal; two or three: Vertical, side by side, `spacing/16` apart, wrapping under 280px each), quick links (single list hub, titles and arrows only), footer. Each part keeps its own space above | Same; contact cards stack |
 | Side by side | Two cards in a row, `spacing/16` apart (16px); they stack when the row is under 600px wide | Stacked, `spacing/16` apart (16px) |
 | Cards in a text block | Compact, Raised cards (Plain or Sticker, the eyebrow is optional), three across, `spacing/16` apart (16px), each row as tall as its tallest card. `spacing/32` above (32px). No more than 6 cards on the page | Stacked, `spacing/16` apart (16px). `spacing/32` above (24px) |

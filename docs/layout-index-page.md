@@ -37,7 +37,7 @@ Index pages are top-level pages, so the hero has no breadcrumbs.
 
 ## What goes where
 
-Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero always starts the page. Quick links and the footer always end it, in that order.
+Everything under the header sits in one column, top to bottom in this order. Optional sections can be left out. Sections that can be reordered can move or repeat as the content needs. The hero always starts the page. The footer block always ends it (related content, contact card, quick links, footer); this example uses quick links and the footer.
 
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
@@ -56,26 +56,46 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 
 ## Components on this layout
 
-The components editors can use on this layout. Each name opens its page in a new window, at its CMS setup. Themeable components pick their own theme (Light, Dark or Crimson) in the CMS; the rest follow the page theme.
+The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
 
-| Component | Themeable? | Note |
-| --- | --- | --- |
-| [Hero – Statement](#hero-statement/cms) | <span class="rvt-badge">Yes</span> | One, two or three images |
-| [Hero – Feature](#hero-feature/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Hero – Split](#hero-split/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Stat group](#stat-group/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Card grid: section intro](#section-intro-default/cms) | <span class="rvt-badge">Yes</span> | Featured cards and news cards. Sets the theme for the cards in it |
-| [Card-feature](#card-feature/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Card-news](#card-news/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
-| [Text Essay](#text-essay/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Image hub](#image-hub/cms) | <span class="rvt-badge">Yes</span> | Only with an intro. Without one it follows the page theme |
-| [List hub](#list-hub/cms) | <span class="rvt-badge">Yes</span> | Text with links, and quick links at the end of the page |
-| [Billboard](#billboard/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Quote](#quote/cms) | <span class="rvt-badge">Yes</span> |  |
-| [Callout](#callout/cms) | <span class="rvt-badge">Yes</span> |  |
+### Hero
 
-The header, side navigation, breadcrumbs and footer come from the site and the template, so editors don't set them up on the page.
+Always first. Pick one hero type.
 
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Hero – Statement](#hero-statement/cms) | One, two or three images (suggested) | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+| [Hero – Feature](#hero-feature/cms) | Wide photo with an "On this page" list | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+| [Hero – Split](#hero-split/cms) | Tall photo with an "On this page" list | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+
+### Main page content
+
+Sections editors can add, move, repeat and remove, shown in the order of the example.
+
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Four stats and the note | <span class="rvt-badge">Yes</span> |
+| [Card grid](#section-intro-default/cms) | Feature, Left, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Text Essay](#text-essay/cms) | One column | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Image hub](#image-hub/cms) | With an intro | Light | Images, intro and caption | <span class="rvt-badge">Yes</span> only with an intro |
+| [List hub](#list-hub/cms) | Text with links | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+| [Billboard](#billboard/cms) | Stacked | Crimson | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#section-intro-default/cms) | News, Centered, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Quote, name and title | <span class="rvt-badge">Yes</span> |
+| [Callout](#callout/cms) | Default | Light | Everything | <span class="rvt-badge">Yes</span> |
+
+### Footer block
+
+The same on every layout. It always ends the page, in this order. Every part is optional except the footer.
+
+| Component | Type | Theme | Shows | Themeable? |
+| --- | --- | --- | --- | --- |
+| [Card](#card/cms) | Default, two across, under a "Related content" heading | Page theme | Tag and title only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card-contact](#card-contact/cms) | One contact: Horizontal. Two or three: Vertical, side by side | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | Single list hub, "Quick links" eyebrow | Page theme | Titles with the arrow only | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Footer](#footer/cms) | Default | Page theme | Comes from the site | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+
+Up to 3 contact cards. One shows as the wide horizontal card; two or three switch to vertical cards side by side, so they always line up. The header, side navigation and breadcrumbs come from the site and the template, so editors don't set them up on the page.
 
 ## Layout tips
 
@@ -84,8 +104,7 @@ The header, side navigation, breadcrumbs and footer come from the site and the t
 - Keep the text essay short: a title, one or two paragraphs and up to two buttons. It stays in its own 640px column, centered on the page
 - Write for the people you most want to reach. On a home page, that's usually prospective students: lead with what life at IU is like, then how to visit and apply
 - Let the quote run edge to edge. Its text still lines up with the rest of the page
-- Quick links are part of the end of the page. Always place them right above the footer, or above related content or a contact card if the page has one
-- Keep quick links simple: links only, with no description under them
+- The footer block always ends the page, the same on every layout: related content, the contact card (up to 3), quick links, then the footer. Quick links are titles only, with the arrow
 - Show three cards in a row. Every card in a row is as tall as the tallest one. On tablets the cards go two across so they never get squeezed
 - Cards have 24px of padding on every side
 - When a section starts with its own heading, it gets more space above it so the page reads in clear chunks
