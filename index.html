@@ -3261,6 +3261,8 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 }
 /* Contact card: 920px wide, flush left with the page content on every type (it is not centered like the Details Page text). */
 .lp.lp--card-grid .lp-narrow{margin-inline:0}
+/* With side navigation (2 columns, 2026-12-06): the contact card fills the content column, the same width as the card grids and related content. */
+body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* Pagination: centered in the content column (2026-12-06). */
 .lp.lp--card-grid .lp-sec--pagination .rvt-pagination__list{justify-content:center}
 /* Card grids (every layout, 2026-12-06): cards in a row are the same height, and each card's bottom group (meta, tags) is pushed to the card's bottom,
