@@ -214,7 +214,10 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose h2{scroll-margin-top:24px}
 .prose a.cms-link{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);text-decoration:none} /* links to a component's CMS suggestions: new-window icon on the left, underline only on hover (2026-12-06) */
 .prose a.cms-link:hover .cms-link__text,.prose a.cms-link:focus-visible .cms-link__text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.prose td ul{margin:0;padding-left:20px}
+.prose td ul{margin:0;padding:0;gap:var(--rvt-spacing-8)} /* lists in table cells (e.g. Hide): bullets sit flush left with the column header text (2026-12-06) */
+.prose td ul>li{padding-left:calc(6px + var(--rvt-spacing-8))}
+.prose td ul>li::before{left:0;top:9px}
+@media (max-width:767px){.prose td ul>li::before{top:7px}}
 .prose .cms-sub{display:block;padding-left:var(--rvt-spacing-8)} /* sub-field rows (↳) in the CMS setup tables, 8px in */
 
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------

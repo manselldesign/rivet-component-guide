@@ -87,13 +87,13 @@ Up to 12 cards in one card grid. Cards follow their card grid's theme.
 > [!default] Card notes in the CMS
 > When an editor picks a card type, a quick note shows what that card is for, so the choice is easy.
 
-| Card type | Component | Note in the dropdown |
-| --- | --- | --- |
-| Category | [Card – feature](#card-feature/cms) | A broad topic that leads to more pages, with a photo or sticker |
-| Default | [Card](#card/cms) | All-purpose card with a photo, for pages, programs or resources |
-| Event | [Card – event](#card-event/cms) | An upcoming event, with its date, time and place |
-| News | [Card – news](#card-news/cms) | A story or announcement, with its date |
-| Profile | [Card – profile](#card-profile/cms) | A person, like a faculty or staff member |
+| Card type | Component | Hide | Note in the dropdown |
+| --- | --- | --- | --- |
+| Category | [Card – feature](#card-feature/cms) | Badge | A broad topic that leads to more pages, with a photo or sticker |
+| Default | [Card](#card/cms) | <ul><li>List</li><li>Tags</li><li>Badge</li></ul> | All-purpose card with a photo, for pages, programs or resources |
+| Event | [Card – event](#card-event/cms) | Badge | An upcoming event, with its date, time and place |
+| News | [Card – news](#card-news/cms) | <ul><li>Tags</li><li>Badge</li></ul> | A story or announcement, with its date |
+| Profile | [Card – profile](#card-profile/cms) | Nothing | A person, like a faculty or staff member |
 
 The contact card isn't in the card type list. It has its own spot in the footer block.
 

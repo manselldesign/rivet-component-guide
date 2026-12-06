@@ -83,14 +83,14 @@ Up to 12 cards in one card grid.
 > [!default] Card notes in the CMS
 > When an editor picks a card type, a quick note shows what that card is for, so the choice is easy.
 
-| Card type | Component | Note in the dropdown |
-| --- | --- | --- |
-| Compact | [Card](#card/cms) | Small text-only card for short lists of links |
-| Default | [Card](#card/cms) | All-purpose card with a photo, for pages, programs or resources |
-| Feature | [Card – feature](#card-feature/cms) | Large card for a topic or category, like an area of study |
-| News | [Card – news](#card-news/cms) | A story or announcement, with its date |
-| Event | [Card – event](#card-event/cms) | An upcoming event, with its date, time and place |
-| Profile | [Card – profile](#card-profile/cms) | A person, like a faculty or staff member |
+| Card type | Component | Hide | Note in the dropdown |
+| --- | --- | --- | --- |
+| Compact | [Card](#card/cms) | <ul><li>Image</li><li>List</li><li>Bottom row</li><li>Badge</li></ul> | Small text-only card for short lists of links |
+| Default | [Card](#card/cms) | <ul><li>List</li><li>Tags</li><li>Badge</li></ul> | All-purpose card with a photo, for pages, programs or resources |
+| Feature | [Card – feature](#card-feature/cms) | Badge | Large card for a topic or category, like an area of study |
+| News | [Card – news](#card-news/cms) | <ul><li>Tags</li><li>Badge</li></ul> | A story or announcement, with its date |
+| Event | [Card – event](#card-event/cms) | Badge | An upcoming event, with its date, time and place |
+| Profile | [Card – profile](#card-profile/cms) | Nothing | A person, like a faculty or staff member |
 
 The contact card isn't in the card type list. It has its own spot in the footer block.
 
