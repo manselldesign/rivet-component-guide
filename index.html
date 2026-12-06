@@ -2657,7 +2657,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 /* rvt-text-block (internal use): rows stack with no gap. Every row carries its own space ABOVE and nothing has space below, so rows can be
    added, removed or reordered and the rhythm holds. No "first row" or "what comes next" exceptions.
    Section heading (H1 row) heading 3xl strong, spacing/96 above, with an optional tag above the title (spacing/8 apart); H2 heading 2xl strong, spacing/48 above; H3 heading lg strong, spacing/40 above;
-   paragraph body base regular, spacing/20 above (spacing/24 between paragraphs); list spacing/16 above; CTA group spacing/24 above;
+   paragraph body base regular, spacing/16 above (spacing/24 right under a section heading); list spacing/16 above; CTA group spacing/24 above;
    any component row (list hub, table, image hub, quote, note, accordion, stats) spacing/32 above. The tokens scale on Mobile by themselves. */
 .rvt-text-block>*{margin:0}
 .rvt-text-block__h1,.rvt-text-block__h2,.rvt-text-block__h3{color:var(--rvt-text-strong)}
@@ -2670,6 +2670,8 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 .rvt-text-block__tag{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-strong)}
 .rvt-text-block>p{max-width:var(--rvt-layout-reading-width);margin-top:var(--rvt-spacing-16);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
 /* Paragraph row: spacing/16 above, wherever it sits (2026-12-06, matches Figma; no paragraph-after-paragraph rule) */
+/* Section heading to its first paragraph: spacing/24 (2026-12-06). Only the paragraph right under a section heading; H3s keep spacing/16. */
+.rvt-text-block__h1+p,.rvt-text-block__heading+p{margin-top:var(--rvt-spacing-24)}
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-32)}
 /* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.

@@ -155,6 +155,7 @@ Check these before the page goes live.
 | Last section before the footer | If coloured, keeps `layout/section-edge` inside its colour at the bottom. The footer is edged, so it adds none | 72px |
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Themes | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
+| Section heading to its first paragraph | `spacing/24` (24px). Other paragraphs, including under H3s, keep `spacing/16` | 24px |
 | Headline inside running text | `spacing/80` above (80px) | 60px |
 | Text width | 920px cap: text blocks, tables, list hubs, contact cards, and cards that sit with text | Full content width |
 | Reading width | Body text stops at `layout/reading-width` (800px); 14px text at `layout/reading-width-sm` (640px). Only the text is capped; it stays flush left | Fills the screen |
