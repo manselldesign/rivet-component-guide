@@ -57,6 +57,26 @@ Everything under the header sits in one column, top to bottom in this order. The
 | 8 | Contact card | Up to 920px, flush left |
 | 9 | Footer | Full width |
 
+## Components on this layout
+
+The components editors can use on this layout. Each name opens its page in a new window, at its CMS setup. Themeable components pick their own theme (Light, Dark or Crimson) in the CMS; the rest follow the page theme.
+
+| Component | Themeable? | Note |
+| --- | --- | --- |
+| [Hero – Callout](#hero-callout/cms) | <span class="rvt-badge">Yes</span> | Always first |
+| [Card-feature](#card-feature/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | The featured card, and the Category card type. Follows the page theme |
+| [Card grid: section intro](#section-intro-default/cms) | <span class="rvt-badge">Yes</span> | Sets the theme for the cards in it |
+| [Card](#card/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Default card type, and related content. Follows its card grid |
+| [Card-event](#card-event/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
+| [Card-news](#card-news/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
+| [Card-profile](#card-profile/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
+| [Pagination](#pagination/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |  |
+| [List hub](#list-hub/cms) | <span class="rvt-badge">Yes</span> | Quick links, with an image |
+| [Card-contact](#card-contact/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | End of page, right above the footer |
+
+The header, side navigation, breadcrumbs and footer come from the site and the template, so editors don't set them up on the page.
+
+
 ## Layout tips
 
 - **Line it up:** Every section shares the same left and right edges. Only the contact card is narrower, and it stays flush left

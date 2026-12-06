@@ -54,6 +54,29 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | List hub, quick links | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
+## Components on this layout
+
+The components editors can use on this layout. Each name opens its page in a new window, at its CMS setup. Themeable components pick their own theme (Light, Dark or Crimson) in the CMS; the rest follow the page theme.
+
+| Component | Themeable? | Note |
+| --- | --- | --- |
+| [Hero – Statement](#hero-statement/cms) | <span class="rvt-badge">Yes</span> | One, two or three images |
+| [Hero – Feature](#hero-feature/cms) | <span class="rvt-badge">Yes</span> |  |
+| [Hero – Split](#hero-split/cms) | <span class="rvt-badge">Yes</span> |  |
+| [Stat group](#stat-group/cms) | <span class="rvt-badge">Yes</span> |  |
+| [Card grid: section intro](#section-intro-default/cms) | <span class="rvt-badge">Yes</span> | Featured cards and news cards. Sets the theme for the cards in it |
+| [Card-feature](#card-feature/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
+| [Card-news](#card-news/cms) | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | Follows its card grid |
+| [Text Essay](#text-essay/cms) | <span class="rvt-badge">Yes</span> |  |
+| [Image hub](#image-hub/cms) | <span class="rvt-badge">Yes</span> | Only with an intro. Without one it follows the page theme |
+| [List hub](#list-hub/cms) | <span class="rvt-badge">Yes</span> | Text with links, and quick links at the end of the page |
+| [Billboard](#billboard/cms) | <span class="rvt-badge">Yes</span> |  |
+| [Quote](#quote/cms) | <span class="rvt-badge">Yes</span> |  |
+| [Callout](#callout/cms) | <span class="rvt-badge">Yes</span> |  |
+
+The header, side navigation, breadcrumbs and footer come from the site and the template, so editors don't set them up on the page.
+
+
 ## Layout tips
 
 - Line every section up on the same left and right edges. Card rows, list hubs, billboards, the callout and quick links all use the full content width

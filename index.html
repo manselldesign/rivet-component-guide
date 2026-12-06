@@ -6586,10 +6586,11 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
   /* ---------- Detail ---------- */
   async function renderDoc(c) {
     document.title = c.name + ' · Rivet 3 Guide';
-    const isLayoutPage = c.slug.startsWith('layout-'); // layouts: the hero links down to the CMS setup section instead of Figma (2026-12-05)
+    const isLayoutPage = c.slug.startsWith('layout-'); // layouts: the hero links down to the components table instead of Figma; CMS setup lives on each component page (2026-12-06)
     const actions = (isLayoutPage
-        ? `<button class="btn" type="button" id="jump-cms" hidden>Jump to CMS setup${icon('arrowDown')}</button>`
-        : (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : ''))
+        ? `<button class="btn" type="button" id="jump-components" hidden>Jump to components${icon('arrowDown')}</button>`
+        : (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : '')
+          + `<button class="btn" type="button" id="jump-cms" hidden>Jump to CMS setup${icon('arrowDown')}</button>`)
       + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
     const sect = sectionOf(c);
     app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions}) + `
@@ -6609,7 +6610,7 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
         if (!r.ok) throw new Error(r.status);
         cache[c.slug] = await r.text();
       }
-      if (location.hash.slice(1) !== c.slug) return;
+      if (hashSlug() !== c.slug) return;
       const html = marked.parse(preprocess(cache[c.slug]), {gfm: true, breaks: false});
       prose.innerHTML = DOMPurify.sanitize(html);
       enhance(prose);
@@ -6628,6 +6629,9 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
         });
       }
       prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      /* Links to a component's CMS setup (#slug/cms, used in the layouts' components tables) open in a new window (2026-12-06) */
+      prose.querySelectorAll('a[href$="/cms"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener';
+        a.insertAdjacentHTML('beforeend', '<span class="sr-only"> (opens in a new window)</span>'); });
       /* CMS setup tables: a field that only appears after the choice above it starts with ↳ and sits 8px in (2026-12-05) */
       prose.querySelectorAll('table tbody tr > :first-child').forEach(cell => {
         if (!cell.textContent.trim().startsWith('↳')) return;
@@ -6664,6 +6668,9 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
       };
       wireJump('jump-dev', /developer spec/i);
       wireJump('jump-cms', /^\s*cms setup/i);
+      wireJump('jump-components', /^\s*components on this layout/i);
+      /* Opened as #slug/cms: go straight to the CMS setup section once the notes are in */
+      if (hashSub() === 'cms') { const b = document.getElementById('jump-cms'); if (b && !b.hidden) b.click(); }
     } catch (e) {
       prose.innerHTML = `<p>This page's notes could not be loaded (docs/${esc(c.slug)}.md). Republish the component with <code>/doc-publish ${esc(c.slug)}</code>.</p>`;
     }
@@ -6873,8 +6880,11 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 
   const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details'];
   let themePage = null; // the example page whose theme choice is current
+  /* A page's hash is #slug, or #slug/section to land on a section of it (like #callout/cms) */
+  function hashSlug() { return decodeURIComponent(location.hash.slice(1)).split('/')[0]; }
+  function hashSub() { return decodeURIComponent(location.hash.slice(1)).split('/')[1] || ''; }
   function route() {
-    const slug = decodeURIComponent(location.hash.slice(1));
+    const slug = hashSlug();
     const c = slug && (list.find(x => x.slug === slug) || layouts.find(x => x.slug === slug));
     const onDoc = slug !== 'token-changes' && !!c;
     /* Header links and the side menu follow the section you are in. */
