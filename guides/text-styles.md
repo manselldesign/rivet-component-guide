@@ -72,11 +72,27 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
 
 ## Spacing
-Every gap, padding and margin uses a `spacing/*` token (`--rvt-spacing-*`). Small steps are fixed; from 28 up they shrink on Mobile (under 768px) on their own, so don't add your own mobile overrides.
 
-| Token | Desktop | Mobile |
+Every space in Rivet follows three rules. If you remember nothing else, remember these:
+
+1. **Space goes on top.** Each item sets the space above itself, never below. The gap between two things is always the top space of the second one, so you can add, remove or reorder anything and the rhythm holds.
+2. **Components only space their insides.** Padding and gaps inside a component use `spacing/*` tokens. A component never adds space outside itself.
+3. **The page spaces the sections.** The space between sections comes from four `layout/*` tokens, chosen by what the next section is and whether the theme changes.
+
+Every value is a token, so Mobile sizes apply on their own. Never add your own mobile overrides.
+
+### Spacing tokens
+
+There are two sets. **Fixed** tokens are the same size on every screen, and the number in the name is the size. **Responsive** tokens tighten on Mobile (under 768px). When in doubt, use fixed.
+
+| Fixed | Size (every screen) |
+| --- | --- |
+| `spacing/0`, `/2`, `/4`, `/6`, `/8`, `/12`, `/16`, `/20`, `/24` | 0, 2, 4, 6, 8, 12, 16, 20, 24 |
+| `spacing/28`, `/32`, `/36`, `/40`, `/48`, `/56`, `/64` | 28, 32, 36, 40, 48, 56, 64 |
+| `spacing/80`, `/96`, `/128`, `/160`, `/192` | 80, 96, 128, 160, 192 |
+
+| Responsive | Desktop | Mobile |
 | --- | --- | --- |
-| `spacing/0`, `/4`, `/8`, `/12`, `/16`, `/20`, `/24` | 0, 4, 8, 12, 16, 20, 24 | Same |
 | `spacing/responsive/2xs` | 28 | 24 |
 | `spacing/responsive/xs` | 32 | 24 |
 | `spacing/responsive/sm` | 36 | 28 |
@@ -90,25 +106,60 @@ Every gap, padding and margin uses a `spacing/*` token (`--rvt-spacing-*`). Smal
 | `spacing/responsive/6xl` | 160 | 120 |
 | `spacing/responsive/7xl` | 192 | 144 |
 
-- **Page gutters** use `spacing/16` (Mobile) and `spacing/24` (768px and up). Both are fixed, so gutters never shrink by surprise.
-- **Space goes on top:** each item adds space above itself (`margin-top` / `padding-top`), never below, so any component paired with text stays consistent.
-- **Paragraph spacing** (`--rvt-type-paragraph-spacing-step-01` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs in a text style.
-- **Radius:** `border-radius/sm` 2, `/md` 4, `/lg` 8, `/full` (pills, circles).
+- **Use fixed** for small, tight space that should look the same everywhere: inside buttons, cards, tags and inputs, gaps between cards (`spacing/16`), and page gutters.
+- **Use responsive** for big padding that would waste room on a phone, like the inside of heroes and billboards.
+- In code: `--rvt-spacing-32`, `--rvt-spacing-responsive-xs`.
 
 ### Page spacing (between sections)
 
-The page, not the component, sets the space between sections, always on top of the lower section. Every section has its own theme (Light, Dark or Crimson). Use these four layout tokens; each carries its own Mobile value, so there are no mobile overrides.
+The page, not the component, sets the space between sections. It always sits on top of the lower section. Each `layout/*` token has its own Mobile value.
+
+```
+  Header
+     ↕  layout/page-top ............. 96 / 60   above the hero
+  Hero
+     ↕  layout/section-gap .......... 80 / 48   same theme as the section above
+  Section
+     ↕  layout/section-gap-heading .. 96 / 60   the section opens with a heading
+  Section that opens with a heading
+     ↕  layout/section-edge ......... 128 / 72  the theme changes (each side, in its own colour)
+  Crimson section                                or a feature: quote, text essay, image hub with an intro
+     ↕  0 ........................... 0         next to an edged component (stat group, footer):
+  Stat group                                     the colour ends on its line
+     ↕  layout/section-gap .......... 80 / 48
+  Footer
+```
 
 | Token | When | Desktop | Mobile |
 | --- | --- | --- | --- |
-| `layout/page-top` | Header to the first section (hero) | 96 | 60 |
+| `layout/page-top` | Header to the hero | 96 | 60 |
 | `layout/section-gap` | Same theme as the section above | 80 | 48 |
-| `layout/section-gap-heading` | Same theme, the section starts with a heading (section intro, list hub) | 96 | 60 |
-| `layout/section-edge` | The theme changes: each section pads its own side, next to an open component (text, photos, cards) | 128 | 72 |
-| none (0) | The theme changes next to an edged component (own full-width lines: stat group): the colour ends on its line | 0 | 0 |
-| `layout/section-edge` | Feature sections, always (quote, text essay, image hub with an intro): above them and above the section after them, even when the theme doesn't change | 128 | 72 |
+| `layout/section-gap-heading` | Same theme, and the section opens with a heading (section intro, list hub, card grid with intro, text block section heading) | 96 | 60 |
+| `layout/section-edge` | The theme changes next to an open component (text, photos, cards): each side gets it, in its own colour | 128 | 72 |
+| `layout/section-edge` | Feature sections, always (quote, text essay, image hub with an intro): above them and above the section after them | 128 | 72 |
+| 0 | The theme changes next to an edged component (stat group, hero callout, footer): the colour ends on its line | 0 | 0 |
 
-In code: compare each section's theme with the section before and after it, and add `--rvt-layout-section-edge` only where it differs. Feature sections (quote, text essay, image hub with an intro) are the exception: they always get `--rvt-layout-section-edge` above them and above the section after them.
+In code: compare each section's theme with the one before and after it, and add `--rvt-layout-section-edge` only where it differs. Feature sections always get it.
+
+### Inside text (text blocks)
+
+| Item | Space above | Desktop | Mobile |
+| --- | --- | --- | --- |
+| Section heading | `layout/section-gap-heading` | 96 | 60 |
+| Paragraph right under a section heading | `spacing/24` | 24 | 24 |
+| H2 | `spacing/responsive/lg` | 48 | 36 |
+| H3 | `spacing/responsive/md` | 40 | 32 |
+| Paragraph (any other), list | `spacing/16` | 16 | 16 |
+| Button group | `spacing/24` | 24 | 24 |
+| Component (image hub, quote, note, list hub, table, accordion, stats, cards) | `spacing/responsive/xs` | 32 | 24 |
+
+### Everything else
+
+- **Page gutters:** `spacing/16` on Mobile, `spacing/24` from 768px up, 40 beside the side menu (Desktop only).
+- **Card grids:** cards sit `spacing/16` apart, both ways. Up to 12 cards per grid.
+- **Footer block:** related content (opens with a heading), then contact cards, quick links and the footer, each `layout/section-gap` above.
+- **Paragraph spacing** (`--rvt-type-paragraph-spacing-step-01` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs inside a text style.
+- **Radius:** `border-radius/sm` 2, `/md` 4, `/lg` 8, `/full` (pills, circles).
 
 ## Page containers
 

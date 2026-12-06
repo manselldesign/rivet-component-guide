@@ -149,14 +149,14 @@ Check these before the page goes live.
 | Space above the hero | `layout/page-top` (96px). The hero has no top or bottom space of its own | `layout/page-top` (60px) |
 | Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. One row; long trails scroll sideways. No breadcrumbs row under the hero. With side navigation the menu starts `spacing/responsive/sm` below the header and its title sits `spacing/responsive/sm` under Back, lining up with the breadcrumbs | Trail wraps |
 | Gap, same theme | `layout/section-gap` (80px) | 48px |
-| Gap above a section heading | `layout/section-gap-heading` (96px). The heading has no top space of its own | 60px |
+| Gap above a section heading | `layout/section-gap-heading` (96px). In a text block the section heading carries this space itself, so the section adds nothing more | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's colour. 0 next to an edged component: the colour ends on its line | 72px; 0 edged |
 | Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including the callout (keeps its darker box on Crimson), list hubs and card rows | Same |
 | Last section before the footer | If coloured, keeps `layout/section-edge` inside its colour at the bottom. The footer is edged, so it adds none | 72px |
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Themes | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
 | Section heading to its first paragraph | `spacing/24` (24px). Other paragraphs, including under H3s, keep `spacing/16` | 24px |
-| Headline inside running text | `spacing/responsive/3xl` above (80px) | 60px |
+| Section heading inside running text | `layout/section-gap-heading` above (96px), the same as any section heading | 60px |
 | Text width | 920px cap: text blocks, tables, list hubs, contact cards, and cards that sit with text | Full content width |
 | Reading width | Body text stops at `layout/reading-width` (800px); 14px text at `layout/reading-width-sm` (640px). Only the text is capped; it stays flush left | Fills the screen |
 | Content width | Stat groups and image hubs. Everything ends at the header buttons' right edge (24px from the edge) | Image hubs: full content width |

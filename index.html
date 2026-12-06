@@ -2664,11 +2664,11 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
    any component row (list hub, table, image hub, quote, note, accordion, stats) spacing/responsive/xs above. The tokens scale on Mobile by themselves. */
 .rvt-text-block>*{margin:0}
 .rvt-text-block__h1,.rvt-text-block__h2,.rvt-text-block__h3{color:var(--rvt-text-strong)}
-.rvt-text-block__h1{margin-top:var(--rvt-spacing-responsive-4xl);font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-text-block__h1{margin-top:var(--rvt-layout-section-gap-heading);font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h2{margin-top:var(--rvt-spacing-responsive-lg);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h3{margin-top:var(--rvt-spacing-responsive-md);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-/* Optional tag: part of the section heading, not a row of its own. The heading group carries the spacing/responsive/4xl; the tag sits above the title, spacing/8 apart. */
-.rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-spacing-responsive-4xl)}
+/* Optional tag: part of the section heading, not a row of its own. The heading group carries layout/section-gap-heading (96 / 60); the tag sits above the title, spacing/8 apart. */
+.rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-layout-section-gap-heading)}
 .rvt-text-block__heading>*{margin:0}
 .rvt-text-block__tag{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-strong)}
 .rvt-text-block>p{max-width:var(--rvt-layout-reading-width);margin-top:var(--rvt-spacing-16);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
@@ -3013,7 +3013,6 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   body.is-frame.has-rail .rail-after-back{padding-top:var(--rvt-spacing-responsive-sm)}
   body.is-frame.has-rail .rail-title{line-height:20px;padding-bottom:15px}
 }
-.lp-sec{padding-top:var(--rvt-spacing-responsive-2xl)}
 /* Footer in a layout (2026-11-30). Without side navigation it follows the header's rules: on Desktop its content sits spacing/24 from the left
    and right edges, flush left with the header lockup, with no max width (below 1024px both use the page gutter).
    With side navigation it stays in the main content column, flush left with the other sections. */
@@ -3055,8 +3054,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* ---------- Index Page layout (2026-12-02) ----------
    Rule for the Index Page (Figma and here): card rows, the "Text with links" list hub, billboards, the callout and quick links all use the full content width,
    so every section's left and right edges line up. Only the text essay stays at text width, centered in its band.
-   A section that opens with a section heading (section intros, list hubs) has spacing/responsive/4xl above it; everything else spacing/responsive/2xl. */
-.lp-sec--head{padding-top:var(--rvt-spacing-responsive-4xl)}
+   Space between sections: see "Page spacing rules" below (layout/* tokens). */
 .lp-stack--billboards{gap:var(--rvt-spacing-responsive-2xl)}
 /* rvt-section-intro (Default type: Featured card grid and Default card grid), in a layout. The section's own padding is set to 0; the layout spacing does the work.
    Left: text on the left, the button on the right, bottom-aligned, spacing/responsive/2xl apart. Centered: stacked and centered, spacing/responsive/md to the button. */
@@ -3158,10 +3156,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   .rvt-text-essay--two-col .rvt-text-essay__actions{align-items:flex-start}
 }
 
-/* ---------- Page spacing rules (2026-12-03, Index and Details layouts, matches Figma) ----------
-   Components carry only their inside spacing. The page sets the space between them, always on top:
-   regular gap spacing/responsive/3xl (60 mobile); big gap spacing/responsive/5xl (96 mobile) above section intros and text section headings,
-   and next to a crimson band (above it and above whatever follows it); crimson next to crimson 0.
+/* ---------- Page spacing rules (one set, 2026-12-06, matches Figma and Foundations > Spacing) ----------
+   Components carry only their inside spacing. The page sets the space between sections, always on top, with the layout/* tokens
+   (each has its own Mobile value, so no mobile overrides): layout/section-gap (80 / 48), layout/section-gap-heading (96 / 60) when a
+   section opens with a heading (text block section headings too), layout/section-edge (128 / 72) where the theme changes and around
+   feature sections. The theme-aware rules for direct children of .lp are further down.
    Space above the hero: spacing/responsive/4xl, spacing/responsive/3xl beside the side menu (so the breadcrumbs line up with the menu title), 32 on mobile.
    Heroes have no outside space of their own (top and bottom 0). */
 .rvt-hero-callout,.rvt-hero-profile,.rvt-hero-feature,.rvt-hero-statement,.rvt-hero-split{padding-top:0;padding-bottom:0}
@@ -3169,15 +3168,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-hero-split__media{padding-top:0;padding-bottom:0}
 .rvt-hero-split__list{padding-bottom:0}
 .lp>.wrap:first-child{padding-top:var(--rvt-spacing-responsive-4xl)}
-.lp-sec{padding-top:var(--rvt-spacing-responsive-3xl)}
-.lp-sec--head{padding-top:var(--rvt-spacing-responsive-5xl)}
-.rvt-text-block__h1,.rvt-text-block__heading{margin-top:var(--rvt-spacing-responsive-3xl)}
+.lp-sec{padding-top:var(--rvt-layout-section-gap)}
+.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading)}
 .rvt-text-block>:first-child{margin-top:0}
 @media (max-width:767px){
   .lp>.wrap:first-child{padding-top:32px}
-  .lp-sec{padding-top:60px}
-  .lp-sec--head{padding-top:96px}
-  .rvt-text-block__h1,.rvt-text-block__heading{margin-top:60px}
 }
 
 /* Quote in a layout beside the side menu: Compact from 1024px up (two columns); below that the page is one column, so it uses Impact. */
