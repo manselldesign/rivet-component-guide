@@ -57,7 +57,7 @@ Everything under the header sits in one column, top to bottom in this order. The
 | 8 | Quick links: single list hub | Up to 920px, flush left |
 | 9 | Footer | Full width |
 
-## Components on this layout
+## CMS suggestions
 
 The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
 
@@ -76,8 +76,8 @@ Sections editors can add, move, repeat and remove, shown in the order of the exa
 | Component | Type | Theme | Shows | Themeable? |
 | --- | --- | --- | --- | --- |
 | [Card-feature](#card-feature/cms) | Featured card: Horizontal, Image, with the Featured badge | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Card grid](#section-intro-default/cms) | One card type for the page, three across, six cards, intro with no button | Light | Everything | <span class="rvt-badge">Yes</span> |
-| [Card grid](#section-intro-default/cms) | Same card type, three across, three cards | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | One card type for the page, three across, six cards, intro with no button | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Same card type, three across, three cards | Light | Everything | <span class="rvt-badge">Yes</span> |
 | [Pagination](#pagination/cms) | Default | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 Card types for the grids: [Card-feature](#card-feature/cms) (Category), [Card](#card/cms) (Default), [Card-event](#card-event/cms), [Card-news](#card-news/cms), [Card-profile](#card-profile/cms). Cards follow their card grid's theme. No more than 6 cards in one grid.

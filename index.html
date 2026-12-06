@@ -169,6 +169,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
    Tag: tag/sm/regular mono 12/16, text/brand. Title: action/xl/strong SemiBold 20/28 (18/24 mobile), text/strong.
    Description: body/base/regular 18/28 (16/24 mobile), text/default, 16px above. Columns: 64px gap. */
 .hero-inner>.hero-cols{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:var(--rvt-spacing-64);align-items:start}
+.hero-inner>.hero-cols:has(>.hero-card[hidden]){grid-template-columns:minmax(0,1fr)} /* CMS card waits until the page has a CMS suggestions section */
 .hero-main>*{max-width:936px}
 .hero-card{background:#14181a;box-shadow:0 2px 6px 0 rgb(0 0 0 / 20%);padding:32px;color:#ffffff}
 .hero-card-tag{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:0;padding:0 0 4px 2px;color:#ffffff}
@@ -6587,14 +6588,21 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* ---------- Detail ---------- */
   async function renderDoc(c) {
     document.title = c.name + ' · Rivet 3 Guide';
-    const isLayoutPage = c.slug.startsWith('layout-'); // layouts: the hero links down to the components table instead of Figma; CMS setup lives on each component page (2026-12-06)
-    const actions = (isLayoutPage
-        ? `<button class="btn" type="button" id="jump-components" hidden>Jump to components${icon('arrowDown')}</button>`
-        : (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : '')
-          + `<button class="btn" type="button" id="jump-cms" hidden>Jump to CMS setup${icon('arrowDown')}</button>`)
+    const isLayoutPage = c.slug.startsWith('layout-'); // layouts have no Figma button; their CMS suggestions sit in the hero card (2026-12-06)
+    const actions = (isLayoutPage ? '' : (c.figma ? `<a class="btn" href="${esc(c.figma)}" target="_blank" rel="noopener">Open in Figma${icon('arrowUpRight')}</a>` : ''))
       + `<button class="btn" type="button" id="jump-dev" hidden>Jump to developer specs${icon('arrowDown')}</button>`;
+    /* CMS card (2026-12-06): every layout and component page gets a hero card that jumps to its CMS suggestions section.
+       It stays hidden until the page's notes have that section. */
+    const cmsText = isLayoutPage
+      ? 'Our suggested starting setup for this page type in the CMS. These are just suggestions. Editors can change any of it.'
+      : 'Our thoughts on how this component could be set up in the CMS. These are just suggestions, not final rules.';
+    const aside = `<aside class="hero-card" id="cms-card" hidden aria-labelledby="cms-card-title">
+        <h2 class="hero-card-title" id="cms-card-title">CMS suggestions</h2>
+        <p class="hero-card-desc">${cmsText}</p>
+        <button class="btn btn-subtle" type="button" id="jump-cms" hidden>See the suggestions${icon('arrowDown')}</button>
+      </aside>`;
     const sect = sectionOf(c);
-    app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions}) + `
+    app.innerHTML = hero({crumbs: [{label: sect.label, href: sect.href}, {label: c.name}], title: c.name, intro: c.summary, actions, aside}) + `
       <main class="wrap detail">
         <article class="doc">${demoSection(c)}<div class="prose" id="prose"><p class="load">Loading…</p></div>
           ${seriesNav(c)}
@@ -6668,8 +6676,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         });
       };
       wireJump('jump-dev', /developer spec/i);
-      wireJump('jump-cms', /^\s*cms setup/i);
-      wireJump('jump-components', /^\s*components on this layout/i);
+      wireJump('jump-cms', /^\s*cms (setup|suggestions)/i);
+      { const b = document.getElementById('jump-cms'), card = document.getElementById('cms-card'); if (b && card && !b.hidden) card.hidden = false; }
       /* Opened as #slug/cms: go straight to the CMS setup section once the notes are in */
       if (hashSub() === 'cms') { const b = document.getElementById('jump-cms'); if (b && !b.hidden) b.click(); }
     } catch (e) {

@@ -88,6 +88,14 @@
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-10"
     },
     {
+      "slug": "card-grid",
+      "name": "Card grid — internal use",
+      "summary": "A row of cards of one kind, with an optional intro. A working tool for our team, not an official Rivet component.",
+      "status": "ready-for-dev",
+      "updated": "2026-12-06",
+      "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=15232-22129"
+    },
+    {
       "slug": "card-contact",
       "name": "Card-contact",
       "summary": "A card that shows people how to reach an office, team or department, with the address, email, phone, website, hours and social links in one place.",

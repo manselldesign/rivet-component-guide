@@ -54,7 +54,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | List hub, quick links | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
 | Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
-## Components on this layout
+## CMS suggestions
 
 The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
 
@@ -75,12 +75,12 @@ Sections editors can add, move, repeat and remove, shown in the order of the exa
 | Component | Type | Theme | Shows | Themeable? |
 | --- | --- | --- | --- | --- |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Four stats and the note | <span class="rvt-badge">Yes</span> |
-| [Card grid](#section-intro-default/cms) | Feature, Left, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Feature, Left, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
 | [Text Essay](#text-essay/cms) | One column | Light | Everything | <span class="rvt-badge">Yes</span> |
 | [Image hub](#image-hub/cms) | With an intro | Light | Images, intro and caption | <span class="rvt-badge">Yes</span> only with an intro |
 | [List hub](#list-hub/cms) | Text with links | Crimson | Everything | <span class="rvt-badge">Yes</span> |
 | [Billboard](#billboard/cms) | Stacked | Crimson | Everything | <span class="rvt-badge">Yes</span> |
-| [Card grid](#section-intro-default/cms) | News, Centered, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | News, Centered, three across, with intro and button | Light | Everything | <span class="rvt-badge">Yes</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Quote, name and title | <span class="rvt-badge">Yes</span> |
 | [Callout](#callout/cms) | Default | Light | Everything | <span class="rvt-badge">Yes</span> |
 

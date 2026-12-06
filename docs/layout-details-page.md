@@ -48,7 +48,7 @@ Everything under the header sits in one column, top to bottom in this order. Opt
 | Quote | Size follows the columns: **Impact** on one-column pages (no side navigation), **Compact** beside the side navigation. Background runs edge to edge; content is flush left with the other sections | Impact (mobile is always one column) |
 | Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
-## Components on this layout
+## CMS suggestions
 
 The suggested starting setup for this page type. Editors can change any of it in the CMS: swap types, change themes, turn parts on or off, and add, move or remove sections. Each name opens that component's CMS setup in a new window. **Page theme** means the component has no theme choice and follows the page.
 
@@ -71,10 +71,10 @@ Sections editors can add, move, repeat and remove, shown in the order of the exa
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Light | Four stats and the note | <span class="rvt-badge">Yes</span> |
 | [Callout](#callout/cms) | Default only: Strong, Left, Sticker | Light | Everything | <span class="rvt-badge">Yes</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Quote, name and title | <span class="rvt-badge">Yes</span> |
-| [Card grid](#section-intro-default/cms) | News, two across, no intro | Light | Everything | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | News, two across, no intro | Light | Everything | <span class="rvt-badge">Yes</span> |
 | [Table](#table/cms) | Default, under a heading | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Accordion](#accordion/cms) | Default, under a heading | Page theme | Everything | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Card grid (in a text block)](#section-intro-default/cms) | Compact, three across, no intro | Light | Sticker, title and description | <span class="rvt-badge">Yes</span> |
+| [Card grid (in a text block)](#card-grid/cms) | Compact, three across, no intro | Light | Sticker, title and description | <span class="rvt-badge">Yes</span> |
 
 No more than 6 cards in one card grid.
 
@@ -132,7 +132,7 @@ Check these before the page goes live. Each one names who owns it.
 | Order | One column: hero (with its breadcrumbs), sections, footer | Same |
 | Spacing rule | Top only. Every section carries the space above it and nothing has space below, so sections can be added, removed or reordered | Same |
 | Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. No separate breadcrumbs row under the hero. The space above the hero is `spacing/96` (96px), with or without side navigation. With side navigation the menu starts `spacing/36` below the header (36px) and the menu title sits `spacing/36` under Back, so it lines up with the breadcrumbs, 96px below the header. One row; a long trail scrolls sideways | Hero keeps `spacing/40` (32px) on top; the trail wraps onto more lines |
-| Space above each section | Themeable sections (see Components on this layout) pick their own theme; the rest follow the page theme. The page sets all space between sections, always on top; components have no outside space. Same theme as the section above: `layout/section-gap` (80px), or `layout/section-gap-heading` (96px) above a section with a heading. Where the theme changes (in this example, around the Crimson quote): `layout/section-edge` (128px) on each side of the change, because the quote and its neighbours are open components; next to an edged component (stat group) none, so the colour ends on its own line. A coloured section that is the last one before the footer still gets `layout/section-edge` inside its colour at the bottom; the footer has its own top line (edged), so it adds no space there | Same theme: `layout/section-gap` (48px), `layout/section-gap-heading` (60px). Theme change: `layout/section-edge` (72px) each side (0 next to an edged component) |
+| Space above each section | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page theme. The page sets all space between sections, always on top; components have no outside space. Same theme as the section above: `layout/section-gap` (80px), or `layout/section-gap-heading` (96px) above a section with a heading. Where the theme changes (in this example, around the Crimson quote): `layout/section-edge` (128px) on each side of the change, because the quote and its neighbours are open components; next to an edged component (stat group) none, so the colour ends on its own line. A coloured section that is the last one before the footer still gets `layout/section-edge` inside its colour at the bottom; the footer has its own top line (edged), so it adds no space there | Same theme: `layout/section-gap` (48px), `layout/section-gap-heading` (60px). Theme change: `layout/section-edge` (72px) each side (0 next to an edged component) |
 | Space above the hero | `layout/page-top` (96px), with or without side navigation; the menu title lines up with the breadcrumbs. The hero itself has no top or bottom space | `layout/page-top` (60px) |
 | Section that opens with a section heading | `layout/section-gap-heading` above the section (96px). The heading itself has no space above when it comes first | `layout/section-gap-heading` (60px) |
 | Feature sections: quote, text essay, image hub with an intro | Always `layout/section-edge` (128px) above them and above the section after them, even when the themes around them are the same, so they always have room to breathe. Where the theme does change, the normal theme-change rule applies on each side. A plain photo image hub (no intro, in running text) keeps the normal gaps | `layout/section-edge` (72px) |
