@@ -63,7 +63,7 @@ Shared rules: background `background/default`, no rule. The left and right outer
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
 | Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`, full width. Fluid: 36px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (36 / 36, 45 / 48, 54 / 56px) | `display/xl/caps` (36 / 36px) at 375px |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, max width `layout/reading-width` (800px), centered; `spacing/24` above (24px). Fluid: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px), the same as Hero – Feature and Hero – Split | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
-| Buttons | Side by side and centered, `spacing/responsive/lg` above (48px), `spacing/16` gap (16px), wrapping when there isn't room; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked and centered, each button hugs its label, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
+| Buttons | Side by side and centered, `spacing/responsive/lg` above (48px), `spacing/16` gap (16px), wrapping when there isn't room; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Side by side and centered when both fit on one line, otherwise they wrap and stack; each button hugs its label, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
 | Photos, Single | One photo, 2:1, full width | `spacing/responsive/xs` above (24px); one photo, 8:5, full width |
 | Photos, Double | Two squares side by side, sharing the width | `spacing/responsive/xs` above (24px); two squares side by side |
 | Photos, Triple | Three squares side by side, sharing the width | `spacing/responsive/xs` above (24px); two squares side by side, then one below at the same size, on the left |
@@ -77,5 +77,5 @@ Shared rules: background `background/default`, no rule. The left and right outer
 
 ### Desktop and mobile
 - **Desktop:** Photos sit in a row below the text, and the card overlaps their bottom right corner
-- **Mobile:** Everything stacks, with buttons sized to their labels and the card below the photos
+- **Mobile:** Everything stacks except the buttons, which stay side by side when they fit and stack when the labels are too long. Buttons are sized to their labels and the card sits below the photos
 

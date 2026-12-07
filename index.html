@@ -1593,9 +1593,6 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* Centered headline and text fill the full width on every browser: balanced headlines split into even short lines, and Safari's text-wrap: pretty evens out every line, which pulls the lines in and makes the centered paragraph look narrow on phones.
-   The noOrphans script still keeps a single word from sitting alone on the last line. */
-.rvt-hero-statement__title,.rvt-hero-statement__body{text-wrap:wrap}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
@@ -1642,7 +1639,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-statement__card-arrow svg{display:block;width:12px;height:12px;fill:var(--rvt-icon-on-brand-fixed)}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     spacing/responsive/md top and bottom (32px). Text centered from the top; buttons stacked and centered, each hugging its label, spacing/responsive/md above (32px).
+     spacing/responsive/md top and bottom (32px). Text centered from the top; buttons side by side and centered when both fit on one line, otherwise they wrap and stack, each hugging its label, spacing/responsive/md above (32px).
      Photos spacing/responsive/xs above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
      Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
   .rvt-hero-statement{--rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-spacing-responsive-5xl:96px;
@@ -1650,7 +1647,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   .rvt-hero-statement__text{padding:0}
   .rvt-hero-statement__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
   .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
-  .rvt-hero-statement__actions{flex-direction:column;padding-top:var(--rvt-spacing-responsive-md)}
+  .rvt-hero-statement__actions{padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-responsive-xs)}
   .rvt-hero-statement__photos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .rvt-hero-statement--single .rvt-hero-statement__photos{grid-template-columns:minmax(0,1fr)}
