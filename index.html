@@ -375,6 +375,14 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose td:first-child{font-weight:var(--w-bold);line-height:24px;color:var(--text-strong)}
 .prose th:first-child,.prose td:first-child{padding-left:28px}
 .prose th:last-child,.prose td:last-child{padding-right:28px}
+/* Long spec tables (every screen size, 2026-12-07, same rule as rvt-table): a table taller than 80% of the screen scrolls inside its wrapper with the
+   header row pinned to the top; a table wider than its column scrolls sideways with the first column pinned to the left. Tables that fit never scroll.
+   On Desktop the first column's divider only shows once the columns have scrolled (is-scrolled-x from the scroll check); on Mobile it's always there. */
+.table-wrap{max-height:80vh;max-height:80svh;overflow:auto}
+.prose thead th{position:sticky;top:0;z-index:2}
+.prose thead th:first-child{left:0;z-index:3}
+.prose tbody th:first-child,.prose tbody td:first-child{position:sticky;left:0;z-index:1}
+.table-wrap.is-scrolled-x tbody th:first-child,.table-wrap.is-scrolled-x tbody td:first-child{box-shadow:inset -1px 0 0 var(--table-border)}
 @media (max-width:767px){
   /* Fill the width; only scroll sideways when the columns can't fit at their minimum width. */
   .prose table{width:100%;table-layout:auto}
@@ -387,7 +395,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
   /* First column stays put while the rest of the table scrolls sideways, so readers always see what each row is.
      140px so the comparison columns still have room; a 1px divider marks its edge. */
   .prose th:first-child,.prose td:first-child{position:sticky;left:0;z-index:1;width:140px;min-width:140px;max-width:140px;box-shadow:inset -1px 0 0 var(--table-border)}
-  .prose thead th:first-child{z-index:2;background:var(--th-bg);box-shadow:none}
+  .prose thead th:first-child{z-index:3;background:var(--th-bg);box-shadow:none}
 }
 
 .index-note{margin:0}
