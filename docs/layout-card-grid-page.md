@@ -90,7 +90,7 @@ Up to 12 cards per card grid. Cards follow their grid's theme.
 | Card type | Component | Hide | Note in the dropdown |
 | --- | --- | --- | --- |
 | Category | [Card – feature](#card-feature/cms) | Badge | A broad topic that leads to more pages, with a photo or sticker |
-| Default | [Card](#card/cms) | <ul><li>List</li><li>Tags</li><li>Badge</li></ul> | All-purpose card with a photo, for pages, programs or resources |
+| Default | [Card](#card/cms) | <ul><li>List</li><li>Tags</li><li>Badge</li></ul> | All-purpose card for pages, programs or resources |
 | Event | [Card – event](#card-event/cms) | Badge | An upcoming event, with its date, time and place |
 | News | [Card – news](#card-news/cms) | <ul><li>Tags</li><li>Badge</li></ul> | A story or announcement, with its date |
 | Profile | [Card – profile](#card-profile/cms) | Nothing | A person, like a faculty or staff member |

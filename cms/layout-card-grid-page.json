@@ -399,7 +399,7 @@
            },
            {
             "value": "Default",
-            "note": "All-purpose card with a photo, for pages, programs or resources"
+            "note": "All-purpose card for pages, programs or resources"
            },
            {
             "value": "Event",
@@ -526,18 +526,58 @@
              "itemLabel": "Card",
              "fields": [
               {
-               "id": "image",
-               "type": "file",
-               "label": "Image",
+               "id": "picture",
+               "type": "dropdown",
+               "label": "Picture",
+               "options": [
+                {
+                 "value": "Image",
+                 "note": "A photo. Use when a picture helps people choose"
+                },
+                {
+                 "value": "Sticker",
+                 "note": "An illustration, when there is no good photo"
+                },
+                {
+                 "value": "None",
+                 "note": "Text only, for simple lists like policies or resources"
+                }
+               ],
                "required": true,
-               "help": "JPG or WEBP."
+               "help": "Use the same on every card in the grid.",
+               "reveals": {
+                "Image": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 }
+                ],
+                "Sticker": [
+                 {
+                  "id": "sticker",
+                  "type": "sticker",
+                  "label": "Sticker",
+                  "required": true
+                 }
+                ]
+               },
+               "default": "Image"
               },
               {
-               "id": "alt",
-               "type": "text",
-               "label": "Alt text",
-               "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
+               "id": "featured",
+               "type": "checkbox",
+               "label": "Show Featured badge?",
+               "help": "Optional. Use on one card at most."
               },
               {
                "id": "eyebrow",
@@ -559,6 +599,63 @@
                "label": "Description",
                "help": "Optional. One or two sentences.",
                "maxChars": 160
+              },
+              {
+               "id": "showList",
+               "type": "checkbox",
+               "label": "Show list?",
+               "help": "Optional. Short label and value lines, like \"Deadline: March 1\".",
+               "reveals": [
+                {
+                 "id": "listItems",
+                 "type": "multiple",
+                 "label": "List items, 1 to 4",
+                 "itemLabel": "Item",
+                 "fields": [
+                  {
+                   "id": "item",
+                   "type": "text",
+                   "label": "Item",
+                   "required": true,
+                   "summary": true
+                  }
+                 ],
+                 "min": 1,
+                 "max": 4
+                }
+               ]
+              },
+              {
+               "id": "metadata",
+               "type": "text",
+               "label": "Metadata",
+               "help": "Optional. Like 'Oct 24 · Franklin Hall'."
+              },
+              {
+               "id": "showTags",
+               "type": "checkbox",
+               "label": "Show tags?",
+               "help": "Optional. Small labels at the bottom of the card, like a topic.",
+               "reveals": [
+                {
+                 "id": "tags",
+                 "type": "multiple",
+                 "label": "Tags, 1 to 3",
+                 "itemLabel": "Tag",
+                 "fields": [
+                  {
+                   "id": "tag",
+                   "type": "text",
+                   "label": "Tag",
+                   "required": true,
+                   "help": "Limit to 1–2 words.",
+                   "summary": true
+                  }
+                 ],
+                 "min": 1,
+                 "max": 3
+                }
+               ]
               },
               {
                "id": "link",
@@ -777,7 +874,7 @@
            },
            {
             "value": "Default",
-            "note": "All-purpose card with a photo, for pages, programs or resources"
+            "note": "All-purpose card for pages, programs or resources"
            },
            {
             "value": "Event",
