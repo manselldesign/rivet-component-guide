@@ -544,7 +544,7 @@
            },
            {
             "value": "Info",
-            "label": "Info (suggested): helpful news that isn't urgent"
+            "label": "Info: helpful news that isn't urgent"
            },
            {
             "value": "Success",

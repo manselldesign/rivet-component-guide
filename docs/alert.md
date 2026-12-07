@@ -119,7 +119,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
 | **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
-| Status | Dropdown: Default, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon. Suggested: Info |
+| Status | Dropdown: Default, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon |
 | Title | Text (one line), 60 characters | <span class="rvt-badge">Required</span> | Say the key point in a few words, like "Fall career fair is September 17" |
 | Body | WYSIWYG rich text (bold, italic, link) | | One or two short sentences. Say what happened and what to do next. Left blank, only the title shows |
 | Show list? | Checkbox | | A few short, related bullet points, like documents to bring |
@@ -130,7 +130,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Option | Note in the dropdown |
 | --- | --- |
 | Default | General notice that fits no status |
-| Info (suggested) | Helpful news that isn't urgent |
+| Info | Helpful news that isn't urgent |
 | Success | Confirms something worked |
 | Warning | Something could go wrong soon |
 | Danger | Something went wrong or needs action now |
@@ -139,7 +139,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Layout | What changes |
 | --- | --- |
-| Details Page | Called "Note" in the section list. Default type only, at text width. Suggested starting setup: Info, title and body, no list |
+| Details Page | Called "Note" in the section list. Default type only, at text width. |
 
 ### Set by the template (no fields)
 
