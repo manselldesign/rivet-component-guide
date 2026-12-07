@@ -213,6 +213,15 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .btn:hover{background:transparent;border-color:#efdfc8;color:#efdfc8;text-decoration:none}
 .btn:focus-visible{outline:2px solid #efdfc8;outline-offset:2px}
 button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
+/* ---------- Home page (site root): single column, no side menu. Uses Hero – Statement as built (text block only: metadata, headline, body, Strong + Normal
+   buttons), then three rvt-card-feature (Sticker) cards, one per section in the header order (Foundations, Components, Layouts).
+   Page spacing rules: spacing/responsive/4xl above the hero (32 on mobile), layout/section-gap above the cards, layout/section-edge before the footer. */
+.home{background:var(--rvt-background-default);padding:var(--rvt-spacing-responsive-4xl) 0 var(--rvt-layout-section-edge)}
+@media (max-width:767px){.home{padding-top:32px}}
+.home-sections{padding-top:var(--rvt-layout-section-gap)}
+.home-cards>li>.rvt-card-feature{flex:1 1 auto;min-width:0}
+.home-cards .rvt-card-feature__sticker svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:miter}
+.home-cards .rvt-card-feature__sticker svg .dot{fill:currentColor;stroke:none}
 .prose h2:focus{outline:none}
 .prose h2{scroll-margin-top:24px}
 .prose .cms-example{margin:var(--rvt-spacing-24) 0 var(--rvt-spacing-32)} .prose .cms-example a{text-decoration:none} /* Open example button under the CMS suggestions intro (2026-12-07) */
@@ -3452,9 +3461,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     </button>
   </div>
   <nav class="site-nav" aria-label="Guide sections">
-    <a class="site-nav__link" href="#" data-nav="components">Components</a>
-    <a class="site-nav__link" href="#layouts" data-nav="layouts">Layouts</a>
     <a class="site-nav__link" href="#foundations" data-nav="foundations">Foundations</a>
+    <a class="site-nav__link" href="#components" data-nav="components">Components</a>
+    <a class="site-nav__link" href="#layouts" data-nav="layouts">Layouts</a>
   </nav>
 </header>
 
@@ -6718,7 +6727,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       if (lr.ok) layouts = ((await lr.json()).layouts || []).map(l => ({...l, layout: true})).sort((a, b) => a.name.localeCompare(b.name));
     } catch (e) { layouts = []; }
   }
-  const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#', items: list};
+  const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#components', items: list};
 
   /* ---------- Review note: the one page note, shown on the Components and Layouts index pages only ---------- */
   const reviewNote = what => `<div class="prose index-note">
@@ -6761,14 +6770,52 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     draw();
   }
 
-  /* ---------- Index ---------- */
-  function renderIndex() {
+
+  /* ---------- Home (site root): Hero – Statement text and one rvt-card-feature (Sticker) per section, in the header order.
+     Single column, no side menu. The stickers are line art drawn on the 64px sticker grid. */
+  const HOME_STICKERS = {
+    foundations: '<path d="M32 12L40.66 17L40.66 27L32 32L23.34 27L23.34 17Z M23.34 17L32 22L40.66 17 M32 22L32 32 M23.34 27L32 32L32 42L23.34 47L14.68 42L14.68 32Z M14.68 32L23.34 37L32 32 M23.34 37L23.34 47 M40.66 27L49.32 32L49.32 42L40.66 47L32 42L32 32Z M32 32L40.66 37L49.32 32 M40.66 37L40.66 47"/>',
+    components: '<path d="M32 11L41 20L32 29L23 20Z M20 23L29 32L20 41L11 32Z M44 23L53 32L44 41L35 32Z M32 35L41 44L32 53L23 44Z"/>',
+    layouts: '<path d="M10 14H54V50H10Z M10 21H54 M15 30H23 M15 34H23 M15 38H23 M27 27H49V41H27Z M27 27L49 41 M49 27L27 41"/><circle class="dot" cx="14" cy="17.5" r="1"/><circle class="dot" cx="17.5" cy="17.5" r="1"/><circle class="dot" cx="21" cy="17.5" r="1"/>'
+  };
+  const HOME_CARDS = [
+    {id: 'foundations', href: '#foundations', eyebrow: 'Start here', title: 'Foundations',
+      desc: 'Type, tokens, page containers and theming: the shared rules every component and layout is built on.'},
+    {id: 'components', href: '#components', eyebrow: 'Building blocks', title: 'Components',
+      desc: 'Design notes, build specs and live examples for each Rivet 3 component, from buttons to heroes.'},
+    {id: 'layouts', href: '#layouts', eyebrow: 'Full pages', title: 'Layouts',
+      desc: 'See how components come together into complete page types, with the CMS setup for each.'}
+  ];
+  function renderHome() {
     document.title = 'Rivet 3 Guide';
-    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Rivet 3 Guide', intro: 'Design notes and build specs for each Rivet 3 component.', actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a><a class="btn" href="downloads/rivet-icons-12x12.zip" download="rivet-icons-12x12.zip">Download 12x12 icons${icon('download')}</a>`,
-      below: `<a class="hero-compact" href="#foundations">
-        <span class="hero-compact-head"><span class="hero-compact-title">Foundations</span><span class="hero-compact-arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z"/></svg></span></span>
-        <p class="hero-compact-desc">Type, page containers and reading widths, theming, and how to read any token name.</p>
-      </a>`}) + `
+    const arrow = name => `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P[name]}"/></svg>`;
+    app.innerHTML = `
+    <main class="home">
+      <div class="wrap"><div class="rvt-hero-statement-wrap"><div class="rvt-hero-statement">
+        <div class="rvt-hero-statement__text">
+          <p class="rvt-hero-statement__meta">Rivet Design System</p>
+          <h1 class="rvt-hero-statement__title">Rivet 3 &amp; Site Builder Guide</h1>
+          <p class="rvt-hero-statement__body">The build reference for Rivet 3. Each foundation, component and page layout has the specs, tokens and behavior needed to code it to match the design.</p>
+          <div class="rvt-hero-statement__actions"><a class="rvt-hero-statement__button rvt-hero-statement__button--strong" href="#token-changes">Updated token guide${arrow('arrowRight')}</a><a class="rvt-hero-statement__button" href="downloads/rivet-icons-12x12.zip" download="rivet-icons-12x12.zip">Download 12x12 icons${arrow('download')}</a></div>
+        </div>
+      </div></div></div>
+      <section class="wrap home-sections" aria-label="Guide sections">
+      <ul class="rvt-card-grid home-cards">${HOME_CARDS.map(c => `<li><article class="rvt-card-feature rvt-card-feature--vertical rvt-card-feature--sticker">
+        <div class="rvt-card-feature__media rvt-card-feature__sticker" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false">${HOME_STICKERS[c.id]}</svg></div>
+        <div class="rvt-card-feature__body">
+          <p class="rvt-card-feature__eyebrow">${esc(c.eyebrow)}</p>
+          <h2 class="rvt-card-feature__title"><a class="rvt-card-feature__link" href="${c.href}"><span class="rvt-card-feature__link-text">${esc(c.title)}</span><span class="rvt-card-feature__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P.arrowRight}"/></svg></span></a></h2>
+          <p class="rvt-card-feature__desc">${esc(c.desc)}</p>
+        </div>
+      </article></li>`).join('')}</ul>
+      </section>
+    </main>`;
+  }
+
+  /* ---------- Components index ---------- */
+  function renderIndex() {
+    document.title = 'Components · Rivet 3 Guide';
+    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Components', intro: 'Design notes and build specs for each Rivet 3 component.'}) + `
       <main class="wrap index">
         ${reviewNote('components')}
         <div class="field">
@@ -7103,7 +7150,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     shell.innerHTML = `
       <nav id="rail" aria-label="All components"><div id="rail-nav">
         <a class="rail-back" href="#"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${BACK12}"/></svg><span>Home</span></a>
-        <div class="rail-after-back" data-rail="components"><a class="rail-title" href="#"><span class="rail-title-label">Components</span></a>
+        <div class="rail-after-back" data-rail="components"><a class="rail-title" href="#components"><span class="rail-title-label">Components</span></a>
         <ul>${list.map(c => `<li><a class="rail-item" href="#${esc(c.slug)}" data-slug="${esc(c.slug)}"><span class="rail-label">${esc(c.name)}</span></a></li>`).join('')}</ul>
       </div>
         <div class="rail-after-back" data-rail="layouts" hidden><a class="rail-title" href="#layouts"><span class="rail-title-label">Layouts</span></a>
@@ -7249,8 +7296,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* Foundations (#foundations; the old #text-styles and #token-details links still work) and the token guide it links to. */
     const inFoundations = FOUNDATION_SLUGS.includes(slug) || slug === 'token-changes';
     /* aria-current="page" on the section's own page (Home for Components, the Layouts index for Layouts), "true" deeper inside it. */
-    const section = inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
-    const landing = slug === '' || slug === 'layouts' || FOUNDATION_SLUGS.includes(slug);
+    const isHome = slug === '' || (!c && !inLayouts && !inFoundations && slug !== 'components');
+    const section = isHome ? null : inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
+    const landing = slug === 'components' || slug === 'layouts' || FOUNDATION_SLUGS.includes(slug);
     document.querySelectorAll('.site-nav__link').forEach(a => { if (a.dataset.nav === section) a.setAttribute('aria-current', landing ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
     drawerHere(section, onDoc ? c.slug : null, landing);
     document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
@@ -7261,7 +7309,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (c) renderDoc(c); else renderIndex();
+    if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
     window.scrollTo(0, 0);
   }
 
@@ -7381,9 +7429,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   loadManifest().then(() => {
     buildRail();
     buildDrawer([
-      {id: 'components', name: 'Components', href: '#', items: list.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
-      {id: 'layouts', name: 'Layouts', href: '#layouts', items: layouts.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
-      {id: 'foundations', name: 'Foundations', href: '#foundations'}
+      {id: 'foundations', name: 'Foundations', href: '#foundations'},
+      {id: 'components', name: 'Components', href: '#components', items: list.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))},
+      {id: 'layouts', name: 'Layouts', href: '#layouts', items: layouts.map(c => ({slug: c.slug, name: c.name, href: '#' + c.slug}))}
     ], 'Rivet 3 Guide home');
     route(); window.addEventListener('hashchange', route);
   })
