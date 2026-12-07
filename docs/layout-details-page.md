@@ -84,8 +84,8 @@ Up to 12 cards per card grid.
 
 | Card type | Component | Hide | Note in the dropdown |
 | --- | --- | --- | --- |
-| Compact | [Card](#card/cms) | <ul><li>Image</li><li>List</li><li>Bottom row</li><li>Badge</li></ul> | Smaller card with tighter spacing, for sidebars, long lists and Details pages |
-| Default | [Card](#card/cms) | <ul><li>List</li><li>Tags</li><li>Badge</li></ul> | All-purpose card for pages, programs or resources |
+| Compact | [Card](#card/cms) | <ul><li>Image</li><li>List</li><li>Bottom row</li><li>Badge</li></ul> | Smaller card for highlights, like program benefits, or a few quick links |
+| Default | [Card](#card/cms) | <ul><li>List</li><li>Tags</li><li>Badge</li></ul> | All-purpose card for pages, programs, resources or highlights |
 | Feature | [Card – feature](#card-feature/cms) | Badge | Large card for a topic or category, like an area of study |
 | News | [Card – news](#card-news/cms) | <ul><li>Tags</li><li>Badge</li></ul> | A story or announcement, with its date |
 | Event | [Card – event](#card-event/cms) | Badge | An upcoming event, with its date, time and place |

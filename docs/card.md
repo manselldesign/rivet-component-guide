@@ -1,12 +1,13 @@
 # Card
 
 ## What it is
-A clickable box that previews one page, like a resource, service or degree program, and links to it. People click anywhere on the card to open it. For events and news stories, use the Event or News card instead.
+A box that previews one page, like a resource, service or degree program, and links to it. People click anywhere on the card to open it. Without a link, it highlights a short fact or statement instead, like a program benefit. For events and news stories, use the Event or News card instead.
 
 - Degree programs inside a topic
 - Resources and services on a landing page
 - Related pages at the end of an article
 - Student tools or forms people choose from
+- Program highlights, like "Flexible schedule" or "Same IU degree" (no link)
 
 ## Which card should I use?
 
@@ -45,11 +46,13 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 - Use it to list several items people can choose from, like upcoming events or program options
 - Use it to preview news stories or blog posts on a landing page
 - Use it to point to related pages at the end of an article
+- Use it without a link to highlight a few key facts, like a program's benefits
 
 ## When not to use it
 - Don't use it for a topic that leads to more cards. Use a Feature card instead
 - Don't use it for one important message. Use a callout instead
-- Don't add extra links or buttons inside a card. The whole card is already the link
+- Don't add extra links or buttons inside a card. When it has a link, the whole card is the link
+- Don't mix linked and unlinked cards in the same row
 - Don't mix card layouts or styles in the same row
 
 ## Types
@@ -85,7 +88,8 @@ Check these before the page goes live. Each one names who owns it.
 - **Design:** Text and tags pass contrast in Light, Dark and Crimson
 - **Content:** Every title makes sense on its own, since people scan cards as a list
 - **Content:** Photos have alt text, or are marked decorative when the title says it all
-- **Developer:** The whole card is one link, named by its title, with no links nested inside it
+- **Developer:** A linked card is one link, named by its title, with no links nested inside it
+- **Developer:** A card without a link has no hover or focus state, so it doesn't look clickable
 - **Developer:** The focus ring shows around the whole card
 - **Developer:** Card titles follow the heading order of the section they sit in
 

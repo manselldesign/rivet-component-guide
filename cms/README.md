@@ -39,3 +39,13 @@ Page-level files (the layouts) set `"flat": true` so the form isn't wrapped in o
 - Optional fields start with "Optional."
 - Say limits plainly: "Limit to 1–2 words", "Under 78 characters"
 - Give a short example in quotes where it helps
+
+## Cascade-only rules
+
+Forms use only what Cascade can do, so the examples match the real thing:
+
+- **One help line per field:** `[Optional.] What it's for. Suggested: [choice].` About 15 words
+- **Notes live in dropdown choices:** use `label` for what editors see and `value` for what's saved, like `"Compact (suggested): smaller card for highlights"`. Layout forms write this from `note` automatically
+- **The suggested choice is the default,** so pages start on-pattern
+- **Groups have no help text in Cascade.** Put group notes on the group's first field
+- **No free-floating notes.** Anything automatic (breadcrumbs, footer, spacing) is documented on the page, not in the form

@@ -97,15 +97,15 @@
      "options": [
       {
        "value": "Light",
-       "note": "White background. Use for most sections"
+       "label": "Light (suggested): white background. Use for most sections"
       },
       {
        "value": "Dark",
-       "note": "Dark background. Use sparingly to break up a long page"
+       "label": "Dark: dark background. Use sparingly to break up a long page"
       },
       {
        "value": "Crimson",
-       "note": "IU crimson. Save it for the one or two sections that matter most"
+       "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
       }
      ],
      "required": true,
@@ -151,7 +151,7 @@
          "type": "text",
          "label": "Label",
          "required": true,
-         "help": "Start with a verb, like 'Apply now'.",
+         "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action.",
          "summary": true
         },
         {
@@ -163,8 +163,7 @@
         }
        ],
        "min": 1,
-       "max": 2,
-       "help": "Add a second only for a real second action."
+       "max": 2
       }
      ]
     },
@@ -209,10 +208,6 @@
        "help": "Optional. The whole card links here."
       }
      ]
-    },
-    {
-     "type": "note",
-     "text": "Breadcrumbs are added automatically from where the page sits in the site."
     }
    ]
   },
@@ -231,7 +226,7 @@
        "id": "internalLabel",
        "type": "text",
        "label": "Internal label",
-       "help": "Optional. Helps you find this section in the CMS, like 'Admissions FAQ'. Not shown on the page.",
+       "help": "Optional. Helps you find this section in the CMS, like 'Admissions FAQ'. Not shown on the page. Add, move, copy and remove sections in any order.",
        "summary": true
       },
       {
@@ -283,15 +278,15 @@
           "options": [
            {
             "value": "Landscape",
-            "note": "Three photos, main one wide. For a campus view or event"
+            "label": "Landscape: three photos, main one wide. For a campus view or event"
            },
            {
             "value": "Portrait",
-            "note": "Three photos, main one tall. For a person or building"
+            "label": "Portrait: three photos, main one tall. For a person or building"
            },
            {
             "value": "Single",
-            "note": "One strong photo"
+            "label": "Single (suggested): one strong photo"
            }
           ],
           "required": true,
@@ -319,7 +314,7 @@
                "type": "file",
                "label": "Image",
                "required": true,
-               "help": "JPG or WEBP."
+               "help": "JPG or WEBP. The first photo is the main one."
               },
               {
                "id": "alt",
@@ -331,7 +326,6 @@
              ],
              "min": 3,
              "max": 3,
-             "help": "The first photo is the main one.",
              "collapsed": true
             }
            ],
@@ -364,13 +358,14 @@
              "help": "Say what the photo shows, like 'Students studying in the library'."
             }
            ]
-          }
+          },
+          "default": "Single"
          },
          {
           "id": "showIntro",
           "type": "checkbox",
           "label": "Show intro?",
-          "help": "Optional. One or two sentences with a link. Adds a background color choice.",
+          "help": "Optional. One or two sentences with a link. Adds a background color choice. Suggested: off.",
           "reveals": [
            {
             "id": "theme",
@@ -379,15 +374,15 @@
             "options": [
              {
               "value": "Light",
-              "note": "White background. Use for most sections"
+              "label": "Light (suggested): white background. Use for most sections"
              },
              {
               "value": "Dark",
-              "note": "Dark background. Use sparingly to break up a long page"
+              "label": "Dark: dark background. Use sparingly to break up a long page"
              },
              {
               "value": "Crimson",
-              "note": "IU crimson. Save it for the one or two sections that matter most"
+              "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
              }
             ],
             "required": true,
@@ -409,7 +404,8 @@
              "code"
             ]
            }
-          ]
+          ],
+          "default": false
          },
          {
           "id": "caption",
@@ -426,15 +422,15 @@
           "options": [
            {
             "value": "Light",
-            "note": "White background. Use for most sections"
+            "label": "Light (suggested): white background. Use for most sections"
            },
            {
             "value": "Dark",
-            "note": "Dark background. Use sparingly to break up a long page"
+            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",
-            "note": "IU crimson. Save it for the one or two sections that matter most"
+            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
            }
           ],
           "required": true,
@@ -506,15 +502,15 @@
           "options": [
            {
             "value": "Light",
-            "note": "White background. Use for most sections"
+            "label": "Light (suggested): white background. Use for most sections"
            },
            {
             "value": "Dark",
-            "note": "Dark background. Use sparingly to break up a long page"
+            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",
-            "note": "IU crimson. Save it for the one or two sections that matter most"
+            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
            }
           ],
           "required": true,
@@ -573,7 +569,7 @@
               "type": "text",
               "label": "Label",
               "required": true,
-              "help": "Start with a verb, like 'Apply now'.",
+              "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action.",
               "summary": true
              },
              {
@@ -585,8 +581,7 @@
              }
             ],
             "min": 1,
-            "max": 2,
-            "help": "Add a second only for a real second action."
+            "max": 2
            }
           ]
          }
@@ -599,15 +594,15 @@
           "options": [
            {
             "value": "Light",
-            "note": "White background. Use for most sections"
+            "label": "Light: white background. Use for most sections"
            },
            {
             "value": "Dark",
-            "note": "Dark background. Use sparingly to break up a long page"
+            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",
-            "note": "IU crimson. Save it for the one or two sections that matter most"
+            "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most"
            }
           ],
           "required": true,
@@ -639,7 +634,7 @@
           "id": "showPhoto",
           "type": "checkbox",
           "label": "Show photo?",
-          "help": "Optional. Shows the person instead of the quotation mark.",
+          "help": "Optional. Shows the person instead of the quotation mark. Suggested: off.",
           "reveals": [
            {
             "id": "photo",
@@ -648,7 +643,8 @@
             "required": true,
             "help": "A clear, square headshot. No alt text needed."
            }
-          ]
+          ],
+          "default": false
          }
         ],
         "Table": [
@@ -721,12 +717,12 @@
                "link",
                "unlink"
               ],
-              "summary": true
+              "summary": true,
+              "help": "Add one cell for each column header."
              }
             ],
             "min": 1,
-            "max": 5,
-            "help": "Add one cell for each column header."
+            "max": 5
            }
           ],
           "min": 1,
@@ -751,7 +747,7 @@
             "type": "text",
             "label": "Title",
             "required": true,
-            "help": "A short, specific question, like 'How do I request a transcript?'",
+            "help": "A short, specific question, like 'How do I request a transcript?' Order them by what readers need most.",
             "summary": true
            },
            {
@@ -773,7 +769,6 @@
            }
           ],
           "min": 2,
-          "help": "Order them by what readers need most.",
           "collapsed": true
          }
         ],
@@ -785,15 +780,15 @@
           "options": [
            {
             "value": "Single list",
-            "note": "Just the links, with an optional heading. Follows the page theme"
+            "label": "Single list (suggested): just the links, with an optional heading. Follows the page theme"
            },
            {
             "value": "Text with links",
-            "note": "Headline, short intro and one button, then links"
+            "label": "Text with links: headline, short intro and one button, then links"
            },
            {
             "value": "Image with links",
-            "note": "A photo sets the scene beside the links"
+            "label": "Image with links: a photo sets the scene beside the links"
            }
           ],
           "required": true,
@@ -814,15 +809,15 @@
              "options": [
               {
                "value": "Light",
-               "note": "White background. Use for most sections"
+               "label": "Light: white background. Use for most sections"
               },
               {
                "value": "Dark",
-               "note": "Dark background. Use sparingly to break up a long page"
+               "label": "Dark: dark background. Use sparingly to break up a long page"
               },
               {
                "value": "Crimson",
-               "note": "IU crimson. Save it for the one or two sections that matter most"
+               "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most"
               }
              ],
              "required": true,
@@ -892,15 +887,15 @@
              "options": [
               {
                "value": "Light",
-               "note": "White background. Use for most sections"
+               "label": "Light: white background. Use for most sections"
               },
               {
                "value": "Dark",
-               "note": "Dark background. Use sparingly to break up a long page"
+               "label": "Dark: dark background. Use sparingly to break up a long page"
               },
               {
                "value": "Crimson",
-               "note": "IU crimson. Save it for the one or two sections that matter most"
+               "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most"
               }
              ],
              "required": true,
@@ -928,7 +923,8 @@
              "help": "Optional. A short section label."
             }
            ]
-          }
+          },
+          "default": "Single list"
          },
          {
           "id": "items",
@@ -970,15 +966,15 @@
           "options": [
            {
             "value": "Light",
-            "note": "White background. Use for most sections"
+            "label": "Light (suggested): white background. Use for most sections"
            },
            {
             "value": "Dark",
-            "note": "Dark background. Use sparingly to break up a long page"
+            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",
-            "note": "IU crimson. Save it for the one or two sections that matter most"
+            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
            }
           ],
           "required": true,
@@ -989,7 +985,7 @@
           "id": "showIntro",
           "type": "checkbox",
           "label": "Show intro?",
-          "help": "Optional. A heading and a sentence or two above the cards.",
+          "help": "Optional. A heading and a sentence or two above the cards. Suggested: off.",
           "reveals": [
            {
             "id": "introEyebrow",
@@ -1052,7 +1048,8 @@
              }
             ]
            }
-          ]
+          ],
+          "default": false
          },
          {
           "id": "cardsPerRow",
@@ -1063,7 +1060,7 @@
            "3",
            "4"
           ],
-          "help": "Phones always show one card per row.",
+          "help": "Phones always show one card per row. Suggested: 3.",
           "default": "3"
          },
          {
@@ -1084,27 +1081,27 @@
              "options": [
               {
                "value": "Compact",
-               "note": "Smaller card with tighter spacing, for sidebars, long lists and Details pages"
+               "label": "Compact (suggested): smaller card for highlights, like program benefits, or a few quick links"
               },
               {
                "value": "Default",
-               "note": "All-purpose card for pages, programs or resources"
+               "label": "Default: all-purpose card for pages, programs, resources or highlights"
               },
               {
                "value": "Feature",
-               "note": "Large card for a topic or category, like an area of study"
+               "label": "Feature: large card for a topic or category, like an area of study"
               },
               {
                "value": "News",
-               "note": "A story or announcement, with its date"
+               "label": "News: a story or announcement, with its date"
               },
               {
                "value": "Event",
-               "note": "An upcoming event, with its date, time and place"
+               "label": "Event: an upcoming event, with its date, time and place"
               },
               {
                "value": "Profile",
-               "note": "A person, like a faculty or staff member"
+               "label": "Profile: a person, like a faculty or staff member"
               }
              ],
              "required": true,
@@ -1124,15 +1121,15 @@
                   "options": [
                    {
                     "value": "Image",
-                    "note": "A photo. Use when a picture helps people choose"
+                    "label": "Image (suggested): a photo. Use when a picture helps people choose"
                    },
                    {
                     "value": "Sticker",
-                    "note": "An illustration, when there is no good photo"
+                    "label": "Sticker: an illustration, when there is no good photo"
                    },
                    {
                     "value": "None",
-                    "note": "Text only, for simple lists like policies or resources"
+                    "label": "None: text only, for simple lists like policies or resources"
                    }
                   ],
                   "required": true,
@@ -1253,8 +1250,7 @@
                   "id": "link",
                   "type": "link",
                   "label": "Link",
-                  "required": true,
-                  "help": "The whole card links here."
+                  "help": "Optional. The whole card links here. Leave it blank for a highlight that doesn't link anywhere, like a program benefit."
                  }
                 ],
                 "min": 1,
@@ -1276,15 +1272,15 @@
                   "options": [
                    {
                     "value": "Image",
-                    "note": "A photo. Use when a picture helps people choose"
+                    "label": "Image (suggested): a photo. Use when a picture helps people choose"
                    },
                    {
                     "value": "Sticker",
-                    "note": "An illustration, when there is no good photo"
+                    "label": "Sticker: an illustration, when there is no good photo"
                    },
                    {
                     "value": "None",
-                    "note": "Text only, for simple lists like policies or resources"
+                    "label": "None: text only, for simple lists like policies or resources"
                    }
                   ],
                   "required": true,
@@ -1405,8 +1401,7 @@
                   "id": "link",
                   "type": "link",
                   "label": "Link",
-                  "required": true,
-                  "help": "The whole card links here."
+                  "help": "Optional. The whole card links here. Leave it blank for a highlight that doesn't link anywhere, like a program benefit."
                  }
                 ],
                 "min": 1,
@@ -1665,27 +1660,27 @@
              "options": [
               {
                "value": "Compact",
-               "note": "Smaller card with tighter spacing, for sidebars, long lists and Details pages"
+               "label": "Compact (suggested): smaller card for highlights, like program benefits, or a few quick links"
               },
               {
                "value": "Default",
-               "note": "All-purpose card for pages, programs or resources"
+               "label": "Default: all-purpose card for pages, programs, resources or highlights"
               },
               {
                "value": "Feature",
-               "note": "Large card for a topic or category, like an area of study"
+               "label": "Feature: large card for a topic or category, like an area of study"
               },
               {
                "value": "News",
-               "note": "A story or announcement, with its date"
+               "label": "News: a story or announcement, with its date"
               },
               {
                "value": "Event",
-               "note": "An upcoming event, with its date, time and place"
+               "label": "Event: an upcoming event, with its date, time and place"
               },
               {
                "value": "Profile",
-               "note": "A person, like a faculty or staff member"
+               "label": "Profile: a person, like a faculty or staff member"
               }
              ],
              "required": true,
@@ -1716,7 +1711,6 @@
       }
      ],
      "min": 1,
-     "help": "Add, move, copy and remove sections in any order.",
      "defaults": [
       {
        "component": {
@@ -1823,10 +1817,6 @@
    "label": "Footer block",
    "fields": [
     {
-     "type": "note",
-     "text": "Always at the end of the page, in this order. Every part is optional."
-    },
-    {
      "id": "showRelated",
      "type": "checkbox",
      "label": "Show related content?",
@@ -1842,7 +1832,7 @@
          "id": "tag",
          "type": "text",
          "label": "Tag",
-         "help": "Optional. Limit to 1–2 words."
+         "help": "Optional. Limit to 1–2 words. Shows under a \"Related content\" heading."
         },
         {
          "id": "title",
@@ -1859,8 +1849,7 @@
         }
        ],
        "min": 1,
-       "max": 2,
-       "help": "Shows under a \"Related content\" heading."
+       "max": 2
       }
      ]
     },
@@ -1881,13 +1870,12 @@
          "type": "block",
          "label": "Contact",
          "required": true,
-         "help": "Pick a shared contact block. Edit the block once to update every page that uses it.",
+         "help": "Pick a shared contact block. Edit the block once to update every page that uses it. One contact shows wide. Two or three sit side by side automatically.",
          "summary": true
         }
        ],
        "min": 1,
-       "max": 3,
-       "help": "One contact shows wide. Two or three sit side by side automatically."
+       "max": 3
       }
      ]
     },
@@ -1929,10 +1917,6 @@
       ]
      },
      "default": "Use the site's quick links"
-    },
-    {
-     "type": "note",
-     "text": "The footer itself comes from the site. Its theme is one site-wide setting."
     }
    ]
   }

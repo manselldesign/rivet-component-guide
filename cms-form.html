@@ -190,7 +190,7 @@ main>.box{margin-bottom:24px}
     } else if (f.type === 'dropdown') {
       input = el('select', {id, 'aria-describedby': f.help ? id + '-help' : null});
       if (!f.required) input.appendChild(el('option', {value: '', text: ''}));
-      f.options.forEach(o => { const v = typeof o === 'string' ? o : o.value; input.appendChild(el('option', {value: v, text: v})); });
+      f.options.forEach(o => { const v = typeof o === 'string' ? o : o.value; input.appendChild(el('option', {value: v, text: (o && o.label) || v})); }); // label = what editors see; value = what's saved (Cascade dropdown-item label/value)
       input.value = val ?? f.default ?? (f.required ? (f.options[0].value || f.options[0]) : '');
       box.appendChild(input); get = () => input.value;
       const notes = Object.fromEntries(f.options.filter(o => o && o.note).map(o => [o.value, o.note]));

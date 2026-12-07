@@ -140,15 +140,15 @@
      "options": [
       {
        "value": "Light",
-       "note": "White background. Use for most sections"
+       "label": "Light: white background. Use for most sections"
       },
       {
        "value": "Dark",
-       "note": "Dark background. Use sparingly to break up a long page"
+       "label": "Dark: dark background. Use sparingly to break up a long page"
       },
       {
        "value": "Crimson",
-       "note": "IU crimson. Save it for the one or two sections that matter most"
+       "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most"
       }
      ],
      "required": true,
@@ -194,7 +194,7 @@
          "type": "text",
          "label": "Label",
          "required": true,
-         "help": "Start with a verb, like 'Apply now'.",
+         "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action.",
          "summary": true
         },
         {
@@ -206,8 +206,7 @@
         }
        ],
        "min": 1,
-       "max": 2,
-       "help": "Add a second only for a real second action."
+       "max": 2
       }
      ]
     },
@@ -252,10 +251,6 @@
        "help": "Optional. The whole card links here."
       }
      ]
-    },
-    {
-     "type": "note",
-     "text": "Breadcrumbs are added automatically from where the page sits in the site."
     }
    ]
   },
@@ -277,19 +272,19 @@
        "options": [
         {
          "value": "Light",
-         "note": "White background. Use for most sections"
+         "label": "Light (suggested): white background. Use for most sections"
         },
         {
          "value": "Dark",
-         "note": "Dark background. Use sparingly to break up a long page"
+         "label": "Dark: dark background. Use sparingly to break up a long page"
         },
         {
          "value": "Crimson",
-         "note": "IU crimson. Save it for the one or two sections that matter most"
+         "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
         }
        ],
        "required": true,
-       "help": "Background color of this section.",
+       "help": "Background color of this section. Use the same card type in every grid on this page. Up to 12 cards per grid. Page numbers are added automatically when there are more.",
        "default": "Light"
       },
       {
@@ -370,7 +365,7 @@
         "3",
         "4"
        ],
-       "help": "Phones always show one card per row.",
+       "help": "Phones always show one card per row. Suggested: 3.",
        "default": "3"
       },
       {
@@ -391,27 +386,27 @@
           "options": [
            {
             "value": "Category, images",
-            "note": "Feature card with a photo, for broad topics like areas of study"
+            "label": "Category, images (suggested): feature card with a photo, for broad topics like areas of study"
            },
            {
             "value": "Category, stickers",
-            "note": "Feature card with a sticker, when there is no good photo"
+            "label": "Category, stickers: feature card with a sticker, when there is no good photo"
            },
            {
             "value": "Default",
-            "note": "All-purpose card for pages, programs or resources"
+            "label": "Default: all-purpose card for pages, programs, resources or highlights"
            },
            {
             "value": "Event",
-            "note": "An upcoming event, with its date, time and place"
+            "label": "Event: an upcoming event, with its date, time and place"
            },
            {
             "value": "News",
-            "note": "A story or announcement, with its date"
+            "label": "News: a story or announcement, with its date"
            },
            {
             "value": "Profile",
-            "note": "A person, like a faculty or staff member"
+            "label": "Profile: a person, like a faculty or staff member"
            }
           ],
           "required": true,
@@ -532,15 +527,15 @@
                "options": [
                 {
                  "value": "Image",
-                 "note": "A photo. Use when a picture helps people choose"
+                 "label": "Image (suggested): a photo. Use when a picture helps people choose"
                 },
                 {
                  "value": "Sticker",
-                 "note": "An illustration, when there is no good photo"
+                 "label": "Sticker: an illustration, when there is no good photo"
                 },
                 {
                  "value": "None",
-                 "note": "Text only, for simple lists like policies or resources"
+                 "label": "None: text only, for simple lists like policies or resources"
                 }
                ],
                "required": true,
@@ -661,8 +656,7 @@
                "id": "link",
                "type": "link",
                "label": "Link",
-               "required": true,
-               "help": "The whole card links here."
+               "help": "Optional. The whole card links here. Leave it blank for a highlight that doesn't link anywhere, like a program benefit."
               }
              ],
              "min": 1,
@@ -866,27 +860,27 @@
           "options": [
            {
             "value": "Category, images",
-            "note": "Feature card with a photo, for broad topics like areas of study"
+            "label": "Category, images (suggested): feature card with a photo, for broad topics like areas of study"
            },
            {
             "value": "Category, stickers",
-            "note": "Feature card with a sticker, when there is no good photo"
+            "label": "Category, stickers: feature card with a sticker, when there is no good photo"
            },
            {
             "value": "Default",
-            "note": "All-purpose card for pages, programs or resources"
+            "label": "Default: all-purpose card for pages, programs, resources or highlights"
            },
            {
             "value": "Event",
-            "note": "An upcoming event, with its date, time and place"
+            "label": "Event: an upcoming event, with its date, time and place"
            },
            {
             "value": "News",
-            "note": "A story or announcement, with its date"
+            "label": "News: a story or announcement, with its date"
            },
            {
             "value": "Profile",
-            "note": "A person, like a faculty or staff member"
+            "label": "Profile: a person, like a faculty or staff member"
            }
           ],
           "required": true,
@@ -913,7 +907,6 @@
       }
      ],
      "min": 1,
-     "help": "Use the same card type in every grid on this page. Up to 12 cards per grid. Page numbers are added automatically when there are more.",
      "defaults": [
       {
        "theme": "Light",
@@ -969,10 +962,6 @@
    "label": "Footer block",
    "fields": [
     {
-     "type": "note",
-     "text": "Always at the end of the page, in this order. Every part is optional."
-    },
-    {
      "id": "showRelated",
      "type": "checkbox",
      "label": "Show related content?",
@@ -988,7 +977,7 @@
          "id": "tag",
          "type": "text",
          "label": "Tag",
-         "help": "Optional. Limit to 1–2 words."
+         "help": "Optional. Limit to 1–2 words. Shows under a \"Related content\" heading."
         },
         {
          "id": "title",
@@ -1005,8 +994,7 @@
         }
        ],
        "min": 1,
-       "max": 2,
-       "help": "Shows under a \"Related content\" heading."
+       "max": 2
       }
      ]
     },
@@ -1027,13 +1015,12 @@
          "type": "block",
          "label": "Contact",
          "required": true,
-         "help": "Pick a shared contact block. Edit the block once to update every page that uses it.",
+         "help": "Pick a shared contact block. Edit the block once to update every page that uses it. One contact shows wide. Two or three sit side by side automatically.",
          "summary": true
         }
        ],
        "min": 1,
-       "max": 3,
-       "help": "One contact shows wide. Two or three sit side by side automatically."
+       "max": 3
       }
      ]
     },
@@ -1075,10 +1062,6 @@
       ]
      },
      "default": "Use the site's quick links"
-    },
-    {
-     "type": "note",
-     "text": "The footer itself comes from the site. Its theme is one site-wide setting."
     }
    ]
   }
