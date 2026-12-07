@@ -77,6 +77,11 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
 .status{font-size:14px}
 .status.ok{color:#2e7d32}.status.bad{color:#c0392b}
 .load{padding:32px;color:#555}
+.opt-note{display:block;margin-top:8px;font-size:14px;color:#2b4e72;background:#eef4fa;border-left:3px solid #4a6c8f;padding:6px 10px;max-width:560px}
+.opt-note[hidden]{display:none}
+.form-h{margin:40px 0 20px;font-size:22px;font-weight:600}
+main>.form-h:first-of-type{margin-top:8px}
+main>.box{margin-bottom:24px}
 </style>
 </head>
 <body>
@@ -109,13 +114,15 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
     ol: 'M2 2h1.5v4H2.5V3H2zm4 1h8v2H6zm0 4h8v2H6zm0 4h8v2H6zM2 8h2.5v1L3 10.5h1.5v1H2v-1L3.5 9H2zm0 4h2.5v3H2v-1h1.5v-.2H2.5v-.6h1V13H2z',
     unlink: 'M3 2 2 3l11 11 1-1zM5.6 6.4 3 9a2 2 0 0 0 2.8 2.8l1.4-1.4 1 1L6.8 12.8A3.4 3.4 0 0 1 2 8l2.6-2.6zm4.8 3.2 1-1L14 8 13 7 11.6 8.4zM8.8 5.6 8 4.8l1.2-1.2A3.4 3.4 0 0 1 14 8l-1 1-1-1 1-1a2 2 0 0 0-2.8-2.8z',
     code: 'M5 4 1 8l4 4 1.4-1.4L3.8 8l2.6-2.6zm6 0-1.4 1.4L12.2 8l-2.6 2.6L11 12l4-4z',
-    h: 'M2 2h2v5h6V2h2v12h-2V9H4v5H2z'
+    h: 'M2 2h2v5h6V2h2v12h-2V9H4v5H2z',
+    block: 'M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z',
+    sticker: 'M8 1a7 7 0 1 0 7 7h-5a2 2 0 0 1-2-2zm2 0v5h5z'
   };
   const svg = n => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
   const el = (tag, attrs = {}, html) => { const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v === true ? '' : v); }
     if (html != null) e.innerHTML = html; return e; };
-  const TYPE_NAME = {text: 'Text', textarea: 'Text area', wysiwyg: 'WYSIWYG', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Radio', file: 'File chooser', link: 'Link chooser', group: 'Group', multiple: 'Group, multiple'};
+  const TYPE_NAME = {block: 'Block chooser', sticker: 'Sticker picker', text: 'Text', textarea: 'Text area', wysiwyg: 'WYSIWYG', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Radio', file: 'File chooser', link: 'Link chooser', group: 'Group', multiple: 'Group, multiple'};
   let uid = 0; const nid = () => 'f' + (++uid);
 
   function label(f, forId) {
@@ -137,6 +144,7 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
     if (f.type === 'group') return buildGroup(f, val);
     let rv = {}; if (val && typeof val === 'object' && !Array.isArray(val) && 'value' in val) { rv = val; val = val.value; }
     const box = el('div', {class: 'field'});
+    if (f.type === 'heading') { const h = el('h2', {class: 'form-h', text: f.text}); h._get = () => undefined; h._check = () => []; return h; }
     if (f.type === 'note') { box.appendChild(el('p', {class: 'help', text: f.text})); box._get = () => undefined; box._check = () => []; return box; }
     box.appendChild(label(f, ['text', 'textarea', 'dropdown'].includes(f.type) ? id : null));
     let get = () => '', input;
@@ -164,7 +172,7 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
         b.addEventListener('click', () => {
           body.focus();
           if (t === 'link') { const u = prompt('Link address (a page or https:// link)', 'https://'); if (u) document.execCommand('createLink', false, u); }
-          else if (t === 'h') document.execCommand('formatBlock', false, 'h3');
+          else if (t === 'h') document.execCommand('formatBlock', false, 'h2');
           else if (t === 'code') alertCode(body);
           else document.execCommand(T[t][0]);
         });
@@ -183,20 +191,24 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
       f.options.forEach(o => { const v = typeof o === 'string' ? o : o.value; input.appendChild(el('option', {value: v, text: v})); });
       input.value = val ?? f.default ?? (f.required ? (f.options[0].value || f.options[0]) : '');
       box.appendChild(input); get = () => input.value;
+      const notes = Object.fromEntries(f.options.filter(o => o && o.note).map(o => [o.value, o.note]));
+      if (Object.keys(notes).length) { const n = el('span', {class: 'opt-note', 'aria-live': 'polite'}); box.appendChild(n);
+        const upd = () => { n.textContent = notes[input.value] || ''; n.hidden = !notes[input.value]; }; input.addEventListener('change', upd); upd(); }
     } else if (f.type === 'radio') {
       const g = el('div', {class: 'radios', role: 'radiogroup', 'aria-label': f.label}); const name = nid();
       const cur = val ?? f.default ?? f.options[0];
       f.options.forEach(o => { const l = el('label', {class: 'radio'}); const r = el('input', {type: 'radio', name, value: o}); r.checked = o === cur; l.append(r, document.createTextNode(o)); g.appendChild(l); });
       box.appendChild(g); input = g; get = () => (g.querySelector('input:checked') || {}).value || '';
-    } else if (f.type === 'file' || f.type === 'link') {
-      const isFile = f.type === 'file'; let cur = val ?? f.default ?? '';
+    } else if (['file', 'link', 'block', 'sticker'].includes(f.type)) {
+      const CH = {file: ['file', 'Choose File', '/images/example-photo.jpg'], link: ['link', 'Choose File, Page, or Link', '/admissions/apply'], block: ['block', 'Choose Block', '/_blocks/contacts/office-of-admissions'], sticker: ['sticker', 'Choose Sticker', 'graduation-cap']}[f.type];
+      let cur = val ?? f.default ?? '';
       const holder = el('div'); box.appendChild(holder);
       const draw = () => {
         holder.innerHTML = '';
         if (cur) { const c = el('div', {class: 'chosen'}); c.appendChild(el('code', {text: cur}));
           const x = el('button', {type: 'button', class: 'linkbtn', text: 'Clear'}); x.onclick = () => { cur = ''; draw(); change(); }; c.appendChild(x); holder.appendChild(c); }
-        else { const b = el('button', {type: 'button', class: 'chooser'}, svg(isFile ? 'file' : 'link') + `<span>${isFile ? 'Choose File' : 'Choose File, Page, or Link'}</span>`);
-          b.onclick = () => { cur = f.sample || (isFile ? '/images/example-photo.jpg' : '/admissions/apply'); draw(); change(); }; holder.appendChild(b); }
+        else { const b = el('button', {type: 'button', class: 'chooser'}, svg(CH[0]) + `<span>${CH[1]}</span>`);
+          b.onclick = () => { cur = f.sample || CH[2]; draw(); change(); }; holder.appendChild(b); }
       };
       draw(); input = holder; get = () => cur;
     }
@@ -221,7 +233,7 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
   function alertCode(body) { const src = prompt('Source code (HTML)', body.innerHTML); if (src != null) body.innerHTML = src; }
   function fieldsInto(parent, fields, vals = {}) {
     const built = fields.map(f => { const b = build(f, vals[f.id]); b._f = f; parent.appendChild(b); return b; });
-    return {get: () => Object.fromEntries(built.filter(b => b._f.type !== 'note').map(b => [b._f.id, b._get()])), check: () => built.flatMap(b => b._check())};
+    return {get: () => Object.fromEntries(built.filter(b => !['note', 'heading'].includes(b._f.type)).map(b => [b._f.id, b._get()])), check: () => built.flatMap(b => b._check())};
   }
   function revealBox(fields, when, vals) {
     const r = el('div', {class: 'reveal'}); const api = fieldsInto(r, fields, vals || {});
@@ -237,9 +249,9 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
     box.append(head, summ, body); box._head = head; box._body = body; box._summary = summ; box._toggle = t; return box;
   }
   function summarize(box, fields, get) {
-    box._summ = () => { const f = fields.find(x => x.type !== 'note'); if (!f) return; const v = get()[f.id];
-      const txt = typeof v === 'object' && v ? v.value : v; const plain = String(txt ?? '').replace(/<[^>]+>/g, '').trim();
-      box._summary.innerHTML = ''; box._summary.appendChild(el('small', {text: f.label}));
+    box._summ = () => { const real = fields.filter(x => !['note', 'heading'].includes(x.type)); const fs = real.filter(x => x.summary).length ? real.filter(x => x.summary) : real.slice(0, 1); if (!fs.length) return; const vals = get();
+      const plain = fs.map(f => { const v = vals[f.id]; const t = typeof v === 'object' && v && !Array.isArray(v) ? v.value : v; return Array.isArray(t) ? `${t.length} item${t.length === 1 ? '' : 's'}` : String(t ?? '').replace(/<[^>]+>/g, '').trim(); }).filter(Boolean).join(' · ');
+      const f = fs[0]; box._summary.innerHTML = ''; box._summary.appendChild(el('small', {text: fs.map(x => x.label).join(' · ')}));
       box._summary.appendChild(plain ? el('span', {text: plain.length > 90 ? plain.slice(0, 90) + '…' : plain}) : el('em', {text: '(empty)'})); };
   }
   function buildGroup(f, val) {
@@ -289,9 +301,8 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
   function render() {
     const main = document.getElementById('form'); main.innerHTML = '';
     if (spec.intro) main.appendChild(el('p', {class: 'intro', text: spec.intro}));
-    const outer = boxShell(spec.title);
-    main.appendChild(outer); root = fieldsInto(outer._body, spec.fields, {});
-    summarize(outer, spec.fields, root.get);
+    if (spec.wrap === false) { root = fieldsInto(main, spec.fields, {}); }
+    else { const outer = boxShell(spec.title); main.appendChild(outer); root = fieldsInto(outer._body, spec.fields, {}); summarize(outer, spec.fields, root.get); }
     document.getElementById('status').textContent = '';
   }
   const slug = (location.hash.slice(1) || new URLSearchParams(location.search).get('c') || '').replace(/[^a-z0-9-]/gi, '');
