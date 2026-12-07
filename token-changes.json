@@ -5178,6 +5178,8 @@
         {
           "name": "spacing/2",
           "css": "--rvt-spacing-2",
+          "componentOnly": true,
+          "usage": "Component use only: fine-tuning inside components. Not for layouts or new designs. Hidden from the Figma library.",
           "desktop": 2,
           "mobile": 2,
           "codeToday": null,
@@ -5194,6 +5196,8 @@
         {
           "name": "spacing/6",
           "css": "--rvt-spacing-6",
+          "componentOnly": true,
+          "usage": "Component use only: fine-tuning inside components. Not for layouts or new designs. Hidden from the Figma library.",
           "desktop": 6,
           "mobile": 6,
           "codeToday": null,

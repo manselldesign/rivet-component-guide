@@ -106,6 +106,7 @@ There are two sets. **Fixed** tokens are the same size on every screen, and the 
 | `spacing/responsive/6xl` | 160 | 120 |
 | `spacing/responsive/7xl` | 192 | 144 |
 
+- **Component use only:** `spacing/2` and `spacing/6` are for fine-tuning inside components. Don't use them for layouts or new designs. They're hidden from the Figma library.
 - **Use fixed** for small, tight space that should look the same everywhere: inside buttons, cards, tags and inputs, gaps between cards (`spacing/16`), and page gutters.
 - **Use responsive** for big padding that would waste room on a phone, like the inside of heroes and billboards.
 - In code: `--rvt-spacing-32`, `--rvt-spacing-responsive-xs`.
