@@ -38,7 +38,7 @@ Landscape and Portrait only.
 
 ## Writing tips
 - Keep the intro to one or two sentences and end with a clear link
-- Write link text that says where it goes, like "Explore our degree programs"
+- Write link text that says where it goes, like "Explore degree programs"
 - Credit the photographer in the caption when required
 - Describe what each photo shows in its alt text, like "Students studying in the library"
 

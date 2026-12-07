@@ -52,7 +52,7 @@ A Link with words ends in an arrow. The arrow is not decoration. It tells people
 * **Available logos:** Email, Facebook, Instagram, LinkedIn, X, YouTube, Bluesky, and a generic link icon for anything else.
 
 ## Link Sizes: Which size to use?
-Consistency is key to a good user experience across all of our digital products. **Large (L)** is our default size for most everyday scenarios, but sizes should adapt based on how dense or spacious the layout is.
+Consistency is key to a good user experience across all IU digital products. **Large (L)** is the default size for most everyday scenarios, but sizes should adapt based on how dense or spacious the layout is.
 
 An admissions section might use every size:
 
@@ -65,7 +65,7 @@ An admissions section might use every size:
 
 ### Size Reference Summary
 * **Extra Large (XL):** Reserved for spacious layouts, marketing websites, splash screens, and hero banners.
-* **Large (L) - *Default*:** Our standard default size across all primary page content. On marketing sites, where Extra Large is the norm, use Large inside cards, sidebars and text blocks, where Extra Large would overwhelm the space.
+* **Large (L) - *Default*:** The standard default size across all primary page content. On marketing sites, where Extra Large is the norm, use Large inside cards, sidebars and text blocks, where Extra Large would overwhelm the space.
 * **Medium (M):** Ideal for secondary navigation, sidebars, or compact headers where space is somewhat constrained.
 * **Small (S):** Best for dense data displays, table rows, or anywhere screen real estate is limited.
 

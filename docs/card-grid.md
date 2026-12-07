@@ -1,6 +1,6 @@
 # Card grid — internal use
 
-A working tool for our team, not an official Rivet component. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
+A working tool for the design system team, not an official Rivet component. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
 
 ## What it holds
 

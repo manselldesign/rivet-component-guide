@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMS form example · Rivet 3 Guide</title>
+<!-- Working copy of a Cascade CMS edit form. Reads cms/<slug>.json (see cms/README.md). Example only: nothing is saved. (2026-12-07) -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529;background:#fff;font-size:16px;line-height:1.5}
+.topbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:12px 32px;background:#fff;border-bottom:1px solid #dee2e6;box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.topbar h1{margin:0;font-size:18px;font-weight:600}
+.topbar .tag{font-size:13px;color:#555;background:#f1f3f5;border:1px solid #dee2e6;padding:2px 8px;border-radius:3px}
+.topbar .spacer{flex:1}
+.topbar label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.tb-btn{font:inherit;font-size:14px;padding:8px 14px;border:1px solid #4a6c8f;background:#fff;color:#2b4e72;border-radius:3px;cursor:pointer}
+.tb-btn--primary{background:#4a6c8f;color:#fff}
+.tb-btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:2px solid #2b6cb0;outline-offset:2px}
+main{max-width:1080px;padding:32px}
+.intro{margin:0 0 24px;color:#555;font-size:14px}
+.field{margin:0 0 28px}
+.field>.lbl{display:block;margin:0 0 4px;font-size:16px}
+.req{color:#c0392b;margin-left:2px}
+.help{display:block;margin:0 0 10px;font-size:14px;font-style:italic;color:#555}
+.dev{display:none;margin-left:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:#6b3fa0;background:#f4effa;border:1px solid #e2d6f1;padding:1px 6px;border-radius:3px;font-style:normal;vertical-align:2px}
+body.show-dev .dev{display:inline-block}
+input[type=text],select,textarea{font:inherit;width:100%;max-width:348px;height:52px;padding:0 12px;border:1px solid #8a8f94;border-radius:3px;background:#fff;color:#212529}
+textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
+.counted{max-width:100%;border:1px solid #8a8f94;border-radius:3px}
+.counted input,.counted textarea{border:0;max-width:100%}
+.counter{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;border-top:1px dashed #dee2e6;font:13px ui-monospace,Menlo,monospace;color:#2e7d32}
+.counter.over{color:#c0392b}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;width:max-content}
+.check input,.radio input{width:20px;height:20px;margin:0;accent-color:#4a6c8f}
+.radios{display:flex;flex-wrap:wrap;gap:12px 28px}
+.radio{display:flex;align-items:center;gap:10px;cursor:pointer}
+.reveal{margin:16px 0 0;padding:4px 0 0 24px;border-left:1px dashed #ced4da}
+.reveal[hidden]{display:none}
+.chooser{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 16px;font:inherit;color:#2b4e72;background:#fff;border:1px solid #4a6c8f;border-radius:3px;cursor:pointer}
+.chooser svg{width:22px;height:22px;fill:#2b4e72}
+.chosen{display:flex;align-items:center;gap:12px;font-size:15px}
+.chosen code{background:#f1f3f5;padding:4px 8px;border-radius:3px}
+.linkbtn{font:inherit;font-size:14px;background:none;border:0;color:#2b4e72;text-decoration:underline;cursor:pointer;padding:0}
+.rte{border:1px solid #8a8f94;border-radius:3px;max-width:100%}
+.rte-menu{display:flex;gap:24px;padding:8px 14px;border-bottom:1px solid #dee2e6;font-size:15px;color:#333}
+.rte-tools{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid #dee2e6}
+.rte-tools button{width:36px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:3px;cursor:pointer;color:#222}
+.rte-tools button:hover{background:#f1f3f5}
+.rte-tools svg{width:18px;height:18px;fill:currentColor}
+.rte-tools .sep{width:12px}
+.rte-body{min-height:110px;padding:12px 14px;outline:none}
+.rte-body p{margin:0 0 8px}
+.rte-foot{height:28px;border-top:1px solid #dee2e6}
+.box{border:1px solid #dee2e6;border-radius:3px;margin:0 0 16px;background:#fff}
+.box-head{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px;background:#f5f6f8;border-bottom:1px solid #dee2e6}
+.box.is-closed .box-head{border-bottom:0}
+.toggle{display:flex;align-items:center;gap:12px;flex:1;min-width:0;font:inherit;font-size:18px;font-weight:600;color:#212529;background:none;border:0;cursor:pointer;text-align:left;padding:4px 0}
+.toggle svg{width:14px;height:14px;flex:none;transition:transform .15s}
+.box.is-closed .toggle svg{transform:rotate(180deg)}
+.chip{font-size:14px;font-weight:500;background:#cfe2f6;color:#1d3f63;padding:1px 8px;border-radius:3px}
+.ctrls{display:flex;align-items:center;gap:6px}
+.ctrls button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:3px;cursor:pointer;color:#222}
+.ctrls button:hover:not(:disabled){background:#e9ecef}
+.ctrls button:disabled{opacity:.3;cursor:not-allowed}
+.ctrls svg{width:18px;height:18px;fill:currentColor}
+.ctrls .add{color:#2e7d32}.ctrls .dup{color:#2e7d32}.ctrls .del{color:#c0392b}
+.box-body{padding:20px 24px 4px 32px;border-left:1px dashed #ced4da;margin:0 0 0 12px}
+.box.is-closed .box-body{display:none}
+.summary{display:none;padding:12px 24px 14px 32px;border-left:1px dashed #ced4da;margin-left:12px}
+.box.is-closed .summary{display:block}
+.summary small{display:block;font-size:15px;color:#555}
+.summary span{font-size:16px}
+.summary em{color:#666}
+.multi-note{font-size:14px;color:#555;margin:-4px 0 12px}
+.err{border-color:#c0392b!important;box-shadow:0 0 0 1px #c0392b}
+.err-msg{display:block;margin-top:6px;font-size:14px;color:#c0392b}
+.status{font-size:14px}
+.status.ok{color:#2e7d32}.status.bad{color:#c0392b}
+.load{padding:32px;color:#555}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1 id="title">CMS form example</h1>
+  <span class="tag">Example only. Nothing is saved</span>
+  <span class="spacer"></span>
+  <label><input type="checkbox" id="dev-toggle"> Show field IDs (for developers)</label>
+  <button class="tb-btn" type="button" id="reset">Reset</button>
+  <button class="tb-btn tb-btn--primary" type="button" id="submit">Submit</button>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+</div>
+<main id="form"><p class="load">Loading…</p></main>
+<script>
+(() => {
+  const ICON = {
+    chevron: 'M8 4 1 11l1.4 1.4L8 6.8l5.6 5.6L15 11z',
+    add: 'M9 2H7v5H2v2h5v5h2V9h5V7H9z',
+    dup: 'M5 1h9v11h-2V3H5zM2 4h8v11H2zm2 2v7h4V6z',
+    del: 'M12.6 2 8 6.6 3.4 2 2 3.4 6.6 8 2 12.6 3.4 14 8 9.4l4.6 4.6 1.4-1.4L9.4 8 14 3.4z',
+    up: 'M8 1 2 7l1.4 1.4L7 4.8V15h2V4.8l3.6 3.6L14 7z',
+    down: 'M8 15l6-6-1.4-1.4L9 11.2V1H7v10.2L3.4 7.6 2 9z',
+    top: 'M2 1h12v2H2zm6 3-5 5 1.4 1.4L7 7.8V15h2V7.8l2.6 2.6L13 9z',
+    bottom: 'M2 13h12v2H2zm6-1 5-5-1.4-1.4L9 8.2V1H7v7.2L4.4 5.6 3 7z',
+    link: 'M7.2 10.4 5.8 11.8a2 2 0 0 1-2.8-2.8l2.6-2.6a2 2 0 0 1 2.8 0l1-1a3.4 3.4 0 0 0-4.8 0L2 8a3.4 3.4 0 0 0 4.8 4.8l1.4-1.4zM8.8 5.6l1.4-1.4a2 2 0 0 1 2.8 2.8l-2.6 2.6a2 2 0 0 1-2.8 0l-1 1a3.4 3.4 0 0 0 4.8 0L14 8a3.4 3.4 0 0 0-4.8-4.8L7.8 4.6z',
+    file: 'M3 1h7l4 4v10H3zm6 1.5V6h3.5zM5 9v4h7l-2.5-3-1.8 2.2L6.5 11z',
+    bold: 'M4 2h5a3 3 0 0 1 2.2 5A3.2 3.2 0 0 1 9.5 14H4zm2 2v3h3a1.5 1.5 0 0 0 0-3zm0 5v3h3.5a1.5 1.5 0 0 0 0-3z',
+    italic: 'M6 2h7v2h-2.4l-2.2 8H11v2H4v-2h2.4l2.2-8H6z',
+    ul: 'M2 3h2v2H2zm4 0h8v2H6zM2 7h2v2H2zm4 0h8v2H6zm-4 4h2v2H2zm4 0h8v2H6z',
+    ol: 'M2 2h1.5v4H2.5V3H2zm4 1h8v2H6zm0 4h8v2H6zm0 4h8v2H6zM2 8h2.5v1L3 10.5h1.5v1H2v-1L3.5 9H2zm0 4h2.5v3H2v-1h1.5v-.2H2.5v-.6h1V13H2z',
+    unlink: 'M3 2 2 3l11 11 1-1zM5.6 6.4 3 9a2 2 0 0 0 2.8 2.8l1.4-1.4 1 1L6.8 12.8A3.4 3.4 0 0 1 2 8l2.6-2.6zm4.8 3.2 1-1L14 8 13 7 11.6 8.4zM8.8 5.6 8 4.8l1.2-1.2A3.4 3.4 0 0 1 14 8l-1 1-1-1 1-1a2 2 0 0 0-2.8-2.8z',
+    code: 'M5 4 1 8l4 4 1.4-1.4L3.8 8l2.6-2.6zm6 0-1.4 1.4L12.2 8l-2.6 2.6L11 12l4-4z',
+    h: 'M2 2h2v5h6V2h2v12h-2V9H4v5H2z'
+  };
+  const svg = n => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+  const el = (tag, attrs = {}, html) => { const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v === true ? '' : v); }
+    if (html != null) e.innerHTML = html; return e; };
+  const TYPE_NAME = {text: 'Text', textarea: 'Text area', wysiwyg: 'WYSIWYG', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Radio', file: 'File chooser', link: 'Link chooser', group: 'Group', multiple: 'Group, multiple'};
+  let uid = 0; const nid = () => 'f' + (++uid);
+
+  function label(f, forId) {
+    const wrap = document.createDocumentFragment();
+    const l = el(forId ? 'label' : 'span', {class: 'lbl', for: forId || null});
+    l.textContent = f.label;
+    if (f.required) l.appendChild(el('span', {class: 'req', 'aria-hidden': 'true', text: '*'}));
+    if (f.required) l.appendChild(el('span', {class: 'sr-only', style: 'position:absolute;left:-9999px', text: ' (required)'}));
+    l.appendChild(el('span', {class: 'dev', text: `${f.id} · ${TYPE_NAME[f.type] || f.type}${f.type === 'multiple' ? `, min ${f.min || 0}${f.max ? `, max ${f.max}` : ''}` : ''}`}));
+    wrap.appendChild(l);
+    if (f.help) wrap.appendChild(el('span', {class: 'help', id: forId ? forId + '-help' : null, text: f.help}));
+    return wrap;
+  }
+
+  /* Each built field gets ._get() for its value and ._check() for required errors */
+  function build(f, val) {
+    const id = nid();
+    if (f.type === 'multiple') return buildMultiple(f, val);
+    if (f.type === 'group') return buildGroup(f, val);
+    let rv = {}; if (val && typeof val === 'object' && !Array.isArray(val) && 'value' in val) { rv = val; val = val.value; }
+    const box = el('div', {class: 'field'});
+    if (f.type === 'note') { box.appendChild(el('p', {class: 'help', text: f.text})); box._get = () => undefined; box._check = () => []; return box; }
+    box.appendChild(label(f, ['text', 'textarea', 'dropdown'].includes(f.type) ? id : null));
+    let get = () => '', input;
+    if (f.type === 'text' || f.type === 'textarea') {
+      input = el(f.type === 'text' ? 'input' : 'textarea', {id, type: f.type === 'text' ? 'text' : null, 'aria-describedby': f.help ? id + '-help' : null, placeholder: f.placeholder || null});
+      input.value = val ?? f.default ?? '';
+      if (f.maxChars) {
+        const c = el('div', {class: 'counted'}); c.appendChild(input);
+        const cnt = el('div', {class: 'counter'}); c.appendChild(cnt);
+        const upd = () => { cnt.textContent = `${input.value.length}/${f.maxChars}`; cnt.classList.toggle('over', input.value.length > f.maxChars); };
+        input.addEventListener('input', upd); upd(); box.appendChild(c);
+      } else box.appendChild(input);
+      get = () => input.value.trim();
+    } else if (f.type === 'wysiwyg') {
+      const rte = el('div', {class: 'rte'});
+      rte.appendChild(el('div', {class: 'rte-menu', 'aria-hidden': 'true'}, '<span>Edit▾</span><span>Insert▾</span>'));
+      const tools = el('div', {class: 'rte-tools', role: 'toolbar', 'aria-label': f.label + ' formatting'});
+      const body = el('div', {class: 'rte-body', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': f.label});
+      body.innerHTML = val ?? f.default ?? '';
+      const T = {bold: ['bold', 'Bold'], italic: ['italic', 'Italic'], ul: ['insertUnorderedList', 'Bulleted list'], ol: ['insertOrderedList', 'Numbered list'], link: ['createLink', 'Link'], unlink: ['unlink', 'Remove link'], h: ['formatBlock', 'Heading'], code: ['code', 'Source code']};
+      (f.tools || ['bold', 'italic', 'link', 'unlink']).forEach(t => {
+        if (t === '|') { tools.appendChild(el('span', {class: 'sep'})); return; }
+        const b = el('button', {type: 'button', title: T[t][1], 'aria-label': T[t][1]}, svg(t));
+        b.addEventListener('mousedown', e => e.preventDefault());
+        b.addEventListener('click', () => {
+          body.focus();
+          if (t === 'link') { const u = prompt('Link address (a page or https:// link)', 'https://'); if (u) document.execCommand('createLink', false, u); }
+          else if (t === 'h') document.execCommand('formatBlock', false, 'h3');
+          else if (t === 'code') alertCode(body);
+          else document.execCommand(T[t][0]);
+        });
+        tools.appendChild(b);
+      });
+      rte.append(tools, body, el('div', {class: 'rte-foot'}));
+      box.appendChild(rte); input = body;
+      get = () => body.textContent.trim() ? body.innerHTML : '';
+    } else if (f.type === 'checkbox') {
+      const l = el('label', {class: 'check'}); input = el('input', {type: 'checkbox', id});
+      input.checked = val ?? !!f.default; l.append(input, document.createTextNode('Yes')); box.appendChild(l);
+      get = () => input.checked;
+    } else if (f.type === 'dropdown') {
+      input = el('select', {id, 'aria-describedby': f.help ? id + '-help' : null});
+      if (!f.required) input.appendChild(el('option', {value: '', text: ''}));
+      f.options.forEach(o => { const v = typeof o === 'string' ? o : o.value; input.appendChild(el('option', {value: v, text: v})); });
+      input.value = val ?? f.default ?? (f.required ? (f.options[0].value || f.options[0]) : '');
+      box.appendChild(input); get = () => input.value;
+    } else if (f.type === 'radio') {
+      const g = el('div', {class: 'radios', role: 'radiogroup', 'aria-label': f.label}); const name = nid();
+      const cur = val ?? f.default ?? f.options[0];
+      f.options.forEach(o => { const l = el('label', {class: 'radio'}); const r = el('input', {type: 'radio', name, value: o}); r.checked = o === cur; l.append(r, document.createTextNode(o)); g.appendChild(l); });
+      box.appendChild(g); input = g; get = () => (g.querySelector('input:checked') || {}).value || '';
+    } else if (f.type === 'file' || f.type === 'link') {
+      const isFile = f.type === 'file'; let cur = val ?? f.default ?? '';
+      const holder = el('div'); box.appendChild(holder);
+      const draw = () => {
+        holder.innerHTML = '';
+        if (cur) { const c = el('div', {class: 'chosen'}); c.appendChild(el('code', {text: cur}));
+          const x = el('button', {type: 'button', class: 'linkbtn', text: 'Clear'}); x.onclick = () => { cur = ''; draw(); change(); }; c.appendChild(x); holder.appendChild(c); }
+        else { const b = el('button', {type: 'button', class: 'chooser'}, svg(isFile ? 'file' : 'link') + `<span>${isFile ? 'Choose File' : 'Choose File, Page, or Link'}</span>`);
+          b.onclick = () => { cur = f.sample || (isFile ? '/images/example-photo.jpg' : '/admissions/apply'); draw(); change(); }; holder.appendChild(b); }
+      };
+      draw(); input = holder; get = () => cur;
+    }
+    /* Reveals: checkbox → fields when checked; dropdown → fields per option */
+    const reveals = [];
+    const change = () => { const v = get(); reveals.forEach(r => { r.hidden = !r._when(v); }); };
+    if (f.reveals && f.type === 'checkbox') reveals.push(revealBox(f.reveals, v => v === true, rv));
+    if (f.reveals && (f.type === 'dropdown' || f.type === 'radio')) for (const [opt, fs] of Object.entries(f.reveals)) reveals.push(revealBox(fs, v => opt.split('|').includes(v), rv));
+    reveals.forEach(r => box.appendChild(r));
+    if (input) { input.addEventListener('input', change); input.addEventListener('change', change); }
+    change();
+    box._get = () => { const v = get(); if (!reveals.length) return v; const o = {value: v}; reveals.filter(r => !r.hidden).forEach(r => Object.assign(o, r._get())); return o; };
+    box._check = () => {
+      box.querySelectorAll(':scope > .err-msg').forEach(m => m.remove()); if (input && input.classList) input.classList.remove('err');
+      const errs = []; const v = get();
+      if (f.required && (v === '' || v == null)) { errs.push(f.label); if (input && input.classList) input.classList.add('err'); box.appendChild(el('span', {class: 'err-msg', text: 'This field is required.'})); }
+      reveals.filter(r => !r.hidden).forEach(r => errs.push(...r._check()));
+      return errs;
+    };
+    return box;
+  }
+  function alertCode(body) { const src = prompt('Source code (HTML)', body.innerHTML); if (src != null) body.innerHTML = src; }
+  function fieldsInto(parent, fields, vals = {}) {
+    const built = fields.map(f => { const b = build(f, vals[f.id]); b._f = f; parent.appendChild(b); return b; });
+    return {get: () => Object.fromEntries(built.filter(b => b._f.type !== 'note').map(b => [b._f.id, b._get()])), check: () => built.flatMap(b => b._check())};
+  }
+  function revealBox(fields, when, vals) {
+    const r = el('div', {class: 'reveal'}); const api = fieldsInto(r, fields, vals || {});
+    r._when = when; r._get = api.get; r._check = api.check; return r;
+  }
+  function boxShell(title, chip) {
+    const box = el('div', {class: 'box'}); const head = el('div', {class: 'box-head'});
+    const t = el('button', {type: 'button', class: 'toggle', 'aria-expanded': 'true'}, svg('chevron'));
+    if (chip) t.appendChild(el('span', {class: 'chip', text: chip}));
+    t.appendChild(el('span', {text: title}));
+    t.onclick = () => { box.classList.toggle('is-closed'); t.setAttribute('aria-expanded', String(!box.classList.contains('is-closed'))); box._summ && box._summ(); };
+    head.appendChild(t); const body = el('div', {class: 'box-body'}); const summ = el('div', {class: 'summary'});
+    box.append(head, summ, body); box._head = head; box._body = body; box._summary = summ; box._toggle = t; return box;
+  }
+  function summarize(box, fields, get) {
+    box._summ = () => { const f = fields.find(x => x.type !== 'note'); if (!f) return; const v = get()[f.id];
+      const txt = typeof v === 'object' && v ? v.value : v; const plain = String(txt ?? '').replace(/<[^>]+>/g, '').trim();
+      box._summary.innerHTML = ''; box._summary.appendChild(el('small', {text: f.label}));
+      box._summary.appendChild(plain ? el('span', {text: plain.length > 90 ? plain.slice(0, 90) + '…' : plain}) : el('em', {text: '(empty)'})); };
+  }
+  function buildGroup(f, val) {
+    const box = boxShell(f.label); const api = fieldsInto(box._body, f.fields, val || {});
+    if (f.help) box._body.prepend(el('p', {class: 'multi-note', text: f.help}));
+    summarize(box, f.fields, api.get); if (f.collapsed) box._toggle.click();
+    box._get = api.get; box._check = api.check; return box;
+  }
+  function buildMultiple(f, vals) {
+    const wrap = el('div', {class: 'field multi'});
+    if (f.label) { const h = el('div'); h.appendChild(label({...f, required: false}, null)); wrap.appendChild(h); }
+    const list = el('div'); wrap.appendChild(list);
+    let items = [];
+    const make = v => {
+      const box = boxShell(f.itemLabel || f.label, '1/1'); const api = fieldsInto(box._body, f.fields, v || {});
+      summarize(box, f.fields, api.get); box._get = api.get; box._check = api.check;
+      const c = el('div', {class: 'ctrls'});
+      const btn = (cls, ic, lab, fn) => { const b = el('button', {type: 'button', class: cls, title: lab, 'aria-label': lab}, svg(ic)); b.onclick = () => fn(box); c.appendChild(b); return b; };
+      box._b = {
+        top: btn('', 'top', 'Move to top', b => move(b, 0)), up: btn('', 'up', 'Move up', b => move(b, items.indexOf(b) - 1)),
+        down: btn('', 'down', 'Move down', b => move(b, items.indexOf(b) + 1)), bottom: btn('', 'bottom', 'Move to bottom', b => move(b, items.length - 1)),
+        add: btn('add', 'add', 'Add an item below', b => insert(items.indexOf(b) + 1, null)),
+        dup: btn('dup', 'dup', 'Duplicate this item', b => insert(items.indexOf(b) + 1, b._get())),
+        del: btn('del', 'del', 'Remove this item', b => { items.splice(items.indexOf(b), 1); b.remove(); sync(); })
+      };
+      box._head.appendChild(c); return box;
+    };
+    const insert = (i, v) => { const b = make(v); items.splice(i, 0, b); sync(); b._toggle.focus(); };
+    const move = (b, to) => { to = Math.max(0, Math.min(items.length - 1, to)); items.splice(items.indexOf(b), 1); items.splice(to, 0, b); sync(); b._toggle.focus(); };
+    const sync = () => {
+      items.forEach((b, i) => { list.appendChild(b); b._toggle.querySelector('.chip').textContent = `${i + 1}/${items.length}`;
+        const first = i === 0, last = i === items.length - 1, B = b._b;
+        B.top.hidden = B.up.hidden = first; B.down.hidden = B.bottom.hidden = last;
+        B.add.disabled = B.dup.disabled = !!f.max && items.length >= f.max; B.del.disabled = items.length <= (f.min || 0); });
+      items.forEach(b => b._summ());
+    };
+    const start = vals && vals.length ? vals : (f.defaults || []);
+    const n = Math.max(start.length, f.min || 1);
+    for (let i = 0; i < n; i++) { const b = make(start[i]); items.push(b); }
+    sync(); if (f.collapsed) items.forEach(b => b._toggle.click());
+    wrap._get = () => items.map(b => b._get());
+    wrap._check = () => items.flatMap(b => b._check());
+    return wrap;
+  }
+
+  let spec, root;
+  function render() {
+    const main = document.getElementById('form'); main.innerHTML = '';
+    if (spec.intro) main.appendChild(el('p', {class: 'intro', text: spec.intro}));
+    const outer = boxShell(spec.title);
+    main.appendChild(outer); root = fieldsInto(outer._body, spec.fields, {});
+    summarize(outer, spec.fields, root.get);
+    document.getElementById('status').textContent = '';
+  }
+  const slug = (location.hash.slice(1) || new URLSearchParams(location.search).get('c') || '').replace(/[^a-z0-9-]/gi, '');
+  document.getElementById('dev-toggle').addEventListener('change', e => document.body.classList.toggle('show-dev', e.target.checked));
+  document.getElementById('reset').addEventListener('click', () => render());
+  document.getElementById('submit').addEventListener('click', () => {
+    const errs = root.check(); const s = document.getElementById('status');
+    s.className = 'status ' + (errs.length ? 'bad' : 'ok');
+    s.textContent = errs.length ? `${errs.length} required field${errs.length > 1 ? 's' : ''} missing` : 'Looks good. In the CMS this would save.';
+    if (errs.length) { const first = document.querySelector('.err'); if (first) { first.closest('.box') && first.closest('.box').classList.remove('is-closed'); first.focus && first.focus(); } }
+  });
+  fetch(`cms/${slug}.json`, {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+    spec = j; document.title = `${j.title} · CMS form example`; document.getElementById('title').textContent = `${j.title} · CMS form example`; render();
+  }).catch(() => { document.getElementById('form').innerHTML = '<p class="load">No CMS form example for this page yet.</p>'; });
+})();
+</script>
+</body>
+</html>

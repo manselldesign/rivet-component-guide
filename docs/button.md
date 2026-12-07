@@ -54,7 +54,7 @@ An icon is a small picture inside the button, like a magnifying glass or a trash
 * **Rule:** Every icon-only button needs a hidden text label so people using screen readers know what it does (for example, "Close").
 
 ## Button Sizes: Which size to use?
-Consistency is key to a good user experience across all of our digital products. **Large (L)** is our default size for most everyday scenarios, but sizes should adapt based on how dense or spacious the layout is.
+Consistency is key to a good user experience across all IU digital products. **Large (L)** is the default size for most everyday scenarios, but sizes should adapt based on how dense or spacious the layout is.
 
 An application section might use every button size:
 
@@ -67,7 +67,7 @@ An application section might use every button size:
 
 ### Size Reference Summary
 * **Extra Large (XL):** Reserved for spacious layouts, marketing websites, splash screens, and hero banners.
-* **Large (L) - *Default*:** Our standard default size across all forms, questionnaires, and primary page content.
+* **Large (L) - *Default*:** The standard default size across all forms, questionnaires, and primary page content.
 * **Medium (M):** Ideal for secondary navigation, filter sidebars, or compact headers where space is somewhat constrained.
 * **Small (S):** Best for dense data displays, table row actions, or complex analytics dashboards where screen real estate is limited.
 

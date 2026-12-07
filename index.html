@@ -215,6 +215,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
 .prose h2:focus{outline:none}
 .prose h2{scroll-margin-top:24px}
+.prose .cms-example{margin:var(--rvt-spacing-24) 0 var(--rvt-spacing-32)} .prose .cms-example a{text-decoration:none} /* Open example button under the CMS suggestions intro (2026-12-07) */
 .prose a.cms-link{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);text-decoration:none} /* links to a component's CMS suggestions: new-window icon on the left, underline only on hover (2026-12-06) */
 .prose a.cms-link:hover .cms-link__text,.prose a.cms-link:focus-visible .cms-link__text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .prose td ul{margin:0;padding:0;gap:var(--rvt-spacing-8)} /* lists in table cells (e.g. Hide): bullets sit flush left with the column header text (2026-12-06) */
@@ -6869,6 +6870,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       };
       wireJump('jump-dev', /developer spec/i);
       wireJump('jump-cms', /^\s*cms (setup|suggestions)/i);
+      /* Open example (2026-12-07): when cms/<slug>.json exists, a button under the CMS suggestions intro opens a working copy of the Cascade edit form (cms-form.html). */
+      { const cmsH = [...prose.querySelectorAll('h2')].find(h => /^\s*cms (setup|suggestions)/i.test(h.textContent));
+        if (cmsH) fetch(`cms/${encodeURIComponent(c.slug)}.json`, {method: 'HEAD', cache: 'no-store'}).then(r => {
+          if (!r.ok || cmsH.parentNode == null || document.getElementById('cms-example')) return;
+          const intro = cmsH.nextElementSibling && cmsH.nextElementSibling.tagName === 'P' ? cmsH.nextElementSibling : cmsH;
+          const p = document.createElement('p'); p.className = 'cms-example';
+          p.innerHTML = `<a class="rvt-button rvt-button--lg rvt-button--normal" id="cms-example" href="cms-form.html#${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">Open example${icon('linkExternal')}<span class="sr-only"> (opens in a new window)</span></a>`;
+          intro.after(p);
+        }).catch(() => {}); }
       /* The compact CMS card is the jump button itself, so wireJump shows it. */
       /* Opened as #slug/cms: go straight to the CMS setup section once the notes are in */
       if (hashSub() === 'cms') { const b = document.getElementById('jump-cms'); if (b && !b.hidden) b.click(); }

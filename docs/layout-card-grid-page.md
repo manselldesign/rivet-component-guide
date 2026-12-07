@@ -59,7 +59,7 @@ One column, top to bottom. The hero always starts the page and the footer block 
 
 ## CMS suggestions
 
-Our suggested starting setup. Editors can change any of it. Each name opens that component's CMS suggestions. **Hide** lists the parts turned off.
+Suggested starting setup. Editors can change any of it. Each name opens that component's CMS suggestions. **Hide** lists the parts turned off.
 
 ### Hero
 

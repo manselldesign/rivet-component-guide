@@ -69,7 +69,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ## CMS suggestions
 
-Our suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom.
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
