@@ -2134,8 +2134,8 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-contact__value{flex:1 1 auto;min-width:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* Hours (_rvt-card-contact-hours): a real disclosure button; the week opens with height + opacity (CSS grid 0fr to 1fr, 220ms ease-out). */
-.rvt-card-contact__hours{display:flex;flex-direction:column;width:100%}
+/* Hours (_rvt-card-contact-hours): sits under the address, spacing/12 above; a real disclosure button; the week opens with height + opacity (CSS grid 0fr to 1fr, 220ms ease-out). */
+.rvt-card-contact__hours{display:flex;flex-direction:column;width:100%;padding-top:var(--rvt-spacing-12)}
 .rvt-card-contact__hours-toggle{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);align-self:flex-start;margin:0;padding:0;border:0;background:none;cursor:pointer;
   color:var(--rvt-text-accent);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-contact__hours-toggle svg{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-accent)}
@@ -2185,7 +2185,6 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   .rvt-card-contact--horizontal .rvt-card-contact__body{flex:1 1 0;flex-direction:row}
   .rvt-card-contact--horizontal .rvt-card-contact__main{flex:1 1 0;padding-right:var(--rvt-spacing-24)}
   .rvt-card-contact--horizontal .rvt-card-contact__details{flex:1 1 0;padding:0 0 0 var(--rvt-spacing-24);border-left:1px solid var(--rvt-border-default)}
-  .rvt-card-contact--horizontal .rvt-card-contact__hours{max-width:289px}
 }
 @media (max-width:767px){
   .rvt-card-contact{--cc-media:64px}
@@ -4009,6 +4008,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           <p class="rvt-card-contact__tag">${esc(c.tag)}</p>
           <h3 class="rvt-card-contact__title" id="cc-title">${esc(c.title)}</h3>
           <address class="rvt-card-contact__address">${c.address.map(esc).join('<br>')}</address>
+          <div class="rvt-card-contact__hours">
+            <button class="rvt-card-contact__hours-toggle" type="button" aria-expanded="false" aria-controls="cc-hours">
+              <svg class="is-clock" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${CC_ICON.clock}"/></svg>Hours<svg class="is-down" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.chevronDown}"/></svg><svg class="is-up" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${CC_ICON.chevronUp}"/></svg>
+            </button>
+            <div class="rvt-card-contact__hours-panel" id="cc-hours" aria-hidden="true"><div><div class="rvt-card-contact__week-wrap">
+              <dl class="rvt-card-contact__week">${c.hours.map(([d, t]) => `<div class="rvt-card-contact__day"><dt>${esc(d)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
+              <p class="rvt-card-contact__note">Holidays may affect these hours <span aria-hidden="true">*</span></p>
+            </div></div></div>
+          </div>
         </div>
         <div class="rvt-card-contact__details">
           <ul class="rvt-card-contact__info">
@@ -4016,15 +4024,6 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
             <li class="rvt-card-contact__row">${ccIcon('phone')}<a class="rvt-card-contact__link" href="tel:+1${c.phone.replace(/\D/g, '')}"><span class="sr-only">Phone: </span>${esc(c.phone)}</a></li>
             <li class="rvt-card-contact__row">${ccIcon('device')}<a class="rvt-card-contact__link" href="https://${esc(c.web)}"><span class="sr-only">Website: </span>${esc(c.web)}</a></li>
             ${c.pronouns ? `<li class="rvt-card-contact__row rvt-card-contact__row--pronouns">${ccIcon('user')}<span class="rvt-card-contact__label">Pronouns:</span><span class="rvt-card-contact__value">${esc(c.pronouns)}</span></li>` : ''}
-            <li class="rvt-card-contact__hours">
-              <button class="rvt-card-contact__hours-toggle" type="button" aria-expanded="false" aria-controls="cc-hours">
-                <svg class="is-clock" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${CC_ICON.clock}"/></svg>Hours<svg class="is-down" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.chevronDown}"/></svg><svg class="is-up" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${CC_ICON.chevronUp}"/></svg>
-              </button>
-              <div class="rvt-card-contact__hours-panel" id="cc-hours" aria-hidden="true"><div><div class="rvt-card-contact__week-wrap">
-                <dl class="rvt-card-contact__week">${c.hours.map(([d, t]) => `<div class="rvt-card-contact__day"><dt>${esc(d)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
-                <p class="rvt-card-contact__note">Holidays may affect these hours <span aria-hidden="true">*</span></p>
-              </div></div></div>
-            </li>
           </ul>
           <div class="rvt-card-contact__social">
             <p class="rvt-card-contact__social-label" id="cc-social">Social:</p>

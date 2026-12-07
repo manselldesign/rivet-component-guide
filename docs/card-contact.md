@@ -89,7 +89,7 @@ Check these before the page goes live. Each one names who owns it.
 | Photo (Avatar) | `rvt-avatar` Image, 80px, Crimson | 64px |
 | Sticker or photo, vertical | `spacing/24` below (24px) | `spacing/16` below (16px) |
 | Sticker or photo, horizontal | `spacing/24` gap to content | Stacks above content |
-| Horizontal columns | Left: name and address, `spacing/24` right padding. Right: contact info, 1px `border/default` left divider, `spacing/24` left padding | Single column |
+| Horizontal columns | Left: name, address and hours, `spacing/24` right padding. Right: contact info, 1px `border/default` left divider, `spacing/24` left padding | Single column |
 | Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
 | Title | `heading/md/strong` (20 / 24px), `text/default` | Same |
 | Address | `body/sm/regular` (16 / 24px), `text/default`, `spacing/4` above (4px) | Same |
@@ -103,6 +103,7 @@ Check these before the page goes live. Each one names who owns it.
 
 | Element | Spec |
 | --- | --- |
+| Placement | Right under the address, `spacing/12` above; before the contact info. Hidden cleanly when there are no hours |
 | Closed | "Hours" toggle button, 16px clock in `icon/strong` (like the other contact icons) and chevron in `icon/accent`, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, `spacing/8` between; focus 2px `border/accent-strong`, no offset |
 | Opening | `spacing/8` below the toggle; the list opens with height and opacity, 220ms ease-out (none with reduced motion); the chevron swaps to chevron-up (no rotation) |
 | Open: list | `spacing/8` left indent, each row `spacing/4` top, `spacing/16` left |
