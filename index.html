@@ -1102,7 +1102,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- Example option: radio group beside "Select type" (e.g. Billboard "Links: One button / Multiple links") ----------
    rvt-radio, Type=Inline: options side by side, spacing/24 apart; option text action/lg/regular text/strong, spacing/8 from the circle.
    Circle 20px: unchecked 1px border/strong ring, no fill; checked 1px border/accent ring with a background/brand dot.
-   Focus: 2px border/accent-strong ring around the circle (24px). The label sits spacing/8 above the options, as on the other two controls; the group
+   Focus: 2px border/accent-strong ring right outside the circle (24px), no offset. Disabled: the circle at 40% opacity. The label sits spacing/8 above the options, as on the other two controls; the group
    reserves the same 40px as the tabs and dropdown beside it so the three labels line up, with the options at the top of that space. */
 .rvt-radio-group{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:var(--rvt-spacing-24);row-gap:var(--rvt-spacing-12);min-height:var(--rvt-component-input-height-md)}
 .rvt-radio{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);cursor:pointer;color:var(--rvt-text-strong);
@@ -1111,7 +1111,8 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvt-radio__input:checked{border-color:var(--rvt-border-accent)}
 .rvt-radio__input:checked::after{content:"";position:absolute;inset:4px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand)}
-.rvt-radio__input:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:1px}
+.rvt-radio__input:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+.rvt-radio__input:disabled{opacity:.4;cursor:not-allowed}
 
 /* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
    Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
@@ -2167,8 +2168,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-contact__social-link:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-card-contact__social-link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-card-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-24)}
-.rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
-  box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+/* Buttons never run past the card: they stop at the card's width and long labels wrap (2026-12-07). */
+.rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);max-width:100%;min-height:var(--rvt-component-button-height-lg);padding:var(--rvt-spacing-8) var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 1px var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;overflow-wrap:break-word;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow .15s ease-out,color .15s ease-out}
 .rvt-card-contact__button svg{display:block;flex:none;width:16px;height:16px;fill:var(--rvt-icon-accent);transition:fill .15s ease-out}
@@ -2228,6 +2230,34 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-checkbox__option:has(.rvt-checkbox__input:disabled){cursor:not-allowed}
 /* Description: 29px indent lines it up with the label (20px box + spacing/8, plus 1px optical). */
 .rvt-checkbox__desc{margin:0;padding-left:29px;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* ---------- rvt-radio-input (Radio page example, Developer spec checklist) ----------
+   Same frame as rvt-checkbox: group label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), optional helper text, then the options.
+   spacing/8 between the label, message and options block; helper text sits spacing/4 above the options; stacked options sit spacing/12 apart;
+   Inline options sit spacing/24 apart, wrapped rows spacing/12. With a status message the options get spacing/4 more above them (12px from the message).
+   Circle: the shared .rvt-radio__input (20px, 1px border/strong ring; checked 1px border/accent ring with a background/brand dot), nudged 1.5px down so it
+   centers on the 24px option line (optical). Focus: 2px border/accent-strong ring right outside the circle (24px), no offset. Disabled: circle at 40% opacity,
+   text stays at full opacity. Option text action/lg/regular text/strong. No hover state. No separate Mobile values. */
+.rvt-radio-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-radio-input{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-radio-input[hidden]{display:none}
+.rvt-radio-input__legend{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-radio-input__required{color:var(--rvt-text-required)}
+.rvt-radio-input .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-radio-input__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-radio-input__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-radio-input__options{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-12)}
+.rvt-radio-input--has-status .rvt-radio-input__options{padding-top:var(--rvt-spacing-4)}
+.rvt-radio-input--inline .rvt-radio-input__options{flex-direction:row;flex-wrap:wrap;gap:var(--rvt-spacing-12) var(--rvt-spacing-24)}
+.rvt-radio-input__item{display:flex;flex-direction:column;min-width:0}
+.rvt-radio-input__option{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);cursor:pointer;color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-radio-input__option .rvt-radio__input{margin:1.5px 0}
+.rvt-radio-input__option:has(.rvt-radio__input:disabled){cursor:not-allowed}
+/* Description: 29px indent lines it up with the option text (20px circle + spacing/8, plus 1px optical), right under it with no gap. */
+.rvt-radio-input__desc{margin:0;padding-left:29px;color:var(--rvt-text-default);
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 /* ---------- rvt-dialog (example on the Dialog page) ----------
    Built from Figma "rvt-dialog" (Breakpoint=Desktop, 640px wide; Mobile under 768px). Type: Default (the dialog by itself) or Modal (over the dimmed page).
@@ -4132,6 +4162,48 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
+  /* rvt-radio-input example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
+     `stacked` and `inline` hold the options for each Type. o = [label, {checked, disabled, desc}]. Info and Success messages can be dismissed, as in the component. */
+  const RADIOS = [
+    {status: 'default', label: 'Which campus will you attend?', helper: 'You can change your campus until May 1.',
+      stacked: [['Bloomington', {checked: true}], ['Indianapolis'], ['South Bend', {desc: 'Small classes, a short walk from downtown.'}], ['Northwest', {disabled: true, desc: 'Fall applications are closed. Spring opens in August.'}]],
+      inline: [['Bloomington', {checked: true}], ['Indianapolis'], ['South Bend'], ['Northwest', {disabled: true}]]},
+    {status: 'info', word: 'Info', glyph: 'info', close: true, label: 'How should we contact you?', message: 'You can change this any time in your profile.',
+      stacked: [['Email', {checked: true}], ['Text message'], ['Phone call', {desc: 'We call weekdays between 9 a.m. and 5 p.m. Eastern.'}], ['Mail']],
+      inline: [['Email', {checked: true}], ['Text'], ['Phone'], ['Mail']]},
+    {status: 'success', word: 'Success', glyph: 'check', close: true, label: 'Which orientation session will you attend?', message: 'Your orientation session was saved.',
+      stacked: [['Friday, June 11', {checked: true}], ['Friday, June 18'], ['Friday, June 25', {desc: 'Includes a program for parents and families.'}], ['Friday, July 9']],
+      inline: [['June 11', {checked: true}], ['June 18'], ['June 25'], ['July 9']]},
+    {status: 'warning', word: 'Warning', glyph: 'minus', label: 'What will your enrollment status be?', message: 'Part-time students may get less financial aid.',
+      stacked: [['Full-time', {desc: '12 or more credit hours each term.'}], ['Part-time', {checked: true}], ['Online only'], ['Not sure yet']],
+      inline: [['Full-time'], ['Part-time', {checked: true}], ['Online'], ['Not sure']]},
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which term are you applying for?', message: 'Pick a term to continue.',
+      stacked: [['Fall 2027'], ['Spring 2028'], ['Summer 2028', {desc: 'Summer classes start in May or June.'}], ['Not sure yet']],
+      inline: [['Fall'], ['Spring'], ['Summer'], ['Not sure']]}
+  ];
+  /* Native radios sharing one name, so arrow keys move between options and only one is picked. The radiogroup names the question;
+     the status message and helper text are read with it. Danger marks the group required and invalid. */
+  const radioGroup = (g, type) => {
+    const id = `rd-${type}-${g.status}`;
+    const notes = [g.message && `${id}-msg`, g.helper && `${id}-help`].filter(Boolean).join(' ');
+    return `<div class="rvt-radio-input rvt-radio-input--${type}${g.message ? ' rvt-radio-input--has-status' : ''}" role="radiogroup" aria-labelledby="${id}-label"${notes ? ` aria-describedby="${notes}"` : ''}${g.required ? ' aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>
+      <p class="rvt-radio-input__legend" id="${id}-label">${esc(g.label)}${g.required ? ' <span class="rvt-radio-input__required" aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : ''}</p>
+      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+        <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(g.glyph)}</span></span>
+        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+      </div>` : ''}
+      <div class="rvt-radio-input__content">
+        ${g.helper ? `<p class="rvt-radio-input__helper" id="${id}-help">${esc(g.helper)}</p>` : ''}
+        <div class="rvt-radio-input__options">${g[type === 'inline' ? 'inline' : 'stacked'].map(([label, o = {}], i) => `
+          <div class="rvt-radio-input__item">
+            <label class="rvt-radio-input__option"><input class="rvt-radio__input" type="radio" name="${id}" value="${i}"${o.checked ? ' checked' : ''}${o.disabled ? ' disabled' : ''}${o.desc ? ` aria-describedby="${id}-desc-${i}"` : ''}><span class="rvt-radio-input__label">${esc(label)}</span></label>
+            ${o.desc ? `<p class="rvt-radio-input__desc" id="${id}-desc-${i}">${esc(o.desc)}</p>` : ''}
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  };
   /* rvt-dialog sample content. The status stickers are the Rivet check, minus and x stickers (rivet-stickers, 80 x 80). */
   const DIALOG_STICKER = {
     fill: 'M40 16c-13.255 0-24 10.745-24 24s10.745 24 24 24 24-10.745 24-24-10.745-24-24-24Z',
@@ -5324,6 +5396,28 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-dialog: Type is the dropdown (Default, Modal). Default shows every purpose (Default, Success, Warning, Destructive, Form) stacked 32px apart.
        Modal shows one button per purpose; each opens a working modal over the dimmed page. */
+    /* rvt-radio-input: Type is the dropdown (Default, Inline). Each type shows every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    radio: {
+      maxWidth: 640, // Figma rvt-radio, every frame (Default and Inline) is 640px wide, the form column width
+      variantLabel: 'Select type', // the dropdown picks the Type
+      variants: [
+        {id: 'default', label: 'Default'},
+        {id: 'inline', label: 'Inline'}
+      ],
+      html: type => `<div class="rvt-radio-input-stack">${RADIOS.map(g => radioGroup(g, type === 'inline' ? 'inline' : 'default')).join('')}</div>`,
+      wire: stage => {
+        stage.querySelectorAll('.rvt-alert__close').forEach(btn => btn.addEventListener('click', () => {
+          const alert = btn.closest('.rvt-alert');
+          const group = btn.closest('.rvt-radio-input');
+          alert.hidden = true;
+          /* Options move up into the message's place; focus goes to the group's picked (or first) option so keyboard users keep their place. */
+          group.classList.remove('rvt-radio-input--has-status');
+          const notes = (group.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== alert.id).join(' ');
+          notes ? group.setAttribute('aria-describedby', notes) : group.removeAttribute('aria-describedby');
+          (group.querySelector('.rvt-radio__input:checked') || group.querySelector('.rvt-radio__input:not(:disabled)')).focus();
+        }));
+      }
+    },
     dialog: {
       maxWidth: 640, // Figma rvt-dialog, Breakpoint=Desktop, Type=Default frame width
       variantLabel: 'Select type', // the dropdown picks the Type
@@ -5819,9 +5913,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
         body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
       <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
-          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from people who have lived inside their fields — scientists who have reshaped disciplines, policymakers who have navigated real crises, artists who have performed on world stages — and who carry the hard-won wisdom of what it felt like when the stakes were real.',
-            'No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here — in seminar rooms, research labs, and a town built entirely around curiosity, where Nobel laureates and first-year students share the same coffee shops and the same questions.',
-            'The world doesn’t need more information. It needs people who know what to do with it. That’s what IU Bloomington has always built — and in a world reshaped by AI, it matters more than ever.'],
+          body: ['AI can retrieve and generate, but it can’t make a call under pressure with imperfect information and everything on the line. Our professors can. At IU Bloomington, you learn from scientists, policymakers and artists who have lived inside their fields, in seminar rooms, research labs and a town built around curiosity, where people push back on your thinking until your ideas hold. The world doesn’t need more information. It needs people who know what to do with it.'],
           actions: ['Go beyond the classroom']})}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
       <div class="lp-band lp-band--theme" data-band><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
