@@ -23,8 +23,12 @@ A row of links that moves readers between the pages inside one section of a site
 
 ### State
 - **Default:** A link at rest
-- **Hover:** The link gets a light cream background when a reader points at it. Desktop only
-- **Selected:** The current page. Shows a thick red line under the link and stronger text. Mark only one link
+- **Hover:** The thick line grows up out of the row line and the link text (and icon) turn the accent color when a reader points at it. Desktop only
+- **Selected:** The current page. Shows a thick line under the link and stronger, accent-colored text. Mark only one link
+- **Focus:** A 2px dark outline around the link when a keyboard user tabs to it. On the selected link it wraps the thick line too
+
+## Optional parts
+- **Icon:** Add a small icon before each link name only when it helps readers recognize the pages at a glance, like Profile, Notifications and Settings in an app. Use an icon on every link or none, never a mix
 
 ## Writing tips
 - Keep link names to one or two words, like "Faculty" or "Apply"
@@ -44,12 +48,21 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: a 1px `border/default` line runs under the whole row. The selected link has a 4px `border/accent` line at the bottom and `action/sm/strong` (14 / 20px) text in `text/accent`. Other links use `action/sm/regular` (14 / 20px), `text/strong`. Hover fills the link with `background/tint`. Each link hugs its text, so its width comes from the label plus padding. On Mobile the row clips and scrolls horizontally.
+Shared rules: a 1px `border/default` line runs under the whole row and stays visible on hover. It starts flush with the content on the left and runs past the page padding to the right edge of the screen (only the right end scales infinitely). Each link hugs its text, so its width comes from the label plus padding. When the links don't fit, the row scrolls sideways (no visible scrollbar) all the way to the screen edge, with the same right-edge scroll shadow as tables.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Link height | 48px | 32px |
+| Link height | `spacing/48` (48px) | `spacing/32` (32px) |
 | Link padding | `spacing/24` (24px) left and right | `spacing/16` (16px) left and right |
+| Icon (optional) | 16px Rivet icon before the label, `spacing/8` (8px) gap, `icon/strong`; `icon/accent` when selected or hovered. On every link or none | Same |
+| Link text | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, centered | Same |
+| Selected text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/accent` | Same |
+| Selected line | 4px `border/accent` at the bottom of the link, inside its height | Same |
+| Row line | 1px `border/default` under the whole row, under the selected line; runs past the page padding to the right edge of the screen | Same |
+| Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon/accent`; no fill. With reduced motion it changes instantly | None |
+| Scroll shadow | When the row scrolls and there's more to the right, a 16px (`spacing/16`) `shadow/color/md` gradient on the right edge, fading out at the end; hidden when the links fit. Same as tables | Same |
+| Focus | 2px `border/accent-strong` outline outside the link, no offset; on the selected link it wraps the selected line | Same |
+| Markup | `nav` with an `aria-label`, a `ul` of links, `aria-current="page"` on the current link; icons are decorative (`aria-hidden="true"`) | Same |
 
 ### Desktop and mobile
 - **Desktop:** Links sit side by side, each as wide as its text

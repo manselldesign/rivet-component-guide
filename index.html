@@ -220,8 +220,6 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 @media (max-width:767px){.home{padding-top:32px}}
 .home-sections{padding-top:var(--rvt-layout-section-gap)}
 .home-cards>li>.rvt-card-feature{flex:1 1 auto;min-width:0}
-.home-cards .rvt-card-feature__sticker svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:miter}
-.home-cards .rvt-card-feature__sticker svg .dot{fill:currentColor;stroke:none}
 .prose h2:focus{outline:none}
 .prose h2{scroll-margin-top:24px}
 .prose .cms-example{margin:var(--rvt-spacing-24) 0 var(--rvt-spacing-32)} .prose .cms-example a{text-decoration:none} /* Open example button under the CMS suggestions intro (2026-12-07) */
@@ -6772,11 +6770,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
 
   /* ---------- Home (site root): Hero – Statement text and one rvt-card-feature (Sticker) per section, in the header order.
-     Single column, no side menu. The stickers are line art drawn on the 64px sticker grid. */
-  const HOME_STICKERS = {
-    foundations: '<path d="M32 12L40.66 17L40.66 27L32 32L23.34 27L23.34 17Z M23.34 17L32 22L40.66 17 M32 22L32 32 M23.34 27L32 32L32 42L23.34 47L14.68 42L14.68 32Z M14.68 32L23.34 37L32 32 M23.34 37L23.34 47 M40.66 27L49.32 32L49.32 42L40.66 47L32 42L32 32Z M32 32L40.66 37L49.32 32 M40.66 37L40.66 47"/>',
-    components: '<path d="M32 11L41 20L32 29L23 20Z M20 23L29 32L20 41L11 32Z M44 23L53 32L44 41L35 32Z M32 35L41 44L32 53L23 44Z"/>',
-    layouts: '<path d="M10 14H54V50H10Z M10 21H54 M15 30H23 M15 34H23 M15 38H23 M27 27H49V41H27Z M27 27L49 41 M49 27L27 41"/><circle class="dot" cx="14" cy="17.5" r="1"/><circle class="dot" cx="17.5" cy="17.5" r="1"/><circle class="dot" cx="21" cy="17.5" r="1"/>'
+     Single column, no side menu. Stickers are the Rivet 3 Stickers library art (blocks, diamond-shapes, wireframe), bare, on the 80px grid like every rvt-card-feature sticker. */
+  const HOME_STICKERS = { /* bare art from the Rivet 3 Stickers library (Technology): blocks, diamond-shapes, wireframe */
+    foundations: '<path fill-rule="evenodd" clip-rule="evenodd" d="M40 15.3145L52 22.9508L52 34.4508L63 41.4508V54.0487L51 61.6851L40 54.6851L29 61.6851L17 54.0487V41.4508L28 34.4508V22.9508L40 15.3145ZM29 36.1851L19.8626 41.9998L29 47.8145L38.1374 41.9998L29 36.1851ZM39 43.8214L30 49.5487V58.6781L39 52.9508V43.8214ZM41 52.9508L50 58.6781V49.5487L41 43.8214V52.9508ZM41.8626 41.9998L51 47.8145L60.1374 41.9998L51 36.1851L41.8626 41.9998ZM50 34.4508L50 25.3214L41 31.0487V40.1781L50 34.4508ZM39 40.1781V31.0487L30 25.3214V34.4508L39 40.1781ZM30.8626 23.4998L40 29.3145L49.1374 23.4998L40 17.6851L30.8626 23.4998ZM61 43.8214L52 49.5487V58.6781L61 52.9508V43.8214ZM28 58.6781V49.5487L19 43.8214V52.9508L28 58.6781Z"/>',
+    components: '<path fill-rule="evenodd" clip-rule="evenodd" d="M29 27L40 38L51 27L40 16L29 27ZM48.1716 27L40 35.1716L31.8284 27L40 18.8284L48.1716 27Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M42 40L53 51L64 40L53 29L42 40ZM61.1716 40L53 48.1716L44.8284 40L53 31.8284L61.1716 40Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16 40L27 29L38 40L27 51L16 40ZM27 48.1716L35.1716 40L27 31.8284L18.8284 40L27 48.1716Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 53L40 64L51 53L40 42L29 53ZM48.1716 53L40 61.1716L31.8284 53L40 44.8284L48.1716 53Z"/>',
+    layouts: '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 26C21.5523 26 22 25.5523 22 25C22 24.4477 21.5523 24 21 24C20.4477 24 20 24.4477 20 25C20 25.5523 20.4477 26 21 26Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M26 25C26 25.5523 25.5523 26 25 26C24.4477 26 24 25.5523 24 25C24 24.4477 24.4477 24 25 24C25.5523 24 26 24.4477 26 25Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 26C29.5523 26 30 25.5523 30 25C30 24.4477 29.5523 24 29 24C28.4477 24 28 24.4477 28 25C28 25.5523 28.4477 26 29 26Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M37 35H57V51H37V35ZM39 47.9554L45.3712 43L39 38.0446V47.9554ZM47 44.2669L40.9145 49H53.0855L47 44.2669ZM55 47.9554L48.6288 43L55 38.0446V47.9554ZM53.0855 37L47 41.7331L40.9145 37H53.0855Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 37V39H33V37H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 44V42H33V44H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 47V49H33V47H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M64 21H16V59H64V21ZM18 27V23H62V27H18ZM18 29H62V57H18V29Z"/>'
   };
   const HOME_CARDS = [
     {id: 'foundations', href: '#foundations', eyebrow: 'Start here', title: 'Foundations',
@@ -6801,7 +6799,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div></div></div>
       <section class="wrap home-sections" aria-label="Guide sections">
       <ul class="rvt-card-grid home-cards">${HOME_CARDS.map(c => `<li><article class="rvt-card-feature rvt-card-feature--vertical rvt-card-feature--sticker">
-        <div class="rvt-card-feature__media rvt-card-feature__sticker" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false">${HOME_STICKERS[c.id]}</svg></div>
+        <div class="rvt-card-feature__media rvt-card-feature__sticker" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false">${HOME_STICKERS[c.id]}</svg></div>
         <div class="rvt-card-feature__body">
           <p class="rvt-card-feature__eyebrow">${esc(c.eyebrow)}</p>
           <h2 class="rvt-card-feature__title"><a class="rvt-card-feature__link" href="${c.href}"><span class="rvt-card-feature__link-text">${esc(c.title)}</span><span class="rvt-card-feature__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P.arrowRight}"/></svg></span></a></h2>
