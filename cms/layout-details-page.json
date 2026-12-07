@@ -100,10 +100,6 @@
        "label": "Light (suggested): white background. Use for most sections"
       },
       {
-       "value": "Dark",
-       "label": "Dark: dark background. Use sparingly to break up a long page"
-      },
-      {
        "value": "Crimson",
        "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
       }
@@ -415,10 +411,6 @@
               "label": "Light (suggested): white background. Use for most sections"
              },
              {
-              "value": "Dark",
-              "label": "Dark: dark background. Use sparingly to break up a long page"
-             },
-             {
               "value": "Crimson",
               "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
              }
@@ -461,10 +453,6 @@
            {
             "value": "Light",
             "label": "Light (suggested): white background. Use for most sections"
-           },
-           {
-            "value": "Dark",
-            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",
@@ -622,10 +610,6 @@
            {
             "value": "Light",
             "label": "Light: white background. Use for most sections"
-           },
-           {
-            "value": "Dark",
-            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",
@@ -839,10 +823,6 @@
                "label": "Light: white background. Use for most sections"
               },
               {
-               "value": "Dark",
-               "label": "Dark: dark background. Use sparingly to break up a long page"
-              },
-              {
                "value": "Crimson",
                "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most"
               }
@@ -915,10 +895,6 @@
               {
                "value": "Light",
                "label": "Light: white background. Use for most sections"
-              },
-              {
-               "value": "Dark",
-               "label": "Dark: dark background. Use sparingly to break up a long page"
               },
               {
                "value": "Crimson",
@@ -994,10 +970,6 @@
            {
             "value": "Light",
             "label": "Light (suggested): white background. Use for most sections"
-           },
-           {
-            "value": "Dark",
-            "label": "Dark: dark background. Use sparingly to break up a long page"
            },
            {
             "value": "Crimson",

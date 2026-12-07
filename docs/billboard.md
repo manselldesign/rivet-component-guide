@@ -107,7 +107,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
 | **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
-| Theme | Dropdown: Light, Dark, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Crimson |
+| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Crimson |
 | Image | File chooser | <span class="rvt-badge">Required</span> | JPG or WEBP, 1600 × 1600px. |
 | Alt text | Text (one line) | <span class="rvt-badge">Required</span> | Say what the photo shows, not the title |
 | Reversed? | Checkbox | | Moves the photo to the right. Alternate sides when a page has more than one billboard |
