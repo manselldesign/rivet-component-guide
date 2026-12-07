@@ -77,16 +77,16 @@ Shared rules: every table color follows the theme of the section it sits in (hea
 | Main item text (first column) | `body/sm/strong` (16 / 24px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` |
 | Default text (Default and App) | `body/sm/regular` (16 / 24px), `text/default` | `body/xs/regular` (14 / 20px), `text/default` | `body/xs/regular` (14 / 20px), `text/default` |
 
-Mobile scrolling and the sticky first column:
+Scrolling, the sticky header row and the sticky first column (Desktop and Mobile):
 
-| Element | Mobile spec |
+| Element | Spec |
 | --- | --- |
-| Table width | Fills the screen (`width: 100%`); columns size to their content |
-| Column minimum width | 180px for every column after the first |
-| First column | Fixed 140px; stays in place while the rest scrolls (`position: sticky; left: 0`) |
-| First column divider | 1px `border/default` on its right edge, body rows only. The header cell has no divider, so the header reads as one solid bar |
+| Table width | Fills its column (`width: 100%`); columns size to their content |
+| Column minimum width | Mobile: 180px for every column after the first |
+| First column | Stays in place while the rest scrolls sideways (`position: sticky; left: 0`) on every screen size. Mobile: fixed 140px wide |
+| First column divider | 1px `border/default` on its right edge, body rows only. Mobile: always. Desktop: only once the columns have scrolled, so a table that fits keeps its normal look. The header cell has no divider, so the header reads as one solid bar |
 | Header fill | `component/table-header/background` fills every header cell edge to edge, including the sticky one, at every scroll position. Use separate cell borders (`border-collapse: separate; border-spacing: 0`) with row lines on the cells, not collapsed borders, so the sticky column has no gaps or flicker |
-| Header row | Stays at the top while the rows scroll (`position: sticky; top: 0` on every header cell). Sticky only works inside the element that scrolls, so the wrapper scrolls in both directions (`overflow: auto`) with `max-height: 80svh` (`80vh` fallback); shorter tables never scroll down inside it |
+| Header row | Stays at the top while the rows scroll (`position: sticky; top: 0` on every header cell). Sticky only works inside the element that scrolls, so on every screen size the wrapper scrolls in both directions (`overflow: auto`) with `max-height: 80svh` (`80vh` fallback); shorter tables never scroll down inside it |
 | App type | The checkbox column (`left: 0`) and the first column (`left` = checkbox column width: 48px Default, 40px Compact) both stay in place; the first column carries the divider |
 | Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells |
 | Scroll only when needed | `overflow-x: auto` on the table's wrapper, which also needs to be keyboard-focusable and named for screen readers |
@@ -107,6 +107,7 @@ App type parts (same on every size and device unless noted). Default text follow
 | Arrow icon | 16px, `icon/strong` |
 
 ### Desktop and mobile
+- **Long tables (every screen size):** A table taller than about 80% of the screen scrolls inside its own box, and the header row stays at the top so readers always know which column they're in. A table wider than its space scrolls sideways with the first column (and on the App type, the checkbox) staying in place. Tables that fit never scroll and look the same as before
 - **Mobile:** On phones the table fills the screen width. It only scrolls sideways when the columns can't fit, so keep tables to the columns readers need
   - When it does scroll, the first column stays in place so readers can always see which row they're on. That's another reason to put the item's name in the first column
   - The header row stays at the top while readers scroll down a long table, so they can always see which column they're in. On the App type the checkbox stays in place with the first column
