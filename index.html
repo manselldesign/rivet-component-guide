@@ -3371,6 +3371,67 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   .rvt-series-nav__item + .rvt-series-nav__item{box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default);padding:calc(var(--rvt-spacing-responsive-xs) - 1px) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)} /* 247px total, as designed */
 }
 @media (prefers-reduced-motion:reduce){.rvt-series-nav__item{transition:none}}
+/* ---------- rvt-timeline (Timeline page example, Developer spec checklist) ----------
+   An ordered list of steps. Each step: a marker on a 1px border/default line, then a card (background/default, shadow/md).
+   Desktop marker: 32px ring (1px border/default, drawn inside) with a 16px background/brand dot, 16px down so it centers on the label bar; spacing/24 to the card.
+   Line: drawn in pieces like Figma (48px lead-in above the first step; 22px above each marker; from below the marker to the step's end), so it never runs through a ring.
+   Step: spacing/responsive/lg below each card. Centered: 1fr / 32px / 1fr columns, spacing/24 gaps; odd steps sit left of the center line, even steps right.
+   Label bar: background/brand; spacing/16 top and bottom, spacing/responsive/md left; heading/xl/strong text/on-brand-alt.
+   Body: spacing/responsive/md sides and bottom; title heading/md/strong spacing/responsive/md above; description body/sm/regular spacing/16 above;
+   bullet list spacing/16 above, spacing/8 between, 6px icon/brand squares; dates spacing/24 above (32px icon/accent calendar circle in background/strong,
+   spacing/8 gap, body/sm/strong text/accent), lines 12px below (spacing/4 + spacing/8), spacing/8 apart; buttons rvt-link Extra-large Normal, spacing/responsive/xs above, spacing/16 apart.
+   Mobile (under 768px, both types): marker sits above the card in a 48px row (16px line, 24px ring with a 12px dot, 8px line); 32px tail line below the last card;
+   label bar spacing/16 top and bottom, spacing/24 sides; body spacing/24 sides and bottom; title spacing/24 above; buttons stack, left aligned.
+   Width: every Roboto Flex style is width 110% (font-stretch after the font shorthand); headings add the heading axes. */
+.rvt-timeline{--tl-axis:16px;position:relative;margin:0;padding:var(--rvt-spacing-48) 0 0;list-style:none;width:100%}
+.rvt-timeline::before{content:"";position:absolute;top:0;left:calc(var(--tl-axis) - .5px);width:1px;height:var(--rvt-spacing-48);background:var(--rvt-border-default)}
+.rvt-timeline__step{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--rvt-spacing-24);align-items:start;margin:0;padding:0 0 var(--rvt-spacing-responsive-lg)}
+.rvt-timeline__step::before,.rvt-timeline__step::after{content:"";position:absolute;left:calc(var(--tl-axis) - .5px);width:1px;background:var(--rvt-border-default)}
+.rvt-timeline__step::before{top:0;height:16px}
+.rvt-timeline__step::after{top:48px;bottom:0}
+.rvt-timeline__marker{grid-column:1;grid-row:1;position:relative;box-sizing:border-box;width:32px;height:32px;margin-top:16px;border-radius:var(--rvt-border-radius-full);box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
+.rvt-timeline__marker::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand)}
+.rvt-timeline__card{grid-column:2;grid-row:1;min-width:0;background:var(--rvt-background-default);box-shadow:var(--rvt-shadow-md)}
+.rvt-timeline--centered{--tl-axis:50%}
+.rvt-timeline--centered .rvt-timeline__step{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}
+.rvt-timeline--centered .rvt-timeline__marker{grid-column:2}
+.rvt-timeline--centered .rvt-timeline__step:nth-child(odd) .rvt-timeline__card{grid-column:1}
+.rvt-timeline--centered .rvt-timeline__step:nth-child(even) .rvt-timeline__card{grid-column:3}
+.rvt-timeline__label{margin:0;padding:var(--rvt-spacing-16) 0 var(--rvt-spacing-16) var(--rvt-spacing-responsive-md);background:var(--rvt-background-brand);color:var(--rvt-text-on-brand-alt);
+  font:var(--rvt-font-heading-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none);overflow-wrap:anywhere}
+.rvt-timeline__body{padding:0 var(--rvt-spacing-responsive-md) var(--rvt-spacing-responsive-md)}
+.rvt-timeline__title{margin:0;padding-top:var(--rvt-spacing-responsive-md);color:var(--rvt-text-default);
+  font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none);overflow-wrap:anywhere}
+.rvt-timeline__desc,.rvt-timeline__list,.rvt-timeline__date-list{color:var(--rvt-text-default);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-timeline__desc{margin:var(--rvt-spacing-16) 0 0}
+.rvt-timeline__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:var(--rvt-spacing-16) 0 0;padding:0;list-style:none}
+.rvt-timeline__list li{position:relative;margin:0;padding-left:calc(6px + var(--rvt-spacing-8))}
+.rvt-timeline__list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--rvt-icon-brand)}
+.rvt-timeline__dates{margin-top:var(--rvt-spacing-24)}
+.rvt-timeline__dates-heading{display:flex;align-items:center;gap:var(--rvt-spacing-8);margin:0;color:var(--rvt-text-accent);
+  font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-timeline__dates-icon{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-strong)}
+.rvt-timeline__dates-icon svg{display:block;width:16px;height:16px;fill:var(--rvt-icon-accent)}
+.rvt-timeline__date-list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:calc(var(--rvt-spacing-4) + var(--rvt-spacing-8)) 0 0;padding:0;list-style:none}
+.rvt-timeline__date-list li{margin:0}
+.rvt-timeline__date-list strong{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-timeline__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--rvt-spacing-responsive-xs)}
+.rvt-timeline__actions .rvt-link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+@media (max-width:767px){
+  /* Phones: one column for both types, marker in a 48px row above the card, 32px tail line below the last card. */
+  .rvt-timeline,.rvt-timeline--centered{--tl-axis:50%;padding:0 0 32px}
+  .rvt-timeline::before{top:auto;bottom:0;height:32px}
+  .rvt-timeline__step,.rvt-timeline--centered .rvt-timeline__step{display:flex;flex-direction:column;align-items:center;padding:0}
+  .rvt-timeline__step::before{height:16px}
+  .rvt-timeline__step::after{top:40px;bottom:auto;height:8px}
+  .rvt-timeline__marker{width:24px;height:24px;margin:16px 0 8px}
+  .rvt-timeline__marker::after{width:12px;height:12px}
+  .rvt-timeline__card{align-self:stretch}
+  .rvt-timeline__label{padding:var(--rvt-spacing-16) var(--rvt-spacing-24)}
+  .rvt-timeline__body{padding:0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
+  .rvt-timeline__title{padding-top:var(--rvt-spacing-24)}
+  .rvt-timeline__actions{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -3574,6 +3635,37 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
      body: 'Dropping below 12 credit hours can lower your aid. Talk with Student Financial Aid before you drop so you know how your award will change.'}
   ];
   const DIS_CHEVRON_RIGHT = 'M6.263 15.146 12.31 8 6.263.854 4.737 2.146 9.69 8l-4.953 5.854 1.526 1.292Z'; // rvt-chevron-right (16px), from rivet-icons
+  /* rvt-timeline sample content: applying to an IU Bloomington graduate program. Every step has dates, so the pattern stays the same. */
+  const TIMELINE_STEPS = [
+    {label: 'Step 1', title: 'Choose your program', desc: 'Browse more than 500 graduate programs at IU Bloomington and find the one that fits your goals.',
+      list: ['Compare degree requirements', 'Check prerequisite courses', "Contact the program's graduate advisor"],
+      dates: [['Applications open', '2026-09-01', 'September 1, 2026']], links: ['Explore programs', 'Contact an advisor']},
+    {label: 'Step 2', title: 'Gather your materials', desc: 'Most programs ask for transcripts, a statement of purpose and letters of recommendation. Start early so your recommenders have time.',
+      list: ['Transcripts from every college you attended', 'Statement of purpose', 'Three letters of recommendation'],
+      dates: [['Request letters by', '2026-10-15', 'October 15, 2026']], links: ['See the checklist']},
+    {label: 'Step 3', title: 'Submit your application', desc: 'Apply online and pay the application fee. You can save your progress and come back anytime.',
+      dates: [['Priority deadline', '2026-12-01', 'December 1, 2026'], ['Final deadline', '2027-01-15', 'January 15, 2027']], links: ['Apply now']},
+    {label: 'Step 4', title: 'Accept your offer', desc: 'Programs send decisions by email. Accept your offer to save your spot and start planning your move to Bloomington.',
+      dates: [['Decisions sent by', '2027-03-15', 'March 15, 2027'], ['Reply deadline', '2027-04-15', 'April 15, 2027']], links: ['Visit campus', 'Find housing']}
+  ];
+  const TIMELINE_CALENDAR = '<svg viewBox="0 0 16 16" focusable="false"><path d="M7 9.5v2H5v-2h2Zm4 2v-2H9v2h2Z"/><path d="M5 0a1 1 0 0 1 1 1v1h4V1a1 1 0 1 1 2 0v1h3v13H1V2h3V1a1 1 0 0 1 1-1ZM3 4v2h10V4H3Zm10 4H3v5h10V8Z"/></svg>'; // rvt-calendar (outline), rivet-icons
+  const timelineStep = t => `
+        <li class="rvt-timeline__step">
+          <span class="rvt-timeline__marker" aria-hidden="true"></span>
+          <div class="rvt-timeline__card">
+            <p class="rvt-timeline__label">${esc(t.label)}</p>
+            <div class="rvt-timeline__body">
+              <h3 class="rvt-timeline__title">${esc(t.title)}</h3>
+              <p class="rvt-timeline__desc">${esc(t.desc)}</p>${t.list ? `
+              <ul class="rvt-timeline__list">${t.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.dates ? `
+              <div class="rvt-timeline__dates">
+                <p class="rvt-timeline__dates-heading"><span class="rvt-timeline__dates-icon" aria-hidden="true">${TIMELINE_CALENDAR}</span>Important dates:</p>
+                <ul class="rvt-timeline__date-list">${t.dates.map(([n, iso, d]) => `<li><strong>${esc(n)}:</strong> <time datetime="${iso}">${esc(d)}</time></li>`).join('')}</ul>
+              </div>` : ''}${t.links ? `
+              <div class="rvt-timeline__actions">${t.links.map(l => `<a class="rvt-link rvt-link--xl rvt-link--normal" href="#timeline">${esc(l)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>` : ''}
+            </div>
+          </div>
+        </li>`;
   const ACCORDION_ITEMS = [
     {title: 'How do I request an official transcript?', open: true, body: '<p>Order transcripts through One.IU under <a href="#">Student Records</a>. Electronic copies usually arrive within one business day; mailed copies take five to seven.</p>'},
     {title: 'When is the application deadline?', body: '<p>Early action applications are due November 1. The regular deadline is February 1 for fall admission.</p>'},
@@ -5134,6 +5226,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           });
         });
       }
+    },
+    /* rvt-timeline: Type is the variant (Default, Centered, in Figma order). Phones show Default for both. */
+    timeline: {
+      maxWidth: 940, // Figma rvt-timeline, Breakpoint=Desktop frame width (Type=Default and Type=Centered are both 940px)
+      variantLabel: 'Select type',
+      variants: [
+        {id: 'default', label: 'Default'},
+        {id: 'centered', label: 'Centered'}
+      ],
+      html: v => `<ol class="rvt-timeline${v === 'centered' ? ' rvt-timeline--centered' : ''}">${TIMELINE_STEPS.map(timelineStep).join('')}
+      </ol>`,
+      wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     accordion: {
       maxWidth: 850, // Figma rvt-accordion, Breakpoint=Desktop frame width

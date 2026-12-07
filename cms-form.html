@@ -30,7 +30,12 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer
 .counted{max-width:100%;border:1px solid #8a8f94;border-radius:3px}
 .counted input,.counted textarea{border:0;max-width:100%}
 .counter{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;border-top:1px dashed #dee2e6;font:13px ui-monospace,Menlo,monospace;color:#2e7d32}
-.counter.over{color:#c0392b}
+.counter.over{color:#8a5a00}
+.counted.over{border-color:#b07800;box-shadow:inset 0 0 0 1px #b07800}
+/* Length warning (2026-12-07): a warning only, never blocks saving or typing. Shown under the box when the text runs past the suggested length. */
+.len-warn{display:flex;gap:8px;align-items:flex-start;max-width:560px;margin-top:8px;padding:8px 12px;font-size:14px;line-height:20px;color:#5c3d00;background:#fff8e6;border-left:3px solid #b07800}
+.len-warn[hidden]{display:none}
+.len-warn svg{flex:none;width:16px;height:16px;margin-top:2px;fill:#b07800}
 .check{display:flex;align-items:center;gap:10px;cursor:pointer;width:max-content}
 .check input,.radio input{width:20px;height:20px;margin:0;accent-color:#4a6c8f}
 .radios{display:flex;flex-wrap:wrap;gap:12px 28px}
@@ -156,8 +161,14 @@ main>.box{margin-bottom:24px}
       if (f.maxChars) {
         const c = el('div', {class: 'counted'}); c.appendChild(input);
         const cnt = el('div', {class: 'counter'}); c.appendChild(cnt);
-        const upd = () => { cnt.textContent = `${input.value.length}/${f.maxChars}`; cnt.classList.toggle('over', input.value.length > f.maxChars); };
-        input.addEventListener('input', upd); upd(); box.appendChild(c);
+        /* Warning, not an error: editors can keep typing and still save. */
+        const warn = el('div', {class: 'len-warn', id: id + '-warn', role: 'status', 'aria-live': 'polite', hidden: true});
+        input.setAttribute('aria-describedby', [f.help ? id + '-help' : '', id + '-warn'].filter(Boolean).join(' '));
+        const upd = () => { const n = input.value.length, over = n > f.maxChars;
+          cnt.textContent = `${n}/${f.maxChars}`; cnt.classList.toggle('over', over); c.classList.toggle('over', over);
+          if (over !== !warn.hidden) { warn.hidden = !over;
+            warn.innerHTML = over ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 0 15h16L8 1Zm-.75 5h1.5v4.5h-1.5V6Zm0 5.75h1.5v1.5h-1.5v-1.5Z"/></svg><span><strong>Too long for this space.</strong> Keep it to ${f.maxChars} characters or less so it displays correctly on all screen sizes.</span>` : ''; } };
+        input.addEventListener('input', upd); upd(); box.appendChild(c); box.appendChild(warn);
       } else box.appendChild(input);
       get = () => input.value.trim();
     } else if (f.type === 'wysiwyg') {
