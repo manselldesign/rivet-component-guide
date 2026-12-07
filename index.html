@@ -1592,6 +1592,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Centered text fills the full width on every browser: Safari's text-wrap: pretty evens out every line, which pulls the lines in and makes the centered paragraph look narrow on phones.
+   The noOrphans script still keeps a single word from sitting alone on the last line. */
+.rvt-hero-statement__body{text-wrap:wrap}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
