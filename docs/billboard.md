@@ -81,7 +81,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow and description are optional; the image, title and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
+Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow is optional; the image, title, description and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
 
 Breakpoint: the billboard switches between its two layouts on its own width, not the screen's. Side by side at 800px wide or more; stacked under 800px. The stacked layout always uses the Mobile token values (the Mobile column below), even on a wide screen.
 
@@ -113,7 +113,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Reversed? | Checkbox | | Moves the photo to the right. Alternate sides when a page has more than one billboard |
 | Eyebrow | Text (one line) | | The section or topic, 1–2 words, like "Admissions". Left blank, it's hidden |
 | Title | Text (one line), 40 characters | <span class="rvt-badge">Required</span> | Short and easy to read at a glance |
-| Description | Text area, 200 characters | | One or two short sentences. Left blank, it's hidden |
+| Description | Text area, 200 characters | <span class="rvt-badge">Required</span> | One to three short sentences |
 | Links | Dropdown: Single, Multiple | <span class="rvt-badge">Required</span> | A button or a list, never both. Suggested: Single |
 | ↳ Button label | Text (one line) | <span class="rvt-badge">Required</span> | Single only. Say what happens next, like "Get tickets" |
 | ↳ Button link | Link chooser (page, file or external) | <span class="rvt-badge">Required</span> | Single only |
@@ -150,10 +150,10 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Reversed? | Checkbox | `reversed` |
 | Eyebrow | Text. Empty hides the eyebrow (`hasEyebrow` off) | `eyebrow` |
 | Title | Text, max 40 characters | `title` |
-| Description | Text area, max 200 characters. Empty hides it (`hasDescription` off) | `description` |
+| Description | Text area, max 200 characters, required | `description` |
 | Links | Dropdown (Single, Multiple) | `linkType` |
 | Button label | Text | `buttonLabel` |
 | Button link | Link | `buttonLink` |
-| Links | Group, multiple, min 2, max 4 | `links` |
+| Links | Group, multiple, min 2, max 5 | `links` |
 | Title | Text | `title` |
 | Link | Link | `link` |

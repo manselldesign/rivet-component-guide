@@ -57,7 +57,8 @@
       "type": "textarea",
       "label": "Description",
       "maxChars": 200,
-      "help": "Optional. One or two short sentences.",
+      "required": true,
+      "help": "One to three short sentences.",
       "default": "Season tickets are on sale now. Students get in free with their Crimson Card."
     },
     {

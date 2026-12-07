@@ -1932,7 +1932,8 @@
           "id": "description",
           "type": "textarea",
           "label": "Description",
-          "help": "Optional. One or two short sentences.",
+          "required": true,
+          "help": "One to three short sentences.",
           "maxChars": 200
          },
          {
