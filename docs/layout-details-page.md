@@ -68,7 +68,7 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | [Image hub](#image-hub/cms) | Single, photo only | Light | Intro | <span class="rvt-badge">Yes</span> only with an intro |
 | [Text block](#text-block/cms) | Text width | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Note](#alert/cms) | Default alert: title and message | Light | List | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Note](#alert/cms) | Default alert: Info, title and body | Light | List | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | News, two across, no intro | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Table](#table/cms) | Default, under a heading | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |

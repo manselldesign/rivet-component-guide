@@ -70,7 +70,7 @@
      "type": "file",
      "label": "Image",
      "required": true,
-     "help": "JPG or WEBP."
+     "help": "JPG or WEBP, 1300 × 930px."
     },
     {
      "id": "alt",
@@ -424,7 +424,7 @@
                "type": "file",
                "label": "Image",
                "required": true,
-               "help": "JPG or WEBP."
+               "help": "JPG or WEBP, 900 × 600px."
               },
               {
                "id": "alt",
@@ -547,7 +547,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -676,7 +676,7 @@
                "type": "file",
                "label": "Image",
                "required": true,
-               "help": "JPG or WEBP."
+               "help": "JPG or WEBP, 900 × 600px."
               },
               {
                "id": "alt",
@@ -744,7 +744,7 @@
                "type": "file",
                "label": "Image",
                "required": true,
-               "help": "JPG or WEBP."
+               "help": "JPG or WEBP, 900 × 600px."
               },
               {
                "id": "alt",
@@ -800,7 +800,7 @@
                "type": "file",
                "label": "Photo",
                "required": true,
-               "help": "A clear, square headshot."
+               "help": "A clear, square headshot, 300 × 300px."
               },
               {
                "id": "alt",

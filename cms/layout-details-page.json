@@ -278,20 +278,20 @@
           "options": [
            {
             "value": "Landscape",
-            "label": "Landscape: three photos, main one wide. For a campus view or event"
+            "label": "Landscape: three photos, main one wide"
            },
            {
             "value": "Portrait",
-            "label": "Portrait: three photos, main one tall. For a person or building"
+            "label": "Portrait: three photos, main one tall"
            },
            {
             "value": "Single",
-            "label": "Single (suggested): one strong photo"
+            "label": "Single (suggested): one photo"
            }
           ],
           "required": true,
           "reveals": {
-           "Landscape|Portrait": [
+           "Landscape": [
             {
              "id": "position",
              "type": "radio",
@@ -314,7 +314,45 @@
                "type": "file",
                "label": "Image",
                "required": true,
-               "help": "JPG or WEBP. The first photo is the main one."
+               "help": "JPG or WEBP. Main photo first, 1700 × 850px. Others 850 × 850px."
+              },
+              {
+               "id": "alt",
+               "type": "text",
+               "label": "Alt text",
+               "required": true,
+               "help": "Say what the photo shows, like 'Students studying in the library'."
+              }
+             ],
+             "min": 3,
+             "max": 3,
+             "collapsed": true
+            }
+           ],
+           "Portrait": [
+            {
+             "id": "position",
+             "type": "radio",
+             "label": "Main photo",
+             "options": [
+              "Start",
+              "End"
+             ],
+             "help": "End varies the rhythm when a page has more than one.",
+             "default": "Start"
+            },
+            {
+             "id": "images",
+             "type": "multiple",
+             "label": "Photos, exactly 3",
+             "itemLabel": "Photo",
+             "fields": [
+              {
+               "id": "image",
+               "type": "file",
+               "label": "Image",
+               "required": true,
+               "help": "JPG or WEBP. Main photo first, 850 × 1700px. Others 850 × 850px."
               },
               {
                "id": "alt",
@@ -348,7 +386,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 1700px wide."
             },
             {
              "id": "alt",
@@ -496,6 +534,36 @@
         ],
         "Note": [
          {
+          "id": "status",
+          "type": "dropdown",
+          "label": "Status",
+          "options": [
+           {
+            "value": "Default",
+            "label": "Default: general notice that fits no status"
+           },
+           {
+            "value": "Info",
+            "label": "Info (suggested): helpful news that isn't urgent"
+           },
+           {
+            "value": "Success",
+            "label": "Success: confirms something worked"
+           },
+           {
+            "value": "Warning",
+            "label": "Warning: something could go wrong soon"
+           },
+           {
+            "value": "Danger",
+            "label": "Danger: something went wrong or needs action now"
+           }
+          ],
+          "required": true,
+          "help": "Sets the color and icon.",
+          "default": "Info"
+         },
+         {
           "id": "title",
           "type": "text",
           "label": "Title",
@@ -504,11 +572,10 @@
           "maxChars": 60
          },
          {
-          "id": "message",
+          "id": "body",
           "type": "wysiwyg",
-          "label": "Message",
-          "required": true,
-          "help": "One or two short sentences.",
+          "label": "Body",
+          "help": "Optional. One or two short sentences.",
           "tools": [
            "bold",
            "italic",
@@ -523,7 +590,7 @@
           "id": "showList",
           "type": "checkbox",
           "label": "Show list?",
-          "help": "Optional. A few short bullet points.",
+          "help": "Optional. A few short bullet points. Suggested: off.",
           "reveals": [
            {
             "id": "listItems",
@@ -542,7 +609,8 @@
             "min": 1,
             "max": 5
            }
-          ]
+          ],
+          "default": false
          }
         ],
         "Quote": [
@@ -600,7 +668,7 @@
             "type": "file",
             "label": "Photo",
             "required": true,
-            "help": "A clear, square headshot. No alt text needed."
+            "help": "A clear, square headshot, 300 × 300px. No alt text needed."
            }
           ],
           "default": false
@@ -866,7 +934,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 1350 × 900px."
             },
             {
              "id": "alt",
@@ -1100,7 +1168,7 @@
                      "type": "file",
                      "label": "Image",
                      "required": true,
-                     "help": "JPG or WEBP."
+                     "help": "JPG or WEBP, 900 × 600px."
                     },
                     {
                      "id": "alt",
@@ -1251,7 +1319,7 @@
                      "type": "file",
                      "label": "Image",
                      "required": true,
-                     "help": "JPG or WEBP."
+                     "help": "JPG or WEBP, 900 × 600px."
                     },
                     {
                      "id": "alt",
@@ -1380,7 +1448,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -1435,7 +1503,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -1491,7 +1559,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -1559,7 +1627,7 @@
                   "type": "file",
                   "label": "Photo",
                   "required": true,
-                  "help": "A clear, square headshot."
+                  "help": "A clear, square headshot, 300 × 300px."
                  },
                  {
                   "id": "alt",
@@ -1694,6 +1762,7 @@
       {
        "component": {
         "value": "Note",
+        "status": "Info",
         "title": "Fall career fair is September 17"
        }
       },

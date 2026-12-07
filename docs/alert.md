@@ -111,3 +111,52 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered, in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
 | Message | `body/xs/regular` (14 / 20px), `text/default`, 2px top padding so the first line centers on the 24px icon, hugs its text, max width 500px | `body/xs/regular` (14 / 20px), fills the width and wraps. With a close button, max width 280px so the text clears the button |
 | Close button | 12px icon, `icon/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
+
+## CMS suggestions
+
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Only the Default type is in the CMS. Fields marked ↳ only appear after the choice above them is turned on.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
+| Status | Dropdown: Default, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon. Suggested: Info |
+| Title | Text (one line), 60 characters | <span class="rvt-badge">Required</span> | Say the key point in a few words, like "Fall career fair is September 17" |
+| Body | WYSIWYG rich text (bold, italic, link) | | One or two short sentences. Say what happened and what to do next. Left blank, only the title shows |
+| Show list? | Checkbox | | A few short, related bullet points, like documents to bring |
+| ↳ List items, 1 to 5 | Repeatable group: Item (text, one line) | <span class="rvt-badge">Required</span> | One short line each |
+
+**Status dropdown.**
+
+| Option | Note in the dropdown |
+| --- | --- |
+| Default | General notice that fits no status |
+| Info (suggested) | Helpful news that isn't urgent |
+| Success | Confirms something worked |
+| Warning | Something could go wrong soon |
+| Danger | Something went wrong or needs action now |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Details Page | Called "Note" in the section list. Default type only, at text width. Suggested starting setup: Info, title and body, no list |
+
+### Set by the template (no fields)
+
+- Type: always Default. The Buttons and Inline types are for apps and forms, so they aren't in the CMS
+- Close button: shown on Info and Success only, set by the status
+- The status icon, colors and border, set by the status
+- Desktop or mobile sizing, set by the screen size
+- Hover and focus
+- Spacing and the list bullets
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Status | Dropdown | `status` |
+| Title | Text, max 60 characters | `title` |
+| Body | WYSIWYG. Empty hides the body (`hasBody` off) | `body` |
+| Show list? | Checkbox | `showList` |
+| List items | Group, multiple, min 1, max 5 | `listItems` |
+| Item | Text | `item` |

@@ -163,15 +163,15 @@
         "options": [
          {
           "value": "1",
-          "label": "1: one wide photo, like a campus landmark"
+          "label": "1: one wide photo"
          },
          {
           "value": "2",
-          "label": "2: two square photos that pair related moments"
+          "label": "2: two square photos"
          },
          {
           "value": "3",
-          "label": "3: three square photos that show range"
+          "label": "3: three square photos"
          }
         ],
         "required": true,
@@ -188,7 +188,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 2880 × 1440px."
             },
             {
              "id": "alt",
@@ -214,7 +214,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 1440 × 1440px."
             },
             {
              "id": "alt",
@@ -240,7 +240,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 1000 × 1000px."
             },
             {
              "id": "alt",
@@ -367,7 +367,7 @@
         "type": "file",
         "label": "Image",
         "required": true,
-        "help": "JPG or WEBP."
+        "help": "JPG or WEBP, 2880 × 1440px."
        },
        {
         "id": "alt",
@@ -477,7 +477,7 @@
         "type": "file",
         "label": "Image",
         "required": true,
-        "help": "JPG or WEBP."
+        "help": "JPG or WEBP, 1320 × 1650px."
        },
        {
         "id": "alt",
@@ -833,7 +833,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -910,7 +910,7 @@
                      "type": "file",
                      "label": "Image",
                      "required": true,
-                     "help": "JPG or WEBP."
+                     "help": "JPG or WEBP, 900 × 600px."
                     },
                     {
                      "id": "alt",
@@ -1039,7 +1039,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -1095,7 +1095,7 @@
                   "type": "file",
                   "label": "Image",
                   "required": true,
-                  "help": "JPG or WEBP."
+                  "help": "JPG or WEBP, 900 × 600px."
                  },
                  {
                   "id": "alt",
@@ -1163,7 +1163,7 @@
                   "type": "file",
                   "label": "Photo",
                   "required": true,
-                  "help": "A clear, square headshot."
+                  "help": "A clear, square headshot, 300 × 300px."
                  },
                  {
                   "id": "alt",
@@ -1238,7 +1238,7 @@
                      "type": "file",
                      "label": "Image",
                      "required": true,
-                     "help": "JPG or WEBP."
+                     "help": "JPG or WEBP, 900 × 600px."
                     },
                     {
                      "id": "alt",
@@ -1543,20 +1543,20 @@
           "options": [
            {
             "value": "Landscape",
-            "label": "Landscape (suggested): three photos, main one wide. For a campus view or event"
+            "label": "Landscape (suggested): three photos, main one wide"
            },
            {
             "value": "Portrait",
-            "label": "Portrait: three photos, main one tall. For a person or building"
+            "label": "Portrait: three photos, main one tall"
            },
            {
             "value": "Single",
-            "label": "Single: one strong photo"
+            "label": "Single: one photo"
            }
           ],
           "required": true,
           "reveals": {
-           "Landscape|Portrait": [
+           "Landscape": [
             {
              "id": "position",
              "type": "radio",
@@ -1579,7 +1579,45 @@
                "type": "file",
                "label": "Image",
                "required": true,
-               "help": "JPG or WEBP. The first photo is the main one."
+               "help": "JPG or WEBP. Main photo first, 1700 × 850px. Others 850 × 850px."
+              },
+              {
+               "id": "alt",
+               "type": "text",
+               "label": "Alt text",
+               "required": true,
+               "help": "Say what the photo shows, like 'Students studying in the library'."
+              }
+             ],
+             "min": 3,
+             "max": 3,
+             "collapsed": true
+            }
+           ],
+           "Portrait": [
+            {
+             "id": "position",
+             "type": "radio",
+             "label": "Main photo",
+             "options": [
+              "Start",
+              "End"
+             ],
+             "help": "End varies the rhythm when a page has more than one.",
+             "default": "Start"
+            },
+            {
+             "id": "images",
+             "type": "multiple",
+             "label": "Photos, exactly 3",
+             "itemLabel": "Photo",
+             "fields": [
+              {
+               "id": "image",
+               "type": "file",
+               "label": "Image",
+               "required": true,
+               "help": "JPG or WEBP. Main photo first, 850 × 1700px. Others 850 × 850px."
               },
               {
                "id": "alt",
@@ -1613,7 +1651,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 1700px wide."
             },
             {
              "id": "alt",
@@ -1814,7 +1852,7 @@
              "type": "file",
              "label": "Image",
              "required": true,
-             "help": "JPG or WEBP."
+             "help": "JPG or WEBP, 1350 × 900px."
             },
             {
              "id": "alt",
@@ -1893,7 +1931,7 @@
           "type": "file",
           "label": "Image",
           "required": true,
-          "help": "JPG or WEBP."
+          "help": "JPG or WEBP, 1600 × 1600px."
          },
          {
           "id": "alt",
@@ -2015,7 +2053,7 @@
             "type": "file",
             "label": "Photo",
             "required": true,
-            "help": "A clear, square headshot. No alt text needed."
+            "help": "A clear, square headshot, 300 × 300px. No alt text needed."
            }
           ],
           "default": false
