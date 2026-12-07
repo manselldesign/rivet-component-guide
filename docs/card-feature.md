@@ -55,6 +55,15 @@ Program sections work the same way. "Health sciences" is a Feature card, and eac
 - Keep titles to a few words so they fit on one or two lines
 - Write the description from the reader's side: what they'll find on the next page
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text passes contrast in Light, Dark and Crimson, including text over the image
+- **Content:** Titles name the topic on their own, like "Areas of study"
+- **Content:** Photos have alt text. Stickers are decorative
+- **Developer:** The whole card is one link, named by its title
+- **Developer:** The focus ring shows around the whole card
+
 ---
 
 ## Developer spec checklist

@@ -20,10 +20,6 @@ A row of page numbers and arrows that splits a long list of results into pages. 
 
 ## Types
 
-### Breakpoint
-- **Desktop:** Use it on larger screens
-- **Mobile:** Use it on phones. The buttons are smaller so the row fits
-
 ### Item types
 - **Page number:** Links to that page. The current page is filled in red
 - **First and Last:** Jump to the start or end of the results
@@ -68,3 +64,8 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | Current page | `background/brand` fill, 1px `border/accent` line outside the item (the item stays 40px), `text/inverse` text, `aria-current="page"` | Same (stays 36px) |
 | Focus | 2px `border/accent-strong` ring, 2px outside the item | Same |
 | Ellipsis | `background/tint` fill, 1px `border/default` border, not a link | Same |
+
+### Desktop and mobile
+- **Desktop:** Use it on larger screens
+- **Mobile:** Use it on phones. The buttons are smaller so the row fits
+

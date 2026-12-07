@@ -60,6 +60,15 @@ A school news page works the same way. It lists News cards, newest first.
 - Use one category per card, like "Research" or "Awards"
 - Write dates the same way on every card
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, date and tags pass contrast in Light, Dark and Crimson
+- **Content:** Headlines make sense on their own
+- **Content:** Photos have alt text, or are marked decorative
+- **Developer:** The whole card is one link, named by its headline
+- **Developer:** Dates use a `time` element with a full `datetime` value
+
 ---
 
 ## Developer spec checklist

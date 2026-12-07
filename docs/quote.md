@@ -24,7 +24,7 @@ A quote pulls out a short statement from a real person, with their name and titl
 - **Impact:** Large type with lots of space around it. Use it as a standalone moment between sections
 - **Compact:** Smaller type and tighter spacing. Use it inside a story or next to other content
 - **On a page layout:** one-column pages (no side navigation, and every page on mobile) use Impact; pages with side navigation use Compact on desktop
-- **Space around it on a page:** the page always gives the quote `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished. When the quote is on its own colour (for example Crimson on a Light page), it also gets `layout/section-edge` inside the colour at the top and bottom, including when it is the last section before the footer
+- **Space around it on a page:** the page always gives the quote `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished. When the quote is on its own color (for example Crimson on a Light page), it also gets `layout/section-edge` inside the color at the top and bottom, including when it is the last section before the footer
 
 ### Layout
 - **Default:** Shows a quotation mark icon above the quote. Use it when you don't have a good photo of the person
@@ -36,11 +36,19 @@ A quote pulls out a short statement from a real person, with their name and titl
 - Give the full name, then a title, class year or school, like "Class of 2025, Kelley School of Business"
 - Use a clear, well-lit headshot for the avatar. The name under the quote already names the photo, so the photo needs no alt text
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Quote and name pass contrast in Light, Dark and Crimson
+- **Content:** The quote is the person's exact words, with their name
+- **Developer:** Uses `blockquote` for the quote and `figcaption` for the name
+- **Developer:** The quotation mark icon is hidden from screen readers. The photo has empty alt text, since the name is right there
+
 ---
 
 ## Developer spec checklist
 
-Shared rules: Background `background/default`. Quote, name and title use `text/brand`. Default layout shows the quote icon in `icon/brand` (2px stroke); Avatar layout uses `rvt-avatar` with `background/brand-container`. Everything stacks in one left-aligned column (`flex-direction: column; align-items: flex-start`). The quote sits flush left with the page's main content: on a full-width band the background runs edge to edge and the content sits in the page container, so it takes the layout's side padding. The icon's 2px outline stays 2px at every size (`vector-effect: non-scaling-stroke`). Markup: a `<figure>` with the quote in `<blockquote>` and the name and title in `<figcaption>`; the icon is decorative (`aria-hidden="true"`) and the photo has empty alt text because the name sits right under it. The quote has no outside space (top and bottom 0): on a page, where its theme differs from its neighbours, the page adds `layout/section-edge` on each side of the change (the quote is an open component; 128px, 72px on Mobile). When the quote has the same theme as the section above it, nothing changes colour: it takes the normal gap above it, `layout/section-gap` (80px, 48px on Mobile).
+Shared rules: Background `background/default`. Quote, name and title use `text/brand`. Default layout shows the quote icon in `icon/brand` (2px stroke); Avatar layout uses `rvt-avatar` with `background/brand-container`. Everything stacks in one left-aligned column (`flex-direction: column; align-items: flex-start`). The quote sits flush left with the page's main content: on a full-width band the background runs edge to edge and the content sits in the page container, so it takes the layout's side padding. The icon's 2px outline stays 2px at every size (`vector-effect: non-scaling-stroke`). Markup: a `<figure>` with the quote in `<blockquote>` and the name and title in `<figcaption>`; the icon is decorative (`aria-hidden="true"`) and the photo has empty alt text because the name sits right under it. The quote has no outside space (top and bottom 0): on a page, where its theme differs from its neighbours, the page adds `layout/section-edge` on each side of the change (the quote is an open component; 128px, 72px on Mobile). When the quote has the same theme as the section above it, nothing changes color: it takes the normal gap above it, `layout/section-gap` (80px, 48px on Mobile).
 
 | Element | Desktop Impact | Desktop Compact | Mobile Impact | Mobile Compact |
 | --- | --- | --- | --- | --- |

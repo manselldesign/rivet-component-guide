@@ -21,10 +21,6 @@ A row of links that moves readers between the pages inside one section of a site
 
 ## Types
 
-### Breakpoint
-- **Desktop:** Links sit side by side, each as wide as its text
-- **Mobile:** Links keep their natural width and the row scrolls sideways, so readers can swipe to see more
-
 ### State
 - **Default:** A link at rest
 - **Hover:** The link gets a light cream background when a reader points at it. Desktop only
@@ -36,6 +32,14 @@ A row of links that moves readers between the pages inside one section of a site
 - Put the most visited pages first, since some links scroll out of view on phones
 - Keep the list short. More than about eight links gets hard to scan
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** The current item is marked by more than color
+- **Developer:** It is a `nav` with a label, and the current item uses `aria-current="page"`
+- **Developer:** On phones, every item can still be reached with the keyboard
+- **Developer:** Every link has a visible focus ring
+
 ---
 
 ## Developer spec checklist
@@ -46,3 +50,8 @@ Shared rules: a 1px `border/default` line runs under the whole row. The selected
 | --- | --- | --- |
 | Link height | 48px | 32px |
 | Link padding | `spacing/24` (24px) left and right | `spacing/16` (16px) left and right |
+
+### Desktop and mobile
+- **Desktop:** Links sit side by side, each as wide as its text
+- **Mobile:** Links keep their natural width and the row scrolls sideways, so readers can swipe to see more
+

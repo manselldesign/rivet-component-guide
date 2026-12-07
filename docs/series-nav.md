@@ -21,10 +21,6 @@ A pair of links at the end of a page that take readers to the previous or next p
 
 ## Types
 
-### Breakpoint
-- **Desktop:** Previous and Next sit side by side
-- **Mobile:** Previous stacks above Next
-
 ### State
 - **Default:** The link at rest
 - **Hover:** The background turns light cream and the label underlines when a reader points at a link. Desktop only, since phones don't hover
@@ -37,6 +33,14 @@ A pair of links at the end of a page that take readers to the previous or next p
 - Keep titles to three lines or less. Longer titles get cut off
 - Keep the labels "Previous" and "Next" so readers recognize them across the site
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Labels and arrows pass contrast in Light, Dark and Crimson
+- **Content:** Each link names the page it goes to, not just "Next"
+- **Developer:** It is a `nav` with a label, like "Previous and next"
+- **Developer:** The arrows are hidden from screen readers. The words "Previous" and "Next" are read
+
 ---
 
 ## Developer spec checklist
@@ -48,3 +52,8 @@ Shared rules: Each link is a `_rvt-series-nav-item` with a `background/default` 
 | Layout | Side by side, equal widths | Stacked, Previous on top |
 | Link padding | `spacing/24` top and bottom (24px), `spacing/responsive/xs` left and right (32px) | `spacing/responsive/xs` all sides (24px) |
 | Label to title | `spacing/12` (12px) | `spacing/8` (8px) |
+
+### Desktop and mobile
+- **Desktop:** Previous and Next sit side by side
+- **Mobile:** Previous stacks above Next
+

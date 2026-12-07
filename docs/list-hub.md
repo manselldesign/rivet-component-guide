@@ -61,6 +61,15 @@ A section that gathers related links in one place, each with a title and optiona
 - Put the most-used links first
 - Keep the "on this page" headings the same as the page's section headings
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, arrows and check marks pass contrast in Light, Dark and Crimson
+- **Design:** Checklist items show included or not by icon and word, not color alone
+- **Content:** Link titles make sense on their own
+- **Developer:** Items are a list (`ul`), and each item is one link
+- **Developer:** Check and X icons have hidden text, like "Included" and "Not included"
+
 ---
 
 ## Developer spec checklist

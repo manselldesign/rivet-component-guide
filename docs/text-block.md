@@ -1,5 +1,7 @@
 # Text block — internal use
 
+A working tool for the design system team, not an official Rivet component. It stacks headings, text and other rows in a section with one simple spacing rule, so layouts and the CMS stay consistent.
+
 ## How the spacing works
 
 - **Every row owns one number:** the space above it. That number never changes, wherever the row sits
@@ -27,6 +29,13 @@
 - **Headings go in order.** The page title lives in the hero, so a section heading is an `h2`, then `h3`, then `h4`
 - **Width:** rows fill the block. On page layouts the block is capped at 920px
 - **In a CMS,** each block type maps to one row type. Editors can put blocks in any order with no spacing settings to choose
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Content:** Headings go in order: H2, then H3. Never skip a level for size
+- **Content:** Link text says where it goes
+- **Developer:** Headings, lists and paragraphs use real HTML elements, not styled text
 
 ---
 

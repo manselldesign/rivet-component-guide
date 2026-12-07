@@ -30,6 +30,13 @@ A small square that shows a date at a glance, with the month, day and year stack
 - Don't add leading zeros to the day. Write 5, not 05
 - Keep the full date in the nearby text too, like "June 21, 2025", so screen readers and search pick it up
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Month and day pass contrast in Light, Dark and Crimson
+- **Content:** The full date is written out for screen readers, like "March 4, 2026", not just "MAR 4"
+- **Developer:** Uses a `time` element with a full `datetime` value
+
 ---
 
 ## Developer spec checklist

@@ -24,6 +24,14 @@ A working tool for the design system team, not an official Rivet component. It g
 - **Space above:** the page sets it. `layout/section-gap-heading` when the grid opens with its intro title, `layout/section-gap` when it doesn't. The grid has no outside space of its own
 - **Headings go in order:** the intro title is an `h2` on a page, and card titles follow under it
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Cards pass contrast on the grid's theme in Light, Dark and Crimson
+- **Content:** The intro title says what the cards are, like "Upcoming events"
+- **Developer:** The grid is a list (`ul`), so screen readers announce how many cards there are
+- **Developer:** Card titles sit one level below the intro title
+
 ---
 
 ## Developer spec checklist

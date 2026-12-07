@@ -23,10 +23,6 @@ The callout hero is the default hero, the banner at the top of most pages. It sh
 - **Stacked:** The card sits under the text. Use it in narrower content areas
 - On phones, both layouts stack into one column, so there is no separate phone version of either
 
-### Breakpoint
-- **Desktop:** Buttons sit side by side
-- **Mobile:** Everything stacks, with buttons sized to their labels and the card last
-
 ### Optional parts
 - **Breadcrumbs:** The trail to this page, above the headline. Leave them out only on top-level pages and the homepage
 - **Body:** One short paragraph of intro
@@ -40,6 +36,15 @@ The callout hero is the default hero, the banner at the top of most pages. It sh
 - Keep the card title under 78 characters, or 3 lines
 - Keep the card description to one or two short sentences
 - Start buttons with a verb, like "Apply now" or "Register"
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, buttons and the card pass contrast in Light, Dark and Crimson
+- **Content:** The title is the page's one `h1` and says what the page is about
+- **Content:** Button labels start with a verb and say what happens
+- **Developer:** Breadcrumbs come before the title in reading order
+- **Developer:** On phones, the reading order matches the visual order
 
 ---
 
@@ -61,3 +66,8 @@ Shared rules: Background `background/default`, with a 1px `border/default` line 
 | Card eyebrow | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below (4px) | Same | Same |
 | Card title | `action/lg/strong` (16 / 24px), `text/strong`; `rvt-arrow-right-12` icon (12px), `spacing/16` from title | Same | Same |
 | Card description | `body/xs/regular` (14 / 20px), `text/default`, `spacing/8` above (8px) | Same | Same |
+
+### Desktop and mobile
+- **Desktop:** Buttons sit side by side
+- **Mobile:** Everything stacks, with buttons sized to their labels and the card last
+

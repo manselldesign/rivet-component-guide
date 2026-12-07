@@ -72,10 +72,6 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 - **Default:** Use in most places
 - **Compact:** Tighter spacing and smaller text. Use in sidebars or long lists
 
-### Breakpoint
-- **Desktop:** Use on larger screens
-- **Mobile:** Use on phones. Horizontal cards stack like vertical ones
-
 ## Writing tips
 - Keep the title to one or two lines and make it say what's on the page
 - Keep the description to one or two short sentences
@@ -83,9 +79,23 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 - Use the Featured badge on one card at most
 - Put dates and locations in the metadata line, like "Oct 24 · Franklin Hall"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text and tags pass contrast in Light, Dark and Crimson
+- **Content:** Every title makes sense on its own, since people scan cards as a list
+- **Content:** Photos have alt text, or are marked decorative when the title says it all
+- **Developer:** The whole card is one link, named by its title, with no links nested inside it
+- **Developer:** The focus ring shows around the whole card
+- **Developer:** Card titles follow the heading order of the section they sit in
+
 ---
 
 ## Developer spec checklist
+
+### Desktop and mobile
+- **Desktop:** Use on larger screens
+- **Mobile:** Use on phones. Horizontal cards stack like vertical ones
 
 ### Size
 

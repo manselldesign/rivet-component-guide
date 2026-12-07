@@ -36,7 +36,7 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - **Two columns:** The text flows into two columns that line up with other content on the page. On phones it becomes one column. Use it for longer context or two related ideas
 - **Space around it on a page:** the page always gives the text essay `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished
 
-## Optional parts
+### Optional parts
 - Always keep the title. It's the one required part
 - Add a sticker only when it reinforces the message, like a cap for admissions
 - Add an eyebrow only when a topic or department name helps people find their place
@@ -54,6 +54,14 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - Pick the heading level that fits the page order, like H2 then H3. Don't skip levels or choose one for its look
 - Write button text as a short action, like "Apply now". Avoid "Read more" or "Click here"
 - Use two buttons at most
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text passes contrast in Light, Dark and Crimson
+- **Content:** Subheadings go in order under the title
+- **Content:** Stickers are decorative
+- **Developer:** In two columns, the reading order runs down the left column first, then the right
 
 ---
 

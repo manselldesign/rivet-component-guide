@@ -35,6 +35,13 @@ A small circle that shows who a person is. It holds their photo, their initials,
 - If the name is already right next to the avatar, the photo doesn't need its own description, so screen readers don't say the name twice
 - Use the same size for every person in a list
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Initials pass contrast on every background color
+- **Content:** Photos of people have alt text with the person's name, unless the name is already next to it
+- **Developer:** Decorative avatars next to a name are hidden from screen readers (empty alt)
+
 ---
 
 ## Developer spec checklist

@@ -25,10 +25,6 @@ A statement hero opens a page with a bold headline and one to three large photos
 - **Double image:** Two square photos side by side. Use it to pair two related moments, like a lab and a classroom
 - **Triple image:** Three square photos. Use it to show range, like students, faculty and campus
 
-### Breakpoint
-- **Desktop:** Photos sit in a row below the text, and the card overlaps their bottom right corner
-- **Mobile:** Everything stacks, with buttons sized to their labels and the card below the photos
-
 ### Optional parts
 - **Metadata:** A short label above the headline, like the school or campaign name
 - **Body:** One short paragraph of intro
@@ -42,6 +38,15 @@ A statement hero opens a page with a bold headline and one to three large photos
 - Start buttons with a verb, like "Explore programs" or "Give now"
 - Pick photos that still work when cropped to a square on mobile
 - Write alt text that says what the photo shows, not "image of"
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, buttons and the card pass contrast in Light, Dark and Crimson
+- **Content:** The title is the page's one `h1`
+- **Content:** Each photo has alt text, or is decorative when it only sets the mood
+- **Developer:** The card comes after the title and body in reading order
+- **Developer:** On phones, the reading order matches the visual order
 
 ---
 
@@ -69,3 +74,8 @@ Shared rules: background `background/default`, no rule. The left and right outer
 | Card arrow | `rvt-arrow-right-12` (12px), `icon/on-brand-fixed`, centered on the first line of the title; `spacing/16` gap (16px) | Same |
 | Card hover | When the pointer is anywhere on the card: the title turns `component/hero/text-hover` with the browser's default underline. Instant, no transition. The whole card stays clickable | Same |
 | Card focus | 2px `border/accent-strong` ring, 2px outside the card | Same |
+
+### Desktop and mobile
+- **Desktop:** Photos sit in a row below the text, and the card overlaps their bottom right corner
+- **Mobile:** Everything stacks, with buttons sized to their labels and the card below the photos
+

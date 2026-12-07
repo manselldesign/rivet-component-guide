@@ -42,6 +42,15 @@ Landscape and Portrait only.
 - Credit the photographer in the caption when required
 - Describe what each photo shows in its alt text, like "Students studying in the library"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Caption and intro text pass contrast in Light, Dark and Crimson
+- **Content:** Every photo has alt text that says what it shows
+- **Content:** The caption doesn't repeat the alt text
+- **Developer:** The photos and caption sit in a `figure` with a `figcaption`
+- **Developer:** The intro link has a visible focus ring
+
 ---
 
 ## Developer spec checklist

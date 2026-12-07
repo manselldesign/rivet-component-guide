@@ -36,7 +36,7 @@ Ask one question: **Is each tab a full section of content, or a quick switch for
 - **Contained:** Use it when each tab opens a full panel of content, like a heading, text and a list. Tabs share the full width and stack on phones
 - **Segmented:** Use it as a compact switch above content that changes, like filtering an event listing by Today, This week and This month. Tabs hug their labels and stay in one row
 
-## Optional parts
+### Optional parts
 - **List:** Add a list to the panel of Contained tabs only when it has items worth listing, like required documents
 - **Label:** Segmented tabs can have a label above them, like the label on a text input. Use it when the tabs filter or switch something nearby, like "Admissions events" above Today, This week and This month. Leave it off only when a heading right above already says what the tabs switch
 

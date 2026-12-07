@@ -34,6 +34,14 @@ A vertical line of steps or events in order, so readers can see what happens fir
 - Write dates in full, like "January 10, 2026", so screen readers read them clearly
 - Start button text with a verb, like "Apply now" or "Register today"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Dates, lines and dots pass contrast in Light, Dark and Crimson
+- **Content:** Each step has a date or label that makes sense on its own
+- **Developer:** Steps are an ordered list (`ol`)
+- **Developer:** Dates use a `time` element
+
 ---
 
 ## Developer spec checklist

@@ -73,6 +73,15 @@ An events calendar page works the same way. It lists Event cards, often in Horiz
 - Write dates the same way on every card, like "Jun 21, 2025"
 - Include the building and campus in the location, like "Indianapolis Campus Center"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, date and tags pass contrast in Light, Dark and Crimson
+- **Content:** Dates and times are written in full for screen readers
+- **Content:** Photos have alt text, or are marked decorative
+- **Developer:** The whole card is one link, named by its title
+- **Developer:** Dates use a `time` element with a full `datetime` value
+
 ---
 
 ## Developer spec checklist

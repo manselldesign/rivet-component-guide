@@ -19,12 +19,14 @@ A ring of eight small circles that take turns growing and fading, so the movemen
 - Don't put more than one on a page at a time. Show one for the area that's loading
 - Don't use it for an empty area. Use an empty state instead
 
-## Sizes
+## Types
+
+### Size
 - **Sm (24px):** Use inside buttons, form fields and other tight spaces
 - **Md (48px):** Use in most cases, like a card or a section that's loading
 - **Lg (64px):** Use when a whole page or a large area is loading
 
-## Reduced motion
+### Reduced motion
 When someone has asked their device for less motion, the circles stop growing and only fade, in a slower wave. People still see that something is happening, without the movement.
 
 ## Writing tips

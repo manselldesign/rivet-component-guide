@@ -43,13 +43,6 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 - **Striped:** Use it for wide or long tables so readers can follow a row across. Every other row gets a light tint
 - **Not striped:** Use it for short tables with only a few rows
 
-### Breakpoint
-- **Mobile:** On phones the table fills the screen width. It only scrolls sideways when the columns can't fit, so keep tables to the columns readers need
-  - When it does scroll, the first column stays in place so readers can always see which row they're on. That's another reason to put the item's name in the first column
-  - The header row stays at the top while readers scroll down a long table, so they can always see which column they're in. On the App type the checkbox stays in place with the first column
-  - The header color always fills every header cell, including the first one, while the table scrolls
-  - A subtle shadow on the right edge shows there's more to see. It fades away once readers reach the last column, and never shows when the table fits
-
 ## Writing tips
 - Write short column headers that name the detail, like "Start date", not "When does it start?"
 - Put the item's name in the first column, like the program or the person
@@ -73,7 +66,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll shadow at the edge appears and disappears instantly, with no fade.
 
-Shared rules: every table colour follows the theme of the section it sits in (header row, rows and striped rows are all theme tokens), so there is no colour choice. Header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right; in a `<table>` add it to the first and last cell's own padding. On Mobile the table is `width: 100%` and scrolls sideways only when its columns overflow, and down inside itself only when it's taller than 80% of the screen; never add scrolling when everything fits. The table cell is the hidden `_rvt-table-cell` component.
+Shared rules: every table color follows the theme of the section it sits in (header row, rows and striped rows are all theme tokens), so there is no color choice. Header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right; in a `<table>` add it to the first and last cell's own padding. On Mobile the table is `width: 100%` and scrolls sideways only when its columns overflow, and down inside itself only when it's taller than 80% of the screen; never add scrolling when everything fits. The table cell is the hidden `_rvt-table-cell` component.
 
 | Element | Desktop Default | Mobile Default | Compact (both devices) |
 | --- | --- | --- | --- |
@@ -112,3 +105,11 @@ App type parts (same on every size and device unless noted). Default text follow
 | Status | `rvt-badge` (Default, Strong) |
 | Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon/strong`, `spacing/12` (12px) apart. Each is a button with a text label for screen readers, like "Edit Admit News"; focus is a 2px `border/accent-strong` ring |
 | Arrow icon | 16px, `icon/strong` |
+
+### Desktop and mobile
+- **Mobile:** On phones the table fills the screen width. It only scrolls sideways when the columns can't fit, so keep tables to the columns readers need
+  - When it does scroll, the first column stays in place so readers can always see which row they're on. That's another reason to put the item's name in the first column
+  - The header row stays at the top while readers scroll down a long table, so they can always see which column they're in. On the App type the checkbox stays in place with the first column
+  - The header color always fills every header cell, including the first one, while the table scrolls
+  - A subtle shadow on the right edge shows there's more to see. It fades away once readers reach the last column, and never shows when the table fits
+

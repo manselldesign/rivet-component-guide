@@ -251,7 +251,8 @@ main>.box{margin-bottom:24px}
   function summarize(box, fields, get) {
     box._summ = () => { const real = fields.filter(x => !['note', 'heading'].includes(x.type)); const fs = real.filter(x => x.summary).length ? real.filter(x => x.summary) : real.slice(0, 1); if (!fs.length) return; const vals = get();
       const plain = fs.map(f => { const v = vals[f.id]; const t = typeof v === 'object' && v && !Array.isArray(v) ? v.value : v; return Array.isArray(t) ? `${t.length} item${t.length === 1 ? '' : 's'}` : String(t ?? '').replace(/<[^>]+>/g, '').trim(); }).filter(Boolean).join(' · ');
-      const f = fs[0]; box._summary.innerHTML = ''; box._summary.appendChild(el('small', {text: fs.map(x => x.label).join(' · ')}));
+      const shown = fs.filter(f => { const v = vals[f.id]; const t = typeof v === 'object' && v && !Array.isArray(v) ? v.value : v; return Array.isArray(t) ? true : String(t ?? '').replace(/<[^>]+>/g, '').trim(); });
+      box._summary.innerHTML = ''; box._summary.appendChild(el('small', {text: (shown.length ? shown : fs.slice(0, 1)).map(x => x.label).join(' · ')}));
       box._summary.appendChild(plain ? el('span', {text: plain.length > 90 ? plain.slice(0, 90) + '…' : plain}) : el('em', {text: '(empty)'})); };
   }
   function buildGroup(f, val) {
@@ -301,7 +302,7 @@ main>.box{margin-bottom:24px}
   function render() {
     const main = document.getElementById('form'); main.innerHTML = '';
     if (spec.intro) main.appendChild(el('p', {class: 'intro', text: spec.intro}));
-    if (spec.wrap === false) { root = fieldsInto(main, spec.fields, {}); }
+    if (spec.flat) { root = fieldsInto(main, spec.fields, {}); }
     else { const outer = boxShell(spec.title); main.appendChild(outer); root = fieldsInto(outer._body, spec.fields, {}); summarize(outer, spec.fields, root.get); }
     document.getElementById('status').textContent = '';
   }

@@ -25,12 +25,6 @@ The footer takes the theme of the area it sits in, like every other component, s
 - **Crimson:** Use it for a stronger brand look, like an admissions or campaign site
 - **Dark:** Use it when the site's header or design is dark
 
-### Breakpoint
-The footer follows the same breakpoints as the Rivet build, so it only gets roomier as the screen widens:
-- **Desktop (810px and wider):** The contact details and the link groups sit side by side in one row
-- **Tablet (540px to 809px):** The contact details run across the top, with the three link groups side by side below them. The social icons and legal links sit on the left, as on Desktop
-- **Mobile (narrower than 540px):** The contact details run across the top, with the link groups two across below them (a third group wraps below, on the left). The social icons and legal links are centered
-
 ### Footer items
 - **Title:** The heading for a group of links, like "Students". Group headings aren't links. The university name at the top of the contact details is the exception: it links to the site's home page
 - **Secondary:** A link inside a group, or the address and phone number under the university name
@@ -46,6 +40,15 @@ The footer follows the same breakpoints as the Rivet build, so it only gets room
 - Use the same words for a link as the title of the page it opens
 - Write out the full street address and phone number
 - Keep the legal links in the bottom bar on every site
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, links and icons pass contrast on the site's footer theme
+- **Content:** Link labels say where they go
+- **Developer:** The footer is a `footer` element, and link groups are lists
+- **Developer:** Social links have hidden labels, like "IU on Instagram"
+- **Developer:** Every link has a visible focus ring
 
 ---
 
@@ -70,3 +73,10 @@ Shared rules: Where the footer's content sits depends on the page. On a full wid
 | Social icon | `rvt-link` Social, Size Sm (24 × 24px), 1px `border/accent` drawn inside, 12px icon `icon/accent`; hover `border/accent-strong` and `icon/accent-strong`, 150ms; focus 2px `border/accent-strong` ring, 1px outside the border | Same |
 | Bottom bar | No border and no top padding, `spacing/responsive/xs` bottom (32px); trident 22 × 28px `icon/brand`, then legal links in a row, `spacing/24` gap (24px) | No border; `spacing/16` top and bottom (16px), `spacing/20` gap (20px); social and legal links stacked `spacing/8` apart (8px), trident below |
 | Legal links (Tertiary) | `action/sm/regular` (14 / 20px), `spacing/16` gap (16px) | Stacked, `spacing/8` gap (8px) |
+
+### Desktop and mobile
+The footer follows the same breakpoints as the Rivet build, so it only gets roomier as the screen widens:
+- **Desktop (810px and wider):** The contact details and the link groups sit side by side in one row
+- **Tablet (540px to 809px):** The contact details run across the top, with the three link groups side by side below them. The social icons and legal links sit on the left, as on Desktop
+- **Mobile (narrower than 540px):** The contact details run across the top, with the link groups two across below them (a third group wraps below, on the left). The social icons and legal links are centered
+

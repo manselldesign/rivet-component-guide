@@ -47,6 +47,13 @@ A group of related items shown with bullets, numbers or no markers, so readers c
 - Use periods on all items or none
 - Build lists with the list tool in your editor, not typed dashes, so screen readers announce how many items there are
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Bullets, numbers and text pass contrast in Light, Dark and Crimson
+- **Content:** Use numbers only when the order matters
+- **Developer:** Uses real `ul` or `ol` elements, with nested lists inside their parent item
+
 ---
 
 ## Developer spec checklist

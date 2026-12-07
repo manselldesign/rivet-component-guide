@@ -41,6 +41,14 @@ A large, centered marketing statement that sums up why a page matters. It gives 
 - Use one button only
 - Give images alt text that describes what matters in the photo
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text and buttons pass contrast in Light, Dark and Crimson
+- **Content:** The title says what the section is about
+- **Content:** The photo has alt text, or is decorative
+- **Developer:** The title sits in the page's heading order
+
 ---
 
 ## Developer spec checklist

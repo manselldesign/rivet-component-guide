@@ -43,6 +43,15 @@ A profile hero opens a person's page with their photo, name, credentials and job
 - Use a recent, approved headshot with the face centered
 - Start button labels with a verb, like "Email Dr. Lee"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text passes contrast in Light, Dark and Crimson
+- **Content:** The person's name is the page's one `h1`
+- **Content:** The photo has alt text with the person's name
+- **Developer:** Email and phone are real `mailto:` and `tel:` links
+- **Developer:** On phones, the reading order matches the visual order
+
 ---
 
 ## Developer spec checklist

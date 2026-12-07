@@ -37,6 +37,14 @@ A side menu that shows the pages in one section of a site, one level at a time. 
 - Put the section name at the top, like "Admissions"
 - Mark only one item as selected
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** The current page is marked by more than color
+- **Developer:** It is a `nav` with a label, and the current page uses `aria-current="page"`
+- **Developer:** The back control is a `button` or link with a clear name, like "Back to Admissions"
+- **Developer:** Focus moves to the new list after drilling in or out
+
 ---
 
 ## Developer spec checklist

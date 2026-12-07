@@ -21,11 +21,18 @@ When the file exists, the page's **CMS suggestions** section shows an **Open exa
 | `radio` | Radio | `options`, `default`, `reveals` like dropdown |
 | `file` | File chooser | `sample` (file shown once picked) |
 | `link` | Link chooser (File, Page or External Link) | `sample` |
+| `block` | Block chooser (shared content, like a contact) | `sample` |
+| `sticker` | Sticker picker | `sample` |
 | `group` | Group | `fields`, `help`, `collapsed` |
 | `multiple` | Group, multiple | `fields`, `itemLabel`, `min`, `max`, `defaults` (sample items), `help`, `collapsed` |
 | `note` | No field: a line of help text | `text` |
+| `heading` | No field: a bold heading that splits the form, like "Page basics" | `text` |
 
-Every field: `id` (camelCase, matches the Developer notes identifier), `label`, `required`, `help`.
+Every field: `id` (camelCase, matches the Developer notes identifier), `label`, `required`, `help`. Add `summary: true` to show a field's value when its group is folded.
+
+Dropdown options can be `{ "value": "News", "note": "A story or announcement, with its date" }`: the note shows under the dropdown when that option is picked.
+
+Page-level files (the layouts) set `"flat": true` so the form isn't wrapped in one outer box.
 
 ## Help text rules
 

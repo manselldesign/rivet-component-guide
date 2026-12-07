@@ -57,6 +57,14 @@ Pick one kind of card for the whole row. Don't mix kinds in one row.
 - Use one button only. Put extra links in the content below
 - Don't repeat the page title in the section title
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text and buttons pass contrast in Light, Dark and Crimson
+- **Content:** The title says what the section is about
+- **Developer:** The title sits in the page's heading order
+- **Developer:** Cards in the intro follow the same rules as cards: one link each, named by the title
+
 ---
 
 ## Developer spec checklist

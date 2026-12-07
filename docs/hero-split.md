@@ -23,10 +23,6 @@ A split hero is the large banner at the top of a page, with the headline and int
 - **With list hub:** Adds a short list of links under the intro, like "On this page". Use it when people need to jump to a few key sections, like Admissions, Tuition and Visit
 - **Without list hub:** Headline, intro and buttons only. Use it when the page has one main path
 
-### Breakpoint
-- **Desktop:** Text on the left, photo on the right
-- **Mobile:** Everything stacks: text, buttons, photo, then the list hub
-
 ### Optional parts
 - **Metadata:** A short label above the headline, like the school or section name
 - **Body:** One or two sentences of intro
@@ -40,6 +36,15 @@ A split hero is the large banner at the top of a page, with the headline and int
 - Keep list hub links to a few words each, like "Tuition and aid"
 - Start buttons with a verb, like "Apply now" or "Schedule a visit"
 - Pick a photo that still works when it's cropped on mobile
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text and buttons pass contrast in Light, Dark and Crimson
+- **Content:** The title is the page's one `h1`
+- **Content:** The photo has alt text, or is decorative when it only sets the mood
+- **Developer:** The "On this page" list is a `nav` with a label, and its links jump to real headings
+- **Developer:** On phones, the reading order matches the visual order
 
 ---
 
@@ -64,3 +69,8 @@ Shared rules: background `background/default`. The left and right outer padding 
 | List hub title | `tag/sm/caps` (12 / 16px, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px) | Same |
 | List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
 | List hub hover | Title `text/accent` with an underline, arrow `icon/accent`, 150ms | Same |
+
+### Desktop and mobile
+- **Desktop:** Text on the left, photo on the right
+- **Mobile:** Everything stacks: text, buttons, photo, then the list hub
+

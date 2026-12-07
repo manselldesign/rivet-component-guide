@@ -34,6 +34,14 @@ A short trail of links at the top of a page that shows where the page sits in yo
 - Show the site's real structure, not the path a person clicked through
 - Give the home icon a screen reader label, like "Home"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Separators and the current page pass contrast on every hero color
+- **Developer:** The trail is a `nav` with the label "Breadcrumb" and an ordered list
+- **Developer:** The current page is marked with `aria-current="page"` and isn't a link
+- **Developer:** Separators are hidden from screen readers
+
 ---
 
 ## Developer spec checklist

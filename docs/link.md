@@ -1,81 +1,91 @@
 # Link
 
-## Overview
-A Link looks like a button but works like a web link: clicking it takes people to a different page, a different part of the website, or another site. "Read more," "Go to your dashboard," and "Apply now" are all jobs for a Link.
+## What it is
 
-- "Apply now" or "Learn more" on a landing page
+A link looks like a button but takes people somewhere: another page, another spot on this page, or another site. Links with words end in an arrow, and on light pages they are crimson.
+
+- "Apply now" or "Request info" on a landing page
 - Next steps at the end of a section
-- Links to another IU site
+- A link to another IU site
 - A jump to a section further down the page
 
-Links with words always end in an arrow, and on light pages they are styled **crimson**. Both are signals: they tell people the click will take them somewhere else, not change anything on this page.
+## When to use it
 
-There is a second component, Button, for doing something or taking an action on the current page.
+- Use it when the click goes somewhere, like the application page
+- Use it to make a key next step stand out more than a plain text link would
+- Use social links only for IU's official accounts, usually in a footer or contact card
 
-## Link or Button?
-Ask one question: **What happens when someone clicks it?** If the person goes somewhere, it is a Link. If something happens right here on the page, it is a Button.
+## When not to use it
 
-Two things tell people which one they are looking at. The **arrow** is the main signal: every Link with words ends in an arrow, and a Button never does. **Color** backs it up on light pages: Links are crimson, Buttons are black.
+- Don't use it when the click does something here, like saving or filtering. Use a button instead
+- Don't use more than one Strong link in a section
+- Don't use "Learn more" or "Click here" as the label
+
+## Link or button?
+
+**Ask: what happens when someone clicks it?** The person goes somewhere: link. Something happens here: button. Buttons are black and never have an arrow.
 
 | On click | Examples | Use |
-| :--- | :--- | :--- |
-| Opens another page on your site | "Apply now" going to the application page | Link (crimson, with arrow) |
-| Jumps to a different spot on the same page | "See deadlines" scrolling down to the deadlines section | Link (crimson, with arrow) |
-| Opens a different website | "Visit the Bursar" going to another IU site | Link (crimson, with arrow) |
-| Makes a key next step stand out more than a plain text link would | "Go to your dashboard" | Link (crimson, with arrow) |
-| Does something right here: submits, saves, deletes, filters, or opens a menu or popup | "Submit application," "Apply filters," "Delete row" | Button (black, no arrow) |
+| --- | --- | --- |
+| Opens another page on the site | "Apply now" | Link |
+| Jumps to a spot on the same page | "See deadlines" | Link |
+| Opens another website | "Visit the Bursar" | Link |
+| Does something here: submits, saves, filters, opens a menu | "Submit application", "Apply filters" | Button |
 
-## Link Types
-A Link with words ends in an arrow. The arrow is not decoration. It tells people what kind of trip they are about to take, so use the right one.
+## Types
 
-* **Internal ({{icon:arrow-right}}):** The click opens another page on your own site. This is the most common type. *Example:* "Apply now," "View all events."
-* **In-page ({{icon:arrow-down}}):** The click scrolls down to a section further along on the same page. *Example:* "See the schedule," "Jump to FAQs."
-* **External ({{icon:arrow-up-right}}):** The click opens a different website, which may open in a new tab. *Example:* "Register on Eventbrite," "Read the IU Today story."
+### Arrow
 
-## Link Styles
+The arrow tells people what kind of trip they're about to take. Pick the one that matches.
 
-* **Strong:** Used for the primary or highest-priority destination on a screen. Use these sparingly (ideally one main strong button per section) so the user instantly knows the most important next step.
-* **Normal:** Used for standard, secondary, or alternative destinations. Often paired next to a strong button (like "View all programs" next to "Apply now"), but they can also stand on their own.
-* **Subtle:** Used for low-priority destinations that shouldn't distract the user or compete for visual attention.
-  * *Example:* A "Back to all news" link at the end of a story.
+- **Internal ({{icon:arrow-right}}):** Another page on the same site. The most common, like "View all events"
+- **In-page ({{icon:arrow-down}}):** A section further down this page, like "Jump to FAQs"
+- **External ({{icon:arrow-up-right}}):** A different website, like "Register on Eventbrite"
 
-## Icon only
-* **What it is:** A square button with just the arrow and no words, in the crimson link colors. Use the same arrow you'd use with words (Internal, In-page, or External) so the link type is still clear.
-* **Only arrows:** Don't swap in other icons. A different icon breaks the "arrow means go somewhere" signal. For a file like a PDF, use a Link with words, like "Download the guide."
-* **When to use:** Only in tight spots where the destination is already obvious from the words next to it, like the end of a table row or the bottom of a card.
-* **When not to use:** If the arrow on its own doesn't make the destination clear, use words.
-* **Rule:** Every icon-only button needs a hidden text label so people using screen readers know where it goes (for example, "View program details").
+### Style
 
-## Social
-* **What it is:** A small outlined square with a social media logo inside, like Facebook or Instagram.
-* **When to use:** Only to link to IU's official accounts, usually in a footer or a contact card.
-* **Available logos:** Email, Facebook, Instagram, LinkedIn, X, YouTube, Bluesky, and a generic link icon for anything else.
+- **Strong:** The most important destination in a section. One per section
+- **Normal:** Secondary destinations, like "View all programs" next to "Apply now"
+- **Subtle:** Low-priority destinations, like "Back to all news" at the end of a story
 
-## Link Sizes: Which size to use?
-Consistency is key to a good user experience across all IU digital products. **Large (L)** is the default size for most everyday scenarios, but sizes should adapt based on how dense or spacious the layout is.
+### Size
 
-An admissions section might use every size:
+Large is the default. Go bigger or smaller only to match how roomy the layout is.
 
-| On this page | You show | Use |
-| :--- | :--- | :--- |
-| Hero / Splash page | Main "Apply now" or "Request info" call to action | Extra Large |
-| Contact cards in a grid | "Schedule an appointment" on each advisor's card | Large |
-| Search results page | "View program" on each result | Medium |
-| Course table | "Details" link in each table row | Small |
+| Size | Use it for | Example |
+| --- | --- | --- |
+| Extra large | Roomy marketing pages and heroes | "Apply now" in a hero |
+| Large (default) | Main page content, cards and sidebars | "Schedule an appointment" on a contact card |
+| Medium | Compact areas, like search results | "View program" on each result |
+| Small | Tables and dense layouts | "Details" in a table row |
 
-### Size Reference Summary
-* **Extra Large (XL):** Reserved for spacious layouts, marketing websites, splash screens, and hero banners.
-* **Large (L) - *Default*:** The standard default size across all primary page content. On marketing sites, where Extra Large is the norm, use Large inside cards, sidebars and text blocks, where Extra Large would overwhelm the space.
-* **Medium (M):** Ideal for secondary navigation, sidebars, or compact headers where space is somewhat constrained.
-* **Small (S):** Best for dense data displays, table rows, or anywhere screen real estate is limited.
+On marketing pages where Extra large is the norm, still use Large inside cards, sidebars and text blocks.
 
-## Writing Tips
-* **Name the destination:** Say where people will land, like "View all events" or "Go to your dashboard."
-* **Keep it short:** Use one to four words.
-* **Be specific:** "Download the guide" is clear; "Click here" and "Learn more" are not.
-* **Match the arrow:** If the link leaves the site, use the External arrow and the words should make that clear.
+### Icon only
 
----
+A square link with just the arrow, no words. Use it only in tight spots where the words nearby already make the destination clear, like the end of a table row. Only arrows: other icons break the "arrow means go somewhere" signal.
+
+### Social
+
+A small outlined square with a social logo: Email, Facebook, Instagram, LinkedIn, X, YouTube, Bluesky, or a generic link icon for anything else.
+
+## Writing tips
+
+- Name the destination, like "View all events" or "Go to your dashboard"
+- Keep it to one to four words
+- Be specific. "Download the guide" is clear. "Click here" and "Learn more" are not
+- When the link leaves the site, use the External arrow and say where it goes
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Every style passes contrast in Light, Dark and Crimson
+- **Design:** Links and buttons look different by more than color: links have the arrow
+- **Content:** Each label makes sense on its own, without "Click here" or "Learn more"
+- **Content:** External links say where they go
+- **Developer:** Uses a real `a` element with an `href`, never a `button`
+- **Developer:** Icon-only and social links have a hidden text label, like "IU on Instagram"
+- **Developer:** Links that open a new tab say so to screen readers
 
 ## Developer spec checklist
 

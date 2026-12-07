@@ -48,6 +48,16 @@ On phones, the main navigation moves into a menu button next to search.
 - Put the most visited sections first
 - Use the same labels as the page titles they lead to
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Navigation text passes contrast on the header color
+- **Content:** Top-level navigation labels are short and plain
+- **Developer:** A "Skip to main content" link comes first on the page
+- **Developer:** The navigation is a `nav` with a label, and the current section uses `aria-current`
+- **Developer:** The mobile menu button is a `button` with `aria-expanded`, and opens and closes with the keyboard
+- **Developer:** The logo links home and has the text name of the unit
+
 ---
 
 ## Developer spec checklist

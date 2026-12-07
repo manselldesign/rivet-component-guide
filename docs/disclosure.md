@@ -32,6 +32,15 @@ When you point at the title, it underlines so people know they can click it.
 - Don't repeat the title in the text below it
 - Start closed, unless most people need to read it
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Open and closed show a different icon, not only a color
+- **Content:** The toggle label says what's hidden, like "Show more details"
+- **Developer:** The toggle is a `button` with `aria-expanded` that changes when it opens
+- **Developer:** Enter and Space both open and close it
+- **Developer:** Nothing animates when readers ask for less motion
+
 ---
 
 ## Developer spec checklist

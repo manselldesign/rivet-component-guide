@@ -18,14 +18,6 @@ A row or grid of big numbers that each sum up one fact, like enrollment or job p
 - Don't use it for one number. Put it in the text or use a callout instead
 - Don't use it for numbers that need a lot of explaining. Write them into the page copy instead
 
-## Types
-The page decides the type. Match it to the page's layout:
-
-- **Full width:** Four stats side by side. Use it on single-column pages with no side menu
-- **Side nav:** Four stats in two rows of two. Use it on pages with a side menu, where the main column is narrower
-
-On phones, both types stack the stats in one column. When a Full width group has less room than it needs (under 960px wide), it shows two by two so the numbers never squeeze.
-
 ## Which type?
 **Ask: does the page have a side menu?**
 
@@ -34,7 +26,15 @@ On phones, both types stack the stats in one column. When a Full width group has
 | Single column, no side menu | A homepage, an About IU page, a landing page | Full width |
 | A side menu beside the main column | A Career prep details page, a program page inside a section | Side nav |
 
-## Optional parts
+## Types
+The page decides the type. Match it to the page's layout:
+
+- **Full width:** Four stats side by side. Use it on single-column pages with no side menu
+- **Side nav:** Four stats in two rows of two. Use it on pages with a side menu, where the main column is narrower
+
+On phones, both types stack the stats in one column. When a Full width group has less room than it needs (under 960px wide), it shows two by two so the numbers never squeeze.
+
+### Optional parts
 - **Sticker:** Add a small illustration above each number only when it helps readers tell the stats apart. Pick one that matches the stat, like a graduation cap for degrees
 - **Note:** Add a line under the group only when the figures need a source or date, like "Statistics are current as of 2024"
 
@@ -45,11 +45,19 @@ On phones, both types stack the stats in one column. When a Full width group has
 - Say how current the figures are in the note, and update them every year
 - Use at least two stats
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Numbers and labels pass contrast in Light, Dark and Crimson
+- **Content:** Each label says what the number counts, so the number makes sense on its own
+- **Content:** Stickers are decorative
+- **Developer:** Each number is read together with its label, in that order
+
 ---
 
 ## Developer spec checklist
 
-Shared rules: The group has a `background/default` fill. Its content sits flush left with the page content: no side padding on the group, and none before the first stat in each row. The horizontal lines (top, between rows, above the note, bottom) are 1px `border/default` and run past the group on both sides: beside a side menu they stop at the menu's border on the left and reach the page edge on the right; without a side menu they reach both page edges. Each line sits in its own 1px space, so it adds no height. There is no outer left or right border, only 1px `border/default` dividers between stats. Every stat stacks in one column on Mobile. The stat group is an **edged** component (it has its own lines), so where its theme differs from the section next to it, the page adds no edge space on its side: the section's colour ends exactly on the group's outer line (top or bottom). The neighbouring section still adds its own space. It has no outside space of its own.
+Shared rules: The group has a `background/default` fill. Its content sits flush left with the page content: no side padding on the group, and none before the first stat in each row. The horizontal lines (top, between rows, above the note, bottom) are 1px `border/default` and run past the group on both sides: beside a side menu they stop at the menu's border on the left and reach the page edge on the right; without a side menu they reach both page edges. Each line sits in its own 1px space, so it adds no height. There is no outer left or right border, only 1px `border/default` dividers between stats. Every stat stacks in one column on Mobile. The stat group is an **edged** component (it has its own lines), so where its theme differs from the section next to it, the page adds no edge space on its side: the section's color ends exactly on the group's outer line (top or bottom). The neighbouring section still adds its own space. It has no outside space of its own.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

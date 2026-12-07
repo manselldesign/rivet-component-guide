@@ -60,6 +60,15 @@ A faculty directory works the same way. It lists Profile cards, often in Horizon
 - Use a campus email address, not a personal one
 - List two to four areas of expertise in plain words
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text passes contrast in Light, Dark and Crimson
+- **Content:** Photos have alt text with the person's name, or are decorative when the name is right below
+- **Content:** Job titles are written out, without unexplained abbreviations
+- **Developer:** Email and phone are real `mailto:` and `tel:` links
+- **Developer:** The whole card is one link, named by the person's name
+
 ---
 
 ## Developer spec checklist

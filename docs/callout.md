@@ -32,10 +32,6 @@ A highlighted box that draws attention to one thing on a page, like an upcoming 
 - **Left:** Picture beside the text. Use in wide areas of the page
 - **Top:** Picture above the text. Use in narrower columns
 
-### Breakpoint
-- **Desktop:** Use on larger screens
-- **Mobile:** Use on phones. Everything stacks and the buttons stack, each sized to its label
-
 ## Writing tips
 - Keep the title under 40 characters
 - Keep the description to one or two short sentences
@@ -43,13 +39,26 @@ A highlighted box that draws attention to one thing on a page, like an upcoming 
 - Make link text say where it goes, like "View the schedule". Avoid "Learn more"
 - Describe photos in alt text unless they're only decorative
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text, links and the border pass contrast in Light, Dark and Crimson, in both tones
+- **Content:** The title says the key message on its own
+- **Content:** Stickers are decorative. Avatars have alt text with the person's name
+- **Developer:** The title sits in the page's heading order
+- **Developer:** Buttons stack on phones without changing their order
+
 ---
 
 ## Developer spec checklist
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-In a page layout: the callout has no outside space and is an open component. When its section's theme differs from the section next to it, the page adds `layout/section-edge` (128px, 72px on phones) of the section's colour around it. On a Crimson section the box keeps its own darker fill inside the crimson.
+In a page layout: the callout has no outside space and is an open component. When its section's theme differs from the section next to it, the page adds `layout/section-edge` (128px, 72px on phones) of the section's color around it. On a Crimson section the box keeps its own darker fill inside the crimson.
+
+### Desktop and mobile
+- **Desktop:** Use on larger screens
+- **Mobile:** Use on phones. Everything stacks and the buttons stack, each sized to its label
 
 ### Layout by device
 

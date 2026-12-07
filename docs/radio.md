@@ -43,7 +43,7 @@ A group of options where readers can pick only one. Every choice stays visible, 
 - **Warning:** Use it when a choice may cause a problem, like a late application fee
 - **Danger:** Use it when the reader must fix something, like a required question left blank
 
-## Optional parts
+### Optional parts
 - **Label:** Leave out the label only when the page heading already asks the question
 - **Helper text:** Add a short hint under the label only when readers need it, like when the answer can still change
 - **Option description:** Add a line of detail under an option only when its label alone isn't clear, like what a meal plan includes

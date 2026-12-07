@@ -41,6 +41,14 @@ A small label that shows the status or category of something at a glance, like "
 - Don't rely on color alone. The words should say the status too
 - Give icon-only badges a text label for screen readers, like "Warning"
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text passes contrast on every status color in Light, Dark and Crimson
+- **Developer:** Icon-only badges have a hidden text label, like "Warning"
+- **Content:** Labels are one or two words, like "New" or "Online"
+- **Developer:** Badges are plain text, not buttons or links
+
 ---
 
 ## Developer spec checklist

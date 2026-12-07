@@ -1,83 +1,81 @@
 # Button
 
-## Overview
-Buttons let people take an action on the page they are already on, with a single click. Submitting a form, saving settings, opening a menu, or deleting an item are all jobs for a Button.
+## What it is
+
+A button does something on the page people are already on, with one click. Buttons never end in an arrow, and on light pages they are black.
 
 - Submit or save a form
 - Open a dialog, menu or file picker
 - Apply filters to a list of results
 - Start a download or export
 
-Buttons never end in an arrow, and on light pages they are styled **black**. Both are signals: they tell people the click will do something right here, not take them somewhere else.
+## When to use it
 
-There is a second component, Link, for taking people to another page.
+- Use it when the click changes something right here, like saving a form
+- Use it to open something on the same page, like a dialog or a menu
+- Use it to start a process, like an export
 
-## Button or Link?
-Ask one question: **What happens when someone clicks it?** If something happens right here on the page, it is a Button. If the person goes somewhere, it is a Link.
+## When not to use it
 
-Two things tell people which one they are looking at. The **arrow** is the main signal: every Link with words ends in an arrow, and a Button never does. **Color** backs it up on light pages: Buttons are black, Links are crimson.
+- Don't use it to take people to another page. Use a link instead
+- Don't use more than one Strong button in a section
+- Don't use it for a list of related pages. Use a list hub instead
+
+## Button or link?
+
+**Ask: what happens when someone clicks it?** Something happens here: button. The person goes somewhere: link. Links end in an arrow and are crimson on light pages. Buttons never have an arrow.
 
 | On click | Examples | Use |
-| :--- | :--- | :--- |
-| Submits a form | "Submit application," "Save & continue" | Button (black, no arrow) |
-| Changes something on the screen | "Apply filters," "Delete row," "Add to calendar" | Button (black, no arrow) |
-| Opens something on the same page | A dialog, a dropdown menu, a file picker | Button (black, no arrow) |
-| Starts a process | "Export," "Download image" | Button (black, no arrow) |
-| Takes the person somewhere: another page, another website, or a different spot on this page | "Apply now," "See deadlines," "Visit the Bursar" | Link (crimson, with arrow) |
+| --- | --- | --- |
+| Submits a form | "Submit application", "Save and continue" | Button |
+| Changes something on the screen | "Apply filters", "Delete row" | Button |
+| Opens something on the same page | A dialog, a menu, a file picker | Button |
+| Starts a process | "Export", "Download image" | Button |
+| Goes to another page, site or spot on this page | "Apply now", "See deadlines" | Link |
 
-## Button Styles
+## Types
 
-* **Strong:** Used for the primary or highest-priority action on a screen. Use these sparingly (ideally one main strong button per section) so the user instantly knows the most important next step.
-* **Normal:** Used for standard, secondary, or alternative actions. While frequently paired side-by-side with a strong button (like a "Cancel" button next to "Save"), they can also stand on their own when an action is routine but not the primary focus of the page.
-* **Subtle:** Used for low-priority or passive actions that shouldn't distract the user or compete for visual attention.
-  * *Example:* A "Close" button on a dropdown menu, or an "Undo" action link.
+### Style
 
-## Icons on Buttons
-An icon is a small picture inside the button, like a magnifying glass or a trash can. Icons are optional. Most buttons only need words.
+- **Strong:** The most important action in a section. One per section, so people know the next step at a glance
+- **Normal:** Secondary actions, like "Cancel" next to "Save", or routine actions on their own
+- **Subtle:** Low-priority actions that shouldn't compete for attention, like "Close" on a menu
 
-### Leading icon
-* **What it is:** A small picture placed before the words, like a magnifying glass before "Search."
-* **Why use it:** It helps people recognize the button at a glance, before they even read it.
-* **When to use:** Only for common actions people already know by sight, like Search, Delete, Edit, or Favorite.
-* **Rule:** Use one icon at most. Never put an icon on both sides.
+### Size
 
-### Trailing icon
-* **What it is:** A small downward-pointing arrow (a "chevron") placed after the words.
-* **Why use it:** It tells people that clicking will open more choices, like a menu.
-* **When to use:** Only when the button opens a menu or a list of options.
-* **Rule:** Don't use other arrows here. Straight arrows ({{icon:arrow-right}}) belong to Links only.
+Large is the default. Go bigger or smaller only to match how roomy the layout is.
 
-### Icon only
-* **What it is:** A square button with just a picture and no words, like an "X" to close something.
-* **When to use:** Only for very small, very familiar actions, like Close or Add, and only when space is tight.
-* **When not to use:** If there's any chance someone won't know what the picture means, add words instead.
-* **Rule:** Every icon-only button needs a hidden text label so people using screen readers know what it does (for example, "Close").
+| Size | Use it for | Example |
+| --- | --- | --- |
+| Extra large | Roomy marketing pages and heroes | "Get started" on a landing page |
+| Large (default) | Forms and main page content | "Submit application" |
+| Medium | Filter sidebars and compact headers | "Apply filters" |
+| Small | Tables and dense dashboards | "Export" in a table row |
 
-## Button Sizes: Which size to use?
-Consistency is key to a good user experience across all IU digital products. **Large (L)** is the default size for most everyday scenarios, but sizes should adapt based on how dense or spacious the layout is.
+### Icons
 
-An application section might use every button size:
+Most buttons only need words. Use one icon at most.
 
-| On this page | You show | Use |
-| :--- | :--- | :--- |
-| Landing / Splash page | Main "Log In" or "Get Started" call to action | Extra Large |
-| Questionnaire / Form | "Submit application" or "Save & continue" actions | Large |
-| Search results page | "Apply filters" button in the filter sidebar | Medium |
-| Analytics dashboard | Quick "Export" or "Delete row" table actions | Small |
+- **Leading icon:** Before the words, for actions people know by sight, like Search, Delete or Edit
+- **Trailing icon:** A down chevron after the words, only when the button opens a menu. Straight arrows ({{icon:arrow-right}}) belong to links
+- **Icon only:** A square button with no words, only for small, familiar actions like Close, and only when space is tight
 
-### Size Reference Summary
-* **Extra Large (XL):** Reserved for spacious layouts, marketing websites, splash screens, and hero banners.
-* **Large (L) - *Default*:** The standard default size across all forms, questionnaires, and primary page content.
-* **Medium (M):** Ideal for secondary navigation, filter sidebars, or compact headers where space is somewhat constrained.
-* **Small (S):** Best for dense data displays, table row actions, or complex analytics dashboards where screen real estate is limited.
+## Writing tips
 
-## Writing Tips
-* **Start with an action word:** Begin with what the person will do, like "Save changes" or "Apply filters."
-* **Keep it short:** Use one to four words.
-* **Be specific:** Say exactly what will happen. "Delete row" is clear; "Click here" and "OK" are not.
-* **Match the next step:** If the button says "Save," the click should save. Don't surprise people.
+- Start with an action word, like "Save changes" or "Apply filters"
+- Keep it to one to four words
+- Say exactly what will happen. "Delete row" is clear. "Click here" and "OK" are not
+- Make the click do what the label says
 
----
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Every style passes contrast in Light, Dark and Crimson, including disabled text that still needs to be read
+- **Design:** Buttons and links look different by more than color: links have the arrow
+- **Content:** Labels say what happens, without "Click here"
+- **Developer:** Uses a real `button` element, so Enter and Space both work
+- **Developer:** Icon-only buttons have a hidden text label, like "Close"
+- **Developer:** The focus ring shows on every style and is never removed
 
 ## Developer spec checklist
 

@@ -18,13 +18,30 @@ A large block that pairs a big image with a short title, a sentence or two, and 
 - Don't stack several (more than 3) billboards in a row. They compete and lose impact
 - Don't use it without a meaningful image
 
-## The image
+## Types
+
+### Links
+- **Single:** Use when there's one clear next step, like "Apply now"
+- **Multiple:** Use when there are a few related pages, like "Tuition", "Financial aid" and "Scholarships"
+
+### Order
+- Image on the left, text on the right
+- Image on the right. Alternate this to vary rhythm when a page has more than one billboard
+
+### The image
 - Upload one landscape photo. You don't crop it yourself
 - Beside the text (wide layouts) it shows as a square. Above the text (narrow layouts) it shows as a 3:2 banner, the same shape the feature card uses
 - The crop is automatic and keeps the top-middle of the photo, which is where faces usually are. Pick photos with the subject near the top-middle and a little room around it
 - Avoid photos where the subject sits at the far left or right, or text and logos near the edges. They can get trimmed in the square
 
-## Writing guidance
+## Writing tips
+- Keep the title under 40 characters
+- Keep the description to one short paragraph
+- Use the eyebrow (the small label above the title) for the section or topic, like "Admissions"
+- Write link text that says where it goes. Avoid "Click here" or "Learn more"
+- Write image alt text that describes the image, not the title
+
+### Examples
 
 <div class="ex">
 <figure class="ex-item">
@@ -49,22 +66,14 @@ A large block that pairs a big image with a short title, a sentence or two, and 
 </figure>
 </div>
 
-## Types
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
 
-### Links
-- **Single:** Use when there's one clear next step, like "Apply now"
-- **Multiple:** Use when there are a few related pages, like "Tuition", "Financial aid" and "Scholarships"
-
-### Order
-- Image on the left, text on the right
-- Image on the right. Alternate this to vary rhythm when a page has more than one billboard
-
-## Writing tips
-- Keep the title under 40 characters
-- Keep the description to one short paragraph
-- Use the eyebrow (the small label above the title) for the section or topic, like "Admissions"
-- Write link text that says where it goes. Avoid "Click here" or "Learn more"
-- Write image alt text that describes the image, not the title
+- **Design:** Text and links pass contrast in Light, Dark and Crimson
+- **Content:** The photo has alt text that describes the image, not the title
+- **Content:** Link labels say where they go, without "Learn more"
+- **Developer:** The title is a real heading in the page's heading order
+- **Developer:** Each link is a real link with a visible focus ring
 
 ---
 

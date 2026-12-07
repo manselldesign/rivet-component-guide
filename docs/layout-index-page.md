@@ -145,7 +145,7 @@ Check these before the page goes live.
 | Header | Full width, stays at the top. Light unless the whole page is Dark | Same | Same |
 | Side navigation | 280px, pinned left under the header, full height. 1px `--rvt-border-default` on the right. No current item: the menu title is this page. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
-| Page container | 1160px column beside the 280px menu (1440 total), 1080px of content. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header, footer and colour bands span the window | Full width |
+| Page container | 1160px column beside the 280px menu (1440 total), 1080px of content. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header, footer and color bands span the window | Full width |
 | Gutter | `spacing/responsive/md` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
 
 ### Sections
@@ -158,9 +158,9 @@ Check these before the page goes live.
 | Hero | Statement (one, two or three images), Feature or Split, all optional parts on. Headline is the page's `h1`. No breadcrumbs | Same |
 | Gap, same theme | `layout/section-gap` (80px) | 48px |
 | Gap above a section heading | Section intros and list hubs: `layout/section-gap-heading` (96px) | 60px |
-| Gap, theme change | `layout/section-edge` (128px) on each side, in that side's colour. 0 next to an edged component: the colour ends on its line | 72px; 0 edged |
+| Gap, theme change | `layout/section-edge` (128px) on each side, in that side's color. 0 next to an edged component: the color ends on its line | 72px; 0 edged |
 | Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including the callout (keeps its darker box on Crimson), list hubs and card rows | Same |
-| Last section before the footer | If coloured, keeps `layout/section-edge` inside its colour at the bottom. The footer is edged, so it adds none | 72px |
+| Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none | 72px |
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Section themes | No page theme: each section picks its own. The example's switcher shows: **Light**: hero, stat group, the band (list hub, billboards) and quote are Crimson; the rest Light. **Dark**: all Dark (Crimson takes the Dark treatment). **Crimson**: all Crimson. To build: compare each section's theme with its neighbours and add edge space only where it differs | Open 72px, edged 0 |
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links all share the same left and right edges | Full content width |

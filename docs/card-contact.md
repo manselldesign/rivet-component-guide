@@ -66,6 +66,15 @@ Department pages work the same way. Each one ends with a Contact card for its ma
 - Show the email and website as people would type them
 - Keep button labels to a few words that start with a verb
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Text and icons pass contrast in Light, Dark and Crimson
+- **Content:** Each detail has a label or icon with a text name, like "Phone"
+- **Developer:** Email and phone are real `mailto:` and `tel:` links
+- **Developer:** Social links have hidden labels, like "Office of Admissions on Instagram"
+- **Developer:** The address uses an `address` element
+
 ---
 
 ## Developer spec checklist

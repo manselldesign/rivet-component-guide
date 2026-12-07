@@ -38,6 +38,14 @@ A side menu that shows the pages in one section of a site as an expanding outlin
 - Put the section name at the top, like "In this section" or "Graduate programs"
 - Mark only one item as selected
 
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** The current page is marked by more than color
+- **Design:** Open and closed branches show a different icon
+- **Developer:** It is a `nav` with a label, and the current page uses `aria-current="page"`
+- **Developer:** Branch toggles are `button` elements with `aria-expanded`
+
 ---
 
 ## Developer spec checklist
