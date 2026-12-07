@@ -66,3 +66,35 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-default` (`#343c42`), text max width `layout/reading-width` (800px) | `body/base/regular` (16 / 24px) |
 | Background, hover | `--rvt-background-tint` (`#fdfaf7`), applies to whole item, open or closed | Same |
 | Focus | 2px `--rvt-border-accent-strong` outline, 2px offset, around the header button (global `:focus-visible`) | Same |
+
+## CMS suggestions
+
+Our suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
+| Items, 2 or more | Repeatable group | <span class="rvt-badge">Required</span> | Add, move, duplicate and delete items. Order them by what readers need most |
+| Title | Text (one line) | <span class="rvt-badge">Required</span> | A short, specific question or topic, like "How do I request a transcript?" |
+| Body | WYSIWYG rich text (bold, italic, link, lists) | <span class="rvt-badge">Required</span> | Keep it short. If it runs several screens long, give it its own page |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Details Page | Sits under a section heading, at text width |
+
+### Set by the template (no fields)
+
+- Open or closed: every item starts closed, and readers open the ones they need
+- Hover and focus
+- Desktop or mobile sizing, set by the screen size
+- Spacing, borders and the plus and minus icons
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Items | Group, multiple, min 2 | `items` |
+| Title | Text | `title` |
+| Body | WYSIWYG | `body` |

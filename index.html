@@ -1592,9 +1592,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* Centered text fills the full width on every browser: Safari's text-wrap: pretty evens out every line, which pulls the lines in and makes the centered paragraph look narrow on phones.
+/* Centered headline and text fill the full width on every browser: balanced headlines split into even short lines, and Safari's text-wrap: pretty evens out every line, which pulls the lines in and makes the centered paragraph look narrow on phones.
    The noOrphans script still keeps a single word from sitting alone on the last line. */
-.rvt-hero-statement__body{text-wrap:wrap}
+.rvt-hero-statement__title,.rvt-hero-statement__body{text-wrap:wrap}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
@@ -2234,6 +2234,30 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* Description: 29px indent lines it up with the label (20px box + spacing/8, plus 1px optical). */
 .rvt-checkbox__desc{margin:0;padding-left:29px;color:var(--rvt-text-default);
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* ---------- rvt-select-input (Select input page example, Developer spec checklist) ----------
+   Same frame as rvt-checkbox and rvt-radio-input: label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), helper text, then the field.
+   spacing/8 between the label, message and field block (Small with no message: spacing/4); helper text sits spacing/4 above the field.
+   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border, no fill, no radius. 16px chevron-down in component/input/icon,
+   spacing/8 from the value. Focus: 2px border/accent-strong ring right outside the field, no offset. No hover state. Sizes don't change on Mobile.
+   Large: component/input/height-lg (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
+   Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
+.rvt-select-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-select-input{--si-height:var(--rvt-component-input-height-lg);--si-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-select-input--md{--si-height:var(--rvt-component-input-height-md)}
+.rvt-select-input--sm{--si-height:var(--rvt-component-input-height-sm);--si-side:var(--rvt-spacing-8)}
+.rvt-select-input--sm:not(.rvt-select-input--has-status){gap:var(--rvt-spacing-4)}
+.rvt-select-input__label{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-select-input__required{color:var(--rvt-text-required)}
+.rvt-select-input .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-select-input__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-select-input__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-select-input .rvt-select{width:100%}
+.rvt-select-input .rvt-select__input{box-sizing:border-box;height:var(--si-height);background:transparent;
+  padding:0 calc(var(--si-side) + 16px + var(--rvt-spacing-8)) 0 var(--si-side)}
+.rvt-select-input .rvt-select__icon{right:var(--si-side)}
+.rvt-select-input--sm .rvt-select__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 /* ---------- rvt-radio-input (Radio page example, Developer spec checklist) ----------
    Same frame as rvt-checkbox: group label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), optional helper text, then the options.
    spacing/8 between the label, message and options block; helper text sits spacing/4 above the options; stacked options sit spacing/12 apart;
@@ -4216,6 +4240,38 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
+  /* rvt-select-input example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
+     the first option is what the field shows. Info and Success messages can be dismissed, as in the component. Danger is required and starts on its neutral first option. */
+  const SELECTS = [
+    {status: 'default', label: 'Which campus will you attend?', helper: 'Choose the campus you plan to attend.',
+      options: ['Select a campus', 'Bloomington', 'Indianapolis', 'Columbus', 'Fort Wayne', 'South Bend']},
+    {status: 'info', word: 'Info', glyph: 'info', close: true, label: 'Which term will you start?', message: 'Not sure yet? Your admissions counselor can help.',
+      helper: 'You can change this until May 1.', options: ['Fall 2027', 'Spring 2028', 'Summer 2028']},
+    {status: 'success', word: 'Success', glyph: 'check', close: true, label: 'Which orientation session will you attend?', message: 'Your orientation session was saved.',
+      helper: 'Sessions run from 9 a.m. to 4 p.m.', options: ['Friday, June 11', 'Friday, June 18', 'Friday, June 25', 'Friday, July 9']},
+    {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Which section of ENG-W 131 do you want?', message: 'This section is almost full. Pick a backup too.',
+      helper: 'Sections fill in the order students register.', options: ['Section 4021, Mon and Wed 9 a.m.', 'Section 4022, Tue and Thu 11 a.m.', 'Section 4023, online']},
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'What state do you live in?', message: 'Choose your state to continue.',
+      helper: 'We use this to check in-state tuition.', options: ['Select a state', 'Illinois', 'Indiana', 'Kentucky', 'Michigan', 'Ohio']}
+  ];
+  /* A native <select>, so the list opens and picks with the keyboard and screen readers hear the label, choice and message for free.
+     The status message and helper text are read with the field; Danger marks it required and invalid. */
+  const selectInput = (g, size) => {
+    const id = `si-${size}-${g.status}`;
+    const notes = [g.message && `${id}-msg`, `${id}-help`].filter(Boolean).join(' ');
+    return `<div class="rvt-select-input rvt-select-input--${size}${g.message ? ' rvt-select-input--has-status' : ''}">
+      <label class="rvt-select-input__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-select-input__required" aria-hidden="true">*</span>' : ''}</label>
+      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+        <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(g.glyph)}</span></span>
+        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+      </div>` : ''}
+      <div class="rvt-select-input__content">
+        <p class="rvt-select-input__helper" id="${id}-help">${esc(g.helper)}</p>
+        <span class="rvt-select"><select class="rvt-select__input" id="${id}" aria-describedby="${notes}"${g.required ? ' required aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>${g.options.map(o => `<option>${esc(o)}</option>`).join('')}</select><span class="rvt-select__icon" aria-hidden="true">${icon('chevronDown')}</span></span>
+      </div>
+    </div>`;
+  };
   /* rvt-dialog sample content. The status stickers are the Rivet check, minus and x stickers (rivet-stickers, 80 x 80). */
   const DIALOG_STICKER = {
     fill: 'M40 16c-13.255 0-24 10.745-24 24s10.745 24 24 24 24-10.745 24-24-10.745-24-24-24Z',
@@ -5427,6 +5483,29 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           const notes = (group.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== alert.id).join(' ');
           notes ? group.setAttribute('aria-describedby', notes) : group.removeAttribute('aria-describedby');
           (group.querySelector('.rvt-radio__input:checked') || group.querySelector('.rvt-radio__input:not(:disabled)')).focus();
+        }));
+      }
+    },
+    /* rvt-select-input: Size is the dropdown (Large, Medium, Small). Each size shows every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    'select-input': {
+      maxWidth: 640, // Figma rvt-select-input, every frame (all sizes and statuses) is 640px wide, the form column width
+      variantLabel: 'Select size', // the dropdown picks the Size
+      variants: [
+        {id: 'lg', label: 'Large'},
+        {id: 'md', label: 'Medium'},
+        {id: 'sm', label: 'Small'}
+      ],
+      html: size => `<div class="rvt-select-input-stack">${SELECTS.map(g => selectInput(g, size || 'lg')).join('')}</div>`,
+      wire: stage => {
+        stage.querySelectorAll('.rvt-alert__close').forEach(btn => btn.addEventListener('click', () => {
+          const alert = btn.closest('.rvt-alert');
+          const group = btn.closest('.rvt-select-input');
+          const field = group.querySelector('.rvt-select__input');
+          alert.hidden = true;
+          /* The field moves up into the message's place; focus goes to the field so keyboard users keep their place. */
+          group.classList.remove('rvt-select-input--has-status');
+          field.setAttribute('aria-describedby', field.getAttribute('aria-describedby').split(' ').filter(x => x !== alert.id).join(' '));
+          field.focus();
         }));
       }
     },
