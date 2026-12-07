@@ -3346,6 +3346,35 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* Related content: two cards side by side (one per row under 600px of row width). */
 @container (min-width:600px){.rvt-section-intro__grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.rvt-section-intro__grid--two{grid-template-columns:1fr}}
+
+/* rvt-series-nav example (2026-12-07). Figma rvt-series-nav: Breakpoint=Desktop 1400px, Mobile 375px; items _rvt-series-nav-item.
+   Item: background/default, 1px border/default drawn inside (box-shadow inset) so heights match Figma (Desktop nav 104px).
+   The two items share one 1px rule (the second item drops its touching side). Desktop: side by side, equal widths,
+   spacing/24 top and bottom, spacing/responsive/xs sides (32px), label to title spacing/12. Mobile (below 768): stacked, Previous on top,
+   spacing/responsive/xs all sides (24px), label to title spacing/8.
+   Label: tag/md/strong text/accent, 12px icon/accent arrow, spacing/8 gap (arrow before Previous, after Next).
+   Title: action/xl/strong-fixed text/default, three lines max then an ellipsis.
+   Hover (Desktop and Mobile): fill background/tint only, no underline, matching pagination (2026-12-07); border stays. Focus: 2px border/accent-strong just outside the link. */
+.rvt-series-nav{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0}
+.rvt-series-nav--single{grid-template-columns:1fr}
+.rvt-series-nav__item{position:relative;display:flex;flex-direction:column;gap:var(--rvt-spacing-12);min-width:0;
+  padding:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);background:var(--rvt-background-default);
+  box-shadow:inset 0 0 0 1px var(--rvt-border-default);text-decoration:none;transition:background-color 150ms ease-out}
+.rvt-series-nav__item + .rvt-series-nav__item{box-shadow:inset 0 1px 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default);padding-left:calc(var(--rvt-spacing-responsive-xs) - 1px)} /* the shared line belongs to the first item, so the content keeps its 32px from it */
+.rvt-series-nav__item:hover{background:var(--rvt-background-tint)}
+.rvt-series-nav__item:focus{outline:none}
+.rvt-series-nav__item:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0;z-index:1}
+.rvt-series-nav__label{display:flex;align-items:center;gap:var(--rvt-spacing-8);
+  font:var(--rvt-font-tag-md-strong);letter-spacing:var(--rvt-font-tracking-lg);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent)}
+.rvt-series-nav__label svg{width:12px;height:12px;flex:none;fill:var(--rvt-icon-accent)}
+.rvt-series-nav__title{font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:767px){
+  .rvt-series-nav{grid-template-columns:1fr}
+  .rvt-series-nav__item{gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-responsive-xs)}
+  .rvt-series-nav__item + .rvt-series-nav__item{box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default);padding:calc(var(--rvt-spacing-responsive-xs) - 1px) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)} /* 247px total, as designed */
+}
+@media (prefers-reduced-motion:reduce){.rvt-series-nav__item{transition:none}}
 </style>
 </head>
 <body>
@@ -3559,6 +3588,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* rvt-alert example. 16px glyphs reuse P; the Inline badge uses the 12px Rivet glyphs. */
   const P12 = {
     arrowRight: 'M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z', // rvt-arrow-right-12
+    arrowLeft: 'M0.3232 6L5.34961 11.585L6.65039 10.415L3.46484 6.875H11.375V5.125H3.46484L6.65039 1.58496L5.34961 0.415039L0.3232 6Z', // rvt-arrow-left-12
     info: 'M7.25 2a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M5 4.5h2v7H5z',
     check: 'm11.537 2.979-7.47 7.47L.462 6.245 1.98 4.943l2.2 2.565 5.944-5.944z',
     minus: 'M11 5v2H1V5z',
@@ -5758,6 +5788,23 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         return `<div class="rvt-list-stack">${[false, true].map(alert =>
           `<figure class="rvt-list-example">${listEl(kind, size, alert)}<figcaption class="rvt-list-example__label" aria-hidden="true">${alert ? 'Alert' : 'Default'}</figcaption></figure>`).join('')}</div>`;
       }
+    },
+    /* rvt-series-nav: chapters of an online orientation guide. The dropdown picks which links show (the optional parts):
+       both on a middle page, Next only on the first page, Previous only on the last; a lone link fills the width. */
+    'series-nav': {
+      maxWidth: 1400, // Figma rvt-series-nav, Breakpoint=Desktop frame width
+      variantLabel: 'Select links',
+      variants: [{id: 'both', label: 'Previous and Next'}, {id: 'next', label: 'Next only'}, {id: 'prev', label: 'Previous only'}],
+      html: (v = 'both') => {
+        const item = (kind, title) => `<a class="rvt-series-nav__item" href="#" rel="${kind}">
+          <span class="rvt-series-nav__label">${kind === 'prev' ? icon12('arrowLeft') + 'Previous' : 'Next' + icon12('arrowRight')}</span>
+          <span class="rvt-series-nav__title">${esc(title)}</span></a>`;
+        const links = v === 'next' ? [item('next', 'Part 2: Meeting your academic advisor')]
+          : v === 'prev' ? [item('prev', 'Part 4: Paying your first-semester bill')]
+          : [item('prev', 'Part 2: Meeting your academic advisor'), item('next', 'Part 4: Paying your first-semester bill')];
+        return `<nav class="rvt-series-nav${links.length === 1 ? ' rvt-series-nav--single' : ''}" aria-label="Previous and next chapters">${links.join('')}</nav>`;
+      },
+      wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-pagination: one working row of event listing pages (12 pages). No type dropdown: Breakpoint is responsive and the item types
        (page number, First and Last, Back and Forward, Ellipsis) are the parts of one row. Page 1 is current on every visit.
