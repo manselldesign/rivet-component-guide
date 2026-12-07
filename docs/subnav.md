@@ -48,7 +48,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: a 1px `border/default` line runs under the whole row and stays visible on hover. It starts flush with the content on the left and runs past the page padding to the right edge of the screen (only the right end scales infinitely). Each link hugs its text, so its width comes from the label plus padding. When the links don't fit, the row scrolls sideways (no visible scrollbar) all the way to the screen edge, with the same right-edge scroll shadow as tables.
+Shared rules: a 1px `border/default` line runs under the whole row and stays visible on hover. It starts flush with the content on the left and runs past the page padding to the right edge of the screen (only the right end scales infinitely). Each link hugs its text, so its width comes from the label plus padding. When the links don't fit, the row scrolls sideways (no visible scrollbar) all the way to the screen edge, with the last links fading out at the right edge while there's more to see.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Shared rules: a 1px `border/default` line runs under the whole row and stays vis
 | Selected line | 4px `border/accent` at the bottom of the link, inside its height | Same |
 | Row line | 1px `border/default` under the whole row, under the selected line; runs past the page padding to the right edge of the screen | Same |
 | Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon/accent`; no fill. With reduced motion it changes instantly | None |
-| Scroll shadow | When the row scrolls and there's more to the right, a 16px (`spacing/16`) `shadow/color/md` gradient on the right edge, fading out at the end; hidden when the links fit. Same as tables | Same |
+| Scroll fade | When the row scrolls and there's more to the right, the last 64px (`spacing/64`) of the links fade out to the page (a mask, no shadow color), easing in and out over 200ms; hidden when the links fit | Same |
 | Focus | 2px `border/accent-strong` outline outside the link, no offset; on the selected link it wraps the selected line | Same |
 | Markup | `nav` with an `aria-label`, a `ul` of links, `aria-current="page"` on the current link; icons are decorative (`aria-hidden="true"`) | Same |
 

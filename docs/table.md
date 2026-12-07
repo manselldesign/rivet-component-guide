@@ -64,7 +64,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll shadow at the edge appears and disappears instantly, with no fade.
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll fade at the right edge appears and disappears instantly, with no transition.
 
 Shared rules: every table color follows the theme of the section it sits in (header row, rows and striped rows are all theme tokens), so there is no color choice. Header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right; in a `<table>` add it to the first and last cell's own padding. On Mobile the table is `width: 100%` and scrolls sideways only when its columns overflow, and down inside itself only when it's taller than 80% of the screen; never add scrolling when everything fits. The table cell is the hidden `_rvt-table-cell` component.
 
@@ -88,9 +88,9 @@ Mobile scrolling and the sticky first column:
 | Header fill | `component/table-header/background` fills every header cell edge to edge, including the sticky one, at every scroll position. Use separate cell borders (`border-collapse: separate; border-spacing: 0`) with row lines on the cells, not collapsed borders, so the sticky column has no gaps or flicker |
 | Header row | Stays at the top while the rows scroll (`position: sticky; top: 0` on every header cell). Sticky only works inside the element that scrolls, so the wrapper scrolls in both directions (`overflow: auto`) with `max-height: 80svh` (`80vh` fallback); shorter tables never scroll down inside it |
 | App type | The checkbox column (`left: 0`) and the first column (`left` = checkbox column width: 48px Default, 40px Compact) both stay in place; the first column carries the divider |
-| Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells; scroll shadow (`4`) on top |
+| Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells |
 | Scroll only when needed | `overflow-x: auto` on the table's wrapper, which also needs to be keyboard-focusable and named for screen readers |
-| Scroll shadow | A 16px (`spacing/16`) fade on the wrapper's right edge, from `shadow-color/md` to transparent, pinned there while scrolling (`position: sticky; right: 0`) and above the sticky cells. Shows only while there's more to the right; fades out (0.2s) at the end of the scroll and never shows when the table fits. No fade animation for readers who turn off motion |
+| Scroll fade | While there's more to the right, the last 64px (`spacing/64`) of the wrapper fades out to the page: a `mask-image` gradient on the wrapper, so there is no shadow color and it looks the same in every theme. Eases in and out over 0.2s, goes away at the end of the scroll and never shows when the table fits. No transition for readers who turn off motion |
 
 App type parts (same on every size and device unless noted). Default text follows the main table above:
 
@@ -111,5 +111,5 @@ App type parts (same on every size and device unless noted). Default text follow
   - When it does scroll, the first column stays in place so readers can always see which row they're on. That's another reason to put the item's name in the first column
   - The header row stays at the top while readers scroll down a long table, so they can always see which column they're in. On the App type the checkbox stays in place with the first column
   - The header color always fills every header cell, including the first one, while the table scrolls
-  - A subtle shadow on the right edge shows there's more to see. It fades away once readers reach the last column, and never shows when the table fits
+  - The right edge softly fades out to show there's more to see. The fade goes away once readers reach the last column, and never shows when the table fits
 

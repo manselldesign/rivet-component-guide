@@ -751,8 +751,7 @@ body.is-frame .site-header__badge{display:none}
    and the label (and icon) turn accent; it shrinks back the same way. Reduced motion: the line and color change instantly.
    Focus: 2px border/accent-strong outline outside the link, no offset (it wraps the selected line too). The scroller gets spacing/2 padding (taken back
    with a negative margin) so focus rings are never clipped.
-   Scroll shadow: the same as tables. While there's more to the right, a spacing/16 --rvt-shadow-color-md gradient sits on the right edge (sticky ::after,
-   no width of its own) and fades out at the end of the scroll; it never shows when the links fit.
+   Scroll fade: while there's more to the right, the last spacing/64 of the row fades out (the shared table rule); it never shows when the links fit.
    Width: action styles are font/width/semi-expanded (110%), set AFTER each font shorthand. */
 #app:has(.rvt-subnav){overflow-x:clip}
 .rvt-subnav{position:relative;display:flow-root}
@@ -779,13 +778,11 @@ body.is-frame .site-header__badge{display:none}
   .rvt-subnav__link:not([aria-current="page"]):hover::after{transform:none}
 }
 .rvt-subnav__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0;z-index:3}
-.rvt-subnav__scroll::after{content:"";position:sticky;right:0;z-index:3;flex:none;width:var(--rvt-spacing-16);margin-left:calc(var(--rvt-spacing-16) * -1);
-  background:linear-gradient(to left,var(--rvt-shadow-color-md),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease}
-.rvt-subnav__scroll.has-more::after{opacity:1}
+/* Scroll fade: shared with tables, see "Scroll fade" in the rvt-table block. */
 @media (max-width:767px){
   .rvt-subnav__link{height:var(--rvt-spacing-32);padding:0 var(--rvt-spacing-16)}
 }
-@media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon,.rvt-subnav__scroll::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon{transition:none}}
 
 /* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
    Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
@@ -3006,16 +3003,19 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-table tbody th,.rvt-table tbody td{padding:var(--rvt-spacing-24) var(--rvt-spacing-20);border-top:1px solid var(--rvt-border-default);background:var(--rvt-background-default)}
 .rvt-table tbody th{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong)}
 .rvt-table tbody td{font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
-/* Scroll shadow (2026-11-30): when a table scrolls sideways and there's more to the right, a subtle shadow sits on the right edge
-   so readers know to swipe. It fades out at the end of the scroll and never shows when the table fits.
-   The wrapper is a flex row so the shadow (its ::after) can stay pinned to the right edge with position: sticky; it takes no width.
-   Shadow color is the theme's --rvt-shadow-color-md token, so it adapts to Light, Dark and Crimson. */
+/* Scroll fade (2026-12-07, replaces the 16px scroll shadow): when a table or a subnav row scrolls sideways and there's more to the right,
+   the last spacing/64 of it fades out into the page so readers know to swipe. It's a mask (no shadow color), so it looks the same in Light, Dark
+   and Crimson; it eases in and out over 200ms, disappears at the end of the scroll and never shows when everything fits.
+   The has-more class comes from the scroll check at the end of the page. Reduced motion: it appears and disappears instantly. */
 .table-wrap,.rvt-table-wrap{display:flex}
 .table-wrap>table,.rvt-table-wrap>table{flex:1 0 auto}
-.table-wrap::after,.rvt-table-wrap::after{content:"";position:sticky;right:0;z-index:3;flex:none;width:var(--rvt-spacing-16);margin-left:calc(var(--rvt-spacing-16) * -1);
-  background:linear-gradient(to left,var(--rvt-shadow-color-md),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease}
-.table-wrap.has-more::after,.rvt-table-wrap.has-more::after{opacity:1}
-@media (prefers-reduced-motion:reduce){.table-wrap::after,.rvt-table-wrap::after{transition:none}}
+@property --rvt-scroll-fade{syntax:'<length>';inherits:false;initial-value:0px}
+.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll{--rvt-scroll-fade:0px;
+  -webkit-mask-image:linear-gradient(to left,transparent,rgb(0 0 0 / 35%) calc(var(--rvt-scroll-fade) * .35),#000 var(--rvt-scroll-fade));
+  mask-image:linear-gradient(to left,transparent,rgb(0 0 0 / 35%) calc(var(--rvt-scroll-fade) * .35),#000 var(--rvt-scroll-fade));
+  transition:--rvt-scroll-fade .2s ease-out}
+.table-wrap.has-more,.rvt-table-wrap.has-more,.rvt-subnav__scroll.has-more{--rvt-scroll-fade:var(--rvt-spacing-64)}
+@media (prefers-reduced-motion:reduce){.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll{transition:none}}
 /* rvt-table types and options (2026-12-01, Figma Table page, Desktop frames 1232px wide).
    Rows: spacing/8 padding left and right, so the first and last cells carry it on top of their own padding (one row-wide inset, like the auto layout).
    Striped: every other body row is background/tint. Compact (both devices): header and body cells spacing/8 top and bottom, spacing/12 sides;
@@ -3091,7 +3091,6 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-table-wrap{max-height:80vh;max-height:80svh;overflow:auto}
   .rvt-table thead th{position:sticky;top:0;z-index:2}
   .rvt-table thead th:first-child{z-index:3}
-  .rvt-table-wrap::after{z-index:4}
   .rvt-table.rvt-table--app{--select-w:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8) + 20px)}
   .rvt-table.rvt-table--app .rvt-table__select{position:sticky;left:0;z-index:1;min-width:0;width:20px;box-sizing:content-box}
   .rvt-table.rvt-table--app thead .rvt-table__select{z-index:3}
@@ -7062,8 +7061,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* CMS card (2026-12-06): every layout and component page gets a hero card that jumps to its CMS suggestions section.
        It stays hidden until the page's notes have that section. */
     const cmsText = isLayoutPage
-      ? 'A suggested starting setup for this page type in the CMS. These are just suggestions.'
-      : 'Ideas for how this component could be set up in the CMS. These are just suggestions.';
+      ? 'A suggested starting setup for this page type in the CMS.'
+      : 'Ideas for how this component could be set up in the CMS.';
     /* Compact card (2026-12-06): the whole card is the button that jumps to the CMS suggestions. */
     const aside = `<button class="hero-compact hero-compact--side" type="button" id="jump-cms" hidden>
         <span class="hero-compact-head"><span class="hero-compact-title">CMS suggestions</span><span class="hero-compact-arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 11.6768L0.415039 6.65039L1.58496 5.34961L5.125 8.53516V0.625H6.875V8.53516L10.415 5.34961L11.585 6.65039L6 11.6768Z"/></svg></span></span>
@@ -7520,9 +7519,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .catch(() => { app.innerHTML = '<div class="wrap load">The component list could not be loaded. Try reloading the page.</div>'; });
 })();
 
-/* Table (and Subnav) scroll shadow: marks a table wrapper or subnav row "has-more" while there's more to scroll to the right. */
+/* Table and Subnav scroll fade: marks a table wrapper or subnav row "has-more" while there's more to scroll to the right. */
 (function(){
-  const SEL='.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll'; // rvt-subnav shares the table scroll shadow (2026-12-07)
+  const SEL='.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll'; // tables and rvt-subnav share the scroll fade (2026-12-07)
   const check=w=>w.classList.toggle('has-more',w.scrollWidth-w.clientWidth-w.scrollLeft>1);
   const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target.closest(SEL);if(w)check(w);}));
   const seen=new WeakSet();
