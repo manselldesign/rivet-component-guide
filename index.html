@@ -1582,7 +1582,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    Photos in a row, spacing/8 apart, spacing/responsive/md below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
    Card (_rvt-hero-statement-card): 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges. */
 /* Mobile, every hero with a photo (Feature, Split, Statement): the photo fills the full screen width, no white space left or right (2026-12-02). */
-@container (max-width:767px){.rvt-hero-feature .rvt-hero-feature__photo,.rvt-hero-split .rvt-hero-split__photo,.rvt-hero-statement .rvt-hero-statement__photos{margin-inline:calc(var(--hero-bleed-l) * -1) calc(var(--hero-bleed-r) * -1)}}
+@container (max-width:767px){.rvt-hero-feature .rvt-hero-feature__photo,.rvt-hero-statement .rvt-hero-statement__photos{margin-inline:calc(var(--hero-bleed-l) * -1) calc(var(--hero-bleed-r) * -1)}}
 .rvt-hero-statement-wrap{container-type:inline-size}
 .rvt-hero-statement{box-sizing:border-box;padding:0 0 var(--rvt-spacing-responsive-md);background:var(--rvt-background-default)}
 .rvt-hero-statement__text{display:flex;flex-direction:column;align-items:center;padding:var(--rvt-spacing-responsive-5xl) 0 var(--rvt-spacing-responsive-lg);text-align:center;overflow-wrap:break-word}
@@ -3197,6 +3197,15 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-hero-statement__text,.rvt-hero-split__text{padding-top:0}
 .rvt-hero-split__media{padding-top:0;padding-bottom:0}
 .rvt-hero-split__list{padding-bottom:0}
+/* Hero – Split stacked (2026-12-07): spacing/responsive/md (32px) between the buttons and the photo, the same as above the buttons.
+   The photo keeps 4:5 but is never wider than 480px and sits on the left. When the hero is 480px or narrower (phones) it fills the screen edge to edge as before. */
+@container (max-width:767px){
+  .rvt-hero-split__media{padding-top:var(--rvt-spacing-responsive-md);justify-content:flex-start}
+  .rvt-hero-split__photo{flex:0 1 480px;max-width:480px}
+}
+@container (max-width:480px){
+  .rvt-hero-split .rvt-hero-split__photo{flex:1 1 auto;max-width:none;margin-inline:calc(var(--hero-bleed-l) * -1) calc(var(--hero-bleed-r) * -1)}
+}
 .lp>.wrap:first-child{padding-top:var(--rvt-spacing-responsive-4xl)}
 .lp-sec{padding-top:var(--rvt-layout-section-gap)}
 .lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading)}
@@ -5913,7 +5922,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
         body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
       <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
-          body: ['AI can retrieve and generate, but it can’t make a call under pressure with imperfect information and everything on the line. Our professors can. At IU Bloomington, you learn from scientists, policymakers and artists who have lived inside their fields, in seminar rooms, research labs and a town built around curiosity, where people push back on your thinking until your ideas hold. The world doesn’t need more information. It needs people who know what to do with it.'],
+          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
       <div class="lp-band lp-band--theme" data-band><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
