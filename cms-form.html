@@ -26,6 +26,7 @@ main{max-width:1080px;padding:32px}
 body.show-dev .dev{display:inline-block}
 input[type=text],select,textarea{font:inherit;width:100%;max-width:348px;height:52px;padding:0 12px;border:1px solid #8a8f94;border-radius:3px;background:#fff;color:#212529}
 textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
+select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23555'/%3E%3C/svg%3E") no-repeat right 16px center/10px 6px} /* Cascade-style caret with room on the right (2026-12-07) */
 .counted{max-width:100%;border:1px solid #8a8f94;border-radius:3px}
 .counted input,.counted textarea{border:0;max-width:100%}
 .counter{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;border-top:1px dashed #dee2e6;font:13px ui-monospace,Menlo,monospace;color:#2e7d32}
@@ -37,7 +38,7 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
 .reveal{margin:16px 0 0;padding:4px 0 0 24px;border-left:1px dashed #ced4da}
 .reveal[hidden]{display:none}
 .chooser{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 16px;font:inherit;color:#2b4e72;background:#fff;border:1px solid #4a6c8f;border-radius:3px;cursor:pointer}
-.chooser svg{width:22px;height:22px;fill:#2b4e72}
+.chooser svg{width:20px;height:20px;color:#2b4e72}
 .chosen{display:flex;align-items:center;gap:12px;font-size:15px}
 .chosen code{background:#f1f3f5;padding:4px 8px;border-radius:3px}
 .linkbtn{font:inherit;font-size:14px;background:none;border:0;color:#2b4e72;text-decoration:underline;cursor:pointer;padding:0}
@@ -46,7 +47,7 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
 .rte-tools{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid #dee2e6}
 .rte-tools button{width:36px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:3px;cursor:pointer;color:#222}
 .rte-tools button:hover{background:#f1f3f5}
-.rte-tools svg{width:18px;height:18px;fill:currentColor}
+.rte-tools svg{width:18px;height:18px}
 .rte-tools .sep{width:12px}
 .rte-body{min-height:110px;padding:12px 14px;outline:none}
 .rte-body p{margin:0 0 8px}
@@ -55,14 +56,14 @@ textarea{max-width:100%;height:120px;padding:10px 12px;resize:vertical}
 .box-head{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px;background:#f5f6f8;border-bottom:1px solid #dee2e6}
 .box.is-closed .box-head{border-bottom:0}
 .toggle{display:flex;align-items:center;gap:12px;flex:1;min-width:0;font:inherit;font-size:18px;font-weight:600;color:#212529;background:none;border:0;cursor:pointer;text-align:left;padding:4px 0}
-.toggle svg{width:14px;height:14px;flex:none;transition:transform .15s}
+.toggle svg{width:18px;height:18px;flex:none;transition:transform .15s}
 .box.is-closed .toggle svg{transform:rotate(180deg)}
 .chip{font-size:14px;font-weight:500;background:#cfe2f6;color:#1d3f63;padding:1px 8px;border-radius:3px}
 .ctrls{display:flex;align-items:center;gap:6px}
 .ctrls button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:3px;cursor:pointer;color:#222}
 .ctrls button:hover:not(:disabled){background:#e9ecef}
 .ctrls button:disabled{opacity:.3;cursor:not-allowed}
-.ctrls svg{width:18px;height:18px;fill:currentColor}
+.ctrls svg{width:18px;height:18px}
 .ctrls .add{color:#2e7d32}.ctrls .dup{color:#2e7d32}.ctrls .del{color:#c0392b}
 .box-body{padding:20px 24px 4px 32px;border-left:1px dashed #ced4da;margin:0 0 0 12px}
 .box.is-closed .box-body{display:none}
@@ -97,28 +98,29 @@ main>.box{margin-bottom:24px}
 <main id="form"><p class="load">Loading…</p></main>
 <script>
 (() => {
+  /* Icons: Lucide (lucide.dev, ISC license), line style to match Cascade (2026-12-07) */
   const ICON = {
-    chevron: 'M8 4 1 11l1.4 1.4L8 6.8l5.6 5.6L15 11z',
-    add: 'M9 2H7v5H2v2h5v5h2V9h5V7H9z',
-    dup: 'M5 1h9v11h-2V3H5zM2 4h8v11H2zm2 2v7h4V6z',
-    del: 'M12.6 2 8 6.6 3.4 2 2 3.4 6.6 8 2 12.6 3.4 14 8 9.4l4.6 4.6 1.4-1.4L9.4 8 14 3.4z',
-    up: 'M8 1 2 7l1.4 1.4L7 4.8V15h2V4.8l3.6 3.6L14 7z',
-    down: 'M8 15l6-6-1.4-1.4L9 11.2V1H7v10.2L3.4 7.6 2 9z',
-    top: 'M2 1h12v2H2zm6 3-5 5 1.4 1.4L7 7.8V15h2V7.8l2.6 2.6L13 9z',
-    bottom: 'M2 13h12v2H2zm6-1 5-5-1.4-1.4L9 8.2V1H7v7.2L4.4 5.6 3 7z',
-    link: 'M7.2 10.4 5.8 11.8a2 2 0 0 1-2.8-2.8l2.6-2.6a2 2 0 0 1 2.8 0l1-1a3.4 3.4 0 0 0-4.8 0L2 8a3.4 3.4 0 0 0 4.8 4.8l1.4-1.4zM8.8 5.6l1.4-1.4a2 2 0 0 1 2.8 2.8l-2.6 2.6a2 2 0 0 1-2.8 0l-1 1a3.4 3.4 0 0 0 4.8 0L14 8a3.4 3.4 0 0 0-4.8-4.8L7.8 4.6z',
-    file: 'M3 1h7l4 4v10H3zm6 1.5V6h3.5zM5 9v4h7l-2.5-3-1.8 2.2L6.5 11z',
-    bold: 'M4 2h5a3 3 0 0 1 2.2 5A3.2 3.2 0 0 1 9.5 14H4zm2 2v3h3a1.5 1.5 0 0 0 0-3zm0 5v3h3.5a1.5 1.5 0 0 0 0-3z',
-    italic: 'M6 2h7v2h-2.4l-2.2 8H11v2H4v-2h2.4l2.2-8H6z',
-    ul: 'M2 3h2v2H2zm4 0h8v2H6zM2 7h2v2H2zm4 0h8v2H6zm-4 4h2v2H2zm4 0h8v2H6z',
-    ol: 'M2 2h1.5v4H2.5V3H2zm4 1h8v2H6zm0 4h8v2H6zm0 4h8v2H6zM2 8h2.5v1L3 10.5h1.5v1H2v-1L3.5 9H2zm0 4h2.5v3H2v-1h1.5v-.2H2.5v-.6h1V13H2z',
-    unlink: 'M3 2 2 3l11 11 1-1zM5.6 6.4 3 9a2 2 0 0 0 2.8 2.8l1.4-1.4 1 1L6.8 12.8A3.4 3.4 0 0 1 2 8l2.6-2.6zm4.8 3.2 1-1L14 8 13 7 11.6 8.4zM8.8 5.6 8 4.8l1.2-1.2A3.4 3.4 0 0 1 14 8l-1 1-1-1 1-1a2 2 0 0 0-2.8-2.8z',
-    code: 'M5 4 1 8l4 4 1.4-1.4L3.8 8l2.6-2.6zm6 0-1.4 1.4L12.2 8l-2.6 2.6L11 12l4-4z',
-    h: 'M2 2h2v5h6V2h2v12h-2V9H4v5H2z',
-    block: 'M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z',
-    sticker: 'M8 1a7 7 0 1 0 7 7h-5a2 2 0 0 1-2-2zm2 0v5h5z'
+      "chevron": "<path d=\"m18 15-6-6-6 6\" />",
+      "add": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />",
+      "dup": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />",
+      "del": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />",
+      "up": "<path d=\"m5 12 7-7 7 7\" /> <path d=\"M12 19V5\" />",
+      "down": "<path d=\"M12 5v14\" /> <path d=\"m19 12-7 7-7-7\" />",
+      "top": "<path d=\"M5 3h14\" /> <path d=\"m18 13-6-6-6 6\" /> <path d=\"M12 7v14\" />",
+      "bottom": "<path d=\"M12 17V3\" /> <path d=\"m6 11 6 6 6-6\" /> <path d=\"M19 21H5\" />",
+      "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />",
+      "file": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <circle cx=\"10\" cy=\"12\" r=\"2\" /> <path d=\"m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22\" />",
+      "bold": "<path d=\"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8\" />",
+      "italic": "<line x1=\"19\" x2=\"10\" y1=\"4\" y2=\"4\" /> <line x1=\"14\" x2=\"5\" y1=\"20\" y2=\"20\" /> <line x1=\"15\" x2=\"9\" y1=\"4\" y2=\"20\" />",
+      "ul": "<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />",
+      "ol": "<path d=\"M11 5h10\" /> <path d=\"M11 12h10\" /> <path d=\"M11 19h10\" /> <path d=\"M4 4h1v5\" /> <path d=\"M4 9h2\" /> <path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\" />",
+      "unlink": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"M17 20v2\" /> <path d=\"M2 7h2\" /> <path d=\"M20 17h2\" /> <path d=\"M7 2v2\" />",
+      "code": "<path d=\"m16 18 6-6-6-6\" /> <path d=\"m8 6-6 6 6 6\" />",
+      "h": "<path d=\"M18 20V4\" /> <path d=\"M6 12h12\" /> <path d=\"M6 20V4\" />",
+      "block": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />",
+      "sticker": "<path d=\"M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z\" /> <path d=\"M15 3v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M10 16s.8 1 2 1c1.3 0 2-1 2-1\" />"
   };
-  const svg = n => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+  const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
   const el = (tag, attrs = {}, html) => { const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v === true ? '' : v); }
     if (html != null) e.innerHTML = html; return e; };

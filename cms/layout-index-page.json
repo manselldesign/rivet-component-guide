@@ -294,7 +294,7 @@
         "id": "showCard",
         "type": "checkbox",
         "label": "Show callout card?",
-        "help": "Optional. For something timely, like a deadline or an event.",
+        "help": "Optional. To call out something important or timely, like a deadline or an event.",
         "reveals": [
          {
           "id": "cardEyebrow",
