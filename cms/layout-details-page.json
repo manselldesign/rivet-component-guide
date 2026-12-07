@@ -237,7 +237,7 @@
         "Text block",
         "Image hub",
         "Stat group",
-        "Callout",
+        "Note",
         "Quote",
         "Table",
         "Accordion",
@@ -494,47 +494,21 @@
           "help": "Optional. Say how current the figures are, like 'Statistics are current as of 2026'."
          }
         ],
-        "Callout": [
-         {
-          "id": "theme",
-          "type": "dropdown",
-          "label": "Theme",
-          "options": [
-           {
-            "value": "Light",
-            "label": "Light (suggested): white background. Use for most sections"
-           },
-           {
-            "value": "Dark",
-            "label": "Dark: dark background. Use sparingly to break up a long page"
-           },
-           {
-            "value": "Crimson",
-            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
-           }
-          ],
-          "required": true,
-          "help": "Background color of this section.",
-          "default": "Light"
-         },
-         {
-          "id": "eyebrow",
-          "type": "text",
-          "label": "Eyebrow",
-          "help": "Optional. Limit to 1–2 words, like \"Deadline\"."
-         },
+        "Note": [
          {
           "id": "title",
           "type": "text",
           "label": "Title",
           "required": true,
-          "maxChars": 40
+          "help": "Say the key point, like 'Fall career fair is September 17'.",
+          "maxChars": 60
          },
          {
-          "id": "description",
+          "id": "message",
           "type": "wysiwyg",
-          "label": "Description",
-          "help": "Optional. One or two short sentences.",
+          "label": "Message",
+          "required": true,
+          "help": "One or two short sentences.",
           "tools": [
            "bold",
            "italic",
@@ -546,42 +520,27 @@
           ]
          },
          {
-          "id": "sticker",
-          "type": "sticker",
-          "label": "Sticker",
-          "required": true,
-          "help": "Pick one that matches the message."
-         },
-         {
-          "id": "showLinks",
+          "id": "showList",
           "type": "checkbox",
-          "label": "Show buttons?",
-          "help": "Optional. Adds buttons that link to a next step.",
+          "label": "Show list?",
+          "help": "Optional. A few short bullet points.",
           "reveals": [
            {
-            "id": "links",
+            "id": "listItems",
             "type": "multiple",
-            "label": "Links, 1 to 2",
-            "itemLabel": "Link",
+            "label": "List items, 1 to 5",
+            "itemLabel": "Item",
             "fields": [
              {
-              "id": "label",
+              "id": "item",
               "type": "text",
-              "label": "Label",
+              "label": "Item",
               "required": true,
-              "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action.",
               "summary": true
-             },
-             {
-              "id": "link",
-              "type": "link",
-              "label": "Link",
-              "required": true,
-              "help": "Page, File, or External Link."
              }
             ],
             "min": 1,
-            "max": 2
+            "max": 5
            }
           ]
          }
@@ -1734,9 +1693,8 @@
       },
       {
        "component": {
-        "value": "Callout",
-        "theme": "Light",
-        "title": "Applications open March 1"
+        "value": "Note",
+        "title": "Fall career fair is September 17"
        }
       },
       {

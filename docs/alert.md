@@ -15,6 +15,7 @@ An alert is a colored box that tells readers something important about the page 
 - Use it to confirm something worked, like "Your registration was submitted"
 - Use it to warn people before they make a mistake or miss a step
 - Use it to explain an error and how to fix it
+- Use the Default alert as a note on Details pages, for something readers shouldn't miss, like a deadline
 
 ## When not to use it
 

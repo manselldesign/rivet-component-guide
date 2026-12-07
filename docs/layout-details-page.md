@@ -36,7 +36,7 @@ One column, top to bottom. The hero always starts the page and the footer block 
 | Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text block | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Callout, Default only | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Note (Default alert) | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Quote | Full width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | News cards, two across | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Heading and table | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -68,7 +68,7 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | [Image hub](#image-hub/cms) | Single, photo only | Light | Intro | <span class="rvt-badge">Yes</span> only with an intro |
 | [Text block](#text-block/cms) | Text width | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Callout](#callout/cms) | Default: Strong, Left, Sticker | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Note](#alert/cms) | Default alert: title and message | Light | List | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | News, two across, no intro | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Table](#table/cms) | Default, under a heading | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
@@ -113,7 +113,7 @@ Same on every layout. Always last, in this order. Only the footer is required.
 
 - Keep text, cards, tables and lists at text width
 - Let images and stats use the full content width
-- Use only the Default callout
+- Use a note (the Default alert) for something important readers shouldn't miss, like a deadline. Details pages don't use callouts
 - Let the quote run edge to edge
 - Use up to 12 cards per grid. Need more? Use the Card Grid Page
 - Don't add space above headings. The layout handles it
@@ -151,7 +151,7 @@ Check these before the page goes live.
 | Gap, same theme | `layout/section-gap` (80px) | 48px |
 | Gap above a section heading | `layout/section-gap-heading` (96px). In a text block the section heading carries this space itself, so the section adds nothing more | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's color. 0 next to an edged component: the color ends on its line | 72px; 0 edged |
-| Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including the callout (keeps its darker box on Crimson), list hubs and card rows | Same |
+| Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including notes, list hubs and card rows | Same |
 | Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none | 72px |
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Themes | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
