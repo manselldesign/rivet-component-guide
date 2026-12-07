@@ -220,6 +220,8 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 @media (max-width:767px){.home{padding-top:32px}}
 .home-sections{padding-top:var(--rvt-layout-section-gap)}
 .home-cards>li>.rvt-card-feature{flex:1 1 auto;min-width:0}
+/* Stickers always keep their white fill (color/base/ultra-light) behind the art, like the library; the art takes color/brand/main. */
+.home-cards .rvt-card-feature__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .prose h2:focus{outline:none}
 .prose h2{scroll-margin-top:24px}
 .prose .cms-example{margin:var(--rvt-spacing-24) 0 var(--rvt-spacing-32)} .prose .cms-example a{text-decoration:none} /* Open example button under the CMS suggestions intro (2026-12-07) */
@@ -737,6 +739,53 @@ body.is-frame .site-header__badge{display:none}
 }
 /* rvt-tabs, Type=Segmented example: the same Segmented group as the theme switcher, with its panel spacing/16 below. */
 @media (prefers-reduced-motion:reduce){.rvt-tabs__item{transition:none}}
+
+/* ---------- rvt-subnav (Subnav page, Developer spec checklist) ----------
+   Row: links side by side, each hugging its label. One 1px border/default line runs under the row: it starts flush with the content on the left and
+   runs past the page padding to the right edge of the screen (only the right end scales infinitely), drawn 100vw to the right and clipped at the page edge.
+   The links scroll sideways when they don't fit, all the way to the screen edge (the scroller pulls out past the page's right padding).
+   Link: spacing/48 tall, spacing/24 sides (Mobile: spacing/32 tall, spacing/16 sides), action/sm/regular text/strong, centered.
+   Optional icon: a 16px Rivet icon before the label, spacing/8 gap, icon/strong (icon/accent when selected or hovered). Icons on every link or none.
+   Selected (aria-current="page"): 4px border/accent line at the bottom, inside the link's height; action/sm/strong text/accent.
+   Hover (Desktop only, not on the selected link): no fill. The same 4px border/accent line grows up out of the row line (200ms ease-out, from the bottom edge)
+   and the label (and icon) turn accent; it shrinks back the same way. Reduced motion: the line and color change instantly.
+   Focus: 2px border/accent-strong outline outside the link, no offset (it wraps the selected line too). The scroller gets spacing/2 padding (taken back
+   with a negative margin) so focus rings are never clipped.
+   Scroll shadow: the same as tables. While there's more to the right, a spacing/16 --rvt-shadow-color-md gradient sits on the right edge (sticky ::after,
+   no width of its own) and fades out at the end of the scroll; it never shows when the links fit.
+   Width: action styles are font/width/semi-expanded (110%), set AFTER each font shorthand. */
+#app:has(.rvt-subnav){overflow-x:clip}
+.rvt-subnav{position:relative;display:flow-root}
+.rvt-subnav::before{content:"";position:absolute;left:0;right:-100vw;bottom:0;height:1px;background:var(--rvt-border-default);pointer-events:none}
+.rvt-subnav__scroll{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;padding:var(--rvt-spacing-2);
+  margin:calc(-1 * var(--rvt-spacing-2)) calc(-1 * var(--gutter-r, 0px)) calc(-1 * var(--rvt-spacing-2)) calc(-1 * var(--rvt-spacing-2));
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rvt-subnav__scroll::-webkit-scrollbar{display:none}
+.rvt-subnav__list{display:flex;flex:1 0 auto;width:max-content;margin:0;padding:0;list-style:none}
+.rvt-subnav__item{margin:0;padding:0;flex:none}
+.rvt-subnav__link{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:var(--rvt-spacing-48);padding:0 var(--rvt-spacing-24);
+  color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;text-align:center;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:color .2s ease-out}
+.rvt-subnav__icon{flex:none;width:16px;height:16px;fill:var(--rvt-icon-strong);transition:fill .2s ease-out}
+.rvt-subnav__link[aria-current="page"]{color:var(--rvt-text-accent);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-subnav__link[aria-current="page"] .rvt-subnav__icon{fill:var(--rvt-icon-accent)}
+.rvt-subnav__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--rvt-spacing-4);background:var(--rvt-border-accent);z-index:2;pointer-events:none;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .2s ease-out}
+.rvt-subnav__link[aria-current="page"]::after{transform:none;transition:none}
+@media (hover:hover) and (min-width:768px){
+  .rvt-subnav__link:not([aria-current="page"]):hover{color:var(--rvt-text-accent)}
+  .rvt-subnav__link:not([aria-current="page"]):hover .rvt-subnav__icon{fill:var(--rvt-icon-accent)}
+  .rvt-subnav__link:not([aria-current="page"]):hover::after{transform:none}
+}
+.rvt-subnav__link:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0;z-index:3}
+.rvt-subnav__scroll::after{content:"";position:sticky;right:0;z-index:3;flex:none;width:var(--rvt-spacing-16);margin-left:calc(var(--rvt-spacing-16) * -1);
+  background:linear-gradient(to left,var(--rvt-shadow-color-md),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease}
+.rvt-subnav__scroll.has-more::after{opacity:1}
+@media (max-width:767px){
+  .rvt-subnav__link{height:var(--rvt-spacing-32);padding:0 var(--rvt-spacing-16)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon,.rvt-subnav__scroll::after{transition:none}}
 
 /* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
    Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
@@ -5161,6 +5210,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     `<span class="rvt-loading-indicator${size === 'md' ? '' : ' rvt-loading-indicator--' + size}${reduced ? ' rvt-loading-indicator--reduced' : ''}" role="status">` +
     Array.from({length: 8}, (_, i) => `<span class="rvt-loading-indicator__arm" style="--i:${i}" aria-hidden="true"><span class="rvt-loading-indicator__dot"></span></span>`).join('') +
     `<span class="sr-only">${label}</span></span>`;
+  /* rvt-subnav example content: the pages inside one IU school's section, most visited first. Icons are the Rivet 3 16px outline glyphs
+     (rivet-icons: info-circle, bookmark, calendar, user-group, star, heart, newspaper, envelope), the same ones the Figma Has icons=True variant uses. */
+  const SUBNAV_ITEMS = [
+    {label: 'About', icon: ['M9 7v5H7V7h2ZM8 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z', 'M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z']},
+    {label: 'Programs', icon: ['m13 15.563-5-2.308-5 2.308V1h10v14.563ZM11 3H5v9.437l3-1.384 3 1.384V3Z']},
+    {label: 'Admissions', icon: ['M7 9.5v2H5v-2h2Zm4 2v-2H9v2h2Z', 'M5 0a1 1 0 0 1 1 1v1h4V1a1 1 0 1 1 2 0v1h3v13H1V2h3V1a1 1 0 0 1 1-1ZM3 4v2h10V4H3Zm10 4H3v5h10V8Z']},
+    {label: 'Faculty', icon: ['M11 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-1 3a1 1 0 1 1 2 0 1 1 0 0 1-2 0ZM5 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM4 6a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm-4 7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3H0v-3Zm3-1a1 1 0 0 0-1 1v1h6v-1a1 1 0 0 0-1-1H3Zm6-5v2h4a1 1 0 0 1 1 1v1h-3v2h5v-3a3 3 0 0 0-3-3H9Z']},
+    {label: 'Research', icon: ['m8 .684 2.231 4.66 5.629.266-4.18 4.04 1.336 5.254L8 12.324l-5.016 2.58L4.32 9.65.14 5.61l5.629-.265L8 .684Zm0 4.632-.943 1.97-2.197.104 1.684 1.629-.528 2.077L8 10.076l1.984 1.02-.528-2.077 1.684-1.63-2.197-.103L8 5.316Z']},
+    {label: 'Student life', icon: ['M8 5.5 6.32 3.82a2.375 2.375 0 0 0-3.358 3.36L8 12.216l5.038-5.038A2.375 2.375 0 1 0 9.68 3.821L8 5.5Zm0 9.546L1.548 8.594a4.375 4.375 0 0 1 6.187-6.188L8 2.672l.265-.266a4.375 4.375 0 1 1 6.187 6.188L8 15.046Z']},
+    {label: 'News', icon: ['M8 5h4v2H8V5Zm4 3H8v2h4V8Z', 'M16 1H4v2H0v9a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V1ZM5.83 13c.11-.313.17-.65.17-1V3h8v9a1 1 0 0 1-1 1H5.83ZM2 12V5h2v7a1 1 0 1 1-2 0Z']},
+    {label: 'Contact', icon: ['M0 2v12h16V2H0Zm2 2.023V4h12v.023L8 7.356 2 4.023ZM2 6.31l6 3.333 6-3.333V12H2V6.31Z']}
+  ];
   const demos = {
     /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
        Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/responsive/3xl layout gutter), so the section's own
@@ -5836,6 +5897,29 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
             </div>`).join('')}
           </div>`,
       wire: wireTabs
+    },
+    /* rvt-subnav: one type, so no dropdown. The Icons radio shows the optional 16px leading icon on every link (Off first, the default).
+       Desktop shows 48px links, Mobile (below 768px) 32px links that scroll sideways to the screen edge.
+       Clicking a link moves the selected line to it (a real site would load that page and mark it with aria-current="page"). */
+    subnav: {
+      maxWidth: 1400, // Figma rvt-subnav, Breakpoint=Desktop frame width
+      option: {id: 'icons', label: 'Icons', choices: [
+        {id: 'off', label: 'Off'},
+        {id: 'on', label: 'On'}
+      ]},
+      html: (_, icons) => `<nav class="rvt-subnav" aria-label="School of Education">
+          <div class="rvt-subnav__scroll"><ul class="rvt-subnav__list">${SUBNAV_ITEMS.map((t, i) =>
+            `<li class="rvt-subnav__item"><a class="rvt-subnav__link" href="#"${i === 0 ? ' aria-current="page"' : ''}>${icons === 'on'
+              ? `<svg class="rvt-subnav__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${t.icon.map(d => `<path d="${d}"/>`).join('')}</svg>` : ''}<span>${esc(t.label)}</span></a></li>`).join('')}</ul></div>
+        </nav>`,
+      wire: stage => {
+        const links = [...stage.querySelectorAll('.rvt-subnav__link')];
+        links.forEach(a => a.addEventListener('click', e => {
+          e.preventDefault();
+          links.forEach(l => l.removeAttribute('aria-current'));
+          a.setAttribute('aria-current', 'page');
+        }));
+      }
     },
     /* rvt-table: Type is the dropdown (Default, App, in Figma order) and the Size radio picks Default or Compact.
        The stage stacks the second axis, Striped: the Not striped table, then the Striped one, each with a small label under it.
@@ -6770,11 +6854,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
 
   /* ---------- Home (site root): Hero – Statement text and one rvt-card-feature (Sticker) per section, in the header order.
-     Single column, no side menu. Stickers are the Rivet 3 Stickers library art (blocks, diamond-shapes, wireframe), bare, on the 80px grid like every rvt-card-feature sticker. */
+     Single column, no side menu. Stickers are the Rivet 3 Stickers library art (blocks, diamond-shapes, wireframe) with their white fill, on the 80px grid like every rvt-card-feature sticker. */
   const HOME_STICKERS = { /* bare art from the Rivet 3 Stickers library (Technology): blocks, diamond-shapes, wireframe */
-    foundations: '<path fill-rule="evenodd" clip-rule="evenodd" d="M40 15.3145L52 22.9508L52 34.4508L63 41.4508V54.0487L51 61.6851L40 54.6851L29 61.6851L17 54.0487V41.4508L28 34.4508V22.9508L40 15.3145ZM29 36.1851L19.8626 41.9998L29 47.8145L38.1374 41.9998L29 36.1851ZM39 43.8214L30 49.5487V58.6781L39 52.9508V43.8214ZM41 52.9508L50 58.6781V49.5487L41 43.8214V52.9508ZM41.8626 41.9998L51 47.8145L60.1374 41.9998L51 36.1851L41.8626 41.9998ZM50 34.4508L50 25.3214L41 31.0487V40.1781L50 34.4508ZM39 40.1781V31.0487L30 25.3214V34.4508L39 40.1781ZM30.8626 23.4998L40 29.3145L49.1374 23.4998L40 17.6851L30.8626 23.4998ZM61 43.8214L52 49.5487V58.6781L61 52.9508V43.8214ZM28 58.6781V49.5487L19 43.8214V52.9508L28 58.6781Z"/>',
-    components: '<path fill-rule="evenodd" clip-rule="evenodd" d="M29 27L40 38L51 27L40 16L29 27ZM48.1716 27L40 35.1716L31.8284 27L40 18.8284L48.1716 27Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M42 40L53 51L64 40L53 29L42 40ZM61.1716 40L53 48.1716L44.8284 40L53 31.8284L61.1716 40Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16 40L27 29L38 40L27 51L16 40ZM27 48.1716L35.1716 40L27 31.8284L18.8284 40L27 48.1716Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 53L40 64L51 53L40 42L29 53ZM48.1716 53L40 61.1716L31.8284 53L40 44.8284L48.1716 53Z"/>',
-    layouts: '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 26C21.5523 26 22 25.5523 22 25C22 24.4477 21.5523 24 21 24C20.4477 24 20 24.4477 20 25C20 25.5523 20.4477 26 21 26Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M26 25C26 25.5523 25.5523 26 25 26C24.4477 26 24 25.5523 24 25C24 24.4477 24.4477 24 25 24C25.5523 24 26 24.4477 26 25Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 26C29.5523 26 30 25.5523 30 25C30 24.4477 29.5523 24 29 24C28.4477 24 28 24.4477 28 25C28 25.5523 28.4477 26 29 26Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M37 35H57V51H37V35ZM39 47.9554L45.3712 43L39 38.0446V47.9554ZM47 44.2669L40.9145 49H53.0855L47 44.2669ZM55 47.9554L48.6288 43L55 38.0446V47.9554ZM53.0855 37L47 41.7331L40.9145 37H53.0855Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 37V39H33V37H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 44V42H33V44H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 47V49H33V47H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M64 21H16V59H64V21ZM18 27V23H62V27H18ZM18 29H62V57H18V29Z"/>'
+    foundations: '<path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M40 15.3145L52 22.9508L52 34.4508L63 41.4508V54.0487L51 61.6851L40 54.6851L29 61.6851L17 54.0487V41.4508L28 34.4508V22.9508L40 15.3145Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M40 15.3145L52 22.9508L52 34.4508L63 41.4508V54.0487L51 61.6851L40 54.6851L29 61.6851L17 54.0487V41.4508L28 34.4508V22.9508L40 15.3145ZM29 36.1851L19.8626 41.9998L29 47.8145L38.1374 41.9998L29 36.1851ZM39 43.8214L30 49.5487V58.6781L39 52.9508V43.8214ZM41 52.9508L50 58.6781V49.5487L41 43.8214V52.9508ZM41.8626 41.9998L51 47.8145L60.1374 41.9998L51 36.1851L41.8626 41.9998ZM50 34.4508L50 25.3214L41 31.0487V40.1781L50 34.4508ZM39 40.1781V31.0487L30 25.3214V34.4508L39 40.1781ZM30.8626 23.4998L40 29.3145L49.1374 23.4998L40 17.6851L30.8626 23.4998ZM61 43.8214L52 49.5487V58.6781L61 52.9508V43.8214ZM28 58.6781V49.5487L19 43.8214V52.9508L28 58.6781Z"/>',
+    components: '<path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M29 27L40 38L51 27L40 16L29 27Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M42 40L53 51L64 40L53 29L42 40Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M27 29L16 40L27 51L38 40L27 29Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M29 53L40 64L51 53L40 42L29 53Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 27L40 38L51 27L40 16L29 27ZM48.1716 27L40 35.1716L31.8284 27L40 18.8284L48.1716 27Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M42 40L53 51L64 40L53 29L42 40ZM61.1716 40L53 48.1716L44.8284 40L53 31.8284L61.1716 40Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16 40L27 29L38 40L27 51L16 40ZM27 48.1716L35.1716 40L27 31.8284L18.8284 40L27 48.1716Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 53L40 64L51 53L40 42L29 53ZM48.1716 53L40 61.1716L31.8284 53L40 44.8284L48.1716 53Z"/>',
+    layouts: '<path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M18 23V27H62V23H18ZM22 25C22 25.5523 21.5523 26 21 26C20.4477 26 20 25.5523 20 25C20 24.4477 20.4477 24 21 24C21.5523 24 22 24.4477 22 25ZM25 26C25.5523 26 26 25.5523 26 25C26 24.4477 25.5523 24 25 24C24.4477 24 24 24.4477 24 25C24 25.5523 24.4477 26 25 26ZM29 26C29.5523 26 30 25.5523 30 25C30 24.4477 29.5523 24 29 24C28.4477 24 28 24.4477 28 25C28 25.5523 28.4477 26 29 26Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M45.3712 43L39 47.9554V38.0446L45.3712 43Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M40.9145 49L47 44.2669L53.0855 49H40.9145Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M48.6288 43L55 47.9554V38.0446L48.6288 43Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M47 41.7331L53.0855 37H40.9145L47 41.7331Z"/><path class="fill" fill-rule="evenodd" clip-rule="evenodd" d="M62 29H18V57H62V29ZM57 35H37V51H57V35ZM23 37V39H33V37H23ZM23 42V44H33V42H23ZM23 47V49H33V47H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 26C21.5523 26 22 25.5523 22 25C22 24.4477 21.5523 24 21 24C20.4477 24 20 24.4477 20 25C20 25.5523 20.4477 26 21 26Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M26 25C26 25.5523 25.5523 26 25 26C24.4477 26 24 25.5523 24 25C24 24.4477 24.4477 24 25 24C25.5523 24 26 24.4477 26 25Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29 26C29.5523 26 30 25.5523 30 25C30 24.4477 29.5523 24 29 24C28.4477 24 28 24.4477 28 25C28 25.5523 28.4477 26 29 26Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M37 35H57V51H37V35ZM39 47.9554L45.3712 43L39 38.0446V47.9554ZM47 44.2669L40.9145 49H53.0855L47 44.2669ZM55 47.9554L48.6288 43L55 38.0446V47.9554ZM53.0855 37L47 41.7331L40.9145 37H53.0855Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 37V39H33V37H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 44V42H33V44H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 47V49H33V47H23Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M64 21H16V59H64V21ZM18 27V23H62V27H18ZM18 29H62V57H18V29Z"/>'
   };
   const HOME_CARDS = [
     {id: 'foundations', href: '#foundations', eyebrow: 'Start here', title: 'Foundations',
@@ -7436,9 +7520,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .catch(() => { app.innerHTML = '<div class="wrap load">The component list could not be loaded. Try reloading the page.</div>'; });
 })();
 
-/* Table scroll shadow: marks a table wrapper "has-more" while there's more to scroll to the right. */
+/* Table (and Subnav) scroll shadow: marks a table wrapper or subnav row "has-more" while there's more to scroll to the right. */
 (function(){
-  const SEL='.table-wrap,.rvt-table-wrap';
+  const SEL='.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll'; // rvt-subnav shares the table scroll shadow (2026-12-07)
   const check=w=>w.classList.toggle('has-more',w.scrollWidth-w.clientWidth-w.scrollLeft>1);
   const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target.closest(SEL);if(w)check(w);}));
   const seen=new WeakSet();
