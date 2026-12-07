@@ -68,7 +68,7 @@
       "help": "A button or a list, never both. Suggested: Single.",
       "options": [
         { "value": "Single", "label": "Single (suggested): one button for one clear next step" },
-        { "value": "Multiple", "label": "Multiple: a short list of 2 to 4 related links" }
+        { "value": "Multiple", "label": "Multiple: a short list of 2 to 5 related links" }
       ],
       "default": "Single",
       "reveals": {
@@ -94,10 +94,10 @@
           {
             "id": "links",
             "type": "multiple",
-            "label": "Links, 2 to 4",
+            "label": "Links, 2 to 5",
             "itemLabel": "Link",
             "min": 2,
-            "max": 4,
+            "max": 5,
             "fields": [
               {
                 "id": "title",
@@ -117,7 +117,9 @@
             "defaults": [
               { "title": "Season tickets" },
               { "title": "Student tickets" },
-              { "title": "Parking and directions" }
+              { "title": "Parking and directions" },
+              { "title": "Game day guide" },
+              { "title": "Ticket office" }
             ]
           }
         ]

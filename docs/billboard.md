@@ -117,14 +117,14 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Links | Dropdown: Single, Multiple | <span class="rvt-badge">Required</span> | A button or a list, never both. Suggested: Single |
 | ↳ Button label | Text (one line) | <span class="rvt-badge">Required</span> | Single only. Say what happens next, like "Get tickets" |
 | ↳ Button link | Link chooser (page, file or external) | <span class="rvt-badge">Required</span> | Single only |
-| ↳ Links, 2 to 4 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Multiple only. Titles say where each link goes, like "Financial aid" |
+| ↳ Links, 2 to 5 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Multiple only. Titles say where each link goes, like "Financial aid" |
 
 **Links dropdown.**
 
 | Option | Note in the dropdown |
 | --- | --- |
 | Single | One button for one clear next step |
-| Multiple | A short list of 2 to 4 related links |
+| Multiple | A short list of 2 to 5 related links |
 
 ### On layouts
 

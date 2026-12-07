@@ -1946,7 +1946,7 @@
            },
            {
             "value": "Multiple",
-            "label": "Multiple: a short list of 2 to 4 related links"
+            "label": "Multiple: a short list of 2 to 5 related links"
            }
           ],
           "required": true,
@@ -1972,7 +1972,7 @@
             {
              "id": "links",
              "type": "multiple",
-             "label": "Links, 2 to 4",
+             "label": "Links, 2 to 5",
              "itemLabel": "Link",
              "fields": [
               {
@@ -1991,7 +1991,8 @@
               }
              ],
              "min": 2,
-             "max": 4
+             "max": 5,
+             "defaults": [{"title": "Season tickets"}, {"title": "Student tickets"}, {"title": "Parking and directions"}, {"title": "Game day guide"}, {"title": "Ticket office"}]
             }
            ]
           },
