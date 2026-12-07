@@ -5789,7 +5789,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           `<figure class="rvt-list-example">${listEl(kind, size, alert)}<figcaption class="rvt-list-example__label" aria-hidden="true">${alert ? 'Alert' : 'Default'}</figcaption></figure>`).join('')}</div>`;
       }
     },
-    /* rvt-series-nav: chapters of an online orientation guide. The dropdown picks which links show (the optional parts):
+    /* rvt-series-nav: profiles in a "Meet your admissions counselors" series (fake names). The dropdown picks which links show (the optional parts):
        both on a middle page, Next only on the first page, Previous only on the last; a lone link fills the width. */
     'series-nav': {
       maxWidth: 1400, // Figma rvt-series-nav, Breakpoint=Desktop frame width
@@ -5799,10 +5799,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         const item = (kind, title) => `<a class="rvt-series-nav__item" href="#" rel="${kind}">
           <span class="rvt-series-nav__label">${kind === 'prev' ? icon12('arrowLeft') + 'Previous' : 'Next' + icon12('arrowRight')}</span>
           <span class="rvt-series-nav__title">${esc(title)}</span></a>`;
-        const links = v === 'next' ? [item('next', 'Part 2: Meeting your academic advisor')]
-          : v === 'prev' ? [item('prev', 'Part 4: Paying your first-semester bill')]
-          : [item('prev', 'Part 2: Meeting your academic advisor'), item('next', 'Part 4: Paying your first-semester bill')];
-        return `<nav class="rvt-series-nav${links.length === 1 ? ' rvt-series-nav--single' : ''}" aria-label="Previous and next chapters">${links.join('')}</nav>`;
+        const links = v === 'next' ? [item('next', 'Maya Okafor, counselor for northern Indiana')]
+          : v === 'prev' ? [item('prev', 'Daniel Reyes, counselor for international students')]
+          : [item('prev', 'Maya Okafor, counselor for northern Indiana'), item('next', 'Daniel Reyes, counselor for international students')];
+        return `<nav class="rvt-series-nav${links.length === 1 ? ' rvt-series-nav--single' : ''}" aria-label="Previous and next counselors">${links.join('')}</nav>`;
       },
       wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
