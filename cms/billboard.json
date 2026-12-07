@@ -1,0 +1,128 @@
+{
+  "title": "Billboard",
+  "intro": "A working copy of how the Billboard's edit form could look in the WCMS (Cascade CMS). Try switching Links between Single and Multiple.",
+  "fields": [
+    {
+      "id": "theme",
+      "type": "dropdown",
+      "label": "Theme",
+      "required": true,
+      "help": "Background color of this section. Suggested: Crimson.",
+      "options": [
+        { "value": "Light", "label": "Light: white background. Use for most sections" },
+        { "value": "Dark", "label": "Dark: dark background. Use sparingly to break up a long page" },
+        { "value": "Crimson", "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most" }
+      ],
+      "default": "Crimson"
+    },
+    {
+      "id": "image",
+      "type": "file",
+      "label": "Image",
+      "required": true,
+      "help": "JPG or WEBP, 1600 × 1600px.",
+      "sample": "memorial-stadium-game-day.jpg"
+    },
+    {
+      "id": "alt",
+      "type": "text",
+      "label": "Alt text",
+      "required": true,
+      "help": "Say what the photo shows, not the title, like 'Fans cheering in Memorial Stadium'.",
+      "default": "Fans in crimson cheering in the stands at Memorial Stadium"
+    },
+    {
+      "id": "reversed",
+      "type": "checkbox",
+      "label": "Reversed?",
+      "help": "Optional. Moves the photo to the right. Alternate sides when a page has more than one billboard."
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow",
+      "help": "Optional. The section or topic. Limit to 1–2 words, like 'Admissions'.",
+      "default": "Athletics"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "required": true,
+      "maxChars": 40,
+      "help": "Limit to 40 characters.",
+      "default": "Game day starts at Memorial Stadium"
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "label": "Description",
+      "maxChars": 200,
+      "help": "Optional. One or two short sentences.",
+      "default": "Season tickets are on sale now. Students get in free with their Crimson Card."
+    },
+    {
+      "id": "linkType",
+      "type": "dropdown",
+      "label": "Links",
+      "required": true,
+      "help": "A button or a list, never both. Suggested: Single.",
+      "options": [
+        { "value": "Single", "label": "Single (suggested): one button for one clear next step" },
+        { "value": "Multiple", "label": "Multiple: a short list of 2 to 4 related links" }
+      ],
+      "default": "Single",
+      "reveals": {
+        "Single": [
+          {
+            "id": "buttonLabel",
+            "type": "text",
+            "label": "Button label",
+            "required": true,
+            "help": "Say what happens next, like 'Get tickets'.",
+            "default": "Get tickets"
+          },
+          {
+            "id": "buttonLink",
+            "type": "link",
+            "label": "Button link",
+            "required": true,
+            "help": "Page, File, or External Link.",
+            "sample": "/athletics/tickets"
+          }
+        ],
+        "Multiple": [
+          {
+            "id": "links",
+            "type": "multiple",
+            "label": "Links, 2 to 4",
+            "itemLabel": "Link",
+            "min": 2,
+            "max": 4,
+            "fields": [
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Title",
+                "required": true,
+                "summary": true,
+                "help": "Say where it goes, like 'Financial aid'."
+              },
+              {
+                "id": "link",
+                "type": "link",
+                "label": "Link",
+                "required": true
+              }
+            ],
+            "defaults": [
+              { "title": "Season tickets" },
+              { "title": "Student tickets" },
+              { "title": "Parking and directions" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

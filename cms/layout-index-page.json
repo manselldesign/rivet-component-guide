@@ -1941,61 +1941,93 @@
           "help": "Say what the photo shows, like 'Students studying in the library'."
          },
          {
-          "id": "imageSide",
-          "type": "radio",
-          "label": "Photo side",
-          "options": [
-           "Left",
-           "Right"
-          ],
-          "help": "Alternate sides when a page has more than one billboard.",
-          "default": "Left"
+          "id": "reversed",
+          "type": "checkbox",
+          "label": "Reversed?",
+          "help": "Optional. Moves the photo to the right. Alternate sides when a page has more than one billboard."
+         },
+         {
+          "id": "eyebrow",
+          "type": "text",
+          "label": "Eyebrow",
+          "help": "Optional. The section or topic. Limit to 1–2 words, like \"Admissions\"."
          },
          {
           "id": "title",
           "type": "text",
           "label": "Title",
-          "required": true
+          "required": true,
+          "help": "Limit to 40 characters.",
+          "maxChars": 40
          },
          {
-          "id": "body",
-          "type": "wysiwyg",
-          "label": "Body",
-          "help": "Optional. One or two sentences.",
-          "tools": [
-           "bold",
-           "italic",
-           "|",
-           "link",
-           "unlink",
-           "|",
-           "code"
-          ]
+          "id": "description",
+          "type": "textarea",
+          "label": "Description",
+          "help": "Optional. One or two short sentences.",
+          "maxChars": 200
          },
          {
-          "id": "links",
-          "type": "multiple",
-          "label": "Links, 1 to 3",
-          "itemLabel": "Link",
-          "fields": [
+          "id": "linkType",
+          "type": "dropdown",
+          "label": "Links",
+          "options": [
            {
-            "id": "label",
-            "type": "text",
-            "label": "Label",
-            "required": true,
-            "help": "Start with a verb, like 'Apply now'.",
-            "summary": true
+            "value": "Single",
+            "label": "Single (suggested): one button for one clear next step"
            },
            {
-            "id": "link",
-            "type": "link",
-            "label": "Link",
-            "required": true,
-            "help": "Page, File, or External Link."
+            "value": "Multiple",
+            "label": "Multiple: a short list of 2 to 4 related links"
            }
           ],
-          "min": 1,
-          "max": 3
+          "required": true,
+          "help": "A button or a list, never both.",
+          "reveals": {
+           "Single": [
+            {
+             "id": "buttonLabel",
+             "type": "text",
+             "label": "Button label",
+             "required": true,
+             "help": "Say what happens next, like 'Get tickets'."
+            },
+            {
+             "id": "buttonLink",
+             "type": "link",
+             "label": "Button link",
+             "required": true,
+             "help": "Page, File, or External Link."
+            }
+           ],
+           "Multiple": [
+            {
+             "id": "links",
+             "type": "multiple",
+             "label": "Links, 2 to 4",
+             "itemLabel": "Link",
+             "fields": [
+              {
+               "id": "title",
+               "type": "text",
+               "label": "Title",
+               "required": true,
+               "help": "Say where it goes, like \"Financial aid\".",
+               "summary": true
+              },
+              {
+               "id": "link",
+               "type": "link",
+               "label": "Link",
+               "required": true
+              }
+             ],
+             "min": 2,
+             "max": 4
+            }
+           ]
+          },
+          "default": "Single"
          }
         ],
         "Quote": [
