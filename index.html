@@ -3483,6 +3483,24 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   .rvt-timeline__title{padding-top:var(--rvt-spacing-24)}
   .rvt-timeline__actions{flex-direction:column;align-items:flex-start}
 }
+
+/* ---------- rvt-jump-top (every layout, 2026-12-08) ----------
+   48px circle, background brand-main, rvt-arrow-up (16px) stacked over "Top" (action/sm/strong, white). Fixed to the bottom right corner,
+   spacing/24 from the edges (spacing/16 on Mobile), under the mobile menu. The colours are fixed in every theme because it floats over sections of any theme.
+   Always has the 1px white component/badge/ring, so it stands out on Crimson and Dark. Focus: the white ring grows to 2px with a 2px base-main ring outside it,
+   so the focus shows on Light, Dark and Crimson. Hidden until the reader has scrolled one screen; then it fades and rises 8px into place.
+   Reduced motion: no movement and no smooth scroll; it simply appears. */
+.rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:40;box-sizing:border-box;width:48px;height:48px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--rvt-border-radius-full);
+  background:var(--rvt-color-brand-main);color:var(--rvt-color-base-ultra-light);text-decoration:none;
+  box-shadow:0 0 0 1px var(--rvt-component-badge-ring);font:var(--rvt-font-action-sm-strong);letter-spacing:var(--rvt-font-tracking-none);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s,background-color .15s ease}
+.rvt-jump-top.is-visible{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s,background-color .15s ease}
+.rvt-jump-top:hover{background:var(--rvt-color-brand-dark);color:var(--rvt-color-base-ultra-light);text-decoration:none}
+.rvt-jump-top:focus-visible{outline:none;box-shadow:0 0 0 2px var(--rvt-component-badge-ring),0 0 0 4px var(--rvt-color-base-main)}
+.rvt-jump-top svg{display:block;width:16px;height:16px;fill:currentColor;flex:none}
+@media (max-width:767px){.rvt-jump-top{right:var(--rvt-spacing-16);bottom:var(--rvt-spacing-16)}}
+@media (prefers-reduced-motion:reduce){.rvt-jump-top,.rvt-jump-top.is-visible{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -7473,6 +7491,20 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     else if (isIndex) drawerHere('Admissions', null, false); /* section index: opens on Admissions, no page current */
     else drawerHere(section, pages.length ? 'page-' + (nav ? nav.current : 1) : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
+
+    /* Jump to top (every layout): a page anchor at the very top, then the button. Shows after one screen of scrolling. Click: scroll to the top
+       (smooth, or instant with reduced motion) and move keyboard focus to the top of the page so Tab starts from the header again. */
+    document.body.insertAdjacentHTML('afterbegin', '<span id="top" class="sr-only" tabindex="-1">Top of page</span>');
+    document.body.insertAdjacentHTML('beforeend', `<a class="rvt-jump-top" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M7 15L7 4.1561L2.14593 8.26339L0.85405 6.73661L8 0.69L15.1459 6.73661L13.8541 8.26339L9 4.1561L9 15L7 15Z"/></svg><span>Top<span class="sr-only"> of page</span></span></a>`);
+    const jumpTop = document.querySelector('.rvt-jump-top');
+    const syncJumpTop = () => jumpTop.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+    window.addEventListener('scroll', syncJumpTop, {passive: true}); syncJumpTop();
+    jumpTop.addEventListener('click', e => {
+      e.preventDefault();
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'});
+      document.getElementById('top').focus({preventScroll: true});
+    });
     /* Theme presets: Light = the feature sections (hero + stats, image hub, quote: [data-band]) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
     const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); applySectionEdges(getTheme()); };
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
