@@ -45,6 +45,22 @@ On phones, both types stack the stats in one column. When a Full width group has
 - Say how current the figures are in the note, and update them every year
 - Use at least two stats
 
+## Animation
+
+> [!warning] Developer review needed
+> Can this fade be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
+
+The component fades in once, the first time it reaches the screen. Nothing moves, blurs or scales: only opacity changes.
+
+| Part | Behavior |
+| --- | --- |
+| Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
+| Fade | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
+| Order | In each stat the sticker fades in first, then the number and description together as one block, 0.12s later. Stats follow left to right, 0.12s apart. The note fades in last. |
+| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
+| Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
+
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
 

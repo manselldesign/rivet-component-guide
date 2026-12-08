@@ -7528,5 +7528,60 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 })();
 </script>
 
+<style id="rv-fade">
+/* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen.
+   Opacity only: nothing moves, blurs or scales. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
+   Pending developer review (see each component's Animation section). */
+:root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-text:1000ms;--rv-img:1200ms;--rv-step:120ms}
+.rv-on [data-rv]{opacity:0}
+.rv-on [data-rv].is-in{opacity:1;transition:opacity var(--rv-text) var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
+.rv-on [data-rv=img].is-in{transition-duration:var(--rv-img)}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv].is-in{transition:opacity 300ms ease-out;transition-delay:0ms}}
+@media print{.rv-on [data-rv]{opacity:1!important}}
+</style>
+<script>
+{
+  /* Fade reveal: marks the parts of each component, then fades each one in once, the first time it reaches the screen. */
+  if ('IntersectionObserver' in window) {
+    const root = document.documentElement;
+    root.classList.add('rv-on');
+    const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    const MAP = [
+      ['.rvt-stat > *', 'text'], ['.rvt-stat-group__note', 'text'],
+      ['.rvt-quote__icon', 'text'], ['.rvt-quote__text', 'text'], ['.rvt-quote__by', 'text'],
+      ['.rvt-text-essay__head > *', 'text'], ['.rvt-text-essay__body > *', 'text'], ['.rvt-text-essay__actions', 'text'],
+      ['.rvt-image-hub__intro', 'text'], ['.rvt-image-hub__img', 'img'], ['.rvt-image-hub__caption', 'text']
+    ];
+    const SCOPE = '.demo-stage, main.lp';
+    /* Stat group: in each stat the sticker comes first, then the number and description as one block; stats follow left to right; the note comes last. */
+    const statDelay = el => {
+      const stat = el.closest('.rvt-stat');
+      if (!stat) return el.matches('.rvt-stat-group__note') ? 600 : null;
+      return [...stat.parentElement.children].indexOf(stat) * 120 + (el.matches('.rvt-stat__sticker') ? 0 : 120);
+    };
+    const reveal = (el, delay) => {
+      if (el.classList.contains('is-in')) return;
+      io.unobserve(el);
+      el.style.setProperty('--rv-delay', (mq.matches ? 0 : delay) + 'ms');
+      el.classList.add('is-in');
+    };
+    /* Parts that reach the screen together fade in 120ms apart, in reading order. */
+    const io = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).map(e => e.target)
+        .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
+        .forEach((el, i) => reveal(el, statDelay(el) ?? Math.min(i, 6) * 120));
+    }, {rootMargin: '0px', threshold: 0});
+    const mark = () => document.querySelectorAll(SCOPE).forEach(scope =>
+      MAP.forEach(([sel, type]) => scope.querySelectorAll(sel).forEach(el => { if (!el.dataset.rv) { el.dataset.rv = type; io.observe(el); } })));
+    mark();
+    /* Examples are rebuilt when the type or theme changes: mark the new parts. */
+    let queued = false;
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } })
+      .observe(document.body, {childList: true, subtree: true});
+    /* Never hide something a keyboard user lands on. */
+    document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-rv]:not(.is-in)'); if (el) reveal(el, 0); });
+  }
+}
+</script>
 </body>
 </html>

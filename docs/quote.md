@@ -36,6 +36,22 @@ A quote pulls out a short statement from a real person, with their name and titl
 - Give the full name, then a title, class year or school, like "Class of 2025, Kelley School of Business"
 - Use a clear, well-lit headshot for the avatar. The name under the quote already names the photo, so the photo needs no alt text
 
+## Animation
+
+> [!warning] Developer review needed
+> Can this fade be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
+
+The component fades in once, the first time it reaches the screen. Nothing moves, blurs or scales: only opacity changes.
+
+| Part | Behavior |
+| --- | --- |
+| Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
+| Fade | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
+| Order | The quote mark, then the quote, then the name and title, 0.12s apart. |
+| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
+| Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
+
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
 

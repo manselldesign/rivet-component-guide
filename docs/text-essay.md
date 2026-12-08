@@ -55,6 +55,22 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - Write button text as a short action, like "Apply now". Avoid "Read more" or "Click here"
 - Use two buttons at most
 
+## Animation
+
+> [!warning] Developer review needed
+> Can this fade be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
+
+The component fades in once, the first time it reaches the screen. Nothing moves, blurs or scales: only opacity changes.
+
+| Part | Behavior |
+| --- | --- |
+| Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
+| Fade | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
+| Order | The sticker, eyebrow and title, then each paragraph and the buttons, 0.12s apart. Longer essays fade in piece by piece as each part reaches the screen. |
+| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
+| Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
+
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
 

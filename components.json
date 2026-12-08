@@ -243,7 +243,7 @@
       "name": "Quote",
       "summary": "A quote pulls out a short statement from a real person, with their name and title underneath.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06",
+      "updated": "2026-12-08",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-23"
     },
     {
@@ -347,7 +347,7 @@
       "name": "Stat group",
       "summary": "A row or grid of big numbers that each sum up one fact, like enrollment or job placement rates.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06",
+      "updated": "2026-12-08",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-28"
     },
     {
@@ -395,7 +395,7 @@
       "name": "Text Essay",
       "summary": "A text essay presents a mission, vision or editorial statement: a strong title, a few short sentences of supporting text and up to two buttons.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06",
+      "updated": "2026-12-08",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=8437-1619"
     },
     {
@@ -411,7 +411,7 @@
       "name": "Image hub",
       "summary": "One photo, or a group of three, that shows what a place, program or event feels like.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06",
+      "updated": "2026-12-08",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1747-109787"
     },
     {
