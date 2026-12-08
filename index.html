@@ -375,14 +375,6 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose td:first-child{font-weight:var(--w-bold);line-height:24px;color:var(--text-strong)}
 .prose th:first-child,.prose td:first-child{padding-left:28px}
 .prose th:last-child,.prose td:last-child{padding-right:28px}
-/* Long spec tables (every screen size, 2026-12-07, same rule as rvt-table): a table taller than 80% of the screen scrolls inside its wrapper with the
-   header row pinned to the top; a table wider than its column scrolls sideways with the first column pinned to the left. Tables that fit never scroll.
-   On Desktop the first column's divider only shows once the columns have scrolled (is-scrolled-x from the scroll check); on Mobile it's always there. */
-.table-wrap{max-height:80vh;max-height:80svh;overflow:auto}
-.prose thead th{position:sticky;top:0;z-index:2}
-.prose thead th:first-child{left:0;z-index:3}
-.prose tbody th:first-child,.prose tbody td:first-child{position:sticky;left:0;z-index:1}
-.table-wrap.is-scrolled-x tbody th:first-child,.table-wrap.is-scrolled-x tbody td:first-child{box-shadow:inset -1px 0 0 var(--table-border)}
 @media (max-width:767px){
   /* Fill the width; only scroll sideways when the columns can't fit at their minimum width. */
   .prose table{width:100%;table-layout:auto}
@@ -395,7 +387,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
   /* First column stays put while the rest of the table scrolls sideways, so readers always see what each row is.
      140px so the comparison columns still have room; a 1px divider marks its edge. */
   .prose th:first-child,.prose td:first-child{position:sticky;left:0;z-index:1;width:140px;min-width:140px;max-width:140px;box-shadow:inset -1px 0 0 var(--table-border)}
-  .prose thead th:first-child{z-index:3;background:var(--th-bg);box-shadow:none}
+  .prose thead th:first-child{z-index:2;background:var(--th-bg);box-shadow:none}
 }
 
 .index-note{margin:0}
@@ -3091,13 +3083,10 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-table th:not(:first-child),.rvt-table td{min-width:180px;box-sizing:border-box}
 }
 /* rvt-table on Mobile, part 2 (after the shared Mobile rules so these win).
-   The header row stays at the top while the rows scroll, and the first item stays at the left while the columns scroll, so readers always
-   see which column and which row a cell belongs to. A wrapper only scrolls down inside itself when the table is taller than 80% of the
-   screen; shorter tables never scroll that way. App: the checkbox and the Title column both stay in place (Title sits right after the checkbox).
+   The first item stays at the left while the columns scroll, so readers always see which row a cell belongs to. Only the first column is
+   sticky: the header row scrolls with the table (2026-12-08). App: the checkbox and the Title column both stay in place (Title sits right after the checkbox).
    Compact keeps spacing/8 top and bottom on Mobile. */
 @media (max-width:767px){
-  .rvt-table-wrap{max-height:80vh;max-height:80svh;overflow:auto}
-  .rvt-table thead th{position:sticky;top:0;z-index:2}
   .rvt-table thead th:first-child{z-index:3}
   .rvt-table.rvt-table--app{--select-w:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8) + 20px)}
   .rvt-table.rvt-table--app .rvt-table__select{position:sticky;left:0;z-index:1;min-width:0;width:20px;box-sizing:content-box}
@@ -3108,25 +3097,6 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-table.rvt-table--app .rvt-table__user{padding-block:var(--rvt-spacing-16)}
   .rvt-table.rvt-table--compact.rvt-table--app{--select-w:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8) + 20px)}
   .rvt-table.rvt-table--compact.rvt-table--app tbody th,.rvt-table.rvt-table--compact.rvt-table--app thead th:nth-child(2){padding-left:var(--rvt-spacing-12)}
-}
-/* rvt-table on Desktop, sticky header and first column (2026-12-07): the same reading aid as Mobile. A table taller than 80% of the screen
-   scrolls down inside its wrapper with the header row pinned to the top; a table wider than its column scrolls sideways with the first item
-   (App: the checkbox and Title) pinned to the left. Shorter and narrower tables never scroll and look exactly as before. The divider on the
-   pinned column only appears once the columns have scrolled (is-scrolled-x from the scroll check), so a table that fits keeps its Figma look. */
-@media (min-width:768px){
-  .rvt-table-wrap{max-height:80vh;max-height:80svh;overflow:auto}
-  .rvt-table thead th{position:sticky;top:0;z-index:2}
-  .rvt-table thead th:first-child{left:0;z-index:3}
-  .rvt-table tbody th{position:sticky;left:0;z-index:1}
-  .rvt-table-wrap.is-scrolled-x .rvt-table tbody th,.rvt-table-wrap.is-scrolled-x .rvt-table thead th:first-child{box-shadow:inset -1px 0 0 var(--rvt-border-default)}
-  .rvt-table.rvt-table--app{--select-w:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8) + 20px)}
-  .rvt-table.rvt-table--compact.rvt-table--app{--select-w:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8) + 20px)}
-  .rvt-table.rvt-table--app .rvt-table__select{position:sticky;left:0;z-index:1}
-  .rvt-table.rvt-table--app thead .rvt-table__select{z-index:3}
-  .rvt-table.rvt-table--app thead th:nth-child(2){position:sticky;left:var(--select-w);z-index:3}
-  .rvt-table.rvt-table--app tbody th{left:var(--select-w)}
-  .rvt-table-wrap.is-scrolled-x .rvt-table--app thead th:first-child{box-shadow:none}
-  .rvt-table-wrap.is-scrolled-x .rvt-table--app thead th:nth-child(2){box-shadow:inset -1px 0 0 var(--rvt-border-default)}
 }
 .rvt-table.rvt-table--compact thead th{padding:var(--rvt-spacing-8) var(--rvt-spacing-12);font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-lg)}
 .rvt-table.rvt-table--compact tbody th,.rvt-table.rvt-table--compact tbody td{padding:var(--rvt-spacing-8) var(--rvt-spacing-12)}
@@ -7549,7 +7519,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* Table and Subnav scroll fade: marks a table wrapper or subnav row "has-more" while there's more to scroll to the right. */
 (function(){
   const SEL='.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll'; // tables and rvt-subnav share the scroll fade (2026-12-07)
-  const check=w=>{w.classList.toggle('has-more',w.scrollWidth-w.clientWidth-w.scrollLeft>1);w.classList.toggle('is-scrolled-x',w.scrollLeft>0);};
+  const check=w=>w.classList.toggle('has-more',w.scrollWidth-w.clientWidth-w.scrollLeft>1);
   const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target.closest(SEL);if(w)check(w);}));
   const seen=new WeakSet();
   const scan=()=>document.querySelectorAll(SEL).forEach(w=>{if(!seen.has(w)){seen.add(w);ro.observe(w);if(w.firstElementChild)ro.observe(w.firstElementChild);}check(w);});
