@@ -80,7 +80,7 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 
 | Element | Default | Inline |
 | --- | --- | --- |
-| Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | Same |
+| Label | `heading/sm/strong` (16 / 20px, weight 700, width 100% `--rvt-font-width-normal`, heading axes), `text/strong` | Same |
 | Gap between label, status message and options | `spacing/8` (8px) | Same |
 | Status message | Inline `rvt-alert`, `spacing/4` (4px) padding; Info and Success have a 12px close button `spacing/4` from the top right | Same |
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`; off by default | Same |

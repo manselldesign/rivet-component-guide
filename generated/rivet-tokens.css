@@ -825,7 +825,7 @@
 	   and some set extra axes. Declare these AFTER the font shorthand, which resets font-stretch:
 	   display strong        font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-heading)
 	   display xl, lg caps   font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase
-	   heading               font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)
+	   heading               font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-heading)
 	   body, action          font-stretch: var(--rvt-font-width-semi-expanded)
 	   link/base, /sm, /xs   font-stretch: var(--rvt-font-width-semi-expanded); text-decoration: underline
 	   tag caps              letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase

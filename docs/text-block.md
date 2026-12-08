@@ -45,7 +45,7 @@ Shared rules: no background, border or shadow on the block or its rows. Rows are
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Section heading | `heading/3xl/strong` (36 / 40px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, `layout/section-gap-heading` above (96px), wherever it sits | `heading/3xl/strong` (23 / 28px), `layout/section-gap-heading` above (60px) |
+| Section heading | `heading/3xl/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`, heading axes), `text/strong`, `layout/section-gap-heading` above (96px), wherever it sits | `heading/3xl/strong` (23 / 28px), `layout/section-gap-heading` above (60px) |
 | Tag, optional part of the section heading | `tag/lg/regular` (16 / 24px), `text/strong`. Sits above the title, `spacing/8` between them (8px). The heading's space above then sits above the tag. With no tag there is no leftover gap | Same |
 | H2 | `heading/2xl/strong` (29 / 36px), `text/strong`, `spacing/responsive/lg` above (48px) | `heading/2xl/strong` (23 / 32px), `spacing/responsive/lg` above (36px) |
 | H3 | `heading/lg/strong` (23 / 28px), `text/strong`, `spacing/responsive/md` above (40px) | `heading/lg/strong` (20 / 24px), `spacing/responsive/md` above (32px) |
