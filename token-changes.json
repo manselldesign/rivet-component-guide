@@ -2705,16 +2705,16 @@
             "name": "component/card-feature/border",
             "css": "--rvt-component-card-feature-border",
             "light": "#ffffff",
-            "dark": "#ffffff",
+            "dark": "#1f2528",
             "crimson": "#990000",
             "cssValue": {
               "light": "--rvt-color-base-ultra-light",
-              "dark": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-base-main",
               "crimson": "--rvt-color-brand-main"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box lines. The card always takes the opposite surface of its section."
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box lines. The card always takes the opposite surface of its section. 2026-12-08 update: Dark changed from white to base/main so the lines match the page background in every theme."
           },
           {
             "name": "component/card-feature/hover",
