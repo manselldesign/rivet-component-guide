@@ -76,7 +76,7 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- |
 | Label to helper text, no status message | `spacing/8` (8px) |
 | Field height | 164px, no token |
-| Field padding | `spacing/16` top and bottom (16px), `spacing/12` left and right (12px) |
+| Field padding | `spacing/16` (16px) on every side |
 
 ### Status messages
 
