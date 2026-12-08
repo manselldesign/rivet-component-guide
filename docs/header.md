@@ -24,7 +24,7 @@ The header is the bar at the top of every page. It shows the IU logo with your s
 - **App:** Use it for web applications people sign in to. It adds a button with the person's initials for their account
 
 ### Color
-- **Light:** Use it on most sites. White background with crimson links
+- **Light:** Use it on most sites. White background with dark links
 - **Crimson:** Use it when the site should feel bold and official, like a campus home page
 - **Dark:** Not available yet. Don't use it
 
@@ -39,8 +39,79 @@ The header is the bar at the top of every page. It shows the IU logo with your s
 - **Main navigation:** Hide it only on very simple sites with one or two pages
 - **Dropdown arrows:** Show them on links that open a menu of more pages
 - **Search:** Keep it unless the site is too small to need it
+- **Buttons (Default only):** Up to two short buttons, like "Visit" and "Apply", that take people to the most important next step
+- **Menu button (phones):** Opens the main navigation
 
-On phones, the main navigation moves into a menu button next to search.
+On large screens, the logo and buttons sit on the top row and the main navigation sits on its own row below. On phones, the main navigation moves into a menu button next to search, and the buttons move to a row under the logo. Long school or department names wrap to a second line so they never run into the buttons.
+
+## Writing tips
+- Write the site name the way people know it, like "Kelley School of Business"
+- Keep navigation labels to one or two words, like "Admissions" or "Research"
+- Put the most visited sections first
+- Use the same labels as the page titles they lead to
+
+## Accessibility checklist
+Check these before the page goes live. Each one names who owns it.
+
+- **Design:** Navigation text passes contrast on the header color
+- **Content:** Top-level navigation labels are short and plain
+- **Developer:** A "Skip to main content" link comes first on the page
+- **Developer:** The navigation is a `nav` with a label, and the current section uses `aria-current`
+- **Developer:** The mobile menu button is a `button` with `aria-expanded`, and opens and closes with the keyboard
+- **Developer:** The logo links home and has the text name of the unit
+
+---
+
+## Developer spec checklist
+
+Shared rules: The header is full width with a 1px `border/default` line along the bottom. Light uses `background/default`; Crimson uses `background/brand-strong`. The colors of the links, buttons and borders come from the header's theme. Default and App use the same layout; App swaps the buttons for an account button and has no button row on phones.
+
+### Header
+
+| Element | Desktop | Mobile |
+| --- | --- | --- |
+| Padding | `spacing/20` (20px) top, `spacing/24` (24px) left and right, `spacing/16` (16px) bottom | `spacing/12` (12px) top and bottom, `spacing/16` (16px) left and right |
+| Top row | Logo left, tools right, vertically centered, at least 16px apart | Logo left, search and menu buttons right, vertically centered, at least `spacing/8` (8px) apart |
+| Logo | Hugs its content | Fills the space left of the buttons; the name wraps instead of running into the buttons |
+| Buttons (Default) | In the top row before search, `spacing/16` between them and before search | Own row under the top row, aligned right, 6px above, `spacing/8` between |
+| Search | `rvt-button` Icon, Normal, Medium (32 × 32px), 12px `rvt-magnifying-glass-12` | Same, followed by the menu button (`rvt-menu-12`), `spacing/8` between |
+| Account button (App) | After search, `spacing/8` between: `rvt-button` Normal, Medium (32px) with a 12px `rvt-user-12` icon and the person's initials | Not shown |
+| Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between | Inside the menu |
+
+### Header button (Visit, Apply)
+
+| Element | Spec |
+| --- | --- |
+| Size | `component/button/height-md` (32px) tall, `spacing/12` left and right, hugs the label |
+| Border | 1px `border/accent`, square corners |
+| Label | 14 / 20px, weight 600, `text/accent` |
+| Arrow | 12px `rvt-arrow-right-12`, `icon/accent`, `spacing/8` from the label |
+
+### Navigation link
+
+| State | Spec |
+| --- | --- |
+| Default | 14 / 20px, weight 350, `text/strong`, no underline |
+| Hover | 14 / 20px, weight 350, `text/accent`, underline |
+| Current page | 14 / 20px, weight 600, `text/strong` |
+| Height | `spacing/24` (24px), label and arrow centered |
+| Dropdown arrow | 20 × 20px box (`spacing/20`) with a 1px `border/default` line, 12px `rvt-chevron-down-12` centered, `spacing/4` from the label |
+
+### Logo lockup
+- **Campus:** "Indiana University" with the campus name below, like "Bloomington"
+- **2-line:** "Indiana University" with your school or department name below it
+- **3-line:** For longer names that need two lines below the trident
+- **4-line:** For the longest names, like a vice president's office. The text gets a little smaller to fit
+
+### Optional parts
+- **School or department line:** Show it when your site belongs to a school or department
+- **Main navigation:** Hide it only on very simple sites with one or two pages
+- **Dropdown arrows:** Show them on links that open a menu of more pages
+- **Search:** Keep it unless the site is too small to need it
+- **Buttons (Default only):** Up to two short buttons, like "Visit" and "Apply", that take people to the most important next step
+- **Menu button (phones):** Opens the main navigation
+
+On large screens, the logo and buttons sit on the top row and the main navigation sits on its own row below. On phones, the main navigation moves into a menu button next to search, and the buttons move to a row under the logo. Long school or department names wrap to a second line so they never run into the buttons.
 
 ## Writing tips
 - Write the site name the way people know it, like "Kelley School of Business"
@@ -87,7 +158,7 @@ Shared rules: Height 96px (Desktop and Mobile): the 48px logo plus `spacing/24` 
 
 | Element | Spec |
 | --- | --- |
-| Trident mark | 48px tab trident, 41 × 48px, with a 27 × 34px trident centered. Default: `background/brand-strong` tab, `icon/on-brand-fixed` trident. Inverse (on Crimson): `icon/on-brand-fixed` tab, `background/brand-strong` trident. Both colors stay the same in every theme. No background behind the mark |
+| Trident mark | 44px tab trident, 37 × 44px, with a 25 × 32px trident centered. Default: `background/brand-strong` tab, `icon/on-brand-fixed` trident. Inverse (on Crimson): `icon/on-brand-fixed` tab, `background/brand-strong` trident. Both colors stay the same in every theme. No background behind the mark |
 | Mark to text | 6px gap, token TBD |
 | Text column | 1px top padding (0 on Mobile 4-line); Campus lines 2px apart, other layouts 1px |
 | Text color | `text/strong` titles, `text/default` campus name. Inverse: `color/base/ultra-light` |

@@ -33,7 +33,7 @@ A feature card is a large doorway to a topic, like "Types of financial aid" or "
 The card always uses the opposite color of the section it sits on, so it stands out. It changes by itself when the section's theme changes:
 - **Light section:** crimson card with white text
 - **Crimson section:** white card with a crimson title
-- **Dark section:** near-black card with a white edge
+- **Dark section:** near-black card
 
 In a grid, feature cards sit close together (4px apart), so the row reads as one block of choices.
 
@@ -76,12 +76,11 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: the card takes the opposite surface of its section (see Color tokens below). No radius, no shadow, no border on Light and Crimson; on Dark a 2px white edge sits outside the card. The whole card is one link. Horizontal cards stack like Vertical on Mobile. Images and sticker blocks run edge to edge, outside the content padding.
+Shared rules: the card takes the opposite surface of its section (see Color tokens below). No radius, no shadow, no border or stroke in any theme. The whole card is one link. Horizontal cards stack like Vertical on Mobile. Images and sticker blocks run edge to edge, outside the content padding.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Card surface | `component/card-feature/background` | Same |
-| Edge | 2px `component/card-feature/edge` outside the card (shows on Dark only). Adds nothing to the size | Same |
 | Image (Vertical) | Full width, 3:2, at the top | Same |
 | Image (Horizontal) | 650 × 467px, on the left, text column centered beside it | Stacks like Vertical |
 | Sticker block (Vertical) | Full width, 3:2, `component/card/sticker-background`, 148px sticker in `color/brand/main` centered. Same in every theme | Same, 118px sticker |
@@ -110,7 +109,6 @@ One set of tokens, with a value for each theme. The theme class on the section (
 | `--rvt-component-card-feature-text` | Description | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/base/body` #343c42 |
 | `--rvt-component-card-feature-border` | Arrow box lines | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/brand/main` #990000 |
 | `--rvt-component-card-feature-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/main` #1f2528 | `color/brand/ultra-light` #fdfaf7 |
-| `--rvt-component-card-feature-edge` | 2px edge outside the card | transparent | `color/base/ultra-light` #ffffff | transparent |
 | `--rvt-component-card-sticker-background` | Sticker block (unchanged) | `color/brand/extra-light` #faf6ef | Same | Same |
 
 Contrast: every text color passes WCAG 2.1 AA on its card surface (white on #990000 is 8.3:1, white on #14181a is 18:1, #990000 on white is 8.3:1, #343c42 on white is 11:1).

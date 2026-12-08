@@ -42,7 +42,7 @@
     "After that, Figma and code match 1:1. New tokens start in Figma; name suggestions go through 'namingSuggestions'."
   ],
   "summary": {
-    "themeColors": 153,
+    "themeColors": 152,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 81,
@@ -280,14 +280,13 @@
     },
     {
       "component": "Feature card",
-      "change": "2026-12-08: contrast surface. The card takes the opposite surface of its section (crimson on Light, white on Crimson, near-black with a 2px white edge on Dark). Swap background/raised, border/default, text/brand, text/default, text/accent and the old hover fills on the card for the new card-feature tokens. Feature cards in a grid sit spacing/4 apart.",
+      "change": "2026-12-08: contrast surface. The card takes the opposite surface of its section (crimson on Light, white on Crimson, near-black on Dark; no border or stroke in any theme). Swap background/raised, border/default, text/brand, text/default, text/accent and the old hover fills on the card for the new card-feature tokens. Feature cards in a grid sit spacing/4 apart.",
       "use": {
         "card surface": "--rvt-component-card-feature-background",
         "eyebrow, title, arrow": "--rvt-component-card-feature-title",
         "description": "--rvt-component-card-feature-text",
         "arrow box lines": "--rvt-component-card-feature-border",
-        "arrow box hover fill": "--rvt-component-card-feature-hover",
-        "edge (2px outside)": "--rvt-component-card-feature-edge"
+        "arrow box hover fill": "--rvt-component-card-feature-hover"
       }
     }
   ],
@@ -2731,21 +2730,6 @@
             "replaces": null,
             "action": "add (new)",
             "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box fill on hover. The card always takes the opposite surface of its section."
-          },
-          {
-            "name": "component/card-feature/edge",
-            "css": "--rvt-component-card-feature-edge",
-            "light": "transparent",
-            "dark": "#ffffff",
-            "crimson": "transparent",
-            "cssValue": {
-              "light": "transparent",
-              "dark": "--rvt-color-base-ultra-light",
-              "crimson": "transparent"
-            },
-            "replaces": null,
-            "action": "add (new)",
-            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: 2px edge outside the card (Dark only). The card always takes the opposite surface of its section."
           },
           {
             "name": "component/steps/indicator-text-fixed",

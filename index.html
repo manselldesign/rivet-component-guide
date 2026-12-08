@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-card-feature">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-card-feature-2">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -2075,8 +2075,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
      component/card-feature/text        description: white | white | base/body
      component/card-feature/border      arrow box lines: white | white | brand/main
      component/card-feature/hover       arrow box fill on hover: brand/dark | base/main | brand/ultra-light
-     component/card-feature/edge        2px edge outside the card: transparent | white | transparent
-   Surface: no radius, no shadow, no border on Light and Crimson; on Dark a 2px white edge outside the card (alone or in a grid). In a grid, feature cards sit spacing/4 apart.
+   Surface: no radius, no shadow, no border or stroke in any theme (Dark included, 2026-12-08). In a grid, feature cards sit spacing/4 apart.
    Picture runs edge to edge, outside the text padding. Image: 3:2 (Horizontal: 650 x 467 beside the text, the text centered next to it).
    Sticker: bare 148px sticker in color/brand/main centered on a 3:2 component/card/sticker-background block (Horizontal: 466 x 311 block, 154px sticker,
    as tall as the card). The block and sticker are the same in every theme. Plain: no picture.
@@ -2092,7 +2091,6 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
 .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-component-card-feature-background);border-radius:0}
-.rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:0 0 0 2px var(--rvt-component-card-feature-edge)} /* edge: 2px outside the card, white on Dark only (transparent on Light and Crimson) */
 .rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-card-feature__media{position:relative;flex:none;margin:0;aspect-ratio:3/2}
 .rvt-card-feature__image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
