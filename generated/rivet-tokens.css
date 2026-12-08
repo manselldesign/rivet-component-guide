@@ -568,7 +568,7 @@
 	--rvt-component-card-feature-title: var(--rvt-color-base-ultra-light);
 	--rvt-component-card-feature-text: var(--rvt-color-base-ultra-light);
 	--rvt-component-card-feature-border: var(--rvt-color-base-main);
-	--rvt-component-card-feature-hover: var(--rvt-color-base-main);
+	--rvt-component-card-feature-hover: var(--rvt-color-base-ultra-dark);
 	--rvt-component-steps-indicator-text-fixed: var(--rvt-color-base-ultra-light);
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-on-label: var(--rvt-color-status-success-background);

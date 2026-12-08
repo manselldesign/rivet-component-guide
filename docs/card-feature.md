@@ -108,7 +108,7 @@ One set of tokens, with a value for each theme. The theme class on the section (
 | `--rvt-component-card-feature-title` | Eyebrow, title, arrow icon | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/brand/main` #990000 |
 | `--rvt-component-card-feature-text` | Description | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/base/body` #343c42 |
 | `--rvt-component-card-feature-border` | Arrow box lines (match the page background) | `color/base/ultra-light` #ffffff | `color/base/main` #1f2528 | `color/brand/main` #990000 |
-| `--rvt-component-card-feature-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/main` #1f2528 | `color/brand/ultra-light` #fdfaf7 |
+| `--rvt-component-card-feature-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/ultra-dark` #000000 | `color/brand/ultra-light` #fdfaf7 |
 | `--rvt-component-card-sticker-background` | Sticker block (unchanged) | `color/brand/extra-light` #faf6ef | Same | Same |
 
 Contrast: every text color passes WCAG 2.1 AA on its card surface (white on #990000 is 8.3:1, white on #14181a is 18:1, #990000 on white is 8.3:1, #343c42 on white is 11:1).

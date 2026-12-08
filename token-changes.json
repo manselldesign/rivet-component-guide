@@ -2732,16 +2732,16 @@
             "name": "component/card-feature/hover",
             "css": "--rvt-component-card-feature-hover",
             "light": "#6d0808",
-            "dark": "#1f2528",
+            "dark": "#000000",
             "crimson": "#fdfaf7",
             "cssValue": {
               "light": "--rvt-color-brand-dark",
-              "dark": "--rvt-color-base-main",
+              "dark": "--rvt-color-base-ultra-dark",
               "crimson": "--rvt-color-brand-ultra-light"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box fill on hover. The card always takes the opposite surface of its section."
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box fill on hover. The card always takes the opposite surface of its section. 2026-12-08 update: Dark hover changed from base/main to base/ultra-dark so the box darkens on hover and its lines stay visible."
           },
           {
             "name": "component/steps/indicator-text-fixed",
