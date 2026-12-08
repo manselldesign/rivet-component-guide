@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-04-heading96">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-display2xl">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -1630,7 +1630,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-hero-statement (Hero – Statement page example, Developer spec checklist) ----------
    Layout: Single, Double or Triple image. Background background/default, no rule. The 80px side padding is the page's layout gutter, so the example has none of its own.
    Text block centered: spacing/responsive/5xl top, spacing/responsive/lg below. Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width.
-   Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default (the same as Hero – Feature and Hero – Split), up to 1000px, spacing/24 above, fluid.
+   Headline display/2xl/caps text/brand, fluid. Body body/md/regular text/default, up to layout/reading-width (800px), spacing/24 above, fluid. Statement has its own, larger type: it does not match Hero – Feature or Hero – Split (2026-12-08).
    Buttons rvt-link Extra-large, Strong first then Normal, centered side by side, spacing/responsive/lg above, spacing/16 apart (also between wrapped rows).
    Photos in a row, spacing/8 apart, spacing/responsive/md below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
    Card (_rvt-hero-statement-card): 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges. */
@@ -1642,9 +1642,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-hero-statement__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+  font:var(--rvt-font-display-2xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
-  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
@@ -1695,10 +1695,10 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
      Photos spacing/responsive/xs above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
      Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
   .rvt-hero-statement{--rvt-spacing-responsive-xs:24px;--rvt-spacing-responsive-md:32px;--rvt-spacing-responsive-lg:36px;--rvt-spacing-responsive-5xl:96px;
-    --rvt-type-size-36-54:36px;--rvt-type-line-height-40-56:36px;--rvt-type-size-16-18:16px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-responsive-md) 0}
+    --rvt-type-size-36-68:36px;--rvt-type-line-height-36-70:36px;--rvt-type-size-18-20:18px;--rvt-type-line-height-28:24px;padding:var(--rvt-spacing-responsive-md) 0}
   .rvt-hero-statement__text{padding:0}
-  .rvt-hero-statement__title{font-size:var(--rvt-type-size-36-54);line-height:var(--rvt-type-line-height-40-56)}
-  .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-16-18);line-height:var(--rvt-type-line-height-28)}
+  .rvt-hero-statement__title{font-size:var(--rvt-type-size-36-68);line-height:var(--rvt-type-line-height-36-70)}
+  .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-18-20);line-height:var(--rvt-type-line-height-28)}
   .rvt-hero-statement__actions{padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-responsive-xs)}
   .rvt-hero-statement__photos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1710,12 +1710,12 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* Fluid type, the same rule as every hero: Mobile size at 375px of hero width up to the Desktop size at 1024px or more, in a straight line, always a whole pixel,
    line height snapped to the 4px grid. It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. The tag stays 14 / 20px at every width. */
 @supports (font-size:round(nearest,1px,1px)){
-  /* Headline 36px up to 54px, line height 1.04 times the size (36/36 ... 54/56), the same as Hero – Feature. */
-  .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0277350),54px),1px);
-    font-size:var(--hst-title);line-height:round(nearest,calc(var(--hst-title) * 1.04),4px)}
-  /* Body 16px up to 18px (16/24, 17/24, 18/28), the same as Hero – Feature and Hero – Split. */
-  .rvt-hero-statement__body{--hst-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
-    font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.5),4px)}
+  /* Headline display/2xl/caps, 36px up to 68px; line height 1.03 times the size, rounded down to an even pixel (36/36, 52/52, 68/70). */
+  .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0493066),68px),1px);
+    font-size:var(--hst-title);line-height:round(down,calc(var(--hst-title) * 1.03),2px)}
+  /* Body body/md/regular, 18px up to 20px (18/24, 19/28, 20/28). */
+  .rvt-hero-statement__body{--hst-body:round(nearest,clamp(18px,calc(18px + (100cqi - 375px) * 0.0030817),20px),1px);
+    font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.4),4px)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-statement__button,.rvt-hero-statement__button svg{transition:none}}
 /* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------

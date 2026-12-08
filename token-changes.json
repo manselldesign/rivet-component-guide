@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -51,6 +51,14 @@
     "shadows": 6
   },
   "componentChanges": [
+    {
+      "component": "Hero – Statement",
+      "change": "Larger type of its own (2026-12-08). Headline uses the new display/2xl/caps (68/70 desktop, 36/36 mobile); intro uses body/md/regular (20/28 desktop, 18/24 mobile). Hero – Feature and Hero – Split are unchanged.",
+      "use": {
+        "headline": "--rvt-font-display-2xl-caps",
+        "intro": "--rvt-font-body-md-regular"
+      }
+    },
     {
       "component": "Text input, textarea, select — input/input.scss",
       "change": "Dark and Crimson: field border, text and icons use cream (#faf6ef). Light looks the same.",
@@ -2705,6 +2713,34 @@
         "note": "Each Figma text style becomes one --rvt-font-* shorthand (font: weight size/line-height family). The shorthand never carries width or extra axes: 'spec' lists every axis the style uses in Figma (width, ytas, ytlc, slant) and 'alsoSet' is exactly what to declare after the shorthand (font-stretch, font-variation-settings, letter-spacing, text-transform, text-decoration). Declare font-stretch after the shorthand, which resets it. 'rename' = same values as today's code token; 'rename + value change' = closest code token, valueChanges lists what moves to Figma's spec; 'add' = no code token yet.",
         "styles": [
           {
+            "name": "display/2xl/caps",
+            "css": "--rvt-font-display-2xl-caps",
+            "spec": {
+              "font": "Roboto Flex",
+              "weight": 825,
+              "width": 100,
+              "size": {
+                "desktop": 68,
+                "mobile": 36
+              },
+              "lineHeight": {
+                "desktop": 70,
+                "mobile": 36
+              },
+              "textTransform": "uppercase",
+              "slant": -10
+            },
+            "codeToday": null,
+            "action": "add",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-36-68)/var(--rvt-type-line-height-36-70) var(--rvt-font-family-sans-display)",
+            "alsoSet": {
+              "font-stretch": "var(--rvt-font-width-normal)",
+              "font-variation-settings": "var(--rvt-font-axes-display-caps)",
+              "text-transform": "uppercase"
+            },
+            "usedBy": "Hero – Statement headline (2026-12-08)"
+          },
+          {
             "name": "display/xl/caps",
             "css": "--rvt-font-display-xl-caps",
             "spec": {
@@ -4665,6 +4701,14 @@
           "action": "rename"
         },
         {
+          "name": "type/size/36-68",
+          "css": "--rvt-type-size-36-68",
+          "desktop": 68,
+          "mobile": 36,
+          "codeToday": null,
+          "action": "add"
+        },
+        {
           "name": "type/size/40-48",
           "css": "--rvt-type-size-40-48",
           "desktop": 48,
@@ -4849,6 +4893,14 @@
           "mobile": 32,
           "codeToday": "--rvt-size-36-56",
           "action": "rename"
+        },
+        {
+          "name": "type/line-height/36-70",
+          "css": "--rvt-type-line-height-36-70",
+          "desktop": 70,
+          "mobile": 36,
+          "codeToday": null,
+          "action": "add"
         },
         {
           "name": "type/line-height/40-44",

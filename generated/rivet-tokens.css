@@ -106,6 +106,7 @@
 	--rvt-type-size-32-52: 52px;
 	--rvt-type-size-36-54: 54px;
 	--rvt-type-size-36-56: 56px;
+	--rvt-type-size-36-68: 68px; /* 2026-12-08: display/2xl (Hero – Statement headline) */
 	--rvt-type-size-40-48: 48px;
 	--rvt-type-size-42: 42px;
 	--rvt-type-size-42-68: 68px;
@@ -130,6 +131,7 @@
 	--rvt-type-line-height-36-40: 40px;
 	--rvt-type-line-height-36-44: 44px;
 	--rvt-type-line-height-36-56: 56px;
+	--rvt-type-line-height-36-70: 70px; /* 2026-12-08: display/2xl */
 	--rvt-type-line-height-40-44: 44px;
 	--rvt-type-line-height-40-56: 56px;
 	--rvt-type-line-height-42-68: 68px;
@@ -230,6 +232,7 @@
 		--rvt-type-size-32-52: 32px;
 		--rvt-type-size-36-54: 36px;
 		--rvt-type-size-36-56: 36px;
+		--rvt-type-size-36-68: 36px;
 		--rvt-type-size-40-48: 40px;
 		--rvt-type-size-42-68: 42px;
 		--rvt-type-size-56-64: 56px;
@@ -246,6 +249,7 @@
 		--rvt-type-line-height-36-40: 36px;
 		--rvt-type-line-height-36-44: 36px;
 		--rvt-type-line-height-36-56: 32px;
+		--rvt-type-line-height-36-70: 36px;
 		--rvt-type-line-height-40-44: 40px;
 		--rvt-type-line-height-40-56: 36px;
 		--rvt-type-line-height-42-68: 42px;
@@ -740,6 +744,7 @@
 }
 
 :root {
+	--rvt-font-display-2xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-36-68)/var(--rvt-type-line-height-36-70) var(--rvt-font-family-sans-display); /* 2026-12-08: Hero – Statement headline */
 	--rvt-font-display-xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-sans-display);
 	--rvt-font-display-xl-strong: var(--rvt-font-weight-700) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-sans-display);
 	--rvt-font-display-lg-caps: var(--rvt-font-weight-825) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display);
