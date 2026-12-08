@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-display2xl">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-card-feature">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -2068,23 +2068,31 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 }
 /* ---------- rvt-card-feature (Card-feature page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 444px, Horizontal 1400px Desktop frames) x Layout (Image, Sticker, Plain). No Style axis.
-   Surface: background/raised, 1px border/default drawn inside and on top of the picture (so it adds nothing to the size), no radius, no shadow.
+   Colors (contrast surface, 2026-12-08): the card always takes the opposite surface of the section it sits on, so it stands out. One set of component tokens,
+   set once per theme in rivet-tokens.css; the card CSS only reads them:
+     component/card-feature/background  Light brand/main (crimson) | Dark base/dark | Crimson base/ultra-light (white)
+     component/card-feature/title       eyebrow, title, arrow icon: white | white | brand/main
+     component/card-feature/text        description: white | white | base/body
+     component/card-feature/border      arrow box lines: white | white | brand/main
+     component/card-feature/hover       arrow box fill on hover: brand/dark | base/main | brand/ultra-light
+     component/card-feature/edge        2px edge outside the card: transparent | white | transparent
+   Surface: no radius, no shadow, no border on Light and Crimson; on Dark a 2px white edge outside the card (alone or in a grid). In a grid, feature cards sit spacing/4 apart.
    Picture runs edge to edge, outside the text padding. Image: 3:2 (Horizontal: 650 x 467 beside the text, the text centered next to it).
    Sticker: bare 148px sticker in color/brand/main centered on a 3:2 component/card/sticker-background block (Horizontal: 466 x 311 block, 154px sticker,
    as tall as the card). The block and sticker are the same in every theme. Plain: no picture.
    Text padding: spacing/responsive/xs all sides (32px) on every type above phones (Vertical and Horizontal).
-   Strong badge spacing/16 below; eyebrow tag/sm/caps text/brand, 2px in, spacing/8 below; title display/2xs/strong text/brand (23/28, 20/24 on Mobile);
-   description body/sm/regular text/default spacing/16 above (Horizontal: up to 750px wide).
+   Strong badge spacing/16 below (1px white component/badge/ring); eyebrow tag/sm/caps card-feature/title, 2px in, spacing/8 below; title display/2xs/strong card-feature/title (23/28, 20/24 on Mobile);
+   description body/sm/regular card-feature/text spacing/16 above (Horizontal: up to 750px wide).
    Arrow box clearance (above phones): the last text block stops spacing/8 short of the arrow box (16px in from the right padding edge), so text never touches it.
-   Arrow box: spacing/responsive/md (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px border/default on its top and left (drawn inside), 16px arrow in icon/brand. Decorative.
-   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
-   and the arrow box fills (background/tint on Light, background/default on Dark and Crimson), instantly (no transition); the arrow color and the borders stay as they are.
+   Arrow box: spacing/responsive/md (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px card-feature/border on its top and left (drawn inside), 16px arrow in card-feature/title. Decorative.
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: the title underlines (color unchanged)
+   and the arrow box fills with card-feature/hover, instantly (no transition); the arrow color and the lines stay as they are.
    The arrow box fills with the same hover. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): padding spacing/responsive/xs top and sides (24px) and spacing/responsive/2xl bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/responsive/md),
    and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
 .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-8);
-  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-background-raised);border-radius:0}
-.rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px var(--rvt-border-default)}
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-component-card-feature-background);border-radius:0}
+.rvt-card-feature::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:0 0 0 2px var(--rvt-component-card-feature-edge)} /* edge: 2px outside the card, white on Dark only (transparent on Light and Crimson) */
 .rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-card-feature__media{position:relative;flex:none;margin:0;aspect-ratio:3/2}
 .rvt-card-feature__image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--rvt-image-focus,50% 0%)}
@@ -2093,10 +2101,10 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-feature__body{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:var(--cf-pad)}
 /* Keep text clear of the arrow box (2026-12-02, padding 24 all around): the last text block stops spacing/8 before the box (40 - 24 + 8 = 24px in from the padding edge), Desktop and Mobile. */
 .rvt-card-feature__body>:last-child{padding-right:calc(var(--cf-arrow) - var(--cf-pad) + var(--rvt-spacing-8))}
-.rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16)}
-.rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-text-brand);
+.rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16);box-shadow:0 0 0 1px var(--rvt-component-badge-ring)}
+.rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-component-card-feature-title);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
-.rvt-card-feature__title{margin:0;color:var(--rvt-text-brand);
+.rvt-card-feature__title{margin:0;color:var(--rvt-component-card-feature-title);
   font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-feature__link{color:inherit;text-decoration:none}
 /* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
@@ -2104,18 +2112,17 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-feature__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-feature__link:focus-visible{outline:none}
 /* Hover anywhere on the card: the title underline and the arrow box fill show together. */
-.rvt-card-feature:hover .rvt-card-feature__link-text{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card-feature__desc{margin:0;overflow-wrap:break-word;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
+.rvt-card-feature:hover .rvt-card-feature__link-text{text-decoration:underline} /* the title keeps its color; only the underline shows */
+.rvt-card-feature__desc{margin:0;overflow-wrap:break-word;padding-top:var(--rvt-spacing-16);color:var(--rvt-component-card-feature-text);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-feature__arrow{position:absolute;right:0;bottom:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--cf-arrow);height:var(--cf-arrow);
-  z-index:2;box-shadow:inset 1px 1px 0 0 var(--rvt-border-default);color:var(--rvt-icon-brand)}
+  z-index:2;box-shadow:inset 1px 1px 0 0 var(--rvt-component-card-feature-border);color:var(--rvt-component-card-feature-title)}
 .rvt-card-feature__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
-/* The arrow box fill uses the accordion's two theme tokens: background/tint (its hover fill) and background/default (the page fill it rests on).
-   Light: the card is white, so the box fills with background/tint (cream), exactly like the accordion row. Dark and Crimson: the card's background/raised is already
-   the same color as background/tint, so the box fills with background/default, the other color of the pair. The box's top and left lines stay. Instant, like the underline.
+/* Hover anywhere on the card: the arrow box fills with component/card-feature/hover (one token, set per theme). The box's top and left lines stay. Instant, like the underline.
    The arrow box sits inside the title link (above its card-wide area) so it can be hovered and is still part of the one card link. */
-.rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-background-tint)}
-:is(.rvt-theme-dark,.rvt-theme-crimson) .rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-background-default)}
+.rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-component-card-feature-hover)}
+/* Grids of feature cards: spacing/4 between cards, rows and columns (other card grids keep spacing/16). */
+:is(.rvt-card-grid,.rvt-section-intro__grid):has(>li>.rvt-card-feature){gap:var(--rvt-spacing-4)}
 /* Horizontal (Desktop): picture beside the text. Image 650 of 1400 wide at 650:467; Sticker block 466 of 1400 wide, at least 466:311, stretching to the card's height. */
 @media (min-width:768px){
   .rvt-card-feature--horizontal{flex-direction:row;align-items:flex-start}
@@ -3317,6 +3324,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp>.lp-band.lp-band--theme,.lp>.lp-band.lp-band--quote{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl));padding-bottom:0}
 .lp>.lp-sec:not(.lp-sec--head){padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl))}
 .lp>.lp-sec.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-responsive-4xl))}
+.lp>.lp-band--theme.lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading,var(--rvt-spacing-responsive-4xl))} /* a themed band that starts with a heading (Card Grid Page card grids) */
 .lp>.lp-edge-top.lp-edge-top{padding-top:var(--rvt-layout-section-edge,var(--rvt-spacing-responsive-5xl))}
 .lp>.lp-edge-bottom.lp-edge-bottom{padding-bottom:var(--rvt-layout-section-edge,var(--rvt-spacing-responsive-5xl))}
 .lp>.lp-edge-top.lp-edged-top{padding-top:0}
@@ -6622,10 +6630,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const featured = lpH(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('horizontal', 'image')), f.img, '', ''), 'rvt-card-feature__title', 2);
     const grid = (g, offset) => lpSectionIntro({meta: g.meta, title: g.title, body: g.body}, g.cards.map((c, i) => card(c, i + offset)), 'cards');
     return `<main class="lp lp--card-grid">
-      <div class="lp-band lp-band--theme" data-band><div class="wrap">${hero}</div></div>
+      <div class="lp-band lp-band--theme"><div class="wrap">${hero}</div></div>
       <section class="wrap lp-sec">${featured}</section>
-      <section class="wrap lp-sec lp-sec--head">${grid(d.grid1, 0)}</section>
-      <section class="wrap lp-sec lp-sec--head">${grid(d.grid2, 6)}</section>
+      <section class="lp-band lp-band--theme lp-sec--head" data-band><div class="wrap">${grid(d.grid1, 0)}</div></section>
+      <section class="lp-band lp-band--theme lp-sec--head" data-band><div class="wrap">${grid(d.grid2, 6)}</div></section>
       <section class="wrap lp-sec lp-sec--pagination">${paginationEl(d.page, d.pages, d.last, `${d.grid1.title}, pages`)}</section>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: 'Related content'}, d.related.map(cgRelated), 'two')}</section>
       ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
@@ -7505,7 +7513,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       window.scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'});
       document.getElementById('top').focus({preventScroll: true});
     });
-    /* Theme presets: Light = the feature sections (hero + stats, image hub, quote: [data-band]) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
+    /* Theme presets: Light = the feature sections ([data-band]: hero + stats, image hub, quote; on the Card Grid Page the two card grids, with the hero and featured card Light, 2026-12-08) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
     const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); applySectionEdges(getTheme()); };
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */

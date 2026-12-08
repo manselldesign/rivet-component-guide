@@ -29,6 +29,14 @@ A feature card is a large doorway to a topic, like "Types of financial aid" or "
 - **Vertical:** Use it in grids of two to three cards across
 - **Horizontal:** Use it for one or two big topics in the main column. It stacks to vertical on phones
 
+### Theme
+The card always uses the opposite color of the section it sits on, so it stands out. It changes by itself when the section's theme changes:
+- **Light section:** crimson card with white text
+- **Crimson section:** white card with a crimson title
+- **Dark section:** near-black card with a white edge
+
+In a grid, feature cards sit close together (4px apart), so the row reads as one block of choices.
+
 ### Optional parts
 - **Badge:** One short label, like "New"
 - **Eyebrow:** A small tag above the title, like the section name
@@ -68,22 +76,41 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: 1px `border/default` border drawn inside, on top of the picture, `background/raised` fill, no radius, no shadow. The whole card is one link. Horizontal cards stack like Vertical on Mobile. Images and sticker blocks run edge to edge, outside the content padding.
+Shared rules: the card takes the opposite surface of its section (see Color tokens below). No radius, no shadow, no border on Light and Crimson; on Dark a 2px white edge sits outside the card. The whole card is one link. Horizontal cards stack like Vertical on Mobile. Images and sticker blocks run edge to edge, outside the content padding.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
+| Card surface | `component/card-feature/background` | Same |
+| Edge | 2px `component/card-feature/edge` outside the card (shows on Dark only). Adds nothing to the size | Same |
 | Image (Vertical) | Full width, 3:2, at the top | Same |
 | Image (Horizontal) | 650 × 467px, on the left, text column centered beside it | Stacks like Vertical |
 | Sticker block (Vertical) | Full width, 3:2, `component/card/sticker-background`, 148px sticker in `color/brand/main` centered. Same in every theme | Same, 118px sticker |
 | Sticker block (Horizontal) | 466 × 311px, as tall as the card, `component/card/sticker-background`, 154px sticker centered | Stacks like Vertical |
 | Content padding | `spacing/24` all sides (24px), Vertical and Horizontal | `spacing/24` all sides (24px) |
-| Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/16` below | Same |
-| Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `--rvt-font-tracking-xl`), `text/brand`, `spacing/8` below | Same |
-| Title | `display/2xs/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/brand` | `display/2xs/strong` (20 / 24px) |
+| Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `component/badge/ring` outside, `spacing/16` below | Same |
+| Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `--rvt-font-tracking-xl`), `component/card-feature/title`, `spacing/8` below | Same |
+| Title | `display/2xs/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/title` | `display/2xs/strong` (20 / 24px) |
 | Title (Horizontal, tablet) | Fluid, following the card's own width: 23 / 28px when the card is 832px or wider, shrinking in a straight line to 20 / 24px at 640px. Size is always a whole pixel; line height moves in 4px steps (24, 28px) | Stacks like Vertical |
-| Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/16` (16px) above | Same as Desktop |
+| Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/text`, `spacing/16` (16px) above | Same as Desktop |
 | Description (Horizontal) | Up to 750px wide | Stacks like Vertical |
-| Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `border/default` on top and left, 16px `rvt-arrow-right` in `icon/brand` centered. Decorative | 32 × 32px |
+| Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |
 | Arrow box clearance | The last text block (description, or the title if there is none) stops `spacing/8` before the arrow box: `spacing/24` (24px) in from the right padding edge. Long words wrap | Same |
-| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow box fills with `background/tint` on Light, `background/default` on Dark and Crimson (the two fills the accordion uses). Instant, no transition. The arrow color and the borders stay as they are | Same |
+| Hover | When the pointer is anywhere on the card: the title keeps its color and gets the standard underline (2px, at the font's own underline position, no offset), and the arrow box fills with `component/card-feature/hover`. Instant, no transition. The arrow color and the lines stay as they are | Same |
 | Focus | 2px `border/accent-strong` ring right outside the card, no gap | Same |
+| In a card grid | `spacing/4` (4px) between cards, rows and columns. Other card types keep `spacing/16` | Same |
+
+### Color tokens
+
+One set of tokens, with a value for each theme. The theme class on the section (`.rvt-theme-light`, `.rvt-theme-dark`, `.rvt-theme-crimson`) picks the value, so the card needs no theme rules of its own.
+
+| Token | Used for | Light | Dark | Crimson |
+| --- | --- | --- | --- | --- |
+| `--rvt-component-card-feature-background` | Card surface | `color/brand/main` #990000 | `color/base/dark` #14181a | `color/base/ultra-light` #ffffff |
+| `--rvt-component-card-feature-title` | Eyebrow, title, arrow icon | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/brand/main` #990000 |
+| `--rvt-component-card-feature-text` | Description | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/base/body` #343c42 |
+| `--rvt-component-card-feature-border` | Arrow box lines | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/brand/main` #990000 |
+| `--rvt-component-card-feature-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/main` #1f2528 | `color/brand/ultra-light` #fdfaf7 |
+| `--rvt-component-card-feature-edge` | 2px edge outside the card | transparent | `color/base/ultra-light` #ffffff | transparent |
+| `--rvt-component-card-sticker-background` | Sticker block (unchanged) | `color/brand/extra-light` #faf6ef | Same | Same |
+
+Contrast: every text color passes WCAG 2.1 AA on its card surface (white on #990000 is 8.3:1, white on #14181a is 18:1, #990000 on white is 8.3:1, #343c42 on white is 11:1).

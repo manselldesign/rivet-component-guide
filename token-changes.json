@@ -42,7 +42,7 @@
     "After that, Figma and code match 1:1. New tokens start in Figma; name suggestions go through 'namingSuggestions'."
   ],
   "summary": {
-    "themeColors": 147,
+    "themeColors": 153,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 81,
@@ -276,6 +276,18 @@
       "change": "No change. Current page stays the crimson background-brand fill (matches aria-current today).",
       "use": {
         "current page": "--rvt-background-brand"
+      }
+    },
+    {
+      "component": "Feature card",
+      "change": "2026-12-08: contrast surface. The card takes the opposite surface of its section (crimson on Light, white on Crimson, near-black with a 2px white edge on Dark). Swap background/raised, border/default, text/brand, text/default, text/accent and the old hover fills on the card for the new card-feature tokens. Feature cards in a grid sit spacing/4 apart.",
+      "use": {
+        "card surface": "--rvt-component-card-feature-background",
+        "eyebrow, title, arrow": "--rvt-component-card-feature-title",
+        "description": "--rvt-component-card-feature-text",
+        "arrow box lines": "--rvt-component-card-feature-border",
+        "arrow box hover fill": "--rvt-component-card-feature-hover",
+        "edge (2px outside)": "--rvt-component-card-feature-edge"
       }
     }
   ],
@@ -2644,6 +2656,96 @@
             "replaces": null,
             "action": "add (new)",
             "figmaChange": "2026-10-30: added in Figma. Sticker container behind stickers in Feature cards. Same in every theme. Matches the fixed color the build already uses, so nothing changes visually."
+          },
+          {
+            "name": "component/card-feature/background",
+            "css": "--rvt-component-card-feature-background",
+            "light": "#990000",
+            "dark": "#14181a",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-color-brand-main",
+              "dark": "--rvt-color-base-dark",
+              "crimson": "--rvt-color-base-ultra-light"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Card surface. The card always takes the opposite surface of its section."
+          },
+          {
+            "name": "component/card-feature/title",
+            "css": "--rvt-component-card-feature-title",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#990000",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-base-ultra-light",
+              "crimson": "--rvt-color-brand-main"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Eyebrow, title and arrow icon. The card always takes the opposite surface of its section."
+          },
+          {
+            "name": "component/card-feature/text",
+            "css": "--rvt-component-card-feature-text",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#343c42",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-base-ultra-light",
+              "crimson": "--rvt-color-base-body"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Description. The card always takes the opposite surface of its section."
+          },
+          {
+            "name": "component/card-feature/border",
+            "css": "--rvt-component-card-feature-border",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#990000",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-base-ultra-light",
+              "crimson": "--rvt-color-brand-main"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box lines. The card always takes the opposite surface of its section."
+          },
+          {
+            "name": "component/card-feature/hover",
+            "css": "--rvt-component-card-feature-hover",
+            "light": "#6d0808",
+            "dark": "#1f2528",
+            "crimson": "#fdfaf7",
+            "cssValue": {
+              "light": "--rvt-color-brand-dark",
+              "dark": "--rvt-color-base-main",
+              "crimson": "--rvt-color-brand-ultra-light"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box fill on hover. The card always takes the opposite surface of its section."
+          },
+          {
+            "name": "component/card-feature/edge",
+            "css": "--rvt-component-card-feature-edge",
+            "light": "transparent",
+            "dark": "#ffffff",
+            "crimson": "transparent",
+            "cssValue": {
+              "light": "transparent",
+              "dark": "--rvt-color-base-ultra-light",
+              "crimson": "transparent"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: 2px edge outside the card (Dark only). The card always takes the opposite surface of its section."
           },
           {
             "name": "component/steps/indicator-text-fixed",
