@@ -1191,6 +1191,8 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   .rvt-alert__actions{flex-direction:column;align-items:flex-start}
   .rvt-alert--inline .rvt-alert__message{flex:1 1 auto;max-width:none}
   .rvt-alert--inline.has-close .rvt-alert__message{max-width:280px}
+  /* In form fields (Text input, Textarea, Select input, Checkbox, Radio) the message fills the alert, stopping spacing/8 short of the 12px close button. */
+  :is(.rvt-text-input,.rvt-textarea,.rvt-select-input,.rvt-checkbox,.rvt-radio-input) .rvt-alert--inline.has-close .rvt-alert__message{max-width:none;padding-right:calc(12px + var(--rvt-spacing-8))}
 }
 /* ---------- Example option: radio group beside "Select type" (e.g. Billboard "Links: One button / Multiple links") ----------
    rvt-radio, Type=Inline: options side by side, spacing/24 apart; option text action/lg/regular text/strong, spacing/8 from the circle.
@@ -2386,6 +2388,31 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-text-input__clear svg{display:block;width:16px;height:16px;fill:currentColor}
 .rvt-text-input__clear:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
 .rvt-text-input__clear[hidden]{display:none}
+/* ---------- rvt-textarea (Textarea page example, Developer spec checklist) ----------
+   Same frame as rvt-text-input: label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), helper text, then the field.
+   spacing/8 between the label, message and field block; helper text sits spacing/4 above the field.
+   Field: fills its container (the form column sets the width, 640px in Figma), 164px tall (no token), spacing/16 top and bottom, spacing/12 sides.
+   1px component/input/border drawn inside, no fill, no radius. Value body/sm/regular component/input/text.
+   Resize: readers drag the corner to make it taller (resize: vertical; never narrower or wider, so it keeps filling the form column; never shorter than 164px).
+   The grip is rvt-resize-12 (12px) in component/input/icon, 2px in from the right and bottom; it sits on top of the browser's own grip, which is made transparent.
+   Focus: 2px border/accent-strong ring, 2px outside the field (Figma Focus ring: outside stroke, 2px clear of the field). No hover state. Sizes don't change on Mobile. */
+.rvt-textarea-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-textarea{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-textarea__label{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-textarea__required{color:var(--rvt-text-required)}
+.rvt-textarea .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-textarea__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-textarea__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-textarea__field{position:relative;display:block;width:100%}
+.rvt-textarea__input{box-sizing:border-box;display:block;width:100%;height:164px;min-height:164px;margin:0;padding:var(--rvt-spacing-16) var(--rvt-spacing-12);
+  border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--rvt-component-input-border);background:transparent;color:var(--rvt-component-input-text);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  resize:vertical;outline:0;-webkit-appearance:none;appearance:none}
+.rvt-textarea__input::-webkit-resizer{background:transparent}
+.rvt-textarea__input:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-textarea__grip{position:absolute;right:2px;bottom:2px;display:block;width:12px;height:12px;fill:var(--rvt-component-input-icon);pointer-events:none}
 /* ---------- rvt-radio-input (Radio page example, Developer spec checklist) ----------
    Same frame as rvt-checkbox: group label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), optional helper text, then the options.
    spacing/8 between the label, message and options block; helper text sits spacing/4 above the options; stacked options sit spacing/12 apart;
@@ -4646,6 +4673,45 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
+  /* rvt-textarea example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question.
+     Default is empty, as readers first see it. Info and Success messages can be dismissed, as in the component. Danger is required, empty and invalid. */
+  const TEXTAREAS = [
+    {status: 'default', label: 'Why are you interested in this program?', value: '', maxlength: 500,
+      helper: '500 characters max.'},
+    {status: 'info', word: 'Info', glyph: 'info', close: true, label: 'Research interests', maxlength: 300,
+      value: 'I want to study how small towns in southern Indiana plan for flooding.',
+      message: 'Name a faculty member whose work fits yours.', helper: '300 characters max.'},
+    {status: 'success', word: 'Success', glyph: 'check', close: true, label: 'Comments about the event', maxlength: 500,
+      value: 'The panel on study abroad was really helpful. More time for questions would be great.',
+      message: 'Your comments were saved.', helper: '500 characters max.'},
+    {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Tell us about yourself',
+      value: 'I grew up in Columbus, Indiana, and worked at my family’s hardware store through high school. That job taught me how to talk with people, keep track of orders and solve problems on the spot. In college I want to keep building those skills while I study business and design, and I hope to join a few student organizations along the way. I also want to spend a summer abroad and work with a local business while I’m there.',
+      message: 'This is over the suggested 50 words. Shorter answers are easier to review.', helper: 'Suggested length: 50 words.'},
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'What do you plan to study?', value: '', maxlength: 500,
+      message: 'Enter at least 50 characters about your plans.', helper: '50 to 500 characters.'}
+  ];
+  /* A native <textarea>, so typing, autofill and screen readers work for free. The status message and helper text are read with the field;
+     Danger marks it required and invalid. The grip is the 12px Rivet resize glyph (rvt-resize-12), decorative. */
+  const TEXTAREA_GRIP = 'm11.707 7.707-4 4-1.414-1.414 4-4zm-.5-4.5-8 8-1.414-1.414 8-8z'; // rvt-resize-12
+  const textareaEl = g => {
+    const id = `ta-${g.status}`;
+    const notes = [g.message && `${id}-msg`, `${id}-help`].filter(Boolean).join(' ');
+    return `<div class="rvt-textarea">
+      <label class="rvt-textarea__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-textarea__required" aria-hidden="true">*</span>' : ''}</label>
+      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+        <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(g.glyph)}</span></span>
+        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+      </div>` : ''}
+      <div class="rvt-textarea__content">
+        <p class="rvt-textarea__helper" id="${id}-help">${esc(g.helper)}</p>
+        <div class="rvt-textarea__field">
+          <textarea class="rvt-textarea__input" id="${id}" aria-describedby="${notes}"${g.maxlength ? ` maxlength="${g.maxlength}"` : ''}${g.required ? ' required aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>${esc(g.value)}</textarea>
+          <svg class="rvt-textarea__grip" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${TEXTAREA_GRIP}"/></svg>
+        </div>
+      </div>
+    </div>`;
+  };
   /* rvt-dialog sample content. The status stickers are the Rivet check, minus and x stickers (rivet-stickers, 80 x 80). */
   const DIALOG_STICKER = {
     fill: 'M40 16c-13.255 0-24 10.745-24 24s10.745 24 24 24 24-10.745 24-24-10.745-24-24-24Z',
@@ -5989,6 +6055,21 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         });
         /* The sample search stays on the page. */
         stage.querySelectorAll('.rvt-text-input__input').forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); }));
+      }
+    },
+    /* rvt-textarea: one type, so no dropdown. Every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    textarea: {
+      maxWidth: 640, // Figma rvt-textarea, every frame (all statuses and states) is 640px wide, the form column width
+      html: () => `<div class="rvt-textarea-stack">${TEXTAREAS.map(textareaEl).join('')}</div>`,
+      wire: stage => {
+        stage.querySelectorAll('.rvt-alert__close').forEach(btn => btn.addEventListener('click', () => {
+          const alert = btn.closest('.rvt-alert');
+          const field = btn.closest('.rvt-textarea').querySelector('.rvt-textarea__input');
+          alert.hidden = true;
+          /* The field moves up into the message's place; focus goes to the field so keyboard users keep their place. */
+          field.setAttribute('aria-describedby', field.getAttribute('aria-describedby').split(' ').filter(x => x !== alert.id).join(' '));
+          field.focus();
+        }));
       }
     },
     dialog: {

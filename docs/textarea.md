@@ -65,7 +65,7 @@ Check these before the page goes live. Each one names who owns it.
 
 - **Field:** no fill, no radius, 1px `component/input/border` on all sides
 - **Value:** `body/sm/regular` (16 / 24px), `component/input/text`
-- **Resize handle:** the browser's native grip (`resize: both`), shown as `rvt-resize-12` (12px), `component/input/icon`, 2px in from the right and bottom
+- **Resize handle:** readers drag the corner to make the field taller (`resize: vertical`, never shorter than 164px; the width always fills the container). The grip is `rvt-resize-12` (12px), `component/input/icon`, 2px in from the right and bottom, drawn over the browser's own grip
 - **Focus:** 2px `border/accent-strong` ring, 2px outside the field
 - **Label:** `heading/sm/strong` (16 / 20px, weight 700, width 110%), `text/strong`, `text/required` asterisk
 - **Status messages:** `rvt-alert` (Inline) between the label and helper text, `spacing/8` above and below
