@@ -7010,7 +7010,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const r = await fetch('components.json', {cache: 'no-store'});
     if (!r.ok) throw new Error('components.json ' + r.status);
     const data = await r.json();
-    list = (data.components || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    /* A–Z by name. An item can set "sortAs" in components.json to sort under another name; if it ties with that name, the item with sortAs goes first
+       (Card grid sets sortAs "Card" so it sits above every card). */
+    list = (data.components || []).slice().sort((a, b) => (a.sortAs || a.name).localeCompare(b.sortAs || b.name) || (b.sortAs ? 1 : 0) - (a.sortAs ? 1 : 0));
     /* Layouts are optional: the guide still loads if layouts.json is missing. */
     try {
       const lr = await fetch('layouts.json', {cache: 'no-store'});

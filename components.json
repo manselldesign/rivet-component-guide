@@ -90,6 +90,7 @@
     {
       "slug": "card-grid",
       "name": "Card grid — internal use",
+      "sortAs": "Card",
       "summary": "A row of cards of one kind, with an optional intro. A working tool for our team, not an official Rivet component.",
       "status": "ready-for-dev",
       "updated": "2026-12-06",
