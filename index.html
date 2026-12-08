@@ -7576,7 +7576,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     mark();
     /* Examples are rebuilt when the type or theme changes: mark the new parts. */
     let queued = false;
-    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } })
+    new MutationObserver(() => { if (!queued) { queued = true; setTimeout(() => { queued = false; mark(); }, 0); } })
       .observe(document.body, {childList: true, subtree: true});
     /* Never hide something a keyboard user lands on. */
     document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-rv]:not(.is-in)'); if (el) reveal(el, 0); });
