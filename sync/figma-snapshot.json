@@ -1703,7 +1703,7 @@
           "type": "COLOR",
           "value": "@color/base/ultra-light"
         },
-        "component/badge/ring": {
+        "border/ring": {
           "type": "COLOR",
           "value": "@color/base/ultra-light"
         },

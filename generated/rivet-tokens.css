@@ -349,7 +349,7 @@
 	--rvt-border-success-fixed: var(--rvt-color-status-success-main);
 	--rvt-border-warning: var(--rvt-color-status-warning-border);
 	--rvt-border-warning-fixed: var(--rvt-color-status-warning-main);
-	--rvt-component-badge-ring: var(--rvt-color-base-ultra-light);
+	--rvt-border-ring: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
 	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
@@ -514,7 +514,7 @@
 	--rvt-border-success-fixed: var(--rvt-color-status-success-main);
 	--rvt-border-warning: var(--rvt-color-status-warning-border);
 	--rvt-border-warning-fixed: var(--rvt-color-status-warning-main);
-	--rvt-component-badge-ring: var(--rvt-color-base-ultra-light);
+	--rvt-border-ring: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
 	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
@@ -679,7 +679,7 @@
 	--rvt-border-success-fixed: var(--rvt-color-status-success-main);
 	--rvt-border-warning: var(--rvt-color-status-warning-border);
 	--rvt-border-warning-fixed: var(--rvt-color-status-warning-main);
-	--rvt-component-badge-ring: var(--rvt-color-base-ultra-light);
+	--rvt-border-ring: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
 	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);

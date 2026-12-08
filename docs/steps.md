@@ -19,6 +19,18 @@ A numbered row of steps that shows readers where they are in a longer process an
 - Don't use it for pages in a series of articles. Use series nav instead
 - Don't use it for one or two steps. Plain headings are enough
 
+## Default or Vertical?
+**Is there room for every step side by side?**
+
+| Behind the steps | Examples | Use |
+| --- | --- | --- |
+| A full-width page with a short process | Undergraduate application, five sections | Default |
+| A form that fills the main column | Scholarship application | Default |
+| A process with three to five short labels | Orientation sign-up | Default |
+| A narrow sidebar beside the form | Financial aid checklist in the side menu | Vertical |
+| Long step labels that would crowd a row | Housing contract with detailed section names | Vertical |
+| A small panel or dialog | Account setup in a web app | Vertical |
+
 ## Types
 
 ### Type
@@ -26,14 +38,10 @@ A numbered row of steps that shows readers where they are in a longer process an
 - **Vertical:** Use it in narrow spaces or on phones, like a sidebar. Steps stack top to bottom
 
 ### Step status
-- **Default:** A step the reader hasn't reached yet or that has nothing to report
-- **Success:** A step that's complete
-- **Warning:** A step that needs attention but won't block the reader
-- **Danger:** A step with a problem the reader must fix, like a missing document
-
-### Step style
-- **Number:** Shows the step's number
-- **Icon:** Shows an icon instead, like a check mark for a finished step
+- **Default:** A step the reader hasn't reached yet or that has nothing to report. Shows its number
+- **Success:** A step that's complete. Shows a check mark
+- **Warning:** A step that needs attention but won't block the reader. Shows a minus
+- **Danger:** A step with a problem the reader must fix, like a missing document. Shows an exclamation mark
 
 ### Selected
 - **Selected:** The step the reader is on now. Mark only one step at a time
@@ -59,23 +67,25 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: number circles have a full radius. The selected step's number and label use the strong weight. Default type connects steps with a 1px `border/default` line on both sides of the circle. Icons come from the Rivet icon library (`rvt-pencil`, `rvt-check`, `rvt-minus`, `rvt-exclamation-mark`). Sizes don't change on Mobile.
+Shared rules: circles are full round. The current step uses the strong weight and `aria-current="step"`. Steps without a status show their number; Success, Warning and Danger always show their icon (`rvt-check`, `rvt-minus`, `rvt-exclamation-mark`), so status never relies on color alone. Sizes don't change on Mobile. When the Default row doesn't fit, it scrolls sideways like Subnav: no scrollbar, it runs to the screen edge on Mobile, the scroll fade shows while there's more, and the current step starts in view.
 
 | Element | Default (row) | Vertical |
 | --- | --- | --- |
-| Number circle | 40 × 40px | 32 × 32px |
-| Number | `action/lg/regular` (16 / 24px); selected `action/lg/strong` | Same |
-| Icon (Icon style) | 16px, centered in the circle | 16px, centered in the circle |
+| Circle | 40 × 40px | 32 × 32px |
+| Number | `action/lg/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`); selected `action/lg/strong` (weight 600) | Same |
+| Icon (status steps) | 16px, centered in the circle | 16px, centered in the circle |
 | Circle side padding | `spacing/4` (4px) left and right | `spacing/4` (4px) top and bottom |
-| Connector line | 1px `border/default`, fills the space on each side of the circle | 1px `border/default`, 16px long |
-| Gap, circle to label | `spacing/12` (12px), label below | `spacing/16` (16px), label to the right |
+| Connector line | 1px `border/default`, fills the space on each side of the circle | 1px `border/default`, 16px long, under each circle except the last |
+| Gap, circle to label | `spacing/8` (8px), label below | `spacing/8` (8px), label to the right |
 | Label padding | `spacing/12` (12px) left and right | None |
-| Label | `action/sm/regular` (14 / 20px), `text/default`; selected `action/sm/strong`, `text/strong` | Same |
+| Label | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, centered, one line; selected `action/sm/strong` (weight 600), `text/strong` | Same, left aligned |
 
 | Step status | Circle | Number or icon |
 | --- | --- | --- |
-| Default | `background/default` fill, 1px `border/default` | `text/strong` |
-| Default, selected | `background/brand` fill, 1px `border/accent` | `text/inverse` |
-| Success | `background/success-strong` | `color/base/ultra-light` |
-| Warning | `background/warning-strong` | `color/base/main` |
-| Danger | `background/danger-strong` | `color/base/ultra-light` |
+| Default | `background/default` fill, 1px `border/default` | Number, `text/strong` |
+| Default, selected | `background/inverse` fill (main black in Light, white in Dark and Crimson), 1px `border/ring` outside | Number, `text/inverse` |
+| Success | `background/success-strong`, 1px `border/ring` outside | `rvt-check`, `component/steps/indicator-text-fixed` |
+| Warning | `background/warning-strong`, 1px `border/ring` outside | `rvt-minus`, `component/steps/indicator-text-warning` |
+| Danger | `background/danger-strong`, 1px `border/ring` outside | `rvt-exclamation-mark`, `component/steps/indicator-text-fixed` |
+
+A selected Success, Warning or Danger step keeps its circle and icon; only the label turns strong. The `border/ring` (white in every theme) sits outside the circle, so it adds nothing to the size; leave room for it (and the focus ring) inside any scroller.

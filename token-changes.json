@@ -111,7 +111,7 @@
       "change": "No visual change: the build is already right. Badges keep the same colors in Light, Dark and Crimson, with a 1px white ring outside every badge (box-shadow: 0 0 0 1px). Figma now matches. Point the badge at its new component tokens so both sides use the same names.",
       "use": {
         ":is(span, strong).rvt-badge": {
-          "box-shadow color": "--rvt-component-badge-ring"
+          "box-shadow color": "--rvt-border-ring"
         },
         "span.rvt-badge (Subtle)": {
           "--color-background": "--rvt-component-badge-<status>-subtle-background",
@@ -287,6 +287,18 @@
         "description": "--rvt-component-card-feature-text",
         "arrow box lines": "--rvt-component-card-feature-border",
         "arrow box hover fill": "--rvt-component-card-feature-hover"
+      }
+    },
+    {
+      "component": "Ring token rename + Steps — border/ring",
+      "change": "component/badge/ring is now border/ring (--rvt-border-ring), same white value in every theme, so any component can use it. Badges, the feature card badge and the jump-to-top button just swap the name. New: Steps puts the 1px ring outside its filled circles (Success, Warning, Danger and the selected step).",
+      "use": {
+        ":is(span, strong).rvt-badge": {
+          "box-shadow color": "--rvt-border-ring (was --rvt-component-badge-ring)"
+        },
+        ".rvt-steps filled circles": {
+          "box-shadow": "0 0 0 1px var(--rvt-border-ring)"
+        }
       }
     }
   ],
@@ -1777,8 +1789,8 @@
             "action": "add (new)"
           },
           {
-            "name": "component/badge/ring",
-            "css": "--rvt-component-badge-ring",
+            "name": "border/ring",
+            "css": "--rvt-border-ring",
             "light": "#ffffff",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1787,7 +1799,7 @@
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
-            "replaces": null,
+            "replaces": "--rvt-component-badge-ring (component/badge/ring, renamed 2026-12-08, same value)",
             "action": "add (new)"
           },
           {

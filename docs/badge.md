@@ -61,14 +61,14 @@ Check these before the page goes live. Each one names who owns it.
 | Padding | `spacing/12` (12px) left and right, 0 top and bottom | n/a |
 | Corner radius | `border-radius/full` | `border-radius/full` |
 | Border (Subtle only) | 1px inside | 1px inside |
-| Outline (all badges) | 1px white ring outside the badge, `component/badge/ring` (`#ffffff`). Same in Light, Dark and Crimson | Same |
+| Outline (all badges) | 1px white ring outside the badge, `border/ring` (`#ffffff`). Same in Light, Dark and Crimson | Same |
 | Icon | 12 × 12px, can be hidden | 12 × 12px |
 | Icon to label gap | `spacing/4` (4px) | n/a |
 | Label | `heading/xs/strong` (14 / 20px) | n/a |
 
 ### Color
 
-Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`component/badge/ring`, `#ffffff`), so it stands out on dark and crimson backgrounds.
+Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`border/ring`, `#ffffff`), so it stands out on dark and crimson backgrounds.
 
 | Status | Style | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |

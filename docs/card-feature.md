@@ -86,7 +86,7 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Sticker block (Vertical) | Full width, 3:2, `component/card/sticker-background`, 148px sticker in `color/brand/main` centered. Same in every theme | Same, 118px sticker |
 | Sticker block (Horizontal) | 466 × 311px, as tall as the card, `component/card/sticker-background`, 154px sticker centered | Stacks like Vertical |
 | Content padding | `spacing/24` all sides (24px), Vertical and Horizontal | `spacing/24` all sides (24px) |
-| Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `component/badge/ring` outside, `spacing/16` below | Same |
+| Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `border/ring` outside, `spacing/16` below | Same |
 | Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `--rvt-font-tracking-xl`), `component/card-feature/title`, `spacing/8` below | Same |
 | Title | `display/2xs/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/title` | `display/2xs/strong` (20 / 24px) |
 | Title (Horizontal, tablet) | Fluid, following the card's own width: 23 / 28px when the card is 832px or wider, shrinking in a straight line to 20 / 24px at 640px. Size is always a whole pixel; line height moves in 4px steps (24, 28px) | Stacks like Vertical |

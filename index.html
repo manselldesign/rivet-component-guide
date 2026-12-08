@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-card-feature-3">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-08-steps-ring">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -236,7 +236,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    Default = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
 .badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 12px;border-radius:9999px;
   background:#1f2528;color:#ffffff;font-size:14px;line-height:20px;font-weight:var(--w-bold);white-space:nowrap;
-  /* component/badge/ring: 1px white ring outside every badge, same in Light, Dark and Crimson (matches the build) */
+  /* border/ring (was border/ring, renamed 2026-12-08): 1px white ring outside badges, the jump-to-top button and filled Steps circles, same in Light, Dark and Crimson */
   box-shadow:0 0 0 1px #ffffff}
 /* rvt-badge Strong colors are fixed across themes: component/badge/<status>-strong-background / -text / -icon */
 .badge svg{width:12px;height:12px;fill:currentColor;flex:none}
@@ -967,7 +967,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-badge (Badge page example, Developer spec checklist) ----------
    Status: Default, Info, Success, Warning, Danger. Style: Strong (solid fill) or Subtle (tint + 1px border). Layout: Default (icon + label) or Icon Only.
    24px tall, border-radius/full. Default layout hugs its label: spacing/12 sides, spacing/4 icon-to-label gap. Icon Only is a fixed 24 x 24 circle, 12px icon centered.
-   The Subtle 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px component/badge/ring outside.
+   The Subtle 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px border/ring outside.
    Label: heading/xs/strong (14 / 20px, weight 700, width 110%, heading axes). Badge tokens are the same in Light, Dark and Crimson. */
 .rvt-badge-rows{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
 /* Badges in a row sit spacing/16 apart and wrap on narrow screens (rows stay spacing/24 apart). */
@@ -975,7 +975,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-badge{--badge-bg:var(--rvt-component-badge-default-strong-background);--badge-border:transparent;--badge-text:var(--rvt-component-badge-default-strong-text);--badge-icon:var(--rvt-component-badge-default-strong-icon);
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);
   border-radius:var(--rvt-border-radius-full);background:var(--badge-bg);color:var(--badge-text);white-space:nowrap;
-  box-shadow:inset 0 0 0 1px var(--badge-border),0 0 0 1px var(--rvt-component-badge-ring);
+  box-shadow:inset 0 0 0 1px var(--badge-border),0 0 0 1px var(--rvt-border-ring);
   font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-badge svg{display:block;flex:none;width:12px;height:12px;fill:var(--badge-icon)}
 .rvt-badge--icon-only{width:24px;padding:0}
@@ -2121,7 +2121,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    Sticker: bare 148px sticker in color/brand/main centered on a 3:2 component/card/sticker-background block (Horizontal: 466 x 311 block, 154px sticker,
    as tall as the card). The block and sticker are the same in every theme. Plain: no picture.
    Text padding: spacing/responsive/xs all sides (32px) on every type above phones (Vertical and Horizontal).
-   Strong badge spacing/16 below (1px white component/badge/ring); eyebrow tag/sm/caps card-feature/title, 2px in, spacing/8 below; title display/2xs/strong card-feature/title (23/28, 20/24 on Mobile);
+   Strong badge spacing/16 below (1px white border/ring); eyebrow tag/sm/caps card-feature/title, 2px in, spacing/8 below; title display/2xs/strong card-feature/title (23/28, 20/24 on Mobile);
    description body/sm/regular card-feature/text spacing/16 above (Horizontal: up to 750px wide).
    Arrow box clearance (above phones): the last text block stops spacing/8 short of the arrow box (16px in from the right padding edge), so text never touches it.
    Arrow box: spacing/responsive/md (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px card-feature/border on its top and left (drawn inside), 16px arrow in card-feature/title. Decorative.
@@ -2140,7 +2140,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-feature__body{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:var(--cf-pad)}
 /* Keep text clear of the arrow box (2026-12-02, padding 24 all around): the last text block stops spacing/8 before the box (40 - 24 + 8 = 24px in from the padding edge), Desktop and Mobile. */
 .rvt-card-feature__body>:last-child{padding-right:calc(var(--cf-arrow) - var(--cf-pad) + var(--rvt-spacing-8))}
-.rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16);box-shadow:0 0 0 1px var(--rvt-component-badge-ring)}
+.rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16);box-shadow:0 0 0 1px var(--rvt-border-ring)}
 .rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-component-card-feature-title);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-card-feature__title{margin:0;color:var(--rvt-component-card-feature-title);
@@ -3055,12 +3055,12 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .table-wrap,.rvt-table-wrap{display:flex}
 .table-wrap>table,.rvt-table-wrap>table{flex:1 0 auto}
 @property --rvt-scroll-fade{syntax:'<length>';inherits:false;initial-value:0px}
-.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll{--rvt-scroll-fade:0px;
+.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll,.rvt-steps__scroll{--rvt-scroll-fade:0px;
   -webkit-mask-image:linear-gradient(to left,transparent,rgb(0 0 0 / 35%) calc(var(--rvt-scroll-fade) * .35),#000 var(--rvt-scroll-fade));
   mask-image:linear-gradient(to left,transparent,rgb(0 0 0 / 35%) calc(var(--rvt-scroll-fade) * .35),#000 var(--rvt-scroll-fade));
   transition:--rvt-scroll-fade .2s ease-out}
-.table-wrap.has-more,.rvt-table-wrap.has-more,.rvt-subnav__scroll.has-more{--rvt-scroll-fade:var(--rvt-spacing-64)}
-@media (prefers-reduced-motion:reduce){.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll{transition:none}}
+.table-wrap.has-more,.rvt-table-wrap.has-more,.rvt-subnav__scroll.has-more,.rvt-steps__scroll.has-more{--rvt-scroll-fade:var(--rvt-spacing-64)}
+@media (prefers-reduced-motion:reduce){.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll,.rvt-steps__scroll{transition:none}}
 /* rvt-table types and options (2026-12-01, Figma Table page, Desktop frames 1232px wide).
    Rows: spacing/8 padding left and right, so the first and last cells carry it on top of their own padding (one row-wide inset, like the auto layout).
    Striped: every other body row is background/tint. Compact (both devices): header and body cells spacing/8 top and bottom, spacing/12 sides;
@@ -3469,6 +3469,56 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   .rvt-series-nav__item + .rvt-series-nav__item{box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default);padding:calc(var(--rvt-spacing-responsive-xs) - 1px) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)} /* 247px total, as designed */
 }
 @media (prefers-reduced-motion:reduce){.rvt-series-nav__item{transition:none}}
+/* ---------- rvt-steps (Steps page example, 2026-12-08). Figma Steps page: rvt-steps Type=Default (710px) and Type=Vertical; items _rvt-steps-item / _rvt-steps-item-vertical.
+   An ordered list; one step is the current one (aria-current="step"). Each step reads "Step N of 5", its label and its status to screen readers.
+   Default (row): items hug their label (one line) and grow to share the width; a 1px border/default line fills each side of the circle, so neighbouring lines meet as one rule.
+   Circle 40px with spacing/4 on each side; spacing/8 to the label (tightened from 12, 2026-12-08); label spacing/12 left and right, centered.
+   When the row doesn't fit (Mobile, or many steps) it scrolls sideways with the standard treatment (same as Subnav and tables): no scrollbar,
+   the scroller runs out to the screen edge on Mobile, and the scroll fade shows while there's more to the right. The current step is scrolled into view on load.
+   Vertical: 32px circle with spacing/4 above and below, label spacing/8 to the right (tightened from 16); a 16px 1px border/default line under each circle except the last.
+   Sizes are the same on Desktop and Mobile.
+   Circle: Default background/default + 1px border/default (drawn inside); current step background/inverse (main black in Light, white in Dark and Crimson);
+   Success, Warning, Danger fill background/<status>-strong. Filled circles get the 1px border/ring outside, like badges, so they hold up on every theme.
+   Steps without a status show their number; Success, Warning and Danger always show their 16px icon (rvt-check, rvt-minus, rvt-exclamation-mark),
+   so status never relies on color alone. Number text/strong, current text/inverse; icons on Success and Danger component/steps/indicator-text-fixed,
+   Warning component/steps/indicator-text-warning.
+   Number action/lg/regular, current action/lg/strong. Label action/sm/regular text/default, current action/sm/strong text/strong. Nothing moves. */
+/* spacing/2 padding (taken back with a negative margin) so the 1px border/ring and the focus ring are never clipped by the scroller */
+.rvt-steps-nav{display:flow-root} /* keeps the scroller's negative margin inside, so the steps sit exactly where the layout puts them */
+.rvt-steps__scroll{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:var(--rvt-spacing-2);margin:calc(-1 * var(--rvt-spacing-2))}
+.rvt-steps__scroll::-webkit-scrollbar{display:none}
+.rvt-steps__scroll:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
+.rvt-steps{display:flex;align-items:flex-start;flex:1 0 auto;margin:0;padding:0;list-style:none}
+.rvt-steps__item{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8)}
+.rvt-steps__track{display:flex;align-items:center;align-self:stretch}
+.rvt-steps__track::before,.rvt-steps__track::after{content:'';flex:1 1 0;min-width:1px;height:1px;background:var(--rvt-border-default)}
+.rvt-steps__marker{flex:none;box-sizing:border-box;width:40px;height:40px;margin:0 var(--rvt-spacing-4);display:flex;align-items:center;justify-content:center;
+  border-radius:var(--rvt-border-radius-circle);background:var(--rvt-background-default);box-shadow:inset 0 0 0 1px var(--rvt-border-default);
+  color:var(--rvt-text-strong);font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-steps__marker svg{width:16px;height:16px;fill:currentColor}
+.rvt-steps__item--success .rvt-steps__marker{background:var(--rvt-background-success-strong);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-component-steps-indicator-text-fixed)}
+.rvt-steps__item--warning .rvt-steps__marker{background:var(--rvt-background-warning-strong);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-component-steps-indicator-text-warning)}
+.rvt-steps__item--danger .rvt-steps__marker{background:var(--rvt-background-danger-strong);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-component-steps-indicator-text-fixed)}
+.rvt-steps__item--default[aria-current="step"] .rvt-steps__marker{background:var(--rvt-background-inverse);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-text-inverse)}
+.rvt-steps__item[aria-current="step"] .rvt-steps__marker{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
+.rvt-steps__label{padding:0 var(--rvt-spacing-12);text-align:center;white-space:nowrap;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+.rvt-steps__item[aria-current="step"] .rvt-steps__label{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong)}
+.rvt-steps--vertical{flex-direction:column;flex:none}
+.rvt-steps--vertical .rvt-steps__item{position:relative;flex:none;flex-direction:row;gap:var(--rvt-spacing-8);padding-bottom:16px}
+.rvt-steps--vertical .rvt-steps__item:last-child{padding-bottom:0}
+/* the 16px line sits under the 32px circle's center (16px in) */
+.rvt-steps--vertical .rvt-steps__item:not(:last-child)::after{content:'';position:absolute;left:16px;bottom:0;width:1px;height:16px;background:var(--rvt-border-default)}
+.rvt-steps--vertical .rvt-steps__track{align-self:auto}
+.rvt-steps--vertical .rvt-steps__track::before,.rvt-steps--vertical .rvt-steps__track::after{content:none}
+.rvt-steps--vertical .rvt-steps__marker{width:32px;height:32px;margin:var(--rvt-spacing-4) 0}
+.rvt-steps--vertical .rvt-steps__label{padding:0;text-align:left;white-space:normal}
+#app:has(.rvt-steps__scroll){overflow-x:clip}
+@media (max-width:767px){
+  /* the Default row runs out to the screen edge, like Subnav */
+  .rvt-steps__scroll:has(> .rvt-steps:not(.rvt-steps--vertical)){margin-right:calc(-1 * var(--gutter-r, 0px))}
+}
 /* ---------- rvt-timeline (Timeline page example, Developer spec checklist) ----------
    An ordered list of steps. Each step: a marker on a 1px border/default line, then a card (background/default, shadow/md).
    Desktop marker: 32px ring (1px border/default, drawn inside) with a 16px background/brand dot, 16px down so it centers on the label bar; spacing/24 to the card.
@@ -3534,17 +3584,17 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* ---------- rvt-jump-top (every layout, 2026-12-08) ----------
    48px circle, background brand-main, rvt-arrow-up (16px) stacked over "Top" (action/sm/strong, white). Fixed to the bottom right corner,
    spacing/24 from the edges (spacing/16 on Mobile), under the mobile menu. The colours are fixed in every theme because it floats over sections of any theme.
-   Always has the 1px white component/badge/ring, so it stands out on Crimson and Dark. Focus: the white ring grows to 2px with a 2px base-main ring outside it,
+   Always has the 1px white border/ring, so it stands out on Crimson and Dark. Focus: the white ring grows to 2px with a 2px base-main ring outside it,
    so the focus shows on Light, Dark and Crimson. Hidden until the reader has scrolled one screen; then it fades and rises 8px into place.
    Reduced motion: no movement and no smooth scroll; it simply appears. */
 .rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:40;box-sizing:border-box;width:48px;height:48px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--rvt-border-radius-full);
   background:var(--rvt-color-brand-main);color:var(--rvt-color-base-ultra-light);text-decoration:none;
-  box-shadow:0 0 0 1px var(--rvt-component-badge-ring);font:var(--rvt-font-action-sm-strong);letter-spacing:var(--rvt-font-tracking-none);
+  box-shadow:0 0 0 1px var(--rvt-border-ring);font:var(--rvt-font-action-sm-strong);letter-spacing:var(--rvt-font-tracking-none);
   opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s,background-color .15s ease}
 .rvt-jump-top.is-visible{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s,background-color .15s ease}
 .rvt-jump-top:hover{background:var(--rvt-color-brand-dark);color:var(--rvt-color-base-ultra-light);text-decoration:none}
-.rvt-jump-top:focus-visible{outline:none;box-shadow:0 0 0 2px var(--rvt-component-badge-ring),0 0 0 4px var(--rvt-color-base-main)}
+.rvt-jump-top:focus-visible{outline:none;box-shadow:0 0 0 2px var(--rvt-border-ring),0 0 0 4px var(--rvt-color-base-main)}
 .rvt-jump-top svg{display:block;width:16px;height:16px;fill:currentColor;flex:none}
 @media (max-width:767px){.rvt-jump-top{right:var(--rvt-spacing-16);bottom:var(--rvt-spacing-16)}}
 @media (prefers-reduced-motion:reduce){.rvt-jump-top,.rvt-jump-top.is-visible{transform:none;transition:none}}
@@ -5282,6 +5332,36 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {label: 'News', icon: ['M8 5h4v2H8V5Zm4 3H8v2h4V8Z', 'M16 1H4v2H0v9a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V1ZM5.83 13c.11-.313.17-.65.17-1V3h8v9a1 1 0 0 1-1 1H5.83ZM2 12V5h2v7a1 1 0 1 1-2 0Z']},
     {label: 'Contact', icon: ['M0 2v12h16V2H0Zm2 2.023V4h12v.023L8 7.356 2 4.023ZM2 6.31l6 3.333 6-3.333V12H2V6.31Z']}
   ];
+  /* rvt-steps example content: an IU undergraduate application, one step per status; the reader is on Essay. Icons: rivet-icons 16px. */
+  const STEPS = [
+    {label: 'Contact details', status: 'success'},
+    {label: 'Test scores', status: 'warning'},
+    {label: 'Transcripts', status: 'danger'},
+    {label: 'Essay', status: 'default', current: true},
+    {label: 'Review and submit', status: 'default'}
+  ];
+  /* The same application at the start: nothing has a status yet and the reader is on step 1, so every step shows its number. */
+  const STEPS_START = STEPS.map((st, i) => ({label: st.label, status: 'default', current: i === 0}));
+  const STEP_ICON = {success: P.check, warning: P.minus, danger: P.exclamation};
+  const STEP_SR = {success: 'complete', warning: 'needs attention', danger: 'needs a fix', default: 'not started'};
+  const stepsEl = (type, list = STEPS) => `<nav class="rvt-steps-nav" aria-label="Application progress"><div class="rvt-steps__scroll"><ol class="rvt-steps${type === 'vertical' ? ' rvt-steps--vertical' : ''}">${list.map((st, i) => `
+      <li class="rvt-steps__item rvt-steps__item--${st.status}"${st.current ? ' aria-current="step"' : ''}>
+        <span class="rvt-steps__track"><span class="rvt-steps__marker" aria-hidden="true">${STEP_ICON[st.status]
+          ? `<svg viewBox="0 0 16 16" focusable="false"><path d="${STEP_ICON[st.status]}"/></svg>` : i + 1}</span></span>
+        <span class="rvt-steps__label"><span class="sr-only">Step ${i + 1} of ${list.length}: </span>${esc(st.label)}<span class="sr-only">, ${st.current ? 'current step' : STEP_SR[st.status]}</span></span>
+      </li>`).join('')}
+    </ol></div></nav>`;
+  /* Steps scroller: shows the current step on load (without moving the page), and is a keyboard stop only while it scrolls. */
+  const wireSteps = root => root.querySelectorAll('.rvt-steps__scroll').forEach(sc => {
+    const cur = sc.querySelector('[aria-current="step"]');
+    const fit = () => {
+      const scrolls = sc.scrollWidth - sc.clientWidth > 1;
+      if (scrolls) { sc.tabIndex = 0; sc.setAttribute('role', 'region'); sc.setAttribute('aria-label', 'Steps, scroll sideways'); }
+      else { sc.removeAttribute('tabindex'); sc.removeAttribute('role'); sc.removeAttribute('aria-label'); }
+      if (scrolls && cur) sc.scrollLeft = Math.max(0, cur.offsetLeft - (sc.clientWidth - cur.offsetWidth) / 2);
+    };
+    fit(); new ResizeObserver(fit).observe(sc);
+  });
   const demos = {
     /* rvt-section-intro, Default type: Layout is the dropdown (Figma order: Plain, Image, Featured card grid, Default card grid); Alignment is the radio.
        Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/responsive/3xl layout gutter), so the section's own
@@ -5356,6 +5436,23 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       }
     },
     /* rvt-timeline: Type is the variant (Default, Centered, in Figma order). Phones show Default for both. */
+    /* rvt-steps: Type is the dropdown (Default, Vertical, Figma order); no Style option (numbers for steps without a status, icons for status steps). One application flow shows every step status.
+       Default is capped at the Breakpoint=Desktop, Type=Default frame (710px; Mobile is a 375px frame that scrolls sideways). Vertical hugs its labels (measured). The only wiring is the sideways scroller. */
+    steps: {
+      maxWidth: 710, // Figma rvt-steps, Breakpoint=Desktop, Type=Default frame width
+      variantLabel: 'Select type',
+      variants: [
+        {id: 'default', label: 'Default'},
+        {id: 'vertical', label: 'Vertical', maxWidth: 160} // widest step measured at 159.5px with Roboto Flex (Review and submit), rounded up
+      ],
+      /* Progress radio: Numbers only (the process at the start) or With status icons (partway through). */
+      option: {id: 'progress', label: 'Progress', choices: [
+        {id: 'start', label: 'Numbers only'},
+        {id: 'status', label: 'With status icons'}
+      ]},
+      html: (type, progress) => stepsEl(type || 'default', progress === 'status' ? STEPS : STEPS_START),
+      wire: wireSteps
+    },
     timeline: {
       maxWidth: 940, // Figma rvt-timeline, Breakpoint=Desktop frame width (Type=Default and Type=Centered are both 940px)
       variantLabel: 'Select type',
@@ -7648,7 +7745,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
 /* Table and Subnav scroll fade: marks a table wrapper or subnav row "has-more" while there's more to scroll to the right. */
 (function(){
-  const SEL='.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll'; // tables and rvt-subnav share the scroll fade (2026-12-07)
+  const SEL='.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll,.rvt-steps__scroll'; // tables, rvt-subnav and rvt-steps share the scroll fade (2026-12-08)
   const check=w=>w.classList.toggle('has-more',w.scrollWidth-w.clientWidth-w.scrollLeft>1);
   const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.target.closest(SEL);if(w)check(w);}));
   const seen=new WeakSet();
