@@ -3471,7 +3471,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @media (prefers-reduced-motion:reduce){.rvt-series-nav__item{transition:none}}
 /* ---------- rvt-steps (Steps page example, 2026-12-08). Figma Steps page: rvt-steps Type=Default (710px) and Type=Vertical; items _rvt-steps-item / _rvt-steps-item-vertical.
    An ordered list; one step is the current one (aria-current="step"). Each step reads "Step N of 5", its label and its status to screen readers.
-   Default (row): equal-width steps, so the circles are evenly spaced (labels stay centered, one line); a 1px border/default line fills each side of the circle, so neighbouring lines meet as one rule.
+   Default (row): equal-width steps, so the circles are evenly spaced (labels stay centered and wrap inside their step); a 1px border/default line fills each side of the circle, so neighbouring lines meet as one rule.
    Circle 40px with spacing/4 on each side; spacing/8 to the label (tightened from 12, 2026-12-08); label spacing/12 left and right, centered.
    When the row doesn't fit (Mobile, or many steps) it scrolls sideways with the standard treatment (same as Subnav and tables): no scrollbar,
    the scroller runs out to the screen edge on Mobile, and the scroll fade shows while there's more to the right. The current step is scrolled into view on load.
@@ -3504,8 +3504,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rvt-steps__item--danger .rvt-steps__marker{background:var(--rvt-background-danger-strong);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-component-steps-indicator-text-fixed)}
 .rvt-steps__item--default[aria-current="step"] .rvt-steps__marker{background:var(--rvt-background-inverse);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-text-inverse)}
 .rvt-steps__item[aria-current="step"] .rvt-steps__marker{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
-/* Desktop: equal columns set the spacing, so the label needs no side padding. Mobile adds spacing/12 sides so the scrolling columns keep labels apart. */
-.rvt-steps__label{padding:0;text-align:center;white-space:nowrap;
+/* Desktop: equal columns set the spacing, so the label needs no side padding; a long label wraps inside its own step (steps line up at the top, so circles never move).
+   Mobile: one line, spacing/12 sides, and the scrolling columns are as wide as the widest step. */
+.rvt-steps__label{box-sizing:border-box;max-width:100%;padding:0;text-align:center;overflow-wrap:break-word;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
 /* Every label reserves the width of its bold (current) version, so moving the current step never shifts the row. */
 .rvt-steps__label::after{content:attr(data-text);display:block;height:0;overflow:hidden;visibility:hidden;
@@ -3526,7 +3527,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* the Default row runs out to the screen edge, like Subnav */
   .rvt-steps__scroll:has(> .rvt-steps:not(.rvt-steps--vertical)){margin-right:calc(-1 * var(--gutter-r, 0px))}
   .rvt-steps:not(.rvt-steps--vertical){grid-auto-columns:1fr;min-width:max-content}
-  .rvt-steps:not(.rvt-steps--vertical) .rvt-steps__label{padding:0 var(--rvt-spacing-12)}
+  .rvt-steps:not(.rvt-steps--vertical) .rvt-steps__label{padding:0 var(--rvt-spacing-12);white-space:nowrap}
 }
 /* ---------- rvt-timeline (Timeline page example, Developer spec checklist) ----------
    An ordered list of steps. Each step: a marker on a 1px border/default line, then a card (background/default, shadow/md).

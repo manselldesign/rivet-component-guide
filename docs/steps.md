@@ -79,7 +79,7 @@ Shared rules: circles are full round. The current step uses the strong weight an
 | Gap, circle to label | `spacing/8` (8px), label below | `spacing/8` (8px), label to the right |
 | Step width | Equal columns that share the row (CSS grid, `1fr` each); on Mobile each column is as wide as the widest step and the row scrolls | Hugs its label |
 | Label padding | None on Desktop; `spacing/12` (12px) left and right on Mobile | None |
-| Label | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, centered, one line; selected `action/sm/strong` (weight 600), `text/strong` | Same, left aligned |
+| Label | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, centered; wraps inside its step on Desktop (steps align to the top, so circles stay level), one line on Mobile; selected `action/sm/strong` (weight 600), `text/strong` | Same, left aligned |
 
 | Step status | Circle | Number or icon |
 | --- | --- | --- |
