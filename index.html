@@ -3682,7 +3682,16 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   function getTheme() {
     return document.documentElement.dataset.theme || DEFAULT_THEME;
   }
-  /* The chosen theme lives only on the page that has the switcher: route() clears it when you leave. */
+  /* Theme carry-over rule (2026-12-08): the last theme picked with the switcher is remembered (per browser) and shown on every page
+     you go to next, including pages without a switcher. Before any pick: example pages start on Dark, other pages follow the system. */
+  const THEME_KEY = 'rvt-guide-theme';
+  function savedTheme() {
+    try { const id = localStorage.getItem(THEME_KEY); return THEMES.some(t => t.id === id) ? id : null; } catch (e) { return null; }
+  }
+  function pickTheme(id) {
+    setTheme(id);
+    try { localStorage.setItem(THEME_KEY, getTheme()); } catch (e) {}
+  }
   function setTheme(id) {
     if (!THEMES.some(t => t.id === id)) id = DEFAULT_THEME;
     const root = document.documentElement;
@@ -3787,7 +3796,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const tabs = [...listEl.querySelectorAll('[role="tab"]')];
     listEl.addEventListener('click', e => {
       const tab = e.target.closest('[role="tab"]');
-      if (tab) setTheme(tab.dataset.theme);
+      if (tab) pickTheme(tab.dataset.theme);
     });
     listEl.addEventListener('keydown', e => {
       const i = tabs.indexOf(document.activeElement);
@@ -3797,7 +3806,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       e.preventDefault();
       const t = tabs[(next + tabs.length) % tabs.length];
       t.focus();
-      setTheme(t.dataset.theme);
+      pickTheme(t.dataset.theme);
     });
   }
 
@@ -6349,27 +6358,28 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     </div>`;
   /* Index Page layout: Centered, with sticker, eyebrow, title, paragraphs and two buttons (an optional subheading; the list is left out). */
   const lpTextEssay = t => textEssayEl('centered', {...t, body: [...(t.subheading ? [{h: t.subheading}] : []), ...t.body.map(p => ({p}))]});
-  /* Text Essay page example content: Office of Admissions (Centered) and student services (Two columns), every optional part on. */
+  /* Text Essay page example content: Office of Admissions (Centered) and student services (Two columns), every optional part on.
+     Written as statements with heart, not notices: no deadlines or stats (2026-12-08). */
   const TEXT_ESSAY = {
-    centered: {sticker: 'cap', eyebrow: 'Office of Admissions', title: 'Your path to IU starts here', body: [
-      {h: 'Our commitment to you'},
-      {p: 'At IU Bloomington, every application gets a full, personal review. Our counselors look at your whole story, not just your grades and test scores.'},
-      {p: 'From your first campus visit to move-in day, we’re here to answer your questions, explain your options and make sure nothing falls through the cracks.'},
-      {ul: ['A personal review of every application', 'An admissions counselor for your region', 'Financial aid estimates before you commit', 'Campus visits in person or online, all year']},
-      {h: 'Making college affordable'},
-      {p: 'More than 70 percent of first-year students receive financial aid. Apply by November 1 and you’re automatically considered for merit scholarships, with no separate application.'},
-      {p: 'The Office of Student Financial Assistance can walk you through grants, scholarships, work-study and loans, so you can plan with confidence.'}
+    centered: {sticker: 'cap', eyebrow: 'Office of Admissions', title: 'Your story starts here', body: [
+      {h: 'More than a number'},
+      {p: 'We read every application the way it was written: one person at a time. Your grades matter, but so do your big questions, your quiet ambitions and everything that makes you, you.'},
+      {p: 'Somewhere on this campus is a class that will change your mind, a friend who will change your life and a version of you that you haven’t met yet.'},
+      {ul: ['Limestone halls with stories of their own', 'Wooded paths that turn gold every fall', 'Professors who learn your name', 'A community that cheers you on']},
+      {h: 'A place to belong'},
+      {p: 'For more than 200 years, Hoosiers have found their place here. Some come for the music, some for the science, some for game day. Everyone stays for the people.'},
+      {p: 'Wherever you’re coming from, there’s a seat waiting for you in Bloomington.'}
     ], actions: ['Apply now', 'Plan a visit']},
-    'two-col': {sticker: 'globe', eyebrow: 'Student services', title: 'Support for every step of college', body: [
-      {h: 'Academic advising'},
-      {p: 'Every student is paired with an academic advisor who helps you choose classes, explore majors and stay on track to graduate in four years.'},
-      {p: 'Meet in person or online, and check your progress anytime in your degree planner.'},
-      {ul: ['Schedule advising appointments online', 'Get help declaring or changing your major', 'Plan study abroad without falling behind']},
-      {h: 'Health and wellness'},
-      {p: 'The IU Health Center offers medical care, counseling and wellness programs, most at no extra cost to enrolled students.'},
-      {p: 'Same-day appointments are available, and support is open around the clock by phone.'},
-      {ul: ['Book a visit through the student portal', 'Talk to a counselor the same day', 'Join free fitness and nutrition workshops']}
-    ], actions: ['Find your advisor', 'Visit the Health Center']}
+    'two-col': {sticker: 'globe', eyebrow: 'Student services', title: 'Here for every step you take', body: [
+      {h: 'Someone in your corner'},
+      {p: 'From your first class to your last, an advisor walks beside you, helping you find the major that feels like yours and the path that gets you there.'},
+      {p: 'Change your mind as often as you need to. Growing is the whole point.'},
+      {ul: ['Guidance when you’re choosing a major', 'A plan that bends when you change course', 'Room to see the world and still finish on time']},
+      {h: 'Care for the whole you'},
+      {p: 'College is more than classes. It’s late nights, big changes and moments you didn’t plan for.'},
+      {p: 'Our health and counseling teams are here for all of it, so you can take care of yourself while you chase what matters.'},
+      {ul: ['Someone to talk to when it all feels like a lot', 'Spaces to rest, move and recharge', 'Support that meets you where you are']}
+    ], actions: ['Meet your advisor', 'Visit the Health Center']}
   };
   /* Index Page sample content: the IU Bloomington home page, written for prospective students. Photos come from the Figma Index Page dochub image assets frame (2026-12-04). */
   const LP_ACAD = {
@@ -7605,10 +7615,13 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.querySelectorAll('.site-nav__link').forEach(a => { if (a.dataset.nav === section) a.setAttribute('aria-current', landing ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
     drawerHere(section, onDoc ? c.slug : null, landing);
     document.querySelectorAll('#rail [data-rail]').forEach(g => { g.hidden = (g.dataset.rail === 'layouts') !== inLayouts; });
-    /* Page theme switcher: only pages with an example have one. Entering such a page starts on Dark, even straight from another
-       example page; the choice holds only while you stay on that page (themePage), and leaving it clears the choice. */
-    if (c && demos[c.slug]) { if (themePage !== c.slug) setTheme(DEFAULT_THEME); themePage = c.slug; }
-    else { clearTheme(); themePage = null; }
+    /* Page theme: the last theme picked carries to every page (theme carry-over rule). With no pick yet, example pages start on Dark
+       and pages without a switcher follow the system light/dark setting. */
+    const keep = savedTheme();
+    if (keep) setTheme(keep);
+    else if (c && demos[c.slug]) setTheme(DEFAULT_THEME);
+    else clearTheme();
+    themePage = c && demos[c.slug] ? c.slug : null;
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);

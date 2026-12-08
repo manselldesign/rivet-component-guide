@@ -1469,7 +1469,7 @@
           "type": "wysiwyg",
           "label": "Body",
           "required": true,
-          "help": "Subheadings only when the text has more than one idea.",
+          "help": "Write a statement with heart: why this place matters and how it feels to be here. Save deadlines and numbers for a callout. Add subheadings only when the text has more than one idea.",
           "tools": [
            "h",
            "|",

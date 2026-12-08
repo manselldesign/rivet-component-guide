@@ -26,7 +26,7 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 | --- | --- | --- |
 | One short statement you want people to stop and read | A school's mission statement on its home page | Centered |
 | A short message that leads to one or two next steps | "A big university that feels like home" with Visit campus and Take a virtual tour | Centered |
-| Values or a promise you want to stand on its own | The Office of Admissions' commitment to a personal review of every application | Centered |
+| Values or a promise you want to stand on its own | The Office of Admissions' promise that every student is more than a number | Centered |
 | Longer context split into two related ideas | Academic advising and health and wellness on a student services page | Two columns |
 | An intro that needs to line up with other content on the page | What a research center studies and who it partners with | Two columns |
 | Several short sections with lists | Housing options and dining plans on a campus life page | Two columns |
@@ -47,6 +47,8 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - In two columns, write the text in reading order. It fills the left column first, then continues in the right
 
 ## Writing tips
+- Write a statement with heart, not a notice. Say why this place matters and how it feels to be here, like "Somewhere on this campus is a class that will change your mind"
+- Save deadlines, numbers and how-to steps for a callout or a details page
 - Lead with the main idea in the title, and keep it under 40 characters
 - Keep the eyebrow to one or two words, like a topic or department name
 - Keep body text to a few short sentences per section
@@ -54,6 +56,55 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - Pick the heading level that fits the page order, like H2 then H3. Don't skip levels or choose one for its look
 - Write button text as a short action, like "Apply now". Avoid "Read more" or "Click here"
 - Use two buttons at most
+
+## CMS suggestions
+
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
+
+> [!default] Write it with heart
+> A text essay is a statement, not a notice. Say why this place matters and how it feels to be here. Save deadlines, numbers and how-to steps for a callout or a details page. The Body field's note in the CMS says the same thing.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
+| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Light |
+| Type | Radio: Centered, Two columns | <span class="rvt-badge">Required</span> | Centered for a short statement. Two columns for longer context. Suggested: Centered |
+| Eyebrow | Text (one line) | | A topic or department name. Left blank, it's hidden |
+| Title | Text (one line) | <span class="rvt-badge">Required</span> | The main idea, under 40 characters |
+| Show sticker? | Checkbox | | Only when it reinforces the message |
+| ↳ Sticker | Sticker chooser | <span class="rvt-badge">Required</span> | |
+| Body | Rich text: subheadings, bold, italics, lists, links | <span class="rvt-badge">Required</span> | Write a statement with heart: why this place matters and how it feels to be here. Save deadlines and numbers for a callout. Add subheadings only when the text has more than one idea |
+| Show buttons? | Checkbox | | Adds buttons that link to a next step |
+| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Start labels with a verb, like "Apply now". Add a second only for a real second action |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Index Page | Suggested: Light, Centered |
+
+### Set by the template (no fields)
+
+- Heading levels inside the body follow the title's level
+- Text alignment: centered for Centered, left for Two columns
+- The fade-in animation
+- Spacing
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Theme | Dropdown | `theme` |
+| Type | Radio (Centered, Two columns) | `layout` |
+| Eyebrow | Text. Empty hides the eyebrow | `eyebrow` |
+| Title | Text | `title` |
+| Show sticker? | Checkbox | `showSticker` |
+| Sticker | Sticker | `sticker` |
+| Body | WYSIWYG | `body` |
+| Show buttons? | Checkbox | `showLinks` |
+| Links | Group, multiple, min 1, max 2 | `links` |
+| Label | Text | `label` |
+| Link | Link | `link` |
 
 ## Animation
 
