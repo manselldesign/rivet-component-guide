@@ -47,14 +47,15 @@ Landscape and Portrait only.
 > [!warning] Developer review needed
 > Can this fade be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
 
-The component fades in once, the first time it reaches the screen. Nothing moves, blurs or scales: only opacity changes.
+The component fades in once, the first time it reaches the screen. Text only fades. Photos also rise slightly and open upward as they fade in.
 
 | Part | Behavior |
 | --- | --- |
 | Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
-| Fade | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
-| Order | The intro text, then each photo in reading order, then the caption, 0.12s apart. Photos take 1.2s. |
-| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays |
+| Text | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
+| Photos | Over 1.6s with `cubic-bezier(.22, 1, .36, 1)`: opacity 0 to 1, rise from 20px below (`translateY(20px)` to `0`) and open from the bottom up (`clip-path: inset(10% 0 0 0)` to `inset(0)`). Each photo moves on its own; the grid and spacing never change |
+| Order | The intro text, then each photo in reading order, then the caption, 0.12s apart. |
+| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays. Photos don't rise or open |
 | Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
 | Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
 

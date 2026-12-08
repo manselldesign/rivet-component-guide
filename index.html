@@ -97,15 +97,15 @@ svg.i{width:16px;height:16px;fill:currentColor;flex:none;display:block}
    Gutter: spacing/16 under 768px, spacing/24 from 768px up, on every page and layout.
    Header and footer (2026-12-03): always span the full window, spacing/24 from each edge (spacing/16 under 768px), on every page.
    They never move between pages or widths; only the space between their left and right ends grows.
-   Without the side menu: one 1440px page box, flush left with the header lockup (not centered), spacing/24 each side (1392px of content).
-   On screens wider than 1440px the extra space falls on the right, the same as pages with the side menu.
+   Without the side menu: one 1440px page box, spacing/24 each side (1392px of content).
+   On screens wider than 1440px the page box centers in the window (layout rule 2026-12-03; dochub pages too since 2026-12-08).
    With the side menu (1024px and up): the 280px side menu, then a 1160px column (280 + 1160 = 1440), spacing/responsive/md left (from the menu's border)
    and spacing/responsive/md right (1080px of content; equal margins, 2026-12-03). Above 1440px the column centers beside the menu.
    Inside the content: full-width items (heroes, images, cards, stats) fill it; text caps at the reading width (800px) or 920px. Nothing runs into the gutter. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
-@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-responsive-md);--gutter-r:var(--rvt-spacing-responsive-md)}body.has-rail #app .wrap{margin-left:0}}
-.wrap{max-width:var(--page);margin-inline:0 auto;padding-inline:var(--gutter-l) var(--gutter-r)}
+@media (min-width:1024px){body.has-rail{--page:1160px;--gutter-l:var(--rvt-spacing-responsive-md);--gutter-r:var(--rvt-spacing-responsive-md)}body.has-rail #app .wrap{margin-inline:auto}}
+.wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter-l) var(--gutter-r)}
 /* Layouts without side navigation (2026-12-03): on screens wider than the 1440px page box, the page box centers in the window,
    so the content never sits against the left edge with empty space on the right. The header and footer keep spanning the window. Bands keep their full-width color; their content centers inside.
    With side navigation the page stays flush left beside the menu. Gutters are unchanged. */
@@ -7530,14 +7530,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
 <style id="rv-fade">
 /* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen.
-   Opacity only: nothing moves, blurs or scales. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
+   Text: opacity only. Image hub photos: rise 20px and open upward from their bottom edge while fading in. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
    Pending developer review (see each component's Animation section). */
-:root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-text:1000ms;--rv-img:1200ms;--rv-step:120ms}
+:root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-img-ease:cubic-bezier(.22,1,.36,1);--rv-text:1000ms;--rv-img:1600ms;--rv-step:120ms}
 .rv-on [data-rv]{opacity:0}
 .rv-on [data-rv].is-in{opacity:1;transition:opacity var(--rv-text) var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
-.rv-on [data-rv=img].is-in{transition-duration:var(--rv-img)}
-@media (prefers-reduced-motion:reduce){.rv-on [data-rv].is-in{transition:opacity 300ms ease-out;transition-delay:0ms}}
-@media print{.rv-on [data-rv]{opacity:1!important}}
+.rv-on [data-rv=img]{clip-path:inset(10% 0 0 0);transform:translateY(20px)}
+.rv-on [data-rv=img].is-in{clip-path:inset(0 0 0 0);transform:none;transition:opacity var(--rv-img) var(--rv-img-ease),clip-path var(--rv-img) var(--rv-img-ease),transform var(--rv-img) var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv].is-in{clip-path:none;transform:none}.rv-on [data-rv].is-in{transition:opacity 300ms ease-out;transition-delay:0ms}}
+@media print{.rv-on [data-rv]{opacity:1!important;clip-path:none!important;transform:none!important}}
 </style>
 <script>
 {
