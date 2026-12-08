@@ -67,7 +67,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: circles are full round. The current step uses the strong weight and `aria-current="step"`. Steps without a status show their number; Success, Warning and Danger always show their icon (`rvt-check`, `rvt-minus`, `rvt-exclamation-mark`), so status never relies on color alone. Sizes don't change on Mobile. When the Default row doesn't fit, it scrolls sideways like Subnav: no scrollbar, it runs to the screen edge on Mobile, the scroll fade shows while there's more, and the current step starts in view.
+Shared rules: circles are full round. The current step uses the strong weight and `aria-current="step"`. In the Default row every step gets the same width, so the circles are evenly spaced, and every label reserves the width of its bold version, so moving the current step never shifts the row. Steps without a status show their number; Success, Warning and Danger always show their icon (`rvt-check`, `rvt-minus`, `rvt-exclamation-mark`), so status never relies on color alone. Sizes don't change on Mobile. When the Default row doesn't fit, it scrolls sideways like Subnav: no scrollbar, it runs to the screen edge on Mobile, the scroll fade shows while there's more, and the current step starts in view.
 
 | Element | Default (row) | Vertical |
 | --- | --- | --- |
@@ -77,7 +77,8 @@ Shared rules: circles are full round. The current step uses the strong weight an
 | Circle side padding | `spacing/4` (4px) left and right | `spacing/4` (4px) top and bottom |
 | Connector line | 1px `border/default`, fills the space on each side of the circle | 1px `border/default`, 16px long, under each circle except the last |
 | Gap, circle to label | `spacing/8` (8px), label below | `spacing/8` (8px), label to the right |
-| Label padding | `spacing/12` (12px) left and right | None |
+| Step width | Equal columns that share the row (CSS grid, `1fr` each); on Mobile each column is as wide as the widest step and the row scrolls | Hugs its label |
+| Label padding | None on Desktop; `spacing/12` (12px) left and right on Mobile | None |
 | Label | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, centered, one line; selected `action/sm/strong` (weight 600), `text/strong` | Same, left aligned |
 
 | Step status | Circle | Number or icon |

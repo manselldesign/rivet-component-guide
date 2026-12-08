@@ -3471,7 +3471,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @media (prefers-reduced-motion:reduce){.rvt-series-nav__item{transition:none}}
 /* ---------- rvt-steps (Steps page example, 2026-12-08). Figma Steps page: rvt-steps Type=Default (710px) and Type=Vertical; items _rvt-steps-item / _rvt-steps-item-vertical.
    An ordered list; one step is the current one (aria-current="step"). Each step reads "Step N of 5", its label and its status to screen readers.
-   Default (row): items hug their label (one line) and grow to share the width; a 1px border/default line fills each side of the circle, so neighbouring lines meet as one rule.
+   Default (row): equal-width steps, so the circles are evenly spaced (labels stay centered, one line); a 1px border/default line fills each side of the circle, so neighbouring lines meet as one rule.
    Circle 40px with spacing/4 on each side; spacing/8 to the label (tightened from 12, 2026-12-08); label spacing/12 left and right, centered.
    When the row doesn't fit (Mobile, or many steps) it scrolls sideways with the standard treatment (same as Subnav and tables): no scrollbar,
    the scroller runs out to the screen edge on Mobile, and the scroll fade shows while there's more to the right. The current step is scrolled into view on load.
@@ -3489,8 +3489,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   padding:var(--rvt-spacing-2);margin:calc(-1 * var(--rvt-spacing-2))}
 .rvt-steps__scroll::-webkit-scrollbar{display:none}
 .rvt-steps__scroll:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:0}
-.rvt-steps{display:flex;align-items:flex-start;flex:1 0 auto;margin:0;padding:0;list-style:none}
-.rvt-steps__item{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8)}
+/* Default row: every step gets the same width (equal columns), so the circles are evenly spaced. A label wider than its column stays
+   centered under its circle. Below 768px each column is as wide as the widest step and the row scrolls. */
+.rvt-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;flex:1 0 0;min-width:0;margin:0;padding:0;list-style:none}
+.rvt-steps__item{min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8)}
 .rvt-steps__track{display:flex;align-items:center;align-self:stretch}
 .rvt-steps__track::before,.rvt-steps__track::after{content:'';flex:1 1 0;min-width:1px;height:1px;background:var(--rvt-border-default)}
 .rvt-steps__marker{flex:none;box-sizing:border-box;width:40px;height:40px;margin:0 var(--rvt-spacing-4);display:flex;align-items:center;justify-content:center;
@@ -3502,10 +3504,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rvt-steps__item--danger .rvt-steps__marker{background:var(--rvt-background-danger-strong);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-component-steps-indicator-text-fixed)}
 .rvt-steps__item--default[aria-current="step"] .rvt-steps__marker{background:var(--rvt-background-inverse);box-shadow:0 0 0 1px var(--rvt-border-ring);color:var(--rvt-text-inverse)}
 .rvt-steps__item[aria-current="step"] .rvt-steps__marker{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
-.rvt-steps__label{padding:0 var(--rvt-spacing-12);text-align:center;white-space:nowrap;
+/* Desktop: equal columns set the spacing, so the label needs no side padding. Mobile adds spacing/12 sides so the scrolling columns keep labels apart. */
+.rvt-steps__label{padding:0;text-align:center;white-space:nowrap;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+/* Every label reserves the width of its bold (current) version, so moving the current step never shifts the row. */
+.rvt-steps__label::after{content:attr(data-text);display:block;height:0;overflow:hidden;visibility:hidden;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
 .rvt-steps__item[aria-current="step"] .rvt-steps__label{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong)}
-.rvt-steps--vertical{flex-direction:column;flex:none}
+.rvt-steps--vertical{display:flex;flex-direction:column;flex:none}
 .rvt-steps--vertical .rvt-steps__item{position:relative;flex:none;flex-direction:row;gap:var(--rvt-spacing-8);padding-bottom:16px}
 .rvt-steps--vertical .rvt-steps__item:last-child{padding-bottom:0}
 /* the 16px line sits under the 32px circle's center (16px in) */
@@ -3514,10 +3520,13 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rvt-steps--vertical .rvt-steps__track::before,.rvt-steps--vertical .rvt-steps__track::after{content:none}
 .rvt-steps--vertical .rvt-steps__marker{width:32px;height:32px;margin:var(--rvt-spacing-4) 0}
 .rvt-steps--vertical .rvt-steps__label{padding:0;text-align:left;white-space:normal}
+.rvt-steps--vertical .rvt-steps__label::after{content:none} /* labels are left aligned, so nothing shifts */
 #app:has(.rvt-steps__scroll){overflow-x:clip}
 @media (max-width:767px){
   /* the Default row runs out to the screen edge, like Subnav */
   .rvt-steps__scroll:has(> .rvt-steps:not(.rvt-steps--vertical)){margin-right:calc(-1 * var(--gutter-r, 0px))}
+  .rvt-steps:not(.rvt-steps--vertical){grid-auto-columns:1fr;min-width:max-content}
+  .rvt-steps:not(.rvt-steps--vertical) .rvt-steps__label{padding:0 var(--rvt-spacing-12)}
 }
 /* ---------- rvt-timeline (Timeline page example, Developer spec checklist) ----------
    An ordered list of steps. Each step: a marker on a 1px border/default line, then a card (background/default, shadow/md).
@@ -5348,7 +5357,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <li class="rvt-steps__item rvt-steps__item--${st.status}"${st.current ? ' aria-current="step"' : ''}>
         <span class="rvt-steps__track"><span class="rvt-steps__marker" aria-hidden="true">${STEP_ICON[st.status]
           ? `<svg viewBox="0 0 16 16" focusable="false"><path d="${STEP_ICON[st.status]}"/></svg>` : i + 1}</span></span>
-        <span class="rvt-steps__label"><span class="sr-only">Step ${i + 1} of ${list.length}: </span>${esc(st.label)}<span class="sr-only">, ${st.current ? 'current step' : STEP_SR[st.status]}</span></span>
+        <span class="rvt-steps__label" data-text="${esc(st.label)}"><span class="sr-only">Step ${i + 1} of ${list.length}: </span>${esc(st.label)}<span class="sr-only">, ${st.current ? 'current step' : STEP_SR[st.status]}</span></span>
       </li>`).join('')}
     </ol></div></nav>`;
   /* Steps scroller: shows the current step on load (without moving the page), and is a keyboard stop only while it scrolls. */
