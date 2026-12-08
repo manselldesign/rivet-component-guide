@@ -17,7 +17,7 @@ A heading block that opens a section of a page, with an optional tag, short intr
 ## When not to use it
 - Don't use it at the top of a page. Use a hero instead
 - Don't use it for a small heading inside text. Use a regular heading instead
-- Don't use it for the page's one big marketing message. Use Section intro – Feature instead
+- Don't use it for the page's one big marketing message. Use a Text essay instead
 - Don't stack two section intros with nothing between them
 
 ## Types
