@@ -2353,6 +2353,39 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   padding:0 calc(var(--si-side) + 16px + var(--rvt-spacing-8)) 0 var(--si-side)}
 .rvt-select-input .rvt-select__icon{right:var(--si-side)}
 .rvt-select-input--sm .rvt-select__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* ---------- rvt-text-input (Text input page example, Developer spec checklist) ----------
+   Same frame as rvt-select-input: label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), helper text, then the field.
+   spacing/8 between the label, message and field block (Small with no message: spacing/4); helper text sits spacing/4 above the field.
+   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border drawn inside, no fill, no radius.
+   Optional 16px leading and trailing icons in component/input/icon, spacing/8 from the value.
+   Focus: 2px border/accent-strong ring, 2px outside the field (Figma Focus ring: outside stroke, 2px clear of the field). No hover state. Sizes don't change on Mobile.
+   Large: component/input/height-lg (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
+   Small: height-sm (32px), spacing/8 sides, body/xs/regular. */
+.rvt-text-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-text-input{--ti-height:var(--rvt-component-input-height-lg);--ti-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-text-input--md{--ti-height:var(--rvt-component-input-height-md)}
+.rvt-text-input--sm{--ti-height:var(--rvt-component-input-height-sm);--ti-side:var(--rvt-spacing-8)}
+.rvt-text-input--sm:not(.rvt-text-input--has-status){gap:var(--rvt-spacing-4)}
+.rvt-text-input__label{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-input__required{color:var(--rvt-text-required)}
+.rvt-text-input .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-text-input__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-text-input__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-input__field{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-8);width:100%;height:var(--ti-height);padding:0 var(--ti-side);
+  box-shadow:inset 0 0 0 1px var(--rvt-component-input-border);background:transparent;cursor:text}
+.rvt-text-input__field:has(.rvt-text-input__input:focus-visible){outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-text-input__input{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;outline:0;color:var(--rvt-component-input-text);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);-webkit-appearance:none;appearance:none}
+.rvt-text-input--sm .rvt-text-input__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-input__input::-webkit-search-cancel-button,.rvt-text-input__input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.rvt-text-input__icon{flex:none;display:block;width:16px;height:16px;fill:var(--rvt-component-input-icon)}
+.rvt-text-input__clear{position:relative;flex:none;display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--rvt-component-input-icon);cursor:pointer;-webkit-appearance:none;appearance:none}
+.rvt-text-input__clear::before{content:"";position:absolute;inset:-8px} /* 32px tap area */
+.rvt-text-input__clear svg{display:block;width:16px;height:16px;fill:currentColor}
+.rvt-text-input__clear:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:2px}
+.rvt-text-input__clear[hidden]{display:none}
 /* ---------- rvt-radio-input (Radio page example, Developer spec checklist) ----------
    Same frame as rvt-checkbox: group label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), optional helper text, then the options.
    spacing/8 between the label, message and options block; helper text sits spacing/4 above the options; stacked options sit spacing/12 apart;
@@ -4576,6 +4609,43 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
+  /* rvt-text-input example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question.
+     Default shows both optional icons as a course search: the magnifying glass before the text and an x that clears it (hidden while the field is empty).
+     Info and Success messages can be dismissed, as in the component. Danger is required and invalid. */
+  const TEXT_INPUTS = [
+    {status: 'default', type: 'search', search: true, label: 'Search courses', value: 'ENG-W 131',
+      helper: 'Try a course number or a subject, like biology.'},
+    {status: 'info', word: 'Info', glyph: 'info', close: true, label: 'University ID', value: '0001234567', inputmode: 'numeric',
+      message: 'Find your University ID in One.IU under Profile.', helper: '10 digits, no spaces.'},
+    {status: 'success', word: 'Success', glyph: 'check', close: true, label: 'Preferred first name', value: 'Alex', autocomplete: 'given-name',
+      message: 'Your preferred name was saved.', helper: 'This name shows in Canvas and on class rosters.'},
+    {status: 'warning', word: 'Warning', glyph: 'minus', type: 'email', label: 'Email address', value: 'alex.rivera@gmail.com', autocomplete: 'email',
+      message: 'This isn’t an IU email. Use your iu.edu address to sign in.', helper: 'Use the email you check most.'},
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, type: 'tel', label: 'Phone number', value: '812-855', autocomplete: 'tel',
+      message: 'Enter a 10-digit phone number, like 812-855-4848.', helper: 'Include your area code.'}
+  ];
+  /* A native <input>, so typing, autofill and screen readers work for free. The status message and helper text are read with the field;
+     Danger marks it required and invalid. Icons are 16px Rivet glyphs (rvt-magnifying-glass, rvt-close). */
+  const textInput = (g, size) => {
+    const id = `ti-${size}-${g.status}`;
+    const notes = [g.message && `${id}-msg`, `${id}-help`].filter(Boolean).join(' ');
+    return `<div class="rvt-text-input rvt-text-input--${size}${g.message ? ' rvt-text-input--has-status' : ''}">
+      <label class="rvt-text-input__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-text-input__required" aria-hidden="true">*</span>' : ''}</label>
+      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+        <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(g.glyph)}</span></span>
+        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+      </div>` : ''}
+      <div class="rvt-text-input__content">
+        <p class="rvt-text-input__helper" id="${id}-help">${esc(g.helper)}</p>
+        <div class="rvt-text-input__field">
+          ${g.search ? `<svg class="rvt-text-input__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg>` : ''}
+          <input class="rvt-text-input__input" id="${id}" type="${g.type || 'text'}" value="${esc(g.value)}" aria-describedby="${notes}"${g.inputmode ? ` inputmode="${g.inputmode}"` : ''}${g.autocomplete ? ` autocomplete="${g.autocomplete}"` : ''}${g.required ? ' required aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>
+          ${g.search ? `<button class="rvt-text-input__clear" type="button" aria-label="Clear search" aria-controls="${id}">${icon('close')}</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+  };
   /* rvt-dialog sample content. The status stickers are the Rivet check, minus and x stickers (rivet-stickers, 80 x 80). */
   const DIALOG_STICKER = {
     fill: 'M40 16c-13.255 0-24 10.745-24 24s10.745 24 24 24 24-10.745 24-24-10.745-24-24-24Z',
@@ -5882,6 +5952,43 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           field.setAttribute('aria-describedby', field.getAttribute('aria-describedby').split(' ').filter(x => x !== alert.id).join(' '));
           field.focus();
         }));
+      }
+    },
+    /* rvt-text-input: Size is the dropdown (Large, Medium, Small). Each size shows every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    'text-input': {
+      maxWidth: 640, // Figma rvt-text-input, every frame (all sizes and statuses) is 640px wide, the form column width
+      variantLabel: 'Select size', // the dropdown picks the Size
+      variants: [
+        {id: 'lg', label: 'Large'},
+        {id: 'md', label: 'Medium'},
+        {id: 'sm', label: 'Small'}
+      ],
+      html: size => `<div class="rvt-text-input-stack">${TEXT_INPUTS.map(g => textInput(g, size || 'lg')).join('')}</div>`,
+      wire: stage => {
+        stage.querySelectorAll('.rvt-alert__close').forEach(btn => btn.addEventListener('click', () => {
+          const alert = btn.closest('.rvt-alert');
+          const group = btn.closest('.rvt-text-input');
+          const field = group.querySelector('.rvt-text-input__input');
+          alert.hidden = true;
+          /* The field moves up into the message's place; focus goes to the field so keyboard users keep their place. */
+          group.classList.remove('rvt-text-input--has-status');
+          field.setAttribute('aria-describedby', field.getAttribute('aria-describedby').split(' ').filter(x => x !== alert.id).join(' '));
+          field.focus();
+        }));
+        /* Clicking the field's padding or icon puts the cursor in the input. */
+        stage.querySelectorAll('.rvt-text-input__field').forEach(f => f.addEventListener('mousedown', e => {
+          if (e.target === f || e.target.closest('.rvt-text-input__icon')) { e.preventDefault(); f.querySelector('.rvt-text-input__input').focus(); }
+        }));
+        /* The clear button empties the search and hands focus back to the field; it hides while the field is empty and comes back once readers type. */
+        stage.querySelectorAll('.rvt-text-input__clear').forEach(btn => {
+          const field = btn.closest('.rvt-text-input__field').querySelector('.rvt-text-input__input');
+          const sync = () => { btn.hidden = !field.value; };
+          field.addEventListener('input', sync);
+          btn.addEventListener('click', () => { field.value = ''; sync(); field.focus(); });
+          sync();
+        });
+        /* The sample search stays on the page. */
+        stage.querySelectorAll('.rvt-text-input__input').forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); }));
       }
     },
     dialog: {
