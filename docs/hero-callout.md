@@ -52,7 +52,13 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: Background `background/default`, with a 1px `border/default` line along the bottom that starts flush with the content on the left and runs past the right padding to the right edge at any screen width. The left and right outer padding is the page's layout gutter: the hero's content always lines up flush left with the main content of the page. Content sits in the same centered 1392px content container as the page layouts (full-width pages, no side nav). Primary button is `rvt-link` (Style Strong) with `background/brand`; secondary has a 1px `border/accent` border. The card is `rvt-card`, Compact size, Raised style (`background/raised`, `shadow/sm`); see Card for its full spec. Headline max width 920px; body max width `layout/reading-width` (800px).
+**Shared rules**
+
+- **Background:** `background/default`, with a 1px `border/default` bottom line that starts flush with the content and runs to the right page edge
+- **Container:** centered 1392px content container. Side padding is the page gutter, so content lines up with the page's main content
+- **Max widths:** headline 920px, body `layout/reading-width` (800px)
+- **Buttons:** primary `rvt-link` Strong (`background/brand`); secondary has a 1px `border/accent` border
+- **Card:** `rvt-card`, Compact, Raised (`background/raised`, `shadow/sm`). See Card for its full spec
 
 | Element | Side by side | Stacked | Mobile |
 | --- | --- | --- | --- |

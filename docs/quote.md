@@ -64,7 +64,14 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Background `background/default`. Quote, name and title use `text/brand`. Default layout shows the quote icon in `icon/brand` (2px stroke); Avatar layout uses `rvt-avatar` with `background/brand-container`. Everything stacks in one left-aligned column (`flex-direction: column; align-items: flex-start`). The quote sits flush left with the page's main content: on a full-width band the background runs edge to edge and the content sits in the page container, so it takes the layout's side padding. The icon's 2px outline stays 2px at every size (`vector-effect: non-scaling-stroke`). Markup: a `<figure>` with the quote in `<blockquote>` and the name and title in `<figcaption>`; the icon is decorative (`aria-hidden="true"`) and the photo has empty alt text because the name sits right under it. The quote has no outside space (top and bottom 0): on a page, where its theme differs from its neighbours, the page adds `layout/section-edge` on each side of the change (the quote is an open component; 128px, 72px on Mobile). When the quote has the same theme as the section above it, nothing changes color: it takes the normal gap above it, `layout/section-gap` (80px, 48px on Mobile).
+**Shared rules**
+
+- **Colors:** background `background/default`; quote, name and title `text/brand`
+- **Icon (Default):** `icon/brand`, 2px stroke that stays 2px at every size (`vector-effect: non-scaling-stroke`), `aria-hidden="true"`
+- **Avatar layout:** `rvt-avatar` with `background/brand-container`. The photo has empty alt text because the name sits under it
+- **Layout:** one left-aligned column (`flex-direction: column; align-items: flex-start`), flush left with the page content. On a full-width band the background runs edge to edge
+- **Markup:** `<figure>`, quote in `<blockquote>`, name and title in `<figcaption>`
+- **Space on a page:** none of its own (open component). Theme change next to it: the page adds `layout/section-edge` (128px, 72px Mobile) on that side. Same theme as above: `layout/section-gap` (80px, 48px Mobile)
 
 | Element | Desktop Impact | Desktop Compact | Mobile Impact | Mobile Compact |
 | --- | --- | --- | --- | --- |

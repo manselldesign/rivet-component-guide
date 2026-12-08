@@ -76,7 +76,14 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: items are separated by a 1px `border/default` line between items; the last item has no line and no padding below it (not in TOC, whose items have no lines). On hover (links only) the title turns `text/accent` and underlines and the arrow turns `icon/accent`, 150ms; the title never changes size. Checklist titles are not links. The tag above a title uses `tag/sm/regular` (12 / 16px) in `text/brand`. The eyebrow uses `tag/sm/caps` (12 / 16px) in `text/brand`. The Text with links introduction is the shared intro block from Section intro – Default (same text styles and spacing), so a change to one changes both. Image with links and Text with links put the introduction or image and the list in two equal columns; when the list hub is under 768px wide they stack, introduction or image first. Badges use `rvt-badge` (Default, Strong), the main button uses `rvt-link` (Normal, Extra-large) and images are 3:2, cropped to fill (`object-fit: cover`).
+**Shared rules**
+
+- **Dividers:** 1px `border/default` between items. The last item has no line and no padding below. TOC has no lines
+- **Hover (links only):** title turns `text/accent` and underlines, arrow turns `icon/accent`, 150ms. Size never changes. Checklist titles aren't links
+- **Tag and eyebrow:** `tag/sm/regular` and `tag/sm/caps` (12 / 16px), `text/brand`
+- **Text with links intro:** the shared intro block from Section intro – Default. A change to one changes both
+- **Two columns:** Image with links and Text with links use two equal columns. Under 768px wide they stack, intro or image first
+- **Parts:** badges `rvt-badge` (Default, Strong); main button `rvt-link` (Normal, Extra-large); images 3:2, `object-fit: cover`
 
 ### Hub
 

@@ -72,7 +72,15 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: built as a `figure` with the intro paragraph first, then the images, then a `figcaption`. Landscape and Portrait always have three images in a two-column grid. Single has one full-width image at its own aspect ratio, with no modifier class. Position End puts the main image last: under the two squares on Landscape, in the second column on Portrait. The images are written in the order they appear. The small images are square (1:1). The Landscape main image is 2:1 and spans both columns. The Portrait main image spans both rows and fills their height. Its column is half the width minus a quarter of the image gap (`calc(50% - 2px)`), which keeps it exactly 1:2 and the small images exactly 1:1 at every width. The image hub fills the page content container and, from 768px up, runs into the right margin: 40px (spacing/responsive/md) on full-width pages, 1320px wide on a 1440 page; 16px (spacing/16) beside side navigation, so it stops 24px from the window edge, the same distance the logo and side menu sit from the left edge (1092px wide on a 1440 page). The left edge always lines up with the content. Photo files come from the Image Production Template at 1x: main 1320 × 660, squares 656 × 656, portrait main 660 × 1320. Images use object-fit cover. With no intro, the images start at the top with no space above. Images use `Fixed-aspect-ratio-spacer` placeholders.
+**Shared rules**
+
+- **Markup:** a `figure`: intro paragraph, then the images in the order they appear, then a `figcaption`
+- **Grid:** Landscape and Portrait have three images in two columns. Single has one full-width image at its own shape, no modifier class
+- **Shapes:** small images 1:1. Landscape main 2:1 across both columns. Portrait main 1:2 down both rows; its column is `calc(50% - 2px)` so the shapes stay exact at every width
+- **Position End:** the main image goes last: below the squares on Landscape, right column on Portrait
+- **Width:** fills the content container; the left edge lines up with the content. From 768px up it runs into the right margin: 40px (`spacing/responsive/md`) on full-width pages, 16px (`spacing/16`) beside side navigation
+- **Photos:** `object-fit: cover`. Files from the Image Production Template at 1x: main 1320 × 660, squares 656 × 656, portrait main 660 × 1320. Placeholders: `Fixed-aspect-ratio-spacer`
+- **No intro:** images start at the top, no space above
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

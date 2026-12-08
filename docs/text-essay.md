@@ -83,7 +83,15 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Background `background/default`. All text uses `text/brand`: sticker, eyebrow, title, subheadings, body and list. One column centers the sticker, eyebrow, title, subheadings and body text; the list stays left-aligned. Everything sits in one container, centered and capped at 640px (`layout/reading-width-sm`); no part inside has its own width cap. Two columns are left-aligned. The body is one stream of rich text (subheadings, paragraphs, lists) that flows into two columns on wide screens and one column on Mobile; keep a subheading with the text after it and don't split a list item across columns. Buttons sit once, below the body. List items use the same text style as the body text around them. Bullets are squares in `component/list/marker` (Light `color/brand/main` #990000, Dark and Crimson `color/brand/light` #edddc4), centered on the first line of text in a fixed 16px column. Buttons are `rvt-link`, Normal style, Extra-large. On Mobile the buttons stack, `spacing/24` apart. Centered keeps everything in one 640px container, centered in the section; on narrow screens it fills the width. In two columns each paragraph stops at `layout/reading-width` (800px). Every part except the title is optional. The author sets the title's heading level (H2 to H6) to fit the page order; its text style stays the same at every level. Space between parts belongs to the part below it (a top margin), so hiding any part never leaves a doubled or missing gap. The text essay has no outside space (top and bottom 0): the page sets the space around it, and where its theme differs from the section next to it, the page adds `layout/section-edge` on its side of the change (128px, 72px on Mobile), because the text essay is an open component.
+**Shared rules**
+
+- **Colors:** background `background/default`; all text `text/brand`
+- **One column:** sticker, eyebrow, title, subheadings and body centered; the list stays left-aligned. One container, centered, max 640px (`layout/reading-width-sm`), full width on narrow screens. Nothing inside has its own width cap
+- **Two columns:** left-aligned. The body is one rich-text stream that flows into two columns (one on Mobile). Keep a subheading with its text; don't split a list item. Paragraphs max `layout/reading-width` (800px)
+- **Lists:** same text style as the body. Square bullets in `component/list/marker`, centered on the first line in a fixed 16px column
+- **Buttons:** `rvt-link` Normal, Extra-large, once below the body. Stacked on Mobile, `spacing/24` apart
+- **Parts:** all optional except the title. The author sets the title level (H2–H6); its style never changes. Space between parts is the lower part's top margin, so hiding a part never leaves a wrong gap
+- **Space on a page:** none of its own (open component). On a theme change the page adds `layout/section-edge` (128px, 72px Mobile) on that side
 
 | Element | Desktop one column | Desktop two columns | Mobile one column | Mobile two columns |
 | --- | --- | --- | --- | --- |

@@ -54,7 +54,15 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: background `background/default`, no rule. The left and right outer padding is the page's layout gutter (`spacing/24` Desktop, `spacing/16` Mobile): the hero's content lines up with the main content of the page, in the same centered 1392px content container as the page layouts (full-width pages, no side nav). Text, buttons and metadata are centered. Primary button is `rvt-link` (Style Strong, Size Extra-large); secondary is Style Normal with a `border/accent` border. The Strong button comes first: on the left on Desktop, on top on Mobile. Photos keep their shape at any width and crop to fit, with `spacing/8` between them (8px). The card is `_rvt-hero-statement-card`: `component/hero/background`, `shadow/sm`, the whole card is the link. Type is fluid, the same as on every hero: any text with a smaller Mobile size scales with the hero's width in a straight line, from its Mobile size at 375px to its Desktop size at 1024px or wider. Sizes are always whole pixels and line heights snap to the 4px grid.
+**Shared rules**
+
+- **Background:** `background/default`, no bottom line
+- **Container:** centered 1392px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
+- **Alignment:** text, buttons and metadata are centered
+- **Buttons:** primary `rvt-link` Strong, Extra-large, comes first (left on Desktop, top on Mobile); secondary is Normal with a `border/accent` border
+- **Photos:** keep their shape at any width, crop to fit, `spacing/8` apart
+- **Card:** `_rvt-hero-statement-card`: `component/hero/background`, `shadow/sm`. The whole card is the link
+- **Fluid type:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

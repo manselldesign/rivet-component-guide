@@ -73,7 +73,13 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: The group has a `background/default` fill. Its content sits flush left with the page content: no side padding on the group, and none before the first stat in each row. The horizontal lines (top, between rows, above the note, bottom) are 1px `border/default` and run past the group on both sides: beside a side menu they stop at the menu's border on the left and reach the page edge on the right; without a side menu they reach both page edges. Each line sits in its own 1px space, so it adds no height. There is no outer left or right border, only 1px `border/default` dividers between stats. Every stat stacks in one column on Mobile. The stat group is an **edged** component (it has its own lines), so where its theme differs from the section next to it, the page adds no edge space on its side: the section's color ends exactly on the group's outer line (top or bottom). The neighbouring section still adds its own space. It has no outside space of its own.
+**Shared rules**
+
+- **Fill:** `background/default`. Content flush left with the page content: no side padding, none before the first stat in a row
+- **Horizontal lines** (top, between rows, above the note, bottom): 1px `border/default`, each in its own 1px space (no added height). Beside a side menu they run from the menu's border to the right page edge; otherwise edge to edge
+- **Between stats:** 1px `border/default` dividers. No outer left or right border
+- **Mobile:** every stat stacks in one column
+- **Space on a page:** none of its own (edged component). On a theme change the page adds no edge space on its side; the section's color ends on its outer line. The neighboring section still adds its own
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

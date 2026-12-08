@@ -783,6 +783,46 @@ body.is-frame .site-header__badge{display:none}
 }
 @media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon{transition:none}}
 
+/* ---------- rvt-sidenav, drilldown (Sidenav – Drilldown page, Developer spec checklist) ----------
+   Matches the guide's own side menu (2026-12-08). Menu: 280px wide, background/default, 1px border/default on the right edge inside the width,
+   spacing/20 top, spacing/24 sides and bottom.
+   Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon/default).
+     Hover/focus: label and arrow text/brand-strong, no underline.
+   Section title: spacing/responsive/sm under the back link, body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
+   Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon/default), then a 1px border/default line,
+     so each one-line item takes 45px. Title action/sm/regular text/default.
+     Hover: text/accent + underline, chevron icon/accent (instant, like every link).
+     Selected (aria-current="page"): action/sm/strong text/accent + underline, chevron icon/accent; hover keeps it.
+     Focus: text/brand-strong + underline, chevron icon/accent, 2px border/accent-strong ring spacing/2 outside the item.
+   Underlines use the font's own position, 1px thick. Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
+.rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
+  box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) calc(var(--rvt-spacing-24) + 1px) var(--rvt-spacing-24) var(--rvt-spacing-24)}
+.rvt-sidenav__back{display:flex;width:max-content;align-items:center;gap:var(--rvt-spacing-4);height:24px;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--rvt-text-default);text-decoration:none;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__back svg{flex:none;width:12px;height:12px;fill:var(--rvt-icon-default)}
+.rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-brand-strong)}
+.rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-brand-strong)}
+.rvt-sidenav__menu{padding-top:var(--rvt-spacing-responsive-sm)}
+.rvt-sidenav__title{margin:0;padding-bottom:var(--rvt-spacing-12);box-shadow:inset 0 -1px 0 var(--rvt-border-default);color:var(--rvt-text-strong);
+  font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__title:focus{outline:none}
+.rvt-sidenav__list{list-style:none;margin:0;padding:0}
+.rvt-sidenav__list li{margin:0;padding:0;border-bottom:1px solid var(--rvt-border-default)}
+.rvt-sidenav__item{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-8);box-sizing:border-box;width:100%;margin:0;
+  padding:var(--rvt-spacing-12) 0;border:0;background:none;cursor:pointer;text-align:left;
+  color:var(--rvt-text-default);text-decoration:none;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__label{flex:1;min-width:0;text-underline-position:from-font;text-decoration-thickness:1px}
+.rvt-sidenav__chev{flex:none;width:12px;height:12px;fill:var(--rvt-icon-default)}
+.rvt-sidenav__item[aria-current="page"]{color:var(--rvt-text-accent);
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__label,.rvt-sidenav__item:hover .rvt-sidenav__label,.rvt-sidenav__item:focus-visible .rvt-sidenav__label{text-decoration:underline}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev,.rvt-sidenav__item:hover .rvt-sidenav__chev,.rvt-sidenav__item:focus-visible .rvt-sidenav__chev{fill:var(--rvt-icon-accent)}
+.rvt-sidenav__item:hover{color:var(--rvt-text-accent)}
+.rvt-sidenav__item:focus-visible{color:var(--rvt-text-brand-strong)}
+.rvt-sidenav__item:focus-visible,.rvt-sidenav__back:focus-visible{outline:2px solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-spacing-2);z-index:1}
+
 /* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
    Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
    Trigger: spacing/24 all sides, spacing/16 gap, title action/xl/strong text/strong; icon 16px icon/strong, spacing/4 down to sit on the first line.
@@ -6001,6 +6041,57 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-series-nav: profiles in a "Meet your admissions counselors" series (fake names). The dropdown picks which links show (the optional parts):
        both on a middle page, Next only on the first page, Previous only on the last; a lone link fills the width. */
+    /* rvt-sidenav, drilldown: one working menu, one level at a time. No type dropdown (Levels: One is the only type).
+       Starts in Admissions > Visit IU with Admissions Counselors as the page you are on. Items with a chevron open their own pages;
+       Back goes up one level. Focus moves to the new section title after each move, so screen readers announce it.
+       The component has no Breakpoint=Desktop frame and is a fixed 280px menu, so the stage is capped at 280px. */
+    'sidenav-drilldown': {
+      maxWidth: 280, // Figma rvt-sidenav width
+      html: () => '<div class="sidenav-drilldown-host"></div>',
+      wire: stage => {
+        const T = {name: 'IU Bloomington', kids: [
+          {name: 'Admissions', kids: [
+            {name: 'Apply'}, {name: 'Admissions Paths'},
+            {name: 'Visit IU', kids: [
+              {name: 'Campus Tours'}, {name: 'Visit Days'}, {name: 'Virtual Tour'},
+              {name: 'Admissions Counselors', kids: [{name: 'Find Your Counselor'}, {name: 'Indiana Counselors'}, {name: 'Out-of-State Counselors'}, {name: 'International Counselors'}]},
+              {name: 'Precollege Programs'},
+              {name: 'Planning Your Trip', kids: [{name: 'Directions and Parking'}, {name: 'Where to Stay'}, {name: 'Dining on Campus'}]},
+              {name: 'Class Profile'},
+              {name: 'After Admission', kids: [{name: 'Accept Your Offer'}, {name: 'New Student Orientation'}, {name: 'Housing'}]}
+            ]},
+            {name: 'Tuition and Costs'}, {name: 'Scholarships'}
+          ]}
+        ]};
+        const host = stage.querySelector('.sidenav-drilldown-host');
+        const visit = T.kids[0].kids[2];
+        let path = [T, T.kids[0], visit];   // ancestors, last one is the section shown
+        let current = visit.kids[3];        // Admissions Counselors
+        const chev = `<svg class="rvt-sidenav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
+        const draw = focusTitle => {
+          const sec = path[path.length - 1], up = path[path.length - 2];
+          const cur = n => n === current ? ' aria-current="page"' : '';
+          host.innerHTML = `<nav class="rvt-sidenav" aria-label="${esc(sec.name)} pages">
+            ${up ? `<button type="button" class="rvt-sidenav__back">${icon12('arrowLeft')}<span><span class="sr-only">Back to </span>${esc(up.name)}</span></button>` : ''}
+            <div class="rvt-sidenav__menu">
+              <h2 class="rvt-sidenav__title" tabindex="-1">${esc(sec.name)}</h2>
+              <ul class="rvt-sidenav__list">${sec.kids.map((n, i) => n.kids
+                ? `<li><button type="button" class="rvt-sidenav__item" data-i="${i}"${cur(n)}><span class="rvt-sidenav__label">${esc(n.name)}</span><span class="sr-only">, ${n.kids.length} pages</span>${chev}</button></li>`
+                : `<li><a class="rvt-sidenav__item" href="#" data-i="${i}"${cur(n)}><span class="rvt-sidenav__label">${esc(n.name)}</span></a></li>`).join('')}</ul>
+            </div></nav>`;
+          const back = host.querySelector('.rvt-sidenav__back');
+          if (back) back.addEventListener('click', () => { path = path.slice(0, -1); draw(true); });
+          host.querySelectorAll('.rvt-sidenav__item').forEach(el => el.addEventListener('click', e => {
+            e.preventDefault();
+            const n = sec.kids[+el.dataset.i];
+            if (n.kids) { path = [...path, n]; draw(true); }
+            else { current = n; draw(false); host.querySelector(`.rvt-sidenav__item[data-i="${el.dataset.i}"]`).focus(); }
+          }));
+          if (focusTitle) host.querySelector('.rvt-sidenav__title').focus();
+        };
+        draw(false);
+      }
+    },
     'series-nav': {
       maxWidth: 1400, // Figma rvt-series-nav, Breakpoint=Desktop frame width
       variantLabel: 'Select links',
@@ -7162,7 +7253,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           settle = setTimeout(land, 400);
         });
       };
-      wireJump('jump-dev', /developer spec/i);
+      /* Jump to developer specs (2026-12-08): on pages with an Animation section, start there, since the motion notes are part of the dev specs. */
+      wireJump('jump-dev', [...prose.querySelectorAll('h2')].some(h => /^\s*animation\s*$/i.test(h.textContent)) ? /^\s*animation\s*$/i : /developer spec/i);
       wireJump('jump-cms', /^\s*cms (setup|suggestions)/i);
       /* Open example (2026-12-07): when cms/<slug>.json exists, a button under the CMS suggestions intro opens a working copy of the Cascade edit form (cms-form.html). */
       { const cmsH = [...prose.querySelectorAll('h2')].find(h => /^\s*cms (setup|suggestions)/i.test(h.textContent));

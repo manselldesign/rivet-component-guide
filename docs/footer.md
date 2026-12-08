@@ -56,7 +56,13 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: Where the footer's content sits depends on the page. On a full width page (no side navigation) the footer follows the header's rules: its content sits `spacing/24` from the left and right edges on Desktop, flush left with the header lockup, with no max width. On a page with side navigation the footer stays in the main content column, flush left with the main content of the page. Every theme has one border: a 1px top border on the footer, always on whatever parts are turned on (2026-11-30: the border above the social row was removed so the footer reads as one block). It starts flush with the content on the left and runs past the right padding to the right edge of the page at any screen width; with side navigation it runs left to meet the side menu's border. It never adds height. Border color: `border/default` in every theme, which gives cream on Light (`color/brand/light`), `border/on-brand` on Crimson (`color/brand/extra-dark`, #510606) and black on Dark (`color/base/ultra-dark`, #000000). Background: `background/default` in every theme (white on Light, `color/base/main` on Dark, `color/brand/main` on Crimson). Every color in the footer is a theme token, so it follows the theme it sits in. Text on Crimson and Dark is `color/base/ultra-light`. Link hover: the standard underline (2px, at the font's own underline position, no offset), `text/accent` (`color/brand/main` on Light, `color/brand/extra-light` on Crimson and Dark). The university name links to the site's home page and has the same hover. Mobile stacks every section in one column. The footer switches to the Mobile layout when it is narrower than 880px. Borders are drawn inside, so they don't add height (Desktop 308px, Mobile 972px).
+**Shared rules**
+
+- **Content position:** full-width page: `spacing/24` from the left and right edges on Desktop, flush with the header lockup, no max width. With side navigation: in the main content column, flush left with the content
+- **Border:** one 1px top border, `border/default` (Light `color/brand/light`, Crimson `color/brand/extra-dark`, Dark `color/base/ultra-dark`). Starts flush with the content and runs to the right page edge; with side navigation it runs left to meet the side menu's border. Drawn inside, so it adds no height
+- **Colors:** all theme tokens. Background `background/default`. Text on Crimson and Dark: `color/base/ultra-light`
+- **Link hover:** standard 2px underline, no offset, `text/accent`. The university name links home with the same hover
+- **Mobile:** below 880px wide, every section stacks in one column. Heights: Desktop 308px, Mobile 972px
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

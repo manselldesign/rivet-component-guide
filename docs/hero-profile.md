@@ -58,7 +58,14 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: Background `background/default`. Content sits in the same centered 1392px content container as the page layouts (full-width pages, no side nav). Text color `text/brand` for the name and credentials; `text/default` for the job title. Primary button is `rvt-link` (Style Strong) with `background/brand`; secondary button has a 1px `border/accent` border. Mobile stacks everything in one column; buttons stack, size to their labels and line up on the left. Type is fluid, the same as on every hero: any text with a smaller Mobile size scales with the hero's width in a straight line, from its Mobile size at 375px to its Desktop size at 1024px or wider. Sizes are always whole pixels and line heights snap to the 4px grid. The side padding is the page's layout gutter, so the hero's content sits flush left with the page's main content.
+**Shared rules**
+
+- **Background:** `background/default`
+- **Container:** centered 1392px content container. Side padding is the page gutter, so content lines up with the page's main content
+- **Text:** name and credentials `text/brand`; job title `text/default`
+- **Buttons:** primary `rvt-link` Strong (`background/brand`); secondary has a 1px `border/accent` border
+- **Mobile:** one column. Buttons stack, size to their labels and align left
+- **Fluid type:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

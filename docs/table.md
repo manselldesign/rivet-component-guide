@@ -66,7 +66,13 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll fade at the right edge appears and disappears instantly, with no transition.
 
-Shared rules: every table color follows the theme of the section it sits in (header row, rows and striped rows are all theme tokens), so there is no color choice. Header and body cells in a column share the same left and right padding so text lines up. 1px `border/default` around the table and between rows, square corners. Header row uses `component/table-header/background` with `component/table-header/text`. Body rows use `background/default`; striped rows alternate with `background/tint`. Rows have `spacing/8` (8px) padding left and right; in a `<table>` add it to the first and last cell's own padding. On Mobile the table is `width: 100%` and scrolls sideways only when its columns overflow; never add scrolling when everything fits. Only the first column is sticky. The table cell is the hidden `_rvt-table-cell` component.
+**Shared rules**
+
+- **Colors:** all theme tokens, following the section's theme (no color choice). Header row `component/table-header/background` with `component/table-header/text`. Body `background/default`; striped rows alternate with `background/tint`
+- **Borders:** 1px `border/default` around the table and between rows, square corners
+- **Padding:** header and body cells in a column share left and right padding. Rows have `spacing/8` left and right; in a `<table>` add it to the first and last cells
+- **Mobile:** `width: 100%`. Scrolls sideways only when the columns overflow. Only the first column is sticky
+- **Cell:** the hidden `_rvt-table-cell` component
 
 | Element | Desktop Default | Mobile Default | Compact (both devices) |
 | --- | --- | --- | --- |
