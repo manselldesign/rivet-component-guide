@@ -83,7 +83,7 @@ Shared rules: items are separated by a 1px `border/default` line between items; 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Intro tag | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` (8px) below | Same |
-| Headline | `display/md/strong` (36 / 40px, weight 700, width 100% `--rvt-font-width-normal`, `YTAS 720 / YTLC 530`), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
+| Headline | `display/md/strong` (36 / 40px, weight 700, width 110% `--rvt-font-width-semi-expanded`, `YTAS 720 / YTLC 530`), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
 | Gap, headline to intro text | `spacing/12` (12px), above | Same |
 | Intro text | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`) | Same, full width |
 | Gap, intro text to button | `spacing/responsive/xs` (32px) | `spacing/responsive/xs` (24px) |

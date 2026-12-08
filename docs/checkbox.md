@@ -69,7 +69,7 @@ Shared rules: Box 20 × 20px, no radius, set 1.5px down so it centers on the fir
 
 | Element | Default | Inline |
 | --- | --- | --- |
-| Group label | `heading/sm/strong` (16 / 20px, weight 700, width 100% `--rvt-font-width-normal`, heading axes), `text/strong`; asterisk `text/required`; `spacing/8` below (8px) | Same |
+| Group label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/strong`; asterisk `text/required`; `spacing/8` below (8px) | Same |
 | Status message | Inline `rvt-alert` between label and options; options sit 12px below it (`spacing/8` + `spacing/4`) | Same |
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`; `spacing/4` below (4px); off by default | Same |
 | Options group | Stacked, `spacing/12` between options (12px) | One row, `spacing/24` between options (24px); wrapped rows `spacing/12` apart (12px) |

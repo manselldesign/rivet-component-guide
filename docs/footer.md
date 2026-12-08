@@ -66,7 +66,7 @@ Shared rules: Where the footer's content sits depends on the page. On a full wid
 | Resource links area | `spacing/responsive/xs` top (32px), `spacing/16` bottom (16px), so links to social icons is 32px with the social row's top padding; groups in a row, `spacing/responsive/2xl` gap (64px) | `spacing/responsive/md` top (32px); groups stacked, `spacing/responsive/md` gap (32px) |
 | Contact group | `spacing/16` name to details (16px), `spacing/8` between lines (8px) | `spacing/8` gap plus `spacing/8` top padding on the details (16px total), `spacing/8` between lines (8px) |
 | Link group | `spacing/20` title to links (20px), `spacing/8` between links (8px) | `spacing/16` title to links (16px), `spacing/12` between links (12px) |
-| Group title (Title) | `heading/sm/strong` (16 / 20px, weight 700, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-heading`), `text/strong` | Same |
+| Group title (Title) | `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, `--rvt-font-axes-heading`), `text/strong` | Same |
 | University name | Same as Group title, and a link to the site's home page; hover `text/accent` with the standard underline (2px, at the font's own underline position, no offset), 150ms; focus 2px `border/accent-strong` | Same |
 | Links and contact text (Secondary) | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/link-subtle`; links stay on one line | Same |
 | Social row | No border; `spacing/16` top and bottom (16px); icons `spacing/8` gap (8px) | Inside the bottom bar, `spacing/8` top and bottom (8px); icons `spacing/12` gap (12px) |

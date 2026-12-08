@@ -70,7 +70,7 @@ In a page layout: the callout has no outside space and is an open component. Whe
 | Media-to-text gap | Left: `spacing/responsive/xs` (32px). Top: `spacing/24` (24px) | `spacing/20` (20px) |
 | Text column offset (Left only) | `spacing/8` above | None |
 | Eyebrow (tag) | `tag/sm/caps` (12 / 16px), `font/tracking/xl` (2px), `spacing/8` below | Same |
-| Title | `display/xs/strong` (26 / 32px, weight 700, width 100% `--rvt-font-width-normal`) | `display/xs/strong` (20 / 24px) |
+| Title | `display/xs/strong` (26 / 32px, weight 700, width 110% `--rvt-font-width-semi-expanded`) | `display/xs/strong` (20 / 24px) |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `spacing/16` (16px) above, max width `layout/reading-width` (800px) | Same |
 | Button row | `spacing/responsive/xs` (32px) above | `spacing/responsive/xs` (24px on Mobile) above |
 | Buttons | `rvt-link` Normal, Extra-large, side by side, `spacing/16` gap | Stacked, each button hugs its label, left aligned, `spacing/16` gap |

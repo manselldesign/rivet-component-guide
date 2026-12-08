@@ -39,9 +39,9 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 
 | Group | Weight (`wght`) | Width (`wdth`) | Extra axes | Tracking | Case |
 | --- | --- | --- | --- | --- | --- |
-| Display, strong | 700 | 100% | `YTAS` 720, `YTLC` 530 | none | as written |
+| Display, strong | 700 | 110% | `YTAS` 720, `YTLC` 530 | none | as written |
 | Display, caps | 825 | 100% | `slnt` -10 | none | uppercase |
-| Heading | 700 | 100% | `YTAS` 720, `YTLC` 530 | none | as written |
+| Heading | 700 | 110% | `YTAS` 720, `YTLC` 530 | none | as written |
 | Body | 350 regular, 600 strong | 110% | none | none | as written |
 | Action | 350 regular, 600 strong | 110% | none | none | as written |
 | Link (sans) | 350 | 110% | none | none | as written, underlined |
@@ -53,7 +53,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 **Underlines, everywhere:** every text underline (links at rest, hover, focus, selected and current-page states) is 2px, at the font's own underline position, with no offset: `text-decoration-thickness: 2px; text-underline-position: from-font; text-underline-offset: 0`. One exception: the image hub intro links stay 1px at rest and thicken to 3px on hover.
 
 - **Weights** are exact numbers: 350 regular, 600 strong, 700 bold (headings and display), 825 extra-heavy (caps accents and big numbers)
-- **Width 110%** on body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph. Headings and display stay at 100% so bold text holds together
+- **Width 110%** on display, headings, body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph. Caps display stays at 100%: its heavy, slanted capitals are already wide
 - **Taller ascenders and lowercase** (`YTAS` 720, `YTLC` 530) on headings and strong display text make large text read more clearly. Caps display text doesn't need them: it has no lowercase, and the slant does the work instead
 - **Slant** -10 on caps display text is the one slanted style in the system
 
@@ -285,9 +285,9 @@ The width and extra axes are separate properties, so set them next to the shorth
 
 | Group | After the `font` shorthand, also set |
 | --- | --- |
-| Display, strong | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-heading)` |
+| Display, strong | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)` |
 | Display, caps | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase` |
-| Heading | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-heading)` |
+| Heading | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)` |
 | Body, Action | `font-stretch: var(--rvt-font-width-semi-expanded)` |
 | Link (sans) | `font-stretch: var(--rvt-font-width-semi-expanded); text-decoration: underline` |
 | Tag | `letter-spacing: var(--rvt-font-tracking-lg)`; caps styles `letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase` |
@@ -299,7 +299,7 @@ The width and extra axes are separate properties, so set them next to the shorth
 }
 h2 {
   font: var(--rvt-font-heading-2xl-strong);
-  font-stretch: var(--rvt-font-width-normal);
+  font-stretch: var(--rvt-font-width-semi-expanded);
   font-variation-settings: var(--rvt-font-axes-heading);
 }
 ```
