@@ -5226,18 +5226,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       maxWidth: 1392, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select content', // the dropdown picks what sits in the Content area (2026-12-04)
       variants: [
+        {id: 'intro', label: 'Intro only'}, // starts on Intro only (2026-12-08)
         {id: 'feature', label: 'Feature cards'},
         {id: 'news', label: 'News cards'},
         {id: 'default', label: 'Default cards'},
         {id: 'list', label: 'List hub'},
-        {id: 'stats', label: 'Stat group'},
-        {id: 'intro', label: 'Intro only'}
+        {id: 'stats', label: 'Stat group'}
       ],
       option: {id: 'alignment', label: 'Alignment', choices: [
         {id: 'left', label: 'Left'},
         {id: 'centered', label: 'Centered'}
       ]},
-      html: (v, align) => sectionIntroSlotEl(v || 'feature', align || 'left'),
+      html: (v, align) => sectionIntroSlotEl(v || 'intro', align || 'left'),
       wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
