@@ -1885,7 +1885,8 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card__link-text{position:relative;z-index:2}
 .rvt-card__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card__link:focus-visible{outline:none}
-.rvt-card__arrow{flex:none;display:flex;padding-top:6px;color:var(--rvt-icon-strong)}
+/* Arrow box is one title line tall with the arrow centered in it, so the arrow always sits on the middle of the first title line. */
+.rvt-card__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24-28);color:var(--rvt-icon-strong)}
 .rvt-card__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
 .rvt-card:hover .rvt-card__link-text{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card:hover .rvt-card__arrow{color:var(--rvt-icon-accent)}
@@ -1902,7 +1903,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
 /* Compact: action/lg/strong title with the 12px arrow in a 24px box (0.5px top padding), body/xs/regular text, 5px bullets. */
 .rvt-card--compact .rvt-card__title{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-card--compact .rvt-card__arrow{align-items:center;height:24px;padding-top:.5px;box-sizing:border-box}
+.rvt-card--compact .rvt-card__arrow{height:var(--rvt-type-line-height-24)}
 .rvt-card--compact .rvt-card__arrow svg{width:12px;height:12px}
 .rvt-card--compact .rvt-card__desc,.rvt-card--compact .rvt-card__list li{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card--compact .rvt-card__list li::before{width:5px;height:5px;margin-top:8px}
@@ -1915,7 +1916,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   .rvt-card--horizontal .rvt-card__image{width:240px;height:160px;aspect-ratio:auto}
   .rvt-card--horizontal .rvt-card__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
   .rvt-card--horizontal:not(.rvt-card--compact) .rvt-card__title{padding-top:1px}
-  .rvt-card--horizontal:not(.rvt-card--compact) .rvt-card__arrow{padding-top:7px}
+  .rvt-card--horizontal:not(.rvt-card--compact) .rvt-card__arrow{padding-top:1px} /* matches the title's 1px top padding */
   .rvt-card--horizontal .rvt-card__title,.rvt-card--horizontal .rvt-card__desc{max-width:750px}
 }
 @media (max-width:767px){
@@ -1956,7 +1957,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-event__link-text{position:relative;z-index:2}
 .rvt-card-event__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-event__link:focus-visible{outline:none}
-.rvt-card-event__arrow{flex:none;display:flex;padding-top:6px;color:var(--rvt-icon-strong)}
+.rvt-card-event__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24-28);color:var(--rvt-icon-strong)} /* one title line tall, arrow centered */
 .rvt-card-event__arrow svg{display:block;width:16px;height:16px;fill:currentColor}
 .rvt-card-event:hover .rvt-card-event__link-text{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card-event:hover .rvt-card-event__arrow{color:var(--rvt-icon-accent)}
