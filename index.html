@@ -6848,8 +6848,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     });
   }
   /* Card builders for the grids. Every card drops the Featured badge; titles stay h3 under the section intro's h2. */
-  const cgPhotos = ['img/index-card-feature-01.webp', 'img/index-card-feature-02.webp', 'img/index-card-feature-03.webp', 'img/index-card-news-01.webp',
-    'img/index-card-news-02.webp', 'img/index-card-news-03.webp', 'img/layout-details-nursing-study.webp', 'img/layout-details-career-fair.webp', 'img/layout-details-commencement.webp'];
+  const cgPhotos = ['img/layout-card-grid-01.webp', 'img/layout-card-grid-02.webp', 'img/layout-card-grid-03.webp', 'img/layout-card-grid-04.webp', 'img/layout-card-grid-05.webp', 'img/layout-card-grid-06.webp', 'img/layout-card-grid-07.webp', 'img/layout-card-grid-08.webp', 'img/layout-card-grid-09.webp'];
   const cgCategory = (c, i) => siFeature({...c, img: cgPhotos[i % cgPhotos.length], focus: ''});
   const cgSticker = c => noBadge(lpSwap(FEATURES, {sticker: {eyebrow: c.eyebrow, title: c.title, desc: c.desc}}, () => cardFeatureEl('vertical', 'sticker')), 'rvt-card-feature__badge')
     .replace(/<svg viewBox="0 0 80 80" focusable="false"><path d="[^"]*"\/><\/svg>/, `<svg viewBox="0 0 64 64" focusable="false">${STAT_STICKER[c.sticker].art.map(d => `<path fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg>`);
@@ -6876,7 +6875,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       body: 'With more than 200 majors across 16 schools, there’s room to follow what you love. Start with a broad area, then narrow it down.',
       actions: ['Browse all majors', 'Talk to an advisor'],
       card: {eyebrow: 'Not sure yet?', title: 'Take the major match quiz', desc: 'Answer 12 quick questions and see majors that fit your interests.'}},
-    featured: {eyebrow: 'Most popular', title: 'Business and management', img: 'img/layout-details-career-fair.webp',
+    featured: {eyebrow: 'Most popular', title: 'Business and management', img: 'img/layout-card-grid-featured.webp',
       desc: 'Study finance, marketing, accounting and more at the Kelley School of Business, with real client projects starting in your first year.'},
     grid1: {meta: 'Areas of study', title: 'Find the right fit for you', body: 'Pick an area to see its majors, minors and certificates.', cards: [
       {eyebrow: 'Arts', title: 'Arts and design', desc: 'Find your voice on world-class stages and in working studios.', sticker: 'lightbulb'},
