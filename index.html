@@ -7979,6 +7979,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rv-on [data-rv=img]{clip-path:inset(10% 0 0 0);transform:translateY(20px)}
 .rv-on [data-rv=img].is-in{clip-path:inset(0 0 0 0);transform:none;transition:opacity var(--rv-img) var(--rv-img-ease),clip-path var(--rv-img) var(--rv-img-ease),transform var(--rv-img) var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
 @media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv].is-in{clip-path:none;transform:none}.rv-on [data-rv].is-in{transition:opacity 300ms ease-out;transition-delay:0ms}}
+/* Mobile (2026-12-09): stats come in a little faster, 700ms fade with shorter gaps. */
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){.rv-on .rvt-stat>[data-rv].is-in,.rv-on .rvt-stat-group__note[data-rv].is-in{transition-duration:700ms}}
 @media print{.rv-on [data-rv]{opacity:1!important;clip-path:none!important;transform:none!important}}
 </style>
 <script>
@@ -7988,6 +7990,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const root = document.documentElement;
     root.classList.add('rv-on');
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    const small = matchMedia('(max-width: 767px)');
     const MAP = [
       ['.rvt-stat > *', 'text'], ['.rvt-stat-group__note', 'text'],
       ['.rvt-quote__icon', 'text'], ['.rvt-quote__text', 'text'], ['.rvt-quote__by', 'text'],
@@ -7998,8 +8001,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* Stat group: in each stat the sticker comes first, then the number and description as one block; stats follow left to right; the note comes last. */
     const statDelay = el => {
       const stat = el.closest('.rvt-stat');
-      if (!stat) return el.matches('.rvt-stat-group__note') ? 600 : null;
-      return [...stat.parentElement.children].indexOf(stat) * 120 + (el.matches('.rvt-stat__sticker') ? 0 : 120);
+      if (!stat) return el.matches('.rvt-stat-group__note') ? (small.matches ? 300 : 600) : null;
+      const step = small.matches ? 60 : 120; /* mobile: shorter gaps so stats come in faster */
+      return [...stat.parentElement.children].indexOf(stat) * step + (el.matches('.rvt-stat__sticker') ? 0 : step);
     };
     const reveal = (el, delay) => {
       if (el.classList.contains('is-in')) return;
