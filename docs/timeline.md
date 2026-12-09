@@ -70,7 +70,7 @@ Shared rules: the timeline is an ordered list. Cards use a `background/default` 
 | Label | `heading/xl/strong` (26 / 32px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/knockout` | `heading/xl/strong` (23 / 28px), same color |
 | Card body padding | `spacing/responsive/md` (40px) left, right and bottom | `spacing/24` (24px) left, right and bottom |
 | Title | `heading/md/strong` (20 / 24px, weight 700, width 110%, heading axes), `text/default`; `spacing/responsive/md` (40px) above | Same style; `spacing/24` (24px) above |
-| Description | `body/sm/regular` (16 / 24px, weight 350, width 110%), `text/default`; `spacing/16` (16px) above | Same |
+| Description | `body/sm/regular` (16 / 24px, weight 350, width 110%), `text/default`; `spacing/12` (12px) above | Same |
 | Bullet list | `spacing/16` (16px) above, `spacing/8` (8px) between items; 6px `icon/brand` squares, `spacing/8` to the text | Same |
 | Dates section | `spacing/24` (24px) above | `spacing/responsive/xs` (24px) above |
 | Dates heading | 16px `rvt-calendar` icon in `icon/accent`, in a 32px `background/strong` circle; `spacing/8` (8px) gap; "Important dates:" in `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/accent` | Same |
