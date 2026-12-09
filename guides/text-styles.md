@@ -14,7 +14,7 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 - **Body, action, tag and link text share one line height per size:** 12px is 16, 14px is 20, 16px is 24, 18px is 28. Headings at the same size are tighter (16/20, 20/24, 23/28), and single-line component text can match its size
 - **Body text** gets room to breathe: about 1.35–1.55× its size (18/28, 16/24, 14/20, 29/40)
 - **Headings** are tighter: about 1.1–1.25× (36/40, 29/36, 20/24)
-- **Large display text** (36–68px) is tightest: about 1.03–1.1× (68/70, 54/56, 48/52, 36/40), so big lines read as one block. Smaller display sizes (23–29px) use heading line heights
+- **Large display text** (36–68px) is tightest: about 1.0–1.1× (68/68, 54/56, 48/52, 36/40), so big lines read as one block. Smaller display sizes (23–29px) use heading line heights
 - **Single-line component text** (avatar initials, lockups, required marker) mostly uses a line height equal to its size, so it centers exactly in its container
 
 ## Mobile sizes
@@ -62,7 +62,7 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 ## Style groups
 | Group | Sizes | Rationale |
 | --- | --- | --- |
-| Display | 23–68 | For hero and marketing moments. Sizes run `2xl` (68 / 70px, Hero – Statement headline only), `xl`, `lg`, `md`, `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
+| Display | 23–68 | For hero and marketing moments. Sizes run `2xl` (68 / 68px, Hero – Statement headline only), `xl`, `lg`, `md`, `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
 | Heading | 12–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
 | Body | 12–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
 | Action | 14–20 | For buttons and controls. Semibold signals "you can click this." `strong-fixed` has tighter leading for compact controls |
@@ -159,7 +159,7 @@ In code: compare each section's theme with the one before and after it, and add 
 - **Page gutters:** `spacing/16` on Mobile, `spacing/24` from 768px up, 40 beside the side menu (Desktop only).
 - **Card grids:** cards sit `spacing/16` apart, both ways. Up to 12 cards per grid.
 - **Footer block:** related content (opens with a heading), then contact cards, quick links and the footer, each `layout/section-gap` above.
-- **Paragraph spacing** (`--rvt-type-paragraph-spacing-step-01` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs inside a text style.
+- **Paragraph spacing** (`--rvt-type-paragraph-spacing-xs` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs inside a text style.
 - **Radius:** `border-radius/sm` 2, `/md` 4, `/lg` 8, `/full` (pills, circles).
 
 ## Page containers
@@ -326,7 +326,7 @@ The tokens are built in three tiers. Each tier answers a different question, and
 Two rules keep this tier honest. A semantic token only ever points at a foundation token, never at a hex value. And `brand` means identity, while `accent` means "you can click this"; they look the same in Light and part ways in Dark and Crimson.
 
 ### Tier 3: Component (`component/<name>/…`)
-**What is special about this one component?** Created only when a component needs something the semantic tier cannot say: a value that differs from the generic role per theme (`component/tabs/selected-text`, `component/tabs/hover-text`) or a size that belongs to one component (`component/tabs/segmented-height-lg`, `component/button/height-md`). Component tokens alias semantic tokens, never raw colors. They are the exception, not the habit.
+**What is special about this one component?** Created only when a component needs something the semantic tier cannot say: a value that differs from the generic role per theme (`component/tabs/text-selected`, `component/tabs/text-hover`) or a size that belongs to one component (`component/tabs/segmented-height`, `component/button/height-md`). Component tokens alias semantic tokens, never raw colors. They are the exception, not the habit.
 
 ### Reading any token
 Every name is `tier / role / modifier`. `text/link-subtle` reads as "a text color, for links, the quiet version." When a new need comes up: if it can be named with an existing role, it is semantic; if it only makes sense inside one component, it is a component token; if it is a brand-new color, it goes in foundation first and gets a semantic name second. In code every token is `--rvt-` plus the Figma name with `/` turned into `-`, and the full list is in the [token guide](#token-changes).

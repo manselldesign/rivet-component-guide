@@ -92,9 +92,9 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Title (Horizontal, tablet) | Fluid, following the card's own width: 23 / 28px when the card is 832px or wider, shrinking in a straight line to 20 / 24px at 640px. Size is always a whole pixel; line height moves in 4px steps (24, 28px) | Stacks like Vertical |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/text`, `spacing/16` (16px) above | Same as Desktop |
 | Description (Horizontal) | Up to 750px wide | Stacks like Vertical |
-| Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |
+| Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/arrow-border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |
 | Arrow box clearance | The last text block (description, or the title if there is none) stops `spacing/8` before the arrow box: `spacing/24` (24px) in from the right padding edge. Long words wrap | Same |
-| Hover | When the pointer is anywhere on the card: the title keeps its color and gets the standard underline (2px, at the font's own underline position, no offset), and the arrow box fills with `component/card-feature/hover`. Instant, no transition. The arrow color and the lines stay as they are | Same |
+| Hover | When the pointer is anywhere on the card: the title keeps its color and gets the standard underline (2px, at the font's own underline position, no offset), and the arrow box fills with `component/card-feature/arrow-background-hover`. Instant, no transition. The arrow color and the lines stay as they are | Same |
 | Focus | 2px `border/accent-strong` ring right outside the card, no gap | Same |
 | In a card grid | `spacing/4` (4px) between cards, rows and columns. Other card types keep `spacing/16` | Same |
 
@@ -107,8 +107,8 @@ One set of tokens, with a value for each theme. The theme class on the section (
 | `--rvt-component-card-feature-background` | Card surface | `color/brand/main` #990000 | `color/base/dark` #14181a | `color/base/ultra-light` #ffffff |
 | `--rvt-component-card-feature-title` | Eyebrow, title, arrow icon | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/brand/main` #990000 |
 | `--rvt-component-card-feature-text` | Description | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/base/body` #343c42 |
-| `--rvt-component-card-feature-border` | Arrow box lines (match the page background) | `color/base/ultra-light` #ffffff | `color/base/main` #1f2528 | `color/brand/main` #990000 |
-| `--rvt-component-card-feature-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/ultra-dark` #000000 | `color/brand/ultra-light` #fdfaf7 |
+| `--rvt-component-card-feature-arrow-border` | Arrow box lines (match the page background) | `color/base/ultra-light` #ffffff | `color/base/main` #1f2528 | `color/brand/main` #990000 |
+| `--rvt-component-card-feature-arrow-background-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/ultra-dark` #000000 | `color/brand/ultra-light` #fdfaf7 |
 | `--rvt-component-card-sticker-background` | Sticker block (unchanged) | `color/brand/extra-light` #faf6ef | Same | Same |
 
 Contrast: every text color passes WCAG 2.1 AA on its card surface (white on #990000 is 8.3:1, white on #14181a is 18:1, #990000 on white is 8.3:1, #343c42 on white is 11:1).

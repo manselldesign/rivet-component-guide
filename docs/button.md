@@ -114,7 +114,7 @@ Links styled as buttons are a separate component, `rvt-link`. See the Link page.
 | Background, active (pressed) | `component/button/form-background-hover` | `background/strong` | `background/strong` |
 | Border | none | `component/button/form-border` (1px inside) | none |
 | Border, hover | none | `component/button/form-border-hover` | none |
-| Text and icon | `text/on-brand-alt` | `component/button/form-text` | `component/button/form-text-subtle` |
-| Text and icon, hover | `text/on-brand-alt` | `component/button/form-text-hover` | `component/button/form-text-hover` |
-| Active (pressed) ring | 2px `border/on-brand-alt` outer, 2px `component/button/form-border-hover` inner | same | same |
+| Text and icon | `text/knockout` | `component/button/form-text` | `component/button/form-text-subtle` |
+| Text and icon, hover | `text/knockout` | `component/button/form-text-hover` | `component/button/form-text-hover` |
+| Active (pressed) ring | 2px `border/knockout` outer, 2px `component/button/form-border-hover` inner | same | same |
 | Disabled | Default colors at 40% opacity | same | same |

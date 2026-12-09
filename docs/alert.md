@@ -97,7 +97,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Button height | `component/button/height-lg` (40px) | Same |
 | Button padding | `spacing/16` (16px) left and right | Same |
 | Button label | `action/lg/strong` (16 / 24px) | Same |
-| Primary button | `component/button/form-background` (`#1f2528`), label `text/on-brand-alt` | Same |
+| Primary button | `component/button/form-background` (`#1f2528`), label `text/knockout` | Same |
 | Secondary button | 1px `component/button/form-border` (`#1f2528`), label `component/button/form-text` | Same |
 
 ### Inline

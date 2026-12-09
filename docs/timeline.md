@@ -65,7 +65,7 @@ Shared rules: the timeline is an ordered list. Cards use a `background/default` 
 | Gap, marker to card | `spacing/24` (24px) | Marker row sits right above the card |
 | Space between steps | `spacing/responsive/lg` (48px) below each card | Marker row only (48px) |
 | Label bar | `background/brand`; `spacing/16` (16px) top and bottom, `spacing/responsive/md` (40px) left | `background/brand`; `spacing/16` (16px) top and bottom, `spacing/24` (24px) left and right |
-| Label | `heading/xl/strong` (26 / 32px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/on-brand-alt` | `heading/xl/strong` (23 / 28px), same color |
+| Label | `heading/xl/strong` (26 / 32px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/knockout` | `heading/xl/strong` (23 / 28px), same color |
 | Card body padding | `spacing/responsive/md` (40px) left, right and bottom | `spacing/24` (24px) left, right and bottom |
 | Title | `heading/md/strong` (20 / 24px, weight 700, width 110%, heading axes), `text/default`; `spacing/responsive/md` (40px) above | Same style; `spacing/24` (24px) above |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110%), `text/default`; `spacing/16` (16px) above | Same |

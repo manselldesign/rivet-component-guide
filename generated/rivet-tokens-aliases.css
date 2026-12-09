@@ -1,0 +1,117 @@
+/* Rivet 3 token aliases: old names → current names (same values).
+   Load this AFTER rivet-tokens.css only while your code still uses old names, then remove it.
+   rivet-tokens.css itself has current names only. */
+
+/* Renamed 2026-12-09 (token cleanup). */
+:root {
+	--rvt-component-tabs-segmented-height-lg: var(--rvt-component-tabs-segmented-height);
+	--rvt-component-tabs-segmented-height-sm: var(--rvt-component-tabs-segmented-height);
+	--rvt-type-line-height-24-28: var(--rvt-type-line-height-responsive-24-28);
+	--rvt-type-line-height-24-32: var(--rvt-type-line-height-responsive-24-32);
+	--rvt-type-line-height-28: var(--rvt-type-line-height-responsive-24-28);
+	--rvt-type-line-height-28-32: var(--rvt-type-line-height-responsive-28-32);
+	--rvt-type-line-height-28-40: var(--rvt-type-line-height-responsive-28-40);
+	--rvt-type-line-height-32-36: var(--rvt-type-line-height-responsive-32-36);
+	--rvt-type-line-height-32-52: var(--rvt-type-line-height-responsive-32-52);
+	--rvt-type-line-height-36-40: var(--rvt-type-line-height-responsive-36-40);
+	--rvt-type-line-height-36-56: var(--rvt-type-line-height-responsive-32-56);
+	--rvt-type-line-height-36-70: var(--rvt-type-line-height-responsive-36-68);
+	--rvt-type-line-height-40-56: var(--rvt-type-line-height-responsive-36-56);
+	--rvt-type-paragraph-spacing-step-01: var(--rvt-type-paragraph-spacing-xs);
+	--rvt-type-paragraph-spacing-step-02: var(--rvt-type-paragraph-spacing-sm);
+	--rvt-type-paragraph-spacing-step-03: var(--rvt-type-paragraph-spacing-md);
+	--rvt-type-paragraph-spacing-step-04: var(--rvt-type-paragraph-spacing-lg);
+	--rvt-type-paragraph-spacing-step-05: var(--rvt-type-paragraph-spacing-xl);
+	--rvt-type-paragraph-spacing-step-06: var(--rvt-type-paragraph-spacing-2xl);
+	--rvt-type-size-16-18: var(--rvt-type-size-responsive-16-18);
+	--rvt-type-size-18-20: var(--rvt-type-size-responsive-18-20);
+	--rvt-type-size-20-23: var(--rvt-type-size-responsive-20-23);
+	--rvt-type-size-20-26: var(--rvt-type-size-responsive-20-26);
+	--rvt-type-size-23-26: var(--rvt-type-size-responsive-23-26);
+	--rvt-type-size-23-29: var(--rvt-type-size-responsive-23-29);
+	--rvt-type-size-26: var(--rvt-type-size-responsive-20-26);
+	--rvt-type-size-26-29: var(--rvt-type-size-responsive-26-29);
+	--rvt-type-size-26-36: var(--rvt-type-size-responsive-23-36);
+	--rvt-type-size-29-48: var(--rvt-type-size-responsive-29-48);
+	--rvt-type-size-36-54: var(--rvt-type-size-responsive-36-54);
+	--rvt-type-size-36-68: var(--rvt-type-size-responsive-36-68);
+	--rvt-font-component-required-required-field: var(--rvt-font-component-required-field);
+}
+:is(:root, .rvt-theme-light, .rvt-theme-dark, .rvt-theme-crimson) {
+	--rvt-background-brand-alt: var(--rvt-background-brand-contrast);
+	--rvt-background-inverse-alt: var(--rvt-background-inverse-contrast);
+	--rvt-border-brand-alt: var(--rvt-border-brand-contrast);
+	--rvt-border-on-brand-alt: var(--rvt-border-knockout);
+	--rvt-component-card-feature-border: var(--rvt-component-card-feature-arrow-border);
+	--rvt-component-card-feature-hover: var(--rvt-component-card-feature-arrow-background-hover);
+	--rvt-component-switch-danger-label: var(--rvt-component-switch-label-text-danger);
+	--rvt-component-switch-on-label: var(--rvt-component-switch-label-text-on);
+	--rvt-component-tabs-hover-background: var(--rvt-component-tabs-background-hover);
+	--rvt-component-tabs-hover-text: var(--rvt-component-tabs-text-hover);
+	--rvt-component-tabs-selected-text: var(--rvt-component-tabs-text-selected);
+	--rvt-icon-on-brand-alt: var(--rvt-icon-knockout);
+	--rvt-text-on-brand-alt: var(--rvt-text-knockout);
+}
+
+/* Earlier renames (October–November 2026). */
+:root {
+	--rvt-color-info-background: var(--rvt-color-status-info-background);
+	--rvt-color-info-container: var(--rvt-color-status-info-container);
+	--rvt-color-info-border: var(--rvt-color-status-info-border);
+	--rvt-color-info-main: var(--rvt-color-status-info-main);
+	--rvt-color-success-background: var(--rvt-color-status-success-background);
+	--rvt-color-success-container: var(--rvt-color-status-success-container);
+	--rvt-color-success-border: var(--rvt-color-status-success-border);
+	--rvt-color-success-main: var(--rvt-color-status-success-main);
+	--rvt-color-warning-background: var(--rvt-color-status-warning-background);
+	--rvt-color-warning-container: var(--rvt-color-status-warning-container);
+	--rvt-color-warning-border: var(--rvt-color-status-warning-border);
+	--rvt-color-warning-main: var(--rvt-color-status-warning-main);
+	--rvt-color-danger-background: var(--rvt-color-status-danger-background);
+	--rvt-color-danger-container: var(--rvt-color-status-danger-container);
+	--rvt-color-danger-border: var(--rvt-color-status-danger-border);
+	--rvt-color-danger-main: var(--rvt-color-status-danger-main);
+	--rvt-spacing-xxs: var(--rvt-spacing-4);
+	--rvt-spacing-xs: var(--rvt-spacing-8);
+	--rvt-spacing-sm: var(--rvt-spacing-16);
+	--rvt-spacing-md: var(--rvt-spacing-24);
+	--rvt-spacing-lg: var(--rvt-spacing-responsive-xs);
+	--rvt-spacing-xl: var(--rvt-spacing-responsive-md);
+	--rvt-spacing-xxl: var(--rvt-spacing-responsive-2xl);
+	--rvt-spacing-3-xl: var(--rvt-spacing-responsive-5xl);
+	--rvt-spacing-4-xl: var(--rvt-spacing-responsive-7xl);
+	--rvt-spacing-base: var(--rvt-spacing-8);
+	--rvt-border-radius-circle: var(--rvt-border-radius-full);
+	--rvt-font-weight-normal: var(--rvt-font-weight-350);
+	--rvt-font-weight-bold: var(--rvt-font-weight-600);
+	--rvt-font-weight-extra-black: var(--rvt-font-weight-825);
+	--rvt-font-weight-black: var(--rvt-font-weight-700);
+	--rvt-letter-spacing-normal: var(--rvt-font-tracking-none);
+	--rvt-shadow-subtle: var(--rvt-shadow-sm);
+	--rvt-shadow-heavy: var(--rvt-shadow-lg);
+	--rvt-font-body-lead-regular: var(--rvt-font-body-xl-regular); /* body/lead/regular was removed from Figma 2026-10-21; closest is body/xl/regular */
+	--rvt-font-component-lockup-eyebrow-2line: var(--rvt-font-component-lockup-campus-name); /* renamed in Figma 2026-10-23 to component/lockup/campus-name (tracking now none) */
+	--rvt-font-component-lockup-eyebrow-3line: var(--rvt-font-component-lockup-campus-title-2line); /* removed from Figma 2026-10-23; closest is component/lockup/campus-title-2line (12/12, weight 350) */
+	--rvt-font-editorial-xl-regular: var(--rvt-font-editorial-xl-strong); /* renamed in Figma 2026-11-12 to editorial/xl/strong (weight now 600 SemiBold, was 350) */
+	--rvt-font-editorial-lg-regular: var(--rvt-font-editorial-lg-strong); /* renamed in Figma 2026-11-12 to editorial/lg/strong (weight now 600 SemiBold, was 350) */
+	--rvt-font-editorial-md-regular: var(--rvt-font-editorial-md-strong); /* renamed in Figma 2026-11-12 to editorial/md/strong (weight now 600 SemiBold, was 350) */
+	--rvt-font-editorial-sm-regular: var(--rvt-font-editorial-sm-strong); /* renamed in Figma 2026-11-12 to editorial/sm/strong (weight now 600 SemiBold, was 350) */
+}
+
+/* Old theme names → their closest new name (same values). Use role-specific names in new CSS. */
+:is(:root, .rvt-theme-light, .rvt-theme-dark, .rvt-theme-crimson) {
+	--rvt-color-theme-accent: var(--rvt-background-brand);
+	--rvt-color-theme-accent-strong: var(--rvt-background-accent);
+	--rvt-color-theme-background: var(--rvt-background-default);
+	--rvt-color-theme-background-accent-strong: var(--rvt-background-accent-subtle);
+	--rvt-color-theme-background-inverse: var(--rvt-background-inverse);
+	--rvt-color-theme-background-inverse-strong: var(--rvt-background-inverse-strong);
+	--rvt-color-theme-background-light: var(--rvt-background-tint);
+	--rvt-color-theme-background-strong: var(--rvt-background-strong);
+	--rvt-color-theme-text: var(--rvt-background-inverse-subtle);
+	--rvt-color-theme-text-accent: var(--rvt-background-brand-contrast);
+	--rvt-color-theme-text-accent-inverse: var(--rvt-text-on-brand);
+	--rvt-color-theme-text-inverse: var(--rvt-text-inverse);
+	--rvt-color-theme-text-strong: var(--rvt-background-inverse-contrast);
+	--rvt-color-theme-ui: var(--rvt-background-muted);
+}

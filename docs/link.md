@@ -129,10 +129,10 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 | Background, hover | `background/accent` | none | none |
 | Border | none | `border/accent` (1px inside) | none (transparent 1px border in code so the box matches Normal) |
 | Border, hover | none | `border/accent-strong` | none |
-| Text | `text/on-brand-alt` | `text/accent` | `text/accent` |
-| Text, hover | `text/on-brand-alt` | `text/brand-strong` | `text/brand-strong` |
-| Arrow icon | `icon/on-brand-alt` | `icon/accent` | `icon/accent` |
-| Arrow icon, hover | `icon/on-brand-alt` | `icon/accent-strong` | `icon/accent-strong` |
+| Text | `text/knockout` | `text/accent` | `text/accent` |
+| Text, hover | `text/knockout` | `text/brand-strong` | `text/brand-strong` |
+| Arrow icon | `icon/knockout` | `icon/accent` | `icon/accent` |
+| Arrow icon, hover | `icon/knockout` | `icon/accent-strong` | `icon/accent-strong` |
 | Arrow by link type | Internal `rvt-arrow-right`, In-page `rvt-arrow-down`, External `rvt-arrow-up-right` | same | same |
 | Disabled | Internal arrow, default colors at 40% opacity | same | same |
 
