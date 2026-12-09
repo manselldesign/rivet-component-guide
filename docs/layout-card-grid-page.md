@@ -99,18 +99,18 @@ The contact card isn't listed. It lives in the footer block.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required.
+Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> |
-| [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Follows the block | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
-- **Footer theme:** One setting for the whole site
+- **Footer block theme:** One setting for the whole block, picked on each page: Light (suggested) or Crimson. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
 ## Layout tips
@@ -157,5 +157,5 @@ Check these before the page goes live.
 | Related content | Title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; section eyebrow and title only), `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. With side navigation: full content width. Without: up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
 | Quick links | `rvt-list-hub`, Image with links, "Quick links" eyebrow, titles with the arrow only. Full content width. `layout/section-gap` (80px) above | Stacked. 48px above |
-| Footer | One site-wide theme (Light here). `layout/section-gap` (80px) above | 48px above |
+| Footer | Takes the footer block theme (Light here), picked on each page. `layout/section-gap` (80px) above | 48px above |
 | Section themes | Each section picks its own. The example's switcher shows: **Light**: the two card grids and the pagination Crimson, the rest Light. **Dark**: all Dark. **Crimson**: all Crimson, so only normal gaps apply. Edged components (stat group, hero callout) get no edge space on their lined side | Same |

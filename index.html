@@ -3429,8 +3429,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp>.lp-edge-top.lp-edged-top{padding-top:0}
 .lp>.lp-edge-bottom.lp-edged-bottom{padding-bottom:0}
 .lp>:first-child:first-child{margin-top:0;padding-top:var(--rvt-layout-page-top,var(--rvt-spacing-responsive-4xl))}
-.lp>.lp-band.lp-band--footer{margin-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl))}
-.lp>.lp-edge-bottom+.lp-band.lp-band--footer{margin-top:0}
+/* Footer block theme (2026-12-09): the footer band pads its own top (not a margin), so a themed footer block keeps its colour between quick links and the footer.
+   When the theme changes right above the footer, the section above keeps layout/section-edge inside its colour and the footer (edged) adds none. */
+.lp>.lp-band--footer{margin-top:0;padding-top:var(--rvt-layout-section-gap,var(--rvt-spacing-responsive-3xl))}
 
 /* Card grids, one rule (2026-12-03, option B). Gap between cards (rows and columns): spacing/16 at every width (was 24, changed 2026-12-05).
    Columns follow the row's own width, not the window, so a row beside the side menu gets fewer, wider cards:
@@ -8003,6 +8004,16 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     else if (isIndex) drawerHere('Admissions', null, false); /* section index: opens on Admissions, no page current */
     else drawerHere(section, pages.length ? 'page-' + (nav ? nav.current : 1) : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
+    /* Footer block theme (2026-12-09): related content, contact cards, quick links and the footer share one theme, picked per page in the CMS (Footer block > Theme).
+       Each footer block item becomes its own full-width band (data-fb), so the colour runs edge to edge and the section spacing rules still apply. Example: ?fb=crimson */
+    document.querySelectorAll('.lp').forEach(lp => {
+      const foot = lp.querySelector(':scope > .lp-band--footer'); if (!foot) return;
+      const isFb = el => !!el && !el.matches('.lp-band') && (!!el.querySelector('.rvt-card-contact, [aria-labelledby="lh-quick"]') || /^\s*Related content\s*$/.test((el.querySelector('h2') || {}).textContent || ''));
+      const items = []; let el = foot.previousElementSibling;
+      while (isFb(el)) { items.unshift(el); el = el.previousElementSibling; }
+      items.forEach(sec => { const band = document.createElement('div'); band.className = 'lp-band lp-band--theme lp-fb' + (sec.classList.contains('lp-sec--head') ? ' lp-sec--head' : ''); band.dataset.fb = ''; sec.replaceWith(band); band.appendChild(sec); });
+      foot.dataset.fb = '';
+    });
 
     /* Jump to top (every layout): a page anchor at the very top, then the button. Shows after one screen of scrolling. Click: scroll to the top
        (smooth, or instant with reduced motion) and move keyboard focus to the top of the page so Tab starts from the header again. */
@@ -8018,7 +8029,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       document.getElementById('top').focus({preventScroll: true});
     });
     /* Theme presets: Light = the feature sections ([data-band]: hero + stats, image hub, quote; on the Card Grid Page the two card grids and the pagination under them, with the hero and featured card Light, 2026-12-08; pagination joined the grids 2026-12-09) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
-    const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); applySectionEdges(getTheme()); };
+    const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); const fbTheme = frameQuery.get('fb') === 'crimson' ? 'crimson' : 'light'; document.querySelectorAll('[data-fb]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light' && fbTheme === 'crimson')); applySectionEdges(getTheme()); };
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
     const applySectionEdges = base => {
@@ -8033,8 +8044,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       document.querySelectorAll('.lp').forEach(lp => { const kids = [...lp.children]; kids.forEach((el, i) => {
         const prev = kids[i - 1], next = kids[i + 1];
         el.classList.toggle('lp-edge-top', !!prev && (themeOf(prev) !== themeOf(el) || ((feature(el) || feature(prev)) && !el.classList.contains('lp-band--footer'))));
-        el.classList.toggle('lp-edge-bottom', !!next && themeOf(next) !== themeOf(el) && !next.classList.contains('lp-band--footer'));
-        el.classList.toggle('lp-edged-top', edged(el.firstElementChild));
+        el.classList.toggle('lp-edge-bottom', !!next && themeOf(next) !== themeOf(el));
+        el.classList.toggle('lp-edged-top', el.classList.contains('lp-band--footer') || edged(el.firstElementChild)); /* the footer has its own top line: edged */
         el.classList.toggle('lp-edged-bottom', edged(el.lastElementChild));
       }); });
     };

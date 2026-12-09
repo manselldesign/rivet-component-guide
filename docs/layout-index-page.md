@@ -102,18 +102,18 @@ The contact card isn't listed. It lives in the footer block.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required.
+Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> |
-| [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Follows the block | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
-- **Footer theme:** One setting for the whole site
+- **Footer block theme:** One setting for the whole block, picked on each page: Light (suggested) or Crimson. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
 ## Layout tips
@@ -161,7 +161,7 @@ Check these before the page goes live.
 | Gap above a section heading | Section intros and list hubs: `layout/section-gap-heading` (96px) | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's color. 0 next to an edged component: the color ends on its line | 72px; 0 edged |
 | Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including the callout (keeps its darker box on Crimson), list hubs and card rows | Same |
-| Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none | 72px |
+| Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none. A themed footer block that differs from the section above starts with `layout/section-edge` inside its color | 72px |
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Section themes | No page theme: each section picks its own. The example's switcher shows: **Light**: hero, stat group, the band (list hub, billboards) and quote are Crimson; the rest Light. **Dark**: all Dark (Crimson takes the Dark treatment). **Crimson**: all Crimson. To build: compare each section's theme with its neighbours and add edge space only where it differs | Open 72px, edged 0 |
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links all share the same left and right edges | Full content width |
@@ -177,4 +177,4 @@ Check these before the page goes live.
 | Quote | Impact without side navigation; Compact beside it. Background edge to edge, content flush left. Crimson on a Light page; follows the page on Dark and Crimson | Impact |
 | Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, "Quick links" eyebrow, links only. Always last before the footer | Stacked |
-| Footer | One site-wide theme (Light here). With side navigation: from the menu border to the window edge, content at the page gutter. Without: spans the window, `spacing/24` gutter, flush left with the header lockup | Page gutter |
+| Footer | Takes the footer block theme (Light here), picked on each page. With side navigation: from the menu border to the window edge, content at the page gutter. Without: spans the window, `spacing/24` gutter, flush left with the header lockup | Page gutter |

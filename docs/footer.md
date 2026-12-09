@@ -20,7 +20,7 @@ The footer is the band at the bottom of every page with the university's contact
 ## Types
 
 ### Theme
-The footer takes the theme of the area it sits in, like every other component, so there is one footer for all three:
+The footer is the last part of the footer block, so it takes the footer block theme. Editors pick it on each page, and related content, contact cards and quick links above it match. There is one footer for all three:
 - **Light:** Use it on most sites
 - **Crimson:** Use it for a stronger brand look, like an admissions or campaign site
 - **Dark:** Use it when the site's header or design is dark
@@ -44,7 +44,7 @@ The footer takes the theme of the area it sits in, like every other component, s
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
 
-- **Design:** Text, links and icons pass contrast on the site's footer theme
+- **Design:** Text, links and icons pass contrast on every footer block theme
 - **Content:** Link labels say where they go
 - **Developer:** The footer is a `footer` element, and link groups are lists
 - **Developer:** Social links have hidden labels, like "IU on Instagram"

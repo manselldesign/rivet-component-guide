@@ -80,18 +80,18 @@ Timeline pages use cards only in related content.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required.
+Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> |
-| [Footer](#footer/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> site-wide |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Follows the block | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
-- **Footer theme:** One setting for the whole site
+- **Footer block theme:** One setting for the whole block, picked on each page: Light (suggested) or Crimson. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
 ## Layout tips
@@ -147,4 +147,4 @@ Check these before the page goes live.
 | Line | Starts at the bottom edge of the callout above, ends at the top edge of the callout below. Without a callout, starts `spacing/48` above the first marker and ends `spacing/48` below the last card | Ends `spacing/32` below the last card |
 | Two cards side by side | `spacing/16` apart. Stack under 600px of row width | Stacked, 16px apart |
 | Footer block | Related content (two Default cards, tag and title only), contact cards, quick links (list hub with an image, titles and arrows only), footer. Contact cards: 1 = Horizontal; 2–3 = Vertical, `spacing/16` apart, wrapping under 280px each | Contact cards stack |
-| Footer | One site-wide theme (Light here). With side navigation: from the menu border to the window edge. Without: spans the window, `spacing/24` gutter | Page gutter |
+| Footer | Takes the footer block theme (Light here), picked on each page. With side navigation: from the menu border to the window edge. Without: spans the window, `spacing/24` gutter | Page gutter |

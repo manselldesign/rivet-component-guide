@@ -1816,6 +1816,24 @@
    "label": "Footer block",
    "fields": [
     {
+     "id": "theme",
+     "type": "dropdown",
+     "label": "Theme",
+     "help": "One theme for the whole footer block: related content, contact cards, quick links and the footer.",
+     "options": [
+      {
+       "value": "Light",
+       "label": "Light (suggested): white background. Use for most pages"
+      },
+      {
+       "value": "Crimson",
+       "label": "Crimson: IU crimson. Use for a stronger brand look, like an admissions or campaign page"
+      }
+     ],
+     "default": "Light",
+     "summary": true
+    },
+    {
      "id": "showRelated",
      "type": "checkbox",
      "label": "Show related content?",
