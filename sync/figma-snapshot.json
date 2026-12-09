@@ -3,7 +3,7 @@
     "file": "Rivet 3 Components (cleaning)",
     "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
   },
-  "syncedAt": "2026-12-06T00:00Z",
+  "syncedAt": "2026-12-09T12:55Z",
   "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
   "variables": {
     "Foundation": {
@@ -924,6 +924,20 @@
         "spacing/192": {
           "type": "FLOAT",
           "value": 192
+        },
+        "type/size/36-68": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 68,
+            "Mobile": 36
+          }
+        },
+        "type/line-height/36-70": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 70,
+            "Mobile": 36
+          }
         }
       }
     },
@@ -1970,11 +1984,69 @@
         "background/overlay": {
           "type": "COLOR",
           "value": "@color/base/ultra-dark"
+        },
+        "component/card-feature/background": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/brand/main",
+            "Dark": "@color/base/dark",
+            "Crimson": "@color/base/ultra-light"
+          }
+        },
+        "component/card-feature/title": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/base/ultra-light",
+            "Dark": "@color/base/ultra-light",
+            "Crimson": "@color/brand/main"
+          }
+        },
+        "component/card-feature/text": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/base/ultra-light",
+            "Dark": "@color/base/ultra-light",
+            "Crimson": "@color/base/body"
+          }
+        },
+        "component/card-feature/border": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/base/ultra-light",
+            "Dark": "@color/base/main",
+            "Crimson": "@color/brand/main"
+          }
+        },
+        "component/card-feature/hover": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/brand/dark",
+            "Dark": "@color/base/ultra-dark",
+            "Crimson": "@color/brand/ultra-light"
+          }
         }
       }
     }
   },
   "textStyles": {
+    "display/2xl/caps": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 68,
+      "lineHeight": 70,
+      "letterSpacing": 0,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/36-68",
+        "fontFamily": "font/family/sans-display",
+        "paragraphSpacing": "type/paragraph-spacing/step-03",
+        "lineHeight": "type/line-height/36-70",
+        "fontWeight": "font/weight/825"
+      },
+      "description": "Hero – Statement headline. 68/70 Desktop, 36/36 Mobile (type/size/36-68, type/line-height/36-70). Uppercase, slanted, extra-heavy."
+    },
     "display/xl/caps": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "Regular",
