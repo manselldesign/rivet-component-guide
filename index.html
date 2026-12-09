@@ -7037,8 +7037,74 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`;
   };
-  /* Frame-mode navigation for the Card Grid Page: the card type decides which sample section and page it is. */
-  const layoutNav = (slug, q) => slug === 'layout-card-grid-page' ? CARD_GRID[cgType(q)].nav : null;
+  /* ---------- Timeline Page (2026-12-09) ----------
+     Steps in a process or events in order. Order (as in the layout): hero (Hero callout, breadcrumbs in the eyebrow's spot), callout, timeline, callout,
+     then the footer block: related content (two cards), contact card, quick links, footer. Every section sits at text width (920px); without side navigation
+     the column centers under the hero. The layout file repeats the timeline section only because a Figma timeline holds four steps; here it is one list.
+     Sample content: applying to an IU Bloomington graduate program, in the Admissions section. Every section is Light. */
+  const LP_GRAD = {
+    nav: {section: 'Admissions', items: ['Undergraduate admissions', 'Graduate admissions', 'Transfer students', 'International students', 'Visit IU', 'Tuition and financial aid'], current: 1},
+    hero: {crumbs: [['Admissions'], 'Graduate admissions'], title: 'Apply to graduate school',
+      body: 'Ready for a master’s or doctoral degree? Follow these steps to apply to one of more than 500 graduate programs at IU Bloomington.',
+      actions: ['Start your application', 'Explore programs'],
+      card: {eyebrow: 'Deadlines', title: 'Most fall 2027 programs are due December 1', desc: 'Check your program’s page for its exact date.'}},
+    callout1: {eyebrow: 'Before you apply', title: 'Talk with a graduate advisor',
+      desc: 'Every program has an advisor who can answer questions about requirements, funding and fit. A short email early on can save you time later.',
+      links: ['Find your program’s advisor', 'Join an info session']},
+    steps: [
+      {label: 'Step 1', title: 'Choose your program', desc: 'Browse graduate programs at IU Bloomington and find the one that fits your goals.',
+        list: ['Compare degree requirements', 'Check prerequisite courses', 'Read about faculty research'],
+        dates: [['Applications open', '2026-09-01', 'September 1, 2026']], links: ['Explore programs', 'Contact an advisor']},
+      {label: 'Step 2', title: 'Take any required tests', desc: 'Some programs ask for the GRE, the GMAT or an English proficiency test. Check your program’s page before you register.',
+        dates: [['Last recommended test date', '2026-11-01', 'November 1, 2026']], links: ['Check test requirements']},
+      {label: 'Step 3', title: 'Gather your materials', desc: 'Most programs ask for transcripts, a statement of purpose and letters of recommendation. Give your recommenders at least six weeks.',
+        list: ['Transcripts from every college you attended', 'Statement of purpose', 'Three letters of recommendation'],
+        dates: [['Request letters by', '2026-10-15', 'October 15, 2026']], links: ['See the checklist']},
+      {label: 'Step 4', title: 'Submit your application', desc: 'Apply online and pay the application fee. You can save your progress and come back anytime.',
+        dates: [['Priority deadline', '2026-12-01', 'December 1, 2026'], ['Final deadline', '2027-01-15', 'January 15, 2027']], links: ['Start your application']},
+      {label: 'Step 5', title: 'Apply for funding', desc: 'Most programs consider every applicant for fellowships and assistantships. Some awards need a separate form.',
+        dates: [['Fellowship forms due', '2027-01-15', 'January 15, 2027']], links: ['Explore funding']},
+      {label: 'Step 6', title: 'Accept your offer', desc: 'Programs send decisions by email. Accept your offer to save your spot and start planning your move to Bloomington.',
+        dates: [['Decisions sent by', '2027-03-15', 'March 15, 2027'], ['Reply deadline', '2027-04-15', 'April 15, 2027']], links: ['Visit campus', 'Find housing']}
+    ],
+    callout2: {eyebrow: 'International students', title: 'Applying from outside the U.S.?',
+      desc: 'You may need English test scores and financial documents for your visa. The Office of International Services can walk you through each step.',
+      links: ['International admissions', 'Check English requirements']},
+    cards: [
+      {eyebrow: 'Funding', title: 'Pay for graduate school with fellowships and assistantships', desc: '', list: [], meta: '', tags: []},
+      {eyebrow: 'Housing', title: 'Find graduate and family housing in Bloomington', desc: '', list: [], meta: '', tags: []}
+    ],
+    contact: {tag: 'Bloomington campus', title: 'University Graduate School', address: ['130 S. Woodlawn Ave.', 'Bloomington, IN 47405'],
+      email: 'gradapply@iu.edu', phone: '(812) 555-0187', web: 'graduate.indiana.edu',
+      hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
+        ['Friday', '8:00am – 5:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']],
+      buttons: [{label: 'Schedule an appointment', external: false}, {label: 'Get directions', external: true}]},
+    quick: ['Start your application', 'Check your application status', 'Graduate program directory', 'Tuition and fees for graduate students']
+  };
+  const lpCallout = c => lpH(lpSwap(CALLOUTS, {sticker: c}, () => calloutEl('left-sticker', 'normal')), 'rvt-callout__title', 2);
+  layoutPages['layout-timeline-page'] = () => {
+    const d = LP_GRAD;
+    const hero = lpH(heroCalloutEl('side', d.hero), 'rvt-hero-callout__title', 1).replace(/<h4 class="rvt-card__title">([\s\S]*?)<\/h4>/, '<h2 class="rvt-card__title">$1</h2>');
+    return `<main class="lp lp--timeline">
+      <div class="wrap">${hero}</div>
+      ${lpNarrow(lpCallout(d.callout1))}
+      ${lpNarrow(`<h2 class="sr-only">Steps to apply</h2><ol class="rvt-timeline">${d.steps.map(timelineStep).join('')}
+      </ol>`)}
+      ${lpNarrow(lpCallout(d.callout2))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Related content</h2>
+        <div class="lp-row">${d.cards.map(lpCard).join('')}</div>
+      </div>`)}
+      ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
+      <section class="wrap lp-sec lp-sec--head"><div class="lp-narrow">${lpSwap(LIST_HUB, {
+        links: {eyebrow: 'Quick links', items: d.quick.map(title => ({title}))},
+        image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
+      }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick')}</div></section>
+      <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
+    </main>`;
+  };
+  /* Frame-mode navigation: the Card Grid Page's card type decides its sample section and page; the Timeline Page is Graduate admissions in Admissions. */
+  const layoutNav = (slug, q) => slug === 'layout-card-grid-page' ? CARD_GRID[cgType(q)].nav : slug === 'layout-timeline-page' ? LP_GRAD.nav : null;
   /* Responsive: no Breakpoint choice. On wide screens the 1440px Desktop page is scaled to fit; under 768px the frame is the stage's real width, so the page shows its Mobile layout. */
   /* key: the query name of the second dropdown's choice (hero on the Index Page, card on the Card Grid Page). */
   const layoutFrame = (slug, type, hero, key = 'hero') => {
@@ -7120,6 +7186,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     ]},
     action: 'Open full size',
     html: (type, opt, card) => layoutFrame('layout-card-grid-page', type || 'sidenav', card || 'category-images', 'card'),
+    wire: wireLayoutFrame
+  };
+  /* Timeline Page: Type is the dropdown (with or without side navigation). */
+  demos['layout-timeline-page'] = {
+    note: 'Shows how I envision the layout in all its glory. 🤘',
+    variantLabel: 'Select type',
+    variants: [
+      {id: 'sidenav', label: 'With side navigation'},
+      {id: 'full', label: 'Without side navigation'}
+    ],
+    action: 'Open full size',
+    html: type => layoutFrame('layout-timeline-page', type || 'sidenav'),
     wire: wireLayoutFrame
   };
   const demoSection = c => {

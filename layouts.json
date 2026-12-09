@@ -23,6 +23,14 @@
       "status": "working",
       "updated": "2026-12-05",
       "figma": "https://www.figma.com/design/XGqM4xZ21b2232Z2YDEDRI/02-Card-Grid-Page-Type?node-id=12131-81"
+    },
+    {
+      "slug": "layout-timeline-page",
+      "name": "Timeline Page",
+      "summary": "Walk readers through the steps of a process or events in order.",
+      "status": "working",
+      "updated": "2026-12-09",
+      "figma": "https://www.figma.com/design/InnROzE9ns1nughYymgfrD/05-Timeline-Page-Type?node-id=15083-4848"
     }
   ]
 }
