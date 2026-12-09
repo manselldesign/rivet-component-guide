@@ -20,7 +20,7 @@
       "name": "Alert",
       "summary": "A colored box that tells readers something important about the page or a task.",
       "status": "ready-for-dev",
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-2"
     },
     {
@@ -52,7 +52,7 @@
       "name": "Button",
       "summary": "A clickable box that does something on the current page, like submitting a form, opening a menu or deleting an item.",
       "status": "ready-for-dev",
-      "updated": "2026-11-03",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-7"
     },
     {
@@ -60,7 +60,7 @@
       "name": "Link",
       "summary": "A link that looks like a button and takes people somewhere else, like \"Apply now\" going to the application page.",
       "status": "ready-for-dev",
-      "updated": "2026-11-04",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=14428-444"
     },
     {
@@ -117,7 +117,7 @@
       "name": "Card-feature",
       "summary": "A feature card is a large doorway to a topic, like \"Types of financial aid\" or \"Mental health support\".",
       "status": "ready-for-dev",
-      "updated": "2026-12-08",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=2077-16743"
     },
     {
@@ -141,7 +141,7 @@
       "name": "Checkbox",
       "summary": "A checkbox lets people pick one or more options from a list, like the programs they're interested in or the topics they want emails about.",
       "status": "ready-for-dev",
-      "updated": "2026-11-24",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-11"
     },
     {
@@ -228,7 +228,7 @@
       "name": "Hero – Statement",
       "summary": "A statement hero opens a page with a bold headline and one to three large photos.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=3551-18446"
     },
     {
@@ -388,7 +388,7 @@
       "name": "Tabs",
       "summary": "A row of labels that switches between related sets of content in the same spot.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-32"
     },
     {
@@ -404,7 +404,7 @@
       "name": "Timeline",
       "summary": "A vertical line of steps or events in order, so readers can see what happens first, next and last.",
       "status": "ready-for-dev",
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-35"
     },
     {

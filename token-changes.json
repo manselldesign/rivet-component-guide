@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -33,12 +33,12 @@
     }
   },
   "toDo": [
-    "1. Add generated/rivet-tokens.css (download from this guide) after the current token CSS. It defines every token with its Figma name: palette, all three themes, mobile values, text-style shorthands, shadows, and aliases for the old names so nothing breaks.",
+    "1. Add generated/rivet-tokens.css (download from this guide) after the current token CSS. It defines every token with its Figma name: palette, all three themes, mobile values, text-style shorthands, shadows, layout and motion. If your code still uses old names, also load generated/rivet-tokens-aliases.css after it.",
     "2. Make the changes in 'componentChanges' (15 visual changes, plus badge token names and the CTA hover icon token, which don't change the look).",
-    "3. Replace old names with new ones using 'migration' (search and replace; old names keep working through the aliases until you're done).",
+    "3. Replace old names with new ones using 'migration' and 'figmaRenameHistory' (search and replace; old names keep working through rivet-tokens-aliases.css until you're done).",
     "4. Apply the value changes marked 'value change' (text styles, font weight 700, font width 110%, shadows, mobile spacing).",
     "4b. Load Roboto Flex with the wght, wdth, slnt, YTAS and YTLC axes (see generated/rivet-tokens.css header comment) and add the 'alsoSet' declarations after each font shorthand. Without the axes loaded, font-variation-settings does nothing.",
-    "5. Delete the deprecated aliases and the code-only tokens Jenn approves removing ('codeOnly').",
+    "5. Remove rivet-tokens-aliases.css and the code-only tokens Jenn approves removing ('codeOnly').",
     "After that, Figma and code match 1:1. New tokens start in Figma; name suggestions go through 'namingSuggestions'."
   ],
   "summary": {
@@ -48,7 +48,8 @@
     "textStyles": 81,
     "textStylesThatAreRenameOnly": 21,
     "spacing": 19,
-    "shadows": 6
+    "shadows": 6,
+    "newLayoutAndMotionTokens": 15
   },
   "componentChanges": [
     {
@@ -91,7 +92,7 @@
         ".rvt-button--strong": {
           "--color-background": "--rvt-component-button-form-background",
           "--color-background-hover / -pressed": "--rvt-component-button-form-background-hover",
-          "--color-text": "--rvt-text-on-brand-alt"
+          "--color-text": "--rvt-text-knockout"
         },
         ".rvt-button--subtle": {
           "--color-text": "--rvt-component-button-form-text-subtle",
@@ -207,8 +208,8 @@
       "use": {
         "Container, Large": "--rvt-component-tabs-container-height-lg",
         "Container, Small": "--rvt-component-tabs-container-height-sm",
-        "Segmented, Large": "--rvt-component-tabs-segmented-height-lg",
-        "Segmented, Small": "--rvt-component-tabs-segmented-height-sm"
+        "Segmented, Large": "--rvt-component-tabs-segmented-height",
+        "Segmented, Small": "--rvt-component-tabs-segmented-height"
       }
     },
     {
@@ -254,8 +255,8 @@
       "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens.",
       "use": {
         "border-radius": "0",
-        "On label": "--rvt-component-switch-on-label",
-        "Danger label": "--rvt-component-switch-danger-label",
+        "On label": "--rvt-component-switch-label-text-on",
+        "Danger label": "--rvt-component-switch-label-text-danger",
         "track (off)": "--rvt-text-strong",
         "knob": "--rvt-background-default",
         "knob icon": "--rvt-icon-strong"
@@ -285,8 +286,8 @@
         "card surface": "--rvt-component-card-feature-background",
         "eyebrow, title, arrow": "--rvt-component-card-feature-title",
         "description": "--rvt-component-card-feature-text",
-        "arrow box lines": "--rvt-component-card-feature-border",
-        "arrow box hover fill": "--rvt-component-card-feature-hover"
+        "arrow box lines": "--rvt-component-card-feature-arrow-border",
+        "arrow box hover fill": "--rvt-component-card-feature-arrow-background-hover"
       }
     },
     {
@@ -622,8 +623,8 @@
             "action": "add (replaces --rvt-color-theme-accent)"
           },
           {
-            "name": "background/brand-alt",
-            "css": "--rvt-background-brand-alt",
+            "name": "background/brand-contrast",
+            "css": "--rvt-background-brand-contrast",
             "light": "#990000",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -808,8 +809,8 @@
             "action": "add (replaces --rvt-color-theme-background-inverse)"
           },
           {
-            "name": "background/inverse-alt",
-            "css": "--rvt-background-inverse-alt",
+            "name": "background/inverse-contrast",
+            "css": "--rvt-background-inverse-contrast",
             "light": "#1f2528",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1207,8 +1208,8 @@
             "action": "add (replaces --rvt-color-theme-text-accent-inverse)"
           },
           {
-            "name": "text/on-brand-alt",
-            "css": "--rvt-text-on-brand-alt",
+            "name": "text/knockout",
+            "css": "--rvt-text-knockout",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#990000",
@@ -1450,8 +1451,8 @@
             "action": "add (replaces --rvt-color-theme-text-inverse)"
           },
           {
-            "name": "icon/on-brand-alt",
-            "css": "--rvt-icon-on-brand-alt",
+            "name": "icon/knockout",
+            "css": "--rvt-icon-knockout",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#990000",
@@ -1578,8 +1579,8 @@
             "action": "add (new)"
           },
           {
-            "name": "border/brand-alt",
-            "css": "--rvt-border-brand-alt",
+            "name": "border/brand-contrast",
+            "css": "--rvt-border-brand-contrast",
             "light": "#990000",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1705,8 +1706,8 @@
             "action": "add (replaces --rvt-color-theme-text)"
           },
           {
-            "name": "border/on-brand-alt",
-            "css": "--rvt-border-on-brand-alt",
+            "name": "border/knockout",
+            "css": "--rvt-border-knockout",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#990000",
@@ -2564,8 +2565,8 @@
             "figmaChange": "2026-10-28: added in Figma."
           },
           {
-            "name": "component/tabs/selected-text",
-            "css": "--rvt-component-tabs-selected-text",
+            "name": "component/tabs/text-selected",
+            "css": "--rvt-component-tabs-text-selected",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#6d0808",
@@ -2579,8 +2580,8 @@
             "figmaChange": "2026-10-29: added in Figma. Label color of the selected tab, so it stays readable on background/brand in every theme."
           },
           {
-            "name": "component/tabs/hover-background",
-            "css": "--rvt-component-tabs-hover-background",
+            "name": "component/tabs/background-hover",
+            "css": "--rvt-component-tabs-background-hover",
             "light": "#faf6ef",
             "dark": "#000000",
             "crimson": "#420505",
@@ -2594,8 +2595,8 @@
             "figmaChange": "2026-10-30: added in Figma. Fill of an unselected tab item on hover. Light uses background/strong; Dark and Crimson use background/muted because background/strong is the same color as the tab group's background/tint there."
           },
           {
-            "name": "component/tabs/hover-text",
-            "css": "--rvt-component-tabs-hover-text",
+            "name": "component/tabs/text-hover",
+            "css": "--rvt-component-tabs-text-hover",
             "light": "#990000",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -2714,8 +2715,8 @@
             "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Description. The card always takes the opposite surface of its section."
           },
           {
-            "name": "component/card-feature/border",
-            "css": "--rvt-component-card-feature-border",
+            "name": "component/card-feature/arrow-border",
+            "css": "--rvt-component-card-feature-arrow-border",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#990000",
@@ -2729,8 +2730,8 @@
             "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box lines. The card always takes the opposite surface of its section. 2026-12-08 update: Dark changed from white to base/main so the lines match the page background in every theme."
           },
           {
-            "name": "component/card-feature/hover",
-            "css": "--rvt-component-card-feature-hover",
+            "name": "component/card-feature/arrow-background-hover",
+            "css": "--rvt-component-card-feature-arrow-background-hover",
             "light": "#6d0808",
             "dark": "#000000",
             "crimson": "#fdfaf7",
@@ -2774,8 +2775,8 @@
             "figmaChange": "2026-10-30: added in Figma. Number inside the warning step indicator. Same in every theme. Matches the fixed color the build already uses, so nothing changes visually."
           },
           {
-            "name": "component/switch/on-label",
-            "css": "--rvt-component-switch-on-label",
+            "name": "component/switch/label-text-on",
+            "css": "--rvt-component-switch-label-text-on",
             "light": "#f5fff6",
             "dark": "#f5fff6",
             "crimson": "#f5fff6",
@@ -2789,8 +2790,8 @@
             "figmaChange": "2026-10-30: added in Figma. \"On\" label inside the switch track. Same in every theme. Matches the fixed color the build already uses, so nothing changes visually."
           },
           {
-            "name": "component/switch/danger-label",
-            "css": "--rvt-component-switch-danger-label",
+            "name": "component/switch/label-text-danger",
+            "css": "--rvt-component-switch-label-text-danger",
             "light": "#ffffff",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -2822,7 +2823,7 @@
                 "mobile": 36
               },
               "lineHeight": {
-                "desktop": 70,
+                "desktop": 68,
                 "mobile": 36
               },
               "textTransform": "uppercase",
@@ -2830,7 +2831,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-36-68)/var(--rvt-type-line-height-36-70) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-68)/var(--rvt-type-line-height-responsive-36-68) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-display-caps)",
@@ -2861,7 +2862,7 @@
             "valueChanges": [
               "line-height 56/40 vs Figma 56/36"
             ],
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-display-caps)",
@@ -2893,7 +2894,7 @@
               "weight 750 vs Figma 700",
               "width 'semi-condensed' vs Figma 100"
             ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -2919,13 +2920,13 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-display-caps)",
               "text-transform": "uppercase"
             },
-            "figmaChange": "2026-12-03: new style in Figma, the caps version of display/lg/strong (bound to type/size/29-48, type/line-height/32-52, font/weight/825, paragraph spacing step-03; slant -10). Already cited as the headline style on the Hero split page."
+            "figmaChange": "2026-12-03: new style in Figma, the caps version of display/lg/strong (bound to type/size/responsive/29-48, type/line-height/responsive/32-52, font/weight/825, type/paragraph-spacing/md; slant -10). Already cited as the headline style on the Hero split page."
           },
           {
             "name": "display/lg/strong",
@@ -2951,7 +2952,7 @@
               "weight 750 vs Figma 700",
               "width 'semi-condensed' vs Figma 100"
             ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-32-52) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -2977,7 +2978,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-26-36)/var(--rvt-type-line-height-28-40) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -3031,12 +3032,12 @@
               "weight 750 vs Figma 700",
               "width 'semi-condensed' vs Figma 100"
             ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-26)/var(--rvt-type-line-height-24-32) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-26)/var(--rvt-type-line-height-responsive-24-32) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
             },
-            "figmaChange": "2026-11-02: line height now 32 on desktop, 24 on mobile (bound to the new type/line-height/24-32)."
+            "figmaChange": "2026-11-02: line height now 32 on desktop, 24 on mobile (bound to the new type/line-height/responsive/24-32)."
           },
           {
             "name": "display/2xs/strong",
@@ -3058,12 +3059,12 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-24-28) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
             },
-            "figmaChange": "2026-11-11: new style, one step under display/xs/strong (bound to type/size/20-23 and type/line-height/24-28). Used for the feature card title."
+            "figmaChange": "2026-11-11: new style, one step under display/xs/strong (bound to type/size/responsive/20-23 and type/line-height/responsive/24-28). Used for the feature card title."
           },
           {
             "name": "heading/3xl/strong",
@@ -3085,7 +3086,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-26-36)/var(--rvt-type-line-height-28-40) var(--rvt-font-family-sans-heading)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-heading)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -3111,7 +3112,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-23-29)/var(--rvt-type-line-height-32-36) var(--rvt-font-family-sans-heading)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-29)/var(--rvt-type-line-height-responsive-32-36) var(--rvt-font-family-sans-heading)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -3137,7 +3138,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-23-26)/var(--rvt-type-line-height-28-32) var(--rvt-font-family-sans-heading)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-26)/var(--rvt-type-line-height-responsive-28-32) var(--rvt-font-family-sans-heading)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -3163,7 +3164,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-24-28) var(--rvt-font-family-sans-heading)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans-heading)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)",
               "font-variation-settings": "var(--rvt-font-axes-heading)"
@@ -3283,7 +3284,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-26-29)/var(--rvt-type-line-height-36-40) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-26-29)/var(--rvt-type-line-height-responsive-36-40) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3307,7 +3308,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-26-29)/var(--rvt-type-line-height-36-40) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-26-29)/var(--rvt-type-line-height-responsive-36-40) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3331,7 +3332,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-26-29)/var(--rvt-type-line-height-36-40) var(--rvt-font-family-sans)",
+            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-responsive-26-29)/var(--rvt-type-line-height-responsive-36-40) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3355,7 +3356,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-23-26)/var(--rvt-type-line-height-32-36) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-23-26)/var(--rvt-type-line-height-responsive-32-36) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3379,7 +3380,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-23-26)/var(--rvt-type-line-height-32-36) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-23-26)/var(--rvt-type-line-height-responsive-32-36) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3403,7 +3404,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-23-26)/var(--rvt-type-line-height-32-36) var(--rvt-font-family-sans)",
+            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-responsive-23-26)/var(--rvt-type-line-height-responsive-32-36) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3427,7 +3428,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-28-32) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-28-32) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3450,7 +3451,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-28-32) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-28-32) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3473,7 +3474,7 @@
             },
             "codeToday": "--rvt-font-20-fluid",
             "action": "removed from Figma",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-20-26)/var(--rvt-type-line-height-28-36) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-20-26)/var(--rvt-type-line-height-28-36) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3498,7 +3499,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-28-32) var(--rvt-font-family-sans)",
+            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-28-32) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3526,7 +3527,7 @@
               "line-height 24 vs Figma 28/24",
               "width 'expanded' vs Figma 110"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-18-20)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3550,7 +3551,7 @@
             },
             "codeToday": "--rvt-font-18-fluid",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-18-20)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3577,7 +3578,7 @@
               "size 20 vs Figma 20/18",
               "line-height 28 vs Figma 28/24"
             ],
-            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-18-20)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             },
@@ -3604,7 +3605,7 @@
             "valueChanges": [
               "weight 350 vs Figma 600"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-16-18)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-16-18)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3627,7 +3628,7 @@
             },
             "codeToday": "--rvt-font-16-fluid",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-16-18)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-16-18)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3650,7 +3651,7 @@
             },
             "codeToday": "--rvt-font-16-fluid",
             "action": "rename",
-            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-16-18)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-responsive-16-18)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -3863,7 +3864,7 @@
             "valueChanges": [
               "width 'expanded' vs Figma 110"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-18-20)/var(--rvt-type-line-height-24-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
@@ -4132,7 +4133,7 @@
               "line-height 56/40 vs Figma 56/36",
               "weight: code today is lighter; Figma is now 600 (SemiBold)"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-serif)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-serif)",
             "figmaChange": "2026-11-12: renamed from editorial/xl/regular; weight 350 (Regular) → 600 (SemiBold)"
           },
           {
@@ -4156,7 +4157,7 @@
               "line-height 56/36 vs Figma 56/32",
               "weight: code today is lighter; Figma is now 600 (SemiBold)"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-29-48)/var(--rvt-type-line-height-36-56) var(--rvt-font-family-serif)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif)",
             "figmaChange": "2026-11-12: renamed from editorial/lg/regular; weight 350 (Regular) → 600 (SemiBold)"
           },
           {
@@ -4193,7 +4194,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-20-23)/var(--rvt-type-line-height-24-28) var(--rvt-font-family-serif)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-serif)",
             "figmaChange": "2026-11-12: renamed from editorial/sm/regular; weight 350 (Regular) → 600 (SemiBold)"
           },
           {
@@ -4215,7 +4216,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-36-54)/var(--rvt-type-line-height-40-56) var(--rvt-font-family-serif)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-serif)",
             "alsoSet": {
               "text-decoration": "underline"
             },
@@ -4240,7 +4241,7 @@
             },
             "codeToday": "--rvt-font-16-fluid",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-16-18)/var(--rvt-type-line-height-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-responsive-16-18)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)",
               "text-decoration": "underline"
@@ -4422,8 +4423,8 @@
             }
           },
           {
-            "name": "component/required/required-field",
-            "css": "--rvt-font-component-required-required-field",
+            "name": "component/required-field",
+            "css": "--rvt-font-component-required-field",
             "spec": {
               "font": "Roboto Flex",
               "weight": 700,
@@ -4432,8 +4433,8 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) 14px/var(--rvt-type-line-height-14) var(--rvt-font-family-sans)",
-            "figmaChange": "2026-10-23: new in Figma. Font size isn't bound to a variable in Figma, so the CSS uses 14px."
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans)",
+            "figmaChange": "2026-12-09: renamed from component/required/required-field; size and letter spacing now bound to type/size/14 and font/tracking/none."
           },
           {
             "name": "component/number/strong",
@@ -4620,14 +4621,6 @@
           "action": "rename"
         },
         {
-          "name": "type/size/12-14",
-          "css": "--rvt-type-size-12-14",
-          "desktop": 14,
-          "mobile": 12,
-          "codeToday": "--rvt-size-12-14",
-          "action": "rename"
-        },
-        {
           "name": "type/size/14",
           "css": "--rvt-type-size-14",
           "value": 14,
@@ -4642,8 +4635,8 @@
           "action": "rename"
         },
         {
-          "name": "type/size/16-18",
-          "css": "--rvt-type-size-16-18",
+          "name": "type/size/responsive/16-18",
+          "css": "--rvt-type-size-responsive-16-18",
           "desktop": 18,
           "mobile": 16,
           "codeToday": "--rvt-size-16-18",
@@ -4657,8 +4650,8 @@
           "action": "rename"
         },
         {
-          "name": "type/size/18-20",
-          "css": "--rvt-type-size-18-20",
+          "name": "type/size/responsive/18-20",
+          "css": "--rvt-type-size-responsive-18-20",
           "desktop": 20,
           "mobile": 18,
           "codeToday": "--rvt-size-18-20",
@@ -4672,16 +4665,16 @@
           "action": "rename"
         },
         {
-          "name": "type/size/20-23",
-          "css": "--rvt-type-size-20-23",
+          "name": "type/size/responsive/20-23",
+          "css": "--rvt-type-size-responsive-20-23",
           "desktop": 23,
           "mobile": 20,
           "codeToday": "--rvt-size-20-23",
           "action": "rename"
         },
         {
-          "name": "type/size/20-26",
-          "css": "--rvt-type-size-20-26",
+          "name": "type/size/responsive/20-26",
+          "css": "--rvt-type-size-responsive-20-26",
           "desktop": 26,
           "mobile": 20,
           "codeToday": "--rvt-size-20-26",
@@ -4695,40 +4688,24 @@
           "action": "rename"
         },
         {
-          "name": "type/size/23-26",
-          "css": "--rvt-type-size-23-26",
+          "name": "type/size/responsive/23-26",
+          "css": "--rvt-type-size-responsive-23-26",
           "desktop": 26,
           "mobile": 23,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/size/23-29",
-          "css": "--rvt-type-size-23-29",
+          "name": "type/size/responsive/23-29",
+          "css": "--rvt-type-size-responsive-23-29",
           "desktop": 29,
           "mobile": 23,
           "codeToday": "--rvt-size-23-29",
           "action": "rename"
         },
         {
-          "name": "type/size/24-32",
-          "css": "--rvt-type-size-24-32",
-          "desktop": 32,
-          "mobile": 24,
-          "codeToday": "--rvt-size-24-32",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/26",
-          "css": "--rvt-type-size-26",
-          "desktop": 26,
-          "mobile": 20,
-          "codeToday": "--rvt-size-26 / --rvt-ts-26",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/26-29",
-          "css": "--rvt-type-size-26-29",
+          "name": "type/size/responsive/26-29",
+          "css": "--rvt-type-size-responsive-26-29",
           "desktop": 29,
           "mobile": 26,
           "codeToday": null,
@@ -4736,19 +4713,11 @@
           "figmaChange": "2026-10-21: added in Figma (used by body/2xl)."
         },
         {
-          "name": "type/size/26-36",
-          "css": "--rvt-type-size-26-36",
+          "name": "type/size/responsive/23-36",
+          "css": "--rvt-type-size-responsive-23-36",
           "desktop": 36,
           "mobile": 23,
           "codeToday": "--rvt-size-26-36",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/28-40",
-          "css": "--rvt-type-size-28-40",
-          "desktop": 40,
-          "mobile": 28,
-          "codeToday": "--rvt-size-28-40",
           "action": "rename"
         },
         {
@@ -4759,58 +4728,26 @@
           "action": "rename"
         },
         {
-          "name": "type/size/29-36",
-          "css": "--rvt-type-size-29-36",
-          "desktop": 36,
-          "mobile": 29,
-          "codeToday": "--rvt-size-29-36",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/29-48",
-          "css": "--rvt-type-size-29-48",
+          "name": "type/size/responsive/29-48",
+          "css": "--rvt-type-size-responsive-29-48",
           "desktop": 48,
           "mobile": 29,
           "codeToday": "--rvt-size-29-48",
           "action": "rename"
         },
         {
-          "name": "type/size/32-52",
-          "css": "--rvt-type-size-32-52",
-          "desktop": 52,
-          "mobile": 32,
-          "codeToday": "--rvt-size-32-52",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/36-54",
-          "css": "--rvt-type-size-36-54",
+          "name": "type/size/responsive/36-54",
+          "css": "--rvt-type-size-responsive-36-54",
           "desktop": 54,
           "mobile": 36,
           "codeToday": "--rvt-size-36-54",
           "action": "rename"
         },
         {
-          "name": "type/size/36-56",
-          "css": "--rvt-type-size-36-56",
-          "desktop": 56,
-          "mobile": 36,
-          "codeToday": "--rvt-size-36-56",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/36-68",
-          "css": "--rvt-type-size-36-68",
+          "name": "type/size/responsive/36-68",
+          "css": "--rvt-type-size-responsive-36-68",
           "desktop": 68,
           "mobile": 36,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
-          "name": "type/size/40-48",
-          "css": "--rvt-type-size-40-48",
-          "desktop": 48,
-          "mobile": 40,
           "codeToday": null,
           "action": "add"
         },
@@ -4820,30 +4757,6 @@
           "value": 42,
           "codeToday": "--rvt-size-42",
           "action": "rename"
-        },
-        {
-          "name": "type/size/42-68",
-          "css": "--rvt-type-size-42-68",
-          "desktop": 68,
-          "mobile": 42,
-          "codeToday": "--rvt-size-42-68",
-          "action": "rename"
-        },
-        {
-          "name": "type/size/56-64",
-          "css": "--rvt-type-size-56-64",
-          "desktop": 64,
-          "mobile": 56,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
-          "name": "type/size/64-72",
-          "css": "--rvt-type-size-64-72",
-          "desktop": 72,
-          "mobile": 64,
-          "codeToday": null,
-          "action": "add"
         }
       ],
       "lineHeights": [
@@ -4869,14 +4782,6 @@
           "action": "rename"
         },
         {
-          "name": "type/line-height/18-20",
-          "css": "--rvt-type-line-height-18-20",
-          "desktop": 20,
-          "mobile": 18,
-          "codeToday": "--rvt-size-18-20",
-          "action": "rename"
-        },
-        {
           "name": "type/line-height/20",
           "css": "--rvt-type-line-height-20",
           "value": 20,
@@ -4891,48 +4796,32 @@
           "action": "rename"
         },
         {
-          "name": "type/line-height/24-28",
-          "css": "--rvt-type-line-height-24-28",
+          "name": "type/line-height/responsive/24-28",
+          "css": "--rvt-type-line-height-responsive-24-28",
           "desktop": 28,
           "mobile": 24,
           "codeToday": "--rvt-size-24-28",
           "action": "rename"
         },
         {
-          "name": "type/line-height/28",
-          "css": "--rvt-type-line-height-28",
-          "desktop": 28,
-          "mobile": 24,
-          "codeToday": "--rvt-size-28",
-          "action": "rename"
-        },
-        {
-          "name": "type/line-height/28-32",
-          "css": "--rvt-type-line-height-28-32",
+          "name": "type/line-height/responsive/28-32",
+          "css": "--rvt-type-line-height-responsive-28-32",
           "desktop": 32,
           "mobile": 28,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/line-height/28-36",
-          "css": "--rvt-type-line-height-28-36",
-          "desktop": 36,
-          "mobile": 28,
-          "codeToday": "--rvt-size-28-36",
-          "action": "rename"
-        },
-        {
-          "name": "type/line-height/28-40",
-          "css": "--rvt-type-line-height-28-40",
+          "name": "type/line-height/responsive/28-40",
+          "css": "--rvt-type-line-height-responsive-28-40",
           "desktop": 40,
           "mobile": 28,
           "codeToday": "--rvt-size-28-40",
           "action": "rename"
         },
         {
-          "name": "type/line-height/24-32",
-          "css": "--rvt-type-line-height-24-32",
+          "name": "type/line-height/responsive/24-32",
+          "css": "--rvt-type-line-height-responsive-24-32",
           "desktop": 32,
           "mobile": 24,
           "codeToday": null,
@@ -4946,16 +4835,16 @@
           "action": "rename"
         },
         {
-          "name": "type/line-height/32-36",
-          "css": "--rvt-type-line-height-32-36",
+          "name": "type/line-height/responsive/32-36",
+          "css": "--rvt-type-line-height-responsive-32-36",
           "desktop": 36,
           "mobile": 32,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/line-height/32-52",
-          "css": "--rvt-type-line-height-32-52",
+          "name": "type/line-height/responsive/32-52",
+          "css": "--rvt-type-line-height-responsive-32-52",
           "desktop": 52,
           "mobile": 32,
           "codeToday": "--rvt-size-32-52",
@@ -4969,59 +4858,36 @@
           "action": "rename"
         },
         {
-          "name": "type/line-height/36-40",
-          "css": "--rvt-type-line-height-36-40",
+          "name": "type/line-height/responsive/36-40",
+          "css": "--rvt-type-line-height-responsive-36-40",
           "desktop": 40,
           "mobile": 36,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/line-height/36-44",
-          "css": "--rvt-type-line-height-36-44",
-          "desktop": 44,
-          "mobile": 36,
-          "codeToday": "--rvt-size-36-44",
-          "action": "rename"
-        },
-        {
-          "name": "type/line-height/36-56",
-          "css": "--rvt-type-line-height-36-56",
+          "name": "type/line-height/responsive/32-56",
+          "css": "--rvt-type-line-height-responsive-32-56",
           "desktop": 56,
           "mobile": 32,
           "codeToday": "--rvt-size-36-56",
           "action": "rename"
         },
         {
-          "name": "type/line-height/36-70",
-          "css": "--rvt-type-line-height-36-70",
-          "desktop": 70,
+          "name": "type/line-height/responsive/36-68",
+          "css": "--rvt-type-line-height-responsive-36-68",
+          "desktop": 68,
           "mobile": 36,
           "codeToday": null,
-          "action": "add"
+          "action": "add",
+          "figmaChange": "2026-12-09: 70 → 68 so it sits on the 4px grid; renamed from type/line-height/36-70."
         },
         {
-          "name": "type/line-height/40-44",
-          "css": "--rvt-type-line-height-40-44",
-          "desktop": 44,
-          "mobile": 40,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
-          "name": "type/line-height/40-56",
-          "css": "--rvt-type-line-height-40-56",
+          "name": "type/line-height/responsive/36-56",
+          "css": "--rvt-type-line-height-responsive-36-56",
           "desktop": 56,
           "mobile": 36,
           "codeToday": "--rvt-size-40-56",
-          "action": "rename"
-        },
-        {
-          "name": "type/line-height/42-68",
-          "css": "--rvt-type-line-height-42-68",
-          "desktop": 68,
-          "mobile": 42,
-          "codeToday": "--rvt-size-42-68",
           "action": "rename"
         },
         {
@@ -5030,38 +4896,6 @@
           "value": 44,
           "codeToday": "--rvt-size-44",
           "action": "rename"
-        },
-        {
-          "name": "type/line-height/44-48",
-          "css": "--rvt-type-line-height-44-48",
-          "desktop": 48,
-          "mobile": 44,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
-          "name": "type/line-height/56-64",
-          "css": "--rvt-type-line-height-56-64",
-          "desktop": 64,
-          "mobile": 56,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
-          "name": "type/line-height/64-72",
-          "css": "--rvt-type-line-height-64-72",
-          "desktop": 72,
-          "mobile": 64,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
-          "name": "type/line-height/72-80",
-          "css": "--rvt-type-line-height-72-80",
-          "desktop": 80,
-          "mobile": 72,
-          "codeToday": null,
-          "action": "add"
         }
       ],
       "weights": [
@@ -5108,7 +4942,7 @@
           "value": "Roboto Flex",
           "codeToday": "--rvt-font-family-sans",
           "action": "none",
-          "note": "Code keeps its full fallback font stack; Figma only stores the first font."
+          "note": "Defined in rivet-tokens.css with a full fallback stack (Figma stores the first font)."
         },
         {
           "name": "font/family/sans-heading",
@@ -5130,7 +4964,7 @@
           "value": "Roboto Mono",
           "codeToday": "--rvt-font-family-mono",
           "action": "none",
-          "note": "Code keeps its full fallback font stack; Figma only stores the first font."
+          "note": "Defined in rivet-tokens.css with a full fallback stack (Figma stores the first font)."
         },
         {
           "name": "font/family/serif",
@@ -5138,7 +4972,7 @@
           "value": "Crimson Pro",
           "codeToday": "--rvt-font-family-serif",
           "action": "none",
-          "note": "Code keeps its full fallback font stack; Figma only stores the first font."
+          "note": "Defined in rivet-tokens.css with a full fallback stack (Figma stores the first font)."
         }
       ],
       "widths": [
@@ -5269,45 +5103,45 @@
           "note": "Code-side composite of font/slant/standard for font-variation-settings."
         },
         {
-          "name": "type/paragraph-spacing/step-01",
-          "css": "--rvt-type-paragraph-spacing-step-01",
+          "name": "type/paragraph-spacing/xs",
+          "css": "--rvt-type-paragraph-spacing-xs",
           "value": 16,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/paragraph-spacing/step-02",
-          "css": "--rvt-type-paragraph-spacing-step-02",
+          "name": "type/paragraph-spacing/sm",
+          "css": "--rvt-type-paragraph-spacing-sm",
           "value": 24,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/paragraph-spacing/step-03",
-          "css": "--rvt-type-paragraph-spacing-step-03",
+          "name": "type/paragraph-spacing/md",
+          "css": "--rvt-type-paragraph-spacing-md",
           "desktop": 32,
           "mobile": 24,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/paragraph-spacing/step-04",
-          "css": "--rvt-type-paragraph-spacing-step-04",
+          "name": "type/paragraph-spacing/lg",
+          "css": "--rvt-type-paragraph-spacing-lg",
           "desktop": 40,
           "mobile": 32,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/paragraph-spacing/step-05",
-          "css": "--rvt-type-paragraph-spacing-step-05",
+          "name": "type/paragraph-spacing/xl",
+          "css": "--rvt-type-paragraph-spacing-xl",
           "value": 48,
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "type/paragraph-spacing/step-06",
-          "css": "--rvt-type-paragraph-spacing-step-06",
+          "name": "type/paragraph-spacing/2xl",
+          "css": "--rvt-type-paragraph-spacing-2xl",
           "value": 64,
           "codeToday": null,
           "action": "add"
@@ -5678,12 +5512,13 @@
           "value": "0 14px 36px 2px var(--rvt-shadow-color-xl)",
           "colorToken": {
             "css": "--rvt-shadow-color-xl",
-            "light": "rgb(31 37 40 / 15%)",
+            "light": "rgb(31 37 40 / 17%)",
             "dark": "rgb(0 0 0 / 50%)",
             "crimson": "rgb(48 4 4 / 50%)"
           },
           "codeToday": null,
-          "action": "add"
+          "action": "add",
+          "figmaChange": "2026-12-09: Light 15% → 17% so shadow strength goes up step by step."
         },
         {
           "name": "shadow/2xl",
@@ -5691,12 +5526,13 @@
           "value": "0 24px 56px 4px var(--rvt-shadow-color-2xl)",
           "colorToken": {
             "css": "--rvt-shadow-color-2xl",
-            "light": "rgb(31 37 40 / 17%)",
+            "light": "rgb(31 37 40 / 18%)",
             "dark": "rgb(0 0 0 / 60%)",
             "crimson": "rgb(48 4 4 / 60%)"
           },
           "codeToday": null,
-          "action": "add"
+          "action": "add",
+          "figmaChange": "2026-12-09: Light 17% → 18%."
         }
       ]
     },
@@ -5816,13 +5652,6 @@
         "action": "add"
       },
       {
-        "name": "component/lockup/type-eyebrow-3line",
-        "css": "--rvt-component-lockup-type-eyebrow-3line",
-        "value": 11,
-        "codeToday": null,
-        "action": "add"
-      },
-      {
         "name": "component/tabs/container-height-lg",
         "css": "--rvt-component-tabs-container-height-lg",
         "value": 48,
@@ -5837,21 +5666,139 @@
         "action": "add"
       },
       {
-        "name": "component/tabs/segmented-height-lg",
-        "css": "--rvt-component-tabs-segmented-height-lg",
+        "name": "component/tabs/segmented-height",
+        "css": "--rvt-component-tabs-segmented-height",
         "value": 32,
         "codeToday": null,
         "action": "add",
         "figmaChange": "2026-10-30: 40 → 32 so the Segmented tab group is 40px tall in total (4px padding around 32px tabs). Large tabs keep their action/lg text."
-      },
-      {
-        "name": "component/tabs/segmented-height-sm",
-        "css": "--rvt-component-tabs-segmented-height-sm",
-        "value": 32,
-        "codeToday": null,
-        "action": "add"
       }
-    ]
+    ],
+    "layoutAndMotion": {
+      "note": "Added 2026-12-09. Same on every screen. Motion durations are 0ms under prefers-reduced-motion: reduce (set in rivet-tokens.css). Icons and 1px/2px strokes in the Figma components are bound to these.",
+      "tokens": [
+        {
+          "name": "breakpoint/md",
+          "css": "--rvt-breakpoint-md",
+          "value": 768,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Tablet and up (min-width 768px). Mobile is max-width 767px. CSS can’t read variables in @media, so use the number there."
+        },
+        {
+          "name": "breakpoint/lg",
+          "css": "--rvt-breakpoint-lg",
+          "value": 1024,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Desktop and up (min-width 1024px); below it max-width 1023.98px."
+        },
+        {
+          "name": "size/icon/sm",
+          "css": "--rvt-size-icon-sm",
+          "value": 12,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "12px icons."
+        },
+        {
+          "name": "size/icon/md",
+          "css": "--rvt-size-icon-md",
+          "value": 16,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "16px icons (default)."
+        },
+        {
+          "name": "size/icon/lg",
+          "css": "--rvt-size-icon-lg",
+          "value": 24,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "24px icon boxes."
+        },
+        {
+          "name": "border-width/thin",
+          "css": "--rvt-border-width-thin",
+          "value": 1,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Default border and divider."
+        },
+        {
+          "name": "border-width/thick",
+          "css": "--rvt-border-width-thick",
+          "value": 2,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Selected and emphasized edges."
+        },
+        {
+          "name": "focus/ring-width",
+          "css": "--rvt-focus-ring-width",
+          "value": 2,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Keyboard focus outline width; color --rvt-border-accent-strong."
+        },
+        {
+          "name": "focus/ring-offset",
+          "css": "--rvt-focus-ring-offset",
+          "value": 2,
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Gap between the element and its focus outline."
+        },
+        {
+          "name": "motion/duration/fast",
+          "css": "--rvt-motion-duration-fast",
+          "value": "150ms",
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Hovers, color and underline changes."
+        },
+        {
+          "name": "motion/duration/base",
+          "css": "--rvt-motion-duration-base",
+          "value": "200ms",
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Menus opening, small moves."
+        },
+        {
+          "name": "motion/duration/slow",
+          "css": "--rvt-motion-duration-slow",
+          "value": "300ms",
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Larger reveals and panels."
+        },
+        {
+          "name": "motion/duration/slower",
+          "css": "--rvt-motion-duration-slower",
+          "value": "400ms",
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Page-level fades."
+        },
+        {
+          "name": "motion/easing/standard",
+          "css": "--rvt-motion-easing-standard",
+          "value": "ease-out",
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Default easing."
+        },
+        {
+          "name": "motion/easing/emphasized",
+          "css": "--rvt-motion-easing-emphasized",
+          "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "codeToday": null,
+          "action": "add (new)",
+          "note": "Larger moves that start and settle smoothly."
+        }
+      ]
+    }
   },
   "migration": {
     "note": "Old rivet-source name → new name. Search and replace; the generated CSS keeps old names as aliases until you finish.",
@@ -5884,9 +5831,9 @@
           "old": "--rvt-color-theme-background",
           "replaceWith": {
             "background-color / fills": "--rvt-background-default",
-            "color (text)": "--rvt-text-on-brand-alt",
-            "icon fill / currentColor on icons": "--rvt-icon-on-brand-alt",
-            "border-color / outline": "--rvt-border-on-brand-alt"
+            "color (text)": "--rvt-text-knockout",
+            "icon fill / currentColor on icons": "--rvt-icon-knockout",
+            "border-color / outline": "--rvt-border-knockout"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
         },
@@ -5940,10 +5887,10 @@
         {
           "old": "--rvt-color-theme-text-accent",
           "replaceWith": {
-            "background-color / fills": "--rvt-background-brand-alt",
+            "background-color / fills": "--rvt-background-brand-contrast",
             "color (text)": "--rvt-text-brand",
             "icon fill / currentColor on icons": "--rvt-icon-brand",
-            "border-color / outline": "--rvt-border-brand-alt"
+            "border-color / outline": "--rvt-border-brand-contrast"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
         },
@@ -5965,7 +5912,7 @@
         {
           "old": "--rvt-color-theme-text-strong",
           "replaceWith": {
-            "background-color / fills": "--rvt-background-inverse-alt",
+            "background-color / fills": "--rvt-background-inverse-contrast",
             "color (text)": "--rvt-text-strong",
             "icon fill / currentColor on icons": "--rvt-icon-strong",
             "border-color / outline": "--rvt-border-strong"
@@ -6331,7 +6278,7 @@
       {
         "old": "--rvt-ts-<n> and --rvt-size-<n> when used as font-size",
         "new": "--rvt-type-size-<n>",
-        "note": "e.g. --rvt-ts-16 → --rvt-type-size-16; --rvt-size-16-18 in font: shorthands → --rvt-type-size-16-18"
+        "note": "e.g. --rvt-ts-16 → --rvt-type-size-16; --rvt-size-16-18 in font: shorthands → --rvt-type-size-responsive-16-18"
       },
       {
         "old": "--rvt-size-<n> when used as line-height",
@@ -6384,11 +6331,12 @@
     ]
   },
   "generatedFiles": {
-    "generated/rivet-tokens.css": "All tokens with Figma names, themes, mobile values and deprecated aliases.",
+    "generated/rivet-tokens.css": "Every token with its current Figma name: palette, all three themes, mobile values, text-style shorthands, shadows, layout and motion. Current names only.",
+    "generated/rivet-tokens-aliases.css": "Old names → current names. Load after rivet-tokens.css only while code still uses old names, then remove.",
     "rename-suggestions.json": "Template for name suggestions."
   },
   "figmaRenameHistory": {
-    "note": "Old Figma names → current Figma names. Only useful if you see an old name in an older spec or screenshot. Code names didn't change.",
+    "note": "Old Figma names → current names. Code names follow Figma: old code names keep working through generated/rivet-tokens-aliases.css until you switch.",
     "textStyles": [
       {
         "before": "✅ Display/extra-large/strong-uppercase",
@@ -6809,7 +6757,7 @@
       },
       {
         "before": "text/on-canvas",
-        "after": "text/on-brand-alt",
+        "after": "text/knockout",
         "change": "renamed"
       },
       {
@@ -6839,7 +6787,7 @@
       },
       {
         "before": "icon/on-canvas",
-        "after": "icon/on-brand-alt",
+        "after": "icon/knockout",
         "change": "renamed"
       },
       {
@@ -6849,12 +6797,12 @@
       },
       {
         "before": "border/text-accent",
-        "after": "border/brand-alt",
+        "after": "border/brand-contrast",
         "change": "renamed"
       },
       {
         "before": "border/on-canvas",
-        "after": "border/on-brand-alt",
+        "after": "border/knockout",
         "change": "renamed"
       },
       {
@@ -6884,22 +6832,22 @@
       },
       {
         "before": "background/inverse-icon",
-        "after": "background/inverse-alt",
+        "after": "background/inverse-contrast",
         "change": "merged"
       },
       {
         "before": "background/text-strong",
-        "after": "background/inverse-alt",
+        "after": "background/inverse-contrast",
         "change": "merged"
       },
       {
         "before": "background/brand-icon",
-        "after": "background/brand-alt",
+        "after": "background/brand-contrast",
         "change": "merged"
       },
       {
         "before": "background/text-accent",
-        "after": "background/brand-alt",
+        "after": "background/brand-contrast",
         "change": "merged"
       }
     ],
@@ -7072,6 +7020,215 @@
         "date": "2026-12-06",
         "why": "Numbered tokens now always equal their number. The old shrinking tokens kept their links and got size names; new fixed spacing/192 added."
       }
-    ]
+    ],
+    "variables20261209": {
+      "note": "Token cleanup 2026-12-09. Merged duplicates point to the token that already had the same values; removed tokens were unused.",
+      "renamed": [
+        {
+          "before": "type/size/20-23",
+          "after": "type/size/responsive/20-23"
+        },
+        {
+          "before": "type/size/23-29",
+          "after": "type/size/responsive/23-29"
+        },
+        {
+          "before": "type/line-height/24-28",
+          "after": "type/line-height/responsive/24-28"
+        },
+        {
+          "before": "type/line-height/28-32",
+          "after": "type/line-height/responsive/28-32"
+        },
+        {
+          "before": "type/line-height/32-36",
+          "after": "type/line-height/responsive/32-36"
+        },
+        {
+          "before": "type/line-height/36-40",
+          "after": "type/line-height/responsive/36-40"
+        },
+        {
+          "before": "type/line-height/40-56",
+          "after": "type/line-height/responsive/36-56"
+        },
+        {
+          "before": "type/size/16-18",
+          "after": "type/size/responsive/16-18"
+        },
+        {
+          "before": "type/size/20-26",
+          "after": "type/size/responsive/20-26"
+        },
+        {
+          "before": "type/size/36-54",
+          "after": "type/size/responsive/36-54"
+        },
+        {
+          "before": "type/line-height/32-52",
+          "after": "type/line-height/responsive/32-52"
+        },
+        {
+          "before": "type/size/26-36",
+          "after": "type/size/responsive/23-36"
+        },
+        {
+          "before": "type/line-height/28-40",
+          "after": "type/line-height/responsive/28-40"
+        },
+        {
+          "before": "type/size/29-48",
+          "after": "type/size/responsive/29-48"
+        },
+        {
+          "before": "type/line-height/36-56",
+          "after": "type/line-height/responsive/32-56"
+        },
+        {
+          "before": "type/size/18-20",
+          "after": "type/size/responsive/18-20"
+        },
+        {
+          "before": "type/size/26-29",
+          "after": "type/size/responsive/26-29"
+        },
+        {
+          "before": "type/size/23-26",
+          "after": "type/size/responsive/23-26"
+        },
+        {
+          "before": "type/line-height/24-32",
+          "after": "type/line-height/responsive/24-32"
+        },
+        {
+          "before": "type/size/36-68",
+          "after": "type/size/responsive/36-68"
+        },
+        {
+          "before": "type/line-height/36-70",
+          "after": "type/line-height/responsive/36-68"
+        },
+        {
+          "before": "type/paragraph-spacing/step-01",
+          "after": "type/paragraph-spacing/xs"
+        },
+        {
+          "before": "type/paragraph-spacing/step-02",
+          "after": "type/paragraph-spacing/sm"
+        },
+        {
+          "before": "type/paragraph-spacing/step-03",
+          "after": "type/paragraph-spacing/md"
+        },
+        {
+          "before": "type/paragraph-spacing/step-04",
+          "after": "type/paragraph-spacing/lg"
+        },
+        {
+          "before": "type/paragraph-spacing/step-05",
+          "after": "type/paragraph-spacing/xl"
+        },
+        {
+          "before": "type/paragraph-spacing/step-06",
+          "after": "type/paragraph-spacing/2xl"
+        },
+        {
+          "before": "background/brand-alt",
+          "after": "background/brand-contrast"
+        },
+        {
+          "before": "border/brand-alt",
+          "after": "border/brand-contrast"
+        },
+        {
+          "before": "background/inverse-alt",
+          "after": "background/inverse-contrast"
+        },
+        {
+          "before": "text/on-brand-alt",
+          "after": "text/knockout"
+        },
+        {
+          "before": "icon/on-brand-alt",
+          "after": "icon/knockout"
+        },
+        {
+          "before": "border/on-brand-alt",
+          "after": "border/knockout"
+        },
+        {
+          "before": "component/tabs/selected-text",
+          "after": "component/tabs/text-selected"
+        },
+        {
+          "before": "component/tabs/hover-background",
+          "after": "component/tabs/background-hover"
+        },
+        {
+          "before": "component/tabs/hover-text",
+          "after": "component/tabs/text-hover"
+        },
+        {
+          "before": "component/tabs/segmented-height-lg",
+          "after": "component/tabs/segmented-height"
+        },
+        {
+          "before": "component/switch/on-label",
+          "after": "component/switch/label-text-on"
+        },
+        {
+          "before": "component/switch/danger-label",
+          "after": "component/switch/label-text-danger"
+        },
+        {
+          "before": "component/card-feature/hover",
+          "after": "component/card-feature/arrow-background-hover"
+        },
+        {
+          "before": "component/card-feature/border",
+          "after": "component/card-feature/arrow-border"
+        },
+        {
+          "before": "component/required/required-field",
+          "after": "component/required-field"
+        }
+      ],
+      "merged": [
+        {
+          "before": "type/size/26",
+          "after": "type/size/responsive/20-26"
+        },
+        {
+          "before": "type/line-height/28",
+          "after": "type/line-height/responsive/24-28"
+        },
+        {
+          "before": "component/tabs/segmented-height-lg + -sm",
+          "after": "component/tabs/segmented-height"
+        }
+      ],
+      "removed": [
+        "component/lockup/type-eyebrow-3line",
+        "type/line-height/18-20",
+        "type/line-height/28-36",
+        "type/line-height/36-44",
+        "type/line-height/40-44",
+        "type/line-height/42-68",
+        "type/line-height/44-48",
+        "type/line-height/56-64",
+        "type/line-height/64-72",
+        "type/line-height/72-80",
+        "type/size/12-14",
+        "type/size/24-32",
+        "type/size/28-40",
+        "type/size/29-36",
+        "type/size/32-52",
+        "type/size/36-56",
+        "type/size/40-48",
+        "type/size/42-68",
+        "type/size/56-64",
+        "type/size/64-72"
+      ]
+    }
   }
 }
