@@ -2059,24 +2059,6 @@
         ],
         "Callout": [
          {
-          "id": "theme",
-          "type": "dropdown",
-          "label": "Theme",
-          "options": [
-           {
-            "value": "Light",
-            "label": "Light (suggested): white background. Use for most sections"
-           },
-           {
-            "value": "Crimson",
-            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
-           }
-          ],
-          "required": true,
-          "help": "Background color of this section.",
-          "default": "Light"
-         },
-         {
           "id": "eyebrow",
           "type": "text",
           "label": "Eyebrow",
@@ -2253,7 +2235,6 @@
       {
        "component": {
         "value": "Callout",
-        "theme": "Light",
         "title": "Questions? Talk to an advisor"
        }
       }

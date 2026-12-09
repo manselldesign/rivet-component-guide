@@ -59,9 +59,9 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Timeline](#timeline/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 Centered timelines fit wide pages with short steps. Phones always show Default.
 
@@ -135,7 +135,7 @@ Check these before the page goes live.
 | Gap above a section heading | `layout/section-gap-heading` (96px) | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side. 0 next to an edged component | 72px; 0 edged |
 | Edged vs open | Edged: hero callout. Callouts, the timeline and the footer block are open | Same |
-| Themes | Hero and callouts pick their own theme; the rest follow the page. Here every section is Light | Same |
+| Themes | The hero picks its own theme; the rest follow the page. Here every section is Light | Same |
 | Text width | 920px cap on every section between the hero and the footer | Full content width |
 | Column position | Without side navigation: centered under the hero. With side navigation: flush left | Full width |
 | Callout | Normal, sticker on the left | Sticker on top |

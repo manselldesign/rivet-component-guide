@@ -259,8 +259,8 @@ Every component works in all three themes: Light, Dark and Crimson. That doesn't
 
 | Group | Theme setting for editors | Components |
 | --- | --- | --- |
-| Section-level | Yes: Light, Dark or Crimson | Heroes, stat group, quote, text essay, image hub, billboard, callout, list hub, section intro (with its card row) |
-| Inside a section | No: follows its section | Cards, buttons, links, badges, form fields, alerts, tables, accordion, tabs, steps, timeline, breadcrumbs, pagination, contact card, empty state |
+| Section-level | Yes: Light, Dark or Crimson | Heroes, stat group, quote, text essay, image hub, billboard, list hub, section intro (with its card row) |
+| Inside a section | No: follows its section | Cards, callouts, buttons, links, badges, form fields, alerts, tables, accordion, tabs, steps, timeline, breadcrumbs, pagination, contact card, empty state |
 | Page frame | No: fixed rule | Header bar and side menu: Light, unless the whole page is set to Dark. Footer: follows the page |
 
 ### Why sections, not components

@@ -54,7 +54,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-In a page layout: the callout has no outside space and is an open component. When its section's theme differs from the section next to it, the page adds `layout/section-edge` (128px, 72px on phones) of the section's color around it. On a Crimson section the box keeps its own darker fill inside the crimson.
+In a page layout: the callout has no outside space and is an open component. It has no theme setting of its own: it follows the page theme. On a Crimson page the box keeps its own darker fill inside the crimson.
 
 ### Desktop and mobile
 - **Desktop:** Use on larger screens

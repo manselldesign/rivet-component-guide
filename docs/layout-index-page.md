@@ -81,7 +81,7 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | [Billboard](#billboard/cms) | Stacked | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | News, Centered, three across, with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
-| [Callout](#callout/cms) | Default | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Callout](#callout/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 Up to 12 cards per card grid.
 
