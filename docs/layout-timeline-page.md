@@ -30,6 +30,8 @@ On Mobile, both are one column with no side navigation.
 
 One column at text width. The hero always starts the page and the footer block always ends it.
 
+The callouts and the timeline are one piece, with no gaps: the timeline's line runs from the bottom of the callout above to the top of the callout below.
+
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
 | Hero – Callout, with breadcrumbs | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
@@ -95,7 +97,7 @@ Same on every layout. Always last, in this order. Only the footer is required.
 ## Layout tips
 
 - Keep every section at text width
-- Use one timeline for the whole process
+- Use one timeline for the whole process. The callouts join it as one piece
 - Start each step title with a verb, like "Submit your application"
 - Put what readers need first in the callout above the timeline, like an advisor
 - Use the callout below the timeline for a special case, like international applicants
@@ -141,6 +143,8 @@ Check these before the page goes live.
 | Callout | Normal, sticker on the left | Sticker on top |
 | Timeline | Default. One ordered list for every step | Default |
 | Timeline heading | Visually hidden H2 before the list | Same |
+| Callouts and timeline | One section, no gaps between them | Same |
+| Line | Starts at the bottom edge of the callout above, ends at the top edge of the callout below. Without a callout, starts `spacing/48` above the first marker and ends `spacing/48` below the last card | Ends `spacing/32` below the last card |
 | Two cards side by side | `spacing/16` apart. Stack under 600px of row width | Stacked, 16px apart |
 | Footer block | Related content (two Default cards, tag and title only), contact cards, quick links (list hub with an image, titles and arrows only), footer. Contact cards: 1 = Horizontal; 2–3 = Vertical, `spacing/16` apart, wrapping under 280px each | Contact cards stack |
 | Footer | One site-wide theme (Light here). With side navigation: from the menu border to the window edge. Without: spans the window, `spacing/24` gutter | Page gutter |

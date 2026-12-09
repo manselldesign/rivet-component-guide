@@ -35,6 +35,7 @@ A vertical line of steps or events in order, so readers can see what happens fir
 
 ## Optional parts
 - **Steps:** Add as many as the process needs, all in one timeline. The line runs unbroken from the first step to the last. Don't stack two timelines
+- **Callouts:** A callout right before or after the timeline joins it with no gap. The line runs into the callout's edge
 - Add a description, bullet list, important dates (up to three) or buttons (up to two) only when the step needs them
 - Add dates to every step if one step has them, so the pattern stays the same
 

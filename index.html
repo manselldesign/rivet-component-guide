@@ -7039,7 +7039,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   /* ---------- Timeline Page (2026-12-09) ----------
      Steps in a process or events in order. Order (as in the layout): hero (Hero callout, breadcrumbs in the eyebrow's spot), callout, timeline, callout,
-     then the footer block: related content (two cards), contact card, quick links, footer. Every section sits at text width (920px); without side navigation
+     then the footer block: related content (two cards), contact card, quick links, footer. The callouts and the timeline are one piece (one section, no gaps): the timeline's line
+     runs from the bottom of the callout above to the top of the callout below. Every section sits at text width (920px); without side navigation
      the column centers under the hero. The layout file repeats the timeline section only because a Figma timeline holds four steps; here it is one list.
      Sample content: applying to an IU Bloomington graduate program, in the Admissions section. Every section is Light. */
   const LP_GRAD = {
@@ -7087,10 +7088,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const hero = lpH(heroCalloutEl('side', d.hero), 'rvt-hero-callout__title', 1).replace(/<h4 class="rvt-card__title">([\s\S]*?)<\/h4>/, '<h2 class="rvt-card__title">$1</h2>');
     return `<main class="lp lp--timeline">
       <div class="wrap">${hero}</div>
-      ${lpNarrow(lpCallout(d.callout1))}
-      ${lpNarrow(`<h2 class="sr-only">Steps to apply</h2><ol class="rvt-timeline">${d.steps.map(timelineStep).join('')}
-      </ol>`)}
-      ${lpNarrow(lpCallout(d.callout2))}
+      ${lpNarrow(`<div class="lp-timeline-group">${lpCallout(d.callout1)}<h2 class="sr-only">Steps to apply</h2><ol class="rvt-timeline">${d.steps.map(timelineStep).join('')}
+      </ol>${lpCallout(d.callout2)}</div>`)}
       ${lpNarrow(`<div class="rvt-text-block">
         <h2 class="rvt-text-block__h1">Related content</h2>
         <div class="lp-row">${d.cards.map(lpCard).join('')}</div>
