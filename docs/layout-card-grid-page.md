@@ -34,7 +34,7 @@ Pick one card type for the whole page.
 
 - **Category, images:** Feature cards with a photo, for broad topics like areas of study
 - **Category, stickers:** Feature cards with a sticker, when there's no good photo
-- **Default:** Photo, title, description and a detail. For services, offices or resources
+- **Default:** Sticker, title, description and a detail. For services, offices or resources
 - **Event:** Date, time, place and tags
 - **News:** Date. For a news archive
 - **Profile:** Photo, role, contact details and expertise. For a directory
@@ -152,7 +152,7 @@ Check these before the page goes live.
 | Space after the hero | The hero callout is edged. Theme change below: the color stops on its bottom line (0) and the next section gets `layout/section-edge` (128px). Same theme: `layout/section-gap` (80px) | 72px or 48px |
 | Featured card | `rvt-card-feature`, Horizontal, Image, Featured badge, eyebrow, `h2` title, description, arrow. Full content width | Vertical, full width |
 | Card grids | Intro (meta, `h2` title, body; no button), cards `spacing/responsive/xs` below. Three across, `spacing/16` apart both ways. Under 900px of row width: two across. Under 600px: one. `layout/section-gap-heading` (96px) above | Stacked, 24px apart. 60px above |
-| Cards | One type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Image, Outlined; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; all details, expertise tags). Cards match the tallest in the row; bottom content (meta, tags) lines up across the row | Same |
+| Cards | One type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Sticker, Outlined; contained Rivet 3 sticker that fits each card; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; all details, expertise tags). Cards match the tallest in the row; bottom content (meta, tags) lines up across the row | Same |
 | Pagination | `rvt-pagination`, centered: First, Back, Ellipsis, pages, Ellipsis, Forward, Last. 48px items, `spacing/8` apart. Same theme as the card grid above it. `layout/section-gap` (80px) above | 36px items, `spacing/4` apart, wraps. 48px above |
 | Related content | Title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; section eyebrow and title only), `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. With side navigation: full content width. Without: up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
