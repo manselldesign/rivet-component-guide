@@ -3473,8 +3473,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
 .rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-strong)}
 .rvt-pagination__icon--sm{display:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
-/* The Ellipsis is not a link: no fill and no border (2026-12-10), just the dots in icon/strong, so it reads as a gap, not a page. It keeps its 32px box so the row never shifts. */
-.rvt-pagination__item--gap{background:transparent;border-color:transparent}
+/* The Ellipsis is not a link: no fill and no border (2026-12-10), just the dots in icon/strong, so it reads as a gap, not a page. Round 3: it keeps its 32 x 32 box but has no gap on either side (margin-inline: -spacing/4 cancels the row gap), so it sits tight against its neighbors. */
+.rvt-pagination__item--gap{border:0;background:transparent;margin-inline:calc(var(--rvt-spacing-4) * -1)}
 a.rvt-pagination__item{transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
 /* Focus ring: 2px border/accent-strong, 2px outside the item on every item, the current page included (Figma State=Focus). */
@@ -6423,9 +6423,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-pagination: one working row of event listing pages (12 pages). No type dropdown: Breakpoint is responsive and the item types
        (page number, First and Last, Back and Forward, Ellipsis) are the parts of one row. Page 1 is current on every visit.
-       Shows four page numbers around the current page; an Ellipsis appears only on a side where pages are skipped. */
+       Shows at most three page numbers around the current page; an Ellipsis appears only on a side where pages are skipped. */
     pagination: {
-      maxWidth: 469, // Figma rvt-pagination, Breakpoint=Desktop frame width (32px items, spacing/4 apart, 2026-12-10)
+      maxWidth: 417, // Figma rvt-pagination, Breakpoint=Desktop frame width (32px items, spacing/4 apart, 3 numbers max, no gap beside the Ellipsis, 2026-12-10)
       html: () => pgDemoEl(1),
       wire: wirePgDemo
     }
@@ -6822,7 +6822,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
      re-renders instead. The current page has aria-current="page"; a visually hidden live line tells screen readers the new page. */
   const PG_TOTAL = 12;
   const pgDemoEl = current => {
-    const start = Math.max(1, Math.min(current - 1, PG_TOTAL - 3)), end = start + 3;
+    const start = Math.max(1, Math.min(current - 1, PG_TOTAL - 2)), end = Math.min(PG_TOTAL, start + 2); // three numbers max
     const pages = Array.from({length: end - start + 1}, (_, k) => start + k);
     const a = (go, cls, label, inner, key) => {
       const off = go === current;
@@ -6926,7 +6926,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       {eyebrow: 'Second interest', title: 'Minors', desc: 'Pair your major with a second passion and stand out.', sticker: 'book'},
       {eyebrow: 'Career skills', title: 'Certificates', desc: 'Show employers the focused skills they look for.', sticker: 'certificate'},
       {eyebrow: 'Financial aid', title: 'Paying for a second degree', desc: 'Add a major without adding stress. Your aid comes with you.', sticker: 'piggy-bank'}]},
-    pages: [3, 4, 5, 6], page: 4, last: 12,
+    pages: [3, 4, 5], page: 4, last: 12,
     quick: ['Request information', 'Schedule a campus visit', 'Find your academic advisor', 'Apply to IU'],
     related: [
       {eyebrow: 'Admissions', title: 'What you need to apply to a major with extra requirements', desc: 'Some programs, like nursing and music, ask for an audition or a separate application.', meta: 'Admissions'},
@@ -6957,7 +6957,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {eyebrow: 'Transportation', title: 'Ride the campus bus for free', desc: 'Buses run every 10 minutes on weekdays during fall and spring.', meta: 'Free with your student ID', sticker: 'bus'},
         {eyebrow: 'Dining', title: 'Pick a meal plan', desc: 'Eat at dining halls, food courts and cafés across campus.', meta: 'Change it by Sep 15', sticker: 'utensils'},
         {eyebrow: 'Technology', title: 'Get tech help', desc: 'Set up Wi-Fi, fix your laptop or reset your password.', meta: 'Help 24/7', sticker: 'browser-user'}]},
-      pages: [3, 4, 5, 6], page: 4, last: 9,
+      pages: [3, 4, 5], page: 4, last: 9,
       quick: ['Pay your bill', 'Book a health appointment', 'Report a lost student ID', 'Contact Student Central'],
       related: [
         {eyebrow: 'Campus life', title: 'Your first week on campus: a checklist', desc: 'Pick up your ID, set up your accounts and find your classes before the first day.', meta: 'Aug 10, 2026'},
@@ -6985,7 +6985,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         cgEv('7', 'Bloomington', 'IU Theatre presents a new musical premiere', '2027-02-05', 'Feb 5, 2027', '7:30 PM – 10:00 PM', 'Wells-Metz Theatre', ['Theatre', 'Students']),
         cgEv('8', 'Bloomington', 'Eskenazi Museum of Art late night open house', '2027-02-12', 'Feb 12, 2027', '6:00 PM – 9:00 PM', 'Eskenazi Museum of Art', ['Art', 'Free']),
         cgEv('9', 'Bloomington', 'Jacobs School opera: The Magic Flute', '2027-02-19', 'Feb 19, 2027', '7:30 PM – 10:30 PM', 'Musical Arts Center', ['Music', 'Opera'])]},
-      pages: [3, 4, 5, 6], page: 4, last: 15,
+      pages: [3, 4, 5], page: 4, last: 15,
       quick: ['See the full calendar', 'Buy student tickets', 'Submit an event', 'Get the weekly events email'],
       related: [
         {eyebrow: 'Traditions', title: 'Ten IU traditions to try before you graduate', desc: 'From the Little 500 to Hoosier Hysteria, here’s where to start.', meta: 'Traditions'},
@@ -7013,7 +7013,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {tag: 'Kelley School of Business', title: 'Students manage a $3 million investment fund for the first time', iso: '2026-11-18', date: 'Nov 18, 2026', tags: []},
         {tag: 'Media School', title: 'Student filmmakers premiere their documentaries downtown', iso: '2026-11-10', date: 'Nov 10, 2026', tags: []},
         {tag: 'O’Neill School', title: 'Class project helps Bloomington plan new bike lanes', iso: '2026-10-27', date: 'Oct 27, 2026', tags: []}]},
-      pages: [3, 4, 5, 6], page: 4, last: 48,
+      pages: [3, 4, 5], page: 4, last: 48,
       quick: ['Subscribe to IU Today', 'Find an IU expert', 'Download IU photos and logos', 'Contact the news office'],
       related: [
         {eyebrow: 'Research', title: 'IU research by the numbers', desc: 'See how much IU spends on research and which fields lead the way.', meta: 'Facts and figures'},

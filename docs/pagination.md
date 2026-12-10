@@ -52,7 +52,7 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Item order | First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. Each Ellipsis shows only on a side where pages are skipped | Same |
+| Item order | First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. At most 3 page numbers: the current page and one on each side. Each Ellipsis shows only on a side where pages are skipped | Same |
 | Item size | 32 × 32px; First and Last are 32px tall and as wide as their content | Same |
 | Gap between items | `spacing/4` (4px) | Same |
 | First and Last padding | `spacing/16` (16px), left and right | `spacing/12` (12px), left and right |
@@ -63,7 +63,7 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Current page | 1px `border/accent` line outside the item (the item stays 32px), `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
 | Focus | 2px `border/accent-strong` ring, 2px outside the item | Same |
-| Ellipsis | No fill, no border; dots in `icon/strong`, centered in a 32px box so the row never shifts. Shows only on a side where pages are skipped (none on page 1 of 3). Not a link; screen readers hear "More pages" | Same |
+| Ellipsis | No fill, no border; dots in `icon/strong`, in a 32 x 32 box with no gap on either side (it sits right against its neighbors). Shows only on a side where pages are skipped (none on page 1 of 3). Not a link; screen readers hear "More pages" | Same |
 
 ### Desktop and mobile
 - **Desktop:** Use it on larger screens
