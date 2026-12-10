@@ -27,7 +27,7 @@ A feature card is a large doorway to a topic, like "Types of financial aid" or "
 
 ### Orientation
 - **Vertical:** Use it in grids of two to three cards across
-- **Horizontal:** Use it for one or two big topics in the main column. It stacks to vertical on phones and whenever the card is narrower than 832px
+- **Horizontal:** Use it for one or two big topics in the main column. It stays side by side down to a 540px-wide card (tablets and pages with a side menu) and stacks to vertical only on phones
 
 ### Theme
 The card always uses the opposite color of the section it sits on, so it stands out. It changes by itself when the section's theme changes:
@@ -82,14 +82,15 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | --- | --- | --- |
 | Card surface | `component/card-feature/background` | Same |
 | Image (Vertical) | Full width, 3:2, at the top | Same |
-| Image (Horizontal) | 650 × 467px, on the left, text column centered beside it | Stacks like Vertical |
+| Image (Horizontal) | 650 × 467px, on the left, text column centered beside it. Framed when the text runs taller: the picture keeps its 650:467 shape, centers, and the card color shows around it, growing from 0 to `spacing/24` on every side | Stacks like Vertical on phones |
 | Sticker block (Vertical) | Full width, 3:2, `component/card/sticker-background`, 148px sticker in `color/brand/main` centered. Same in every theme | Same, 118px sticker |
 | Sticker block (Horizontal) | 466 × 311px, as tall as the card, `component/card/sticker-background`, 154px sticker centered | Stacks like Vertical |
 | Content padding | `spacing/24` all sides (24px), Vertical and Horizontal | `spacing/24` all sides (24px) |
+| Text padding (Horizontal, Image) | `spacing/48` above and below the text, `spacing/24` on the sides | Same while side by side |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `border/ring` outside, `spacing/16` below | Same |
 | Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `--rvt-font-tracking-xl`), `component/card-feature/title`, `spacing/4` below | Same |
 | Title | `display/2xs/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/title` | `display/2xs/strong` (20 / 24px) |
-| Horizontal when narrow | Side by side only while the card is 832px or wider (the text column keeps the Vertical card's 444px width). Narrower, such as on a tablet or beside a side menu, it stacks like Mobile: picture on top at 3:2, title 20 / 24px, 118px sticker. Uses a container query on the card's own width | Stacks like Vertical |
+| Horizontal width rules | Decided by the card's own width (container query), not the window. 832px or wider: picture column 46.4286% (up to 650px), title 23 / 28px. 540 to 831px: picture column 40%, title 20 / 24px, 118px sticker. Under 540px: stacks like Vertical, picture on top at 3:2 | Same |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/text`, `spacing/12` (12px) above | Same as Desktop |
 | Description (Horizontal) | Up to 750px wide | Stacks like Vertical |
 | Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/arrow-border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |

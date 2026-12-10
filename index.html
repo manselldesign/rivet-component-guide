@@ -2175,26 +2175,34 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-component-card-feature-arrow-background-hover)}
 /* Grids of feature cards: spacing/4 between cards, rows and columns (other card grids keep spacing/16). */
 :is(.rvt-card-grid,.rvt-section-intro__grid):has(>li>.rvt-card-feature){gap:var(--rvt-spacing-4)}
-/* Horizontal (Desktop): picture beside the text. Image 650 of 1400 wide at 650:467; Sticker block 466 of 1400 wide, at least 466:311, stretching to the card's height. */
-@media (min-width:768px){
-  .rvt-card-feature--horizontal{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
-  .rvt-card-feature--horizontal.rvt-card-feature--image{align-items:center}
-  .rvt-card-feature--horizontal .rvt-card-feature__media{align-self:stretch;flex:0 0 46.4286%;max-width:650px;aspect-ratio:650/467}
+/* Horizontal (2026-12-10): side by side or stacked is decided by the card's own width (container query "cf"), not the window, so the picture never gets huge.
+   - Card 832px or wider: picture column 46.4286% (650 of 1400, up to 650px), sticker block 33.2857% (up to 466px), title display/2xs/strong 23 / 28px.
+   - Card 540 to 831px (tablet, beside a side menu): still side by side, picture column 40%, Mobile title 20 / 24px, 118px sticker.
+   - Card under 540px (phones): stacks like Vertical, picture on top at 3:2.
+   Framed picture (Image layout, side by side): the text gets spacing/48 above and below. While it fits beside the picture, the picture runs edge to edge.
+   When it runs taller, the picture keeps its 650:467 shape, centers, and the card color frames it, growing from 0 up to spacing/24 on every side.
+   The picture column is its own size container: frame = clamp(0, (column height - column width x 467/650) / (2 x (1 - 467/650)), spacing/24). */
+.rvt-card-feature--horizontal{container:cf / inline-size;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+.rvt-card-feature--horizontal.rvt-card-feature--image{align-items:center}
+.rvt-card-feature--horizontal .rvt-card-feature__media,.rvt-card-feature--horizontal .rvt-card-feature__body{flex:0 0 100%}
+.rvt-card-feature--horizontal .rvt-card-feature__desc{max-width:750px}
+@container cf (min-width:540px){
+  .rvt-card-feature--horizontal .rvt-card-feature__media{--cf-share:40;align-self:stretch;flex:0 0 calc(var(--cf-share) * 1%);max-width:650px}
   .rvt-card-feature--horizontal .rvt-card-feature__sticker{flex-basis:33.2857%;max-width:466px;aspect-ratio:466/311;--cf-sticker:154px}
-  .rvt-card-feature--horizontal .rvt-card-feature__body{flex:1 1 0}
-  .rvt-card-feature--horizontal .rvt-card-feature__desc{max-width:750px}
-  /* Narrow Horizontal (2026-12-10): side by side only while the text column is at least the Vertical card's 444px design width (card 832px or wider).
-     Narrower than that (a tablet, or beside a sidebar), the card stacks and takes the Mobile sizes: picture on top at 3:2, title 20 / 24px, sticker 118px.
-     The query reads the card's own width (container query), so it works in any column. */
-  .rvt-card-feature--horizontal{container-type:inline-size}
-  @container (max-width:831px){
-    .rvt-card-feature--horizontal .rvt-card-feature__media{flex:0 0 100%;max-width:none;aspect-ratio:3/2}
-    .rvt-card-feature--horizontal .rvt-card-feature__sticker{--cf-sticker:118px}
-    .rvt-card-feature--horizontal .rvt-card-feature__body{flex:0 0 100%}
-    .rvt-card-feature--horizontal .rvt-card-feature__title{font-size:var(--rvt-type-size-20);line-height:var(--rvt-type-line-height-24)}
-  }
-  /* Keep text clear of the arrow box: the last text block stops spacing/8 before the box (40 - 32 + 8 = 16px in from the padding edge). */
-
+  .rvt-card-feature--horizontal .rvt-card-feature__body{--cf-share:40;flex:1 1 0}
+  /* Framed picture */
+  .rvt-card-feature--horizontal.rvt-card-feature--image .rvt-card-feature__media{container-type:size;aspect-ratio:auto;display:grid;place-items:center}
+  .rvt-card-feature--horizontal.rvt-card-feature--image .rvt-card-feature__image{position:static;
+    --cf-frame:clamp(0px,(100cqh - 100cqw * 0.718462) / 0.563077,var(--rvt-spacing-24));
+    width:calc(100cqw - 2 * var(--cf-frame));height:auto;aspect-ratio:650/467}
+  .rvt-card-feature--horizontal.rvt-card-feature--image .rvt-card-feature__body{min-height:calc(min(var(--cf-share) * 1cqw,650px) * 0.718462);justify-content:center;padding-block:var(--rvt-spacing-48)}
+}
+@container cf (min-width:540px) and (max-width:831px){
+  .rvt-card-feature--horizontal .rvt-card-feature__sticker{--cf-sticker:118px}
+  .rvt-card-feature--horizontal .rvt-card-feature__title{font-size:var(--rvt-type-size-20);line-height:var(--rvt-type-line-height-24)}
+}
+@container cf (min-width:832px){
+  .rvt-card-feature--horizontal .rvt-card-feature__media,.rvt-card-feature--horizontal .rvt-card-feature__body{--cf-share:46.4286}
 }
 @media (max-width:767px){
   .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-4)} /* eyebrow to title: spacing/4 on Desktop and Mobile (2026-12-09) */
