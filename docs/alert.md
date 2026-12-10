@@ -112,6 +112,39 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Message | `body/xs/regular` (14 / 20px), `text/default`, 2px top padding so the first line centers on the 24px icon, hugs its text, max width 500px | `body/xs/regular` (14 / 20px), fills the width and wraps. With a close button, max width 280px so the text clears the button |
 | Close button | 12px icon, `icon/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/alert) differs from this spec, in the order of the component. Checked December 10, 2026, in Light, Dark and Crimson, at Desktop and Mobile. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Container padding, Desktop** | 16px (`--rvt-spacing-sm`) all sides | 24px (`--rvt-spacing-md`) all sides | Change the padding token. Mobile already matches at 16px |
+| **Text indent** | 56px left padding (padding + 32px icon + 8px gap, set as one calc) | Desktop 60px (24 + 28 + 8), Mobile 52px (16 + 28 + 8) | Follows from the padding and icon fixes. A flex row (icon, then a text column) is simpler than the calc |
+| **Status icon** | 32px circle (`--rvt-spacing-lg`) | 28px circle (`--rvt-size-28`) | Use the size token |
+| **Title size** | Fluid 18 to 20px on 24 to 28px line height (`--rvt-font-18-fluid-bold`) | 20px on 24px line height at every screen size (`--rvt-size-20`, `--rvt-size-24`) | Drop the fluid font |
+| **Title weight** | 600 (`--rvt-font-weight-bold`) | 700 (not in Rivet core yet) | Add a 700 weight to Rivet tokens |
+| **Title width** | 125% (`--rvt-font-width-expanded`) | 110% (`--rvt-font-width-semi-expanded`) | Swap the width token |
+| **Close icon color** | The status color | `#1f2528` (`--rvt-color-base-main`) | Change the color token |
+| **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover: Light `#000000` (`--rvt-color-base-ultra-dark`), Dark and Crimson `#efdfc8` (`--rvt-color-brand-light`), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
+| **Close icon position** | About 25px from the top and right edges | 16px from the top and right edges | Move it in |
+| **Close button visibility** | On all five statuses | Info and Success only | Remove it from Warning, Danger and Default |
+| **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square (`--rvt-size-6`), `--rvt-color-base-body`, centered in a 24px slot, 8px to the text (`--rvt-spacing-xs`) | Replace the built-in markers with a custom bullet |
+| **List item gap** | 4px (`--rvt-spacing-xxs`) | 8px (`--rvt-spacing-xs`) | Change the gap token |
+| **Description max width** | None | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
+| **Buttons** | `rvt-button--medium`: 32px tall, 14 / 20px label (`--rvt-font-14-bold`) | 40px tall (`--rvt-size-40`), 16 / 24px label (`--rvt-font-16-bold`), 16px side padding | Rivet core has 48, 32 and 24px buttons; add a 40px size to Rivet tokens |
+| **Space between buttons** | 8px (`--rvt-spacing-xs`) | 16px (`--rvt-spacing-sm`) | Change the gap token |
+| **Buttons, Mobile** | Side by side, wrapping | Stacked, 16px apart (`--rvt-spacing-sm`) | Stack the buttons on Mobile |
+| **Dark theme** | Stays light (the alert resets itself to the Light theme) | Background `#000000` (`--rvt-color-base-ultra-dark`); title, text, bullets and close icon `#ffffff` (`--rvt-color-base-ultra-light`); border and icon keep the status colors | Remove the Light theme reset so the alert follows the theme |
+| **Crimson theme** | Stays light | Background `#420505` (`brand-ultra-dark`, not in Rivet core yet); text `#ffffff` (`--rvt-color-base-ultra-light`) | Add the token, then theme the alert the same way as Dark |
+| **Inline message text** | 16 / 24px (`--rvt-font-16`) | 14 / 20px (`--rvt-font-14`) | Swap the font token |
+| **Inline icon glyph** | 16px | 12px (`--rvt-size-12`), centered in the 24px circle | Shrink the glyph |
+| **Inline message top padding** | None | 2px, so the first line centers on the 24px icon | Add after the font change |
+| **Inline message max width** | None | Desktop 500px; Mobile fills the width, 280px with a close button | Add the max widths |
+| **Inline close button** | Not built | 12px icon (`--rvt-icon-close-small`), `#1f2528` (`--rvt-color-base-main`), 4px from top and right, Info and Success only, same hover as above | Add the close button |
+| **Inline, Dark and Crimson** | Stays light | Same theming as the Default alert | Same fix as above |
+
+Already matching: Light theme status colors for background, border, icon and title (for example Info `--rvt-color-info-background`, `--rvt-color-info-border`, `--rvt-color-info-main`), the 1px border, 8px from title to description, 16px between description, list and buttons, 24px above the buttons, and the Inline padding (4px), icon circle (24px) and icon-to-text gap (8px).
+
 ## CMS suggestions
 
 Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Only the Default type is in the CMS. Fields marked ↳ only appear after the choice above them is turned on.
