@@ -51,7 +51,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Links (`rvt-series-nav__item`):** `background/default`, 1px `border/default` drawn inside, no radius. The two links share one line. If one is hidden, the other fills the width
 - **Hover:** fill turns `background/tint`, 150ms ease-out, no underline, border stays (same as pagination)
 - **Focus:** 2px `border/accent-strong` ring just outside, no offset
-- **Label:** `tag/md/strong` (14 / 20px, weight 600, Roboto Mono, tracking `--rvt-font-tracking-lg`), `text/accent`. 12px `icon/accent` arrow, `spacing/8` gap: before Previous, after Next
+- **Label:** `tag/md/strong` (14 / 20px, weight 600, Roboto Mono, tracking 0.5px `--rvt-font-tracking-sm`), `text/accent`. 12px `icon/accent` arrow, `spacing/8` gap: before Previous, after Next
 - **Title:** `action/xl/strong-fixed` (20 / 24px, weight 600, width 110%), `text/default`, left-aligned, 3 lines max, then an ellipsis
 
 | Element | Desktop | Mobile |

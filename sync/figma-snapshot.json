@@ -2716,36 +2716,36 @@
    "fontStyle": "SemiBold",
    "fontSize": 16,
    "lineHeight": 24,
-   "letterSpacing": 1,
+   "letterSpacing": 0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/lg",
+    "letterSpacing": "font/tracking/sm",
     "fontSize": "type/size/16",
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/24",
     "fontWeight": "font/weight/600"
    },
-   "description": "**Variable adjustments:** wght: 600, tracking: normal (1px)"
+   "description": "**Variable adjustments:** wght: 600, tracking: normal (0.5px)"
   },
   "tag/lg/regular": {
    "fontFamily": "Roboto Mono",
    "fontStyle": "Regular",
    "fontSize": 16,
    "lineHeight": 24,
-   "letterSpacing": 1,
+   "letterSpacing": 0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/lg",
+    "letterSpacing": "font/tracking/sm",
     "fontSize": "type/size/16",
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/24",
     "fontWeight": "font/weight/350"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
+   "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)"
   },
   "tag/md/caps": {
    "fontFamily": "Roboto Mono",
@@ -2770,36 +2770,36 @@
    "fontStyle": "SemiBold",
    "fontSize": 14,
    "lineHeight": 20,
-   "letterSpacing": 1,
+   "letterSpacing": 0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/lg",
+    "letterSpacing": "font/tracking/sm",
     "fontSize": "type/size/14",
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/20",
     "fontWeight": "font/weight/600"
    },
-   "description": "**Variable adjustments:** wght: 600, tracking: normal (1px)"
+   "description": "**Variable adjustments:** wght: 600, tracking: normal (0.5px)"
   },
   "tag/md/regular": {
    "fontFamily": "Roboto Mono",
    "fontStyle": "Regular",
    "fontSize": 14,
    "lineHeight": 20,
-   "letterSpacing": 1,
+   "letterSpacing": 0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/lg",
+    "letterSpacing": "font/tracking/sm",
     "fontSize": "type/size/14",
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/20",
     "fontWeight": "font/weight/350"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
+   "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)"
   },
   "tag/sm/caps": {
    "fontFamily": "Roboto Mono",
@@ -2824,36 +2824,36 @@
    "fontStyle": "SemiBold",
    "fontSize": 12,
    "lineHeight": 16,
-   "letterSpacing": 1,
+   "letterSpacing": 0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/lg",
+    "letterSpacing": "font/tracking/sm",
     "fontSize": "type/size/12",
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/16",
     "fontWeight": "font/weight/600"
    },
-   "description": "**Variable adjustments:** wght: 600, tracking: normal (1px)"
+   "description": "**Variable adjustments:** wght: 600, tracking: normal (0.5px)"
   },
   "tag/sm/regular": {
    "fontFamily": "Roboto Mono",
    "fontStyle": "Regular",
    "fontSize": 12,
    "lineHeight": 16,
-   "letterSpacing": 1,
+   "letterSpacing": 0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/lg",
+    "letterSpacing": "font/tracking/sm",
     "fontSize": "type/size/12",
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/16",
     "fontWeight": "font/weight/350"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
+   "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)"
   },
   "editorial/xl/strong": {
    "fontFamily": "Crimson Pro",

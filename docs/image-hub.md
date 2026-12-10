@@ -91,4 +91,4 @@ Check these before the page goes live. Each one names who owns it.
 | Gap, intro to images | `spacing/responsive/lg` (48px), below intro | `spacing/responsive/lg` (36px), below intro |
 | Gap between images | `spacing/8` (8px), rows and columns | `spacing/8` (8px), rows and columns |
 | Gap, images to caption | `spacing/16` (16px), above caption | `spacing/16` (16px), above caption |
-| Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 1px `--rvt-font-tracking-lg`), `text/default` | Same |
+| Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 0.5px `--rvt-font-tracking-sm`), `text/default` | Same |

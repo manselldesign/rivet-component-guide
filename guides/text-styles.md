@@ -290,7 +290,7 @@ The width and extra axes are separate properties, so set them next to the shorth
 | Heading | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)` |
 | Body, Action | `font-stretch: var(--rvt-font-width-semi-expanded)` |
 | Link (sans) | `font-stretch: var(--rvt-font-width-semi-expanded); text-decoration: underline` |
-| Tag | `letter-spacing: var(--rvt-font-tracking-lg)`; caps styles `letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase` |
+| Tag | `letter-spacing: var(--rvt-font-tracking-sm)`; caps styles `letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase` |
 
 ```css
 .rvt-accordion__trigger {

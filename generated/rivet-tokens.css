@@ -841,7 +841,7 @@
 	   body, action          font-stretch: var(--rvt-font-width-semi-expanded)
 	   link/base, /sm, /xs   font-stretch: var(--rvt-font-width-semi-expanded); text-decoration: underline
 	   tag caps              letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase
-	   tag strong, regular   letter-spacing: var(--rvt-font-tracking-lg)
+	   tag strong, regular   letter-spacing: var(--rvt-font-tracking-sm)
 	   component avatar      no width (100%)
 	   component number      font-stretch: 150% (no width variable in Figma yet; see the token guide)
 	   component lockup      see the token guide (fixed widths and optical sizes per style)

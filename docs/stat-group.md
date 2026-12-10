@@ -94,6 +94,6 @@ Check these before the page goes live. Each one names who owns it.
 | Sticker to number | `spacing/24` (24px) | `spacing/24` (24px) |
 | Number | `component/number/strong` (42 / 44px, weight 825, width 150%), `text/brand`; trimmed to cap height and baseline (`text-box: trim-both cap alphabetic`), so it measures 30px tall | Same |
 | Number to description | `spacing/16` (16px) | `spacing/16` (16px) |
-| Description | `tag/lg/regular` (16 / 24px, Roboto Mono, weight 350, tracking 1px `--rvt-font-tracking-lg`), `text/brand` | Same |
-| Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 1px), `text/accent`; `spacing/16` (16px) above and below, flush left | Same |
+| Description | `tag/lg/regular` (16 / 24px, Roboto Mono, weight 350, tracking 0.5px `--rvt-font-tracking-sm`), `text/brand` | Same |
+| Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 0.5px), `text/accent`; `spacing/16` (16px) above and below, flush left | Same |
 | Markup | A `ul` of stats, each an `li` with the sticker and a `p` holding the number and description, so screen readers read each stat as one item ("94% Of graduates working…") | Same |

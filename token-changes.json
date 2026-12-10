@@ -4017,9 +4017,9 @@
             ],
             "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono)",
             "alsoSet": {
-              "letter-spacing": "var(--rvt-font-tracking-lg)"
+              "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
           },
           {
             "name": "tag/lg/regular",
@@ -4034,9 +4034,9 @@
             "action": "rename",
             "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono)",
             "alsoSet": {
-              "letter-spacing": "var(--rvt-font-tracking-lg)"
+              "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
           },
           {
             "name": "tag/md/caps",
@@ -4077,9 +4077,9 @@
             ],
             "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono)",
             "alsoSet": {
-              "letter-spacing": "var(--rvt-font-tracking-lg)"
+              "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
           },
           {
             "name": "tag/md/regular",
@@ -4097,9 +4097,9 @@
             ],
             "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono)",
             "alsoSet": {
-              "letter-spacing": "var(--rvt-font-tracking-lg)"
+              "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
           },
           {
             "name": "tag/sm/caps",
@@ -4136,9 +4136,9 @@
             ],
             "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)",
             "alsoSet": {
-              "letter-spacing": "var(--rvt-font-tracking-lg)"
+              "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29)"
+            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29) 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
           },
           {
             "name": "tag/sm/regular",
@@ -4153,9 +4153,9 @@
             "action": "rename",
             "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)",
             "alsoSet": {
-              "letter-spacing": "var(--rvt-font-tracking-lg)"
+              "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29)"
+            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29) 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
           },
           {
             "name": "editorial/xl/strong",
