@@ -3469,10 +3469,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
 .rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-strong)}
 .rvt-pagination__icon--sm{display:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
-/* The Ellipsis is not a link. It takes the disabled treatment (2026-12-10): its border at 40%, like every disabled control, so it reads as a gap, not a page.
-   The dots stay at 60%, the lowest that keeps them at 3:1 or better on Light, Dark and Crimson (40% would drop to about 2.3:1 on Light and Crimson). */
-.rvt-pagination__item--gap{background:transparent;border-color:color-mix(in srgb,var(--rvt-border-default) 40%,transparent)}
-.rvt-pagination__item--gap .rvt-pagination__icon{opacity:.6}
+/* The Ellipsis is not a link: no fill and no border (2026-12-10), just the dots in icon/strong, so it reads as a gap, not a page. It keeps its 32px box so the row never shifts. */
+.rvt-pagination__item--gap{background:transparent;border-color:transparent}
 a.rvt-pagination__item{transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
 /* Focus ring: 2px border/accent-strong, 2px outside the item on every item, the current page included (Figma State=Focus). */
@@ -6801,19 +6799,21 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* Both icon sizes are in the markup; CSS shows the 16px set from 768px up and the 12px set on phones. */
   const pgIcon = name => `<svg class="rvt-pagination__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${PG_ICON[name].map(d => `<path d="${d}"/>`).join('')}</svg>`
     + `<svg class="rvt-pagination__icon rvt-pagination__icon--sm" viewBox="0 0 12 12" aria-hidden="true" focusable="false">${PG_ICON12[name].map(d => `<path d="${d}"/>`).join('')}</svg>`;
-  const paginationEl = (current, pages, last, label) => `<nav class="rvt-pagination" aria-label="${esc(label)}">
+  /* Real-world order (2026-12-10): an Ellipsis shows only on a side where pages are skipped; on page 1 First and Back do nothing, on the last page Forward and Last do nothing. */
+  const pgGap = `<li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>`;
+  const paginationEl = (current, pages, last, label) => { const atStart = current === 1, atEnd = current === last, off = v => v ? ' aria-disabled="true"' : ''; return `<nav class="rvt-pagination" aria-label="${esc(label)}">
       <ul class="rvt-pagination__list" role="list">
-        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="First page">${pgIcon('first')}<span aria-hidden="true">First</span></a></li>
-        <li><a class="rvt-pagination__item" href="#" aria-label="Previous page">${pgIcon('back')}</a></li>
-        <li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>
+        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="First page"${off(atStart)}>${pgIcon('first')}<span aria-hidden="true">First</span></a></li>
+        <li><a class="rvt-pagination__item" href="#" aria-label="Previous page"${off(atStart)}>${pgIcon('back')}</a></li>
+        ${pages[0] > 1 ? pgGap : ''}
         ${pages.map(n => n === current
           ? `<li><a class="rvt-pagination__item rvt-pagination__item--current" href="#" aria-current="page"><span class="sr-only">Page </span>${n}</a></li>`
           : `<li><a class="rvt-pagination__item" href="#"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
-        <li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>
-        <li><a class="rvt-pagination__item" href="#" aria-label="Next page">${pgIcon('forward')}</a></li>
-        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="Last page, page ${last}"><span aria-hidden="true">Last</span>${pgIcon('last')}</a></li>
+        ${pages[pages.length - 1] < last ? pgGap : ''}
+        <li><a class="rvt-pagination__item" href="#" aria-label="Next page"${off(atEnd)}>${pgIcon('forward')}</a></li>
+        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="Last page, page ${last}"${off(atEnd)}><span aria-hidden="true">Last</span>${pgIcon('last')}</a></li>
       </ul>
-    </nav>`;
+    </nav>`; };
   /* Pagination example on its details page: a working row. Every item is a real link (href="?page=N"); the example stops the link and
      re-renders instead. The current page has aria-current="page"; a visually hidden live line tells screen readers the new page. */
   const PG_TOTAL = 12;

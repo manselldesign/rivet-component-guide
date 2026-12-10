@@ -48,7 +48,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `border/accent-strong` ring, 2px outside the item. The current page has a 1px `border/accent` line drawn outside the item; on Light it uses a `background/brand` fill and `text/inverse` text, on Dark and Crimson a `background/tint` fill and `text/strong` text (tokens `component/pagination/background-selected`, `text-selected` and `icon-selected` switch per theme). Arrows and the ellipsis use `icon/strong`. The ellipsis is not a link and uses the disabled look: no fill, border at 40%, dots at 60% so they still meet 3:1. On the first page, First and Back stay in place but do nothing (`aria-disabled="true"`, no hover fill); the same goes for Forward and Last on the last page.
+Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `border/accent-strong` ring, 2px outside the item. The current page has a 1px `border/accent` line drawn outside the item; on Light it uses a `background/brand` fill and `text/inverse` text, on Dark and Crimson a `background/tint` fill and `text/strong` text (tokens `component/pagination/background-selected`, `text-selected` and `icon-selected` switch per theme). Arrows and the ellipsis use `icon/strong`. The ellipsis is not a link: no fill and no border, just the dots, and it shows only on a side where pages are skipped. On the first page, First and Back stay in place but do nothing (`aria-disabled="true"`, no hover fill); the same goes for Forward and Last on the last page.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Current page | 1px `border/accent` line outside the item (the item stays 32px), `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
 | Focus | 2px `border/accent-strong` ring, 2px outside the item | Same |
-| Ellipsis | Disabled look: no fill, 1px `border/default` border at 40% opacity, dots (`icon/strong`) at 60% opacity (meets 3:1 on Light, Dark and Crimson). Not a link; screen readers hear "More pages" | Same |
+| Ellipsis | No fill, no border; dots in `icon/strong`, centered in a 32px box so the row never shifts. Shows only on a side where pages are skipped (none on page 1 of 3). Not a link; screen readers hear "More pages" | Same |
 
 ### Desktop and mobile
 - **Desktop:** Use it on larger screens
