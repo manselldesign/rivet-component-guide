@@ -8015,14 +8015,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     else if (isIndex) drawerHere('Admissions', null, false); /* section index: opens on Admissions, no page current */
     else drawerHere(section, pages.length ? 'page-' + (nav ? nav.current : 1) : null, false);
     app.innerHTML = layoutPages[frameSlug](frameQuery);
-    /* Footer block theme (2026-12-09): related content, contact cards, quick links and the footer share one theme, picked per page in the CMS (Footer block > Theme).
-       Each footer block item becomes its own full-width band (data-fb), so the colour runs edge to edge and the section spacing rules still apply. Example: ?fb=crimson */
+    /* Footer block theme (rule 2026-12-10, replaces 2026-12-09): only quick links and the footer are themeable, together, Light or Crimson, picked per page
+       in the CMS (Footer block > Theme). Related content and contact cards are always Light (data-fb-light).
+       Each footer block item becomes its own full-width band, so the colour runs edge to edge and the section spacing rules still apply. Example: ?fb=crimson */
     document.querySelectorAll('.lp').forEach(lp => {
       const foot = lp.querySelector(':scope > .lp-band--footer'); if (!foot) return;
       const isFb = el => !!el && !el.matches('.lp-band') && (!!el.querySelector('.rvt-card-contact, [aria-labelledby="lh-quick"]') || /^\s*Related content\s*$/.test((el.querySelector('h2') || {}).textContent || ''));
       const items = []; let el = foot.previousElementSibling;
       while (isFb(el)) { items.unshift(el); el = el.previousElementSibling; }
-      items.forEach(sec => { const band = document.createElement('div'); band.className = 'lp-band lp-band--theme lp-fb' + (sec.classList.contains('lp-sec--head') ? ' lp-sec--head' : ''); band.dataset.fb = ''; sec.replaceWith(band); band.appendChild(sec); });
+      items.forEach(sec => { const band = document.createElement('div'); band.className = 'lp-band lp-band--theme lp-fb' + (sec.classList.contains('lp-sec--head') ? ' lp-sec--head' : ''); if (sec.querySelector('[aria-labelledby="lh-quick"]')) band.dataset.fb = ''; else band.dataset.fbLight = ''; sec.replaceWith(band); band.appendChild(sec); });
       foot.dataset.fb = '';
     });
 
@@ -8040,7 +8041,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       document.getElementById('top').focus({preventScroll: true});
     });
     /* Theme presets: Light = the feature sections ([data-band]: hero + stats, image hub, quote; on the Card Grid Page nothing: since 2026-12-10 every section through the pagination is Light and the footer block is Crimson) are Crimson, the rest Light. Dark = every section Dark (no Crimson). Crimson = every section Crimson. The footer always follows the page. */
-    const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); const fbTheme = (frameQuery.get('fb') || (document.querySelector('.lp') || {dataset: {}}).dataset.fbDefault) === 'crimson' ? 'crimson' : 'light'; /* a page can default its footer block theme (Card Grid Page: Crimson, 2026-12-10) */ document.querySelectorAll('[data-fb]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light' && fbTheme === 'crimson')); applySectionEdges(getTheme()); };
+    const frameTheme = id => { setTheme(id); /* Side menu + header bar rule (2026-12-04): both stay Light unless the whole page is Dark. */ headerTheme(getTheme() === 'dark' ? 'dark' : 'light'); const rs = document.getElementById('rail-shell'); if (rs) { rs.classList.toggle('rvt-theme-light', getTheme() !== 'dark'); rs.style.colorScheme = getTheme() !== 'dark' ? 'light' : ''; } document.querySelectorAll('[data-band]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light')); const fbTheme = (frameQuery.get('fb') || (document.querySelector('.lp') || {dataset: {}}).dataset.fbDefault) === 'crimson' ? 'crimson' : 'light'; /* a page can default its footer block theme (Card Grid Page: Crimson, 2026-12-10) */ document.querySelectorAll('[data-fb]').forEach(el => el.classList.toggle('rvt-theme-crimson', getTheme() === 'light' && fbTheme === 'crimson')); document.querySelectorAll('[data-fb-light]').forEach(el => el.classList.toggle('rvt-theme-light', getTheme() !== 'dark')); /* related content + contact cards: always Light (2026-12-10) */ applySectionEdges(getTheme()); };
     /* Section-theme spacing v4: each section has its own theme (its rvt-theme-* class, otherwise the example's base theme). Mark where the theme changes
        between neighbours (lp-edge-*) and where the component at that end has its own full-width lines (lp-edged-*). The footer keeps its own spacing. */
     const applySectionEdges = base => {

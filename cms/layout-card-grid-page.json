@@ -957,7 +957,7 @@
      "id": "theme",
      "type": "dropdown",
      "label": "Theme",
-     "help": "One theme for the whole footer block: related content, contact cards, quick links and the footer.",
+     "help": "One theme for quick links and the footer. Related content and contact cards are always Light.",
      "options": [
       {
        "value": "Light",

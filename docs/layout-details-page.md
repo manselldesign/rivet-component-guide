@@ -95,18 +95,18 @@ The contact card isn't listed. It lives in the footer block.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page.
+Same on every layout. Always last, in this order. Only the footer is required. Quick links and the footer share one theme (Light or Crimson), picked on each page. Related content and contact cards are always Light.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Follows the block | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
 | [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
 | [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
-- **Footer block theme:** One setting for the whole block, picked on each page: Light (suggested) or Crimson. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
+- **Footer block theme:** One setting for quick links and the footer together, picked on each page: Light (suggested) or Crimson. Related content and contact cards are always Light. They have no theme setting
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
 ## Layout tips
@@ -152,7 +152,7 @@ Check these before the page goes live.
 | Gap above a section heading | `layout/section-gap-heading` (96px). In a text block the section heading carries this space itself, so the section adds nothing more | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's color. 0 next to an edged component: the color ends on its line | 72px; 0 edged |
 | Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including notes, list hubs and card rows | Same |
-| Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none. A themed footer block that differs from the section above starts with `layout/section-edge` inside its color | 72px |
+| Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none. Related content and contact cards are always Light. When quick links take a different color than the section above, they start with `layout/section-edge` inside their color | 72px |
 | Feature sections | Quote, text essay, image hub with an intro: always `layout/section-edge` (128px) above them and above the next section, even with no theme change. A plain photo image hub keeps normal gaps | 72px |
 | Themes | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
 | Section heading to its first paragraph | `spacing/24` (24px). Other paragraphs, including under H3s, keep `spacing/16` | 24px |

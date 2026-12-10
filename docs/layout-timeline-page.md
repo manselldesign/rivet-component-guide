@@ -80,18 +80,18 @@ Timeline pages use cards only in related content.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page.
+Same on every layout. Always last, in this order. Only the footer is required. Quick links and the footer share one theme (Light or Crimson), picked on each page. Related content and contact cards are always Light.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Follows the block | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
 | [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
 | [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
-- **Footer block theme:** One setting for the whole block, picked on each page: Light (suggested) or Crimson. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
+- **Footer block theme:** One setting for quick links and the footer together, picked on each page: Light (suggested) or Crimson. Related content and contact cards are always Light. They have no theme setting
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
 ## Layout tips

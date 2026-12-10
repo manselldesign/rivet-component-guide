@@ -20,7 +20,7 @@ The footer is the band at the bottom of every page with the university's contact
 ## Types
 
 ### Theme
-The footer is the last part of the footer block, so it takes the footer block theme. Editors pick it on each page, and related content, contact cards and quick links above it match. There is one footer for all three:
+The footer takes the footer block theme, picked on each page. Only quick links and the footer share this theme; related content and contact cards above them are always Light. There is one footer for all three:
 - **Light:** Use it on most sites
 - **Crimson:** Use it for a stronger brand look, like an admissions or campaign site
 - **Dark:** Use it when the site's header or design is dark
