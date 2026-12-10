@@ -3490,7 +3490,7 @@ a.rvt-pagination__item{transition:background-color var(--rvt-motion-duration-fas
 a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
 /* Focus ring: 2px border/accent-strong, 2px outside the item on every item, the current page included (Figma State=Focus). */
 a.rvt-pagination__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-/* First and Back on the first page, Forward and Last on the last page: they stay in place (the row never shifts) but do nothing, so no hover fill. */
+/* First and Back are left out on the first page, Forward and Last on the last page (2026-12-10). The rule below is kept only as a safety net. */
 a.rvt-pagination__item[aria-disabled="true"]{cursor:default}
 a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 @media (prefers-reduced-motion:reduce){a.rvt-pagination__item{transition:none}}
@@ -6835,19 +6835,19 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* Both icon sizes are in the markup; CSS shows the 16px set from 768px up and the 12px set on phones. */
   const pgIcon = name => `<svg class="rvt-pagination__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${PG_ICON[name].map(d => `<path d="${d}"/>`).join('')}</svg>`
     + `<svg class="rvt-pagination__icon rvt-pagination__icon--sm" viewBox="0 0 12 12" aria-hidden="true" focusable="false">${PG_ICON12[name].map(d => `<path d="${d}"/>`).join('')}</svg>`;
-  /* Real-world order (2026-12-10): an Ellipsis shows only on a side where pages are skipped; on page 1 First and Back do nothing, on the last page Forward and Last do nothing. */
+  /* Real-world order (2026-12-10): an Ellipsis shows only on a side where pages are skipped; First and Back are left out on page 1, Forward and Last on the last page (2026-12-10). */
   const pgGap = `<li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>`;
-  const paginationEl = (current, pages, last, label) => { const atStart = current === 1, atEnd = current === last, off = v => v ? ' aria-disabled="true"' : ''; return `<nav class="rvt-pagination" aria-label="${esc(label)}">
+  const paginationEl = (current, pages, last, label) => { const atStart = current === 1, atEnd = current === last; return `<nav class="rvt-pagination" aria-label="${esc(label)}">
       <ul class="rvt-pagination__list" role="list">
-        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="First page"${off(atStart)}>${pgIcon('first')}<span aria-hidden="true">First</span></a></li>
-        <li><a class="rvt-pagination__item" href="#" aria-label="Previous page"${off(atStart)}>${pgIcon('back')}</a></li>
+        ${atStart ? '' : `<li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="First page">${pgIcon('first')}<span aria-hidden="true">First</span></a></li>
+        <li><a class="rvt-pagination__item" href="#" aria-label="Previous page">${pgIcon('back')}</a></li>`}
         ${pages[0] > 1 ? pgGap : ''}
         ${pages.map(n => n === current
           ? `<li><a class="rvt-pagination__item rvt-pagination__item--current" href="#" aria-current="page"><span class="sr-only">Page </span>${n}</a></li>`
           : `<li><a class="rvt-pagination__item" href="#"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
         ${pages[pages.length - 1] < last ? pgGap : ''}
-        <li><a class="rvt-pagination__item" href="#" aria-label="Next page"${off(atEnd)}>${pgIcon('forward')}</a></li>
-        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="Last page, page ${last}"${off(atEnd)}><span aria-hidden="true">Last</span>${pgIcon('last')}</a></li>
+        ${atEnd ? '' : `<li><a class="rvt-pagination__item" href="#" aria-label="Next page">${pgIcon('forward')}</a></li>
+        <li><a class="rvt-pagination__item rvt-pagination__item--text" href="#" aria-label="Last page, page ${last}"><span aria-hidden="true">Last</span>${pgIcon('last')}</a></li>`}
       </ul>
     </nav>`; };
   /* Pagination example on its details page: a working row. Every item is a real link (href="?page=N"); the example stops the link and
@@ -6863,15 +6863,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const gap = `<li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>`;
     return `<nav class="rvt-pagination" aria-label="Events, pages">
       <ul class="rvt-pagination__list" role="list">
-        ${a(1, ' rvt-pagination__item--text', 'First page', `${pgIcon('first')}<span aria-hidden="true">First</span>`, 'first')}
-        ${a(Math.max(1, current - 1), '', 'Previous page', pgIcon('back'), 'back')}
+        ${current === 1 ? '' : a(1, ' rvt-pagination__item--text', 'First page', `${pgIcon('first')}<span aria-hidden="true">First</span>`, 'first')}
+        ${current === 1 ? '' : a(current - 1, '', 'Previous page', pgIcon('back'), 'back')}
         ${start > 1 ? gap : ''}
         ${pages.map(n => n === current
           ? `<li><a class="rvt-pagination__item rvt-pagination__item--current" href="?page=${n}" data-pg="${n}" data-pg-key="p${n}" aria-current="page"><span class="sr-only">Page </span>${n}</a></li>`
           : `<li><a class="rvt-pagination__item" href="?page=${n}" data-pg="${n}" data-pg-key="p${n}"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
         ${end < PG_TOTAL ? gap : ''}
-        ${a(Math.min(PG_TOTAL, current + 1), '', 'Next page', pgIcon('forward'), 'forward')}
-        ${a(PG_TOTAL, ' rvt-pagination__item--text', `Last page, page ${PG_TOTAL}`, `<span aria-hidden="true">Last</span>${pgIcon('last')}`, 'last')}
+        ${current === PG_TOTAL ? '' : a(current + 1, '', 'Next page', pgIcon('forward'), 'forward')}
+        ${current === PG_TOTAL ? '' : a(PG_TOTAL, ' rvt-pagination__item--text', `Last page, page ${PG_TOTAL}`, `<span aria-hidden="true">Last</span>${pgIcon('last')}`, 'last')}
       </ul>
     </nav>
     <p class="sr-only" aria-live="polite" data-pg-status></p>`;
@@ -6885,7 +6885,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       const go = +link.dataset.pg, key = link.dataset.pgKey;
       stage.innerHTML = pgDemoEl(go);
       /* Keep the keyboard where the reader was: on the arrow or First/Last they used, or on the new current page. */
-      const again = /^p\d+$/.test(key) ? stage.querySelector('[aria-current="page"]') : stage.querySelector(`[data-pg-key="${key}"]`);
+      /* If that control is now gone (First/Back on page 1, Forward/Last on the last page), focus moves to the current page. */
+      const again = (/^p\d+$/.test(key) ? null : stage.querySelector(`[data-pg-key="${key}"]`)) || stage.querySelector('[aria-current="page"]');
       if (again) again.focus();
       stage.querySelector('[data-pg-status]').textContent = `Page ${go} of ${PG_TOTAL}`;
     });

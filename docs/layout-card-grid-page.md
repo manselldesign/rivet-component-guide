@@ -119,6 +119,7 @@ Same on every layout. Always last, in this order. Only the footer is required. Q
 - **Group the cards:** Split long lists into grids with short headings, like "Indiana" and "Outside Indiana"
 - **Keep cards even:** Write titles and descriptions of similar length
 - **Page numbers:** Show the current page, one page on each side, plus First and Last
+- **Start and end:** On page 1, leave out First and Back. On the last page, leave out Forward and Last
 
 ## Accessibility checklist
 Check these before the page goes live.
@@ -153,7 +154,7 @@ Check these before the page goes live.
 | Featured card | `rvt-card-feature`, Horizontal, Image, Featured badge, eyebrow, `h2` title, description, arrow. Full content width | Vertical, full width |
 | Card grids | Intro (meta, `h2` title, body; no button), cards `spacing/responsive/xs` below. Without side navigation: three across. With side navigation: two across. `spacing/16` apart both ways. Under 900px of row width: two across. Under 600px: one. `layout/section-gap-heading` (96px) above | Stacked, 24px apart. 60px above |
 | Cards | One type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Sticker, Outlined; contained Rivet 3 sticker that fits each card; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; all details, expertise tags). Cards match the tallest in the row; bottom content (meta, tags) lines up across the row | Same |
-| Pagination | `rvt-pagination`, centered: First, Back, Ellipsis, pages, Ellipsis, Forward, Last. 32px items, `spacing/4` apart. Same theme as the card grid above it (Light). `layout/section-gap` (80px) above | 32px items, `spacing/4` apart, wraps. 48px above |
+| Pagination | `rvt-pagination`, centered: First, Back, Ellipsis, pages, Ellipsis, Forward, Last. The example shows page 1, so First and Back are left out (the same goes for Forward and Last on the last page). 32px items, `spacing/4` apart. Same theme as the card grid above it (Light). `layout/section-gap` (80px) above | 32px items, `spacing/4` apart, wraps. 48px above |
 | Related content | Title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; section eyebrow and title only), `spacing/16` apart. Always Light, so it follows the Light pagination with `layout/section-gap-heading` (96px) above | Stacked. 72px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. With side navigation: full content width. Without: up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
 | Quick links | `rvt-list-hub`, Image with links, "Quick links" eyebrow, titles with the arrow only. Full content width. Takes the footer block theme (Crimson here), so it starts with `layout/section-edge` (128px) inside the Crimson, after the Light contact card | Stacked. 48px above |
