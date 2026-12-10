@@ -48,24 +48,24 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `border/accent-strong` ring, 2px outside the item. The current page uses a `background/brand` fill, a 1px `border/accent` line drawn outside the item and `text/inverse` text. Arrows and the ellipsis use `icon/strong`. The ellipsis is not a link and always has a `background/tint` fill. On the first page, First and Back stay in place but do nothing (`aria-disabled="true"`, no hover fill); the same goes for Forward and Last on the last page.
+Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `border/accent-strong` ring, 2px outside the item. The current page has a 1px `border/accent` line drawn outside the item; on Light it uses a `background/brand` fill and `text/inverse` text, on Dark and Crimson a `background/tint` fill and `text/strong` text (tokens `component/pagination/background-selected`, `text-selected` and `icon-selected` switch per theme). Arrows and the ellipsis use `icon/strong`. The ellipsis is not a link and uses the disabled look: no fill, border at 40%, dots at 60% so they still meet 3:1. On the first page, First and Back stay in place but do nothing (`aria-disabled="true"`, no hover fill); the same goes for Forward and Last on the last page.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Item order | First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. Each Ellipsis shows only on a side where pages are skipped | Same |
-| Item size | 40 × 40px; First and Last are 40px tall and as wide as their content | 36 × 36px; First and Last are 36px tall and as wide as their content |
-| Gap between items | `spacing/8` (8px) | `spacing/4` (4px) |
+| Item size | 32 × 32px; First and Last are 32px tall and as wide as their content | Same |
+| Gap between items | `spacing/4` (4px) | Same |
 | First and Last padding | `spacing/16` (16px), left and right | `spacing/12` (12px), left and right |
 | Icons | 16px (`rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis` and right-facing pairs) | 12px (the `-12` versions) |
 | Gap, icon to text in First and Last | `spacing/8` (8px) | `spacing/4` (4px) |
 | First and Last text | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` |
 | Page number text | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
-| Current page | `background/brand` fill, 1px `border/accent` line outside the item (the item stays 40px), `text/inverse` text, `aria-current="page"` | Same (stays 36px) |
+| Current page | 1px `border/accent` line outside the item (the item stays 32px), `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
 | Focus | 2px `border/accent-strong` ring, 2px outside the item | Same |
-| Ellipsis | `background/tint` fill, 1px `border/default` border, not a link | Same |
+| Ellipsis | Disabled look: no fill, 1px `border/default` border at 40% opacity, dots (`icon/strong`) at 60% opacity (meets 3:1 on Light, Dark and Crimson). Not a link; screen readers hear "More pages" | Same |
 
 ### Desktop and mobile
 - **Desktop:** Use it on larger screens
-- **Mobile:** Use it on phones. The buttons are smaller so the row fits
+- **Mobile:** Use it on phones. Same 32px items, with smaller icons and First and Last text so the row fits
 
