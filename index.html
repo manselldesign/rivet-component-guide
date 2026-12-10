@@ -2052,7 +2052,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
-   Avatar: rvt-avatar (Image = photo, No Image = IU trident). 64px at every width, the same as the default card's sticker: spacing/16 below (Vertical) or beside the text (Horizontal).
+   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/16 below (Vertical) or beside the text (Horizontal), like the default card's sticker.
    Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
    (Horizontal: up to 800px wide) with the 16px arrow icon/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
    Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
@@ -2061,7 +2061,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding, 64px avatar spacing/16 below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
-.rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:64px;--cp-media-gap:var(--rvt-spacing-16);--cp-guard:12px;
+.rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-16);--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
 .rvt-card-profile--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
@@ -2101,15 +2101,15 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-profile__label{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-card-profile__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
-/* Horizontal (Desktop): 64px avatar spacing/16 beside the text (like the default card's sticker); the text column starts spacing/4 down and the name is up to 800px wide. */
+/* Horizontal (Desktop): 128px avatar spacing/16 beside the text (like the default card's sticker); the text column starts spacing/4 down and the name is up to 800px wide. */
 @media (min-width:768px){
-  .rvt-card-profile--horizontal{flex-direction:row;align-items:flex-start;gap:var(--cp-media-gap)}
+  .rvt-card-profile--horizontal{--cp-avatar:128px;flex-direction:row;align-items:flex-start;gap:var(--cp-media-gap)}
   .rvt-card-profile--horizontal .rvt-card-profile__media{margin:0}
   .rvt-card-profile--horizontal .rvt-card-profile__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
   .rvt-card-profile--horizontal .rvt-card-profile__link{display:block;max-width:800px}
 }
 @media (max-width:767px){
-  .rvt-card-profile{--cp-guard:8px}
+  .rvt-card-profile{--cp-avatar:64px;--cp-guard:8px}
 }
 /* ---------- rvt-card-feature (Card-feature page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 444px, Horizontal 1400px Desktop frames) x Layout (Image, Sticker, Plain). No Style axis.
@@ -2194,7 +2194,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
    Surface: background/raised, shadow/md, no border, no radius; spacing/responsive/xs padding (the token is 24px on phones).
-   Picture: 64px at every width, the same as the default card's sticker. Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
+   Picture: 80px (64px under 768px), spacing/16 to the text at every width. Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
    in every theme. Avatar = rvt-avatar Image. Vertical: picture spacing/16 above the text. Horizontal: picture spacing/16 beside the text.
    Text: tag tag/sm/regular text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
    Details: spacing/24 above (Vertical); Horizontal puts them in a right column with a 1px border/default divider and spacing/24 padding either side.
@@ -2210,7 +2210,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
      Hover border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus 2px border/accent-strong, no offset.
    Under 768px Horizontal stacks exactly like Vertical. */
 .rvt-card-contact{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:var(--rvt-spacing-24);
-  --cc-media:64px;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-md);border-radius:0;color:var(--rvt-text-default)}
+  --cc-media:80px;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-md);border-radius:0;color:var(--rvt-text-default)}
 .rvt-card-contact__media{flex:none;display:flex;padding-bottom:var(--rvt-spacing-16)}
 .rvt-card-contact .rvt-avatar{--avatar-size:var(--cc-media)}
 .rvt-card-contact__sticker{display:block;width:var(--cc-media);height:var(--cc-media);border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
@@ -2288,6 +2288,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
   .rvt-card-contact--horizontal .rvt-card-contact__body{flex:1 1 0;flex-direction:row}
   .rvt-card-contact--horizontal .rvt-card-contact__main{flex:1 1 0;padding-right:var(--rvt-spacing-24)}
   .rvt-card-contact--horizontal .rvt-card-contact__details{flex:1 1 0;padding:0 0 0 var(--rvt-spacing-24);border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+}
+@media (max-width:767px){
+  .rvt-card-contact{--cc-media:64px}
 }
 @media (prefers-reduced-motion:reduce){.rvt-card-contact__hours-panel,.rvt-card-contact__link,.rvt-card-contact__social-link,.rvt-card-contact__social-link svg,.rvt-card-contact__button,.rvt-card-contact__button svg{transition:none}}
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------

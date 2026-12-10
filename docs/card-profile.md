@@ -78,8 +78,8 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
-| Avatar (Vertical) | `rvt-avatar` 64px, `spacing/16` below (16px), the same as the default card's sticker | Same |
-| Avatar (Horizontal) | `rvt-avatar` 64px, `spacing/16` gap to the text | Stacks like Vertical |
+| Avatar (Vertical) | `rvt-avatar` 96px, `spacing/16` below (16px) | 64px, `spacing/16` below |
+| Avatar (Horizontal) | `rvt-avatar` 128px, `spacing/16` gap to the text | Stacks like Vertical |
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
 | Name | `action/xl/strong` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Name (Horizontal) | Up to 800px wide | Stacks like Vertical |

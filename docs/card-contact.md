@@ -85,8 +85,8 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- | --- |
 | Surface | `background/raised`, `shadow/md`, no border, no corner radius | Same |
 | Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
-| Sticker (Default) | 64×64 sticker, Crimson, contained, `spacing/16` to the text (below on Vertical, beside on Horizontal), the same as the default card's sticker | Same |
-| Photo (Avatar) | `rvt-avatar` Image, 64px, Crimson, same spacing as the sticker | Same |
+| Sticker (Default) | 80×80 sticker, Crimson, contained, `spacing/16` to the text (below on Vertical, beside on Horizontal) | 64×64 |
+| Photo (Avatar) | `rvt-avatar` Image, 80px, Crimson, same spacing as the sticker | 64px |
 | Sticker or photo, vertical | `spacing/24` below (24px) | `spacing/16` below (16px) |
 | Sticker or photo, horizontal | `spacing/24` gap to content | Stacks above content |
 | Horizontal columns | Left: name, address and hours, `spacing/24` right padding. Right: contact info, 1px `border/default` left divider, `spacing/24` left padding | Single column |
