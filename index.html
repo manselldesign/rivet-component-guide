@@ -837,6 +837,9 @@ body.is-frame .site-header__badge{display:none}
 .rvt-accordion__heading{margin:0}
 .rvt-accordion__trigger{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16);width:100%;padding:var(--rvt-spacing-24);margin:0;border:0;border-radius:0;background:transparent;
   color:var(--rvt-text-strong);font:var(--rvt-font-action-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+/* Open: 16px from title to body (spacing/16 under the trigger, eases with the panel). */
+.rvt-accordion__trigger{transition:padding-bottom var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-accordion__trigger[aria-expanded="true"]{padding-bottom:var(--rvt-spacing-16)}
 .rvt-accordion__trigger:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset);position:relative;z-index:1}
 .rvt-accordion__title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .rvt-accordion__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-strong)}
@@ -1837,7 +1840,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 @media (prefers-reduced-motion:reduce){.rvt-callout__button,.rvt-callout__button svg{transition:none}}
 
 @media (prefers-reduced-motion:reduce){
-  .rvt-alert__btn,.rvt-accordion__panel,.rvt-accordion__panel.is-open,.rvt-accordion__item,.rvt-accordion__icon svg path,.rvt-tabs__tab,.rvt-tabs--segmented.is-animated :is(.rvt-tabs__indicator,.rvt-tabs__indicator-edge,.rvt-tabs__indicator-fill){transition:none}
+  .rvt-alert__btn,.rvt-accordion__panel,.rvt-accordion__panel.is-open,.rvt-accordion__item,.rvt-accordion__trigger,.rvt-accordion__icon svg path,.rvt-tabs__tab,.rvt-tabs--segmented.is-animated :is(.rvt-tabs__indicator,.rvt-tabs__indicator-edge,.rvt-tabs__indicator-fill){transition:none}
 }
 
 /* ---------- rvt-card (Card page example, Developer spec checklist) ----------
