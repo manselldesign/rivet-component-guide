@@ -106,5 +106,6 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 | Bottom group | Label and tags show and hide together. `spacing/24` above, `spacing/16` gap | Same |
 | Bottom label | "Tags:" `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags row | Subtle badges, `spacing/8` gap, wraps | Same |
+| In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Instant, no transition. The border or shadow stays | Same |
 | Focus | 2px `border/accent-strong` ring right outside the card, no gap | Same |

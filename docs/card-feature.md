@@ -27,7 +27,7 @@ A feature card is a large doorway to a topic, like "Types of financial aid" or "
 
 ### Orientation
 - **Vertical:** Use it in grids of two to three cards across
-- **Horizontal:** Use it for one or two big topics in the main column. It stacks to vertical on phones
+- **Horizontal:** Use it for one or two big topics in the main column. It stacks to vertical on phones and whenever the card is narrower than 832px
 
 ### Theme
 The card always uses the opposite color of the section it sits on, so it stands out. It changes by itself when the section's theme changes:
@@ -89,7 +89,7 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `border/ring` outside, `spacing/16` below | Same |
 | Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `--rvt-font-tracking-xl`), `component/card-feature/title`, `spacing/4` below | Same |
 | Title | `display/2xs/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/title` | `display/2xs/strong` (20 / 24px) |
-| Title (Horizontal, tablet) | Fluid, following the card's own width: 23 / 28px when the card is 832px or wider, shrinking in a straight line to 20 / 24px at 640px. Size is always a whole pixel; line height moves in 4px steps (24, 28px) | Stacks like Vertical |
+| Horizontal when narrow | Side by side only while the card is 832px or wider (the text column keeps the Vertical card's 444px width). Narrower, such as on a tablet or beside a side menu, it stacks like Mobile: picture on top at 3:2, title 20 / 24px, 118px sticker. Uses a container query on the card's own width | Stacks like Vertical |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `component/card-feature/text`, `spacing/12` (12px) above | Same as Desktop |
 | Description (Horizontal) | Up to 750px wide | Stacks like Vertical |
 | Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/arrow-border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |

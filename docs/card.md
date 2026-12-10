@@ -121,6 +121,7 @@ Check these before the page goes live. Each one names who owns it.
 | Footer block | `spacing/24` above, `spacing/16` between metadata and tags | `spacing/16` above, `spacing/16` between |
 | Metadata | `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags | `rvt-badge` Default, Subtle, `spacing/8` gap, wraps | Same |
+| In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Optional parts | Featured badge, eyebrow, description, list, metadata, tags | Same |
 
 ### Style and state
