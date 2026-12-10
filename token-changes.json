@@ -5194,7 +5194,7 @@
       ]
     },
     "spacing": {
-      "note": "Two sets. Fixed spacing (spacing/0–192): the number is the size on every screen. Responsive spacing (spacing/responsive/2xs–7xl): tightens on Mobile; use it for space between big blocks. Page-level space between sections uses the layout/* tokens.",
+      "note": "Two sets. Fixed spacing (spacing/0–192): the number is the size on every screen. Responsive spacing (spacing/responsive/3xs–7xl): tightens on Mobile; use it for space between big blocks. Page-level space between sections uses the layout/* tokens.",
       "tokens": [
         {
           "name": "spacing/0",
@@ -5367,6 +5367,14 @@
           "mobile": 192,
           "codeToday": null,
           "action": "add"
+        },
+        {
+          "name": "spacing/responsive/3xs",
+          "css": "--rvt-spacing-responsive-3xs",
+          "desktop": 16,
+          "mobile": 12,
+          "codeToday": null,
+          "action": "add (with mobile value); new 2026-12-10. Space between a large headline and its description: section intro and List hub (Text with links). Replaces spacing/16 there."
         },
         {
           "name": "spacing/responsive/2xs",

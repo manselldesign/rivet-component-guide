@@ -66,6 +66,7 @@
 	--rvt-spacing-160: 160px;
 	--rvt-spacing-192: 192px;
 	/* Responsive spacing: tightens on Mobile (see the mobile block). Use for space between big blocks. */
+	--rvt-spacing-responsive-3xs: 16px; /* 16 Desktop, 12 Mobile: space between a large headline and its description (section intro, Text with links) */
 	--rvt-spacing-responsive-2xs: 28px;
 	--rvt-spacing-responsive-xs: 32px;
 	--rvt-spacing-responsive-sm: 36px;
@@ -203,6 +204,7 @@
 /* Mobile values (Figma "Mobile" mode): below --rvt-breakpoint-md. */
 @media (max-width: 767px) {
 	:root {
+		--rvt-spacing-responsive-3xs: 12px;
 		--rvt-spacing-responsive-2xs: 24px;
 		--rvt-spacing-responsive-xs: 24px;
 		--rvt-spacing-responsive-sm: 28px;

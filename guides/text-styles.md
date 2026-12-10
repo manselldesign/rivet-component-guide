@@ -97,6 +97,7 @@ There are two sets. **Fixed** tokens are the same size on every screen, and the 
 
 | Responsive | Desktop | Mobile |
 | --- | --- | --- |
+| `spacing/responsive/3xs` | 16 | 12 |
 | `spacing/responsive/2xs` | 28 | 24 |
 | `spacing/responsive/xs` | 32 | 24 |
 | `spacing/responsive/sm` | 36 | 28 |
@@ -113,6 +114,7 @@ There are two sets. **Fixed** tokens are the same size on every screen, and the 
 - **Component use only:** `spacing/2` and `spacing/6` are for fine-tuning inside components. Don't use them for layouts or new designs. They're hidden from the Figma library.
 - **Use fixed** for small, tight space that should look the same everywhere: inside buttons, cards, tags and inputs, gaps between cards (`spacing/16`), and page gutters.
 - **Use responsive** for big padding that would waste room on a phone, like the inside of heroes and billboards.
+- **Headline to description:** the space under a headline follows the headline's size. Large headlines (about 29px and up) get 16px, small ones (about 26px and under) get 12px. The section intro headline is 36px on Desktop but 23px on Mobile, so it uses `spacing/responsive/3xs` (16 Desktop, 12 Mobile). Cards always have small headlines, so they keep `spacing/12`.
 - In code: `--rvt-spacing-32`, `--rvt-spacing-responsive-xs`.
 
 ### Page spacing (between sections)

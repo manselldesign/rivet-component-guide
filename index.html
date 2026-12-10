@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-09-token-cleanup">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-10-responsive-3xs">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -3026,7 +3026,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-list-hub--split .rvt-list-hub__list{padding-top:var(--rvt-spacing-4)}
 .rvt-list-hub__media{margin:0;min-width:0}
 .rvt-list-hub__media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
-/* Text with links introduction: same text styles and spacing as rvt-section-intro (meta spacing/8 below, title display/md/strong, body body/base/regular spacing/16 above, spacing/responsive/xs to the button). */
+/* Text with links introduction: same text styles and spacing as rvt-section-intro (meta spacing/8 below, title display/md/strong, body body/base/regular spacing/responsive/3xs above (16/12), spacing/responsive/xs to the button). */
 .rvt-list-hub__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs);min-width:0;overflow-wrap:break-word}
 .rvt-list-hub__intro-text{align-self:stretch}
 /* .rvt-list-hub__kicker / __headline / __lede share the rvt-section-intro rules (shared intro block: meta, title, body). */
@@ -3289,8 +3289,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-section-intro__title,.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-/* Body: body/base (18px Desktop, 16px Mobile) (2026-12-03). Title to body: spacing/16. */
-.rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
+/* Body: body/base (18px Desktop, 16px Mobile) (2026-12-03). Title to body: spacing/responsive/3xs (16px Desktop, 12px Mobile) (2026-12-10). */
+.rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-responsive-3xs);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-section-intro__head>.rvt-link{flex:none}
 .rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-responsive-xs);text-align:center}
