@@ -63,7 +63,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Icon | `rvt-plus` (closed) / `rvt-minus` (open), 16px, `--rvt-icon-strong`, `spacing/4` above (4px) to align with first line of title | Same |
 | Whole header is the click target | Yes, rendered as a `button` | Same |
 | Body padding (open only) | `spacing/24` left, right and bottom (24px); none on top | Same |
-| Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-default` (`#343c42`), text max width `layout/reading-width` (800px) | `body/base/regular` (16 / 24px) |
+| Body text | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-default` (`#343c42`), text max width `layout/reading-width` (800px) | Same (16 / 24px) |
 | Background, hover | `--rvt-background-tint` (`#fdfaf7`), applies to whole item, open or closed | Same |
 | Focus | 2px `--rvt-border-accent-strong` outline, 2px offset, around the header button (global `:focus-visible`) | Same |
 
@@ -77,12 +77,11 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Item border, Dark** | `#efdfc8`, same as Light | `#000000` (`--rvt-border`, Dark theme) | Apply the theme class so `--rvt-border` follows the theme |
 | **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`--rvt-color-brand-extra-dark`) | Rivet core's Crimson border is black; use `--rvt-color-brand-extra-dark` in Crimson |
 | **Title width** | 125% (`--rvt-font-width-expanded`, built into `--rvt-font-18-fluid-bold`) | 110% (`--rvt-font-width-semi-expanded`) | Keep `--rvt-font-18-fluid-bold`, set the width to `--rvt-font-width-semi-expanded`. A semi-expanded bold fluid token is not in Rivet core yet |
-| **Body text size** | 16 / 24px at every screen size | 16 / 24px mobile, 18 / 28px desktop (`--rvt-font-16-fluid`) | Swap to `--rvt-font-16-fluid` |
 | **Semi-expanded width value** | 112.5% (`--rvt-font-width-semi-expanded` is the CSS keyword `semi-expanded`) | 110% | Update the `--rvt-font-width-semi-expanded` value in Rivet tokens to `110%` |
 | **Body max width** | None, so lines run the full width | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
 | **Focus ring, Dark and Crimson** | `#efdfc8` (`--rvt-color-theme-accent-strong`) | To confirm: the design shows focus in Light only | Leave as is for now |
 
-Already matching: padding (`--rvt-spacing-md`, `--rvt-spacing-sm`), the gap from title to icon (`--rvt-spacing-xxs`), the plus and minus icons, title size, text colors (`--rvt-color-theme-text-strong`, `--rvt-color-theme-text`), the hover tint in all three themes (`--rvt-color-theme-background-light`), and the Light focus ring. The sandbox already uses Rivet core token names.
+Already matching: padding (`--rvt-spacing-md`, `--rvt-spacing-sm`), the gap from title to icon (`--rvt-spacing-xxs`), the plus and minus icons, title size, body text size (16 / 24px at every screen size), text colors (`--rvt-color-theme-text-strong`, `--rvt-color-theme-text`), the hover tint in all three themes (`--rvt-color-theme-background-light`), and the Light focus ring. The sandbox already uses Rivet core token names.
 
 ## CMS suggestions
 
