@@ -3506,7 +3506,9 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
   .rvt-pagination__item{min-width:32px;height:32px;gap:var(--rvt-spacing-4)}
-  .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
+  /* Mobile: First and Last are icon-only 32 x 32 squares so the row fits on one line (2026-12-10). The links keep aria-label "First page" / "Last page, page N". */
+  .rvt-pagination__item--text{width:32px;padding-inline:0}
+  .rvt-pagination__item--text > span[aria-hidden="true"]{display:none}
   .rvt-pagination__icon{display:none}
   .rvt-pagination__icon--sm{display:block}
 }
@@ -6933,7 +6935,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${cgPhotos[i % cgPhotos.length]}" alt=""`)
     .replace(/ce-tags/g, `ce-tags-${e.id}`);
   const cgNews = (n, i) => noBadge(lpNews(n, cgPhotos[i % cgPhotos.length], ''), 'rvt-card-news__featured');
-  const cgProfile = p => lpWith(PROFILES, 'image', p, () => cardProfileEl('vertical', 'image', 'outlined')).replace(/cp-tags-image/g, `cp-tags-${p.id}`);
+  const cgProfile = p => lpWith(PROFILES, 'image', p, () => cardProfileEl('vertical', 'image', 'outlined')).replace(/cp-tags-image/g, `cp-tags-${p.id}`)
+    .replace('src="img/avatar-example.jpg" width="600" height="600"', `src="img/layout-card-grid-profile-${p.id.padStart(2, '0')}.webp" width="448" height="448"`);
   /* Related content: Plain, Raised, with the section eyebrow and the title only (no badge, description, list, meta or tags), like the Details Page. */
   const cgRelated = c => lpCard({eyebrow: c.eyebrow, title: c.title, desc: '', list: [], meta: '', tags: []});
   const CG_HOURS = [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
@@ -7062,7 +7065,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         body: 'Your counselor knows your school and region. Ask them about applying, visiting and paying for IU.',
         actions: ['Find your counselor', 'Plan a visit'],
         card: {eyebrow: 'Transferring?', title: 'Meet the transfer team', desc: 'Get help moving your credits to IU Bloomington.'}},
-      featured: {eyebrow: 'Start here', title: 'Find your counselor by state', img: 'img/index-card-feature-02.webp',
+      featured: {eyebrow: 'Start here', title: 'Find your counselor by state', img: 'img/layout-card-grid-profile-featured.webp',
         desc: 'Pick your state, or your country if you live outside the U.S., to see who works with students from your area.'},
       grid1: {meta: 'Indiana', title: 'Counselors for Indiana students', body: 'Each counselor works with high schools in one part of the state.', cards: [
         cgPerson('1', 'Northern Indiana', 'Maya Torres', 'Admissions Counselor', 'mtorres', '(812) 555-0101', 'She/her', ['South Bend', 'Fort Wayne', 'Campus visits']),

@@ -53,12 +53,12 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Item order | First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. At most 3 page numbers: the current page and one on each side. Each Ellipsis shows only on a side where pages are skipped. On the first page, leave out First and Back; on the last page, leave out Forward and Last | Same |
-| Item size | 32 × 32px; First and Last are 32px tall and as wide as their content | Same |
+| Item size | 32 × 32px; First and Last are 32px tall and as wide as their content | 32 × 32px for every item; First and Last are icon-only |
 | Gap between items | `spacing/4` (4px) | Same |
-| First and Last padding | `spacing/16` (16px), left and right | `spacing/12` (12px), left and right |
+| First and Last padding | `spacing/16` (16px), left and right | None (icon centered in the 32px square) |
 | Icons | 16px (`rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis` and right-facing pairs) | 12px (the `-12` versions) |
-| Gap, icon to text in First and Last | `spacing/4` (4px) | Same |
-| First and Last text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | Same |
+| Gap, icon to text in First and Last | `spacing/4` (4px) | No text |
+| First and Last text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | Hidden; the links keep their names "First page" and "Last page, page N" for screen readers |
 | Page number text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` | Same |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Current page | 1px border inside the item (`component/pagination/border-selected` = `border/brand-contrast`: crimson on Light, white on Dark and Crimson), so it is 32 x 32 like every other item, `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
@@ -67,5 +67,5 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 
 ### Desktop and mobile
 - **Desktop:** Use it on larger screens
-- **Mobile:** Use it on phones. Same 32px items and 14px text, with smaller icons and less space inside First and Last so the row fits
+- **Mobile:** Use it on phones. Same 32px items and 14px text, with smaller icons; First and Last show only their icons so the row fits on one line
 
