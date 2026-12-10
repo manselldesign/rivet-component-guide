@@ -853,11 +853,19 @@ body.is-frame .site-header__badge{display:none}
 .rvt-accordion__body{padding:0 var(--rvt-spacing-24) var(--rvt-spacing-24);max-width:calc(var(--rvt-layout-reading-width) + var(--rvt-spacing-24) * 2);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-default)}
 .rvt-accordion__body>*{margin:0}
 .rvt-accordion__body>*+*{margin-top:var(--rvt-spacing-16)}
-.rvt-accordion__body a{color:var(--rvt-text-link);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-accordion__body a{color:var(--rvt-text-link);text-underline-offset:3px;text-decoration-thickness:1px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-accordion__body a:hover{text-decoration-thickness:2px}
 /* Underlines, everywhere (site chrome and every example), decided 2026-12-02: every text underline is 2px, at the font's own
    underline position, with no offset, at rest, on hover and on focus. Exception: image hub intro links (1px at rest, 3px on hover). */
 html body *{text-decoration-thickness:2px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
+/* Inline links (2026-12-10): links that sit in text and are underlined at rest (profile and contact card details, accordion text, hero profile details).
+   At rest: their link color with a 1px underline. On hover and keyboard focus they move to the Link (Normal) hover: text/brand-strong and a 2px underline,
+   color fading over motion/duration/fast (150ms; instant with reduced motion). Underline stays at the font's own position, no offset.
+   Image hub intro links keep their own larger underlines. */
+html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){text-decoration-thickness:1px!important;
+  transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
+@media (prefers-reduced-motion:reduce){html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){transition:none}}
 
 /* ---------- rvt-disclosure (Disclosure page, Developer spec checklist) ----------
    Box: 1px border/default drawn inside (box-shadow inset, so closed = 56px and open = 112px, like the Figma symbols), no fill, no radius, spacing/16 all sides.
@@ -3468,11 +3476,11 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
 /* ---------- Card Grid Page layout (2026-12-05) ---------- */
 /* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
-   Desktop: 32px items, spacing/4 apart, 16px icons. Mobile: 32px items, spacing/4 apart, 12px icons (32 x 32 and spacing/4 on both since 2026-12-10). First and Last carry a label next to their icon. */
+   Desktop: 32px items, spacing/4 apart, 16px icons. All text is action/sm/strong (14/20) and the icon-to-text gap is spacing/4 on both breakpoints (2026-12-10). Mobile: 32px items, spacing/4 apart, 12px icons (32 x 32 and spacing/4 on both since 2026-12-10). First and Last carry a label next to their icon. */
 .rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
-.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);min-width:32px;height:32px;padding:0;
+.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:32px;height:32px;padding:0;
   border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
-  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
 .rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-strong)}
 .rvt-pagination__icon--sm{display:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
@@ -6449,7 +6457,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
        (page number, First and Last, Back and Forward, Ellipsis) are the parts of one row. Page 1 is current on every visit.
        Shows at most three page numbers around the current page; an Ellipsis appears only on a side where pages are skipped. */
     pagination: {
-      maxWidth: 448, // Figma Desktop row is 417 (32px items, spacing/4 apart, 3 numbers max, no gap beside the Ellipsis); browsers set First/Last a few px wider than Figma, so a little room keeps the row on one line (2026-12-10)
+      maxWidth: 432, // Figma Desktop row is 401 (14px text, spacing/4 icon gap since 2026-12-10; was 417) (32px items, spacing/4 apart, 3 numbers max, no gap beside the Ellipsis); browsers set First/Last a few px wider than Figma, so a little room keeps the row on one line (2026-12-10)
       html: () => pgDemoEl(1),
       wire: wirePgDemo
     }

@@ -57,9 +57,9 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | Gap between items | `spacing/4` (4px) | Same |
 | First and Last padding | `spacing/16` (16px), left and right | `spacing/12` (12px), left and right |
 | Icons | 16px (`rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis` and right-facing pairs) | 12px (the `-12` versions) |
-| Gap, icon to text in First and Last | `spacing/8` (8px) | `spacing/4` (4px) |
-| First and Last text | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` |
-| Page number text | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` |
+| Gap, icon to text in First and Last | `spacing/4` (4px) | Same |
+| First and Last text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | Same |
+| Page number text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default` | Same |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Current page | 1px border inside the item (`component/pagination/border-selected` = `border/brand-contrast`: crimson on Light, white on Dark and Crimson), so it is 32 x 32 like every other item, `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
 | Focus | 2px `border/accent-strong` ring, 2px outside the item | Same |
@@ -67,5 +67,5 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 
 ### Desktop and mobile
 - **Desktop:** Use it on larger screens
-- **Mobile:** Use it on phones. Same 32px items, with smaller icons and First and Last text so the row fits
+- **Mobile:** Use it on phones. Same 32px items and 14px text, with smaller icons and less space inside First and Last so the row fits
 
