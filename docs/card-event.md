@@ -98,7 +98,7 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 | Text column (Horizontal) | `spacing/4` top | — |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
-| Title | `action/xl/strong` (20 / 28px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
+| Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Title (Horizontal) | Up to 800px wide | Stacks like Vertical |
 | Arrow icon | 16px `rvt-arrow-right`, `icon/strong`, `spacing/16` gap from title | Same |
 | Details group | 24px above (`spacing/12` + `spacing/12`), `spacing/12` between rows | Same |

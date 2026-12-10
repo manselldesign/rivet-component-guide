@@ -796,7 +796,7 @@
 	--rvt-font-body-2xs-regular: var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
 	--rvt-font-body-2xs-italic: italic var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
 	--rvt-font-action-xl-strong-fixed: var(--rvt-font-weight-600) var(--rvt-type-size-20)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
-	--rvt-font-action-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans);
+	--rvt-font-action-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
 	--rvt-font-action-lg-strong: var(--rvt-font-weight-600) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
 	--rvt-font-action-lg-regular: var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
 	--rvt-font-action-sm-strong: var(--rvt-font-weight-600) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-sans);

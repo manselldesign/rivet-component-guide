@@ -58,7 +58,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Item border | 1px `--rvt-border-default` (`#edddc4`), all sides; items share one 1px rule where they meet (no doubled line) | Same |
 | Background, default | None | None |
 | Header padding | `spacing/24` all sides (24px); when open, `spacing/16` below (16px from title to body) | Same |
-| Title | `action/xl/strong` (20 / 28px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-strong` (`#1f2528`) | `action/xl/strong` (18 / 24px) |
+| Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `--rvt-text-strong` (`#1f2528`) | `action/xl/strong` (18 / 24px) |
 | Gap, title to icon | `spacing/16` (16px) | `spacing/16` (16px) |
 | Icon | `rvt-plus` (closed) / `rvt-minus` (open), 16px, `--rvt-icon-strong`, `spacing/4` above (4px) to align with first line of title | Same |
 | Whole header is the click target | Yes, rendered as a `button` | Same |

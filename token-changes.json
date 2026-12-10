@@ -3900,7 +3900,7 @@
                 "mobile": 18
               },
               "lineHeight": {
-                "desktop": 28,
+                "desktop": 24,
                 "mobile": 24
               }
             },
@@ -3909,7 +3909,7 @@
             "valueChanges": [
               "width 'expanded' vs Figma 110"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-18-20)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
