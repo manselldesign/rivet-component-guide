@@ -69,21 +69,20 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/accordion) differs from this spec, in the order of the component. Checked December 10, 2026, in Light, Dark and Crimson.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/accordion) differs from this spec, in the order of the component. Checked December 10, 2026, in Light, Dark and Crimson. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Item border, Light** | `#efdfc8` (`--rvt-border`) | `#edddc4` (`--rvt-border-default`) | Swap the token |
-| **Item border, Dark** | `#efdfc8`, same as Light | `#000000` (`--rvt-border-default`) | Make the border follow the theme |
-| **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`--rvt-border-default`) | Make the border follow the theme |
-| **Title width** | 125% (`expanded`, built into `--rvt-font-18-fluid-bold`) | 110% (`--rvt-font-width-semi-expanded`) | Swap the font width |
-| **Body text size** | 16 / 24px at every screen size | 18 / 28px desktop, 16 / 24px mobile (`body/base/regular`) | Scale the text with the screen |
-| **Body text width** | 112.5% | 110% (`--rvt-font-width-semi-expanded`) | Swap the font width |
-| **Body max width** | None, so lines run the full width | 800px (`layout/reading-width`) | Add the max width |
+| **Item border, Light** | `#efdfc8` (`--rvt-border`, uses `--rvt-color-brand-light`) | `#edddc4` (`--rvt-border`) | Update the `--rvt-color-brand-light` value in Rivet tokens to `#edddc4` |
+| **Item border, Dark** | `#efdfc8`, same as Light | `#000000` (`--rvt-border`, Dark theme) | Apply the theme class so `--rvt-border` follows the theme |
+| **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`--rvt-color-brand-extra-dark`) | Rivet core's Crimson border is black; use `--rvt-color-brand-extra-dark` in Crimson |
+| **Title width** | 125% (`--rvt-font-width-expanded`, built into `--rvt-font-18-fluid-bold`) | 110% (`--rvt-font-width-semi-expanded`) | Keep `--rvt-font-18-fluid-bold`, set the width to `--rvt-font-width-semi-expanded`. A semi-expanded bold fluid token is not in Rivet core yet |
+| **Body text size** | 16 / 24px at every screen size | 16 / 24px mobile, 18 / 28px desktop (`--rvt-font-16-fluid`) | Swap to `--rvt-font-16-fluid` |
+| **Semi-expanded width value** | 112.5% (`--rvt-font-width-semi-expanded` is the CSS keyword `semi-expanded`) | 110% | Update the `--rvt-font-width-semi-expanded` value in Rivet tokens to `110%` |
+| **Body max width** | None, so lines run the full width | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
 | **Focus ring, Dark and Crimson** | `#efdfc8` (`--rvt-color-theme-accent-strong`) | To confirm: the design shows focus in Light only | Leave as is for now |
-| **Token names** | `--rvt-color-theme-text-strong`, `--rvt-color-theme-text`, `--rvt-color-theme-background-light`, `--rvt-color-theme-accent-strong`, `--rvt-spacing-md`, `--rvt-spacing-sm`, `--rvt-spacing-xxs` | `--rvt-text-strong`, `--rvt-text-default`, `--rvt-background-tint`, `--rvt-border-accent-strong`, `--rvt-spacing-24`, `--rvt-spacing-16`, `--rvt-spacing-4` | Rename the tokens; the values already match |
 
-Already matching: padding, the gap from title to icon, the plus and minus icons, title size, text colors, the hover tint in all three themes, and the Light focus ring.
+Already matching: padding (`--rvt-spacing-md`, `--rvt-spacing-sm`), the gap from title to icon (`--rvt-spacing-xxs`), the plus and minus icons, title size, text colors (`--rvt-color-theme-text-strong`, `--rvt-color-theme-text`), the hover tint in all three themes (`--rvt-color-theme-background-light`), and the Light focus ring. The sandbox already uses Rivet core token names.
 
 ## CMS suggestions
 
