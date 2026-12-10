@@ -390,7 +390,7 @@
 	--rvt-component-pagination-background-selected: var(--rvt-background-brand);
 	--rvt-component-pagination-text-selected: var(--rvt-text-inverse);
 	--rvt-component-pagination-icon-selected: var(--rvt-icon-inverse);
-	--rvt-component-pagination-border-selected: var(--rvt-component-pagination-background-selected);
+	--rvt-component-pagination-border-selected: var(--rvt-border-brand-contrast);
 	--rvt-component-steps-indicator-text-fixed: var(--rvt-color-base-ultra-light);
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-label-text-on: var(--rvt-color-status-success-background);
@@ -559,7 +559,7 @@
 	--rvt-component-pagination-background-selected: var(--rvt-background-tint);
 	--rvt-component-pagination-text-selected: var(--rvt-text-strong);
 	--rvt-component-pagination-icon-selected: var(--rvt-icon-strong);
-	--rvt-component-pagination-border-selected: var(--rvt-component-pagination-background-selected);
+	--rvt-component-pagination-border-selected: var(--rvt-border-brand-contrast);
 	--rvt-component-steps-indicator-text-fixed: var(--rvt-color-base-ultra-light);
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-label-text-on: var(--rvt-color-status-success-background);
@@ -728,7 +728,7 @@
 	--rvt-component-pagination-background-selected: var(--rvt-background-tint);
 	--rvt-component-pagination-text-selected: var(--rvt-text-strong);
 	--rvt-component-pagination-icon-selected: var(--rvt-icon-strong);
-	--rvt-component-pagination-border-selected: var(--rvt-component-pagination-background-selected);
+	--rvt-component-pagination-border-selected: var(--rvt-border-brand-contrast);
 	--rvt-component-steps-indicator-text-fixed: var(--rvt-color-base-ultra-light);
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-label-text-on: var(--rvt-color-status-success-background);

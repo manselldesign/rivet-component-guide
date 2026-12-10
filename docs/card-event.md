@@ -100,7 +100,7 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
 | Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Title (Horizontal) | Up to 800px wide | Stacks like Vertical |
-| Arrow icon | 16px `rvt-arrow-right`, `icon/strong`, `spacing/16` gap from title | Same |
+| Arrow icon | 16px `rvt-arrow-right`, `icon/strong`, `spacing/16` gap from title, centered on the first title line (24px box, 4px from top) | Same |
 | Details group | 24px above (`spacing/12` + `spacing/12`), `spacing/12` between rows | Same |
 | Detail row | 16px icon (calendar, clock, map pin) centered in a box as tall as one text line (`type/line-height/24`, 24px), `spacing/8` gap; icons `icon/default`; text `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default` | Same |
 | Bottom group | Label and tags show and hide together. `spacing/24` above, `spacing/16` gap | Same |

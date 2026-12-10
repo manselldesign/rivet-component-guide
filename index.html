@@ -1890,8 +1890,8 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card__link-text{position:relative;z-index:2}
 .rvt-card__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card__link:focus-visible{outline:none}
-/* Arrow box is one title line tall with the arrow centered in it, so the arrow always sits on the middle of the first title line. */
-.rvt-card__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-responsive-24-28);color:var(--rvt-icon-strong)}
+/* Arrow box is one title line tall (24px, the title's line height at every width; was 24-28, which pushed the arrow 2px low and the description 4px down) with the arrow centered in it, so the arrow always sits on the middle of the first title line. */
+.rvt-card__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-strong)}
 .rvt-card__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card:hover .rvt-card__link-text{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card:hover .rvt-card__arrow{color:var(--rvt-icon-accent)}
@@ -1962,7 +1962,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-event__link-text{position:relative;z-index:2}
 .rvt-card-event__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-event__link:focus-visible{outline:none}
-.rvt-card-event__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-responsive-24-28);color:var(--rvt-icon-strong)} /* one title line tall, arrow centered */
+.rvt-card-event__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-strong)} /* one title line tall, arrow centered */
 .rvt-card-event__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card-event:hover .rvt-card-event__link-text{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card-event:hover .rvt-card-event__arrow{color:var(--rvt-icon-accent)}
@@ -2081,7 +2081,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-profile__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-profile__link:focus-visible{outline:none}
 /* Arrow centered on the first name line: 6px down on Desktop (28px line), 4px on Mobile (24px line). */
-.rvt-card-profile__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-responsive-24-28) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-strong)}
+.rvt-card-profile__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-24) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-strong)}
 .rvt-card-profile__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card-profile__link-text:hover{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card-profile__head:has(.rvt-card-profile__link-text:hover) .rvt-card-profile__arrow{color:var(--rvt-icon-accent)}
@@ -3490,10 +3490,10 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 /* Current page: its 1px border/accent line drawn outside the item (it stays 32px; the line sits in the gap).
    Light: background/brand fill, text/inverse. Dark and Crimson (2026-12-10): background/tint fill (the darker fill), text/strong; the border/accent line
    is what sets it apart from a hovered page (white on tint 12:1+; line 8:1+ against the section). The nearest theme wins, so a Crimson band on a Light page gets the Crimson look. */
-.rvt-theme-light{--rvt-component-pagination-background-selected:var(--rvt-background-brand);--rvt-component-pagination-border-selected:var(--rvt-component-pagination-background-selected);--rvt-component-pagination-text-selected:var(--rvt-text-inverse)}
-.rvt-theme-dark,.rvt-theme-crimson{--rvt-component-pagination-background-selected:var(--rvt-background-tint);--rvt-component-pagination-border-selected:var(--rvt-component-pagination-background-selected);--rvt-component-pagination-text-selected:var(--rvt-text-strong)}
-/* The current page's 1px border/accent line sits inside the 32px box (not outside), so it is the same height as every other item (2026-12-10). The line is always the same color as the fill (component/pagination/border-selected = background-selected) on every theme. The page number is underlined (same underline as links) so the current page doesn't rely on color alone. */
-.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{text-decoration:underline;border-color:var(--rvt-component-pagination-border-selected,var(--rvt-component-pagination-background-selected,var(--rvt-background-brand)));background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
+.rvt-theme-light{--rvt-component-pagination-background-selected:var(--rvt-background-brand);--rvt-component-pagination-border-selected:var(--rvt-border-brand-contrast);--rvt-component-pagination-text-selected:var(--rvt-text-inverse)}
+.rvt-theme-dark,.rvt-theme-crimson{--rvt-component-pagination-background-selected:var(--rvt-background-tint);--rvt-component-pagination-border-selected:var(--rvt-border-brand-contrast);--rvt-component-pagination-text-selected:var(--rvt-text-strong)}
+/* The current page's 1px border/accent line sits inside the 32px box (not outside), so it is the same height as every other item (2026-12-10). The line is component/pagination/border-selected = border/brand-contrast: crimson on Light (same as the fill), white on Dark and Crimson. */
+.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border-color:var(--rvt-component-pagination-border-selected,var(--rvt-border-brand-contrast));background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
   .rvt-pagination__item{min-width:32px;height:32px;gap:var(--rvt-spacing-4)}
@@ -6787,7 +6787,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   /* ---------- Card Grid Page (2026-12-05) ----------
      One page for browsing many items of one kind. Order (as in the layout): hero (Hero callout, on a Crimson section), featured card (Horizontal), card grid
-     (section intro + six cards), card grid 2 (section intro + three cards), pagination, then the footer block: related content (two cards), contact card, quick links, footer.
+     (section intro + five cards, so the last row is uneven), card grid 2 (section intro + three cards), pagination, then the footer block: related content (two cards), contact card, quick links, footer.
      "Card type" picks which cards fill both grids: Category (feature cards with images or stickers), Default, Event, News or Profile. Each card type is its own
      sample page with "fake real" IU Bloomington content. Card photos are decorative stand-ins from this guide (Jenn picks final images). */
   /* rvt-pagination, built from its Developer spec checklist: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. 32px items Desktop and Mobile (2026-12-10). */
@@ -6921,12 +6921,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     featured: {eyebrow: 'Most popular', title: 'Business and management', img: 'img/layout-card-grid-featured.webp',
       desc: 'Study finance, marketing, accounting and more at the Kelley School of Business, with real client projects starting in your first year.'},
     grid1: {meta: 'Areas of study', title: 'Find the right fit for you', body: 'Pick an area to see its majors, minors and certificates.', cards: [
-      {eyebrow: 'Arts', title: 'Arts and design', desc: 'Find your voice on world-class stages and in working studios.', sticker: 'theater-masks'},
-      {eyebrow: 'Health', title: 'Health and medicine', desc: 'Train in real clinics for a career spent caring for others.', sticker: 'stethoscope'},
-      {eyebrow: 'Science', title: 'Science and technology', desc: 'Do real research in top labs, starting your first year.', sticker: 'microscope'},
+      {eyebrow: 'Arts', title: 'Arts and design', desc: 'Find your voice on world-class stages and in working studios, with shows and exhibits every week.', sticker: 'theater-masks'},
+      {eyebrow: 'Health', title: 'Health and medicine', desc: 'Train in real clinics for a career spent caring for others, from nursing to public health.', sticker: 'stethoscope'},
+      {eyebrow: 'Science', title: 'Science and technology', desc: 'Do real research in top labs, starting your first year, alongside faculty who lead their fields.', sticker: 'microscope'},
       {eyebrow: 'Education', title: 'Education and teaching', desc: 'Lead a classroom of your own before you graduate.', sticker: 'apple'},
-      {eyebrow: 'Media', title: 'Media and communication', desc: 'Tell stories that matter, on every screen and platform.', sticker: 'megaphone'},
-      {eyebrow: 'Languages', title: 'World languages and cultures', desc: 'Speak to the world and see it from a new side.', sticker: 'globe'}]},
+      {eyebrow: 'Media', title: 'Media and communication', desc: 'Tell stories that matter, on every screen and platform, using the same cameras and studios as the pros.', sticker: 'megaphone'}]},
     grid2: {meta: 'Beyond your major', title: 'Add to your degree', body: 'Round out your studies with programs that pair with any major.', cards: [
       {eyebrow: 'Second interest', title: 'Minors', desc: 'Pair your major with a second passion and stand out.', sticker: 'book'},
       {eyebrow: 'Career skills', title: 'Certificates', desc: 'Show employers the focused skills they look for.', sticker: 'certificate'},
