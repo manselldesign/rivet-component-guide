@@ -1846,7 +1846,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-card (Card page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border). Each type shows both sizes, Default then Compact, labelled underneath: side by side for Vertical, stacked for Horizontal.
-   Default: spacing/responsive/xs padding; Image 3:2 spacing/responsive/xs below (Horizontal 240 x 160, spacing/responsive/xs to text); Sticker 64px (was 80, 2026-12-10) spacing/24 below / to text;
+   Default: spacing/responsive/xs padding; Image 3:2 spacing/responsive/xs below (Horizontal 240 x 160, spacing/responsive/xs to text); Sticker 64px spacing/16 below / to text (was 80px and spacing/24, 2026-12-10);
      title action/xl/strong with the 16px arrow; description and list body/sm/regular, spacing/16 above; footer spacing/24 above.
    Compact: spacing/16 padding; Image spacing/24 below; Sticker 48px spacing/8 below / to text; title action/lg/strong with the 12px arrow;
      description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
@@ -1861,7 +1861,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 .rvt-card-set--vertical .rvt-card-set__item{flex:1 1 300px;max-width:440px} /* Figma Breakpoint=Desktop, Orientation=Vertical frame width */
 .rvt-card-set__label{contain:inline-size;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
-.rvt-card{--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-responsive-xs);--card-sticker:64px;--card-sticker-gap:var(--rvt-spacing-24);
+.rvt-card{--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-responsive-xs);--card-sticker:64px;--card-sticker-gap:var(--rvt-spacing-16);
   --card-text-gap:var(--rvt-spacing-16);--card-foot-gap:var(--rvt-spacing-24);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--card-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
@@ -1993,14 +1993,14 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 /* ---------- rvt-card-news (Card-news page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
-   Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Sticker: 80px contained sticker, spacing/24 below (Horizontal: spacing/24 to the text).
+   Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Sticker: 64px contained sticker, spacing/16 below (Horizontal: spacing/16 to the text) (was 80px and spacing/24, 2026-12-10).
    Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
    20/24 on Mobile) text/strong (Horizontal: up to 750px wide), with the 16px arrow icon/strong spacing/16 to its right, centered on the first title line.
    Bottom group: spacing/24 above, spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding and image gap, 64px sticker spacing/16 below, and Horizontal cards stack like Vertical ones. */
-.rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-responsive-xs);--cn-sticker:80px;--cn-sticker-gap:var(--rvt-spacing-24);
+.rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-responsive-xs);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-16);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cn-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
 .rvt-card-news--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
