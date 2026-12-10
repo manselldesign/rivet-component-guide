@@ -3276,7 +3276,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* Shared intro block (meta, title, body): used by rvt-section-intro and rvt-list-hub Text with links. Change it here to change both. */
 .rvt-section-intro__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--rvt-spacing-responsive-2xl)}
 .rvt-section-intro__text{min-width:0;max-width:920px}
-.rvt-section-intro__meta,.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+.rvt-section-intro__meta,.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-4);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-section-intro__title,.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
   font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
@@ -3320,7 +3320,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
    Centered: one column capped at 640px (layout/reading-width-sm, Red Antler line length), sticker, eyebrow, title, subheadings and body centered; the list block stays left-aligned (Figma 2026-12-04).
    Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/responsive/2xl apart) at 768px and wider. */
-.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-responsive-lg);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
+.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-32);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
   --te-list:var(--rvt-spacing-responsive-xs);--te-section:var(--rvt-spacing-responsive-lg);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-responsive-lg)}
 .rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-responsive-md);--te-head-gap:var(--rvt-spacing-16);
   --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-responsive-md);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-responsive-xs)} /* title cap: Figma title-wrapper max 960px */
@@ -3488,7 +3488,8 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
    is what sets it apart from a hovered page (white on tint 12:1+; line 8:1+ against the section). The nearest theme wins, so a Crimson band on a Light page gets the Crimson look. */
 .rvt-theme-light{--rvt-component-pagination-background-selected:var(--rvt-background-brand);--rvt-component-pagination-text-selected:var(--rvt-text-inverse)}
 .rvt-theme-dark,.rvt-theme-crimson{--rvt-component-pagination-background-selected:var(--rvt-background-tint);--rvt-component-pagination-text-selected:var(--rvt-text-strong)}
-.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border:0;box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
+/* The current page's 1px border/accent line sits inside the 32px box (not outside), so it is the same height as every other item (2026-12-10). */
+.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border-color:var(--rvt-border-accent);background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
   .rvt-pagination__item{min-width:32px;height:32px;gap:var(--rvt-spacing-4)}
@@ -6425,7 +6426,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
        (page number, First and Last, Back and Forward, Ellipsis) are the parts of one row. Page 1 is current on every visit.
        Shows at most three page numbers around the current page; an Ellipsis appears only on a side where pages are skipped. */
     pagination: {
-      maxWidth: 417, // Figma rvt-pagination, Breakpoint=Desktop frame width (32px items, spacing/4 apart, 3 numbers max, no gap beside the Ellipsis, 2026-12-10)
+      maxWidth: 448, // Figma Desktop row is 417 (32px items, spacing/4 apart, 3 numbers max, no gap beside the Ellipsis); browsers set First/Last a few px wider than Figma, so a little room keeps the row on one line (2026-12-10)
       html: () => pgDemoEl(1),
       wire: wirePgDemo
     }

@@ -74,7 +74,7 @@ Shared rules: the section intro has no outside space. The page sets the space ab
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Section padding | None (`spacing/0`). The page sets the space around it | Same |
-| Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `--rvt-font-tracking-xl`, all caps), `text/brand`, `spacing/8` (8px) below | Same |
+| Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `--rvt-font-tracking-xl`, all caps), `text/brand`, `spacing/4` (4px) below | Same |
 | Title | `display/md/strong` (36 / 40px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/16` (16px) above | `body/base/regular` (16 / 24px), `spacing/16` (16px) above, full width |
 | Gap, text to button | Left: `spacing/responsive/2xl` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/responsive/xs` (32px), stacked | `spacing/responsive/xs` (24px), stacked |
