@@ -67,6 +67,24 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Background, hover | `--rvt-background-tint` (`#fdfaf7`), applies to whole item, open or closed | Same |
 | Focus | 2px `--rvt-border-accent-strong` outline, 2px offset, around the header button (global `:focus-visible`) | Same |
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/accordion) differs from this spec, in the order of the component. Checked December 10, 2026, in Light, Dark and Crimson.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Item border, Light** | `#efdfc8` (`--rvt-border`) | `#edddc4` (`--rvt-border-default`) | Swap the token |
+| **Item border, Dark** | `#efdfc8`, same as Light | `#000000` (`--rvt-border-default`) | Make the border follow the theme |
+| **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`--rvt-border-default`) | Make the border follow the theme |
+| **Title width** | 125% (`expanded`, built into `--rvt-font-18-fluid-bold`) | 110% (`--rvt-font-width-semi-expanded`) | Swap the font width |
+| **Body text size** | 16 / 24px at every screen size | 18 / 28px desktop, 16 / 24px mobile (`body/base/regular`) | Scale the text with the screen |
+| **Body text width** | 112.5% | 110% (`--rvt-font-width-semi-expanded`) | Swap the font width |
+| **Body max width** | None, so lines run the full width | 800px (`layout/reading-width`) | Add the max width |
+| **Focus ring, Dark and Crimson** | `#efdfc8` (`--rvt-color-theme-accent-strong`) | To confirm: the design shows focus in Light only | Leave as is for now |
+| **Token names** | `--rvt-color-theme-text-strong`, `--rvt-color-theme-text`, `--rvt-color-theme-background-light`, `--rvt-color-theme-accent-strong`, `--rvt-spacing-md`, `--rvt-spacing-sm`, `--rvt-spacing-xxs` | `--rvt-text-strong`, `--rvt-text-default`, `--rvt-background-tint`, `--rvt-border-accent-strong`, `--rvt-spacing-24`, `--rvt-spacing-16`, `--rvt-spacing-4` | Rename the tokens; the values already match |
+
+Already matching: padding, the gap from title to icon, the plus and minus icons, title size, text colors, the hover tint in all three themes, and the Light focus ring.
+
 ## CMS suggestions
 
 Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom.
