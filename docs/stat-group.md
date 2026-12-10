@@ -48,18 +48,20 @@ On phones, both types stack the stats in one column. When a Full width group has
 ## Animation
 
 > [!warning] Developer review needed
-> Can this fade be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
+> Can this be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
 
-The component fades in once, the first time it reaches the screen. Nothing moves, blurs or scales: only opacity changes.
+Each stat's number and description rise into place once, the first time the group reaches the screen, while the number counts up. The lines, the cells and the sticker never move.
 
 | Part | Behavior |
 | --- | --- |
-| Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
-| Fade | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
-| Order | In each stat the sticker fades in first, then the number and description together as one block, 0.12s later. Stats follow left to right, 0.12s apart. The note fades in last. |
-| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays |
-| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
-| Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
+| Trigger | Starts when the stats enter the viewport (`IntersectionObserver`). Plays once and never replays on scroll |
+| What moves | The number and description, as one block. They rise 24px and fade in, from `translateY(24px)` and opacity 0 to their resting place, 0.9s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around them shifts |
+| What stays still | Lines, cells and the sticker. The sticker shows from the start |
+| Count up | Only the digits count, from 0 to the final value over 1.2s, easing out. Symbols, letters and commas stay in place (`$1B+`, `Top 10`, `806,000+`). Digits use tabular figures so the line doesn't jiggle |
+| Order | Stats follow left to right, 0.12s apart (0.06s on Mobile, with a 0.7s rise). The note fades in last |
+| Reduced motion | With `prefers-reduced-motion: reduce`: no rise and no counting. Everything fades in together with no delays |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once with the final numbers |
+| Screen readers | Each number is in the page twice: the real value, visually hidden, which screen readers read; and the counting copy, which is `aria-hidden`. Screen readers never hear the counting |
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

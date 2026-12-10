@@ -3063,6 +3063,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-stat__sticker .art{fill:currentColor}
 .rvt-stat__body{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0}
 .rvt-stat__number{font:var(--rvt-font-component-number-strong);font-stretch:150%;overflow-wrap:break-word;text-box:trim-both cap alphabetic} /* component number width is 150% (no width variable yet) */
+.rvt-stat__count{font-variant-numeric:tabular-nums} /* counting digits keep one width, so the line never jiggles */
 .rvt-stat__label{font:var(--rvt-font-tag-lg-regular);letter-spacing:var(--rvt-font-tracking-lg);overflow-wrap:break-word}
 .rvt-stat-group__note{position:relative;margin:0;padding:var(--rvt-spacing-16) 0 calc(var(--rvt-spacing-16) + 1px);border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);letter-spacing:var(--rvt-font-tracking-lg);color:var(--rvt-text-accent)}
 .rvt-stat-group__note::before{top:-1px}
@@ -5348,7 +5349,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const statSticker = name => STAT_STICKER[name] ? `<span class="rvt-stat__sticker"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">${STAT_STICKER[name].fill.map(d => `<path class="fill" d="${d}"/>`).join('')}${STAT_STICKER[name].art.map(d => `<path class="art" fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg></span>` : '';
   /* One stat group. type: 'default' (four across) or 'grid' (two by two). Each stat: {sticker?, number, label}. */
   const statGroupEl = (type, stats, note) => `<div class="rvt-stat-group${type === 'grid' ? ' rvt-stat-group--grid' : ''}">
-      <ul class="rvt-stat-group__grid">${stats.map(st => `<li class="rvt-stat">${statSticker(st.sticker)}<p class="rvt-stat__body"><span class="rvt-stat__number">${esc(st.number)}</span><span class="rvt-stat__label">${esc(st.label)}</span></p></li>`).join('')}</ul>
+      <ul class="rvt-stat-group__grid">${stats.map(st => `<li class="rvt-stat">${statSticker(st.sticker)}<p class="rvt-stat__body"><span class="rvt-stat__number"><span class="sr-only">${esc(st.number)}</span><span class="rvt-stat__count" aria-hidden="true">${esc(st.number)}</span></span><span class="rvt-stat__label">${esc(st.label)}</span></p></li>`).join('')}</ul>
       ${note ? `<p class="rvt-stat-group__note">${esc(note)}</p>` : ''}
     </div>`;
   const STAT_DEMO = [
@@ -8094,6 +8095,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
 <style id="rv-fade">
 /* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen.
+   Stat group (2026-12-10, option D "Rise + count up"): in each stat only the number and description move, as one block: they rise 24px and fade in while the number counts up.
+   The lines, cells and sticker stay still.
    Text: opacity only. Image hub photos: rise 20px and open upward from their bottom edge while fading in. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
    Pending developer review (see each component's Animation section). */
 :root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-img-ease:cubic-bezier(.22,1,.36,1);--rv-text:1000ms;--rv-img:1600ms;--rv-step:120ms}
@@ -8102,6 +8105,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rv-on [data-rv=img]{clip-path:inset(10% 0 0 0);transform:translateY(20px)}
 .rv-on [data-rv=img].is-in{clip-path:inset(0 0 0 0);transform:none;transition:opacity var(--rv-img) var(--rv-img-ease),clip-path var(--rv-img) var(--rv-img-ease),transform var(--rv-img) var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
 @media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv].is-in{clip-path:none;transform:none}.rv-on [data-rv].is-in{transition:opacity var(--rvt-motion-duration-slow) var(--rvt-motion-easing-standard);transition-delay:0ms}}
+.rv-on [data-rv=rise]{transform:translateY(24px)}
+.rv-on [data-rv=rise].is-in{transform:none;transition:opacity 900ms var(--rv-img-ease),transform 900ms var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv=rise],.rv-on [data-rv=rise].is-in{transform:none}.rv-on [data-rv=rise].is-in{transition:opacity var(--rvt-motion-duration-slow) var(--rvt-motion-easing-standard);transition-delay:0ms}}
 /* Mobile (2026-12-09): stats come in a little faster, 700ms fade with shorter gaps. */
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){.rv-on .rvt-stat>[data-rv].is-in,.rv-on .rvt-stat-group__note[data-rv].is-in{transition-duration:700ms}}
 @media print{.rv-on [data-rv]{opacity:1!important;clip-path:none!important;transform:none!important}}
@@ -8115,24 +8121,42 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const small = matchMedia('(max-width: 767px)');
     const MAP = [
-      ['.rvt-stat > *', 'text'], ['.rvt-stat-group__note', 'text'],
+      ['.rvt-stat__body', 'rise'], ['.rvt-stat-group__note', 'text'],
       ['.rvt-quote__icon', 'text'], ['.rvt-quote__text', 'text'], ['.rvt-quote__by', 'text'],
       ['.rvt-text-essay__head > *', 'text'], ['.rvt-text-essay__body > *', 'text'], ['.rvt-text-essay__actions', 'text'],
       ['.rvt-image-hub__intro', 'text'], ['.rvt-image-hub__img', 'img'], ['.rvt-image-hub__caption', 'text']
     ];
     const SCOPE = '.demo-stage, main.lp';
-    /* Stat group: in each stat the sticker comes first, then the number and description as one block; stats follow left to right; the note comes last. */
+    /* Stat group: the number and description rise as one block (the sticker stays still); stats follow left to right; the note comes last. */
     const statDelay = el => {
       const stat = el.closest('.rvt-stat');
       if (!stat) return el.matches('.rvt-stat-group__note') ? (small.matches ? 300 : 600) : null;
       const step = small.matches ? 60 : 120; /* mobile: shorter gaps so stats come in faster */
-      return [...stat.parentElement.children].indexOf(stat) * step + (el.matches('.rvt-stat__sticker') ? 0 : step);
+      return [...stat.parentElement.children].indexOf(stat) * step;
     };
     const reveal = (el, delay) => {
       if (el.classList.contains('is-in')) return;
       io.unobserve(el);
       el.style.setProperty('--rv-delay', (mq.matches ? 0 : delay) + 'ms');
       el.classList.add('is-in');
+      if (!mq.matches) el.querySelectorAll('.rvt-stat__count').forEach(c => countUp(c, delay));
+    };
+    /* Count up (stat group): only the digits count, from 0 to the final value over 1.2s, eased; symbols, letters and commas stay put ("$1B+", "Top 10", "806,000+").
+       Visual only: the count is aria-hidden and screen readers read the real number beside it. Off with reduced motion. Updates the text node itself so the page watcher is not woken every frame. */
+    const countUp = (el, delay) => {
+      const node = el.firstChild, final = el.textContent, m = final.match(/^(\D*)([\d,]+)(\D*)$/);
+      if (!node || !m) return;
+      const target = parseInt(m[2].replace(/,/g, ''), 10), comma = m[2].includes(',');
+      const fmt = n => m[1] + (comma ? n.toLocaleString('en-US') : n) + m[3];
+      let t0;
+      node.data = fmt(0);
+      const tick = t => {
+        t0 ??= t;
+        const p = Math.min(Math.max((t - t0 - delay) / 1200, 0), 1);
+        node.data = p < 1 ? fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))) : final;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     };
     /* Parts that reach the screen together fade in 120ms apart, in reading order. */
     const io = new IntersectionObserver(entries => {
