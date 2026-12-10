@@ -3,7 +3,7 @@
   "file": "Rivet 3 Components (cleaning)",
   "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
  },
- "syncedAt": "2026-12-09T16:00Z",
+ "syncedAt": "2026-12-10T12:55Z",
  "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
  "variables": {
   "Foundation": {
@@ -1928,6 +1928,30 @@
       "Light": "@color/brand/dark",
       "Dark": "@color/base/ultra-dark",
       "Crimson": "@color/brand/ultra-light"
+     }
+    },
+    "component/pagination/background-selected": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@background/brand",
+      "Dark": "@background/tint",
+      "Crimson": "@background/tint"
+     }
+    },
+    "component/pagination/text-selected": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@text/inverse",
+      "Dark": "@text/strong",
+      "Crimson": "@text/strong"
+     }
+    },
+    "component/pagination/icon-selected": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@icon/inverse",
+      "Dark": "@icon/strong",
+      "Crimson": "@icon/strong"
      }
     }
    }

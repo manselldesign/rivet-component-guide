@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -42,7 +42,7 @@
     "After that, Figma and code match 1:1. New tokens start in Figma; name suggestions go through 'namingSuggestions'."
   ],
   "summary": {
-    "themeColors": 152,
+    "themeColors": 155,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 81,
@@ -2743,6 +2743,51 @@
             "replaces": null,
             "action": "add (new)",
             "figmaChange": "2026-12-08: added in Figma. Feature card contrast surface: Arrow box fill on hover. The card always takes the opposite surface of its section. 2026-12-08 update: Dark hover changed from base/main to base/ultra-dark so the box darkens on hover and its lines stay visible."
+          },
+          {
+            "name": "component/pagination/background-selected",
+            "css": "--rvt-component-pagination-background-selected",
+            "light": "#990000",
+            "dark": "#14181a",
+            "crimson": "#6d0808",
+            "cssValue": {
+              "light": "--rvt-background-brand",
+              "dark": "--rvt-background-tint",
+              "crimson": "--rvt-background-tint"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
+          },
+          {
+            "name": "component/pagination/text-selected",
+            "css": "--rvt-component-pagination-text-selected",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-text-inverse",
+              "dark": "--rvt-text-strong",
+              "crimson": "--rvt-text-strong"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
+          },
+          {
+            "name": "component/pagination/icon-selected",
+            "css": "--rvt-component-pagination-icon-selected",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-icon-inverse",
+              "dark": "--rvt-icon-strong",
+              "crimson": "--rvt-icon-strong"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
           },
           {
             "name": "component/steps/indicator-text-fixed",
