@@ -78,7 +78,7 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | [Card](#card-feature/cms) | Featured card: Feature, Horizontal, Image, with the Featured badge | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | [Card grid](#card-grid/cms) | One card type for the page, three across, intro with no button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | Same card type, three across | Light | Badge | <span class="rvt-badge">Yes</span> |
-| [Pagination](#pagination/cms) | Default | Crimson, from the card grid above it | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Pagination](#pagination/cms) | Default | Light, from the card grid above it | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
 Up to 12 cards per card grid. Cards follow their grid's theme.
 
@@ -99,7 +99,7 @@ The contact card isn't listed. It lives in the footer block.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page.
+Same on every layout. Always last, in this order. Only the footer is required. One theme for the whole block, picked on each page. On this page: Crimson.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Same on every layout. Always last, in this order. Only the footer is required. O
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
-- **Footer block theme:** One setting for the whole block, picked on each page: Light (suggested) or Crimson. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
+- **Footer block theme:** One setting for the whole block, picked on each page: Crimson (suggested here, after the Light card sections) or Light. Related content, contact cards, quick links and the footer all take it. The pieces have no theme of their own here
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
 ## Layout tips
@@ -153,9 +153,9 @@ Check these before the page goes live.
 | Featured card | `rvt-card-feature`, Horizontal, Image, Featured badge, eyebrow, `h2` title, description, arrow. Full content width | Vertical, full width |
 | Card grids | Intro (meta, `h2` title, body; no button), cards `spacing/responsive/xs` below. Three across, `spacing/16` apart both ways. Under 900px of row width: two across. Under 600px: one. `layout/section-gap-heading` (96px) above | Stacked, 24px apart. 60px above |
 | Cards | One type for both grids. Category: `rvt-card-feature` (Vertical, Image or Sticker, no badge). Default: `rvt-card` (Vertical, Sticker, Outlined; contained Rivet 3 sticker that fits each card; eyebrow, title, description, meta; no badge, list or tags). Event: `rvt-card-event` (Vertical, Image, Outlined; date, time, place, tags). News: `rvt-card-news` (Vertical, Image, Outlined; date, external link arrow, no tags). Profile: `rvt-card-profile` (Vertical, Image, Outlined; all details, expertise tags). Cards match the tallest in the row; bottom content (meta, tags) lines up across the row | Same |
-| Pagination | `rvt-pagination`, centered: First, Back, Ellipsis, pages, Ellipsis, Forward, Last. 32px items, `spacing/4` apart. Same theme as the card grid above it. `layout/section-gap` (80px) above | 32px items, `spacing/4` apart, wraps. 48px above |
-| Related content | Title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; section eyebrow and title only), `spacing/16` apart. `layout/section-gap-heading` (96px) above | Stacked. 60px above |
+| Pagination | `rvt-pagination`, centered: First, Back, Ellipsis, pages, Ellipsis, Forward, Last. 32px items, `spacing/4` apart. Same theme as the card grid above it (Light). `layout/section-gap` (80px) above; `layout/section-edge` (128px) below, where the Crimson footer block starts | 32px items, `spacing/4` apart, wraps. 48px above |
+| Related content | Title only ("Related content", `h2`), then two `rvt-card` (Vertical, Plain, Raised; section eyebrow and title only), `spacing/16` apart. Starts the Crimson footer block: `layout/section-edge` (128px) above | Stacked. 72px above |
 | Contact card | `rvt-card-contact`, Horizontal, Default. With side navigation: full content width. Without: up to 920px, flush left. `layout/section-gap` (80px) above | Full width. 48px above |
 | Quick links | `rvt-list-hub`, Image with links, "Quick links" eyebrow, titles with the arrow only. Full content width. `layout/section-gap` (80px) above | Stacked. 48px above |
-| Footer | Takes the footer block theme (Light here), picked on each page. `layout/section-gap` (80px) above | 48px above |
-| Section themes | Each section picks its own. The example's switcher shows: **Light**: the two card grids and the pagination Crimson, the rest Light. **Dark**: all Dark. **Crimson**: all Crimson, so only normal gaps apply. Edged components (stat group, hero callout) get no edge space on their lined side | Same |
+| Footer | Takes the footer block theme (Crimson here), picked on each page. `layout/section-gap` (80px) above | 48px above |
+| Section themes | Each section picks its own. The example's switcher shows: **Light**: hero through pagination Light, the footer block (related content, contact card, quick links, footer) Crimson. **Dark**: all Dark. **Crimson**: all Crimson, so only normal gaps apply. Edged components (stat group, hero callout) get no edge space on their lined side | Same |

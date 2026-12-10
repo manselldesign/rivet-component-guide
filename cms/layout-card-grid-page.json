@@ -961,14 +961,14 @@
      "options": [
       {
        "value": "Light",
-       "label": "Light (suggested): white background. Use for most pages"
+       "label": "Light: white background. Use for most pages"
       },
       {
        "value": "Crimson",
-       "label": "Crimson: IU crimson. Use for a stronger brand look, like an admissions or campaign page"
+       "label": "Crimson (suggested): IU crimson. Closes the all-Light card page with a strong brand finish"
       }
      ],
-     "default": "Light",
+     "default": "Crimson",
      "summary": true
     },
     {
