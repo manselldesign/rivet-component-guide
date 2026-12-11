@@ -3060,7 +3060,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Stat: spacing/responsive/2xl top and bottom (48px on Mobile), spacing/responsive/xs after a divider and on the right (none on Mobile).
    Optional 64px sticker, spacing/24 above the number. Number component/number/strong (42 / 44px, weight 825, width 150%), trimmed to cap height and baseline;
    description heading/xs/strong (14 / 20px, weight 700; tags are kept for eyebrows and metadata, 2026-12-11); both text/brand, spacing/16 apart.
-   Note: its own row under the stats with a line above it; tag/sm/regular text/accent, spacing/16 above and below, flush left. */
+   Note: its own row under the stats with a line above it; tag/sm/regular text/accent, spacing/8 above and below (2026-12-11; was spacing/16), flush left. */
 #app:has(.rvt-stat-group){overflow-x:clip}
 .rvt-stat-group{position:relative;container-type:inline-size;background:var(--rvt-background-default)}
 .rvt-stat-group::before,.rvt-stat-group::after,.rvt-stat::before,.rvt-stat-group__note::before{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--rvt-border-default);pointer-events:none}
@@ -3083,7 +3083,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-stat__number{font:var(--rvt-font-component-number-strong);font-stretch:150%;overflow-wrap:break-word;text-box:trim-both cap alphabetic} /* component number width is 150% (no width variable yet) */
 .rvt-stat__count{font-variant-numeric:tabular-nums} /* counting digits keep one width, so the line never jiggles */
 .rvt-stat__label{font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);overflow-wrap:break-word} /* 2026-12-11: heading/xs/strong, not a tag. Tags are kept for eyebrows and metadata */
-.rvt-stat-group__note{position:relative;margin:0;padding:var(--rvt-spacing-16) 0 calc(var(--rvt-spacing-16) + 1px);border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);letter-spacing:var(--rvt-font-tracking-sm);color:var(--rvt-text-accent)}
+.rvt-stat-group__note{position:relative;margin:0;padding:var(--rvt-spacing-8) 0 calc(var(--rvt-spacing-8) + 1px);border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default);font:var(--rvt-font-tag-sm-regular);letter-spacing:var(--rvt-font-tracking-sm);color:var(--rvt-text-accent)}
 .rvt-stat-group__note::before{top:-1px}
 .rvt-stat-group:not(:has(.rvt-stat-group__note)) .rvt-stat-group__grid{padding-bottom:1px}
 @container (max-width:959.98px){

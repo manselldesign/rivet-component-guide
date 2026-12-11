@@ -95,5 +95,5 @@ Check these before the page goes live. Each one names who owns it.
 | Number | `component/number/strong` (42 / 44px, weight 825, width 150%), `text/brand`; trimmed to cap height and baseline (`text-box: trim-both cap alphabetic`), so it measures 30px tall | Same |
 | Number to description | `spacing/16` (16px) | `spacing/16` (16px) |
 | Description | `heading/xs/strong` (14 / 20px, weight 700, width 110%), `text/brand`. Not a tag: tags are kept for eyebrows and metadata | Same |
-| Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 0.5px), `text/accent`; `spacing/16` (16px) above and below, flush left | Same |
+| Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 0.5px), `text/accent`; `spacing/8` (8px) above and below, flush left, so the note row is 32px tall | Same |
 | Markup | A `ul` of stats, each an `li` with the sticker and a `p` holding the number and description, so screen readers read each stat as one item ("94% Of graduates working…") | Same |
