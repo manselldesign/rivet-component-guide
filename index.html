@@ -3979,7 +3979,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       list: ['Walk-ins are welcome until 4 p.m.', 'Virtual appointments are on Fridays', 'Bring your student ID'],
       actions: ['Book an appointment', 'See all hours'], inline: 'Advising hours changed for fall.'},
     {status: 'success', word: 'Success', glyph: 'check', close: true, title: 'Application submitted',
-      desc: 'Your fall admission application is in. A confirmation email is on its way.',
+      desc: 'We received your application for fall admission. A confirmation email is on its way.',
       list: ['Application fee paid', 'Transcript received', 'Essay uploaded'],
       actions: ['View application status', 'Print summary'], inline: 'Your email address was saved.'},
     {status: 'warning', word: 'Warning', glyph: 'minus', title: 'Deadline is coming up',
@@ -3987,7 +3987,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       list: ['Send your high school transcript', 'Add one letter of recommendation', 'Pay the application fee'],
       actions: ['Finish application', 'Review checklist'], inline: 'Your session ends in 5 minutes.'},
     {status: 'danger', word: 'Error', glyph: 'exclamation', title: 'Payment didn’t go through',
-      desc: 'Your enrollment deposit didn’t process. Update your payment method to hold your spot.',
+      desc: 'We couldn’t process your enrollment deposit. Update your payment method to hold your spot.',
       list: ['Check the card number and expiration date', 'Confirm your billing address', 'Try a different payment method'],
       actions: ['Update payment', 'Contact the Bursar'], inline: 'Enter a valid IU email address.'},
     {status: 'default', word: 'Notice', glyph: 'bell', title: 'Offices closed November 26–27',
@@ -4219,7 +4219,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {id: 'first-year', label: 'First-year', selected: true, title: 'Apply as a first-year student',
       body: 'Apply with the Common App by November 1 for early action or by February 1 for regular decision. Send your high school transcript and a short essay; test scores are optional.'},
     {id: 'transfer', label: 'Transfer', title: 'Transfer from another college',
-      body: 'Apply once you have finished at least 12 credit hours at another school. Send official transcripts from every college you have attended to see which credits carry over.'},
+      body: 'Apply once you have finished at least 12 credit hours at another school. Send official transcripts from every college you have attended so we can show you which credits carry over.'},
     {id: 'graduate', label: 'Graduate', title: 'Apply to a graduate program',
       body: 'Each graduate program sets its own deadlines and requirements, so start on your program’s page. Most programs ask for a statement of purpose, transcripts and two or three letters of recommendation.'},
     {id: 'international', label: 'International', title: 'Apply from outside the United States',
@@ -4575,7 +4575,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {status: 'default', label: 'Which programs interest you?', helper: 'Pick all that apply.',
       stacked: [['Nursing', {checked: true}], ['Public health'], ['Informatics', {desc: 'Covers data science, cybersecurity and design.'}], ['Music', {disabled: true, desc: 'Fall auditions are full. Spring opens in October.'}]],
       inline: [['Nursing', {checked: true}], ['Public health'], ['Informatics'], ['Music', {disabled: true}]]},
-    {status: 'info', word: 'Info', glyph: 'info', label: 'Which emails do you want?', message: 'You can change these any time in your profile.',
+    {status: 'info', word: 'Info', glyph: 'info', label: 'What should we email you about?', message: 'You can change these any time in your profile.',
       stacked: [['Account and billing notices', {checked: true, disabled: true, desc: 'Every student gets these.'}], ['Application updates', {checked: true}], ['Campus events'], ['Scholarship deadlines']],
       inline: [['Billing', {checked: true, disabled: true}], ['Application', {checked: true}], ['Events'], ['Scholarships']]},
     {status: 'success', word: 'Success', glyph: 'check', label: 'Which visit days work for you?', message: 'Your visit days were saved.',
@@ -4614,8 +4614,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {status: 'default', label: 'Which campus will you attend?', helper: 'You can change your campus until May 1.',
       stacked: [['Bloomington', {checked: true}], ['Indianapolis'], ['South Bend', {desc: 'Small classes, a short walk from downtown.'}], ['Northwest', {disabled: true, desc: 'Fall applications are closed. Spring opens in August.'}]],
       inline: [['Bloomington', {checked: true}], ['Indianapolis'], ['South Bend'], ['Northwest', {disabled: true}]]},
-    {status: 'info', word: 'Info', glyph: 'info', close: true, label: 'How do you want to be contacted?', message: 'You can change this any time in your profile.',
-      stacked: [['Email', {checked: true}], ['Text message'], ['Phone call', {desc: 'Calls come weekdays between 9 a.m. and 5 p.m. Eastern.'}], ['Mail']],
+    {status: 'info', word: 'Info', glyph: 'info', close: true, label: 'How should we contact you?', message: 'You can change this any time in your profile.',
+      stacked: [['Email', {checked: true}], ['Text message'], ['Phone call', {desc: 'We call weekdays between 9 a.m. and 5 p.m. Eastern.'}], ['Mail']],
       inline: [['Email', {checked: true}], ['Text'], ['Phone'], ['Mail']]},
     {status: 'success', word: 'Success', glyph: 'check', close: true, label: 'Which orientation session will you attend?', message: 'Your orientation session was saved.',
       stacked: [['Friday, June 11', {checked: true}], ['Friday, June 18'], ['Friday, June 25', {desc: 'Includes a program for parents and families.'}], ['Friday, July 9']],
@@ -4662,7 +4662,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Which section of ENG-W 131 do you want?', message: 'This section is almost full. Pick a backup too.',
       helper: 'Sections fill in the order students register.', options: ['Section 4021, Mon and Wed 9 a.m.', 'Section 4022, Tue and Thu 11 a.m.', 'Section 4023, online']},
     {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'What state do you live in?', message: 'Choose your state to continue.',
-      helper: 'Used to check in-state tuition.', options: ['Select a state', 'Illinois', 'Indiana', 'Kentucky', 'Michigan', 'Ohio']}
+      helper: 'We use this to check in-state tuition.', options: ['Select a state', 'Illinois', 'Indiana', 'Kentucky', 'Michigan', 'Ohio']}
   ];
   /* A native <select>, so the list opens and picks with the keyboard and screen readers hear the label, choice and message for free.
      The status message and helper text are read with the field; Danger marks it required and invalid. */
@@ -4730,7 +4730,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {status: 'success', word: 'Success', glyph: 'check', close: true, label: 'Comments about the event', maxlength: 500,
       value: 'The panel on study abroad was really helpful. More time for questions would be great.',
       message: 'Your comments were saved.', helper: '500 characters max.'},
-    {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Describe yourself',
+    {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Tell us about yourself',
       value: 'I grew up in Columbus, Indiana, and worked at my family’s hardware store through high school. That job taught me how to talk with people, keep track of orders and solve problems on the spot. In college I want to keep building those skills while I study business and design, and I hope to join a few student organizations along the way. I also want to spend a summer abroad and work with a local business while I’m there.',
       message: 'This is over the suggested 50 words. Shorter answers are easier to review.', helper: 'Suggested length: 50 words.'},
     {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'What do you plan to study?', value: '', maxlength: 500,
@@ -4770,13 +4770,13 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {id: 'default', open: 'Open default', close: true, title: 'Sign out of One.IU?',
       body: 'You’ll need to log in again to see your tasks and saved searches.', secondary: 'Stay signed in', primary: 'Sign out'},
     {id: 'success', open: 'Open success', status: 'success', word: 'Success', close: true, title: 'Application submitted',
-      body: 'A copy is in your IU email. You can check your status from your dashboard any time.', secondary: 'View application', primary: 'Back to dashboard'},
+      body: 'We emailed a copy to your IU account. You can check your status from your dashboard any time.', secondary: 'View application', primary: 'Back to dashboard'},
     {id: 'warning', open: 'Open warning', status: 'warning', word: 'Warning', close: true, title: 'Leave without saving?',
       body: 'Your housing preferences haven’t been saved. If you leave now, your changes will be lost.', secondary: 'Keep editing', primary: 'Leave without saving'},
     {id: 'danger', open: 'Open destructive', status: 'danger', word: 'Warning', close: false, title: 'Delete saved application?',
       body: 'This removes your draft for fall admission. This can’t be undone.', secondary: 'Cancel', primary: 'Delete application'},
     {id: 'form', open: 'Open form', form: true, close: true, title: 'Book a study room',
-      body: 'Add a few details to hold the right room.', secondary: 'Cancel', primary: 'Book room'}
+      body: 'Add a few details so we can hold the right room for you.', secondary: 'Cancel', primary: 'Book room'}
   ];
   const DIALOG_FORM = {
     library: {label: 'Library', helper: 'Pick the library closest to you.', options: ['Herman B Wells Library', 'Education Library', 'Sciences Library', 'Business/SPEA Library']},
@@ -5104,7 +5104,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const FOOTER_GROUPS = [
     {title: 'Students', links: ['Apply', 'Visit campus', 'Tuition and costs', 'Financial aid']},
     {title: 'Resources', links: ['Academic calendar', 'Registrar', 'Bursar', 'Libraries']},
-    {title: 'Connect', links: ['Contact', 'Campus map', 'News', 'Events']}
+    {title: 'Connect', links: ['Contact us', 'Campus map', 'News', 'Events']}
   ];
   const FOOTER_LEGAL = ['Accessibility', 'College Scorecard', 'Open to all', 'Privacy Notice'];
   function footerEl() {
@@ -5317,7 +5317,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
      Landscape and Single share one set of photos, Portrait has its own (a main photo that crops well to a tall shape). */
   const IMAGE_HUB = {
     wide: {
-      intro: 'Every spring, thousands of Hoosiers cross the stage at <a href="#">commencement</a> and step into what comes next. <a href="#">Explore degree programs</a>.',
+      intro: 'Every spring, thousands of Hoosiers cross the stage at <a href="#">commencement</a> and step into what comes next. <a href="#">Explore our degree programs</a>.',
       caption: 'Photos: Indiana University. Graduates celebrate commencement in Bloomington.',
       main: {src: 'img/layout-details-commencement.webp', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'},
       small: [
@@ -5393,7 +5393,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
     {sticker: 'cap', number: '94%', label: 'Of graduates employed or in grad school'},
     {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'},
-    {sticker: 'globe', number: '160+', label: 'Countries students come from'}
+    {sticker: 'globe', number: '160+', label: 'Countries our students come from'}
   ];
   /* rvt-list-hub example content: IU Bloomington degrees and majors with the degree level as the badge (Default, links), and what you need to apply (Checklist).
      Every item shows every optional part (tag, description, two metadata lines, a badge), the same parts on every item. */
@@ -6597,7 +6597,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const TEXT_ESSAY = {
     centered: {sticker: 'cap', eyebrow: 'Office of Admissions', title: 'Your story starts here', body: [
       {h: 'More than a number'},
-      {p: 'IU reads every application the way it was written: one person at a time. Your grades matter, but so do your big questions, your quiet ambitions and everything that makes you, you.'},
+      {p: 'We read every application the way it was written: one person at a time. Your grades matter, but so do your big questions, your quiet ambitions and everything that makes you, you.'},
       {p: 'Somewhere on this campus is a class that will change your mind, a friend who will change your life and a version of you that you haven’t met yet.'},
       {ul: ['Limestone halls with stories of their own', 'Wooded paths that turn gold every fall', 'Professors who learn your name', 'A community that cheers you on']},
       {h: 'A place to belong'},
@@ -6611,7 +6611,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       {ul: ['Guidance when you’re choosing a major', 'A plan that bends when you change course', 'Room to see the world and still finish on time']},
       {h: 'Care for the whole you'},
       {p: 'College is more than classes. It’s late nights, big changes and moments you didn’t plan for.'},
-      {p: 'IU health and counseling teams are here for all of it, so you can take care of yourself while you chase what matters.'},
+      {p: 'Our health and counseling teams are here for all of it, so you can take care of yourself while you chase what matters.'},
       {ul: ['Someone to talk to when it all feels like a lot', 'Spaces to rest, move and recharge', 'Support that meets you where you are']}
     ], actions: ['Meet your advisor', 'Visit the Health Center']}
   };
@@ -6698,14 +6698,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ${lpSection(lpStats([
         {sticker: 'cap', number: '200+', label: 'Majors to choose from'},
         {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
-        {sticker: 'globe', number: '160+', label: 'Countries students come from'},
+        {sticker: 'globe', number: '160+', label: 'Countries our students come from'},
         {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'}
       ], '*Statistics are current as of 2024'))}
       </div>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
         body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
       <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
-          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. IU professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
+          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
       <div class="lp-band lp-band--theme" data-band><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
@@ -6740,7 +6740,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <h3 class="rvt-text-block__h2">Practicums</h3>
         <p>Some IU programs include a practicum: practical experience that is part of a course, with a faculty member guiding you.</p>
         <h3 class="rvt-text-block__h2">Service learning</h3>
-        <p>IU leads with heart. Many schools and departments build service learning into their courses, so you can help the community while you use what you learn in class.</p>
+        <p>At IU, we lead with heart. Many schools and departments build service learning into their courses, so you can help the community while you use what you learn in class.</p>
       </div>`)}
       ${lpSection(lpStats([
         {sticker: 'cap', number: '94%', label: 'Of graduates working or in grad school within six months'},
