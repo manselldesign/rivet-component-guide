@@ -2208,13 +2208,22 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 }
 @container cf (min-width:520px) and (max-width:831px){
   .rvt-card-feature--horizontal .rvt-card-feature__sticker{--cf-sticker:118px}
-  .rvt-card-feature--horizontal .rvt-card-feature__title{font-size:var(--rvt-type-size-20);line-height:var(--rvt-type-line-height-24)}
+  .rvt-card-feature--horizontal .rvt-card-feature__media:not(.rvt-card-feature__sticker){aspect-ratio:1/1} /* picture column at least square here (2026-12-11), so it holds its own beside the text */
 }
 @container cf (min-width:832px){
   .rvt-card-feature--horizontal .rvt-card-feature__media{flex-basis:46.4286%}
 }
 @media (max-width:767px){
   .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-4)} /* eyebrow to title: spacing/4 on Desktop and Mobile (2026-12-09) */
+}
+/* Fluid title (2026-12-11): the title follows the width of its own text column (the body's content box, a container), not the window, so every card,
+   Vertical or Horizontal, in any grid, with or without a side menu, gets Mobile type as soon as its text gets narrow.
+   20 / 24 at 320px of text width or less, 23 / 28 at 400px or more, whole pixels in between (21, 22); line height snaps to the 4px grid.
+   Browsers without round() keep display/2xs/strong (23 / 28, 20 / 24 under 768px). */
+.rvt-card-feature__body{container:cfb / inline-size}
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-card-feature__title{--cf-title:round(nearest,clamp(20px,calc(20px + (100cqi - 320px) * 0.0375),23px),1px);
+    font-size:var(--cf-title);line-height:round(nearest,calc(var(--cf-title) * 1.2),4px)}
 }
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
@@ -3490,7 +3499,26 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 }
 /* 2-up beside the side menu (rule 2026-12-10): with side navigation, card grids top out at two cards per row (was three). Without it, the rules above still apply. */
 @container (min-width:600px){
-  body.is-frame.has-rail :is(.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.is-frame.has-rail :is(.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid:not(.rvt-section-intro__grid--dynamic)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Feature card grid layout (CMS control "Grid layout", 2026-12-11). Two options; names don't depend on the page type.
+   All vertical (default, no modifier; suggested for Card Grid pages): every card Vertical, the normal card row rules.
+   Dynamic (rvt-section-intro__grid--dynamic; suggested for Index pages): 1 to 4 cards. The template sets each card's Orientation from the card count:
+     1 or 2 cards: Horizontal, one per row.
+     3 cards: Horizontal, Vertical, Vertical. From 600px of row width: card 1 across the top, cards 2 and 3 side by side below.
+     4 cards: Horizontal, Vertical, Vertical, Horizontal. From 600px: card 1 across the top, 2 and 3 side by side, card 4 across the bottom.
+       Page without side navigation, 900px+ of row width: card 1 across the top, 2, 3 and 4 three across below (card 4 is under 520px there, so it stacks like 2 and 3).
+   Phones (under 768px) and rows under 600px: one card per row. Gap spacing/4, like every feature card grid. */
+.rvt-section-intro__grid.rvt-section-intro__grid--dynamic{grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){
+@container (min-width:600px){
+  .rvt-section-intro__grid.rvt-section-intro__grid--dynamic:has(>li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-section-intro__grid--dynamic>li:first-child:nth-last-child(n+3),.rvt-section-intro__grid--dynamic>li:nth-child(4){grid-column:1 / -1}
+}
+@container (min-width:900px){
+  body:not(.has-rail) .rvt-section-intro__grid.rvt-section-intro__grid--dynamic:has(>li:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:not(.has-rail) .rvt-section-intro__grid--dynamic>li:nth-child(4){grid-column:auto}
+}
 }
 
 /* ---------- Card Grid Page layout (2026-12-05) ---------- */
@@ -5486,7 +5514,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const SI_FEATURES = [
     {eyebrow: 'Academics', title: 'Choose from 200+ majors', desc: 'Study what you love, from nursing to music to business, with faculty who know your name.', img: 'img/layout-career-classroom.jpg', focus: '30% 30%'},
     {eyebrow: 'Campus life', title: 'Find your people', desc: 'Play a club sport, start a band or lead a cause in more than 750 student groups.', img: 'img/layout-details-nursing-study.jpg', focus: '60% 30%'},
-    {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.', img: 'img/layout-details-diploma.jpg', focus: '50% 30%'}
+    {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.', img: 'img/layout-details-diploma.jpg', focus: '50% 30%'},
+    {eyebrow: 'Careers', title: 'Graduate ready for what’s next', desc: 'Career coaches in every school help you land internships and plan your first job.', img: 'img/layout-details-career-fair.webp', focus: '50% 30%'}
   ];
   const SI_NEWS = [
     [{tag: 'Commencement', title: 'Winter graduates celebrate at Assembly Hall on December 19', iso: '2026-12-01', date: 'Dec 1, 2026', tags: []},
@@ -5497,7 +5526,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       'img/layout-details-career-fair.webp', 'Students lean over a table to sign in at a campus career fair.']
   ];
   const noBadge = (html, cls) => html.replace(new RegExp(`\\s*<span class="rvt-badge ${cls}">[\\s\\S]*?<\/span>`), '');
-  const siFeature = f => noBadge(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('vertical', 'image')), f.img, '', f.focus), 'rvt-card-feature__badge');
+  const siFeature = (f, o = 'vertical') => noBadge(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl(o === 'horizontal' ? 'horizontal' : 'vertical', 'image')), f.img, '', f.focus), 'rvt-card-feature__badge');
+  /* Feature card Grid layout (CMS radio, 2026-12-11): 'dynamic' or 'vertical' (All vertical). Returns each card's Orientation, in CMS order. */
+  const featureGridOrient = (layout, n) => {
+    const H = 'horizontal', V = 'vertical';
+    if (layout !== 'dynamic') return Array(n).fill(V);
+    return n <= 2 ? Array(n).fill(H) : n === 3 ? [H, V, V] : [H, V, V, H];
+  };
+  const featureGridClass = layout => layout === 'dynamic' ? 'featured rvt-section-intro__grid--dynamic' : 'featured';
   const siNews = n => noBadge(lpWith(NEWS, 'image', n[0], () => cardNewsEl('vertical', 'image', 'outlined'))
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${n[1]}" alt="${esc(n[2])}"`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, ''), 'rvt-card-news__featured');
@@ -5508,7 +5544,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const s = {...SECTION_INTRO[layout], align};
     if (layout === 'image') return lpSectionIntro({...s, media: imageHubEl('landscape', 'start')
       .replace(/\s*<p class="rvt-image-hub__intro">[\s\S]*?<\/p>/, '').replace(/\s*<figcaption[\s\S]*?<\/figcaption>/, '')});
-    if (layout === 'featured') return lpSectionIntro(s, SI_FEATURES.map(siFeature), 'featured');
+    if (layout === 'featured') return lpSectionIntro(s, SI_FEATURES.slice(0, 3).map(f => siFeature(f)), 'featured');
     if (layout === 'default') return lpSectionIntro({...s, event: siEvent()}, SI_NEWS.map(siNews), 'default');
     return lpSectionIntro(s);
   };
@@ -5523,9 +5559,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
     .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
   const sectionIntroSlotEl = (content, align) => {
-    const copy = {feature: 'featured', news: 'default', default: 'plain', list: 'plain', stats: 'image', intro: 'plain'}[content];
+    const copy = /^feature/.test(content) ? 'featured' : {news: 'default', default: 'plain', list: 'plain', stats: 'image', intro: 'plain'}[content];
     const s = {...SECTION_INTRO[copy], align};
-    if (content === 'feature') return lpSectionIntro(s, SI_FEATURES.map(siFeature), 'featured');
+    const fm = /^feature-(dynamic|vertical)-([1-4])$/.exec(content); /* Feature cards: Grid layout + card count */
+    if (fm) { const n = +fm[2], o = featureGridOrient(fm[1], n); return lpSectionIntro(s, SI_FEATURES.slice(0, n).map((f, i) => siFeature(f, o[i])), featureGridClass(fm[1])); }
     if (content === 'news') return lpSectionIntro(s, SI_NEWS.map(siNews), 'default');
     if (content === 'default') return lpSectionIntro({...s, meta: 'Student services', title: 'Help when you need it', body: 'From advising to housing to health care, these offices are here for you.', link: 'All student services'}, SI_DEFAULTS.map(siDefault), 'cards');
     if (content === 'list') return lpSectionIntro({...s, meta: 'Academics', title: 'Find your major', body: 'Explore a few of the more than 200 majors at IU Bloomington.', link: 'All degrees', media: listHubEl('single', false, false)});
@@ -5588,7 +5625,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       variantLabel: 'Select content', // the dropdown picks what sits in the Content area (2026-12-04)
       variants: [
         {id: 'intro', label: 'Intro only'}, // starts on Intro only (2026-12-08)
-        {id: 'feature', label: 'Feature cards'},
+        {id: 'feature-dynamic-4', label: 'Feature cards, Dynamic, 4 cards'}, // Grid layout: Dynamic (2026-12-11)
+        {id: 'feature-dynamic-3', label: 'Feature cards, Dynamic, 3 cards'},
+        {id: 'feature-dynamic-2', label: 'Feature cards, Dynamic, 2 cards'},
+        {id: 'feature-vertical-3', label: 'Feature cards, All vertical'},
         {id: 'news', label: 'News cards'},
         {id: 'default', label: 'Default cards'},
         {id: 'list', label: 'List hub'},
@@ -6682,8 +6722,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.',
           img: 'img/index-card-feature-03.webp', focus: ''}
       ];
-      const featureCard = f => {
-        const html = lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl('vertical', 'image')), f.img, '', f.focus);
+      const featureCard = (f, o = 'vertical') => {
+        const html = lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl(o, 'image')), f.img, '', f.focus);
         return html.replace(/\s*<span class="rvt-badge rvt-card-feature__badge">[\s\S]*?<\/span>/, '');
       };
       const newsCard = n => lpNews(n[0], n[1], n[2]).replace(/\s*<span class="rvt-badge rvt-card-news__featured">[\s\S]*?<\/span>/, '');
@@ -6719,7 +6759,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ], '*Statistics are current as of 2024'))}
       </div>
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
-        body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
+        body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map((f, i, a) => featureCard(f, featureGridOrient('dynamic', a.length)[i])), featureGridClass('dynamic'))}</section>
       <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
           body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>

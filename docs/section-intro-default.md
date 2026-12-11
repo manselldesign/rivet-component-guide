@@ -34,6 +34,10 @@ One kind of card for the whole row. Never mix kinds.
 - **News cards:** Stories with a date, like campus news
 - **Default cards:** Resources and services, like advising or housing
 
+### Grid layout (Feature cards)
+- **Dynamic:** Mixes wide and tall cards, so a short row of big highlights doesn't look like a list. Up to 4 cards. Suggested on Index pages
+- **All vertical:** Same-size cards in even rows. Up to 12 cards. Suggested on Card grid pages
+
 ### Columns
 - **3 columns:** Most rows. It fits three to six cards
 - **2 columns:** Two big items, like a pair of programs
@@ -93,4 +97,7 @@ The card row is part of the section intro, not a component editors pick on its o
 | Columns | Follow the row's own width, not the window: 1 under 600px, 2 from 600px, 3 from 900px, 4 from 1280px (4-column rows only) | 1 |
 | Sidebar | From 900px of row width: 1/3 + 2/3 (`1fr 2fr`). The wide cell holds a horizontal `rvt-card` | 1, stacked |
 | Leftover card | Wraps below, flush left, the same width as the others | Full width |
+| Feature cards, All vertical | Every card Vertical. The column rules above | 1 |
+| Feature cards, Dynamic (`rvt-section-intro__grid--dynamic`) | The template sets each card's orientation from the count. 1 or 2 cards: Horizontal, one per row. 3: Horizontal, Vertical, Vertical; from 600px of row width card 1 runs across the top, cards 2 and 3 sit side by side. 4: Horizontal, Vertical, Vertical, Horizontal; cards 1 and 4 run across, 2 and 3 side by side. On a page with no side navigation, from 900px: card 1 across, cards 2, 3 and 4 three across | 1, every card |
+| Gap, feature cards | `spacing/4` (4px) | `spacing/4` (4px) |
 | Card padding | `spacing/24` (24px) all sides | Same |

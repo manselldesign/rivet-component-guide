@@ -42,7 +42,7 @@ One column, top to bottom. The hero always starts the page and the footer block 
 | --- | --- | --- | --- |
 | Hero (Statement, Feature or Split) | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Featured cards with intro, three across | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Featured cards with intro, Dynamic grid | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text essay | Centered, 640px | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | List hub, text with links | Content width, Crimson band | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -74,7 +74,7 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Feature, Left, three across, with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Feature, Left, Grid layout Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Text Essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |
 | [List hub](#list-hub/cms) | Text with links | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
@@ -167,7 +167,7 @@ Check these before the page goes live.
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links all share the same left and right edges | Full content width |
 | Reading width | Long body text (section intros, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |
 | Stat group | Four across without side navigation; two by two with it. Stickers and note on. Lines run edge to edge; content flush left | Stacked |
-| Featured cards | Section intro (Featured card grid, Left): meta, title, body, button on the right, bottom-aligned, `spacing/responsive/2xl` from the text. Three `rvt-card-feature` (Image) cards, `spacing/16` apart, `spacing/responsive/xs` below the intro, no Featured badge. Under 900px of row width: two across, the third wraps flush left. Under 600px: stacked | Stacked, button below the text, cards 24px apart |
+| Featured cards | Section intro (Featured card grid, Left): meta, title, body, button on the right, bottom-aligned, `spacing/responsive/2xl` from the text. `rvt-card-feature` (Image) cards in the Dynamic grid layout, `spacing/4` apart, `spacing/responsive/xs` below the intro, no Featured badge. 3 cards: one wide card across the top, two below. 4 cards: one wide card on top, three below (two below and one wide at the bottom with side navigation). 2 or fewer: wide cards, one per row. Under 600px of row width: stacked | Stacked, button below the text, cards 24px apart |
 | Card padding | 24px on every side | Same |
 | Text essay | Centered, one 640px column: sticker (96px), eyebrow, title, paragraphs, up to two buttons. No subheading or list | Full width, sticker 64px |
 | Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |

@@ -406,103 +406,234 @@
           "reveals": {
            "Category, images": [
             {
-             "id": "cards",
-             "type": "multiple",
-             "label": "Cards, up to 12",
-             "itemLabel": "Card",
-             "fields": [
-              {
-               "id": "image",
-               "type": "file",
-               "label": "Image",
-               "required": true,
-               "help": "JPG or WEBP, 900 × 600px."
-              },
-              {
-               "id": "alt",
-               "type": "text",
-               "label": "Alt text",
-               "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
-              },
-              {
-               "id": "title",
-               "type": "text",
-               "label": "Title",
-               "required": true,
-               "help": "Limit to a short phrase.",
-               "summary": true
-              },
-              {
-               "id": "description",
-               "type": "textarea",
-               "label": "Description",
-               "help": "Optional. One or two sentences.",
-               "maxChars": 160
-              },
-              {
-               "id": "link",
-               "type": "link",
-               "label": "Link",
-               "required": true,
-               "help": "The whole card links here."
-              }
+             "id": "gridLayout",
+             "type": "radio",
+             "label": "Grid layout",
+             "options": [
+              "Dynamic",
+              "All vertical"
              ],
-             "min": 1,
-             "max": 12,
-             "defaults": [
-              {
-               "title": "Visit campus"
-              },
-              {
-               "title": "Cost and aid"
-              },
-              {
-               "title": "Apply"
-              }
-             ],
-             "collapsed": true
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). All vertical lines up same-size cards, up to 12 (suggested on Card grid pages).",
+             "reveals": {
+              "Dynamic": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 4",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 4,
+                "defaults": [
+                 {
+                  "title": "Visit campus"
+                 },
+                 {
+                  "title": "Cost and aid"
+                 },
+                 {
+                  "title": "Apply"
+                 }
+                ],
+                "collapsed": true
+               }
+              ],
+              "All vertical": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 12",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 12,
+                "defaults": [
+                 {
+                  "title": "Visit campus"
+                 },
+                 {
+                  "title": "Cost and aid"
+                 },
+                 {
+                  "title": "Apply"
+                 }
+                ],
+                "collapsed": true
+               }
+              ]
+             },
+             "default": "All vertical"
             }
            ],
            "Category, stickers": [
             {
-             "id": "cards",
-             "type": "multiple",
-             "label": "Cards, up to 12",
-             "itemLabel": "Card",
-             "fields": [
-              {
-               "id": "sticker",
-               "type": "sticker",
-               "label": "Sticker",
-               "required": true
-              },
-              {
-               "id": "title",
-               "type": "text",
-               "label": "Title",
-               "required": true,
-               "help": "Limit to a short phrase.",
-               "summary": true
-              },
-              {
-               "id": "description",
-               "type": "textarea",
-               "label": "Description",
-               "help": "Optional. One or two sentences.",
-               "maxChars": 160
-              },
-              {
-               "id": "link",
-               "type": "link",
-               "label": "Link",
-               "required": true,
-               "help": "The whole card links here."
-              }
+             "id": "gridLayout",
+             "type": "radio",
+             "label": "Grid layout",
+             "options": [
+              "Dynamic",
+              "All vertical"
              ],
-             "min": 1,
-             "max": 12,
-             "collapsed": true
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). All vertical lines up same-size cards, up to 12 (suggested on Card grid pages).",
+             "reveals": {
+              "Dynamic": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 4",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "sticker",
+                  "type": "sticker",
+                  "label": "Sticker",
+                  "required": true
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 4,
+                "collapsed": true
+               }
+              ],
+              "All vertical": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 12",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "sticker",
+                  "type": "sticker",
+                  "label": "Sticker",
+                  "required": true
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 12,
+                "collapsed": true
+               }
+              ]
+             },
+             "default": "All vertical"
             }
            ],
            "Default": [
