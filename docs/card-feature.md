@@ -37,6 +37,17 @@ The card always uses the opposite color of its section, so it stands out. It swi
 
 In a grid, feature cards sit close together (4px apart), so the row reads as one block of choices.
 
+> [!default] Why feature cards look different
+> Most card grids are rows of same-size cards, and a page full of them starts to blur together. Feature cards break that pattern on purpose:
+> - **Opposite color:** a crimson card on a light page pulls the eye, so the main topics stand out from Default cards
+> - **Dynamic grid:** mixes one wide card with tall ones, so a short row of big topics doesn't read like another list
+>
+> Use All vertical on pages that are mostly cards, like a Card grid page, so the cards line up evenly.
+
+### Grid layout
+- **Dynamic:** Up to 4 cards. The first card runs wide across the top and the rest sit below it, tall. With 2 cards, both run wide. Suggested for Index pages
+- **All vertical:** Up to 12 same-size cards in even rows. Suggested for Card grid pages
+
 ### Optional parts
 - **Badge:** One short label, like "New"
 - **Eyebrow:** A small tag above the title, like the section name
