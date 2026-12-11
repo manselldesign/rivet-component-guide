@@ -107,6 +107,7 @@
 	--rvt-type-size-responsive-29-48: 48px;
 	--rvt-type-size-responsive-36-54: 54px;
 	--rvt-type-size-responsive-36-68: 68px;
+	--rvt-type-size-responsive-36-80: 80px;
 	--rvt-type-line-height-12: 12px;
 	--rvt-type-line-height-14: 14px;
 	--rvt-type-line-height-16: 16px;
@@ -125,6 +126,7 @@
 	--rvt-type-line-height-responsive-36-40: 40px;
 	--rvt-type-line-height-responsive-36-56: 56px;
 	--rvt-type-line-height-responsive-36-68: 68px;
+	--rvt-type-line-height-responsive-36-80: 80px;
 	--rvt-font-tracking-none: 0px;
 	--rvt-font-tracking-2xs: 0.1px;
 	--rvt-font-tracking-xs: 0.25px;
@@ -233,6 +235,7 @@
 		--rvt-type-size-responsive-29-48: 29px;
 		--rvt-type-size-responsive-36-54: 36px;
 		--rvt-type-size-responsive-36-68: 36px;
+		--rvt-type-size-responsive-36-80: 36px;
 		--rvt-type-line-height-responsive-24-28: 24px;
 		--rvt-type-line-height-responsive-24-32: 24px;
 		--rvt-type-line-height-responsive-28-32: 28px;
@@ -243,6 +246,7 @@
 		--rvt-type-line-height-responsive-36-40: 36px;
 		--rvt-type-line-height-responsive-36-56: 36px;
 		--rvt-type-line-height-responsive-36-68: 36px;
+		--rvt-type-line-height-responsive-36-80: 36px;
 		--rvt-font-width-expanded: 125%;
 		--rvt-type-paragraph-spacing-md: 24px;
 		--rvt-type-paragraph-spacing-lg: 32px;
@@ -757,6 +761,7 @@
 }
 
 :root {
+	--rvt-font-display-3xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-80)/var(--rvt-type-line-height-responsive-36-80) var(--rvt-font-family-sans-display);
 	--rvt-font-display-2xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-68)/var(--rvt-type-line-height-responsive-36-68) var(--rvt-font-family-sans-display);
 	--rvt-font-display-xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display);
 	--rvt-font-display-xl-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display);

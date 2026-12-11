@@ -25,6 +25,11 @@ Opens a page with a bold headline and one to three large photos, plus an optiona
 - **Double image:** Two square photos side by side. Use it to pair two related moments, like a lab and a classroom
 - **Triple image:** Three square photos. Use it to show range, like students, faculty and campus
 
+### Headline size
+Set automatically from the headline's length. Nobody picks it.
+- **Large (80px):** 40 characters or fewer, like "Your Hoosier story starts here"
+- **Standard (68px):** 41 characters or more. A long headline steps down instead of crowding the photos
+
 ### Optional parts
 - **Metadata:** A short label above the headline, like the school or campaign name
 - **Body:** One short paragraph of intro
@@ -33,10 +38,11 @@ Opens a page with a bold headline and one to three large photos, plus an optiona
 - **Card:** Leave it out when there's nothing timely to feature
 
 ## Writing tips
-- **Headline:** Short and bold. A few words that state the big idea
+- **Headline:** Short and bold. 40 characters or fewer gets the large size
 - **Intro:** One or two sentences
 - **Buttons:** Start with a verb, like "Explore programs" or "Give now"
-- **Photos:** Pick ones that still work when cropped to a square on mobile
+- **Photos:** At least 2400px wide. They run edge to edge on large screens, so small files look blurry
+- **Crop:** Pick photos that still work as a square on mobile
 - **Alt text:** Say what the photo shows, not "image of"
 
 ## Accessibility checklist
@@ -57,7 +63,10 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 **Shared rules**
 
 - **Background:** `background/default`, no bottom line
-- **Container:** centered 1392px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
+- **Container:** text, buttons and the card sit in the centered 1392px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
+- **Headline length:** the component counts the headline's characters. 40 or fewer adds `rvt-hero-statement--title-lg` (`display/3xl/caps`, 80px). 41 or more keeps `display/2xl/caps` (68px). Count after trimming spaces
+- **Full-bleed photos:** the photo row ignores the page gutter and runs to the window's edges, up to 2560px wide, then centers. Beside the side menu it runs from the menu's edge to the window's right edge. Max 720px tall; extra width crops from the bottom. No sideways scroll
+- **Photo files:** uploads at least 2400px wide. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
 - **Alignment:** text, buttons and metadata are centered
 - **Buttons:** primary `rvt-link` Strong, Extra-large, comes first (left on Desktop, top on Mobile); secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width, crop to fit, `spacing/8` apart
@@ -69,13 +78,15 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Outer padding | `spacing/responsive/md` bottom (40px); no top padding (the text block has its own) | `spacing/responsive/md` top and bottom (32px); `spacing/24` left and right on each block (24px) |
 | Text block | Centered, `spacing/responsive/5xl` top (128px), `spacing/responsive/lg` bottom (48px) | Centered, starts at the top padding |
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
-| Headline | `display/2xl/caps` (68 / 68px, `type/size/responsive/36-68`, `type/line-height/responsive/36-68`, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`, full width. Fluid: 36px at 375px of hero width to 68px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (36 / 36, 50 / 52, 68 / 68px) | `display/2xl/caps` (36 / 36px) at 375px |
+| Headline, 40 characters or fewer | `display/3xl/caps` (80 / 80px, `type/size/responsive/36-80`, `type/line-height/responsive/36-80`, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`, full width, `text-wrap: balance`. Class `rvt-hero-statement--title-lg`. Fluid: 36px at 375px of hero width to 80px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (36 / 36, 58 / 60, 80 / 80px) | `display/3xl/caps` (36 / 36px) at 375px |
+| Headline, 41 characters or more | `display/2xl/caps` (68 / 68px, `type/size/responsive/36-68`, `type/line-height/responsive/36-68`, same weight, width, axes and case), `text/brand`, full width, `text-wrap: balance`. Fluid: 36px at 375px of hero width to 68px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (36 / 36, 50 / 52, 68 / 68px) | `display/2xl/caps` (36 / 36px) at 375px |
 | Body | `body/md/regular` (20 / 28px, `type/size/responsive/18-20`, `type/line-height/responsive/24-28`, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, max width `layout/reading-width` (800px), centered; `spacing/24` above (24px). Fluid: 18px at 375px of hero width to 20px at 1024px or wider, always a whole pixel (18 / 24, 19 / 28, 20 / 28px). Larger than Hero – Feature and Hero – Split on purpose | `body/md/regular` (18 / 24px) at 375px; `spacing/20` above (20px) |
 | Buttons | Side by side and centered, `spacing/responsive/lg` above (48px), `spacing/16` gap (16px), wrapping when there isn't room; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Side by side and centered when both fit on one line, otherwise they wrap and stack; each button hugs its label, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
+| Photo row | Runs to the window's edges (beside the side menu: from the menu's edge to the window's right edge), up to 2560px wide, centered; max 720px tall, cropped from the bottom (`object-fit: cover`, top middle kept). The text and card stay on the content grid | Runs to the screen's edges (no gutter) |
 | Photos, Single | One photo, 2:1, full width | `spacing/responsive/xs` above (24px); one photo, 8:5, full width |
 | Photos, Double | Two squares side by side, sharing the width | `spacing/responsive/xs` above (24px); two squares side by side |
 | Photos, Triple | Three squares side by side, sharing the width | `spacing/responsive/xs` above (24px); two squares side by side, then one below at the same size, on the left |
-| Card | 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges; `spacing/16` padding all sides (16px) | Full width below the photos, `spacing/8` above (8px); `spacing/16` padding all sides (16px) |
+| Card | 700px wide (never wider than the photos), overlapping the photos, lined up with the content's right edge and the photos' bottom edge; `spacing/16` padding all sides (16px) | Full width below the photos, `spacing/8` above (8px); `spacing/16` padding all sides (16px) |
 | Card sticker | 48px megaphone sticker (Crimson, with container, the same in every theme), to the left of the text; `spacing/8` gap (8px); the text starts `spacing/4` lower (4px) | 48px megaphone, above the text; `spacing/8` below (8px) |
 | Card tag | `tag/sm/regular` (12 / 16px, Roboto Mono, 0.5px `--rvt-font-tracking-sm`), `text/on-brand-fixed`, 2px inset on the left to line up optically; `spacing/4` below (4px) | Same |
 | Card title | `action/lg/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/on-brand-fixed`, up to 3 lines | Same |
@@ -84,6 +95,6 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Card focus | 2px `border/accent-strong` ring, 2px outside the card | Same |
 
 ### Desktop and mobile
-- **Desktop:** Photos sit in a row below the text, and the card overlaps their bottom right corner
-- **Mobile:** Everything stacks except the buttons, which stay side by side when they fit and stack when the labels are too long. Buttons are sized to their labels and the card sits below the photos
+- **Desktop:** Photos run edge to edge below the text. The card overlaps their bottom, lined up with the content's right edge
+- **Mobile:** Everything stacks except the buttons, which stay side by side when they fit and stack when the labels are too long. Buttons are sized to their labels. Photos run edge to edge and the card sits below them
 

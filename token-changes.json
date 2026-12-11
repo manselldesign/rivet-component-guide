@@ -45,7 +45,7 @@
     "themeColors": 156,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
-    "textStyles": 82,
+    "textStyles": 83,
     "textStylesThatAreRenameOnly": 21,
     "spacing": 19,
     "shadows": 6,
@@ -58,6 +58,14 @@
       "use": {
         "headline": "--rvt-font-display-2xl-caps",
         "intro": "--rvt-font-body-md-regular"
+      }
+    },
+    {
+      "component": "Hero – Statement",
+      "change": "Headline size and full-bleed photos (2026-12-11). Headlines of 40 characters or fewer use the new display/3xl/caps (80/80 desktop, 36/36 mobile); longer ones keep display/2xl/caps. The component counts the characters and adds rvt-hero-statement--title-lg. Photos run past the page gutter to the window edge (or the side menu's edge), up to 2560px wide and 720px tall.",
+      "use": {
+        "headline (40 characters or fewer)": "--rvt-font-display-3xl-caps",
+        "headline (41 or more)": "--rvt-font-display-2xl-caps"
       }
     },
     {
@@ -2872,6 +2880,34 @@
         "note": "Each Figma text style becomes one --rvt-font-* shorthand (font: weight size/line-height family). The shorthand never carries width or extra axes: 'spec' lists every axis the style uses in Figma (width, ytas, ytlc, slant) and 'alsoSet' is exactly what to declare after the shorthand (font-stretch, font-variation-settings, letter-spacing, text-transform, text-decoration). Declare font-stretch after the shorthand, which resets it. 'rename' = same values as today's code token; 'rename + value change' = closest code token, valueChanges lists what moves to Figma's spec; 'add' = no code token yet.",
         "styles": [
           {
+            "name": "display/3xl/caps",
+            "css": "--rvt-font-display-3xl-caps",
+            "spec": {
+              "font": "Roboto Flex",
+              "weight": 825,
+              "width": 100,
+              "size": {
+                "desktop": 80,
+                "mobile": 36
+              },
+              "lineHeight": {
+                "desktop": 80,
+                "mobile": 36
+              },
+              "textTransform": "uppercase",
+              "slant": -10
+            },
+            "codeToday": null,
+            "action": "add",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-80)/var(--rvt-type-line-height-responsive-36-80) var(--rvt-font-family-sans-display)",
+            "alsoSet": {
+              "font-stretch": "var(--rvt-font-width-normal)",
+              "font-variation-settings": "var(--rvt-font-axes-display-caps)",
+              "text-transform": "uppercase"
+            },
+            "usedBy": "Hero – Statement headline when it is 40 characters or fewer (2026-12-11). Longer headlines keep display/2xl/caps"
+          },
+          {
             "name": "display/2xl/caps",
             "css": "--rvt-font-display-2xl-caps",
             "spec": {
@@ -4826,6 +4862,14 @@
           "action": "add"
         },
         {
+          "name": "type/size/responsive/36-80",
+          "css": "--rvt-type-size-responsive-36-80",
+          "desktop": 80,
+          "mobile": 36,
+          "codeToday": null,
+          "action": "add"
+        },
+        {
           "name": "type/size/42",
           "css": "--rvt-type-size-42",
           "value": 42,
@@ -4951,6 +4995,15 @@
           "name": "type/line-height/responsive/36-68",
           "css": "--rvt-type-line-height-responsive-36-68",
           "desktop": 68,
+          "mobile": 36,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-09: 70 → 68 so it sits on the 4px grid; renamed from type/line-height/36-70."
+        },
+        {
+          "name": "type/line-height/responsive/36-80",
+          "css": "--rvt-type-line-height-responsive-36-80",
+          "desktop": 80,
           "mobile": 36,
           "codeToday": null,
           "action": "add",

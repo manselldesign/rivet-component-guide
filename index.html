@@ -1510,6 +1510,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Drawn in the border's own space (so the height matches Figma), stretched 100vw each way and clipped at the page edge. Beside a side menu it stops at the menu's border. */
 .rvt-hero-profile--default .rvt-hero-profile__inner::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
 #app:has(.rvt-hero-profile--default){overflow-x:clip}
+#app:has(.rvt-hero-statement){overflow-x:clip} /* full-bleed photos (2026-12-11) never add a sideways scroll */
 .rvt-hero-profile__media{flex:none;display:flex;align-items:flex-end}
 /* Desktop (2026-12-01): text on the left, photo on the right, spacing/responsive/lg apart, top aligned. Breadcrumbs lead the text column, so they start flush left
    like every other hero; the photo's top lines up with the breadcrumbs. The download button sits between text and photo, on the photo's left, lined up with its bottom.
@@ -1717,7 +1718,10 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-hero-statement__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-2xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+  font:var(--rvt-font-display-2xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;text-wrap:balance}
+/* Headline length (2026-12-11): the component counts the headline's characters. 40 or fewer adds rvt-hero-statement--title-lg, which uses display/3xl/caps (80 / 80px);
+   41 or more keeps display/2xl/caps (68 / 68px). Mobile is 36 / 36px either way. Nobody picks it: long headlines can't break the hero. */
+.rvt-hero-statement--title-lg .rvt-hero-statement__title{font:var(--rvt-font-display-3xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps)}
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
@@ -1770,9 +1774,10 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
      Photos spacing/responsive/xs above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
      Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
   .rvt-hero-statement{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);
-    --rvt-type-size-responsive-36-68:36px;--rvt-type-line-height-responsive-36-68:var(--rvt-type-line-height-36);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);padding:var(--rvt-spacing-responsive-md) 0}
+    --rvt-type-size-responsive-36-68:36px;--rvt-type-line-height-responsive-36-68:var(--rvt-type-line-height-36);--rvt-type-size-responsive-36-80:36px;--rvt-type-line-height-responsive-36-80:var(--rvt-type-line-height-36);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);padding:var(--rvt-spacing-responsive-md) 0}
   .rvt-hero-statement__text{padding:0}
   .rvt-hero-statement__title{font-size:var(--rvt-type-size-responsive-36-68);line-height:var(--rvt-type-line-height-responsive-36-68)}
+  .rvt-hero-statement--title-lg .rvt-hero-statement__title{font-size:var(--rvt-type-size-responsive-36-80);line-height:var(--rvt-type-line-height-responsive-36-80)}
   .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-18-20);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-statement__actions{padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-responsive-xs)}
@@ -1788,11 +1793,23 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   /* Headline display/2xl/caps, 36px up to 68px; line height equals the size, rounded up to the 4px grid (36/36, 50/52, 68/68). */
   .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0493066),68px),1px);
     font-size:var(--hst-title);line-height:round(up,var(--hst-title),4px)}
+  /* 40 characters or fewer: 36px up to 80px over the same range (36/36, 58/60, 80/80). */
+  .rvt-hero-statement--title-lg .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0677966),80px),1px)}
   /* Body body/md/regular, 18px up to 20px (18/24, 19/28, 20/28). */
   .rvt-hero-statement__body{--hst-body:round(nearest,clamp(18px,calc(18px + (100cqi - 375px) * 0.0030817),20px),1px);
     font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.4),4px)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-hero-statement__button,.rvt-hero-statement__button svg{transition:none}}
+/* Full-bleed photos (2026-12-11). On a page (the layout examples), from 768px of hero width the photo row runs past the page gutters to the window's edges,
+   up to 2560px wide (then it stops and centers). Beside the side menu (1024px and up) it runs from the menu's edge to the window's right edge, never over the menu.
+   Photos never grow taller than 720px: extra width crops from the bottom (object-fit: cover keeps the top middle). Text and the card stay on the content grid.
+   Phones already run the photos edge to edge (rule above). Inside a component page's example box the photos stay in the box. */
+:root{--hero-rail:0px}
+@media (min-width:1024px){body.has-rail{--hero-rail:var(--rail-w)}}
+@container (min-width:768px){
+  body.is-frame .rvt-hero-statement__photos{--hero-bleed-w:min(calc(100vw - var(--hero-rail)),2560px);width:var(--hero-bleed-w);margin-inline:calc(50% - var(--hero-bleed-w) / 2)}
+  body.is-frame .rvt-hero-statement__photo img{max-height:720px}
+}
 /* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------
    Trail: one row that wraps, spacing/4 between items and between wrapped lines. Every item is 20px tall.
    Separator: 12px rvt-chevron-right-12 in icon/brand, spacing/4 after every item except the current page; it never changes on hover.
@@ -5268,7 +5285,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   const heroStatementEl = layout => {
     const h = HERO_STATEMENT, c = h.card, n = {single: 1, double: 2, triple: 3}[layout] || 1;
-    return `<div class="rvt-hero-statement-wrap"><div class="rvt-hero-statement rvt-hero-statement--${layout}">
+    const titleLg = [...String(h.title).trim()].length <= 40 ? ' rvt-hero-statement--title-lg' : '';
+    return `<div class="rvt-hero-statement-wrap"><div class="rvt-hero-statement rvt-hero-statement--${layout}${titleLg}">
       <div class="rvt-hero-statement__text">
         <p class="rvt-hero-statement__meta">${esc(h.meta)}</p>
         <h3 class="rvt-hero-statement__title">${esc(h.title)}</h3>

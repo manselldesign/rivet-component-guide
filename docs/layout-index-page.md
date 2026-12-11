@@ -28,7 +28,7 @@ On Mobile, both are one column with no side navigation.
 
 ### Hero types
 
-- **Statement (one, two or three images):** Centered headline over photos, with an optional card for a deadline or news. Use when photos tell the story
+- **Statement (one, two or three images):** Centered headline over edge-to-edge photos, with an optional card for a deadline or news. Use when photos tell the story
 - **Feature:** Headline and "On this page" list beside a wide photo. Use when readers need to jump down the page
 - **Split:** Text beside a tall photo, with an "On this page" list. Use with one strong image
 
