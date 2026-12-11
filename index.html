@@ -788,28 +788,28 @@ body.is-frame .site-header__badge{display:none}
    spacing/20 top, spacing/24 sides and bottom.
    Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon/default).
      Hover/focus: label and arrow text/inverse-strong, no underline (prototype v1.4 A6).
-   Section title: spacing/responsive/sm under the back link, body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
+   Section title: spacing/20 under the back link (title starts 64px down: 20 + 24 + 20), body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
    Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon/default), then a 1px border/default line,
-     so each one-line item takes 45px. Title action/sm/regular text/strong (every state stays regular weight).
+     drawn inside, so each one-line item takes 44px (4px grid). Title action/sm/regular text/strong (every state stays regular weight).
      Hover: text/accent + underline, chevron icon/accent (instant, like every link).
      Selected (aria-current="page"): action/sm/regular text/accent + underline, no chevron; hover keeps it.
      Focus: text/accent + underline, chevron icon/accent, 2px border/accent ring spacing/2 outside the item.
      Chevron sits in a 20px line box so it centers on the label's first line; rows without one stop spacing/4 short of the edge.
    Underlines use the font's own position, 1px thick. Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
 .rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
-  box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) calc(var(--rvt-spacing-24) + 1px) var(--rvt-spacing-24) var(--rvt-spacing-24)}
+  box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-24)}
 .rvt-sidenav__back{display:flex;width:max-content;align-items:center;gap:var(--rvt-spacing-8);height:24px;padding:0;border:0;background:none;cursor:pointer;
   color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong)}
 .rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-inverse-strong)}
-.rvt-sidenav__menu{padding-top:var(--rvt-spacing-responsive-sm)}
+.rvt-sidenav__menu{padding-top:var(--rvt-spacing-20)}
 .rvt-sidenav__title{margin:0;padding-bottom:var(--rvt-spacing-12);box-shadow:inset 0 -1px 0 var(--rvt-border-default);color:var(--rvt-text-strong);
   font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__title:focus{outline:none}
 .rvt-sidenav__list{list-style:none;margin:0;padding:0}
-.rvt-sidenav__list li{margin:0;padding:0;border-bottom:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+.rvt-sidenav__list li{margin:0;padding:0;box-shadow:inset 0 -1px 0 var(--rvt-border-default)}
 .rvt-sidenav__item{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);box-sizing:border-box;width:100%;margin:0;
   padding:var(--rvt-spacing-12) 0;border:0;background:none;cursor:pointer;text-align:left;
   color:var(--rvt-text-strong);text-decoration:none;
