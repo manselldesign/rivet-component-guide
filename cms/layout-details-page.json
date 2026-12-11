@@ -932,7 +932,7 @@
          {
           "id": "items",
           "type": "multiple",
-          "label": "Links, 2 to 8",
+          "label": "Links, 2 to 5",
           "itemLabel": "Link",
           "fields": [
            {
@@ -957,7 +957,7 @@
            }
           ],
           "min": 2,
-          "max": 8,
+          "max": 5,
           "collapsed": true
          }
         ],
@@ -1911,7 +1911,7 @@
        {
         "id": "quickLinkItems",
         "type": "multiple",
-        "label": "Links, 2 to 8",
+        "label": "Links, 2 to 5",
         "itemLabel": "Link",
         "fields": [
          {
@@ -1929,7 +1929,7 @@
          }
         ],
         "min": 2,
-        "max": 8
+        "max": 5
        }
       ]
      },

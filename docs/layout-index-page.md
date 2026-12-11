@@ -44,9 +44,9 @@ One column, top to bottom. The hero always starts the page and the footer block 
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Featured cards with intro, Dynamic grid | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text essay | Centered, 640px | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| List hub, image with links | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| List hub, text with links | Content width, Crimson band | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Billboards | Content width, same Crimson band | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Billboards | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | News cards with intro, three across | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Quote | Full width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Callout | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -76,9 +76,9 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | Feature, Left, Grid layout Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Text Essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [List hub](#list-hub/cms) | Image with links, 5 links | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |
-| [List hub](#list-hub/cms) | Text with links | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
-| [Billboard](#billboard/cms) | Stacked | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+| [Billboard](#billboard/cms) | Stacked | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | News, Centered, three across, with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
 | [Callout](#callout/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
@@ -153,7 +153,7 @@ Check these before the page goes live.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Order | Hero, stat group, featured cards, text essay, image hub, Crimson band (list hub, billboards), news cards, quote, callout, quick links, footer | Same |
+| Order | Crimson band (hero, stat group), featured cards, text essay, list hub, image hub, billboards, news cards, Crimson quote, callout, quick links, footer | Same |
 | Spacing rule | Space goes on top only. Components have no outside space, so sections can be added, removed or reordered | Same |
 | Space above the hero | `layout/page-top` (96px). With side navigation the menu starts lower so its title lines up with the hero's first line. The hero has no top or bottom space of its own | `layout/page-top` (60px) |
 | Hero | Statement (one, two or three images), Feature or Split, all optional parts on. Headline is the page's `h1`. No breadcrumbs | Same |
@@ -171,7 +171,7 @@ Check these before the page goes live.
 | Card padding | 24px on every side | Same |
 | Text essay | Centered, one 640px column: sticker (96px), eyebrow, title, paragraphs, up to two buttons. No subheading or list | Full width, sticker 64px |
 | Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |
-| List hub, text with links | Intro (kicker, `h2` headline, lede, button) on the left, "On this page" links on the right. Links only | Stacked |
+| List hub, image with links | Photo on the left, eyebrow and 5 links on the right (degree levels in the example). Links only. A list hub holds up to 5 links | Stacked |
 | Billboards | Two, `spacing/responsive/2xl` apart: the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, 48px apart |
 | News cards | Section intro (Default card grid, Centered): meta, title and button, centered, `spacing/responsive/xs` above the cards. Three `rvt-card-news` (Image, Outlined), `spacing/16` apart, with the external link arrow and date, no tag badges. Under 900px: two across. Under 600px: stacked | Stacked, 24px apart |
 | Quote | Impact without side navigation; Compact beside it. Background edge to edge, content flush left. Crimson on a Light page; follows the page on Dark and Crimson | Impact |

@@ -4174,7 +4174,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <figcaption class="rvt-quote__by"><span class="rvt-quote__name">${esc(q.name)}</span><span class="rvt-quote__title">${esc(q.title)}</span></figcaption>
     </div></figure>`;
   };
-  const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Parking and game day guide'];
+  const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Away game travel', 'Parking and game day guide']; // list hubs start with 5 links (2026-12-11)
   /* Sample content; a layout passes its own (same shape) as the third argument. */
   const BILLBOARD = {img: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.', focus: '',
     eyebrow: 'Athletics', title: 'Game day starts at Memorial Stadium', desc: 'Join thousands of Hoosier fans this fall. Student, single-game, and season tickets are on sale now.',
@@ -6728,12 +6728,13 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       };
       const newsCard = n => lpNews(n[0], n[1], n[2]).replace(/\s*<span class="rvt-badge rvt-card-news__featured">[\s\S]*?<\/span>/, '');
       const linksOnly = titles => titles.map(title => ({title}));
-      const applyHub = lpSwap(LIST_HUB, {
-        text: {kicker: 'Admissions', headline: 'Start your IU story', lede: 'Everything you need to apply, visit and plan how to pay for college, all in one place.', link: 'How to apply'},
-        links: {eyebrow: 'Get started', items: linksOnly(['Apply to IU', 'Visit campus', 'Tuition and financial aid', 'Housing and dining'])}
-      }, () => listHubEl('text', false, false)).replace(/lh-eyebrow/g, 'lh-plan').replace(/<h3 class="rvt-list-hub__headline">([\s\S]*?)<\/h3>/, '<h2 class="rvt-list-hub__headline">$1</h2>');
+      /* Degree levels (2026-12-11, follows the Figma reference layout): list hub, Image with links, Light, 5 links (a list hub holds up to 5). */
+      const degreesHub = lpSwap(LIST_HUB, {
+        links: {eyebrow: 'Degrees by level', items: linksOnly(['Bachelor’s degrees', 'Master’s degrees', 'Doctoral degrees', 'Professional degrees', 'Certificates and minors'])},
+        image: {src: 'img/layout-details-commencement.webp', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'}
+      }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-degrees');
       const quickLinks = lpSwap(LIST_HUB, {
-        links: {eyebrow: 'Quick links', items: linksOnly(['Apply now', 'Request information', 'Tuition and costs', 'Talk to an admissions counselor'])},
+        links: {eyebrow: 'Quick links', items: linksOnly(['Apply now', 'Request information', 'Plan a campus visit', 'Tuition and costs', 'Talk to an admissions counselor'])},
         image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
       }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick');
       const callout = lpH(lpSwap(CALLOUTS, {sticker: {eyebrow: 'Visit', title: 'See IU for yourself',
@@ -6763,16 +6764,16 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
           body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>
+      <section class="wrap lp-sec lp-sec--head">${degreesHub}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
-      <div class="lp-band lp-band--theme" data-band><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
-      <div class="lp-band lp-band--theme" data-band>${lpSection(`<div class="lp-stack lp-stack--billboards">
+      ${lpSection(`<div class="lp-stack lp-stack--billboards">
         ${billboardEl(false, true, {...BILLBOARD, img: 'img/index-billboard-01.webp', alt: 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.', focus: '', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
           desc: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
-          links: ['Student tickets', 'Little 500', 'IU traditions', 'Join the Marching Hundred']})}
+          links: ['Student tickets', 'Little 500', 'Homecoming', 'IU traditions', 'Join the Marching Hundred']})}
         ${billboardEl(true, false, {...BILLBOARD, img: 'img/index-billboard-02.webp', alt: 'A professor talks with a student outside the U.S. Capitol in Washington, D.C.', focus: '',
           eyebrow: 'Careers', title: 'Graduate ready for what’s next', level: 2,
           desc: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.', button: 'See where Hoosiers go'})}
-      </div>`)}</div>
+      </div>`)}
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({align: 'centered', meta: 'News', title: 'What’s happening at IU', link: 'All news'}, news.map(newsCard), 'default')}</section>
       <section class="lp-band lp-band--quote" data-band>${lpQuote('I came for the campus and stayed for the people. I met my best friends my first week.', 'Priya Shah', 'Class of 2027, Kelley School of Business')}</section>
       ${lpSection(callout)}
@@ -6867,7 +6868,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>`)}
       ${lpNarrow(lpWith(CONTACTS, 'default', LP_CAREER.contact, () => cardContactEl('horizontal-default')))}
       <section class="wrap lp-sec lp-sec--head">${lpSwap(LIST_HUB, {
-        links: {eyebrow: 'Quick links', items: [{title: 'Book a career coaching appointment'}, {title: 'Find your school’s career center'}, {title: 'Sign up for the career newsletter'}]},
+        links: {eyebrow: 'Quick links', items: [{title: 'Book a career coaching appointment'}, {title: 'Find your school’s career center'}, {title: 'Search Handshake for jobs'}, {title: 'Find an internship'}, {title: 'Sign up for the career newsletter'}]},
         image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}
       }, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick')}</section>
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
@@ -7026,7 +7027,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       {eyebrow: 'Career skills', title: 'Certificates', desc: 'Show employers the focused skills they look for.', sticker: 'certificate'},
       {eyebrow: 'Financial aid', title: 'Paying for a second degree', desc: 'Add a major without adding stress. Your aid comes with you.', sticker: 'piggy-bank'}]},
     pages: [3, 4, 5], page: 4, last: 12,
-    quick: ['Request information', 'Schedule a campus visit', 'Find your academic advisor', 'Apply to IU'],
+    quick: ['Request information', 'Schedule a campus visit', 'Find your academic advisor', 'Explore majors', 'Apply to IU'],
     related: [
       {eyebrow: 'Admissions', title: 'What you need to apply to a major with extra requirements', desc: 'Some programs, like nursing and music, ask for an audition or a separate application.', meta: 'Admissions'},
       {eyebrow: 'Financial aid', title: 'Scholarships for students in every school', desc: 'Most schools at IU offer their own scholarships on top of campus awards.', meta: 'Financial aid'}],
@@ -7057,7 +7058,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {eyebrow: 'Dining', title: 'Pick a meal plan', desc: 'Eat at dining halls, food courts and cafés across campus.', meta: 'Change it by Sep 15', sticker: 'utensils'},
         {eyebrow: 'Technology', title: 'Get tech help', desc: 'Set up Wi-Fi, fix your laptop or reset your password.', meta: 'Help 24/7', sticker: 'browser-user'}]},
       pages: [3, 4, 5], page: 4, last: 9,
-      quick: ['Pay your bill', 'Book a health appointment', 'Report a lost student ID', 'Contact Student Central'],
+      quick: ['Pay your bill', 'Book a health appointment', 'Report a lost student ID', 'Find campus housing', 'Contact Student Central'],
       related: [
         {eyebrow: 'Campus life', title: 'Your first week on campus: a checklist', desc: 'Pick up your ID, set up your accounts and find your classes before the first day.', meta: 'Aug 10, 2026'},
         {eyebrow: 'Health', title: 'Free wellness workshops this semester', desc: 'Learn to manage stress, sleep better and cook on a budget.', meta: 'Sep 2, 2026'}],
@@ -7085,7 +7086,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         cgEv('8', 'Bloomington', 'Eskenazi Museum of Art late night open house', '2027-02-12', 'Feb 12, 2027', '6:00 PM – 9:00 PM', 'Eskenazi Museum of Art', ['Art', 'Free']),
         cgEv('9', 'Bloomington', 'Jacobs School opera: The Magic Flute', '2027-02-19', 'Feb 19, 2027', '7:30 PM – 10:30 PM', 'Musical Arts Center', ['Music', 'Opera'])]},
       pages: [3, 4, 5], page: 4, last: 15,
-      quick: ['See the full calendar', 'Buy student tickets', 'Submit an event', 'Get the weekly events email'],
+      quick: ['See the full calendar', 'Buy student tickets', 'Find campus venues', 'Submit an event', 'Get the weekly events email'],
       related: [
         {eyebrow: 'Traditions', title: 'Ten IU traditions to try before you graduate', desc: 'From the Little 500 to Hoosier Hysteria, here’s where to start.', meta: 'Traditions'},
         {eyebrow: 'Student groups', title: 'How to start your own student group', desc: 'Find three friends and an advisor, then register with the Office of Student Life.', meta: 'Student life'}],
@@ -7113,7 +7114,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {tag: 'Media School', title: 'Student filmmakers premiere their documentaries downtown', iso: '2026-11-10', date: 'Nov 10, 2026', tags: []},
         {tag: 'O’Neill School', title: 'Class project helps Bloomington plan new bike lanes', iso: '2026-10-27', date: 'Oct 27, 2026', tags: []}]},
       pages: [3, 4, 5], page: 4, last: 48,
-      quick: ['Subscribe to IU Today', 'Find an IU expert', 'Download IU photos and logos', 'Contact the news office'],
+      quick: ['Subscribe to IU Today', 'Find an IU expert', 'Download IU photos and logos', 'Read past news releases', 'Contact the news office'],
       related: [
         {eyebrow: 'Research', title: 'IU research by the numbers', desc: 'See how much IU spends on research and which fields lead the way.', meta: 'Facts and figures'},
         {eyebrow: 'About IU', title: 'A short history of IU Bloomington', desc: 'From one building in 1820 to a campus of more than 47,000 students.', meta: 'History'}],
@@ -7141,7 +7142,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         cgPerson('8', 'East and West Coast', 'Priya Nair', 'Admissions Counselor', 'pnair', '(812) 555-0108', 'She/her', ['New York', 'California']),
         cgPerson('9', 'International', 'Samuel Okafor', 'International Admissions Counselor', 'sokafor', '(812) 555-0109', 'He/him', ['Visas', 'English proficiency'])]},
       pages: [1, 2, 3], page: 1, last: 6, /* 6 pages so the Ellipsis shows after 3 (2026-12-10) */
-      quick: ['Apply to IU', 'Schedule a campus visit', 'Check your application status', 'Request information'],
+      quick: ['Apply to IU', 'Schedule a campus visit', 'Check your application status', 'Tuition and costs', 'Request information'],
       related: [
         {eyebrow: 'Apply', title: 'Application deadlines for fall 2027', desc: 'Apply by November 1 for early action and full scholarship consideration.', meta: 'Admissions'},
         {eyebrow: 'Visit', title: 'Plan your campus visit', desc: 'Tours run most weekdays and select Saturdays, with an admissions talk.', meta: 'Visit IU'}],
@@ -7219,7 +7220,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
         ['Friday', '8:00am – 5:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']],
       buttons: [{label: 'Schedule an appointment', external: false}, {label: 'Get directions', external: true}]},
-    quick: ['Start your application', 'Check your application status', 'Graduate program directory', 'Tuition and fees for graduate students']
+    quick: ['Start your application', 'Check your application status', 'Graduate program directory', 'Funding and assistantships', 'Tuition and fees for graduate students']
   };
   const lpCallout = c => lpH(lpSwap(CALLOUTS, {sticker: c}, () => calloutEl('left-sticker', 'normal')), 'rvt-callout__title', 2);
   layoutPages['layout-timeline-page'] = () => {
@@ -7270,7 +7271,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
         ['Friday', '8:00am – 5:00pm'], ['Saturday', '9:00am – 12:00pm'], ['Sunday', 'Closed']],
       buttons: [{label: 'Schedule a visit', external: false}, {label: 'Get directions', external: true}]},
-    quick: ['Find your admissions counselor', 'Apply to IU Bloomington', 'Plan a campus visit', 'Tuition and costs']
+    quick: ['Find your admissions counselor', 'Apply to IU Bloomington', 'Plan a campus visit', 'Tuition and costs', 'Scholarships and aid']
   };
   /* rvt-series-nav in a layout: Previous and Next people in the same series. */
   const lpSeriesNav = (items, label) => `<nav class="rvt-series-nav${items.length === 1 ? ' rvt-series-nav--single' : ''}" aria-label="${esc(label)}">${items.map(([kind, title]) => `<a class="rvt-series-nav__item" href="#" rel="${kind}">

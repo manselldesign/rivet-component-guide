@@ -1916,7 +1916,7 @@
          {
           "id": "items",
           "type": "multiple",
-          "label": "Links, 2 to 8",
+          "label": "Links, 2 to 5",
           "itemLabel": "Link",
           "fields": [
            {
@@ -1941,7 +1941,7 @@
            }
           ],
           "min": 2,
-          "max": 8,
+          "max": 5,
           "collapsed": true
          }
         ],
@@ -2259,6 +2259,16 @@
       },
       {
        "component": {
+        "value": "List hub",
+        "layout": {
+         "value": "Image with links",
+         "theme": "Light",
+         "eyebrow": "Degrees by level"
+        }
+       }
+      },
+      {
+       "component": {
         "value": "Image hub",
         "showIntro": {
          "value": true,
@@ -2271,18 +2281,8 @@
       },
       {
        "component": {
-        "value": "List hub",
-        "layout": {
-         "value": "Text with links",
-         "theme": "Crimson",
-         "title": "Ready to apply?"
-        }
-       }
-      },
-      {
-       "component": {
         "value": "Billboard",
-        "theme": "Crimson",
+        "theme": "Light",
         "title": "Tuition and financial aid"
        }
       },
@@ -2430,7 +2430,7 @@
        {
         "id": "quickLinkItems",
         "type": "multiple",
-        "label": "Links, 2 to 8",
+        "label": "Links, 2 to 5",
         "itemLabel": "Link",
         "fields": [
          {
@@ -2448,7 +2448,7 @@
          }
         ],
         "min": 2,
-        "max": 8
+        "max": 5
        }
       ]
      },
