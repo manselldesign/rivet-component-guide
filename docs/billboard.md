@@ -85,19 +85,19 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow is optional; the image, title, description and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
 
-Breakpoint: the billboard changes on its own width, not the screen's. It has three steps: side by side at 1100px or wider, a tablet step from 800 to 1099px, and stacked under 800px. The tablet step and the stacked layout use the Mobile token values, even on a wide screen.
+Breakpoint: the billboard changes on its own width, not the screen's. It has three steps: side by side at 1200px or wider, a middle step from 640 to 1199px, and stacked under 640px. The middle step and the stacked layout use the Mobile token values, even on a wide screen.
 
-Rule: the picture is always flush with the panel's edges. Beside the text it fills the panel's full height; it is never inset or framed.
+Rule: the picture is flush with the panel's edges only at 1200px and wider, where it fills the panel's full height. At every narrower step (every page with a side menu, and tablets) it sits inside the panel with a frame: when the text runs taller than the picture, the frame above the picture grows with it.
 
-Rule: when the text gets tight, the picture gives way first. In the tablet step the picture slims to 40% and the type drops to its Mobile size, so long copy still fits.
+Rule: when the text gets tight, the picture gives way first. In the middle step the picture slims to 40% and the type drops to its Mobile size, so long copy still fits.
 
-| Element | Side by side (1100px and up) | Tablet step (800 to 1099px) | Stacked (under 800px) |
+| Element | Side by side (1200px and up) | Middle step (640 to 1199px) | Stacked (under 640px) |
 | --- | --- | --- | --- |
 | Layout | Two columns, image and content, `spacing/responsive/xs` (32px) between | Two columns, `spacing/responsive/xs` (24px) between | Stacked, image above content |
 | Columns | Image column and content split 824 : 544 (about 60 : 40) | Image column and content split 2 : 3 (the image is 40%); content never goes under 280px | Full width |
 | Reversed | Image column moves to the right | Image column moves to the right | No change (stacked) |
 | Background | `background/strong` | Same | Same |
-| Image | At least 1:1. Flush with the panel's top, bottom and outer edge, filling the panel's height; when the text runs taller, the picture crops taller to match | Same | Full width, 3:2, flush with the top and sides |
+| Image | At least 1:1. Flush with the panel's top, bottom and outer edge, filling the panel's height; when the text runs taller, the picture crops taller to match | 1:1, framed: `spacing/24` (24px) top, bottom and outer side, bottom-aligned; the frame above it grows when the text is taller | Full width, 3:2, framed: `spacing/20` (20px) top, left and right |
 | Image crop | `object-fit: cover`, anchored at `--image-focus` (default `50% 25%`, top third centre). Authors never crop by hand; a page can move the focal point per image | Same | Same |
 | Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned. No fixed height: the billboard grows to fit whichever column is taller, so the text never runs past the top edge | `spacing/responsive/xs` (24px) top, outer side and bottom, content bottom-aligned | `spacing/responsive/xs` (24px) all sides, so the text block and the links sit inside the same 24px frame |
 | Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below | Same | Same |
@@ -140,8 +140,8 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 ### Set by the template (no fields)
 
-- Side by side or stacked: set by the billboard's width (stacked under 800px; from 800 to 1099px the photo slims to 40% and the title uses its Mobile size)
-- The photo crop: at least square beside the text and flush with the panel's edges, 3:2 above it, keeping the top-middle of the photo
+- Side by side or stacked: set by the billboard's width (stacked under 640px; from 640 to 1199px the photo slims to 40%, is framed, and the title uses its Mobile size)
+- The photo crop: square beside the text (flush with the panel at 1200px and wider, framed below that), 3:2 above it, keeping the top-middle of the photo
 - Link styles: Single is an extra-large button, Multiple is a compact list with arrows
 - Hover and focus
 - Spacing

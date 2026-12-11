@@ -1225,11 +1225,11 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 
 /* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
    Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
-     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/responsive/xs + 544px content = 1400px), image at least 1:1, flush with the panel's top, bottom and outer edge, filling its height (2026-12-11; was inset spacing/24).
-     Content: spacing/responsive/xs from the image, spacing/responsive/lg on its outer side, top and bottom (496px of text at 1400px). Between 800px and 1100px wide (tablet step, 2026-12-11) the picture slims to 40% of the panel (2 : 3), the padding drops to spacing/responsive/xs and the billboard takes its Mobile token values (title 20 / 24); the content column never goes under 280px.
+     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/responsive/xs + 544px content = 1400px), 1200px and wider: image at least 1:1, flush with the panel's top, bottom and outer edge, filling its height. Under 1200px it is framed: 1:1 with spacing/24 top, bottom and outer side, bottom-aligned (2026-12-11).
+     Content: spacing/responsive/xs from the image, spacing/responsive/lg on its outer side, top and bottom (496px of text at 1400px). Between 640px and 1200px wide (middle step, 2026-12-11) the picture slims to 40% of the panel (2 : 3), the padding drops to spacing/responsive/xs and the billboard takes its Mobile token values (title 20 / 24); the content column never goes under 280px.
      No fixed height: the row grows to whichever column is taller, and the top padding keeps the eyebrow off the top edge when the text is taller than the image.
    Reversed: the image column moves to the right.
-   Stacked (under 800px wide): image above content, full width at 3:2, flush with the top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
+   Stacked (under 640px wide): image above content, full width at 3:2, spacing/20 frame on the top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
    Stacked always uses the Mobile token values (see the container block below), so the type and spacing scale down with the component, not just with the screen.
    Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand (26/32, 20/24 in Mobile mode). Description body/sm/regular text/default, spacing/16 above.
    Single link: rvt-button Link, Normal, Extra-large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
@@ -1278,22 +1278,28 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-billboard__link:hover .rvt-billboard__link-text{text-decoration:underline}
 .rvt-billboard__link:hover svg{fill:var(--rvt-icon-accent)}
 .rvt-billboard__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-@container (max-width:1099px){
+@container (max-width:1199px){
   .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) 0}
   .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) 0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
-  /* Tablet step (2026-12-11), 800 to 1099px wide: the picture slims to 40% of the panel (2 : 3) and the billboard takes its Mobile token values (title 20 / 24, spacing/responsive/xs = 24),
+  /* Middle step (2026-12-11), 640 to 1199px wide: the picture slims to 40% of the panel (2 : 3) and the billboard takes its Mobile token values (title 20 / 24, spacing/responsive/xs = 24),
      so long copy still fits. Declared after the padding rules above so they pick up the Mobile spacing. */
   .rvt-billboard{grid-template-columns:minmax(0,2fr) minmax(280px,3fr);
     --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
   .rvt-billboard--reversed{grid-template-columns:minmax(280px,3fr) minmax(0,2fr)}
   .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
+  /* Frame (2026-12-11): under 1200px (every side-menu page, and tablets) the picture sits inside the panel again: spacing/24 top, bottom and outer side,
+     square, bottom-aligned. When the text runs taller than the picture, the panel grows and the frame above the picture grows with it. Only the wide step is flush. */
+  .rvt-billboard{align-items:end}
+  .rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
+  .rvt-billboard--reversed .rvt-billboard__media{padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
+  .rvt-billboard__media img{height:auto}
 }
-@container (max-width:799px){
+@container (max-width:639px){
   /* Stacked = the component's Mobile mode, whatever the screen size: the tokens that have a Mobile value in Figma (spacing/responsive/xs, /64, type size 26 and the 24-32 line height)
      take that value here, the same values generated/rivet-tokens.css gives them below 768px. So a billboard squeezed into a narrow column on a wide screen still gets Mobile type and spacing. */
   .rvt-billboard,.rvt-billboard--reversed{display:flex;flex-direction:column;align-items:stretch;
     --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
-  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0}
+  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0} /* stacked: framed spacing/20 top and sides */
   /* Stacked image: full width at 3:2, the shape the feature card and the Mobile feature hero use, so a tablet-width column gets a banner instead of a giant square. */
   .rvt-billboard__media img{aspect-ratio:3/2}
   .rvt-billboard__content,.rvt-billboard--reversed .rvt-billboard__content{padding:0}
