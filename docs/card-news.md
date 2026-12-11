@@ -80,8 +80,8 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
 | Image (Vertical) | Full width, 3:2, `spacing/responsive/xs` below | Full width, 3:2, `spacing/24` below |
 | Image (Horizontal) | 180 × 180px, `spacing/responsive/xs` gap to text column | Stacks like Vertical |
-| Sticker (Vertical) | 64px sticker, `spacing/16` below (16px) | 56px sticker, `spacing/16` below (16px) |
-| Sticker (Horizontal) | 64px sticker, `spacing/16` gap to text column | Stacks like Vertical |
+| Sticker (Vertical) | 64px sticker, `spacing/responsive/3xs` below (16px) | 56px sticker, `spacing/responsive/3xs` below (12px) |
+| Sticker (Horizontal) | 64px sticker, `spacing/responsive/3xs` gap to text column (16px) | Stacks like Vertical |
 | Text column (Horizontal) | `spacing/4` top | — |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, 2px in from the left, `spacing/4` below | Same |

@@ -25,7 +25,7 @@ A small circle that shows who a person is: a photo, initials, or the IU trident 
 
 ### Size
 - **32–48px:** In tight spaces like lists, comments and bylines
-- **56px:** On cards on phones (contact and profile cards)
+- **56px:** In small spots that need a little more presence than 48px
 - **64–96px:** On contact and profile cards
 - **128–224px:** As the main image at the top of a profile page
 

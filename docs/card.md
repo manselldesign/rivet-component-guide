@@ -109,8 +109,8 @@ Check these before the page goes live. Each one names who owns it.
 | Background | `background/raised` | `background/raised` |
 | Image (Vertical) | 3:2, full width, `spacing/responsive/xs` below (24px on Mobile) | 3:2, full width, `spacing/24` below |
 | Image (Horizontal, Desktop) | 3:2 (240 × 160px), `spacing/responsive/xs` to text | Same |
-| Sticker (Vertical) | 64px (56px on Mobile), `spacing/16` below (16px) | 48px, `spacing/8` below (8px) |
-| Sticker (Horizontal, Desktop) | 64px, `spacing/16` to text (16px) | 48px, `spacing/8` to text (8px) |
+| Sticker (Vertical) | 64px (56px on Mobile), `spacing/responsive/3xs` below (16px; 12px on Mobile) | 48px, `spacing/8` below (8px) |
+| Sticker (Horizontal, Desktop) | 64px, `spacing/responsive/3xs` to text (16px) | 48px, `spacing/8` to text (8px) |
 | Sticker colors | Circle `color/brand/light`, art `color/brand/main`, fill `color/base/ultra-light` (same in every theme) | Same |
 | Featured badge | `rvt-badge` Default, Strong, `spacing/12` below | Same |
 | Eyebrow (tag) | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |

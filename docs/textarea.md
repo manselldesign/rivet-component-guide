@@ -9,7 +9,7 @@ A larger field for answers longer than one line, like a comment or a short essay
 - A personal statement or short essay
 
 ## When to use it
-- Answers of a sentence or more, like "Tell us about your research interests"
+- Answers of a sentence or more, like "Describe your research interests"
 - Open feedback, like comments on an event or a course survey
 - When you can't predict how long the answer will be
 

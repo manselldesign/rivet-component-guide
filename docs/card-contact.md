@@ -4,13 +4,13 @@
 Shows how to reach an office, team or department: name, address, email, phone, website, hours and social links in one place.
 
 - Office and department pages
-- A "Contact us" page listing several offices
+- A "Contact" page listing several offices
 - A program page naming its advisor or coordinator
 - Help or support pages in a web app
 
 ## When to use it
 - On a department or office page so people can find contact details fast
-- On a "Contact us" page to list several offices side by side
+- On a "Contact" page to list several offices side by side
 - Give a named contact for a program, like an advisor or coordinator
 
 ## When not to use it
@@ -58,7 +58,7 @@ An admissions section might use every card:
 | Visit campus page | The Office of Admissions' address, phone and hours | Contact |
 | Visit campus page | A story about the new welcome center | News |
 
-Department pages work the same way. Each one ends with a Contact card for its main office, and a "Contact us" page shows several Contact cards side by side.
+Department pages work the same way. Each one ends with a Contact card for its main office, and a "Contact" page shows several Contact cards side by side.
 
 ## Writing tips
 - **Office name:** The way people search for it, like "Office of Admissions"
@@ -85,9 +85,9 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- | --- |
 | Surface | `background/raised`, `shadow/md`, no border, no corner radius | Same |
 | Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
-| Sticker (Default) | 80×80 sticker, Crimson, contained, `spacing/16` to the text (below on Vertical, beside on Horizontal) | 56×56 |
-| Photo (Avatar) | `rvt-avatar` Image, 80px, Crimson, same spacing as the sticker | 56px |
-| Sticker or photo, vertical | `spacing/24` below (24px) | `spacing/16` below (16px) |
+| Sticker (Default) | 80×80 sticker, Crimson, contained, `spacing/responsive/3xs` to the text (below on Vertical, beside on Horizontal) | 64×64 |
+| Photo (Avatar) | `rvt-avatar` Image, 80px, Crimson, same spacing as the sticker | 64px |
+| Sticker or photo, vertical | `spacing/responsive/3xs` below (16px) | `spacing/responsive/3xs` below (12px) |
 | Sticker or photo, horizontal | `spacing/24` gap to content | Stacks above content |
 | Horizontal columns | Left: name, address and hours, `spacing/24` right padding. Right: contact info, 1px `border/default` left divider, `spacing/24` left padding | Single column |
 | Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
