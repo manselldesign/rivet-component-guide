@@ -2,7 +2,7 @@
 
 ## What it is
 
-A link looks like a button but takes people somewhere: another page, another spot on this page, or another site. Links with words end in an arrow, and on light pages they are crimson.
+Looks like a button but takes people somewhere: another page, another spot on this page or another site. Links with words end in an arrow and are crimson on light pages.
 
 - "Apply now" or "Request info" on a landing page
 - Next steps at the end of a section
@@ -11,15 +11,15 @@ A link looks like a button but takes people somewhere: another page, another spo
 
 ## When to use it
 
-- Use it when the click goes somewhere, like the application page
-- Use it to make a key next step stand out more than a plain text link would
-- Use social links only for IU's official accounts, usually in a footer or contact card
+- When the click goes somewhere, like the application page
+- Make a key next step stand out more than a plain text link would
+- Social links are only for IU's official accounts, usually in a footer or contact card
 
 ## When not to use it
 
-- Don't use it when the click does something here, like saving or filtering. Use a button instead
-- Don't use more than one Strong link in a section
-- Don't use "Learn more" or "Click here" as the label
+- When the click does something here, like saving or filtering. Use a button instead
+- More than one Strong link in a section
+- "Learn more" or "Click here" as the label. Name the destination
 
 ## Link or button?
 
@@ -71,10 +71,10 @@ A small outlined square with a social logo: Email, Facebook, Instagram, LinkedIn
 
 ## Writing tips
 
-- Name the destination, like "View all events" or "Go to your dashboard"
-- Keep it to one to four words
-- Be specific. "Download the guide" is clear. "Click here" and "Learn more" are not
-- When the link leaves the site, use the External arrow and say where it goes
+- **Label:** Name the destination, like "View all events" or "Go to your dashboard"
+- **Length:** One to four words
+- **Be specific:** "Download the guide" is clear. "Click here" and "Learn more" are not
+- **External:** Use the External arrow and say where it goes
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

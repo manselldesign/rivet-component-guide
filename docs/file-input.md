@@ -1,7 +1,7 @@
 # File input
 
 ## What it is
-A file input lets people attach a file to a form, like a letter of recommendation, a transcript or a résumé. It shows a button to pick a file, then lists what they picked.
+Lets people attach a file to a form, like a transcript or résumé. A button picks the file, then a list shows what they picked.
 
 - Application documents, like transcripts
 - Letters of recommendation
@@ -9,13 +9,13 @@ A file input lets people attach a file to a form, like a letter of recommendatio
 - Résumés on a job or internship form
 
 ## When to use it
-- Use it when people need to send a document with a form, like an application or a scholarship request
-- Use it for a small number of files picked from their device
+- When people need to send a document with a form, like an application or a scholarship request
+- A small number of files picked from their device
 
 ## When not to use it
-- Don't use it when you can ask for the information in a text field instead
-- Don't use it for large batches or drag-and-drop uploads. Use an empty state upload area instead
-- Don't use it to share a link. Use a text input instead
+- When you can ask for the information in a text field instead
+- Large batches or drag-and-drop uploads. Use an empty state upload area instead
+- To share a link. Use a text input instead
 
 ## Types
 
@@ -24,14 +24,14 @@ A file input lets people attach a file to a form, like a letter of recommendatio
 - **File picked:** After a file is picked. The button says "Change file" and each file shows as a chip with its name and an × to remove it
 
 ### Optional parts
-- Helper text is shown by default. Use it to list accepted file types and size, like "PDF or Word, up to 10 MB", and leave it out only when the page already states them right above
-- Leave out the label only when a heading right above already names the file
+- **Helper text:** Shown by default. List accepted file types and size, like "PDF or Word, up to 10 MB". Leave it out only when the page states them right above
+- **Label:** Leave it out only when a heading right above already names the file
 
 ## Writing tips
-- Name the document in the label, like "Letter of recommendation", not "Upload"
-- Mark required uploads with an asterisk, the same way as other fields in the form
-- State file limits in the helper text before people pick a file, not only in an error
-- Show the full file name with its extension, like "transcript-2026.pdf", so people can check they picked the right one
+- **Label:** Name the document, like "Letter of recommendation", not "Upload"
+- **Required:** Mark with an asterisk, like other fields in the form
+- **Limits:** State them in the helper text before people pick a file, not only in an error
+- **File name:** Show it in full with its extension, like "transcript-2026.pdf", so people can check their pick
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -40,7 +40,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** Helper text lists file types and size before readers choose
 - **Content:** Readers know which documents they need before they start
 - **Content:** Errors name the file and say how to fix it
-- **Developer:** Readers can choose, change and remove a file with only a keyboard
+- **Developer:** A file can be chosen, changed and removed with a keyboard alone
 - **Developer:** Screen readers hear when a file is added or removed
 - **Developer:** Chosen files stay attached after an error elsewhere in the form
 

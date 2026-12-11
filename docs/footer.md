@@ -1,7 +1,7 @@
 # Footer
 
 ## What it is
-The footer is the band at the bottom of every page with the university's contact details, key links, social media links and required legal links. It helps people find what they need when they reach the end of a page.
+The band at the bottom of every page with the university's contact details, key links, social links and required legal links.
 
 - Every page of an IU website
 - Every page of an IU web app
@@ -9,24 +9,24 @@ The footer is the band at the bottom of every page with the university's contact
 - Required legal and accessibility links
 
 ## When to use it
-- Use it on every page of an IU site
-- Use the same footer, with the same links, across the whole site
+- On every page of an IU site
+- The same footer, with the same links, across the whole site
 
 ## When not to use it
-- Don't use it for page-specific calls to action, like "Apply now". Put a button or callout near the content instead
-- Don't use it as the main navigation. Keep the main links in the header
-- Don't list every page of the site. Link to a site map page instead
+- Page-specific calls to action, like "Apply now". Put a button or callout near the content instead
+- As the main navigation. Keep the main links in the header
+- Every page of the site. Link to a site map page instead
 
 ## Types
 
 ### Theme
-The footer takes the footer block theme, picked on each page. Only quick links and the footer share this theme; related content and contact cards above them are always Light. There is one footer for all three:
-- **Light:** Use it on most sites
-- **Crimson:** Use it for a stronger brand look, like an admissions or campaign site
-- **Dark:** Use it when the site's header or design is dark
+The footer takes the footer block theme, picked on each page. Quick links and the footer share it. Related content and contact cards above them are always Light. One footer covers all three:
+- **Light:** On most sites
+- **Crimson:** A stronger brand look, like an admissions or campaign site
+- **Dark:** When the site's header or design is dark
 
 ### Footer items
-- **Title:** The heading for a group of links, like "Students". Group headings aren't links. The university name at the top of the contact details is the exception: it links to the site's home page
+- **Title:** The heading for a group of links, like "Students". Not a link, except the university name above the contact details, which links to the site's home page
 - **Secondary:** A link inside a group, or the address and phone number under the university name
 - **Tertiary:** The small legal links in the bottom bar, like Accessibility and Privacy Notice
 
@@ -35,11 +35,11 @@ The footer takes the footer block theme, picked on each page. Only quick links a
 - **Social Badges:** Turn it off if your unit has no active social accounts
 
 ## Writing tips
-- Keep group titles to one or two words, like "Students" or "Resources"
-- Keep each group to about four links
-- Use the same words for a link as the title of the page it opens
-- Write out the full street address and phone number
-- Keep the legal links in the bottom bar on every site
+- **Group titles:** One or two words, like "Students" or "Resources"
+- **Group size:** About four links
+- **Link text:** Match the title of the page it opens
+- **Address:** The full street address and phone number
+- **Legal links:** In the bottom bar on every site
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

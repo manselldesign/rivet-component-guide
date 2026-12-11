@@ -1,7 +1,7 @@
 # Timeline
 
 ## What it is
-A vertical line of steps or events in order, so readers can see what happens first, next and last. Each step is a card with a short label, a title and optional details, dates and links.
+A vertical line of steps or events in order, each a card with a short label, a title and optional details, dates and links.
 
 - Steps to apply to a graduate program
 - Phases of a campus building project
@@ -9,13 +9,13 @@ A vertical line of steps or events in order, so readers can see what happens fir
 - Milestones in a research project
 
 ## When to use it
-- Use it for steps in a process, like applying to a graduate program
-- Use it for milestones, like the phases of a campus building project
-- Use it for a chronology, like the history of a school or program
+- Steps in a process, like applying to a graduate program
+- Milestones, like the phases of a campus building project
+- A chronology, like the history of a school or program
 
 ## When not to use it
-- Don't use it for topics or resources with no order. Use a list hub or cards instead
-- Don't use it for one or two items. A short paragraph is enough
+- Topics or resources with no order. Use a list hub or cards instead
+- One or two items. A short paragraph is enough
 
 ## Default or Centered?
 **Is the page wide, and is each step short?**
@@ -30,21 +30,21 @@ A vertical line of steps or events in order, so readers can see what happens fir
 | A short list of yearly events | Highlights of a research center's first decade | Centered |
 
 ## Types
-- **Default:** Use it for most timelines. Cards sit to one side of the line
-- **Centered:** Use it on wide pages with short steps. Cards alternate left and right of a center line. Phones show the Default layout
+- **Default:** Most timelines. Cards sit to one side of the line
+- **Centered:** On wide pages with short steps. Cards alternate left and right of a center line. Phones show the Default layout
 
 ## Optional parts
-- **Steps:** Add as many as the process needs, all in one timeline. The line runs unbroken from the first step to the last. Don't stack two timelines
+- **Steps:** As many as the process needs, in one timeline. The line runs unbroken from first to last. Never stack two timelines
 - **Callouts:** A callout right before or after the timeline joins it with no gap. The line runs into the callout's edge
-- Add a description, bullet list, important dates (up to three) or buttons (up to two) only when the step needs them
-- Add dates to every step if one step has them, so the pattern stays the same
+- **Details:** Add a description, bullet list, dates (up to three) or buttons (up to two) only when the step needs them
+- **Dates:** If one step has them, add them to every step
 
 ## Writing tips
-- Use the label for the step's place in order, like "Step 1" or "Fall 2027". Use numbers, not words, so steps are quick to scan
-- Keep titles short and specific, like "Submit your transcripts"
-- Keep descriptions to one to three sentences
-- Write dates in full, like "January 10, 2026", so screen readers read them clearly
-- Start button text with a verb, like "Apply now" or "Register today"
+- **Label:** The step's place in order, like "Step 1" or "Fall 2027". Use numbers, not words
+- **Title:** Short and specific, like "Submit your transcripts"
+- **Description:** One to three sentences
+- **Dates:** In full, like "January 10, 2026", so screen readers read them clearly
+- **Buttons:** Start with a verb, like "Apply now" or "Register today"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

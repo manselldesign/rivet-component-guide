@@ -1,7 +1,7 @@
 # Avatar
 
 ## What it is
-A small circle that shows who a person is. It holds their photo, their initials, or the IU trident when you have neither.
+A small circle that shows who a person is: a photo, initials, or the IU trident when there's neither.
 
 - Faculty and staff profile cards
 - Bylines on news stories
@@ -9,32 +9,32 @@ A small circle that shows who a person is. It holds their photo, their initials,
 - The signed-in account menu in a web app
 
 ## When to use it
-- Use it next to a person's name, for example on a faculty profile, a staff contact card or a news story byline
-- Use it when a face or initials help people recognize someone quickly
+- Next to a person's name, like a faculty profile, contact card or news byline
+- When a face or initials help people recognize someone quickly
 
 ## When not to use it
-- Don't use it for departments, schools or programs. Use an image or the IU logo instead
-- Don't use it as decoration or for photos of places and events. Use an image instead
+- Departments, schools or programs. Use an image or the IU logo instead
+- As decoration or for photos of places and events. Use an image instead
 
 ## Types
 
 ### Layout
-- **Image:** Use when you have a clear, current photo of the person
-- **Initials:** Use when there's no photo but you know the person's name
-- **No Image:** Use when there's no photo and no name, for example a placeholder before a profile is filled in
+- **Image:** When you have a clear, current photo of the person
+- **Initials:** When there's no photo but you know the person's name
+- **No Image:** When there's no photo and no name, for example a placeholder before a profile is filled in
 
 ### Size
-- **32–48px:** Use in tight spaces like lists, comments and bylines
-- **56px:** Use on cards on phones (contact and profile cards)
-- **64–96px:** Use on contact and profile cards
-- **128–224px:** Use as the main image at the top of a profile page
+- **32–48px:** In tight spaces like lists, comments and bylines
+- **56px:** On cards on phones (contact and profile cards)
+- **64–96px:** On contact and profile cards
+- **128–224px:** As the main image at the top of a profile page
 
 ## Writing tips
-- Use a square, recent headshot with the face centered so the circle crop doesn't cut off the head
-- Use up to two initials, first and last name (for example "JM")
-- Describe the photo with the person's name, for example "Photo of Jenn Mansell"
-- If the name is already right next to the avatar, the photo doesn't need its own description, so screen readers don't say the name twice
-- Use the same size for every person in a list
+- **Photo:** A square, recent headshot with the face centered, so the circle doesn't crop the head
+- **Initials:** Up to two, first and last name ("JM")
+- **Alt text:** The person's name, like "Photo of Jenn Mansell"
+- **Name already beside it:** Skip the alt text, so screen readers don't say the name twice
+- **Size:** The same for every person in a list
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

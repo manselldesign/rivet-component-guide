@@ -1,6 +1,6 @@
 ## What it is
 
-A stacked list of titles that each open to show more content. Readers scan the titles and open only the ones they need.
+A stacked list of titles that open to show more, so readers read only what they need.
 
 - FAQs on an admissions or financial aid page
 - Course requirements broken out by year
@@ -9,16 +9,16 @@ A stacked list of titles that each open to show more content. Readers scan the t
 
 ## When to use it
 
-- Use it when readers only need some of the information on the page, like FAQs on an admissions page
-- Use it when you have several related sections that are each too long to show at once, like course requirements by year
-- Use it to shorten long pages on mobile, where scrolling past everything is tiring
+- When readers only need some of the information on the page, like FAQs on an admissions page
+- Several related sections too long to show at once, like course requirements by year
+- Shorten long pages on mobile, where scrolling past everything is tiring
 
 ## When not to use it
 
-- Don't use it for content everyone needs to read, like an application deadline. Put it on the page
-- Don't use it for just one item. Show the content instead
-- Don't use it to move between separate views of the same content. Use tabs instead
-- Don't hide content readers will want to compare side by side
+- Content everyone needs to read, like an application deadline. Put it on the page
+- Just one item. Show the content instead
+- To move between separate views of the same content. Use tabs instead
+- Content readers compare side by side. Show it all at once
 
 ## States
 
@@ -29,11 +29,11 @@ A stacked list of titles that each open to show more content. Readers scan the t
 
 ## Writing tips
 
-- Keep titles short and specific, like "How do I request a transcript?" not "Transcripts"
-- Make each title make sense on its own. Readers skim them as a list
-- Keep the content inside each item short. If it runs several screens long, give it its own page
-- Don't put key information only inside a closed item. Some readers never open them
-- Order items by what readers need most, not alphabetically by default
+- **Titles:** Short and specific: "How do I request a transcript?" not "Transcripts"
+- **Scanning:** Each title makes sense on its own. Readers skim them as a list
+- **Content:** Short. If it runs several screens, give it its own page
+- **Key information:** Never only inside a closed item. Some readers never open them
+- **Order:** By what readers need most, not alphabetical by default
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

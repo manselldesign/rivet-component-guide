@@ -1,7 +1,7 @@
 # Pagination
 
 ## What it is
-A row of page numbers and arrows that splits a long list of results into pages. Readers can see where they are and jump to the next page or a specific one.
+A row of page numbers and arrows that splits a long list into pages, so readers see where they are and jump to another page.
 
 - News archives
 - Event listings
@@ -9,14 +9,14 @@ A row of page numbers and arrows that splits a long list of results into pages. 
 - Course or people directories
 
 ## When to use it
-- Use it when a list is too long for one page, like news archives or event listings
-- Use it for search results, like a course or people directory
-- Use it when readers may want to return to a specific page
+- When a list is too long for one page, like news archives or event listings
+- Search results, like a course or people directory
+- When readers may want to return to a specific page
 
 ## When not to use it
-- Don't use it for fewer than about 10 items. Show them all on one page
-- Don't use it to move through steps in a form. Use Back and Next buttons instead
-- Don't use it inside small spaces like cards or sidebars
+- Fewer than about 10 items. Show them all on one page
+- To move through steps in a form. Use Back and Next buttons instead
+- Inside small spaces like cards or sidebars
 
 ## Types
 
@@ -27,11 +27,11 @@ A row of page numbers and arrows that splits a long list of results into pages. 
 - **Ellipsis:** Shows that pages are skipped between numbers
 
 ## Writing tips
-- Keep the labels "First" and "Last" so they're short and clear
-- Show the current page and a few pages on each side, not every page number
-- Show how many results there are above the list, like "Showing 1–10 of 85 events"
-- Keep the current page number visible so readers know where they are
-- Give the arrow buttons labels like "Next page" for screen readers
+- **First and Last:** Keep these labels. They're short and clear
+- **Page numbers:** Show the current page and a few on each side, not every number
+- **Result count:** Show it above the list, like "Showing 1–10 of 85 events"
+- **Current page:** Keep it visible, so readers know where they are
+- **Arrows:** Add screen reader labels, like "Next page"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -42,7 +42,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** Readers see how many results there are
 - **Developer:** Arrow buttons have a label for screen readers, like "Next page"
 - **Developer:** Screen readers hear which page is current
-- **Developer:** Readers can move through pages with only a keyboard
+- **Developer:** Pages can be reached with a keyboard alone
 
 ---
 

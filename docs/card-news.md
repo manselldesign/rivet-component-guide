@@ -1,7 +1,7 @@
 # Card-news
 
 ## What it is
-A news card previews one story, like a research discovery, a faculty award or a campus update. It shows the headline and a category, and links to the full story. People click anywhere on the card to open it.
+Previews one story, like a research discovery, a faculty award or a campus update, with its headline and category, and links to the full story.
 
 - Recent stories on a school or department home page
 - A news feed or "In the news" section
@@ -9,35 +9,35 @@ A news card previews one story, like a research discovery, a faculty award or a 
 - Research highlights on a lab or center page
 
 ## When to use it
-- Use it to list recent stories on a school or department home page
-- Use it in a news feed or an "In the news" section
-- Use it to point to related stories at the end of an article
+- List recent stories on a school or department home page
+- In a news feed or an "In the news" section
+- Point to related stories at the end of an article
 
 ## When not to use it
-- Don't use it for an upcoming event. Use the Event card instead
-- Don't use it for a resource, service or program. Use the Default card instead
-- Don't add extra links or buttons inside a card. The whole card is already the link
+- An upcoming event. Use the Event card instead
+- A resource, service or program. Use the Default card instead
+- Extra links or buttons inside a card. The whole card is already the link
 
 ## Types
 
 ### Layout
-- **Image:** Use it when the story has a strong photo
+- **Image:** When the story has a strong photo
 - **Sticker:** An illustration. Use it when there's no photo but a sticker fits the topic
 - **Plain:** Text only. Use it in long feeds or sidebars
 
 ### Style
-- Use Outlined as the main style. Save Raised for cards that need to stand out
+- Outlined is the main style. Save Raised for cards that need to stand out
 - **Outlined:** A thin border. Use it for most cards, in grids and lists
 - **Raised:** A soft shadow. Use it for a featured item, or to lift a card off a colored or busy background
 
 ### Orientation
-- **Vertical:** Use it in grids of two to four cards across
+- **Vertical:** In grids of two to four cards across
 - **Horizontal:** Picture beside the text. Use it in a single-column list of stories. It stacks to vertical on phones
 
 ### Optional parts
-- Include only the details you have: badge, top category, arrow, bottom details and tags
-- Use the badge for one short label, like "Featured"
-- Use the bottom line for the date, like "Oct 14, 2026"
+- **Details:** Include only what you have: badge, top category, arrow, bottom details and tags
+- **Badge:** One short label, like "Featured"
+- **Bottom line:** The date, like "Oct 14, 2026"
 
 ## How they work together
 
@@ -55,10 +55,10 @@ A research section might use every card:
 A school news page works the same way. It lists News cards, newest first.
 
 ## Writing tips
-- Keep headlines short, about three lines
-- Write the headline as the news, not a label: "Biology team maps a new gene", not "Research update"
-- Use one category per card, like "Research" or "Awards"
-- Write dates the same way on every card
+- **Headline:** Short, about three lines
+- **Say the news:** "Biology team maps a new gene", not "Research update"
+- **Category:** One per card, like "Research" or "Awards"
+- **Dates:** The same format on every card
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

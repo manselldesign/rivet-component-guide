@@ -1,7 +1,7 @@
 # Card-profile
 
 ## What it is
-A profile card introduces one person, like a faculty member, advisor or staff contact. It shows their name, title and ways to reach them, and links to their full profile. People click anywhere on the card to open it.
+Introduces one person, like a faculty member, advisor or staff contact, with their name, title and ways to reach them, and links to their full profile.
 
 - Faculty and staff directories
 - Program, lab or office leadership
@@ -9,35 +9,35 @@ A profile card introduces one person, like a faculty member, advisor or staff co
 - Advisors on a degree program page
 
 ## When to use it
-- Use it in a faculty or staff directory
-- Use it to show who leads a program, lab or office
-- Use it to list speakers or advisors on a program page
+- In a faculty or staff directory
+- Show who leads a program, lab or office
+- List speakers or advisors on a program page
 
 ## When not to use it
-- Don't use it for an office or department. Use the Contact card instead
-- Don't use it for a story about a person. Use the News card instead
-- Don't add extra links or buttons inside a card. The whole card is already the link
+- An office or department. Use the Contact card instead
+- A story about a person. Use the News card instead
+- Extra links or buttons inside a card. The whole card is already the link
 
 ## Types
 
 ### Layout
-- **Image:** Use it when you have a current headshot
+- **Image:** When you have a current headshot
 - **No Image:** A placeholder avatar instead of a photo. Use it when some people in the list have no headshot
 - **Plain:** No avatar. Use it in long directories where photos would slow people down
 
 ### Style
-- Use Outlined as the main style. Save Raised for cards that need to stand out
+- Outlined is the main style. Save Raised for cards that need to stand out
 - **Outlined:** A thin border. Use it for most cards, in grids and lists
 - **Raised:** A soft shadow. Use it for a featured item, or to lift a card off a colored or busy background
 
 ### Orientation
-- **Vertical:** Use it in grids of two to four cards across
+- **Vertical:** In grids of two to four cards across
 - **Horizontal:** Avatar beside the text. Use it in a single-column list. It stacks to vertical on phones
 
 ### Optional parts
-- Include only the details you have: department, email, phone, website, pronouns and areas of expertise
-- The name always shows
-- Only show pronouns the person has chosen to share
+- **Details:** Include only what you have: department, email, phone, website, pronouns and areas of expertise
+- **Name:** Always shows
+- **Pronouns:** Only when the person has chosen to share them
 
 ## How they work together
 
@@ -55,10 +55,10 @@ A school of nursing section might use every card:
 A faculty directory works the same way. It lists Profile cards, often in Horizontal orientation, sorted by last name.
 
 ## Writing tips
-- Write the name the way the person uses it, like "Maria Lopez, PhD" only if they use the title
-- Keep the job title short, like "Associate Professor of Nursing"
-- Use a campus email address, not a personal one
-- List two to four areas of expertise in plain words
+- **Name:** The way the person uses it. Add "PhD" only if they use the title
+- **Job title:** Short, like "Associate Professor of Nursing"
+- **Email:** A campus address, not a personal one
+- **Expertise:** Two to four areas, in plain words
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

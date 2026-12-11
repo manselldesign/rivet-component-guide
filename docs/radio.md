@@ -9,14 +9,14 @@ A group of options where readers can pick only one. Every choice stays visible, 
 - Choose one session time for an event
 
 ## When to use it
-- Use it when readers must choose exactly one option, like a campus for an application
-- Use it when there are about two to six options, like a preferred contact method
-- Use it when readers benefit from seeing every option at once, like enrollment status
+- When readers must choose exactly one option, like a campus for an application
+- When there are about two to six options, like a preferred contact method
+- When readers benefit from seeing every option at once, like enrollment status
 
 ## When not to use it
-- Don't use it when readers can pick more than one. Use checkboxes instead
-- Don't use it for a long list, like every country. Use a dropdown instead
-- Don't use it for a single yes or no setting. Use one checkbox instead
+- When readers can pick more than one. Use checkboxes instead
+- A long list, like every country. Use a dropdown instead
+- A single yes or no setting. Use one checkbox instead
 
 ## Default or Inline?
 **How long are the options?**
@@ -33,29 +33,29 @@ A group of options where readers can pick only one. Every choice stays visible, 
 ## Types
 
 ### Type
-- **Default:** Use it for most forms. Options stack one per line, so they're easy to scan
-- **Inline:** Use it for two to four short options, like "Yes" and "No". Options sit side by side
+- **Default:** Most forms. Options stack one per line, so they're easy to scan
+- **Inline:** Two to four short options, like "Yes" and "No". Options sit side by side
 
 ### Status
 - **Default:** Use it before the reader has answered, or when there's nothing to report
-- **Info:** Use it to add a helpful note, like when a choice can be changed later. Readers can dismiss it
-- **Success:** Use it to confirm an answer was accepted. Readers can dismiss it
-- **Warning:** Use it when a choice may cause a problem, like a late application fee
-- **Danger:** Use it when the reader must fix something, like a required question left blank
+- **Info:** Add a helpful note, like when a choice can be changed later. Readers can dismiss it
+- **Success:** Confirm an answer was accepted. Readers can dismiss it
+- **Warning:** When a choice may cause a problem, like a late application fee
+- **Danger:** When the reader must fix something, like a required question left blank
 
 ### Optional parts
-- **Label:** Leave out the label only when the page heading already asks the question
-- **Helper text:** Add a short hint under the label only when readers need it, like when the answer can still change
-- **Option description:** Add a line of detail under an option only when its label alone isn't clear, like what a meal plan includes
-- **Disabled option:** Add a disabled option only when a choice exists but can't be picked right now, and say why in its description
+- **Label:** Leave it out only when the page heading already asks the question
+- **Helper text:** A short hint under the label, only when readers need it, like when the answer can still change
+- **Option description:** A line of detail under an option, only when its label alone isn't clear, like what a meal plan includes
+- **Disabled option:** Only when a choice exists but can't be picked right now. Say why in its description
 
 ## Writing tips
-- Write the label as a clear question, like "Which campus will you attend?"
-- Keep options short and start them with the key word
-- Make options cover every case. Add "Other" or "None of these" if needed
-- Put options in a logical order, like most common first or by date
-- Don't preselect an option unless most readers would choose it
-- Tell readers why an option is disabled, in helper text or the description
+- **Label:** A clear question, like "Which campus will you attend?"
+- **Options:** Short, starting with the key word
+- **Every case:** Cover them all. Add "Other" or "None of these" if needed
+- **Order:** Logical, like most common first or by date
+- **Preselect:** Only when most readers would choose that option
+- **Disabled:** Say why, in helper text or the description
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

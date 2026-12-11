@@ -9,43 +9,43 @@ A group of related items shown with bullets, numbers or no markers, so readers c
 - Terms and meanings in a glossary
 
 ## When to use it
-- Use it when you have three or more related items, like what to bring to orientation
-- Use a numbered list when order matters, like the steps to apply for housing
-- Use a definition list for terms and their meanings, like a glossary on a degree program page
+- When you have three or more related items, like what to bring to orientation
+- A numbered list when order matters, like the steps to apply for housing
+- A definition list for terms and their meanings, like a glossary on a degree program page
 
 ## When not to use it
-- Don't use it for one or two items. Write a sentence instead
-- Don't use it to compare items across several details. Use a table instead
-- Don't use it for long paragraphs. Break them into sections with headings
+- One or two items. Write a sentence instead
+- To compare items across several details. Use a table instead
+- Long paragraphs. Break them into sections with headings
 
 ## Types
 
 ### List type
-- **Unordered:** Use it when order doesn't matter, like campus dining options
-- **Ordered:** Use it for steps in sequence, like registering for classes
-- **Plain:** Use it for short items that don't need markers, like a department's office hours
-- **Inline:** Use it for a few short items in a row, like related links under a news story
-- **Definition:** Use it for a term followed by its explanation, like "Credit hour" and what it means
+- **Unordered:** When order doesn't matter, like campus dining options
+- **Ordered:** Steps in sequence, like registering for classes
+- **Plain:** Short items that don't need markers, like a department's office hours
+- **Inline:** A few short items in a row, like related links under a news story
+- **Definition:** A term followed by its explanation, like "Credit hour" and what it means
 
 ### Size
-- **Small:** Use it in tight spaces, like sidebars and cards
-- **Medium:** Use it for most page content
+- **Small:** In tight spaces, like sidebars and cards
+- **Medium:** Most page content
 - **Large:** Use it next to larger body text, like a program page introduction
 
 ### Type
-- **Default:** Use it in regular page content. Bullets and numbers use the brand color
+- **Default:** In regular page content. Bullets and numbers use the brand color
 - **Alert:** Use it inside an alert message. Bullets and numbers match the text color
 
 ### Nested items
-- **Nested item:** Use it for an item that belongs under the one above, like sub-steps
-- Keep nesting to one level
+- **Nested item:** An item that belongs under the one above, like sub-steps
+- Nest one level only
 
 ## Writing tips
-- Introduce the list with a short lead-in sentence
-- Start every item the same way, like all verbs or all nouns
-- Keep items short, ideally one line
-- Use periods on all items or none
-- Build lists with the list tool in your editor, not typed dashes, so screen readers announce how many items there are
+- **Lead-in:** Introduce the list with a short sentence
+- **Parallel:** Start every item the same way, like all verbs or all nouns
+- **Length:** Short, ideally one line
+- **Periods:** On all items or none
+- **Real lists:** Build them with the editor's list tool, not typed dashes, so screen readers announce how many items there are
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

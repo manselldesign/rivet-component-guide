@@ -1,7 +1,7 @@
 # Select input
 
 ## What it is
-A field that opens a list of options so readers can pick one. It saves space when there are too many choices to show at once.
+A field that opens a list of options so readers can pick one, saving space when there are too many choices to show at once.
 
 - Pick a state or country
 - Choose a college or school
@@ -9,29 +9,29 @@ A field that opens a list of options so readers can pick one. It saves space whe
 - Choose a term or semester
 
 ## When to use it
-- Use it when readers pick one option from a long list, like a state or country
-- Use it when space is tight, like a filter bar on an event listing
-- Use it when most readers know the answer, like their college or school
+- When readers pick one option from a long list, like a state or country
+- When space is tight, like a filter bar on an event listing
+- When most readers know the answer, like their college or school
 
 ## When not to use it
-- Don't use it for two to six options. Use radio buttons so every choice is visible
-- Don't use it when readers can pick more than one. Use checkboxes instead
-- Don't use it for actions, like "Download" or "Share". Use a button or dropdown menu instead
-- Don't use it when readers need to type their own answer. Use a text input instead
+- Two to six options. Use radio buttons so every choice is visible
+- When readers can pick more than one. Use checkboxes instead
+- Actions, like "Download" or "Share". Use a button or dropdown menu instead
+- When readers need to type their own answer. Use a text input instead
 
 ## Types
 
 ### Size
-- **Large:** Use it for main forms, like an application or registration
-- **Medium:** Use it for most forms and settings
-- **Small:** Use it in dense layouts like dashboards, such as filtering a table of course enrollments
+- **Large:** Main forms, like an application or registration
+- **Medium:** Most forms and settings
+- **Small:** In dense layouts like dashboards, such as filtering a table of course enrollments
 
 ### Status
 - **Default:** Use it before the reader has answered, or when there's nothing to report
-- **Info:** Use it to add a helpful note, like where to find a term code
-- **Success:** Use it to confirm a choice was saved
-- **Warning:** Use it when a choice may cause a problem, like a full course section
-- **Danger:** Use it when the reader must fix something, like a required field left empty
+- **Info:** Add a helpful note, like where to find a term code
+- **Success:** Confirm a choice was saved
+- **Warning:** When a choice may cause a problem, like a full course section
+- **Danger:** When the reader must fix something, like a required field left empty
 
 ### State
 - **Default:** The field at rest
@@ -44,11 +44,11 @@ A field that opens a list of options so readers can pick one. It saves space whe
 - **Trailing icon:** the down arrow that shows the field opens a list. Keep it on
 
 ## Writing tips
-- Write labels as short nouns or questions, like "State" or "Which campus?"
-- Use a neutral first option, like "Select a campus", not a real choice
-- Sort options in an order readers expect, like alphabetical or by date
-- Keep option text short so it fits without cutting off
-- Put the most important detail first in each option
+- **Label:** A short noun or question, like "State" or "Which campus?"
+- **First option:** Neutral, like "Select a campus", not a real choice
+- **Order:** One readers expect, like alphabetical or by date
+- **Option text:** Short, so it fits without cutting off
+- **Key detail:** First in each option
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -58,7 +58,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** The label says what to choose and stays visible
 - **Content:** Options use plain words readers already know
 - **Content:** Errors say what went wrong and how to fix it
-- **Developer:** Readers can open the list and choose with only a keyboard
+- **Developer:** The list opens and a choice can be made with a keyboard alone
 - **Developer:** Screen readers hear the label, the choice and any error
 - **Developer:** The reader's choice stays selected after an error
 

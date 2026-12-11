@@ -111,12 +111,12 @@ Same on every layout. Always last, in this order. Only the footer is required. Q
 
 ## Layout tips
 
-- Keep text, cards, tables and lists at text width
-- Let images and stats use the full content width
-- Use a note (the Default alert) for something important readers shouldn't miss, like a deadline. Details pages don't use callouts
-- Let the quote run edge to edge
-- Use up to 12 cards per grid. Need more? Use the Card Grid Page
-- Don't add space above headings. The layout handles it
+- **Text width:** Text, cards, tables and lists
+- **Full content width:** Images and stats
+- **Notes:** Use the Default alert for something readers shouldn't miss, like a deadline. Details pages don't use callouts
+- **Quote:** Runs edge to edge
+- **Cards:** Up to 12 per grid. Need more? Use the Card Grid Page
+- **Heading space:** Don't add any. The layout handles it
 
 ## Accessibility checklist
 Check these before the page goes live.

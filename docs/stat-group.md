@@ -1,7 +1,7 @@
 # Stat group
 
 ## What it is
-A row or grid of big numbers that each sum up one fact, like enrollment or job placement rates. It helps readers take in key figures at a glance.
+A row or grid of big numbers that each sum up one fact, like enrollment or job placement rates.
 
 - Enrollment figures on an About IU page
 - Job placement or graduation rates on a program page
@@ -9,14 +9,14 @@ A row or grid of big numbers that each sum up one fact, like enrollment or job p
 - Key facts in a campaign or annual report
 
 ## When to use it
-- Use it to highlight a few standout figures, like "40,000 students" on an About IU page
-- Use it on program pages to show outcomes, like graduation or job placement rates
-- Use it to break up a long page with facts readers can scan
+- Highlight a few standout figures, like "40,000 students" on an About IU page
+- On program pages to show outcomes, like graduation or job placement rates
+- Break up a long page with facts readers can scan
 
 ## When not to use it
-- Don't use it for detailed data readers need to compare. Use a table instead
-- Don't use it for one number. Put it in the text or use a callout instead
-- Don't use it for numbers that need a lot of explaining. Write them into the page copy instead
+- Detailed data readers need to compare. Use a table instead
+- One number. Put it in the text or use a callout instead
+- Numbers that need a lot of explaining. Write them into the page copy instead
 
 ## Which type?
 **Ask: does the page have a side menu?**
@@ -32,18 +32,18 @@ The page decides the type. Match it to the page's layout:
 - **Full width:** Four stats side by side. Use it on single-column pages with no side menu
 - **Side nav:** Four stats in two rows of two. Use it on pages with a side menu, where the main column is narrower
 
-On phones, both types stack the stats in one column. When a Full width group has less room than it needs (under 960px wide), it shows two by two so the numbers never squeeze.
+On phones, both types stack in one column. Under 960px wide, a Full width group shows two by two, so the numbers never squeeze.
 
 ### Optional parts
-- **Sticker:** Add a small illustration above each number only when it helps readers tell the stats apart. Pick one that matches the stat, like a graduation cap for degrees
-- **Note:** Add a line under the group only when the figures need a source or date, like "Statistics are current as of 2024"
+- **Sticker:** A small illustration above each number, only when it helps readers tell the stats apart. Match it to the stat, like a graduation cap for degrees
+- **Note:** A line under the group, only when the figures need a source or date, like "Statistics are current as of 2024"
 
 ## Writing tips
-- Lead with the number and keep it short, like "94%" or "$2.1 billion"
-- Keep each description to one short line that says what the number counts
-- Round large numbers so they're easy to read
-- Say how current the figures are in the note, and update them every year
-- Use at least two stats
+- **Number:** Lead with it and keep it short, like "94%" or "$2.1 billion"
+- **Description:** One short line that says what the number counts
+- **Rounding:** Round large numbers so they're easy to read
+- **Note:** Say how current the figures are, and update them every year
+- **Count:** At least two stats
 
 ## Animation
 

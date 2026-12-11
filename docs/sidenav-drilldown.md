@@ -1,7 +1,7 @@
 # Sidenav – Drilldown
 
 ## What it is
-A side menu that shows the pages in one section of a site, one level at a time. A back link at the top returns readers to the parent section, and items with an arrow open their own set of pages.
+A side menu that shows the pages in one section of a site, one level at a time, with a back link to the parent section.
 
 - Admissions sites with many sections
 - Large school or college sites
@@ -9,14 +9,14 @@ A side menu that shows the pages in one section of a site, one level at a time. 
 - Help centers with nested topics
 
 ## When to use it
-- Use it on sites with several levels of pages, like an admissions site with sections for applying, visiting and paying for school
-- Use it to show readers where they are inside a section
-- Use it next to the page content, not in place of it
+- On sites with several levels of pages, like an admissions site with sections for applying, visiting and paying
+- Show readers where they are inside a section
+- Next to the page content, not in place of it
 
 ## When not to use it
-- Don't use it on a small site with only a few pages. Use the header links instead
-- Don't use it for pages that must be read in order. Use series nav instead
-- Don't use it to jump between headings on one long page. Use links to those headings instead
+- On a small site with only a few pages. Use the header links instead
+- Pages that must be read in order. Use series nav instead
+- To jump between headings on one long page. Use links to those headings instead
 
 ## Types
 
@@ -33,10 +33,10 @@ A side menu that shows the pages in one section of a site, one level at a time. 
 - **Arrow:** Show it only on items that open more pages. Leave it off for items that go straight to a page
 
 ## Writing tips
-- Use the same titles as the pages they lead to
-- Keep item titles short, ideally one line
-- Put the section name at the top, like "Visit IU", and the section above it in the back link, like "Admissions"
-- Mark only one item as selected
+- **Titles:** Match the pages they lead to
+- **Length:** Short, ideally one line
+- **Top:** The section name, like "Visit IU". The back link names the section above it, like "Admissions"
+- **Selected:** One item only
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

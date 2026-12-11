@@ -9,26 +9,26 @@ One photo, or a group of three, that shows what a place, program or event feels 
 - Event recaps
 
 ## When to use it
-- Use it to set the scene on a landing page, like a school or campus life overview
-- Use it when several photos together tell the story better than one, like a residence hall or a research lab
-- Use it with a short statement that links readers onward, like "Learn more about student organizations"
+- Set the scene on a landing page, like a school or campus life overview
+- When several photos together tell the story better than one, like a residence hall or a research lab
+- With a short statement that links readers onward, like "Explore student organizations"
 
 ## When not to use it
-- Don't use it for a large photo gallery or event album
-- Don't use photos that carry key information, like dates or deadlines. Put that in text
+- A large photo gallery or event album
+- Photos that carry key information, like dates or deadlines. Put that in text
 
 ## Types
 
 ### Layout
-- **Landscape:** Use it when the main photo is wide, like a campus view or a crowd at an event
-- **Portrait:** Use it when the main photo is tall, like a person, a building or a tree
-- **Single:** Use it when one strong photo says enough, like a new building or a commencement moment. Pick the shape that fits the photo: square, 3:2, 2:1 or 4:5
+- **Landscape:** When the main photo is wide, like a campus view or a crowd at an event
+- **Portrait:** When the main photo is tall, like a person, a building or a tree
+- **Single:** When one strong photo says enough, like a new building or a commencement moment. Pick the shape that fits the photo: square, 3:2, 2:1 or 4:5
 
 ### Position
 Landscape and Portrait only.
 
-- **Start:** Use it when the main photo should come first, on top or on the left
-- **End:** Use it to vary the rhythm when a page has more than one image hub
+- **Start:** When the main photo should come first, on top or on the left
+- **End:** Vary the rhythm when a page has more than one image hub
 
 ### Optional parts
 - **Intro:** a one or two sentence statement with a link. Use it only on landing-like pages
@@ -37,10 +37,10 @@ Landscape and Portrait only.
 - Landscape and Portrait always use all three photos
 
 ## Writing tips
-- Keep the intro to one or two sentences and end with a clear link
-- Write link text that says where it goes, like "Explore degree programs"
-- Credit the photographer in the caption when required
-- Describe what each photo shows in its alt text, like "Students studying in the library"
+- **Intro:** One or two sentences that end with a clear link
+- **Link text:** Say where it goes, like "Explore degree programs"
+- **Caption:** Credit the photographer when required
+- **Alt text:** Say what each photo shows, like "Students studying in the library"
 
 ## Animation
 

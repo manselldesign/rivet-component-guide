@@ -2,7 +2,7 @@
 
 ## What it is
 
-A button does something on the page people are already on, with one click. Buttons never end in an arrow, and on light pages they are black.
+Does something on the page people are already on, in one click. Buttons never end in an arrow and are black on light pages.
 
 - Submit or save a form
 - Open a dialog, menu or file picker
@@ -11,15 +11,15 @@ A button does something on the page people are already on, with one click. Butto
 
 ## When to use it
 
-- Use it when the click changes something right here, like saving a form
-- Use it to open something on the same page, like a dialog or a menu
-- Use it to start a process, like an export
+- When the click changes something right here, like saving a form
+- Open something on the same page, like a dialog or a menu
+- Start a process, like an export
 
 ## When not to use it
 
-- Don't use it to take people to another page. Use a link instead
-- Don't use more than one Strong button in a section
-- Don't use it for a list of related pages. Use a list hub instead
+- To take people to another page. Use a link instead
+- More than one Strong button in a section
+- A list of related pages. Use a list hub instead
 
 ## Button or link?
 
@@ -62,15 +62,15 @@ Most buttons only need words. Use one icon at most.
 
 ## Writing tips
 
-- Start with an action word, like "Save changes" or "Apply filters"
-- Keep it to one to four words
-- Say exactly what will happen. "Delete row" is clear. "Click here" and "OK" are not
-- Make the click do what the label says
+- **Start:** An action word, like "Save changes" or "Apply filters"
+- **Length:** One to four words
+- **Be exact:** "Delete row" is clear. "Click here" and "OK" are not
+- **Match:** The click does what the label says
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
 
-- **Design:** Every style passes contrast in Light, Dark and Crimson, including disabled text that still needs to be read
+- **Design:** Every style passes contrast in Light, Dark and Crimson, including disabled text
 - **Design:** Buttons and links look different by more than color: links have the arrow
 - **Content:** Labels say what happens, without "Click here"
 - **Developer:** Uses a real `button` element, so Enter and Space both work

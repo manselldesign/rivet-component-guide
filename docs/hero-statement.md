@@ -1,7 +1,7 @@
 # Hero – Statement
 
 ## What it is
-A statement hero opens a page with a bold headline and one to three large photos. It sets the tone with a strong visual first impression, and can add a card that highlights one thing, like an upcoming deadline.
+Opens a page with a bold headline and one to three large photos, plus an optional card for one timely thing, like a deadline.
 
 - School or college home pages
 - Campaign or brand pages
@@ -9,14 +9,14 @@ A statement hero opens a page with a bold headline and one to three large photos
 - Anniversary or milestone pages
 
 ## When to use it
-- Use it at the top of landing pages that need a strong visual opening, like a school home page or a campaign page
-- Use it when you have great photos that show the people and places behind the message
+- At the top of landing pages that need a strong visual opening, like a school home page or a campaign page
+- When you have great photos that show the people and places behind the message
 
 ## When not to use it
-- Don't use it on most everyday pages. Use Hero – Callout instead
-- Don't use it to introduce a person. Use Hero – Profile instead
-- Don't use it without strong photos
-- Don't use more than one hero on a page
+- On most everyday pages. Use Hero – Callout instead
+- To introduce a person. Use Hero – Profile instead
+- Without strong photos
+- More than one hero on a page
 
 ## Types
 
@@ -33,11 +33,11 @@ A statement hero opens a page with a bold headline and one to three large photos
 - **Card:** Leave it out when there's nothing timely to feature
 
 ## Writing tips
-- Keep the headline short and bold, a few words that state the big idea
-- Keep the intro to one or two sentences
-- Start buttons with a verb, like "Explore programs" or "Give now"
-- Pick photos that still work when cropped to a square on mobile
-- Write alt text that says what the photo shows, not "image of"
+- **Headline:** Short and bold. A few words that state the big idea
+- **Intro:** One or two sentences
+- **Buttons:** Start with a verb, like "Explore programs" or "Give now"
+- **Photos:** Pick ones that still work when cropped to a square on mobile
+- **Alt text:** Say what the photo shows, not "image of"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

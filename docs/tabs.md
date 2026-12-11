@@ -1,7 +1,7 @@
 # Tabs
 
 ## What it is
-A row of labels that switches between related sets of content in the same spot. Readers see one set at a time and pick the next without leaving the page.
+A row of labels that switches between related sets of content in the same spot, one set at a time.
 
 - Requirements for undergraduate, graduate and online programs
 - Tuition for in-state and out-of-state students
@@ -9,19 +9,19 @@ A row of labels that switches between related sets of content in the same spot. 
 - Filters that switch one view, like today or this week
 
 ## When to use it
-- Use it when content splits into a few parallel groups, like requirements for Undergraduate, Graduate and Online programs
-- Use it when readers usually need only one group, like tuition for in-state or out-of-state students
-- Use it to keep a long program page short without hiding the main point
+- When content splits into a few parallel groups, like requirements for Undergraduate, Graduate and Online programs
+- When readers usually need only one group, like tuition for in-state or out-of-state students
+- Keep a long program page short without hiding the main point
 
 ## When not to use it
-- Don't use it when readers need to compare groups side by side. Use a table instead
-- Don't use it for steps that happen in order. Use steps instead
-- Don't use it to send readers to other pages. Use a subnav instead
-- Don't use it for content everyone must read, like an application deadline
-- Don't use it for more than about five groups. Use an accordion instead
+- When readers need to compare groups side by side. Use a table instead
+- Steps that happen in order. Use steps instead
+- To send readers to other pages. Use a subnav instead
+- Content everyone must read, like an application deadline
+- More than about five groups. Use an accordion instead
 
 ## Contained or Segmented?
-Ask one question: **Is each tab a full section of content, or a quick switch for one view?** If each tab opens its own section, use Contained. If the tabs change what one list or view shows, use Segmented.
+**Is each tab a full section of content, or a quick switch for one view?** A full section: Contained. A switch for one list or view: Segmented.
 
 | Behind the tabs | Examples | Use |
 | :--- | :--- | :--- |
@@ -33,18 +33,18 @@ Ask one question: **Is each tab a full section of content, or a quick switch for
 | A small switch beside other controls, like a search box or sort menu | Showing news from All schools or My school | Segmented |
 
 ## Types
-- **Contained:** Use it when each tab opens a full panel of content, like a heading, text and a list. Tabs share the full width and stack on phones
-- **Segmented:** Use it as a compact switch above content that changes, like filtering an event listing by Today, This week and This month. Tabs hug their labels and stay in one row
+- **Contained:** When each tab opens a full panel of content, like a heading, text and a list. Tabs share the full width and stack on phones
+- **Segmented:** As a compact switch above content that changes, like filtering an event listing by Today, This week and This month. Tabs hug their labels and stay in one row
 
 ### Optional parts
-- **List:** Add a list to the panel of Contained tabs only when it has items worth listing, like required documents
-- **Label:** Segmented tabs can have a label above them, like the label on a text input. Use it when the tabs filter or switch something nearby, like "Admissions events" above Today, This week and This month. Leave it off only when a heading right above already says what the tabs switch
+- **List:** In a Contained panel, only when it has items worth listing, like required documents
+- **Label:** Segmented tabs can have a label above them, like "Admissions events" above Today, This week and This month. Leave it off only when a heading right above already says what the tabs switch
 
 ## Writing tips
-- Keep labels to one or two words, like "Overview" or "Costs"
-- Make labels parallel so they read as a set, like "Fall", "Spring", "Summer"
-- Open the tab most readers need first
-- Don't hide key information in a tab other than the first. Many readers never click the others
+- **Labels:** One or two words, like "Overview" or "Costs"
+- **Parallel:** Labels read as a set, like "Fall", "Spring", "Summer"
+- **First tab:** The one most readers need
+- **Key information:** Keep it in the first tab. Many readers never click the others
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

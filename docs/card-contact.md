@@ -1,7 +1,7 @@
 # Card-contact
 
 ## What it is
-A contact card shows people how to reach an office, team or department. It puts the name, address, email, phone, website, hours and social links in one place.
+Shows how to reach an office, team or department: name, address, email, phone, website, hours and social links in one place.
 
 - Office and department pages
 - A "Contact us" page listing several offices
@@ -9,14 +9,14 @@ A contact card shows people how to reach an office, team or department. It puts 
 - Help or support pages in a web app
 
 ## When to use it
-- Use it on a department or office page so people can find contact details fast
-- Use it on a "Contact us" page to list several offices side by side
-- Use it to give a named contact for a program, like an advisor or coordinator
+- On a department or office page so people can find contact details fast
+- On a "Contact us" page to list several offices side by side
+- Give a named contact for a program, like an advisor or coordinator
 
 ## When not to use it
-- Don't use it for a full staff bio. Use the Profile card instead
-- Don't use it for events or news. Use the Event or News card instead
-- Don't use it to list dozens of people. Use a table or directory instead
+- A full staff bio. Use the Profile card instead
+- Events or news. Use the Event or News card instead
+- To list dozens of people. Use a table or directory instead
 
 ## Default or Avatar?
 **Is the contact an office or a person?**
@@ -33,17 +33,17 @@ A contact card shows people how to reach an office, team or department. It puts 
 ## Types
 
 ### Layout
-- **Default:** Use it for an office or team. Shows a sticker
-- **Avatar:** Use it for a person or a team with a photo. Shows a round photo
+- **Default:** An office or team. Shows a sticker
+- **Avatar:** A person or a team with a photo. Shows a round photo
 
 ### Orientation
-- **Vertical:** Use it in a sidebar or a grid of two to three contacts
-- **Horizontal:** Use it in the main page column when you have one main contact. It stacks to vertical on phones
+- **Vertical:** In a sidebar or a grid of two to three contacts
+- **Horizontal:** In the main page column when you have one main contact. It stacks to vertical on phones
 
 ### Optional parts
-- Include only the details you have: tag, address, email, phone, website, pronouns, hours, social links and buttons
-- Add hours when people visit in person
-- Use buttons only for real next steps that go somewhere, like "Schedule an appointment" or "Get directions". They are Links, Large
+- **Details:** Include only what you have: tag, address, email, phone, website, pronouns, hours, social links and buttons
+- **Hours:** Add them when people visit in person
+- **Buttons:** Only for real next steps, like "Schedule an appointment" or "Get directions". They are Links, Large
 
 ## How they work together
 
@@ -61,10 +61,10 @@ An admissions section might use every card:
 Department pages work the same way. Each one ends with a Contact card for its main office, and a "Contact us" page shows several Contact cards side by side.
 
 ## Writing tips
-- Write the office name the way people search for it, like "Office of Admissions"
-- Write out the full address, including the building and room
-- Show the email and website as people would type them
-- Keep button labels to a few words that start with a verb
+- **Office name:** The way people search for it, like "Office of Admissions"
+- **Address:** Written out in full, with the building and room
+- **Email and website:** As people would type them
+- **Buttons:** A few words that start with a verb
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

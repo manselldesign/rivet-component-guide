@@ -1,7 +1,7 @@
 # Disclosure
 
 ## What it is
-A disclosure is a single link that opens to show a short piece of extra information, like fine print, a definition or eligibility details. It keeps the page short for people who don't need the detail.
+A single link that opens to show a short extra detail, like fine print, a definition or eligibility rules.
 
 - Definitions on a financial aid page
 - Fine print under a registration form
@@ -9,28 +9,28 @@ A disclosure is a single link that opens to show a short piece of extra informat
 - Optional help text next to a form question
 
 ## When to use it
-- Use it for one optional detail, like "What counts as a dependent?" on a financial aid page
-- Use it for fine print, like refund terms under a registration form
-- Use it when most people can skip the detail and still finish their task
+- One optional detail, like "What counts as a dependent?" on a financial aid page
+- Fine print, like refund terms under a registration form
+- When most people can skip the detail and still finish their task
 
 ## When not to use it
-- Don't use it for several related sections, like a list of FAQs. Use an accordion instead
-- Don't hide information everyone needs, like an application deadline. Show it on the page
-- Don't put long content, forms or images inside it. Give that content its own section
+- Several related sections, like a list of FAQs. Use an accordion instead
+- Information everyone needs, like an application deadline. Show it on the page
+- Long content, forms or images. Give that content its own section
 
 ## Types
 
 ### Open
-- **Closed:** Only the title shows, with an arrow pointing right. Use it as the starting state
+- **Closed:** Only the title shows, with an arrow pointing right. This is the starting state
 - **Open:** The arrow points down and the extra text shows below the title
 
-When you point at the title, it underlines so people know they can click it.
+The title underlines on hover, so people know they can click it.
 
 ## Writing tips
-- Write the title as a question or a clear label, like "Who is eligible?"
-- Keep the hidden text to two or three sentences
-- Don't repeat the title in the text below it
-- Start closed, unless most people need to read it
+- **Title:** A question or a clear label, like "Who is eligible?"
+- **Hidden text:** Two or three sentences
+- **No repeats:** Don't repeat the title in the text below it
+- **Start:** Closed, unless most people need to read it
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

@@ -1,7 +1,7 @@
 # Card-event
 
 ## What it is
-An event card previews one event, like a lecture, open house or performance. It shows the title, date, time and place, and links to the full event page. People click anywhere on the card to open it.
+Previews one event, like a lecture, open house or performance, with its date, time and place, and links to the full event page.
 
 - Upcoming events on a department home page
 - Event listings and calendar pages
@@ -9,15 +9,15 @@ An event card previews one event, like a lecture, open house or performance. It 
 - Related events at the end of a news story
 
 ## When to use it
-- Use it to list upcoming events, like on a department or calendar page
-- Use it when each event has its own page with full details
-- Use it when people need the date, time and place at a glance
+- List upcoming events, like on a department or calendar page
+- When each event has its own page with full details
+- When people need the date, time and place at a glance
 
 ## When not to use it
-- Don't use it for a resource, service or program. Use the Default card instead
-- Don't use it for a news story about an event that already happened. Use the News card instead
-- Don't use it for a deadline with no time or place, like an application due date
-- Don't add extra links or buttons inside a card. The whole card is already the link
+- A resource, service or program. Use the Default card instead
+- A news story about an event that already happened. Use the News card instead
+- A deadline with no time or place, like an application due date
+- Extra links or buttons inside a card. The whole card is already the link
 
 ## Image, Date or Plain?
 **What do you have to show for the event?**
@@ -34,23 +34,23 @@ An event card previews one event, like a lecture, open house or performance. It 
 ## Types
 
 ### Layout
-- **Image:** Use it when you have a good photo of the event, speaker or venue
-- **Date:** Use it when there's no photo. A large calendar tile shows the month, day and year
-- **Plain:** Use it in long lists, like a weekly events feed, where images would slow people down
+- **Image:** When you have a good photo of the event, speaker or venue
+- **Date:** When there's no photo. A large calendar tile shows the month, day and year
+- **Plain:** In long lists, like a weekly events feed, where images would slow people down
 
 ### Style
-- Use Outlined as the main style. Save Raised for cards that need to stand out
+- Outlined is the main style. Save Raised for cards that need to stand out
 - **Outlined:** A thin border. Use it for most cards, in grids and lists
 - **Raised:** A soft shadow. Use it for a featured item, or to lift a card off a colored or busy background
 
 ### Orientation
-- **Vertical:** Use it in grids of two to four cards across
-- **Horizontal:** Use it in a single-column list of events. It stacks to vertical on phones
+- **Vertical:** In grids of two to four cards across
+- **Horizontal:** In a single-column list of events. It stacks to vertical on phones
 
 ### Optional parts
-- Include only the details you have: badge, tag, date, time, location and tags
-- Leave out a detail you don't know yet instead of writing "TBD"
-- Use the badge for one short label, like "Featured" or "Free"
+- **Details:** Include only what you have: badge, tag, date, time, location and tags
+- **Unknown details:** Leave them out. Don't write "TBD"
+- **Badge:** One short label, like "Featured" or "Free"
 
 ## How they work together
 
@@ -68,10 +68,10 @@ A performing arts section might use every card:
 An events calendar page works the same way. It lists Event cards, often in Horizontal orientation, sorted by date.
 
 ## Writing tips
-- Keep titles under 78 characters, about three lines
-- Put the event name in the title, not the date. The date has its own line
-- Write dates the same way on every card, like "Jun 21, 2025"
-- Include the building and campus in the location, like "Indianapolis Campus Center"
+- **Title length:** Under 78 characters, about three lines
+- **Title:** The event name, not the date. The date has its own line
+- **Dates:** The same format on every card, like "Jun 21, 2025"
+- **Location:** The building and campus, like "Indianapolis Campus Center"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

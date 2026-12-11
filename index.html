@@ -2061,7 +2061,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 /* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
-   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (56px on Mobile); spacing/16 below (Vertical) or beside the text (Horizontal), like the default card's sticker.
+   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/16 below (Vertical) or beside the text (Horizontal), like the default card's sticker.
    Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
    (Horizontal: up to 800px wide) with the 16px arrow icon/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
    Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
@@ -2069,7 +2069,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Bottom group: spacing/24 above, spacing/16 gap; "Area(s) of expertise:" tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
-   Mobile (under 768px): spacing/24 padding, 56px avatar spacing/16 below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
+   Mobile (under 768px): spacing/24 padding, 64px avatar spacing/16 below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
 .rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-16);--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
@@ -2118,7 +2118,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   .rvt-card-profile--horizontal .rvt-card-profile__link{display:block;max-width:800px}
 }
 @media (max-width:767px){
-  .rvt-card-profile{--cp-avatar:56px;--cp-guard:8px}
+  .rvt-card-profile{--cp-avatar:64px;--cp-guard:8px}
 }
 /* ---------- rvt-card-feature (Card-feature page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 444px, Horizontal 1400px Desktop frames) x Layout (Image, Sticker, Plain). No Style axis.
@@ -2205,7 +2205,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
    Surface: background/raised, shadow/md, no border, no radius; spacing/responsive/xs padding (the token is 24px on phones).
-   Picture: 80px (56px under 768px), spacing/16 to the text at every width. Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
+   Picture: 80px (64px under 768px), spacing/16 to the text at every width. Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
    in every theme. Avatar = rvt-avatar Image. Vertical: picture spacing/16 above the text. Horizontal: picture spacing/16 beside the text.
    Text: tag tag/sm/regular text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
    Details: spacing/24 above (Vertical); Horizontal puts them in a right column with a 1px border/default divider and spacing/24 padding either side.
@@ -2301,7 +2301,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   .rvt-card-contact--horizontal .rvt-card-contact__details{flex:1 1 0;padding:0 0 0 var(--rvt-spacing-24);border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
 }
 @media (max-width:767px){
-  .rvt-card-contact{--cc-media:56px}
+  .rvt-card-contact{--cc-media:64px}
 }
 @media (prefers-reduced-motion:reduce){.rvt-card-contact__hours-panel,.rvt-card-contact__link,.rvt-card-contact__social-link,.rvt-card-contact__social-link svg,.rvt-card-contact__button,.rvt-card-contact__button svg{transition:none}}
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------
@@ -3979,7 +3979,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       list: ['Walk-ins are welcome until 4 p.m.', 'Virtual appointments are on Fridays', 'Bring your student ID'],
       actions: ['Book an appointment', 'See all hours'], inline: 'Advising hours changed for fall.'},
     {status: 'success', word: 'Success', glyph: 'check', close: true, title: 'Application submitted',
-      desc: 'We received your application for fall admission. A confirmation email is on its way.',
+      desc: 'Your fall admission application is in. A confirmation email is on its way.',
       list: ['Application fee paid', 'Transcript received', 'Essay uploaded'],
       actions: ['View application status', 'Print summary'], inline: 'Your email address was saved.'},
     {status: 'warning', word: 'Warning', glyph: 'minus', title: 'Deadline is coming up',
@@ -3987,7 +3987,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       list: ['Send your high school transcript', 'Add one letter of recommendation', 'Pay the application fee'],
       actions: ['Finish application', 'Review checklist'], inline: 'Your session ends in 5 minutes.'},
     {status: 'danger', word: 'Error', glyph: 'exclamation', title: 'Payment didn’t go through',
-      desc: 'We couldn’t process your enrollment deposit. Update your payment method to hold your spot.',
+      desc: 'Your enrollment deposit didn’t process. Update your payment method to hold your spot.',
       list: ['Check the card number and expiration date', 'Confirm your billing address', 'Try a different payment method'],
       actions: ['Update payment', 'Contact the Bursar'], inline: 'Enter a valid IU email address.'},
     {status: 'default', word: 'Notice', glyph: 'bell', title: 'Offices closed November 26–27',
@@ -6705,7 +6705,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
         body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map(featureCard), 'featured')}</section>
       <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
-          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
+          body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. IU professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
       <div class="lp-band lp-band--theme" data-band><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
@@ -6955,7 +6955,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     featured: {eyebrow: 'Most popular', title: 'Business and management', img: 'img/layout-card-grid-featured.webp',
       desc: 'Study finance, marketing, accounting and more at the Kelley School of Business, with real client projects starting in your first year.'},
     grid1: {meta: 'Areas of study', title: 'Find the right fit for you', body: 'Pick an area to see its majors, minors and certificates.', cards: [
-      {eyebrow: 'Arts', title: 'Arts and design', desc: 'Find your voice on world-class stages and in working studios, with shows and exhibits every week.', sticker: 'theater-masks'},
+      {eyebrow: 'Arts', title: 'Arts and design', desc: 'Find your voice on stage at the Musical Arts Center and in working studios, with shows and exhibits every week.', sticker: 'theater-masks'},
       {eyebrow: 'Health', title: 'Health and medicine', desc: 'Train in real clinics for a career spent caring for others, from nursing to public health.', sticker: 'stethoscope'},
       {eyebrow: 'Science', title: 'Science and technology', desc: 'Do real research in top labs, starting your first year, alongside faculty who lead their fields.', sticker: 'microscope'},
       {eyebrow: 'Education', title: 'Education and teaching', desc: 'Lead a classroom of your own before you graduate.', sticker: 'apple'},

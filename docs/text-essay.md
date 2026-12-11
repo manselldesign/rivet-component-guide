@@ -1,7 +1,7 @@
 # Text Essay
 
 ## What it is
-A text essay presents a mission, vision or editorial statement: a strong title, a few short sentences of supporting text and up to two buttons. It gives an index page a clear message in your own words.
+A mission, vision or editorial statement: a strong title, a few short sentences and up to two buttons. It gives an index page one clear message.
 
 - A mission or vision statement
 - A school's values on its home page
@@ -9,15 +9,15 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - A short message with one or two next steps
 
 ## When to use it
-- Use it for a mission, vision or values statement, like a school's commitment to student success
-- Use it to introduce a section with some context, like what a research center does and why it matters
-- Use it to pair a short statement with one or two next steps, like "Explore programs" and "Plan a visit"
+- A mission, vision or values statement, like a school's commitment to student success
+- Introduce a section with some context, like what a research center does and why it matters
+- Pair a short statement with one or two next steps, like "Explore programs" and "Plan a visit"
 
 ## When not to use it
-- Don't use it for someone else's words. Use a quote instead
-- Don't use it to call out a single deadline or key fact. Use a callout instead
-- Don't use it to link to a group of pages. Use a list hub instead
-- Don't use it for a one-line section introduction. Use a section intro instead
+- Someone else's words. Use a quote instead
+- To call out a single deadline or key fact. Use a callout instead
+- To link to a group of pages. Use a list hub instead
+- A one-line section introduction. Use a section intro instead
 
 ## Centered or Two columns?
 **How much are you saying, and does it need the reader's full attention?**
@@ -37,25 +37,24 @@ A text essay presents a mission, vision or editorial statement: a strong title, 
 - **Space around it on a page:** the page always gives the text essay `layout/section-edge` (128px, 72px on mobile) above it and above the section after it, whatever the themes around it, so it never feels squished
 
 ### Optional parts
-- Always keep the title. It's the one required part
-- Add a sticker only when it reinforces the message, like a cap for admissions
-- Add an eyebrow only when a topic or department name helps people find their place
-- Add subheadings only when the text has more than one idea
-- Add a bulleted list only when the points are short and parallel
-- Add buttons only when there's a clear next step, two at most
-- Leave out parts you don't need instead of filling them with placeholder text. The spacing adjusts on its own
-- In two columns, write the text in reading order. It fills the left column first, then continues in the right
+- **Title:** Always keep it. It's the one required part
+- **Sticker:** Only when it reinforces the message, like a cap for admissions
+- **Eyebrow:** Only when a topic or department name helps people find their place
+- **Subheadings:** Only when the text has more than one idea
+- **Bulleted list:** Only when the points are short and parallel
+- **Buttons:** Only when there's a clear next step. Two at most
+- **Unused parts:** Leave them out. Don't fill them with placeholder text. The spacing adjusts on its own
+- **Two columns:** Write in reading order. Text fills the left column first, then the right
 
 ## Writing tips
-- Write a statement with heart, not a notice. Say why this place matters and how it feels to be here, like "Somewhere on this campus is a class that will change your mind"
-- Save deadlines, numbers and how-to steps for a callout or a details page
-- Lead with the main idea in the title, and keep it under 40 characters
-- Keep the eyebrow to one or two words, like a topic or department name
-- Keep body text to a few short sentences per section
-- Use bold and italics sparingly. When everything stands out, nothing does
-- Pick the heading level that fits the page order, like H2 then H3. Don't skip levels or choose one for its look
-- Write button text as a short action, like "Apply now". Avoid "Read more" or "Click here"
-- Use two buttons at most
+- **Heart:** Write a statement, not a notice. Say why this place matters and how it feels to be here, like "Somewhere on this campus is a class that will change your mind"
+- **Facts:** Save deadlines, numbers and how-to steps for a callout or a details page
+- **Title:** Lead with the main idea, under 40 characters
+- **Eyebrow:** One or two words, like a topic or department name
+- **Body:** A few short sentences per section
+- **Emphasis:** Bold and italics sparingly. When everything stands out, nothing does
+- **Headings:** Pick the level that fits the page order, like H2 then H3. Never skip levels or pick one for its look
+- **Buttons:** A short action, like "Apply now". Avoid "Read more" or "Click here". Two at most
 
 ## CMS suggestions
 

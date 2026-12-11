@@ -1,7 +1,7 @@
 # Callout
 
 ## What it is
-A highlighted box that draws attention to one thing on a page, like an upcoming deadline, a featured program or a person to contact. It pairs a short title and description with a sticker or a person's photo and up to two links.
+A highlighted box for one thing on a page, like a deadline, a featured program or a contact, with a sticker or photo and up to two links.
 
 - Point to one next step, like registering for orientation
 - Feature a person, like a department contact
@@ -9,14 +9,14 @@ A highlighted box that draws attention to one thing on a page, like an upcoming 
 - Break up a long page with one key message
 
 ## When to use it
-- Use it to point readers to one important next step, like registering for orientation
-- Use it to feature a person, like a department contact or a faculty spotlight
-- Use it to break up a long page with one key message
+- Point readers to one important next step, like registering for orientation
+- Feature a person, like a department contact or a faculty spotlight
+- Break up a long page with one key message
 
 ## When not to use it
-- Don't use it for urgent warnings or errors. Use an alert instead
-- Don't stack several callouts in a row. Pick the one that matters most
-- Don't use it for a list of items. Use cards or a list instead
+- Urgent warnings or errors. Use an alert instead
+- Several callouts in a row. Pick the one that matters most
+- A list of items. Use cards or a list instead
 
 ## Types
 
@@ -33,11 +33,11 @@ A highlighted box that draws attention to one thing on a page, like an upcoming 
 - **Top:** Picture above the text. Use in narrower columns
 
 ## Writing tips
-- Keep the title under 40 characters
-- Keep the description to one or two short sentences
-- Use the small tag above the title for a category, like "Admissions" or "Event"
-- Make link text say where it goes, like "View the schedule". Avoid "Learn more"
-- Describe photos in alt text unless they're only decorative
+- **Title:** Under 40 characters
+- **Description:** One or two short sentences
+- **Tag:** The small label above the title. Use a category, like "Admissions" or "Event"
+- **Links:** Say where they go, like "View the schedule". Avoid "Learn more"
+- **Alt text:** Describe photos unless they're only decorative
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

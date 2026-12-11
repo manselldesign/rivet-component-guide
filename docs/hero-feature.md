@@ -1,7 +1,7 @@
 # Hero – Feature
 
 ## What it is
-A feature hero is the large banner at the top of a page, with a wide headline and intro above a large photo. It sets the tone for the page and points people to their next step.
+The large banner at the top of a major page, with a wide headline and intro above a large photo, that sets the tone and points to the next step.
 
 - Campus or school home pages
 - Campaign landing pages
@@ -9,15 +9,15 @@ A feature hero is the large banner at the top of a page, with a wide headline an
 - Major initiative or announcement pages
 
 ## When to use it
-- Use it at the top of a major landing page, like a campus, school or campaign home page
-- Use it when the photo is as important as the message, like a campus scene for a visit page
-- Use it when you have a wide photo that still reads well when cropped
+- At the top of a major landing page, like a campus, school or campaign home page
+- When the photo is as important as the message, like a campus scene for a visit page
+- When you have a wide photo that still reads well when cropped
 
 ## When not to use it
-- Don't use it more than once on a page
-- Don't use it on detail pages, like a news story or event. Start with a simple page title instead
-- Don't use it when the photo is small or only supporting. Use Hero – Split instead
-- Don't use it without a strong photo. Use a hero without an image instead
+- More than once on a page
+- On detail pages, like a news story or event. Start with a simple page title instead
+- When the photo is small or only supporting. Use Hero – Split instead
+- Without a strong photo. Use a hero without an image instead
 
 ## Types
 
@@ -32,11 +32,11 @@ A feature hero is the large banner at the top of a page, with a wide headline an
 - **Second button:** Add it only when there's a real second action
 
 ## Writing tips
-- Keep headlines under 40 characters
-- Keep the intro to one short paragraph
-- Use no more than 5 links in the list hub
-- Start buttons with a verb, like "Plan a visit" or "Apply now"
-- Write alt text that says what the photo shows, like "Students crossing Dunn Meadow in fall"
+- **Headline:** Under 40 characters
+- **Intro:** One short paragraph
+- **List hub:** No more than 5 links
+- **Buttons:** Start with a verb, like "Plan a visit" or "Apply now"
+- **Alt text:** Say what the photo shows, like "Students crossing Dunn Meadow in fall"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

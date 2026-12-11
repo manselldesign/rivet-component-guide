@@ -1,7 +1,7 @@
 # Header
 
 ## What it is
-The header is the bar at the top of every page. It shows the IU logo with your site's name, the main links of your site and a search button, so people always know where they are and how to get around.
+The bar at the top of every page with the IU logo, the site's name, the main links and search, so people know where they are and how to get around.
 
 - Every page of an IU website
 - Every page of an IU web app
@@ -9,23 +9,23 @@ The header is the bar at the top of every page. It shows the IU logo with your s
 - Site-wide search
 
 ## When to use it
-- Use it at the top of every page of a website or web app
-- Use it to show the 5 to 8 most important sections of your site
-- Use it to give people search from anywhere on the site
+- At the top of every page of a website or web app
+- Show the 5 to 8 most important sections of your site
+- Give people search from anywhere on the site
 
 ## When not to use it
-- Don't use it inside a page or a card. It belongs only at the very top
-- Don't put more than 8 links in the main navigation. Group the rest under dropdowns or in the footer
+- Inside a page or a card. It belongs only at the very top
+- More than 8 links in the main navigation. Group the rest under dropdowns or in the footer
 
 ## Types
 
 ### Type
-- **Default:** Use it for websites, like a school, department or program site
-- **App:** Use it for web applications people sign in to. It adds a button with the person's initials for their account
+- **Default:** Websites, like a school, department or program site
+- **App:** Web applications people sign in to. It adds a button with the person's initials for their account
 
 ### Color
-- **Light:** Use it on most sites. White background with dark links
-- **Crimson:** Use it when the site should feel bold and official, like a campus home page
+- **Light:** On most sites. White background with dark links
+- **Crimson:** When the site should feel bold and official, like a campus home page
 - **Dark:** Not available yet. Don't use it
 
 ### Logo lockup
@@ -42,13 +42,17 @@ The header is the bar at the top of every page. It shows the IU logo with your s
 - **Buttons (Default only):** Up to two short buttons, like "Visit" and "Apply", that take people to the most important next step
 - **Menu button (phones):** Opens the main navigation
 
-On large screens, the logo and buttons sit on the top row and the main navigation sits on its own row below. On phones, the main navigation moves into a menu button next to search, and the buttons move to a row under the logo. Long school or department names wrap to a second line so they never run into the buttons.
+### On large screens and phones
+
+- **Large screens:** Logo and buttons on the top row, main navigation on its own row below
+- **Phones:** Main navigation moves into a menu button next to search, and the buttons move to a row under the logo
+- **Long names:** School or department names wrap to a second line, so they never run into the buttons
 
 ## Writing tips
-- Write the site name the way people know it, like "Kelley School of Business"
-- Keep navigation labels to one or two words, like "Admissions" or "Research"
-- Put the most visited sections first
-- Use the same labels as the page titles they lead to
+- **Site name:** The way people know it, like "Kelley School of Business"
+- **Navigation labels:** One or two words, like "Admissions" or "Research"
+- **Order:** Most visited sections first
+- **Labels:** Match the page titles they lead to
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

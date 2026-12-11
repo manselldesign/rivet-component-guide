@@ -1,7 +1,7 @@
 # Text input
 
 ## What it is
-A field where readers type a short answer, like a name, email address or search term. It's the most common part of any form.
+A field where readers type a short answer, like a name, email address or search term.
 
 - Names and email addresses on a form
 - Student ID or phone number
@@ -9,45 +9,45 @@ A field where readers type a short answer, like a name, email address or search 
 - Short answers that don't fit a list
 
 ## When to use it
-- Use it for short answers that fit on one line, like a first name or student ID
-- Use it for search, like finding a course or a department contact
-- Use it when the answer can't be picked from a list, like a phone number
+- Short answers that fit on one line, like a first name or student ID
+- Search, like finding a course or a department contact
+- When the answer can't be picked from a list, like a phone number
 
 ## When not to use it
-- Don't use it for long answers, like a personal statement. Use a textarea instead
-- Don't use it when readers pick from a set list. Use a select input, radio buttons or checkboxes instead
-- Don't use it to upload documents, like transcripts. Use a file input instead
+- Long answers, like a personal statement. Use a textarea instead
+- When readers pick from a set list. Use a select input, radio buttons or checkboxes instead
+- To upload documents, like transcripts. Use a file input instead
 
 ## Types
 
 ### Size
-- **Large:** Use it for main forms and single-field screens, like login or a site search bar
-- **Medium:** Use it for most forms, like an event registration or a settings page
-- **Small:** Use it in dense layouts, like filtering a table of course enrollments
+- **Large:** Main forms and single-field screens, like login or a site search bar
+- **Medium:** Most forms, like an event registration or a settings page
+- **Small:** In dense layouts, like filtering a table of course enrollments
 
 ### Status
 - **Default:** Use it before the reader has answered, or when there's nothing to report
-- **Info:** Use it to add a helpful note, like where to find a university ID number
-- **Success:** Use it to confirm an answer was accepted, like an available username
-- **Warning:** Use it when an answer may cause a problem, like an email outside the university
-- **Danger:** Use it when the reader must fix something, like a required field left empty
+- **Info:** Add a helpful note, like where to find a university ID number
+- **Success:** Confirm an answer was accepted, like an available username
+- **Warning:** When an answer may cause a problem, like an email outside the university
+- **Danger:** When the reader must fix something, like a required field left empty
 
 ### State
 - **Default:** The field at rest
 - **Focus:** Shows a ring around the field when a reader tabs to it or clicks it. Never remove it
 
 ## Optional parts
-- **Label:** the question above the field. Keep it on
-- **Helper text:** add it only when readers need a hint or a format, like "Use your IU email address"
-- **Leading icon:** add one only when it shows what the field is for, like a magnifying glass for search
-- **Trailing icon:** add one only when it does something, like an "x" that clears a search
+- **Label:** The question above the field. Keep it on
+- **Helper text:** Only when readers need a hint or a format, like "Use your IU email address"
+- **Leading icon:** Only when it shows what the field is for, like a magnifying glass for search
+- **Trailing icon:** Only when it does something, like an "x" that clears a search
 
 ## Writing tips
-- Write labels as short nouns or questions, like "Email" or "What's your major?"
-- Put format rules in helper text, like "MM/DD/YYYY", not only in an error
-- Don't use the field's placeholder text as the label. It disappears when readers type
-- Mark required fields with an asterisk and say so at the top of the form
-- In error messages, say what to fix, like "Enter an email ending in iu.edu"
+- **Label:** A short noun or question, like "Email" or "What's your major?"
+- **Format rules:** In helper text, like "MM/DD/YYYY", not only in an error
+- **Placeholder:** Never the label. It disappears when readers type
+- **Required:** Mark with an asterisk and say so at the top of the form
+- **Errors:** Say what to fix, like "Enter an email ending in iu.edu"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -57,7 +57,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** The label stays visible while readers type
 - **Content:** Helper text gives the format before readers type
 - **Content:** Errors say what went wrong and how to fix it
-- **Developer:** Readers can use the field with only a keyboard
+- **Developer:** The field works with a keyboard alone
 - **Developer:** Screen readers hear the label, helper text and error
 - **Developer:** What readers typed stays in the field after an error
 

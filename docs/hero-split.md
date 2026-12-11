@@ -1,7 +1,7 @@
 # Hero – Split
 
 ## What it is
-A split hero is the large banner at the top of a page, with the headline and intro on one side and a photo on the other. It tells people right away what the page is about and where to go next.
+The large banner at the top of a landing page, with the headline and intro on one side and a photo on the other.
 
 - School or department home pages
 - Degree program landing pages
@@ -9,13 +9,13 @@ A split hero is the large banner at the top of a page, with the headline and int
 - Research center home pages
 
 ## When to use it
-- Use it at the top of a landing page, like a school, department or program home page
-- Use it when you have a strong photo that supports the page's main message
+- At the top of a landing page, like a school, department or program home page
+- When you have a strong photo that supports the page's main message
 
 ## When not to use it
-- Don't use it more than once on a page
-- Don't use it on detail pages, like a news story or event. Start with a simple page title instead
-- Don't use it without a good photo. Use a hero without an image instead
+- More than once on a page
+- On detail pages, like a news story or event. Start with a simple page title instead
+- Without a good photo. Use a hero without an image instead
 
 ## Types
 
@@ -30,12 +30,12 @@ A split hero is the large banner at the top of a page, with the headline and int
 - **Second button:** Add it only when there's a real second action
 
 ## Writing tips
-- Keep headlines under 40 characters
-- Keep the intro to one short paragraph
-- Use no more than 5 links in the list hub
-- Keep list hub links to a few words each, like "Tuition and aid"
-- Start buttons with a verb, like "Apply now" or "Schedule a visit"
-- Pick a photo that still works when it's cropped on mobile
+- **Headline:** Under 40 characters
+- **Intro:** One short paragraph
+- **List hub:** No more than 5 links
+- **List hub links:** A few words each, like "Tuition and aid"
+- **Buttons:** Start with a verb, like "Apply now" or "Schedule a visit"
+- **Photo:** Pick one that still works when cropped on mobile
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

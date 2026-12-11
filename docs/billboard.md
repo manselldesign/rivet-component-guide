@@ -1,7 +1,7 @@
 # Billboard
 
 ## What it is
-A large block that pairs a big image with a short title, a sentence or two, and one or more links. It draws attention to one important section or piece of content on your site.
+A large block that pairs a big image with a short title, a sentence or two and links, to spotlight one section of the site.
 
 - Spotlight a featured program on a school home page
 - Promote an admissions deadline or campus visit
@@ -9,37 +9,39 @@ A large block that pairs a big image with a short title, a sentence or two, and 
 - Lead readers to a major campaign or initiative
 
 ## When to use it
-- Use it to spotlight one key destination, like an admissions deadline or a featured program
-- Use it to break up a long page with a strong visual moment
-- Use it when you have a good image that supports the message
+- Spotlight one key destination, like an admissions deadline or a featured program
+- Break up a long page with a strong visual moment
+- When you have a good image that supports the message
 
 ## When not to use it
-- Don't use it for routine news or event lists. Use a card or list instead
-- Don't stack several (more than 3) billboards in a row. They compete and lose impact
-- Don't use it without a meaningful image
+- Routine news or event lists. Use a card or list instead
+- More than 3 billboards in a row. They compete and lose impact
+- Without a meaningful image
 
 ## Types
 
 ### Links
-- **Single:** Use when there's one clear next step, like "Apply now"
-- **Multiple:** Use when there are a few related pages, like "Tuition", "Financial aid" and "Scholarships"
+- **Single:** When there's one clear next step, like "Apply now"
+- **Multiple:** When there are a few related pages, like "Tuition", "Financial aid" and "Scholarships"
 
 ### Order
 - Image on the left, text on the right
 - Image on the right. Alternate this to vary rhythm when a page has more than one billboard
 
 ### The image
-- Upload one landscape photo. You don't crop it yourself
-- Beside the text (wide layouts) it shows as a square. Above the text (narrow layouts) it shows as a 3:2 banner, the same shape the feature card uses
-- The crop is automatic and keeps the top-middle of the photo, which is where faces usually are. Pick photos with the subject near the top-middle and a little room around it
-- Avoid photos where the subject sits at the far left or right, or text and logos near the edges. They can get trimmed in the square
+- **Upload:** One landscape photo. No cropping needed
+- **Wide layouts:** Shows as a square beside the text
+- **Narrow layouts:** Shows as a 3:2 banner above the text, the same shape as the feature card
+- **Crop:** Automatic. It keeps the top-middle of the photo, where faces usually are
+- **Best photos:** Subject near the top-middle with a little room around it
+- **Avoid:** Subjects at the far left or right, and text or logos near the edges. They get trimmed in the square
 
 ## Writing tips
-- Keep the title under 40 characters
-- Keep the description to one short paragraph
-- Use the eyebrow (the small label above the title) for the section or topic, like "Admissions"
-- Write link text that says where it goes. Avoid "Click here" or "Learn more"
-- Write image alt text that describes the image, not the title
+- **Title:** Under 40 characters
+- **Description:** One short paragraph
+- **Eyebrow:** The small label above the title. Use the section or topic, like "Admissions"
+- **Links:** Say where they go. Avoid "Click here" or "Learn more"
+- **Alt text:** Describe the image, not the title
 
 ### Examples
 

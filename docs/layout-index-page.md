@@ -118,12 +118,12 @@ Same on every layout. Always last, in this order. Only the footer is required. Q
 
 ## Layout tips
 
-- Line every section up on the same left and right edges
-- Keep the text essay short: a title, one or two paragraphs, up to two buttons
-- Write the text essay as a statement with heart, not a notice. Save deadlines and numbers for a callout
-- Write for your main audience. On a home page that's usually prospective students: life at IU first, then visit and apply
-- Show three cards per row. Tablets show two
-- Let the quote run edge to edge
+- **Edges:** Line every section up on the same left and right edges
+- **Text essay:** Short: a title, one or two paragraphs, up to two buttons
+- **Heart:** Write the text essay as a statement, not a notice. Save deadlines and numbers for a callout
+- **Audience:** Write for the main one. On a home page that's usually prospective students: life at IU first, then visit and apply
+- **Cards:** Three per row. Tablets show two
+- **Quote:** Runs edge to edge
 
 ## Accessibility checklist
 Check these before the page goes live.

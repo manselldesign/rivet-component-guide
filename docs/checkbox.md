@@ -1,7 +1,7 @@
 # Checkbox
 
 ## What it is
-A checkbox lets people pick one or more options from a list, like the programs they're interested in or the topics they want emails about. Each box works on its own.
+Lets people pick one or more options from a list, like programs they're interested in. Each box works on its own.
 
 - Request-for-information forms
 - Event registration choices
@@ -9,14 +9,14 @@ A checkbox lets people pick one or more options from a list, like the programs t
 - Filters on a search or listing page
 
 ## When to use it
-- Use it when people can pick any number of options, including none
-- Use it for a single yes-or-no choice, like "Email me event updates"
-- Use it in forms, like a request-for-information or event registration form
+- When people can pick any number of options, including none
+- A single yes-or-no choice, like "Email me event updates"
+- In forms, like a request-for-information or event registration form
 
 ## When not to use it
-- Don't use it when people must pick exactly one option. Use radio buttons instead
-- Don't use it for a setting that changes something right away. Use a switch instead
-- Don't use it for a very long list, like every degree program. Use a searchable list instead
+- When people must pick exactly one option. Use radio buttons instead
+- A setting that changes something right away. Use a switch instead
+- A very long list, like every degree program. Use a searchable list instead
 
 ## Types
 
@@ -34,18 +34,18 @@ A checkbox lets people pick one or more options from a list, like the programs t
 ### Options
 - **Checked and unchecked:** Each option shows its own state. Start everything unchecked unless the person chose it before
 - **Description:** A short line under an option. Use it when the label alone isn't clear
-- **Disabled:** Use it only when an option can't be picked yet, and say why nearby
+- **Disabled:** Only when an option can't be picked yet, and say why nearby
 
 ### Optional parts
-- Add helper text under the group label for a short hint, like "Pick all that apply"
-- Leave out the group label only when a heading already asks the question
-- The red asterisk marks a required question
+- **Helper text:** A short hint under the group label, like "Pick all that apply"
+- **Group label:** Leave it out only when a heading already asks the question
+- **Red asterisk:** Marks a required question
 
 ## Writing tips
-- Write the group label as a short question, like "Which programs interest you?"
-- Keep option labels short and parallel, like "Nursing" and "Public health"
-- Start each label with a capital letter and skip the period
-- In an error, say how to fix it, not just what went wrong
+- **Group label:** A short question, like "Which programs interest you?"
+- **Options:** Short and parallel, like "Nursing" and "Public health"
+- **Style:** Start with a capital letter and skip the period
+- **Errors:** Say how to fix it, not just what went wrong
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -55,7 +55,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** The group label asks one clear question
 - **Content:** Errors say how to fix it, like "Pick at least one program"
 - **Developer:** Clicking the label checks the box, not only the small square
-- **Developer:** Readers can check and uncheck options with only a keyboard
+- **Developer:** Options check and uncheck with a keyboard alone
 - **Developer:** Screen readers hear the group label with each option
 - **Developer:** Choices stay checked after an error
 

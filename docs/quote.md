@@ -1,7 +1,7 @@
 # Quote
 
 ## What it is
-A quote pulls out a short statement from a real person, with their name and title underneath. It adds a human voice to a page and backs up your message with someone's own words.
+A short statement from a real person, with their name and title underneath, that adds a human voice to a page.
 
 - A student or alum voice on a program page
 - A faculty member on a research page
@@ -9,14 +9,14 @@ A quote pulls out a short statement from a real person, with their name and titl
 - A donor or partner on a campaign page
 
 ## When to use it
-- Use it to share a student, alum or faculty voice on a program page, like a graduate describing their internship
-- Use it to break up a long news story or feature with one memorable line
-- Use it when the person agreed to be quoted and you can name them
+- Share a student, alum or faculty voice on a program page, like a graduate describing their internship
+- Break up a long news story or feature with one memorable line
+- When the person agreed to be quoted and you can name them
 
 ## When not to use it
-- Don't use it to highlight your own message or a key fact. Use a callout instead
-- Don't use it for anonymous or made-up quotes
-- Don't stack several quotes in a row. Pick the strongest one
+- To highlight your own message or a key fact. Use a callout instead
+- Anonymous or made-up quotes
+- Several quotes in a row. Pick the strongest one
 
 ## Types
 
@@ -31,10 +31,10 @@ A quote pulls out a short statement from a real person, with their name and titl
 - **Avatar:** Shows the person's photo above the quote. Use it when seeing the person builds trust, like a student testimonial
 
 ## Writing tips
-- Keep quotes to one or two sentences. Use Compact if it runs longer
-- Quote the person's exact words. Trim, but don't reword
-- Give the full name, then a title, class year or school, like "Class of 2025, Kelley School of Business"
-- Use a clear, well-lit headshot for the avatar. The name under the quote already names the photo, so the photo needs no alt text
+- **Length:** One or two sentences. Use Compact if it runs longer
+- **Exact words:** Trim, but don't reword
+- **Name:** The full name, then a title, class year or school, like "Class of 2025, Kelley School of Business"
+- **Photo:** A clear, well-lit headshot. It needs no alt text, since the name sits under the quote
 
 ## Animation
 

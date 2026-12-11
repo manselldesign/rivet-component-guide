@@ -1,7 +1,7 @@
 # Dropdown
 
 ## What it is
-A dropdown is a short menu that opens from a button or a header link, like an account menu with "My profile" and "Sign out". It keeps a few related links or actions out of the way until people need them.
+A short menu that opens from a button or a header link, like an account menu with "My profile" and "Sign out".
 
 - An account menu in a student portal
 - A "Resources" menu in a site header
@@ -9,14 +9,14 @@ A dropdown is a short menu that opens from a button or a header link, like an ac
 - Sharing or export options in a web app
 
 ## When to use it
-- Use it to group a few related links under one button, like "Resources" in a department header
-- Use it for an account or settings menu in a web app, like a student portal
-- Use it when the options are links or actions, not form answers
+- Group a few related links under one button, like "Resources" in a department header
+- An account or settings menu in a web app, like a student portal
+- When the options are links or actions, not form answers
 
 ## When not to use it
-- Don't use it to pick an answer in a form. Use a select input or radio buttons instead
-- Don't hide the main way around your site in it. Show important links on the page
-- Don't put more than about 10 items in one menu. Split them into groups or a separate page
+- To pick an answer in a form. Use a select input or radio buttons instead
+- The main way around the site. Show important links on the page
+- More than about 10 items in one menu. Split them into groups or a separate page
 
 ## Types
 
@@ -32,14 +32,14 @@ A dropdown is a short menu that opens from a button or a header link, like an ac
 - **Closed and Open:** App dropdowns show just the button when closed. Header dropdowns only come Open
 
 ### Optional parts
-- Include only the groups you need: a profile header, link groups with or without a group title, and action buttons
-- Hide the button only when something else on the page opens the menu
+- **Groups:** Include only what you need: a profile header, link groups with or without a title, and action buttons
+- **Button:** Hide it only when something else on the page opens the menu
 
 ## Writing tips
-- Label the button with what's inside, like "Resources" or your name, not "Menu"
-- Keep item labels to two or three words, like "My courses"
-- Put the most-used items first
-- Put actions like "Sign out" last, in their own group
+- **Button:** Name what's inside, like "Resources" or the person's name, not "Menu"
+- **Items:** Two or three words, like "My courses"
+- **Order:** Most-used items first
+- **Actions:** Last, in their own group, like "Sign out"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

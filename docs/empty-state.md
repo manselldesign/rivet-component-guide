@@ -1,7 +1,7 @@
 # Empty state
 
 ## What it is
-An empty state fills a space that has nothing in it yet, like a file upload area before anyone adds a file. It says what's missing and gives people a clear next step.
+Fills a space that has nothing in it yet, like an upload area with no files, and gives people a clear next step.
 
 - A file upload area before anything is added
 - Saved programs or favorites with nothing saved yet
@@ -9,14 +9,14 @@ An empty state fills a space that has nothing in it yet, like a file upload area
 - Search results that come back empty
 
 ## When to use it
-- Use it where people upload files, like transcripts on an application
-- Use it to confirm what's been added before people submit, like "You've added 2 files"
-- Use it where a list will fill up later, like saved programs or upcoming appointments
+- Where people upload files, like transcripts on an application
+- Confirm what's been added before people submit, like "You've added 2 files"
+- Where a list will fill up later, like saved programs or upcoming appointments
 
 ## When not to use it
-- Don't use it for an error, like a failed upload. Use an alert instead
-- Don't use it for a page that's still loading. Show a loading state instead
-- Don't fill it with long instructions. Link to them instead
+- An error, like a failed upload. Use an alert instead
+- A page that's still loading. Show a loading state instead
+- Long instructions. Link to them instead
 
 ## Types
 
@@ -25,19 +25,19 @@ An empty state fills a space that has nothing in it yet, like a file upload area
 - **With files:** Shows what's been added as file chips people can remove, with a way to add more or finish
 
 ### Optional parts
-- Include only the parts you need: a sticker, body text, and one or two buttons
-- Use a sticker that matches the state, like a bell when empty and a check when files are added
-- Keep at least one button so people always have a next step
+- **Parts:** Include only what you need: a sticker, body text, and one or two buttons
+- **Sticker:** Match the state, like a bell when empty and a check when files are added
+- **Buttons:** Keep at least one, so people always have a next step
 
 ### Button order
 - The main button always comes first: on the left on desktop, on top on phones
-- Keep the same order on every screen so people using a keyboard or screen reader meet the buttons in the order they see them
+- The order stays the same on every screen, so keyboard and screen reader users meet the buttons in the order they see them
 
 ## Writing tips
-- Write the title as what's happening, like "You haven't added any files"
-- Use the body to say what to do next, like "Drag and drop or browse files to add"
-- Label buttons with the action, like "Browse files" or "Upload files", not "OK" or "More info"
-- Tell people about limits before they hit them, like file types and sizes
+- **Title:** What's happening, like "You haven't added any files"
+- **Body:** What to do next, like "Drag and drop or browse files to add"
+- **Buttons:** Name the action, like "Browse files" or "Upload files", not "OK" or "More info"
+- **Limits:** State them before people hit them, like file types and sizes
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -47,7 +47,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** The title says what's happening in plain words
 - **Content:** There's always a clear next step
 - **Content:** Limits are stated before readers hit them
-- **Developer:** Readers can add and remove files with only a keyboard
+- **Developer:** Files can be added and removed with a keyboard alone
 - **Developer:** Screen readers skip the sticker and hear when files are added
 
 ---

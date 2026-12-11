@@ -2,55 +2,55 @@
 
 ## What it is
 
-An alert is a colored box that tells readers something important about the page or a task, like a deadline change or a problem with a form. It stands out from the rest of the content so people don't miss it.
+A colored box for news readers shouldn't miss, like a deadline change or a form error.
 
-- Announce a closed office or a weather delay
-- Share an extended application deadline
-- Confirm a form was submitted
-- Explain a form error and how to fix it
+- Closed office or weather delay
+- Extended application deadline
+- Form submitted
+- Form error and how to fix it
 
 ## When to use it
 
-- Use it to share time-sensitive news, like a closed office or an extended application deadline
-- Use it to confirm something worked, like "Your registration was submitted"
-- Use it to warn people before they make a mistake or miss a step
-- Use it to explain an error and how to fix it
-- Use the Default alert as a note on Details pages, for something readers shouldn't miss, like a deadline
+- Time-sensitive news, like a closed office or an extended deadline
+- Confirm something worked: "Your registration was submitted"
+- Warn before a mistake or a missed step
+- Explain an error and how to fix it
+- A must-read note on a Details page, like a deadline. Use the Default alert
 
 ## When not to use it
 
-- Don't use it for general page content or marketing. Use regular text or a callout instead
-- Don't stack several alerts on one page. Combine them or pick the most important one
-- Don't use it for messages that never change. If it's always there, it's just content
+- General content or marketing. Use regular text or a callout
+- Several alerts on one page. Combine them or keep the most important
+- Messages that never change. Make them regular content
 
 ## Types
 
 ### Status
 
-- **Info:** Use for helpful news that isn't urgent, like new advising hours
-- **Success:** Use to confirm something worked, like a submitted form
-- **Warning:** Use when something could go wrong, like a deadline that's coming up soon
-- **Danger:** Use when something went wrong or needs action now, like a failed payment
-- **Default:** Use for general notices that don't fit a status, like a campus-wide announcement
+- **Info:** Helpful, not urgent, like new advising hours
+- **Success:** Something worked, like a submitted form
+- **Warning:** Something could go wrong, like a deadline coming up
+- **Danger:** Something went wrong or needs action now, like a failed payment
+- **Default:** General notices with no status, like a campus-wide announcement
 
 ### Type
 
-- **Default:** A title, a short message, and an optional bulleted list
-- **Buttons:** Adds one or two buttons when you want people to act, like "Register now"
-- **Inline:** One short line with no title. Use it next to a form field or section it's about
+- **Default:** A title, a short message and an optional bulleted list
+- **Buttons:** Adds one or two buttons when people need to act, like "Register now"
+- **Inline:** One short line, no title. Place it next to the field or section it's about
 
 ### Optional parts
 
-- **Close button:** Only Info and Success alerts have one, so readers can dismiss news they've read. Warning, Danger and Default alerts stay until the issue is fixed or the notice ends
+- **Close button:** Info and Success only, so readers can dismiss news they've read
+- **No close button:** Warning, Danger and Default. They stay until the issue is fixed or the notice ends
 
 ## Writing tips
 
-- Keep the title to a few words that sum up the message
-- Keep the message to one or two short sentences
-- Say what happened and what to do next
-- Use a list only for short, related items, like missing documents
-- Button labels should start with a verb ("Update payment"), not "Click here"
-- Don't rely on color alone. Say "Error" or "Warning" in the words too
+- **Title:** A few words that sum up the message
+- **Message:** One or two short sentences. Say what happened and what to do next
+- **List:** Short, related items only, like missing documents
+- **Buttons:** Start with a verb ("Update payment"), not "Click here"
+- **Status:** Say "Error" or "Warning" in words. Don't rely on color alone
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -58,10 +58,10 @@ Check these before the page goes live. Each one names who owns it.
 - **Design:** Text and borders pass contrast in Light, Dark and Crimson
 - **Design:** Every status has an icon, not only a color
 - **Content:** The message says what happened and what to do next
-- **Content:** The words are plain, with no codes or jargon
+- **Content:** Plain words. No codes or jargon
 - **Developer:** Screen readers hear a new alert without losing their place
-- **Developer:** Alerts stay until readers close them. They never vanish on a timer
-- **Developer:** Readers can reach the buttons and close it with only a keyboard
+- **Developer:** Alerts stay until closed. They never vanish on a timer
+- **Developer:** Buttons and close work with a keyboard alone
 
 ## Developer spec checklist
 

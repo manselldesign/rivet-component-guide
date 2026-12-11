@@ -96,12 +96,12 @@ Same on every layout. Always last, in this order. Only the footer is required. Q
 
 ## Layout tips
 
-- Keep every section at text width
-- Use one timeline for the whole process. The callouts join it as one piece
-- Start each step title with a verb, like "Submit your application"
-- Put what readers need first in the callout above the timeline, like an advisor
-- Use the callout below the timeline for a special case, like international applicants
-- Don't add space above headings. The layout handles it
+- **Width:** Every section at text width
+- **One timeline:** For the whole process. The callouts join it as one piece
+- **Step titles:** Start with a verb, like "Submit your application"
+- **Callout above:** What readers need first, like an advisor
+- **Callout below:** A special case, like international applicants
+- **Heading space:** Don't add any. The layout handles it
 
 ## Accessibility checklist
 Check these before the page goes live.

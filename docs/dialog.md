@@ -1,7 +1,7 @@
 # Dialog
 
 ## What it is
-A dialog is a small window that opens over the page to ask for a decision or a few details, like confirming a deletion or saving changes before leaving a form. People respond to it before going back to the page.
+A small window that opens over the page to ask for a decision or a few details, like confirming a deletion. People respond before going back to the page.
 
 - Confirm deleting a saved application
 - Warn about unsaved changes before leaving a form
@@ -9,14 +9,14 @@ A dialog is a small window that opens over the page to ask for a decision or a f
 - Confirm signing out of a web app
 
 ## When to use it
-- Use it to confirm an action that's hard to undo, like deleting a saved application
-- Use it to warn about unsaved changes before someone leaves a form
-- Use it to collect a few quick details without leaving the page, like a room booking note
+- Confirm an action that's hard to undo, like deleting a saved application
+- Warn about unsaved changes before someone leaves a form
+- Collect a few quick details without leaving the page, like a room booking note
 
 ## When not to use it
-- Don't use it for a message people can read and move past. Use an alert instead
-- Don't use it for long forms or long content. Give it its own page instead
-- Don't open a dialog people didn't ask for, like a newsletter pop-up
+- A message people can read and move past. Use an alert instead
+- Long forms or long content. Give it its own page instead
+- Anything people didn't ask for, like a newsletter pop-up
 
 ## Types
 
@@ -32,13 +32,13 @@ A dialog is a small window that opens over the page to ask for a decision or a f
 - **Form:** Collects a few details with fields and checkboxes
 
 ### Optional parts
-- Leave out the close button only when people must pick one of the buttons
+- **Close button:** Leave it out only when people must pick one of the buttons
 
 ## Writing tips
-- Write the title as the question or the result, like "Delete project?" or "Changes saved"
-- Keep the message to one or two short sentences
-- Label buttons with the action, like "Delete project" and "Keep editing", not "Yes" and "No"
-- Say what happens next, like "This can't be undone"
+- **Title:** The question or the result, like "Delete project?" or "Changes saved"
+- **Message:** One or two short sentences
+- **Buttons:** Name the action, like "Delete project" and "Keep editing", not "Yes" and "No"
+- **What's next:** Say what happens, like "This can't be undone"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

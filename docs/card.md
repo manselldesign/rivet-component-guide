@@ -1,7 +1,7 @@
 # Card
 
 ## What it is
-A box that previews one page, like a resource, service or degree program, and links to it. People click anywhere on the card to open it. Without a link, it highlights a short fact or statement instead, like a program benefit. For events and news stories, use the Event or News card instead.
+A box that previews one page, like a resource, service or degree program, and links to it. Without a link, it highlights a short fact, like a program benefit.
 
 - Degree programs inside a topic
 - Resources and services on a landing page
@@ -13,8 +13,8 @@ A box that previews one page, like a resource, service or degree program, and li
 
 Start with one question: what does the card lead to?
 
-- **A group of things:** Use a Feature card. It's a doorway to a topic, like "Mental health support" or "Types of financial aid". Clicking it opens a page with more cards
-- **One thing:** Use the card that matches what it is
+- **A group of things:** Feature card. A doorway to a topic, like "Mental health support". Clicking it opens a page with more cards
+- **One thing:** The card that matches what it is
   - **An event** with a date, time and place: Event card
   - **A news story** or announcement: News card
   - **A person**, like a faculty member or advisor: Profile card
@@ -38,22 +38,22 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 
 ### Rules of thumb
 
-- If clicking the card opens a list of more cards, it's a Feature card
+- A card that opens a list of more cards is a Feature card
 - Don't mix Feature and Default cards in the same row. They sit on different levels
-- When an item has a date, a person or contact details, use the matching card. That information then shows in the same place every time, so people can scan a list quickly
+- An item with a date, a person or contact details gets the matching card, so that information shows in the same place every time
 
 ## When to use it
-- Use it to list several items people can choose from, like upcoming events or program options
-- Use it to preview news stories or blog posts on a landing page
-- Use it to point to related pages at the end of an article
-- Use it without a link to highlight a few key facts, like a program's benefits
+- List several items people can choose from, like upcoming events or program options
+- Preview news stories or blog posts on a landing page
+- Point to related pages at the end of an article
+- Without a link, highlight a few key facts, like a program's benefits
 
 ## When not to use it
-- Don't use it for a topic that leads to more cards. Use a Feature card instead
-- Don't use it for one important message. Use a callout instead
-- Don't add extra links or buttons inside a card. When it has a link, the whole card is the link
-- Don't mix linked and unlinked cards in the same row
-- Don't mix card layouts or styles in the same row
+- A topic that leads to more cards. Use a Feature card instead
+- One important message. Use a callout instead
+- Extra links or buttons inside a card. When it has a link, the whole card is the link
+- Linked and unlinked cards in the same row
+- Different card layouts or styles in the same row
 
 ## Types
 
@@ -63,7 +63,7 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 - **Plain:** Text only. Use for simple lists, like policies or resources
 
 ### Style
-- Use Outlined as the main style. Save Raised for cards that need to stand out
+- Outlined is the main style. Save Raised for cards that need to stand out
 - **Outlined:** A thin border. Use it for most cards, in grids and lists
 - **Raised:** A soft shadow that deepens slightly on hover. Use it for a featured item, or to lift a card off a colored or busy background
 
@@ -72,15 +72,15 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 - **Horizontal:** Picture beside the text. Use for single-column lists, like search results
 
 ### Size
-- **Default:** Use in most places
+- **Default:** In most places
 - **Compact:** Tighter spacing and smaller text. Use in sidebars or long lists
 
 ## Writing tips
-- Keep the title to one or two lines and make it say what's on the page
-- Keep the description to one or two short sentences
-- Use the small tag above the title for a category, like "Event" or "News"
-- Use the Featured badge on one card at most
-- Put dates and locations in the metadata line, like "Oct 24 · Franklin Hall"
+- **Title:** One or two lines that say what's on the page
+- **Description:** One or two short sentences
+- **Tag:** The small label above the title. Use a category, like "Event" or "News"
+- **Featured badge:** One card at most
+- **Metadata line:** Dates and locations, like "Oct 24 · Franklin Hall"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

@@ -1,7 +1,7 @@
 # List hub
 
 ## What it is
-A section that gathers related links in one place, each with a title and optional details, so readers can scan and pick where to go next. It can open with a short introduction, an image or an "On this page" heading.
+A section that gathers related links, each with a title and optional details, so readers can scan and pick where to go next.
 
 - Resources for new students
 - Requirements before you apply
@@ -9,14 +9,14 @@ A section that gathers related links in one place, each with a title and optiona
 - Related pages at the end of a section
 
 ## When to use it
-- Use it to point readers to several related pages, like all the resources for new students
-- Use it for a requirements or eligibility list, like what you need before you apply
-- Use it at the top of a long page to jump to its sections, like a degree program page
+- Point readers to several related pages, like all the resources for new students
+- A requirements or eligibility list, like what you need before you apply
+- At the top of a long page to jump to its sections, like a degree program page
 
 ## When not to use it
-- Don't use it for plain bullet points with no links. Use List instead
-- Don't use it for one or two links. Use a button or a text link instead
-- Don't use it for content readers need to compare in detail. Use a table instead
+- Plain bullet points with no links. Use List instead
+- One or two links. Use a button or a text link instead
+- Content readers need to compare in detail. Use a table instead
 
 ## Default or Checklist?
 **Does each item take readers somewhere, or is it something they need to have or do?**
@@ -33,18 +33,18 @@ A section that gathers related links in one place, each with a title and optiona
 ## Types
 
 ### Layout
-- **Single list:** Use it when the links can speak for themselves, like a department's services
-- **Image with links:** Use it when a photo helps set the scene, like a campus life section
-- **Text with links:** Use it when readers need a headline, a short introduction and one main button first, like an admissions overview
-- **Table of contents:** Use it to link to sections on the same page
+- **Single list:** When the links can speak for themselves, like a department's services
+- **Image with links:** When a photo helps set the scene, like a campus life section
+- **Text with links:** When readers need a headline, a short introduction and one main button first, like an admissions overview
+- **Table of contents:** Link to sections on the same page
 
 ### Type
-- **Default:** Use it for links. Each item has an arrow
-- **Checklist:** Use it for things to have or do, like application materials. Items can show a check mark (included) or an X (not included)
+- **Default:** Links. Each item has an arrow
+- **Checklist:** Things to have or do, like application materials. Items can show a check mark (included) or an X (not included)
 
 ### Size
-- **Default:** Use it in the main page content
-- **Compact:** Use it in narrower spaces or when the list sits beside other content
+- **Default:** In the main page content
+- **Compact:** In narrower spaces or when the list sits beside other content
 
 ### Optional parts
 - **Eyebrow:** a short section label, like "On this page"
@@ -52,14 +52,14 @@ A section that gathers related links in one place, each with a title and optiona
 - **Description:** one or two sentences under the title
 - **List items:** short label and value lines, like "Deadline: March 1"
 - **Badge:** a status, like "New" or "Online"
-- Add only the parts you have, and keep the same parts on every item in a list
+- Add only the parts you have. Keep the same parts on every item in a list
 
 ## Writing tips
-- Write titles that say where the link goes, like "Pay your tuition" not "Click here"
-- Keep titles short, ideally under 40 characters
-- Keep descriptions to two sentences
-- Put the most-used links first
-- Keep the "on this page" headings the same as the page's section headings
+- **Titles:** Say where the link goes, like "Pay your tuition" not "Click here"
+- **Title length:** Short, ideally under 40 characters
+- **Descriptions:** Two sentences at most
+- **Order:** Most-used links first
+- **"On this page":** Match the page's section headings
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

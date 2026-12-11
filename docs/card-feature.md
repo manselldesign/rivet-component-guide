@@ -1,7 +1,7 @@
 # Card-feature
 
 ## What it is
-A feature card is a large doorway to a topic, like "Types of financial aid" or "Mental health support". Clicking it opens a page with more cards about that topic.
+A large doorway to a topic, like "Types of financial aid" or "Mental health support", that opens a page with more cards.
 
 - Top-level topics on a landing page
 - Student support areas, like health and wellness
@@ -9,28 +9,28 @@ A feature card is a large doorway to a topic, like "Types of financial aid" or "
 - Colleges or schools on a campus home page
 
 ## When to use it
-- Use it on a landing page to show the main topics in a section
-- Use it when each topic leads to its own page of options
-- Use it to give a few key topics more weight than a list of links
+- On a landing page to show the main topics in a section
+- When each topic leads to its own page of options
+- Give a few key topics more weight than a list of links
 
 ## When not to use it
-- Don't use it for one item, like a single scholarship or service. Use the Default card instead
-- Don't use it for events, news, people or offices. Use the Event, News, Profile or Contact card instead
-- Don't mix Feature and Default cards in the same row. They sit on different levels
+- One item, like a single scholarship or service. Use the Default card instead
+- Events, news, people or offices. Use the Event, News, Profile or Contact card instead
+- Feature and Default cards in the same row. They sit on different levels
 
 ## Types
 
 ### Layout
-- **Image:** Use it when a photo helps people recognize the topic, like a residence hall for housing
-- **Sticker:** Use it when you don't have a good photo. An illustration sits on a light block
-- **Plain:** Use it for simple topic lists where pictures would slow people down
+- **Image:** When a photo helps people recognize the topic, like a residence hall for housing
+- **Sticker:** When you don't have a good photo. An illustration sits on a light block
+- **Plain:** Simple topic lists where pictures would slow people down
 
 ### Orientation
-- **Vertical:** Use it in grids of two to three cards across
-- **Horizontal:** Use it for one or two big topics in the main column. It stays side by side down to a 520px-wide card (tablets and pages with a side menu) and stacks to vertical only on phones
+- **Vertical:** In grids of two to three cards across
+- **Horizontal:** One or two big topics in the main column. It stays side by side down to a 520px-wide card (tablets and pages with a side menu) and stacks to vertical only on phones
 
 ### Theme
-The card always uses the opposite color of the section it sits on, so it stands out. It changes by itself when the section's theme changes:
+The card always uses the opposite color of its section, so it stands out. It switches on its own when the section's theme changes:
 - **Light section:** crimson card with white text
 - **Crimson section:** white card with a crimson title
 - **Dark section:** near-black card
@@ -59,9 +59,9 @@ A financial aid section might use every card:
 Program sections work the same way. "Health sciences" is a Feature card, and each program inside it is a Default card.
 
 ## Writing tips
-- Name the topic, not the action: "Scholarships", not "Find scholarships"
-- Keep titles to a few words so they fit on one or two lines
-- Write the description from the reader's side: what they'll find on the next page
+- **Title:** Name the topic, not the action: "Scholarships", not "Find scholarships"
+- **Length:** A few words, so the title fits on one or two lines
+- **Description:** Say what readers will find on the next page
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

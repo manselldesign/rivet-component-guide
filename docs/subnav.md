@@ -1,7 +1,7 @@
 # Subnav
 
 ## What it is
-A row of links that moves readers between the pages inside one section of a site. The page they're on is underlined so they always know where they are.
+A row of links that moves readers between the pages in one section of a site, with the current page underlined.
 
 - A school's About, Faculty, Programs and Contact pages
 - An office's service pages
@@ -9,15 +9,15 @@ A row of links that moves readers between the pages inside one section of a site
 - A research center's sections
 
 ## When to use it
-- Use it for a section with a handful of related pages, like a school's About, Faculty, Programs and Contact pages
-- Use it below a section header so readers can jump between pages without going back to the main menu
-- Use it when every page in the section is equally important
+- A section with a handful of related pages, like a school's About, Faculty, Programs and Contact pages
+- Below a section header so readers can jump between pages without going back to the main menu
+- When every page in the section is equally important
 
 ## When not to use it
-- Don't use it for the whole site. Use the header instead
-- Don't use it for deep sections with many levels. Use the side navigation instead
-- Don't use it to switch views of the same content on one page. Use tabs instead
-- Don't use it for steps in a process. Use steps instead
+- The whole site. Use the header instead
+- Deep sections with many levels. Use the side navigation instead
+- To switch views of the same content on one page. Use tabs instead
+- Steps in a process. Use steps instead
 
 ## Types
 
@@ -28,13 +28,13 @@ A row of links that moves readers between the pages inside one section of a site
 - **Focus:** A 2px dark outline around the link when a keyboard user tabs to it. On the selected link it wraps the thick line too
 
 ## Optional parts
-- **Icon:** Add a small icon before each link name only when it helps readers recognize the pages at a glance, like Profile, Notifications and Settings in an app. Use an icon on every link or none, never a mix
+- **Icon:** A small icon before each link name, only when it helps readers recognize the pages, like Profile, Notifications and Settings in an app. Use one on every link or none
 
 ## Writing tips
-- Keep link names to one or two words, like "Faculty" or "Apply"
-- Use the same words as the page titles they lead to
-- Put the most visited pages first, since some links scroll out of view on phones
-- Keep the list short. More than about eight links gets hard to scan
+- **Link names:** One or two words, like "Faculty" or "Apply"
+- **Wording:** Match the page titles they lead to
+- **Order:** Most visited pages first. Some links scroll out of view on phones
+- **Length:** Keep the list short. More than about eight links gets hard to scan
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

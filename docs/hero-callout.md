@@ -1,7 +1,7 @@
 # Hero – Callout
 
 ## What it is
-The callout hero is the default hero, the banner at the top of most pages. It shows the page title and a short intro, with an optional card that highlights one thing, like a deadline or an upcoming event.
+The default hero: the banner at the top of most pages, with the page title, a short intro and an optional card for one timely thing, like a deadline.
 
 - Details pages across a site
 - Office and service pages
@@ -9,19 +9,19 @@ The callout hero is the default hero, the banner at the top of most pages. It sh
 - Event or campaign pages with one next step
 
 ## When to use it
-- Use it at the top of most pages, like a details page
-- Use the card to point people to one timely next step, like "Applications close March 1"
+- At the top of most pages, like a details page
+- The card points people to one timely next step, like "Applications close March 1"
 
 ## When not to use it
-- Don't use it to introduce a person. Use Hero – Profile instead
-- Don't use more than one hero on a page
+- To introduce a person. Use Hero – Profile instead
+- More than one hero on a page
 
 ## Types
 
 ### Layout
 - **Side by side:** Text on the left, card on the right. Use it in full-width pages
 - **Stacked:** The card sits under the text. Use it in narrower content areas
-- On phones, both layouts stack into one column, so there is no separate phone version of either
+- On phones, both layouts stack into one column. There is no separate phone version
 
 ### Optional parts
 - **Breadcrumbs:** The trail to this page, above the headline. Leave them out only on top-level pages and the homepage
@@ -31,11 +31,11 @@ The callout hero is the default hero, the banner at the top of most pages. It sh
 - **Hero card:** Leave it out when there's nothing timely to feature
 
 ## Writing tips
-- Keep headlines under 40 characters
-- Keep the intro to one short paragraph
-- Keep the card title under 78 characters, or 3 lines
-- Keep the card description to one or two short sentences
-- Start buttons with a verb, like "Apply now" or "Register"
+- **Headline:** Under 40 characters
+- **Intro:** One short paragraph
+- **Card title:** Under 78 characters, or 3 lines
+- **Card description:** One or two short sentences
+- **Buttons:** Start with a verb, like "Apply now" or "Register"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

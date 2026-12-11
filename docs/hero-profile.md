@@ -1,7 +1,7 @@
 # Hero – Profile
 
 ## What it is
-A profile hero opens a person's page with their photo, name, credentials and job title. It tells visitors right away whose page they're on and how to reach them.
+Opens a person's page with their photo, name, credentials and job title, so visitors know whose page it is and how to reach them.
 
 - Faculty profile pages
 - Staff and advisor profile pages
@@ -9,14 +9,14 @@ A profile hero opens a person's page with their photo, name, credentials and job
 - Researcher or lab lead pages
 
 ## When to use it
-- Use it at the top of a faculty, staff or advisor profile page
-- Use it on a leader's page, like a dean or department chair
-- Use it when people come to the page to learn about or contact one person
+- At the top of a faculty, staff or advisor profile page
+- On a leader's page, like a dean or department chair
+- When people come to the page to learn about or contact one person
 
 ## When not to use it
-- Don't use it for an office or department. Use the Contact card instead
-- Don't use it to list several people. Use Profile cards instead
-- Don't use it for a news story about a person. Use the article layout instead
+- An office or department. Use the Contact card instead
+- To list several people. Use Profile cards instead
+- A news story about a person. Use the article layout instead
 
 ## Types
 
@@ -25,23 +25,23 @@ A profile hero opens a person's page with their photo, name, credentials and job
 - **Contact:** Adds a grid of details under the header, like email, phone, office and areas of expertise
 
 ### Width
-- **Full width:** Use it on pages with no sidebar
+- **Full width:** On pages with no sidebar
 - **With sidebar:** A narrower version for pages with a side menu
-- On phones, both widths stack into one column, so there is no separate phone version of either
+- On phones, both widths stack into one column. There is no separate phone version
 
 ### Optional parts
 - **Breadcrumbs:** The trail to this page, above the name. Leave them out only on top-level pages
 - **Photo:** Leave it out only when there's no approved headshot
-- **Credentials:** Add degrees or certifications, like "Ph.D."
-- **Job title:** Add the person's role, like "Associate Professor of Biology"
-- **Buttons:** Add one or two next steps, like "Schedule a meeting"
-- **Download icon:** Add it beside the photo only when people can download a high-resolution headshot
+- **Credentials:** Degrees or certifications, like "Ph.D."
+- **Job title:** The person's role, like "Associate Professor of Biology"
+- **Buttons:** One or two next steps, like "Schedule a meeting"
+- **Download icon:** Beside the photo, only when people can download a high-resolution headshot
 
 ## Writing tips
-- Write the name the way the person prefers to be addressed
-- Keep the job title to one line, without the department if the page already says it
-- Use a recent, approved headshot with the face centered
-- Start button labels with a verb, like "Email Dr. Lee"
+- **Name:** The way the person prefers to be addressed
+- **Job title:** One line. Skip the department if the page already says it
+- **Photo:** A recent, approved headshot with the face centered
+- **Buttons:** Start with a verb, like "Email Dr. Lee"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

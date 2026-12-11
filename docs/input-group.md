@@ -1,7 +1,7 @@
 # Input group
 
 ## What it is
-An input group joins a text field with a button or a fixed label, like a search box with a "Search" button or an email field that ends in "@iu.edu". It keeps the field and its action or context together, so people know exactly what to type and what happens next.
+Joins a text field with a button or fixed label, like a search box with a "Search" button or an email field that ends in "@iu.edu".
 
 - Site search in a header or page
 - Newsletter sign-up
@@ -9,12 +9,12 @@ An input group joins a text field with a button or a fixed label, like a search 
 - Web address fields that start with "https://"
 
 ## When to use it
-- Use it for a single-field action, like site search or a newsletter sign-up
-- Use it when part of the answer is fixed, like an IU email domain or a "https://" web address
+- A single-field action, like site search or a newsletter sign-up
+- When part of the answer is fixed, like an IU email domain or a "https://" web address
 
 ## When not to use it
-- Don't use it for forms with several fields. Use text inputs with a submit button below instead
-- Don't use it to hide instructions. Put those in the label or helper text
+- Forms with several fields. Use text inputs with a submit button below instead
+- To hide instructions. Put those in the label or helper text
 
 ## Types
 
@@ -27,9 +27,9 @@ An input group joins a text field with a button or a fixed label, like a search 
 - **Prepend:** The button or label sits before the field, like "https://"
 
 ### Size
-- **Large:** Use it in most forms and page search
-- **Medium:** Use it in tighter spaces, like a sidebar
-- **Small:** Use it in dense areas, like a table filter
+- **Large:** In most forms and page search
+- **Medium:** In tighter spaces, like a sidebar
+- **Small:** In dense areas, like a table filter
 
 ### Optional parts
 - **Label:** The field's name above it. Keep it on unless the button or a heading already makes the field clear
@@ -37,9 +37,9 @@ An input group joins a text field with a button or a fixed label, like a search 
 - **Helper text:** A short tip under the label, like "Use your IU email"
 
 ## Writing tips
-- Start button text with a verb, like "Search" or "Subscribe"
-- Keep button and label text to one or two words
-- Use placeholder text only as an example, never as the label
+- **Button:** Start with a verb, like "Search" or "Subscribe"
+- **Length:** One or two words for button and label text
+- **Placeholder:** Only as an example, never as the label
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -48,7 +48,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** The field has a label, even if only screen readers hear it
 - **Content:** The button says what it does, like "Search"
 - **Content:** Errors say what went wrong and how to fix it
-- **Developer:** Readers can type and send with only a keyboard
+- **Developer:** Typing and sending work with a keyboard alone
 - **Developer:** Screen readers hear the fixed text, like "@iu.edu", with the field
 - **Developer:** What readers typed stays in the field after an error
 

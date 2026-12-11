@@ -1,7 +1,7 @@
 # Section intro – Default
 
 ## What it is
-A heading block that opens a section of a page, with an optional tag, short introduction and button. The content it introduces, like a row of cards, a list or stats, sits right below it and moves with it.
+A heading block that opens a section of a page, with an optional tag, short introduction and button. The content it introduces sits right below and moves with it.
 
 - News and events on a college home page
 - Featured programs on an admissions page
@@ -9,40 +9,40 @@ A heading block that opens a section of a page, with an optional tag, short intr
 - Campus facts on a "Why IU" page
 
 ## When to use it
-- Use it to start a new topic on a long page, like "Student life" on a campus home page
-- Use it to introduce a row of cards, like recent news or featured programs
-- Use it to introduce a list or a set of stats, like degrees offered or campus numbers
-- Use it to point readers to a page with more, like "See all events"
+- Start a new topic on a long page, like "Student life" on a campus home page
+- Introduce a row of cards, like recent news or featured programs
+- Introduce a list or a set of stats, like degrees offered or campus numbers
+- Point readers to a page with more, like "See all events"
 
 ## When not to use it
-- Don't use it at the top of a page. Use a hero instead
-- Don't use it for a small heading inside text. Use a regular heading instead
-- Don't use it for the page's one big marketing message. Use a Text essay instead
-- Don't stack two section intros with nothing between them
+- At the top of a page. Use a hero instead
+- A small heading inside text. Use a regular heading instead
+- The page's one big marketing message. Use a Text essay instead
+- Two section intros with nothing between them
 
 ## Types
 
 ### Content
-- **Card row:** Use it to show a few items side by side, like featured programs or recent news
-- **List hub:** Use it for a longer list of links, like degrees and majors
-- **Stat group:** Use it for a few big numbers, like class size or financial aid
-- **Intro only:** Use it when the heading and introduction are enough, like a short section on a department page
+- **Card row:** Show a few items side by side, like featured programs or recent news
+- **List hub:** A longer list of links, like degrees and majors
+- **Stat group:** A few big numbers, like class size or financial aid
+- **Intro only:** When the heading and introduction are enough, like a short section on a department page
 
 ### Cards
-Pick one kind of card for the whole row. Don't mix kinds in one row.
-- **Feature cards:** Use them for big, image-led highlights, like "Find your people"
-- **News cards:** Use them for stories with a date, like campus news
-- **Default cards:** Use them for resources and services, like advising or housing
+One kind of card for the whole row. Never mix kinds.
+- **Feature cards:** Big, image-led highlights, like "Find your people"
+- **News cards:** Stories with a date, like campus news
+- **Default cards:** Resources and services, like advising or housing
 
 ### Columns
-- **3 columns:** Use it for most rows. It fits three to six cards
-- **2 columns:** Use it for two big items, like a pair of programs
-- **4 columns:** Use it for many small items on a page with no side menu
-- **Sidebar:** Use it for one item next to a bigger one, like an event beside a news story
+- **3 columns:** Most rows. It fits three to six cards
+- **2 columns:** Two big items, like a pair of programs
+- **4 columns:** Many small items on a page with no side menu
+- **Sidebar:** One item next to a bigger one, like an event beside a news story
 
 ### Alignment
-- **Left:** Use it for most sections. The button sits to the right of the text on desktop
-- **Centered:** Use it for short, high-level sections, like news on a home page
+- **Left:** Most sections. The button sits to the right of the text on desktop
+- **Centered:** Short, high-level sections, like news on a home page
 
 ### Optional parts
 - **Tag:** a short label above the title, like "Admissions"
@@ -51,11 +51,11 @@ Pick one kind of card for the whole row. Don't mix kinds in one row.
 - Add only the parts you have content for
 
 ## Writing tips
-- Keep titles under 40 characters
-- Keep the introduction to two short sentences
-- Write button labels that say where they go, like "See all events"
-- Use one button only. Put extra links in the content below
-- Don't repeat the page title in the section title
+- **Title:** Under 40 characters
+- **Introduction:** Two short sentences
+- **Button:** Say where it goes, like "See all events"
+- **One button only:** Put extra links in the content below
+- **No repeats:** Don't repeat the page title in the section title
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

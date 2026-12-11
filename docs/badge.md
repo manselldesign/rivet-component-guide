@@ -9,37 +9,37 @@ A small label that shows the status or category of something at a glance, like "
 - New or updated items on a policy page
 
 ## When to use it
-- Use it to show status, like an event that's "Sold out" or an application that's "Submitted"
-- Use it to tag items in a list, like "Online" or "Hybrid" on course listings
-- Use it to point out something new or changed, like "Updated" on a policy page
+- Show status, like an event that's "Sold out" or an application that's "Submitted"
+- Tag items in a list, like "Online" or "Hybrid" on course listings
+- Point out something new or changed, like "Updated" on a policy page
 
 ## When not to use it
-- Don't use it for anything people need to click. Use a button or link instead
-- Don't use it for messages longer than a couple of words. Use an alert instead
-- Don't put several badges on one item. Pick the one that matters most
+- Anything people need to click. Use a button or link instead
+- Messages longer than a couple of words. Use an alert instead
+- Several badges on one item. Pick the one that matters most
 
 ## Types
 
 ### Status
-- **Default:** Use for neutral tags, like a category or format
-- **Info:** Use for helpful notes, like "New" or "Updated"
-- **Success:** Use for good or finished states, like "Open" or "Approved"
-- **Warning:** Use when something needs attention soon, like "Closing soon"
-- **Danger:** Use for problems or closed states, like "Full" or "Canceled"
+- **Default:** Neutral tags, like a category or format
+- **Info:** Helpful notes, like "New" or "Updated"
+- **Success:** Good or finished states, like "Open" or "Approved"
+- **Warning:** When something needs attention soon, like "Closing soon"
+- **Danger:** Problems or closed states, like "Full" or "Canceled"
 
 ### Style
-- **Strong:** Use when the status needs to stand out. Use it sparingly
-- **Subtle:** Use in lists or pages with many badges, so they don't compete
+- **Strong:** When the status needs to stand out. Use it sparingly
+- **Subtle:** In lists or pages with many badges, so they don't compete
 
 ### Layout
 - **Default:** Icon and text. Use this in most cases
-- **Icon Only:** Use only in tight spaces where nearby text already makes the meaning clear
+- **Icon Only:** Only in tight spaces where nearby text already makes the meaning clear
 
 ## Writing tips
-- Keep it to one or two words
-- Use the same words for the same status everywhere on your site
-- Don't rely on color alone. The words should say the status too
-- Give icon-only badges a text label for screen readers, like "Warning"
+- **Length:** One or two words
+- **Consistency:** The same words for the same status across the site
+- **Status:** Say it in words. Don't rely on color alone
+- **Icon only:** Add a text label for screen readers, like "Warning"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

@@ -1,7 +1,7 @@
 # Table
 
 ## What it is
-A grid of rows and columns that lets readers compare facts side by side, like tuition by program or office hours by department. Each row is one item and each column is one detail about it.
+A grid of rows and columns that lets readers compare facts side by side, like tuition by program. Each row is one item and each column is one detail.
 
 - Tuition by program
 - Office hours by department
@@ -9,13 +9,13 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 - Records to review in a staff tool
 
 ## When to use it
-- Use it when readers need to compare the same details across several items, like credit hours, format and start date for each degree
-- Use it in staff tools where people review and act on records, like a list of applications to approve
+- When readers need to compare the same details across several items, like credit hours, format and start date for each degree
+- In staff tools where people review and act on records, like a list of applications to approve
 
 ## When not to use it
-- Don't use it for page layout or to line up text and images. Use cards or a grid instead
-- Don't use it for one item's details. Use a list instead
-- Don't use it for content readers read top to bottom, like steps or a news story
+- Page layout or to line up text and images. Use cards or a grid instead
+- One item's details. Use a list instead
+- Content readers read top to bottom, like steps or a news story
 
 ## Default or App?
 **Will readers act on the rows, or only read them?**
@@ -32,23 +32,23 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 ## Types
 
 ### Type
-- **Default:** Use it for plain text data on public pages, like a fee schedule
-- **App:** Use it in staff tools. Rows can hold a checkbox, a person with their photo, a status badge and action icons like edit and delete
+- **Default:** Plain text data on public pages, like a fee schedule
+- **App:** In staff tools. Rows can hold a checkbox, a person with their photo, a status badge and action icons like edit and delete
 
 ### Size
-- **Default:** Use it for most tables. Rows have room to breathe
-- **Compact:** Use it for long tables in staff tools, where seeing more rows at once matters more than space
+- **Default:** Most tables. Rows have room to breathe
+- **Compact:** Long tables in staff tools, where seeing more rows at once matters more than space
 
 ### Striped
-- **Striped:** Use it for wide or long tables so readers can follow a row across. Every other row gets a light tint
-- **Not striped:** Use it for short tables with only a few rows
+- **Striped:** Wide or long tables so readers can follow a row across. Every other row gets a light tint
+- **Not striped:** Short tables with only a few rows
 
 ## Writing tips
-- Write short column headers that name the detail, like "Start date", not "When does it start?"
-- Put the item's name in the first column, like the program or the person
-- Keep each cell short. Link to a full page instead of writing a paragraph
-- Use the same format down a column, like "Aug. 24, 2026" for every date
-- Give action icons a text label for screen readers, like "Edit application"
+- **Column headers:** Short, naming the detail: "Start date", not "When does it start?"
+- **First column:** The item's name, like the program or the person
+- **Cells:** Short. Link to a full page instead of writing a paragraph
+- **Format:** The same down a column, like "Aug. 24, 2026" for every date
+- **Action icons:** Add a screen reader label, like "Edit application"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -57,7 +57,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Design:** Status badges use words, not only a color
 - **Content:** Column headers are short and name the detail
 - **Developer:** Screen readers hear the column and row header with each cell
-- **Developer:** Readers can scroll sideways with only a keyboard
+- **Developer:** Sideways scrolling works with a keyboard alone
 - **Developer:** Action icons have a text label for screen readers
 
 ---

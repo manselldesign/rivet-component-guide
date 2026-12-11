@@ -1,7 +1,7 @@
 # Breadcrumbs
 
 ## What it is
-A short trail of links at the top of a page that shows where the page sits in your site. People can click any step to go back up a level.
+A short trail of links at the top of a page that shows where it sits in the site and lets people step back up.
 
 - Program pages inside a school or college site
 - Policy pages deep in an office site
@@ -9,30 +9,30 @@ A short trail of links at the top of a page that shows where the page sits in yo
 - Pages people often reach straight from search
 
 ## When to use it
-- Use it on pages that sit two or more levels deep, like a program page inside a school inside a college site
-- Use it when people often land on a page from search and need to find their way to related pages
+- On pages two or more levels deep, like a program page inside a school site
+- When people often land on a page from search and need to find their way to related pages
 
 ## When not to use it
-- Don't use it on your homepage or on top-level pages
-- Don't use it to show steps in a process, like an application form. Use steps instead
-- Don't use it as the main navigation. Keep your header or side navigation
+- On the homepage or top-level pages
+- To show steps in a process, like an application form. Use steps instead
+- As the main navigation. Keep the header or side navigation
 
 ## Types
 
 ### Parts of the trail
-- **Home:** The house icon. Always the first link and takes people to your site's homepage
+- **Home:** The house icon. Always first, and links to the site's homepage
 - **Earlier pages:** Links to the pages above this one, in order
-- **Current page:** The page people are on. It's bold and isn't a link
+- **Current page:** Bold and not a link
 
 ## Where it goes
-- **In the hero:** On Hero – Callout and Hero – Profile the breadcrumbs sit in the eyebrow's spot, right above the headline, so they're in the same place on every page
+- **In the hero:** On Hero – Callout and Hero – Profile, breadcrumbs take the eyebrow's spot above the headline, the same place on every page
 - **Long trails:** On desktop the trail stays on one row and scrolls sideways. On phones it wraps onto more lines
 
 ## Writing tips
-- Use the same page names people see in your navigation and page titles
-- Keep each step short, like "Admissions" not "Undergraduate Admissions Information"
-- Show the site's real structure, not the path a person clicked through
-- Give the home icon a screen reader label, like "Home"
+- **Names:** Match the navigation and page titles
+- **Length:** Keep each step short: "Admissions" not "Undergraduate Admissions Information"
+- **Structure:** Show the site's real structure, not the path a person clicked
+- **Home icon:** Add a screen reader label, like "Home"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

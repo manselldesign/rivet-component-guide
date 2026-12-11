@@ -1,7 +1,7 @@
 # Steps
 
 ## What it is
-A numbered row of steps that shows readers where they are in a longer process and what comes next. Each step has a short label, and the current step stands out.
+A numbered row of steps that shows readers where they are in a longer process and what comes next.
 
 - An online application with several sections
 - A scholarship or financial aid form
@@ -9,15 +9,15 @@ A numbered row of steps that shows readers where they are in a longer process an
 - Account setup in a web app
 
 ## When to use it
-- Use it for a process with a clear order, like an online application with four sections
-- Use it when readers benefit from knowing how much is left, like a scholarship form
-- Use it to show the status of each step, like which parts of a registration are complete
+- A process with a clear order, like an online application with four sections
+- When readers benefit from knowing how much is left, like a scholarship form
+- Show the status of each step, like which parts of a registration are complete
 
 ## When not to use it
-- Don't use it for content readers can read in any order. Use tabs or headings instead
-- Don't use it for more than about seven steps. Group them or split the process
-- Don't use it for pages in a series of articles. Use series nav instead
-- Don't use it for one or two steps. Plain headings are enough
+- Content readers can read in any order. Use tabs or headings instead
+- More than about seven steps. Group them or split the process
+- Pages in a series of articles. Use series nav instead
+- One or two steps. Plain headings are enough
 
 ## Default or Vertical?
 **Is there room for every step side by side?**
@@ -34,8 +34,8 @@ A numbered row of steps that shows readers where they are in a longer process an
 ## Types
 
 ### Type
-- **Default:** Use it for most processes. Steps sit in a row with a line between them
-- **Vertical:** Use it in narrow spaces or on phones, like a sidebar. Steps stack top to bottom
+- **Default:** Most processes. Steps sit in a row with a line between them
+- **Vertical:** In narrow spaces or on phones, like a sidebar. Steps stack top to bottom
 
 ### Step status
 - **Default:** A step the reader hasn't reached yet or that has nothing to report. Shows its number
@@ -47,10 +47,10 @@ A numbered row of steps that shows readers where they are in a longer process an
 - **Selected:** The step the reader is on now. Mark only one step at a time
 
 ## Writing tips
-- Keep labels to four words or less, like "Contact details"
-- Start labels with a noun or verb and keep the pattern the same across steps
-- Don't rely on color alone. Pair status colors with an icon so everyone can tell them apart
-- Tell screen reader users which step they're on, like "Step 2 of 5, current"
+- **Labels:** Four words or less, like "Contact details"
+- **Pattern:** Start labels with a noun or verb, the same way across steps
+- **Status:** Pair colors with an icon. Don't rely on color alone
+- **Screen readers:** Say which step readers are on, like "Step 2 of 5, current"
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
