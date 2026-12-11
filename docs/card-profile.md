@@ -22,7 +22,7 @@ Introduces one person, like a faculty member, advisor or staff contact, with the
 
 ### Layout
 - **Image:** When you have a current headshot
-- **No Image:** A placeholder avatar instead of a photo. Use it when some people in the list have no headshot
+- **No image:** A placeholder avatar instead of a photo. Use it when some people in the list have no headshot
 - **Plain:** No avatar. Use it in long directories where photos would slow people down
 
 ### Style

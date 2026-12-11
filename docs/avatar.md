@@ -21,7 +21,7 @@ A small circle that shows who a person is: a photo, initials, or the IU trident 
 ### Layout
 - **Image:** When you have a clear, current photo of the person
 - **Initials:** When there's no photo but you know the person's name
-- **No Image:** When there's no photo and no name, for example a placeholder before a profile is filled in
+- **No image:** When there's no photo and no name, for example a placeholder before a profile is filled in
 
 ### Size
 - **32–48px:** In tight spaces like lists, comments and bylines
@@ -55,12 +55,12 @@ Check these before the page goes live. Each one names who owns it.
 | Background (all layouts) | `background/brand-container` |
 | Image | Image fill, covers the full circle |
 | Initials text color | `color/brand/main` |
-| No Image trident | `color/brand/main`, height is half the avatar size |
+| No image trident | `color/brand/main`, height is half the avatar size |
 | Content alignment | Centered vertically and horizontally |
 
 ### By size
 
-| Size | Initials style | No Image trident |
+| Size | Initials style | No image trident |
 | --- | --- | --- |
 | 32px | `component/avatar/32` (14 / 14px) | 13 × 16px |
 | 40px | `component/avatar/40` (16 / 16px) | 16 × 20px |

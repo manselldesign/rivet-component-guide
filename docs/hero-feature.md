@@ -60,7 +60,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Max widths:** headline 950px, body `layout/reading-width` (800px)
 - **Buttons:** primary `rvt-link` Strong, Extra-large, comes first; secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width: 2:1 Desktop, 3:2 Mobile
-- **List hub:** `rvt-list-hub` (Single List Hub, Compact, Breakpoint matching the hero)
+- **List hub:** `rvt-list-hub` (Single list hub, Compact, Breakpoint matching the hero)
 - **Mobile:** one column. Buttons stack, size to their labels and align left
 - **Fluid type:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid
 

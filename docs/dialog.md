@@ -26,9 +26,9 @@ A small window that opens over the page to ask for a decision or a few details, 
 
 ### Purpose
 - **Default:** A title, a short message and buttons. Use it for general questions
-- **Success Confirmation:** Confirms something worked, like "Changes saved"
-- **Warning Confirmation:** Asks people to stop and check, like unsaved changes
-- **Destructive Confirmation:** Confirms something that can't be undone, like deleting a project. It has no close button, so people must choose
+- **Success confirmation:** Confirms something worked, like "Changes saved"
+- **Warning confirmation:** Asks people to stop and check, like unsaved changes
+- **Destructive confirmation:** Confirms something that can't be undone, like deleting a project. It has no close button, so people must choose
 - **Form:** Collects a few details with fields and checkboxes
 
 ### Optional parts
@@ -69,5 +69,5 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 | Form fields | `rvt-select-input` Large (`component/input/height-lg`, 48px tall), `rvt-textarea`, `rvt-checkbox`, `spacing/responsive/xs` between. Every field label is `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes) | `spacing/responsive/xs` between (24px) |
 | Buttons | `rvt-button` Form, Large (`component/button/height-lg`, 40px tall). Side by side, secondary then primary, `spacing/16` gap, `spacing/8` above. Centered; left-aligned in Form | Same height (40px). Stacked full width, secondary then primary, `spacing/8` gap |
 | Focus | 2px `border/accent-strong` outline; 2px offset on the close button, no offset on buttons and fields | Same |
-| Keyboard (Modal) | Focus moves into the dialog when it opens (to Cancel in Destructive Confirmation). Tab and Shift+Tab stay inside. Escape closes it, except Destructive Confirmation. Clicking the overlay doesn't close it. Focus returns to the button that opened it | Same |
+| Keyboard (Modal) | Focus moves into the dialog when it opens (to Cancel in Destructive confirmation). Tab and Shift+Tab stay inside. Escape closes it, except Destructive confirmation. Clicking the overlay doesn't close it. Focus returns to the button that opened it | Same |
 | Motion (Modal) | Dialog and overlay fade in, 180ms ease-out. No movement or scaling. Off when reduced motion is on | Same |
