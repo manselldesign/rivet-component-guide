@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -42,10 +42,10 @@
     "After that, Figma and code match 1:1. New tokens start in Figma; name suggestions go through 'namingSuggestions'."
   ],
   "summary": {
-    "themeColors": 155,
+    "themeColors": 156,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
-    "textStyles": 81,
+    "textStyles": 82,
     "textStylesThatAreRenameOnly": 21,
     "spacing": 19,
     "shadows": 6,
@@ -2790,6 +2790,21 @@
             "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
           },
           {
+            "name": "component/pagination/border-selected",
+            "css": "--rvt-component-pagination-border-selected",
+            "light": "#990000",
+            "dark": "#ffffff",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-border-brand-contrast",
+              "dark": "--rvt-border-brand-contrast",
+              "crimson": "--rvt-border-brand-contrast"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-10: added in Figma. Current page border in Pagination: points at border/brand-contrast (crimson on Light, matching the fill; white on Dark and Crimson)."
+          },
+          {
             "name": "component/steps/indicator-text-fixed",
             "css": "--rvt-component-steps-indicator-text-fixed",
             "light": "#ffffff",
@@ -4605,6 +4620,20 @@
             "cssValue": "var(--rvt-font-weight-600) var(--rvt-component-avatar-type-64)/var(--rvt-component-avatar-type-64) var(--rvt-font-family-sans)"
           },
           {
+            "name": "component/avatar/56",
+            "css": "--rvt-font-component-avatar-56",
+            "spec": {
+              "font": "Roboto Flex",
+              "weight": 600,
+              "size": 24,
+              "lineHeight": 24,
+              "width": 100
+            },
+            "codeToday": null,
+            "action": "add",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-component-avatar-type-56)/var(--rvt-component-avatar-type-56) var(--rvt-font-family-sans)"
+          },
+          {
             "name": "component/avatar/48",
             "css": "--rvt-font-component-avatar-48",
             "spec": {
@@ -5659,6 +5688,13 @@
         "name": "component/avatar/type-48",
         "css": "--rvt-component-avatar-type-48",
         "value": 20,
+        "codeToday": null,
+        "action": "add"
+      },
+      {
+        "name": "component/avatar/type-56",
+        "css": "--rvt-component-avatar-type-56",
+        "value": 24,
         "codeToday": null,
         "action": "add"
       },
