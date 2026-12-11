@@ -1001,7 +1001,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-badge--subtle.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-subtle-background);--badge-border:var(--rvt-component-badge-danger-subtle-border);--badge-text:var(--rvt-component-badge-danger-subtle-text);--badge-icon:var(--rvt-component-badge-danger-subtle-icon)}
 
 /* ---------- rvt-avatar (Avatar page example, Developer spec checklist) ----------
-   Layout: Image, No Image (IU trident) or Initials. Sizes 32, 40, 48, 64, 80, 96, 128, 160, 224px, shown inline in one row, smallest first,
+   Layout: Image, No Image (IU trident) or Initials. Sizes 32, 40, 48, 56, 64, 80, 96, 128, 160, 224px, shown inline in one row, smallest first,
    spacing/16 apart and centered on each other; the row wraps on narrow screens. Fixed sizes, the same on Desktop and Mobile.
    Circle (border-radius/full) on background/brand-container; the photo covers the circle. Initials and trident use component/avatar/foreground.
    Initials: component avatar style for the size (weight 600, line height = size, width 100%, no axis adjustments). Trident: half the avatar's height.
@@ -1016,6 +1016,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-avatar--32{--avatar-size:32px}.rvt-avatar--32 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-32);font-stretch:var(--rvt-font-width-normal)}
 .rvt-avatar--40{--avatar-size:40px}.rvt-avatar--40 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-40);font-stretch:var(--rvt-font-width-normal)}
 .rvt-avatar--48{--avatar-size:48px}.rvt-avatar--48 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-48);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--56{--avatar-size:56px}.rvt-avatar--56 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-56);font-stretch:var(--rvt-font-width-normal)}
 .rvt-avatar--64{--avatar-size:64px}.rvt-avatar--64 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-64);font-stretch:var(--rvt-font-width-normal)}
 .rvt-avatar--80{--avatar-size:80px}.rvt-avatar--80 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-80);font-stretch:var(--rvt-font-width-normal)}
 .rvt-avatar--96{--avatar-size:96px}.rvt-avatar--96 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-96);font-stretch:var(--rvt-font-width-normal)}
@@ -1860,7 +1861,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
      description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays.
-   Focus: 2px border/accent-strong ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 64px spacing/16 below
+   Focus: 2px border/accent-strong ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 56px spacing/16 below
    (Compact unchanged), and Horizontal cards stack like Vertical ones. Sticker colors are the Rivet sticker colors, the same in every theme. */
 .rvt-card-set{display:flex;align-items:flex-start;gap:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);margin:0;padding:0;list-style:none}
 .rvt-card-set--vertical{flex-wrap:wrap}
@@ -1933,7 +1934,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   .rvt-card--horizontal .rvt-card__title,.rvt-card--horizontal .rvt-card__desc{max-width:750px}
 }
 @media (max-width:767px){
-  .rvt-card:not(.rvt-card--compact){--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-24);--card-sticker:64px;--card-sticker-gap:var(--rvt-spacing-16)}
+  .rvt-card:not(.rvt-card--compact){--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-24);--card-sticker:56px;--card-sticker-gap:var(--rvt-spacing-16)}
 }
 /* ---------- rvt-card-event (Card-event page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Date, Plain). Style radio: Outlined (1px border/default, drawn inside)
@@ -2007,7 +2008,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Bottom group: spacing/24 above, spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
-   Mobile (under 768px): spacing/24 padding and image gap, 64px sticker spacing/16 below, and Horizontal cards stack like Vertical ones. */
+   Mobile (under 768px): spacing/24 padding and image gap, 56px sticker spacing/16 below, and Horizontal cards stack like Vertical ones. */
 .rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-responsive-xs);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-16);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cn-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
@@ -2055,12 +2056,12 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   .rvt-card-news--horizontal .rvt-card-news__arrow{padding-top:calc((var(--rvt-type-line-height-responsive-24-28) - var(--rvt-spacing-16)) / 2 + 1px)}
 }
 @media (max-width:767px){
-  .rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-24);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-16)}
+  .rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-24);--cn-sticker:56px;--cn-sticker-gap:var(--rvt-spacing-16)}
 }
 /* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
-   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/16 below (Vertical) or beside the text (Horizontal), like the default card's sticker.
+   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (56px on Mobile); spacing/16 below (Vertical) or beside the text (Horizontal), like the default card's sticker.
    Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
    (Horizontal: up to 800px wide) with the 16px arrow icon/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
    Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
@@ -2068,7 +2069,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Bottom group: spacing/24 above, spacing/16 gap; "Area(s) of expertise:" tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
-   Mobile (under 768px): spacing/24 padding, 64px avatar spacing/16 below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
+   Mobile (under 768px): spacing/24 padding, 56px avatar spacing/16 below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
 .rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-16);--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
@@ -2117,7 +2118,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   .rvt-card-profile--horizontal .rvt-card-profile__link{display:block;max-width:800px}
 }
 @media (max-width:767px){
-  .rvt-card-profile{--cp-avatar:64px;--cp-guard:8px}
+  .rvt-card-profile{--cp-avatar:56px;--cp-guard:8px}
 }
 /* ---------- rvt-card-feature (Card-feature page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 444px, Horizontal 1400px Desktop frames) x Layout (Image, Sticker, Plain). No Style axis.
@@ -2204,7 +2205,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 /* ---------- rvt-card-contact (Card-contact page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 960px Desktop frames) x Layout (Default = sticker, Avatar = photo). No Style axis.
    Surface: background/raised, shadow/md, no border, no radius; spacing/responsive/xs padding (the token is 24px on phones).
-   Picture: 80px (64px under 768px), spacing/16 to the text at every width. Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
+   Picture: 80px (56px under 768px), spacing/16 to the text at every width. Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
    in every theme. Avatar = rvt-avatar Image. Vertical: picture spacing/16 above the text. Horizontal: picture spacing/16 beside the text.
    Text: tag tag/sm/regular text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
    Details: spacing/24 above (Vertical); Horizontal puts them in a right column with a 1px border/default divider and spacing/24 padding either side.
@@ -2300,7 +2301,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   .rvt-card-contact--horizontal .rvt-card-contact__details{flex:1 1 0;padding:0 0 0 var(--rvt-spacing-24);border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
 }
 @media (max-width:767px){
-  .rvt-card-contact{--cc-media:64px}
+  .rvt-card-contact{--cc-media:56px}
 }
 @media (prefers-reduced-motion:reduce){.rvt-card-contact__hours-panel,.rvt-card-contact__link,.rvt-card-contact__social-link,.rvt-card-contact__social-link svg,.rvt-card-contact__button,.rvt-card-contact__button svg{transition:none}}
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------
@@ -4015,7 +4016,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ${closeBtn(a, 12)}
     </div>`;
   /* rvt-avatar example. The IU trident is the lockup mark's trident path, cropped to its own 27 x 34 box. */
-  const AVATAR_SIZES = [32, 40, 48, 64, 80, 96, 128, 160, 224];
+  const AVATAR_SIZES = [32, 40, 48, 56, 64, 80, 96, 128, 160, 224];
   const TRIDENT = 'M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z';
   const avatarEl = (layout, n) => {
     const cls = `rvt-avatar rvt-avatar--${n}`;

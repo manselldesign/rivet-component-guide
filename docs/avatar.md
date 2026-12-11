@@ -25,6 +25,7 @@ A small circle that shows who a person is. It holds their photo, their initials,
 
 ### Size
 - **32–48px:** Use in tight spaces like lists, comments and bylines
+- **56px:** Use on cards on phones (contact and profile cards)
 - **64–96px:** Use on contact and profile cards
 - **128–224px:** Use as the main image at the top of a profile page
 
@@ -64,6 +65,7 @@ Check these before the page goes live. Each one names who owns it.
 | 32px | `component/avatar/32` (14 / 14px) | 13 × 16px |
 | 40px | `component/avatar/40` (16 / 16px) | 16 × 20px |
 | 48px | `component/avatar/48` (20 / 20px) | 19 × 24px |
+| 56px | `component/avatar/56` (24 / 24px) | 22 × 28px |
 | 64px | `component/avatar/64` (28 / 28px) | 25 × 32px |
 | 80px | `component/avatar/80` (36 / 36px) | 32 × 40px |
 | 96px | `component/avatar/96` (48 / 48px) | 38 × 48px |
