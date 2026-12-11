@@ -85,22 +85,26 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow is optional; the image, title, description and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
 
-Breakpoint: the billboard switches between its two layouts on its own width, not the screen's. Side by side at 800px wide or more; stacked under 800px. The stacked layout always uses the Mobile token values (the Mobile column below), even on a wide screen.
+Breakpoint: the billboard changes on its own width, not the screen's. It has three steps: side by side at 1100px or wider, a tablet step from 800 to 1099px, and stacked under 800px. The tablet step and the stacked layout use the Mobile token values, even on a wide screen.
 
-| Element | Side by side (800px and up) | Stacked (under 800px) |
-| --- | --- | --- |
-| Layout | Two columns, image and content, `spacing/responsive/xs` (32px) between | Stacked, image above content |
-| Columns | Image column and content split 824 : 544 (824px and 544px at 1400px wide, an 800px image); content never goes under 280px (the image gives way) | Full width |
-| Reversed | Image column moves to the right | No change (stacked) |
-| Background | `background/strong` | `background/strong` |
-| Image | 1:1, `spacing/24` (24px) top, bottom and outer side | Full width, 3:2, `spacing/20` (20px) top, left, right |
-| Image crop | `object-fit: cover`, anchored at `--image-focus` (default `50% 25%`, top third centre). Authors never crop by hand; a page can move the focal point per image | Same |
-| Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned; all `spacing/responsive/xs` (32px) under 1100px wide. No fixed height: the billboard grows to fit whichever column is taller, so the text never runs past the top edge | `spacing/responsive/xs` (24px) all sides, so the text block and the links sit inside the same 24px frame |
-| Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below | Same |
-| Title | `display/xs/strong` (26 / 32px), `text/brand` | `display/xs/strong` (20 / 24px) |
-| Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/16` (16px) above | Same as Desktop |
-| Single link | `rvt-link` Extra-large, `component/button/height-xl` (48px), `spacing/responsive/xs` above | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
-| Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above; no line below the last item and no padding under it | `rvt-list-hub` Compact, full width, `spacing/responsive/xs` (24px) sides and below; no line below the last item |
+Rule: the picture is always flush with the panel's edges. Beside the text it fills the panel's full height; it is never inset or framed.
+
+Rule: when the text gets tight, the picture gives way first. In the tablet step the picture slims to 40% and the type drops to its Mobile size, so long copy still fits.
+
+| Element | Side by side (1100px and up) | Tablet step (800 to 1099px) | Stacked (under 800px) |
+| --- | --- | --- | --- |
+| Layout | Two columns, image and content, `spacing/responsive/xs` (32px) between | Two columns, `spacing/responsive/xs` (24px) between | Stacked, image above content |
+| Columns | Image column and content split 824 : 544 (about 60 : 40) | Image column and content split 2 : 3 (the image is 40%); content never goes under 280px | Full width |
+| Reversed | Image column moves to the right | Image column moves to the right | No change (stacked) |
+| Background | `background/strong` | Same | Same |
+| Image | At least 1:1. Flush with the panel's top, bottom and outer edge, filling the panel's height; when the text runs taller, the picture crops taller to match | Same | Full width, 3:2, flush with the top and sides |
+| Image crop | `object-fit: cover`, anchored at `--image-focus` (default `50% 25%`, top third centre). Authors never crop by hand; a page can move the focal point per image | Same | Same |
+| Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned. No fixed height: the billboard grows to fit whichever column is taller, so the text never runs past the top edge | `spacing/responsive/xs` (24px) top, outer side and bottom, content bottom-aligned | `spacing/responsive/xs` (24px) all sides, so the text block and the links sit inside the same 24px frame |
+| Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below | Same | Same |
+| Title | `display/xs/strong` (26 / 32px), `text/brand` | `display/xs/strong` (20 / 24px, the Mobile size) | `display/xs/strong` (20 / 24px) |
+| Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/16` (16px) above | Same | Same |
+| Single link | `rvt-link` Extra-large, `component/button/height-xl` (48px), `spacing/responsive/xs` above | Same, `spacing/responsive/xs` (24px) above | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
+| Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above; no line below the last item and no padding under it | Same, `spacing/responsive/xs` (24px) above | `rvt-list-hub` Compact, full width, `spacing/responsive/xs` (24px) sides and below; no line below the last item |
 
 ## CMS suggestions
 
@@ -136,8 +140,8 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 ### Set by the template (no fields)
 
-- Side by side or stacked: set by the billboard's width (stacked under 800px)
-- The photo crop: square beside the text, 3:2 above it, keeping the top-middle of the photo
+- Side by side or stacked: set by the billboard's width (stacked under 800px; from 800 to 1099px the photo slims to 40% and the title uses its Mobile size)
+- The photo crop: at least square beside the text and flush with the panel's edges, 3:2 above it, keeping the top-middle of the photo
 - Link styles: Single is an extra-large button, Multiple is a compact list with arrows
 - Hover and focus
 - Spacing

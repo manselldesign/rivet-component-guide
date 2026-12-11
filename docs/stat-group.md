@@ -50,13 +50,13 @@ On phones, both types stack in one column. Under 960px wide, a Full width group 
 > [!warning] Developer review needed
 > Can this be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
 
-Each stat's number and description rise into place once, the first time the group reaches the screen, while the number counts up. The lines, the cells and the sticker never move.
+Each stat's number and description rise into place once, the first time the group reaches the screen, while the number counts up. The lines, the cells, the sticker and the note bar never move.
 
 | Part | Behavior |
 | --- | --- |
 | Trigger | Starts when the stats enter the viewport (`IntersectionObserver`). Plays once and never replays on scroll |
 | What moves | The number and description, as one block. They rise 24px and fade in, from `translateY(24px)` and opacity 0 to their resting place, 0.9s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around them shifts |
-| What stays still | Lines, cells and the sticker. The sticker shows from the start |
+| What stays still | Lines, cells, the sticker and the note bar with its text. They show from the start |
 | Count up | Only the digits count, from 0 to the final value over 1.2s, easing out. Symbols, letters and commas stay in place (`$1B+`, `Top 10`, `806,000+`). Digits use tabular figures so the line doesn't jiggle |
 | Order | Stats follow left to right, 0.12s apart (0.06s on Mobile, with a 0.7s rise). The note bar and its text never animate: they are in place from the start |
 | Reduced motion | With `prefers-reduced-motion: reduce`: no rise and no counting. Everything fades in together with no delays |
@@ -90,10 +90,10 @@ Check these before the page goes live. Each one names who owns it.
 | Columns | Full width: four across (two by two when the group is under 960px wide). Side nav: two across | One column |
 | Dividers between stats | 1px `border/default` between columns; no outer left or right border | None; stacked stats are separated by the horizontal lines |
 | Stat padding | `spacing/responsive/2xl` top and bottom (64px); `spacing/responsive/xs` (32px) after a divider and on the right; none before the first stat in a row | `spacing/responsive/2xl` top and bottom (48px), no side padding |
-| Sticker (optional) | 64 x 64px, `color/brand/light` circle, `color/base/ultra-light` fill, `color/brand/main` art; the same in every theme. Decorative, hidden from screen readers | Same |
+| Sticker (optional, on by default) | 64 x 64px, `color/brand/light` circle, `color/base/ultra-light` fill, `color/brand/main` art; the same in every theme. Decorative, hidden from screen readers | Same |
 | Sticker to number | `spacing/24` (24px) | `spacing/24` (24px) |
 | Number | `component/number/strong` (42 / 44px, weight 825, width 150%), `text/brand`; trimmed to cap height and baseline (`text-box: trim-both cap alphabetic`), so it measures 30px tall | Same |
 | Number to description | `spacing/16` (16px) | `spacing/16` (16px) |
-| Description | `tag/lg/regular` (16 / 24px, Roboto Mono, weight 350, tracking 0.5px `--rvt-font-tracking-sm`), `text/brand` | Same |
+| Description | `heading/xs/strong` (14 / 20px, weight 700, width 110%), `text/brand`. Not a tag: tags are kept for eyebrows and metadata | Same |
 | Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 0.5px), `text/accent`; `spacing/16` (16px) above and below, flush left | Same |
 | Markup | A `ul` of stats, each an `li` with the sticker and a `p` holding the number and description, so screen readers read each stat as one item ("94% Of graduates working…") | Same |
