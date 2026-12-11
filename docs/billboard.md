@@ -38,9 +38,9 @@ A large block that pairs a big image with a short title, a sentence or two and l
 
 ## Writing tips
 - **Title:** Under 40 characters
-- **Description:** One short paragraph
+- **Description:** About 200 characters, 2 or 3 short sentences. Longer copy towers over the picture beside a side menu
 - **Eyebrow:** The small label above the title. Use the section or topic, like "Admissions"
-- **Links:** Say where they go. Avoid "Click here" or "Learn more"
+- **Links:** 4 at most. Say where they go. Avoid "Click here" or "Learn more"
 - **Alt text:** Describe the image, not the title
 
 ### Examples
@@ -85,26 +85,28 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow is optional; the image, title, description and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
 
-Breakpoint: the billboard changes on its own width, not the screen's. It has three steps: side by side at 1200px or wider, a middle step from 640 to 1199px, and stacked under 640px. The middle step and the stacked layout use the Mobile token values, even on a wide screen.
+Breakpoint: the billboard changes on its own width, not the screen's. It has three steps: wide at 1100px or wider, a middle step from 800 to 1099px (every page with a side menu, and tablets), and stacked under 800px.
 
-Rule: the picture is flush with the panel's edges only at 1200px and wider, where it fills the panel's full height. At every narrower step (every page with a side menu, and tablets) it sits inside the panel with a frame: when the text runs taller than the picture, the frame above the picture grows with it.
+Rule: the picture keeps the 824 : 544 split (about 60%) at every side-by-side width, framed inside the panel. When the text gets tight, the type gets smaller first, then the picture gives way (the text column never goes under 280px).
 
-Rule: when the text gets tight, the picture gives way first. In the middle step the picture slims to 40% and the type drops to its Mobile size, so long copy still fits.
+Rule: type is fluid. It scales smoothly with the space it has, always in whole pixels, with line heights on the 4px grid. Side by side, it follows the width of the text column (280px to 480px). Stacked, the title follows the billboard's width and body text stays 16 / 24. Browsers without CSS `round()` keep the fixed token sizes.
 
-| Element | Side by side (1200px and up) | Middle step (640 to 1199px) | Stacked (under 640px) |
+Rule: each list hub row stays centered between its lines at every type size (the arrow slot matches the text's line height).
+
+| Element | Wide (1100px and up) | Middle step (800 to 1099px) | Stacked (under 800px) |
 | --- | --- | --- | --- |
-| Layout | Two columns, image and content, `spacing/responsive/xs` (32px) between | Two columns, `spacing/responsive/xs` (24px) between | Stacked, image above content |
-| Columns | Image column and content split 824 : 544 (about 60 : 40) | Image column and content split 2 : 3 (the image is 40%); content never goes under 280px | Full width |
-| Reversed | Image column moves to the right | Image column moves to the right | No change (stacked) |
+| Layout | Two columns, image and content, `spacing/responsive/xs` (32px) between | Same | Stacked, image above content |
+| Columns | Image column and content split 824 : 544 (about 60 : 40) | Same; content never goes under 280px | Full width |
+| Reversed | Image column moves to the right | Same | No change (stacked) |
 | Background | `background/strong` | Same | Same |
-| Image | At least 1:1. Flush with the panel's top, bottom and outer edge, filling the panel's height; when the text runs taller, the picture crops taller to match | 1:1, framed: `spacing/24` (24px) top, bottom and outer side, bottom-aligned; the frame above it grows when the text is taller | Full width, 3:2, framed: `spacing/20` (20px) top, left and right |
-| Image crop | `object-fit: cover`, anchored at `--image-focus` (default `50% 25%`, top third centre). Authors never crop by hand; a page can move the focal point per image | Same | Same |
-| Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned. No fixed height: the billboard grows to fit whichever column is taller, so the text never runs past the top edge | `spacing/responsive/xs` (24px) top, outer side and bottom, content bottom-aligned | `spacing/responsive/xs` (24px) all sides, so the text block and the links sit inside the same 24px frame |
-| Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below | Same | Same |
-| Title | `display/xs/strong` (26 / 32px), `text/brand` | `display/xs/strong` (20 / 24px, the Mobile size) | `display/xs/strong` (20 / 24px) |
-| Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/16` (16px) above | Same | Same |
-| Single link | `rvt-link` Extra-large, `component/button/height-xl` (48px), `spacing/responsive/xs` above | Same, `spacing/responsive/xs` (24px) above | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
-| Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above; no line below the last item and no padding under it | Same, `spacing/responsive/xs` (24px) above | `rvt-list-hub` Compact, full width, `spacing/responsive/xs` (24px) sides and below; no line below the last item |
+| Image | 1:1, framed: `spacing/24` (24px) top, bottom and outer side, bottom-aligned | 1:1, framed `spacing/24`, **top-aligned**: when the text runs taller, the extra space falls below the picture | Full width, 3:2, framed: `spacing/20` (20px) top, left and right |
+| Image crop | `object-fit: cover`, anchored at `--image-focus` (default top centre). Authors never crop by hand; a page can move the focal point per image | Same | Same |
+| Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned. No fixed height: the billboard grows to fit whichever column is taller | `spacing/responsive/xs` (32px) top, outer side and bottom, content bottom-aligned | `spacing/responsive/xs` (24px) all sides |
+| Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below. Optional | Same | Same |
+| Title | `display/xs/strong`, `text/brand`. Fluid by text column: 20 / 24 at 280px up to 26 / 32 at 480px | Same rule (about 21 to 24px) | Fluid by billboard width: 20 / 24 at 375px, about 22 / 28 at 799px |
+| Description | `body/sm/regular`, `text/default`, `spacing/16` above. Fluid by text column: 14 / 20 at 280px up to 16 / 24 at 480px | Same rule (14 or 15px) | 16 / 24 |
+| Single link | `rvt-link` Extra-large, `component/button/height-xl` (48px), `spacing/responsive/xs` above | Same | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
+| Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above, items `spacing/12` above and below; no line below the last item and no padding under it. Title fluid like the description | Items `spacing/8` above and below | Items `spacing/12`, full width, `spacing/responsive/xs` (24px) sides and below |
 
 ## CMS suggestions
 
@@ -119,18 +121,18 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Reversed? | Checkbox | | Moves the photo to the right. Alternate sides when a page has more than one billboard |
 | Eyebrow | Text (one line) | | The section or topic, 1–2 words, like "Admissions". Left blank, it's hidden |
 | Title | Text (one line), 40 characters | <span class="rvt-badge">Required</span> | Short and easy to read at a glance |
-| Description | Text area, 200 characters | <span class="rvt-badge">Required</span> | One to three short sentences |
+| Description | Text area, 200 characters | <span class="rvt-badge">Required</span> | About 200 characters, 2 or 3 short sentences |
 | Links | Dropdown: Single, Multiple | <span class="rvt-badge">Required</span> | A button or a list, never both. Suggested: Single |
 | ↳ Button label | Text (one line) | <span class="rvt-badge">Required</span> | Single only. Say what happens next, like "Get tickets" |
 | ↳ Button link | Link chooser (page, file or external) | <span class="rvt-badge">Required</span> | Single only |
-| ↳ Links, 2 to 5 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Multiple only. Titles say where each link goes, like "Financial aid" |
+| ↳ Links, 2 or more | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Multiple only. Suggested: 4 at most. Titles say where each link goes, like "Financial aid" |
 
 **Links dropdown.**
 
 | Option | Note in the dropdown |
 | --- | --- |
 | Single | One button for one clear next step |
-| Multiple | A short list of 2 to 5 related links |
+| Multiple | A short list of related links, 4 at most |
 
 ### On layouts
 
@@ -140,8 +142,9 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 ### Set by the template (no fields)
 
-- Side by side or stacked: set by the billboard's width (stacked under 640px; from 640 to 1199px the photo slims to 40%, is framed, and the title uses its Mobile size)
-- The photo crop: square beside the text (flush with the panel at 1200px and wider, framed below that), 3:2 above it, keeping the top-middle of the photo
+- Side by side or stacked: set by the billboard's width (stacked under 800px; from 800 to 1099px the photo is top-aligned and list items tighten)
+- Type sizes: fluid, set by the space the text has
+- The photo crop: square and framed beside the text, 3:2 above it, keeping the top-middle of the photo
 - Link styles: Single is an extra-large button, Multiple is a compact list with arrows
 - Hover and focus
 - Spacing
@@ -160,6 +163,6 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Links | Dropdown (Single, Multiple) | `linkType` |
 | Button label | Text | `buttonLabel` |
 | Button link | Link | `buttonLink` |
-| Links | Group, multiple, min 2, max 5 | `links` |
+| Links | Group, multiple, min 2 (no hard max; 4 suggested in the help text) | `links` |
 | Title | Text | `title` |
 | Link | Link | `link` |

@@ -58,7 +58,7 @@
       "label": "Description",
       "maxChars": 200,
       "required": true,
-      "help": "One to three short sentences.",
+      "help": "About 200 characters, 2 or 3 short sentences.",
       "default": "Season tickets are on sale now. Students get in free with their Crimson Card."
     },
     {
@@ -69,7 +69,7 @@
       "help": "A button or a list, never both. Suggested: Single.",
       "options": [
         { "value": "Single", "label": "Single (suggested): one button for one clear next step" },
-        { "value": "Multiple", "label": "Multiple: a short list of 2 to 5 related links" }
+        { "value": "Multiple", "label": "Multiple: a short list of related links, 4 at most" }
       ],
       "default": "Single",
       "reveals": {
@@ -95,10 +95,10 @@
           {
             "id": "links",
             "type": "multiple",
-            "label": "Links, 2 to 5",
+            "label": "Links, 2 or more",
+            "help": "Suggested: 4 at most. More than 4 crowds the text beside the picture.",
             "itemLabel": "Link",
             "min": 2,
-            "max": 5,
             "fields": [
               {
                 "id": "title",

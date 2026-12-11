@@ -1225,24 +1225,25 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 
 /* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
    Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
-     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/responsive/xs + 544px content = 1400px), 1200px and wider: image at least 1:1, flush with the panel's top, bottom and outer edge, filling its height. Under 1200px it is framed: 1:1 with spacing/24 top, bottom and outer side, bottom-aligned (2026-12-11).
-     Content: spacing/responsive/xs from the image, spacing/responsive/lg on its outer side, top and bottom (496px of text at 1400px). Between 640px and 1200px wide (middle step, 2026-12-11) the picture slims to 40% of the panel (2 : 3), the padding drops to spacing/responsive/xs and the billboard takes its Mobile token values (title 20 / 24); the content column never goes under 280px.
+     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/responsive/xs + 544px content = 1400px), image 1:1 with spacing/24 top, bottom and outer side (800px image at 1400px).
+     Content: spacing/responsive/xs from the image, spacing/responsive/lg on its outer side, top and bottom (496px of text at 1400px). Between 800px and 1099px wide (middle step) those drop to spacing/responsive/xs, the picture is top-aligned (extra height falls below it), list hub items take spacing/8, and the content column never goes under 280px (the image gives way), so the text keeps room.
      No fixed height: the row grows to whichever column is taller, and the top padding keeps the eyebrow off the top edge when the text is taller than the image.
    Reversed: the image column moves to the right.
-   Stacked (under 640px wide): image above content, full width at 3:2, spacing/20 frame on the top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
+   Stacked (under 800px wide): image above content, full width at 3:2, spacing/20 top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
    Stacked always uses the Mobile token values (see the container block below), so the type and spacing scale down with the component, not just with the screen.
-   Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand (26/32, 20/24 in Mobile mode). Description body/sm/regular text/default, spacing/16 above.
+   Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand, description body/sm/regular text/default (spacing/16 above); both scale fluidly, see the Fluid title and Fluid body blocks below.
    Single link: rvt-button Link, Normal, Extra-large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
-.rvt-billboard-wrap{container-type:inline-size}
-.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:stretch;background:var(--rvt-background-strong)}
-.rvt-billboard__media{padding:0} /* 2026-12-11: the picture is flush with the panel's edges and fills its height; no inset frame */
+.rvt-billboard-wrap{container:bb / inline-size}
+.rvt-billboard__content{container:bbt / inline-size}
+.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:end;background:var(--rvt-background-strong)}
+.rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
 /* Auto crop: the photo is never resized by hand. The slot sets the shape (1:1 beside the text, 3:2 above it) and object-fit: cover fills it,
    trimming the long sides. The crop is anchored at --image-focus, which defaults to the top centre (50% 0%), so a face near the top of a photo sits lower in the crop with the whole head in view,
    so one landscape photo works in both shapes. A page can move the focal point per image with style="--image-focus: 30% 50%" when a photo needs it. */
-.rvt-billboard__media img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
-.rvt-billboard__content{min-width:0;align-self:end;padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) 0;overflow-wrap:break-word}
+.rvt-billboard__media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-billboard__content{min-width:0;padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) 0;overflow-wrap:break-word}
 .rvt-billboard--reversed{grid-template-columns:minmax(280px,544fr) minmax(0,824fr)}
-.rvt-billboard--reversed .rvt-billboard__media{order:2}
+.rvt-billboard--reversed .rvt-billboard__media{order:2;padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
 .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-lg) 0 var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg)}
 .rvt-billboard__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-8) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
@@ -1271,41 +1272,47 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-billboard__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-12) 0;color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   text-underline-offset:3px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-billboard__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg)}
+.rvt-billboard__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);height:1lh} /* 2026-12-11: the arrow slot matches the text's line height, so each row stays centered between the rules at every type size */
 .rvt-billboard__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-billboard__link-text{flex:1 1 auto;min-width:0}
 .rvt-billboard__link:hover{color:var(--rvt-text-accent)}
 .rvt-billboard__link:hover .rvt-billboard__link-text{text-decoration:underline}
 .rvt-billboard__link:hover svg{fill:var(--rvt-icon-accent)}
 .rvt-billboard__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-@container (max-width:1199px){
+@container bb (max-width:1099px){
+  .rvt-billboard__media{align-self:start} /* 2026-12-11: picture top-aligned in the middle step; extra height falls below it */
+  .rvt-billboard__link{padding:var(--rvt-spacing-8) 0} /* 2026-12-11: list hub items spacing/8 in the middle step */
   .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) 0}
   .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) 0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
-  /* Middle step (2026-12-11), 640 to 1199px wide: the picture slims to 40% of the panel (2 : 3) and the billboard takes its Mobile token values (title 20 / 24, spacing/responsive/xs = 24),
-     so long copy still fits. Declared after the padding rules above so they pick up the Mobile spacing. */
-  .rvt-billboard{grid-template-columns:minmax(0,2fr) minmax(280px,3fr);
-    --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
-  .rvt-billboard--reversed{grid-template-columns:minmax(280px,3fr) minmax(0,2fr)}
-  .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
-  /* Frame (2026-12-11): under 1200px (every side-menu page, and tablets) the picture sits inside the panel again: spacing/24 top, bottom and outer side,
-     square, bottom-aligned. When the text runs taller than the picture, the panel grows and the frame above the picture grows with it. Only the wide step is flush. */
-  .rvt-billboard{align-items:end}
-  .rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
-  .rvt-billboard--reversed .rvt-billboard__media{padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
-  .rvt-billboard__media img{height:auto}
 }
-@container (max-width:639px){
+@container bb (max-width:799px){
+  .rvt-billboard__link{padding:var(--rvt-spacing-12) 0}
   /* Stacked = the component's Mobile mode, whatever the screen size: the tokens that have a Mobile value in Figma (spacing/responsive/xs, /64, type size 26 and the 24-32 line height)
      take that value here, the same values generated/rivet-tokens.css gives them below 768px. So a billboard squeezed into a narrow column on a wide screen still gets Mobile type and spacing. */
   .rvt-billboard,.rvt-billboard--reversed{display:flex;flex-direction:column;align-items:stretch;
     --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
-  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0} /* stacked: framed spacing/20 top and sides */
+  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0}
   /* Stacked image: full width at 3:2, the shape the feature card and the Mobile feature hero use, so a tablet-width column gets a banner instead of a giant square. */
   .rvt-billboard__media img{aspect-ratio:3/2}
   .rvt-billboard__content,.rvt-billboard--reversed .rvt-billboard__content{padding:0}
   .rvt-billboard__text{padding:var(--rvt-spacing-responsive-xs)}
   .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
   .rvt-billboard__actions{padding:0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
+}
+/* Fluid title (2026-12-11): scales smoothly with the billboard's own width (not the screen), 20 / 24 at 375px wide up to 26 / 32 at 1400px,
+   always a whole pixel, line height snapped to the 4px grid. No jump at the stacked step. Browsers without round() keep display/xs/strong (26/32, 20/24 stacked). */
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 375px) * 0.0058537),26px),1px);
+    font-size:var(--bb-title);line-height:round(nearest,calc(var(--bb-title) * 1.2),4px)}
+}
+/* Fluid body (2026-12-11): side by side, the text scales with the width of its own text column (280px to 480px), so a narrow column beside the picture gets smaller type.
+   Title 20/24 to 26/32, description and links 14/20 to 16/24; whole pixels, line heights on the 4px grid. Stacked keeps body text at 16/24. */
+@supports (font-size:round(nearest,1px,1px)){
+  @container bb (min-width:800px){
+    .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 280px) * 0.03),26px),1px)}
+    .rvt-billboard__desc,.rvt-billboard__link{--bb-body:round(nearest,clamp(14px,calc(14px + (100cqi - 280px) * 0.01),16px),1px);
+      font-size:var(--bb-body);line-height:round(nearest,calc(20px + (var(--bb-body) - 14px) * 2),4px)}
+  }
 }
 @media (prefers-reduced-motion:reduce){.rvt-billboard__button,.rvt-billboard__button svg,.rvt-billboard__link,.rvt-billboard__arrow svg{transition:none}}
 /* ---------- rvt-hero-callout (Hero – Callout page example, Developer spec checklist) ----------
@@ -4174,7 +4181,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <figcaption class="rvt-quote__by"><span class="rvt-quote__name">${esc(q.name)}</span><span class="rvt-quote__title">${esc(q.title)}</span></figcaption>
     </div></figure>`;
   };
-  const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Away game travel', 'Parking and game day guide']; // list hubs start with 5 links (2026-12-11)
+  const BILLBOARD_LINKS = ['Student tickets', 'Single-game tickets', 'Season tickets', 'Away game travel']; // billboard list hubs: 4 links max suggested (2026-12-11)
   /* Sample content; a layout passes its own (same shape) as the third argument. */
   const BILLBOARD = {img: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.', focus: '',
     eyebrow: 'Athletics', title: 'Game day starts at Memorial Stadium', desc: 'Join thousands of Hoosier fans this fall. Student, single-game, and season tickets are on sale now.',
@@ -4183,7 +4190,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <div class="rvt-billboard__media"><img src="${esc(b.img)}" width="900" height="900" alt="${esc(b.alt)}"${b.focus ? ` style="--image-focus:${b.focus}"` : ''}></div>
       <div class="rvt-billboard__content">
         <div class="rvt-billboard__text">
-          <p class="rvt-billboard__eyebrow">${esc(b.eyebrow)}</p>
+          ${b.eyebrow ? `<p class="rvt-billboard__eyebrow">${esc(b.eyebrow)}</p>` : ''}
           <h${b.level} class="rvt-billboard__title">${esc(b.title)}</h${b.level}>
           <p class="rvt-billboard__desc">${esc(b.desc)}</p>
         </div>
@@ -6769,7 +6776,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ${lpSection(`<div class="lp-stack lp-stack--billboards">
         ${billboardEl(false, true, {...BILLBOARD, img: 'img/index-billboard-01.webp', alt: 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.', focus: '', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
           desc: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
-          links: ['Student tickets', 'Little 500', 'Homecoming', 'IU traditions', 'Join the Marching Hundred']})}
+          links: ['Student tickets', 'Little 500', 'Homecoming', 'IU traditions']})}
         ${billboardEl(true, false, {...BILLBOARD, img: 'img/index-billboard-02.webp', alt: 'A professor talks with a student outside the U.S. Capitol in Washington, D.C.', focus: '',
           eyebrow: 'Careers', title: 'Graduate ready for what’s next', level: 2,
           desc: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.', button: 'See where Hoosiers go'})}

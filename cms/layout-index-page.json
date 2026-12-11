@@ -2003,7 +2003,7 @@
           "type": "textarea",
           "label": "Description",
           "required": true,
-          "help": "One to three short sentences.",
+          "help": "About 200 characters, 2 or 3 short sentences.",
           "maxChars": 200
          },
          {
@@ -2017,7 +2017,7 @@
            },
            {
             "value": "Multiple",
-            "label": "Multiple: a short list of 2 to 5 related links"
+            "label": "Multiple: a short list of related links, 4 at most"
            }
           ],
           "required": true,
@@ -2043,7 +2043,8 @@
             {
              "id": "links",
              "type": "multiple",
-             "label": "Links, 2 to 5",
+             "label": "Links, 2 or more",
+             "help": "Suggested: 4 at most. More than 4 crowds the text beside the picture.",
              "itemLabel": "Link",
              "fields": [
               {
@@ -2062,7 +2063,6 @@
               }
              ],
              "min": 2,
-             "max": 5,
              "defaults": [
               {
                "title": "Season tickets"
