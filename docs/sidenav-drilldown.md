@@ -25,9 +25,9 @@ A side menu that shows the pages in one section of a site, one level at a time, 
 
 ### Item state
 - **Default:** A page in this section
-- **Selected:** The page the reader is on. It's bold, red and underlined so readers can see where they are
+- **Selected:** The page the reader is on. It's red and underlined so readers can see where they are. It has no arrow
 - **Hover:** The title turns red and underlines when a reader points at it, and the arrow turns red. A selected item stays as it is
-- **Focus:** The title turns dark red and underlines, with a dark red ring around the item for keyboard users
+- **Focus:** The title turns red and underlines, with a red ring around the item for keyboard users
 
 ### Optional parts
 - **Arrow:** Show it only on items that open more pages. Leave it off for items that go straight to a page
@@ -54,17 +54,17 @@ Shared rules: The menu is 280px wide with a `background/default` fill and a 1px 
 
 | Element | Spec |
 | --- | --- |
-| Back link | 24px tall. 12px `rvt-arrow-left` in `icon/default`, `spacing/4` (4px) to the label. Label `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/default`. Hover and focus: label and arrow `text/brand-strong`, no underline |
+| Back link | 24px tall. 12px `rvt-arrow-left` in `icon/strong`, `spacing/8` (8px) to the label. Label `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/strong`. Hover and focus: label and arrow `text/inverse-strong`, no underline |
 | Section title | `spacing/responsive/sm` (36px) below the back link. `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/strong`. `spacing/12` (12px) to a 1px `border/default` line, drawn inside (36px tall) |
-| Item | `spacing/12` (12px) top and bottom, no side padding, then a 1px `border/default` line under every item, including the last, so each one-line item takes 45px. Items sit right under the title line |
+| Item | `spacing/12` (12px) top and bottom, no left padding, `spacing/4` (4px) on the right when there's no arrow, then a 1px `border/default` line under every item, including the last, so each one-line item takes 45px. Items sit right under the title line |
 | Item to arrow | `spacing/8` (8px) |
-| Arrow (optional) | 12px `rvt-chevron-right` in `icon/default`, centered on the title's first line |
+| Arrow (optional) | 12px `rvt-chevron-right` in `icon/strong`, in a 20px-tall box so it centers on the title's first line. The selected item never has one |
 
 | Element | Default | Hover | Selected | Selected hover | Focus |
 | --- | --- | --- | --- | --- | --- |
-| Title | `action/sm/regular` (14 / 20px, weight 350, width 110%), `text/default` | `action/sm/regular`, `text/accent`, underline | `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/accent`, underline | Same as Selected | `text/brand-strong`, underline (bold if selected) |
-| Arrow | `icon/default` | `icon/accent` | `icon/accent` | `icon/accent` | `icon/accent` |
-| Ring | None | None | None | None | 2px `border/accent-strong`, `spacing/2` (2px) outside the item |
+| Title | `action/sm/regular` (14 / 20px, weight 350, width 110%), `text/strong` | `action/sm/regular`, `text/accent`, underline | `action/sm/regular`, `text/accent`, underline | Same as Selected | `action/sm/regular`, `text/accent`, underline |
+| Arrow | `icon/strong` | `icon/accent` | None | None | `icon/accent` |
+| Ring | None | None | None | None | 2px `border/accent`, `spacing/2` (2px) outside the item |
 
 Changes are instant, with no transition. The page the reader is on uses `aria-current="page"`. Items that open more pages are buttons; after opening one, or going back, focus moves to the new section title.
 

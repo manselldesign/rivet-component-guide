@@ -787,41 +787,43 @@ body.is-frame .site-header__badge{display:none}
    Matches the guide's own side menu (2026-12-08). Menu: 280px wide, background/default, 1px border/default on the right edge inside the width,
    spacing/20 top, spacing/24 sides and bottom.
    Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon/default).
-     Hover/focus: label and arrow text/brand-strong, no underline.
+     Hover/focus: label and arrow text/inverse-strong, no underline (prototype v1.4 A6).
    Section title: spacing/responsive/sm under the back link, body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
    Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon/default), then a 1px border/default line,
-     so each one-line item takes 45px. Title action/sm/regular text/default.
+     so each one-line item takes 45px. Title action/sm/regular text/strong (every state stays regular weight).
      Hover: text/accent + underline, chevron icon/accent (instant, like every link).
-     Selected (aria-current="page"): action/sm/strong text/accent + underline, chevron icon/accent; hover keeps it.
-     Focus: text/brand-strong + underline, chevron icon/accent, 2px border/accent-strong ring spacing/2 outside the item.
+     Selected (aria-current="page"): action/sm/regular text/accent + underline, no chevron; hover keeps it.
+     Focus: text/accent + underline, chevron icon/accent, 2px border/accent ring spacing/2 outside the item.
+     Chevron sits in a 20px line box so it centers on the label's first line; rows without one stop spacing/4 short of the edge.
    Underlines use the font's own position, 1px thick. Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
 .rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
   box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) calc(var(--rvt-spacing-24) + 1px) var(--rvt-spacing-24) var(--rvt-spacing-24)}
-.rvt-sidenav__back{display:flex;width:max-content;align-items:center;gap:var(--rvt-spacing-4);height:24px;padding:0;border:0;background:none;cursor:pointer;
-  color:var(--rvt-text-default);text-decoration:none;
+.rvt-sidenav__back{display:flex;width:max-content;align-items:center;gap:var(--rvt-spacing-8);height:24px;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-default)}
-.rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-brand-strong)}
-.rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-brand-strong)}
+.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong)}
+.rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-inverse-strong)}
+.rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__menu{padding-top:var(--rvt-spacing-responsive-sm)}
 .rvt-sidenav__title{margin:0;padding-bottom:var(--rvt-spacing-12);box-shadow:inset 0 -1px 0 var(--rvt-border-default);color:var(--rvt-text-strong);
   font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__title:focus{outline:none}
 .rvt-sidenav__list{list-style:none;margin:0;padding:0}
 .rvt-sidenav__list li{margin:0;padding:0;border-bottom:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
-.rvt-sidenav__item{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-8);box-sizing:border-box;width:100%;margin:0;
+.rvt-sidenav__item{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);box-sizing:border-box;width:100%;margin:0;
   padding:var(--rvt-spacing-12) 0;border:0;background:none;cursor:pointer;text-align:left;
-  color:var(--rvt-text-default);text-decoration:none;
+  color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__label{flex:1;min-width:0;text-underline-position:from-font;text-decoration-thickness:1px}
-.rvt-sidenav__chev{flex:none;width:12px;height:12px;fill:var(--rvt-icon-default)}
-.rvt-sidenav__item[aria-current="page"]{color:var(--rvt-text-accent);
-  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__chev{flex:none;width:12px;height:12px;margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
+a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev{display:none}
+.rvt-sidenav__item[aria-current="page"]{color:var(--rvt-text-accent)}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__label,.rvt-sidenav__item:hover .rvt-sidenav__label,.rvt-sidenav__item:focus-visible .rvt-sidenav__label{text-decoration:underline}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev,.rvt-sidenav__item:hover .rvt-sidenav__chev,.rvt-sidenav__item:focus-visible .rvt-sidenav__chev{fill:var(--rvt-icon-accent)}
 .rvt-sidenav__item:hover{color:var(--rvt-text-accent)}
-.rvt-sidenav__item:focus-visible{color:var(--rvt-text-brand-strong)}
-.rvt-sidenav__item:focus-visible,.rvt-sidenav__back:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-spacing-2);z-index:1}
+.rvt-sidenav__item:focus-visible{color:var(--rvt-text-accent)}
+.rvt-sidenav__item:focus-visible,.rvt-sidenav__back:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:var(--rvt-spacing-2);z-index:1}
 
 /* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
    Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
