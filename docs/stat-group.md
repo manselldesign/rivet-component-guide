@@ -58,7 +58,7 @@ Each stat's number and description rise into place once, the first time the grou
 | What moves | The number and description, as one block. They rise 24px and fade in, from `translateY(24px)` and opacity 0 to their resting place, 0.9s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around them shifts |
 | What stays still | Lines, cells and the sticker. The sticker shows from the start |
 | Count up | Only the digits count, from 0 to the final value over 1.2s, easing out. Symbols, letters and commas stay in place (`$1B+`, `Top 10`, `806,000+`). Digits use tabular figures so the line doesn't jiggle |
-| Order | Stats follow left to right, 0.12s apart (0.06s on Mobile, with a 0.7s rise). The note fades in last |
+| Order | Stats follow left to right, 0.12s apart (0.06s on Mobile, with a 0.7s rise). The note bar and its text never animate: they are in place from the start |
 | Reduced motion | With `prefers-reduced-motion: reduce`: no rise and no counting. Everything fades in together with no delays |
 | Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once with the final numbers |
 | Screen readers | Each number is in the page twice: the real value, visually hidden, which screen readers read; and the counting copy, which is `aria-hidden`. Screen readers never hear the counting |

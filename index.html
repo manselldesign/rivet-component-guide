@@ -8238,7 +8238,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 <style id="rv-fade">
 /* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen.
    Stat group (2026-12-10, option D "Rise + count up"): in each stat only the number and description move, as one block: they rise 24px and fade in while the number counts up.
-   The lines, cells and sticker stay still.
+   The lines, cells, sticker and the note bar (with its text) stay still.
    Text: opacity only. Image hub photos: rise 20px and open upward from their bottom edge while fading in. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
    Pending developer review (see each component's Animation section). */
 :root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-img-ease:cubic-bezier(.22,1,.36,1);--rv-text:1000ms;--rv-img:1600ms;--rv-step:120ms}
@@ -8251,7 +8251,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rv-on [data-rv=rise].is-in{transform:none;transition:opacity 900ms var(--rv-img-ease),transform 900ms var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
 @media (prefers-reduced-motion:reduce){.rv-on [data-rv=rise],.rv-on [data-rv=rise].is-in{transform:none}.rv-on [data-rv=rise].is-in{transition:opacity var(--rvt-motion-duration-slow) var(--rvt-motion-easing-standard);transition-delay:0ms}}
 /* Mobile (2026-12-09): stats come in a little faster, 700ms fade with shorter gaps. */
-@media (max-width:767px) and (prefers-reduced-motion:no-preference){.rv-on .rvt-stat>[data-rv].is-in,.rv-on .rvt-stat-group__note[data-rv].is-in{transition-duration:700ms}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){.rv-on .rvt-stat>[data-rv].is-in{transition-duration:700ms}}
 @media print{.rv-on [data-rv]{opacity:1!important;clip-path:none!important;transform:none!important}}
 </style>
 <script>
@@ -8263,7 +8263,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const small = matchMedia('(max-width: 767px)');
     const MAP = [
-      ['.rvt-stat__body', 'rise'], ['.rvt-stat-group__note', 'text'],
+      ['.rvt-stat__body', 'rise'], /* the note bar and its text never animate (2026-12-11) */
       ['.rvt-quote__icon', 'text'], ['.rvt-quote__text', 'text'], ['.rvt-quote__by', 'text'],
       ['.rvt-text-essay__head > *', 'text'], ['.rvt-text-essay__body > *', 'text'], ['.rvt-text-essay__actions', 'text'],
       ['.rvt-image-hub__intro', 'text'], ['.rvt-image-hub__img', 'img'], ['.rvt-image-hub__caption', 'text']
