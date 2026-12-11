@@ -1558,11 +1558,11 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    (each cell draws its top and left line, the grid draws the right and bottom, all inside their boxes so a text cell is 92px tall, as designed). Cells in a row stretch to the taller one. */
 .rvt-hero-profile__details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none;
   box-shadow:inset -1px -1px 0 var(--rvt-border-default)}
-/* Detail item: spacing/20 top and bottom, spacing/24 sides. Label tag/md/regular text/strong, spacing/4 below plus the spacing/4 gap (8px).
+/* Detail item: spacing/20 top and bottom, spacing/24 sides. Label tag/md/regular text/strong, spacing/4 gap to the value (4px).
    Value body/sm/strong text/strong; phone, email and address are links in text/accent, underlined (hover text/brand-strong). */
 .rvt-hero-profile__detail{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-24);
   box-shadow:inset 1px 1px 0 var(--rvt-border-default);overflow-wrap:break-word}
-.rvt-hero-profile__label{margin:0;padding-bottom:var(--rvt-spacing-4);color:var(--rvt-text-strong);
+.rvt-hero-profile__label{margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-hero-profile__value{margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
