@@ -5,7 +5,8 @@
       "name": "Accordion",
       "summary": "A stacked list of titles that each open to show more content.",
       "status": "ready-for-dev",
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=0-1"
     },
     {
       "slug": "badge",
@@ -197,7 +198,8 @@
       "name": "Hero – Split",
       "summary": "A large banner at the top of a page with the headline and intro on one side and a photo on the other.",
       "status": "ready-for-dev",
-      "updated": "2026-12-06"
+      "updated": "2026-12-06",
+      "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=7714-22642"
     },
     {
       "slug": "hero-profile",

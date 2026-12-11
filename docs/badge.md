@@ -33,7 +33,7 @@ A small label that shows the status or category of something at a glance, like "
 
 ### Layout
 - **Default:** Icon and text. Use this in most cases
-- **Icon Only:** Only in tight spaces where nearby text already makes the meaning clear
+- **Icon only:** Only in tight spaces where nearby text already makes the meaning clear
 
 ## Writing tips
 - **Length:** One or two words
@@ -55,7 +55,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ### Layout
 
-| Element | Default | Icon Only |
+| Element | Default | Icon only |
 | --- | --- | --- |
 | Size | Hug width, 24px tall | 24 × 24px fixed, content centered |
 | Padding | `spacing/12` (12px) left and right, 0 top and bottom | n/a |
@@ -83,7 +83,7 @@ Badges look the same in Light, Dark and Crimson. Every badge has a 1px white out
 | Danger | Strong | `component/badge/danger-strong-background` (`#cd210a`) | none | `component/badge/danger-strong-text` / `-icon` (`#ffffff`) |
 | Danger | Subtle | `component/badge/danger-subtle-background` (`#fff6f5`) | `component/badge/danger-subtle-border` (`#faa094`) | `component/badge/danger-subtle-text` / `-icon` (`#cd210a`) |
 
-Icon Only uses the same colors as Default.
+Icon only uses the same colors as Default.
 
 ### Icons
 

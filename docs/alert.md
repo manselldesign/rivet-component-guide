@@ -69,7 +69,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Default and Buttons
 
-Shared rules: icon and title sit side by side on Desktop and Mobile. Description, list and buttons all start 36px in (28px icon + 8px gap), flush with the title text. All spacing is on a 4px grid.
+Shared rules: icon and title sit side by side on Desktop and Mobile. Description, list and buttons all start `spacing/36` (36px) in: the 28px icon plus an 8px gap, flush with the title text. All spacing is on a 4px grid.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Title | `heading/md/strong` (20 / 24px), `text/{status}`, 2px top padding so the first line centers on the 28px icon | Same |
 | Title colors | Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger`, Default `text/brand` | Same |
 | Close button | 16px icon, `icon/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
-| Description and list indent | 36px left (28px icon + `spacing/8`), flush with the title text | Same |
+| Description and list indent | `spacing/36` (36px) left: 28px icon + 8px gap, flush with the title text | Same |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, text max width `layout/reading-width` (800px) | Same |
 | List | `body/sm/regular` (16 / 24px), `text/default`, items `spacing/8` (8px) apart, each item 24px tall, bullet 6px `icon/default` centered in a 24px slot, `spacing/8` (8px) bullet to text, max width 920px | Same |
 | Height with title, description and 3 list items | 212px (276px with buttons) | 244px (364px with buttons, stacked) at 327px wide |
@@ -91,7 +91,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Actions row | `spacing/8` (8px) top padding, 36px left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, 36px left indent, buttons stacked, `spacing/16` (16px) apart |
+| Actions row | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent, buttons stacked, `spacing/16` (16px) apart |
 | Buttons | `rvt-button` Form, Large, no style overrides. Primary = Style Strong, Secondary = Style Normal. The primary button is always shown with the row; the secondary button is optional | Same |
 | Row hidden | When the alert has no buttons, the whole row is removed, including its top padding, so nothing is left below the text | Same |
 | Button height | `component/button/height-lg` (40px) | Same |
