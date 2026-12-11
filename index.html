@@ -3406,6 +3406,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .lp>.wrap:first-child{padding-top:var(--rvt-spacing-responsive-4xl)}
 .lp-sec{padding-top:var(--rvt-layout-section-gap)}
 .lp-sec--head{padding-top:var(--rvt-layout-section-gap-heading)}
+/* Profile Details Page: "On this page" shows only on Desktop without side navigation (2026-12-11). */
+@media (max-width:767px){.lp-otp{display:none}}
 .rvt-text-block>:first-child{margin-top:0}
 @media (max-width:767px){
   .lp>.wrap:first-child{padding-top:var(--rvt-spacing-32)}
@@ -6934,6 +6936,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
     .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
     .replace(/\s*<ul class="rvt-card__tags"[\s\S]*?<\/ul>/, '');
+  /* Default, images (2026-12-11): same Default cards and content, with a photo instead of the sticker. Photos are stand-ins until Jenn picks them. */
+  const cgDefaultImg = (c, i) => lpImg(lpWith(CARDS, 'image', {eyebrow: c.eyebrow, title: c.title, desc: c.desc, list: [], meta: c.meta, tags: []}, () => cardEl('vertical', 'image', 'default', 'outlined')), c.img || cgPhotos[i % cgPhotos.length], '')
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<ul class="rvt-card__tags"[\s\S]*?<\/ul>/, '');
   const cgEvent = (e, i) => noBadge(lpWith(EVENTS, 'image', e, () => cardEventEl('vertical', 'image', 'outlined')), 'rvt-card-event__featured')
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${cgPhotos[i % cgPhotos.length]}" alt=""`)
     .replace(/ce-tags/g, `ce-tags-${e.id}`);
@@ -7091,11 +7098,12 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         buttons: [{label: 'Schedule a campus visit', external: false}, {label: 'Get directions', external: true}]}
     }
   };
-  const CG_TYPES = ['category-images', 'category-stickers', 'default', 'event', 'news', 'profile'];
+  CARD_GRID['default-images'] = CARD_GRID.default;
+  const CG_TYPES = ['category-images', 'category-stickers', 'default-images', 'default', 'event', 'news', 'profile'];
   const cgType = q => CG_TYPES.includes(q.get('card')) ? q.get('card') : 'category-images';
   layoutPages['layout-card-grid-page'] = (q = new URLSearchParams()) => {
     const type = cgType(q), d = CARD_GRID[type];
-    const card = type === 'category-images' ? cgCategory : type === 'category-stickers' ? cgSticker : type === 'default' ? cgDefault
+    const card = type === 'category-images' ? cgCategory : type === 'category-stickers' ? cgSticker : type === 'default' ? cgDefault : type === 'default-images' ? cgDefaultImg
       : type === 'event' ? cgEvent : type === 'news' ? cgNews : cgProfile;
     const hero = lpH(heroCalloutEl('side', d.hero), 'rvt-hero-callout__title', 1).replace(/<h4 class="rvt-card__title">([\s\S]*?)<\/h4>/, '<h2 class="rvt-card__title">$1</h2>');
     const f = d.featured;
@@ -7181,8 +7189,88 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
     </main>`;
   };
-  /* Frame-mode navigation: the Card Grid Page's card type decides its sample section and page; the Timeline Page is Graduate admissions in Admissions. */
-  const layoutNav = (slug, q) => slug === 'layout-card-grid-page' ? CARD_GRID[cgType(q)].nav : slug === 'layout-timeline-page' ? LP_GRAD.nav : null;
+  /* ---------- Profile Details Page (2026-12-11) ----------
+     A page about one person: a profile hero (Contact type, breadcrumbs in the eyebrow's spot), then the page sections in one column, then the footer block.
+     Order (as in the layout): hero, On this page (without side navigation, Desktop only), text block, quote (Crimson band), image hub (photo only),
+     text block, news cards (two), series nav, then the footer block: related content (two cards), contact card, quick links (single list hub, text width), footer.
+     Quick links and the footer are Crimson by default, as in the Figma layout (data-fb-default). Sample content: an IU Bloomington admissions counselor
+     (fake person) in the Admissions section, page "Meet Your Admissions Counselors". */
+  const LP_PROFILE = {
+    nav: {section: 'Admissions', items: ['Admissions Paths', 'Apply', 'Class profile', 'Meet Your Admissions Counselors', 'Orientation', 'Planning for IU', 'Precollege Opportunities', 'Steps to Enroll', 'Visit IU'], current: 3},
+    hero: {crumbs: [['Admissions', 'Meet Your Admissions Counselors'], 'Jordan Morgan'], name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor, northeast Indiana',
+      actions: ['Schedule a meeting', 'Email Jordan'], phone: '(812) 555-0661', email: 'jmorgan@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
+      hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'They/them'},
+    toc: ['About Jordan', 'Schools Jordan works with', 'Meet Jordan in person'],
+    quote: ['Bring every question, even the small ones. I’d rather help you early than have you guess.', 'Jordan Morgan', 'Senior Admissions Counselor'],
+    news: [
+      [{tag: 'Admissions', title: 'Admitted student day returns to Memorial Stadium on March 28', iso: '2026-11-18', date: 'Nov 18, 2026', tags: []},
+        'img/index-billboard-01.webp', 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.'],
+      [{tag: 'Campus life', title: 'A record first-year class moves in to Bloomington residence halls', iso: '2026-08-20', date: 'Aug 20, 2026', tags: []},
+        'img/index-card-news-02.webp', 'Two students in crimson shirts sit on the floor of their residence hall room, looking at a notebook together.']
+    ],
+    series: [['prev', 'Maya Okafor, counselor for northern Indiana'], ['next', 'Daniel Reyes, counselor for international students']],
+    cards: [
+      {eyebrow: 'Visit IU', title: 'Plan your campus visit to Bloomington', desc: '', list: [], meta: '', tags: []},
+      {eyebrow: 'Apply', title: 'Steps to apply as a first-year student', desc: '', list: [], meta: '', tags: []}
+    ],
+    contact: {tag: 'Bloomington campus', title: 'Office of Admissions', address: ['940 E. Seventh St.', 'Bloomington, IN 47405'],
+      email: 'admissions@iu.edu', phone: '(812) 555-0661', web: 'admissions.indiana.edu',
+      hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
+        ['Friday', '8:00am – 5:00pm'], ['Saturday', '9:00am – 12:00pm'], ['Sunday', 'Closed']],
+      buttons: [{label: 'Schedule a visit', external: false}, {label: 'Get directions', external: true}]},
+    quick: ['Find your admissions counselor', 'Apply to IU Bloomington', 'Plan a campus visit', 'Tuition and costs']
+  };
+  /* rvt-series-nav in a layout: Previous and Next people in the same series. */
+  const lpSeriesNav = (items, label) => `<nav class="rvt-series-nav${items.length === 1 ? ' rvt-series-nav--single' : ''}" aria-label="${esc(label)}">${items.map(([kind, title]) => `<a class="rvt-series-nav__item" href="#" rel="${kind}">
+      <span class="rvt-series-nav__label">${kind === 'prev' ? icon12('arrowLeft') + 'Previous' : 'Next' + icon12('arrowRight')}</span>
+      <span class="rvt-series-nav__title">${esc(title)}</span></a>`).join('')}</nav>`;
+  layoutPages['layout-profile-details-page'] = (q = new URLSearchParams()) => {
+    const d = LP_PROFILE, full = q.get('sidenav') === '0';
+    const hero = lpH(lpSwap(HERO_PROFILE, d.hero, () => heroProfileEl('contact')), 'rvt-hero-profile__name', 1);
+    return `<main class="lp lp--profile" data-fb-default="crimson">
+      <div class="wrap">${hero}</div>
+      ${full ? `<section class="wrap lp-sec lp-otp"><div class="lp-narrow">${lpListHub(d.toc.map(title => ({title})), {compact: true, eyebrow: 'On this page'})}</div></section>` : ''}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">About Jordan</h2>
+        <p>Jordan has helped Indiana students apply to IU Bloomington for eight years. Before joining the Office of Admissions, Jordan taught high school English in Fort Wayne.</p>
+        <p>Jordan earned a master’s in higher education and student affairs from the IU School of Education, and was the first in their family to go to college.</p>
+        <h2 class="rvt-text-block__h1">Schools Jordan works with</h2>
+        <p>Jordan is your counselor if you go to high school in one of these northeast Indiana counties:</p>
+        <ul class="rvt-list">
+          <li>Allen</li>
+          <li>DeKalb</li>
+          <li>Huntington</li>
+          <li>Noble</li>
+          <li>Wells</li>
+          <li>Whitley</li>
+        </ul>
+      </div>`)}
+      <section class="lp-band lp-band--quote" data-band>${lpQuote(...d.quote)}</section>
+      ${lpSection(lpImageHub('single', [{src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}], 'Kirkwood Avenue, a short walk from campus. Photo: Indiana University'))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Meet Jordan in person</h2>
+        <p>Jordan visits high schools across northeast Indiana each fall and meets with students on campus most weekdays.</p>
+        <h3 class="rvt-text-block__h2">High school visits</h3>
+        <p>Visits run September through November. Ask your school counselor when Jordan will be at your school.</p>
+        <h3 class="rvt-text-block__h2">Campus visits</h3>
+        <p>Book a campus tour, then meet with Jordan at the Office of Admissions. Meetings last 30 minutes.</p>
+        <h3 class="rvt-text-block__h2">Online meetings</h3>
+        <p>Can’t make it to Bloomington? Meet with Jordan online, Monday through Friday.</p>
+      </div>`)}
+      ${lpNarrow(`<div class="lp-row">${d.news.map(n => lpNews(n[0], n[1], n[2]).replace(/\s*<span class="rvt-badge rvt-card-news__featured">[\s\S]*?<\/span>/, '')).join('')}</div>`)}
+      ${lpNarrow(lpSeriesNav(d.series, 'Previous and next counselors'))}
+      ${lpNarrow(`<div class="rvt-text-block">
+        <h2 class="rvt-text-block__h1">Related content</h2>
+        <div class="lp-row">${d.cards.map(lpCard).join('')}</div>
+      </div>`)}
+      ${lpNarrow(lpWith(CONTACTS, 'default', d.contact, () => cardContactEl('horizontal-default')))}
+      <section class="wrap lp-sec"><div class="lp-narrow">${lpSwap(LIST_HUB, {links: {eyebrow: 'Quick links', items: d.quick.map(title => ({title}))}},
+        () => listHubEl('single', false, false)).replace(/lh-eyebrow/g, 'lh-quick')}</div></section>
+      <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
+    </main>`;
+  };
+  /* Frame-mode navigation: the Card Grid Page's card type decides its sample section and page; the Timeline Page is Graduate admissions in Admissions; the Profile Details Page is Meet Your Admissions Counselors in Admissions. */
+  const layoutNav = (slug, q) => slug === 'layout-card-grid-page' ? CARD_GRID[cgType(q)].nav : slug === 'layout-timeline-page' ? LP_GRAD.nav : slug === 'layout-profile-details-page' ? LP_PROFILE.nav : null;
   /* Responsive: no Breakpoint choice. On wide screens the 1440px Desktop page is scaled to fit; under 768px the frame is the stage's real width, so the page shows its Mobile layout. */
   /* key: the query name of the second dropdown's choice (hero on the Index Page, card on the Card Grid Page). */
   const layoutFrame = (slug, type, hero, key = 'hero') => {
@@ -7257,7 +7345,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     select2: {label: 'Card type', choices: [
       {id: 'category-images', label: 'Category, images'},
       {id: 'category-stickers', label: 'Category, stickers'},
-      {id: 'default', label: 'Default'},
+      {id: 'default-images', label: 'Default, images'},
+      {id: 'default', label: 'Default, stickers'},
       {id: 'event', label: 'Event'},
       {id: 'news', label: 'News'},
       {id: 'profile', label: 'Profile'}
@@ -7276,6 +7365,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     ],
     action: 'Open full size',
     html: type => layoutFrame('layout-timeline-page', type || 'sidenav'),
+    wire: wireLayoutFrame
+  };
+  /* Profile Details Page: Type is the dropdown (with or without side navigation). */
+  demos['layout-profile-details-page'] = {
+    note: 'Shows how I envision the layout in all its glory. 🤘',
+    variantLabel: 'Select type',
+    variants: [
+      {id: 'sidenav', label: 'With side navigation'},
+      {id: 'full', label: 'Without side navigation'}
+    ],
+    action: 'Open full size',
+    html: type => layoutFrame('layout-profile-details-page', type || 'sidenav'),
     wire: wireLayoutFrame
   };
   const demoSection = c => {
