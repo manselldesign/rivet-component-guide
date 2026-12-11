@@ -35,6 +35,7 @@ A side menu that shows the pages in one section of a site, one level at a time, 
 ## Writing tips
 - **Titles:** Match the pages they lead to
 - **Length:** Short, ideally one line
+- **Back link:** Long names wrap onto a second line and push the menu down
 - **Top:** The section name, like "Visit IU". The back link names the section above it, like "Admissions"
 - **Selected:** One item only
 
@@ -54,7 +55,7 @@ Shared rules: The menu is 280px wide with a `background/default` fill and a 1px 
 
 | Element | Spec |
 | --- | --- |
-| Back link | 24px tall. 12px `rvt-arrow-left` in `icon/strong`, `spacing/8` (8px) to the label. Label `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/strong`. Hover and focus: label and arrow `text/inverse-strong`, no underline |
+| Back link | 24px tall on one line: `spacing/2` (2px) above and below a 20px line. A long label wraps and is never cut; each extra line adds 20px (two lines: 44px). The arrow stays on the first line. 12px `rvt-arrow-left` in `icon/strong`, `spacing/8` (8px) to the label. Label `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/strong`. Hover and focus: label and arrow `text/inverse-strong`, no underline |
 | Section title | `spacing/20` (20px) below the back link, so it starts 64px from the top. `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/strong`. `spacing/12` (12px) to a 1px `border/default` line, drawn inside (36px tall) |
 | Item | `spacing/12` (12px) top and bottom, no left padding, `spacing/4` (4px) on the right when there's no arrow, then a 1px `border/default` line under every item, including the last, drawn inside, so each one-line item takes 44px. Items sit right under the title line |
 | Item to arrow | `spacing/8` (8px) |
@@ -69,3 +70,5 @@ Shared rules: The menu is 280px wide with a `background/default` fill and a 1px 
 Changes are instant, with no transition. The page the reader is on uses `aria-current="page"`. Items that open more pages are buttons; after opening one, or going back, focus moves to the new section title.
 
 In a page layout, the title starts 64px from the top of the menu (20px padding, 24px back link, 20px gap), so it lines up with the hero's breadcrumbs.
+
+**Rule: when the back link wraps.** The menu moves down and the `spacing/20` gap under the back link always stays, so nothing gets cramped. On those pages the title doesn't have to line up with the breadcrumbs.

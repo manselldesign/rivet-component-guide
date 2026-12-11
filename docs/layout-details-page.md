@@ -147,7 +147,7 @@ Check these before the page goes live.
 | Order | Hero, sections, footer block | Same |
 | Spacing rule | Space goes on top only. Components have no outside space, so sections can be added, removed or reordered | Same |
 | Space above the hero | `layout/page-top` (96px). The hero has no top or bottom space of its own | `layout/page-top` (60px) |
-| Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. One row; long trails scroll sideways. No breadcrumbs row under the hero. With side navigation the menu starts `spacing/responsive/sm` below the header and its title sits `spacing/responsive/sm` under Back, lining up with the breadcrumbs | Trail wraps |
+| Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline. One row; long trails scroll sideways. No breadcrumbs row under the hero. With side navigation the menu starts `spacing/responsive/sm` below the header and its title sits `spacing/responsive/sm` under Back, lining up with the breadcrumbs. If the Back label wraps, the menu moves down, the gap under Back stays and the title no longer has to line up | Trail wraps |
 | Gap, same theme | `layout/section-gap` (80px) | 48px |
 | Gap above a section heading | `layout/section-gap-heading` (96px). In a text block the section heading carries this space itself, so the section adds nothing more | 60px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's color. 0 next to an edged component: the color ends on its line | 72px; 0 edged |

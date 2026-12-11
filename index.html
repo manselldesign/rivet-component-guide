@@ -476,9 +476,9 @@ body:not(.has-rail) #rail-shell{display:none}
 #rail ul{list-style:none;margin:0;padding:0}
 #rail li{border-bottom:var(--rvt-border-width-thin) solid var(--rail-rule)}
 @media (max-width:1023.98px){#rail li:last-child{border-bottom:0}}
-.rail-back{display:flex;width:max-content;align-items:center;gap:var(--rvt-spacing-4);height:24px;color:var(--rail-text);text-decoration:none;
+.rail-back{display:flex;box-sizing:border-box;max-width:100%;align-items:flex-start;gap:var(--rvt-spacing-4);min-height:24px;padding:var(--rvt-spacing-2) 0;color:var(--rail-text);text-decoration:none;
   font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:600}
-.rail-back svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);display:block;flex:none;fill:currentColor} /* rvt-arrow-left-12 (14px is not a Rivet icon size) */
+.rail-back svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);display:block;flex:none;margin-top:var(--rvt-spacing-4);fill:currentColor} /* rvt-arrow-left-12 (14px is not a Rivet icon size) */
 .rail-back:hover,.rail-back:focus-visible{color:var(--rail-strong);text-decoration:none}
 .rail-after-back{padding-top:var(--rvt-spacing-20)}
 @media (min-width:1024px){.rail-after-back{padding-top:var(--rvt-spacing-28)}}
@@ -798,10 +798,10 @@ body.is-frame .site-header__badge{display:none}
    Underlines use the font's own position, 1px thick. Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
 .rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
   box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-24)}
-.rvt-sidenav__back{display:flex;width:max-content;align-items:center;gap:var(--rvt-spacing-8);height:24px;padding:0;border:0;background:none;cursor:pointer;
+.rvt-sidenav__back{display:flex;box-sizing:border-box;max-width:100%;align-items:flex-start;gap:var(--rvt-spacing-8);min-height:24px;padding:var(--rvt-spacing-2) 0;text-align:left;border:0;background:none;cursor:pointer;
   color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong)}
+.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
 .rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__menu{padding-top:var(--rvt-spacing-20)}
