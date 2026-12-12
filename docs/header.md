@@ -38,11 +38,10 @@ The bar at the top of every page with the IU logo, the site's name, the main lin
 - **Dropdown arrows:** Show them on links that open a menu of more pages
 - **Search:** Keep it unless the site is too small to need it
 - **Buttons (Default only):** Up to two short buttons, like "Visit" and "Apply", that take people to the most important next step
-- **Menu button (phones):** Opens the main navigation
 
 ### On large screens and phones
 - **Large screens:** Logo and buttons on the top row, main navigation on its own row below
-- **Phones:** Main navigation moves into a menu button next to search, and the buttons move to a row under the logo
+- **Phones:** Main navigation moves into a menu button next to search. The menu button always shows. The buttons move to a row under the logo
 - **Long names:** The name wraps onto more lines and the header grows taller. Search and the menu button never move
 
 ## Writing tips
