@@ -2410,10 +2410,11 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
 /* rvt-switch (Figma Switch page, rvt-switch set). A square track with a white knob that slides to the side it's set to.
    Track: Off text/strong, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
-   icon in icon/strong, On a check in the track color. Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
+   icon in icon/strong, On a check in the track color on a white knob (component/switch/knob-on, every theme). Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
    spacing/4 from it. Large 80 x 40, spacing/4 padding, 32px knob, 16px icon. Medium 68 x 32 and Small 56 x 24 use 3px padding
    (optical, keeps the knob centered), 26px knob + 14px icon and 18px knob + 12px icon. Every switch has the Badge's 1px border/ring (white) outline outside it, so it stands out on dark and crimson. Disabled: 40% opacity.
-   Focus: 2px border/accent-strong right outside the track, no offset. No hover state. Knob slides 150ms ease-out; none with reduced motion. */
+   Hover (not disabled): track one step darker, component/switch/track-off-hover, -on-hover or -danger-hover; On check matches the track.
+   Focus: 2px border/accent-strong right outside the track, no offset. Knob slides 150ms ease-out; none with reduced motion. */
 .rvt-switch-rows{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
 .rvt-switch-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0}
 .rvt-switch-group__title{margin:0;color:var(--rvt-text-strong);
@@ -2430,10 +2431,10 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
   -webkit-appearance:none;appearance:none;transition:background-color 150ms ease-out}
 .rvt-switch--md{--sw-w:68px;--sw-h:32px;--sw-pad:3px;--sw-knob:26px;--sw-icon:14px}
 .rvt-switch--sm{--sw-w:56px;--sw-h:24px;--sw-pad:3px;--sw-knob:18px;--sw-icon:12px}
-.rvt-switch[aria-checked="true"]{--sw-track:var(--rvt-background-success-strong);--sw-mark:var(--rvt-background-success-strong);--sw-text:var(--rvt-component-switch-label-text-on)}
+.rvt-switch[aria-checked="true"]{--sw-knob-bg:var(--rvt-component-switch-knob-on);--sw-track:var(--rvt-background-success-strong);--sw-mark:var(--rvt-background-success-strong);--sw-text:var(--rvt-component-switch-label-text-on)}
 .rvt-switch--danger[aria-checked="true"]{--sw-track:var(--rvt-background-danger-strong);--sw-mark:var(--rvt-background-danger-strong);--sw-text:var(--rvt-component-switch-label-text-danger)}
 .rvt-switch__knob{position:absolute;top:var(--sw-pad);left:var(--sw-pad);display:grid;place-items:center;
-  width:var(--sw-knob);height:var(--sw-knob);background:var(--rvt-background-default);color:var(--sw-mark);transition:transform 150ms ease-out}
+  width:var(--sw-knob);height:var(--sw-knob);background:var(--sw-knob-bg,var(--rvt-background-default));color:var(--sw-mark);transition:transform 150ms ease-out}
 .rvt-switch[aria-checked="true"] .rvt-switch__knob{transform:translateX(calc(var(--sw-w) - var(--sw-pad) * 2 - var(--sw-knob)))}
 .rvt-switch__knob svg{display:block;width:var(--sw-icon);height:var(--sw-icon);fill:currentColor}
 .rvt-switch__text{flex:1 1 0;display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:0;
@@ -2442,6 +2443,10 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-switch[aria-checked="true"] .rvt-switch__text{margin:0 var(--sw-knob) 0 0;padding:0 var(--rvt-spacing-4) 0 0}
 .rvt-switch[aria-checked="true"] :is(.rvt-switch__off,.rvt-switch__close),
 .rvt-switch[aria-checked="false"] :is(.rvt-switch__on,.rvt-switch__check){display:none}
+@media (hover:hover){
+.rvt-switch:not(:disabled):hover{--sw-track:var(--rvt-component-switch-track-off-hover)}
+.rvt-switch[aria-checked="true"]:not(:disabled):hover{--sw-track:var(--rvt-component-switch-track-on-hover);--sw-mark:var(--rvt-component-switch-track-on-hover)}
+.rvt-switch--danger[aria-checked="true"]:not(:disabled):hover{--sw-track:var(--rvt-component-switch-track-danger-hover);--sw-mark:var(--rvt-component-switch-track-danger-hover)}}
 .rvt-switch:disabled{opacity:.4;cursor:not-allowed}
 .rvt-switch:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0}
 @media (prefers-reduced-motion:reduce){.rvt-switch,.rvt-switch__knob{transition:none}}

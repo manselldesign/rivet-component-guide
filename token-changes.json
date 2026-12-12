@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -260,14 +260,20 @@
     },
     {
       "component": "Switch — switch.css",
-      "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens.",
+      "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens. The Off label uses background/strong (same colors as the build). Every switch gets the Badge's 1px white border/ring outline. New hover colors darken the track one step. The knob is white in every theme when the switch is on.",
       "use": {
         "border-radius": "0",
         "On label": "--rvt-component-switch-label-text-on",
         "Danger label": "--rvt-component-switch-label-text-danger",
         "track (off)": "--rvt-text-strong",
         "knob": "--rvt-background-default",
-        "knob icon": "--rvt-icon-strong"
+        "knob icon": "--rvt-icon-strong",
+        "Off label": "--rvt-background-strong",
+        "outline": "box-shadow: 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-ring)",
+        "track (off) hover": "--rvt-component-switch-track-off-hover",
+        "track + check (on) hover": "--rvt-component-switch-track-on-hover",
+        "track + check (danger on) hover": "--rvt-component-switch-track-danger-hover",
+        "knob (on)": "--rvt-component-switch-knob-on"
       }
     },
     {
@@ -2871,6 +2877,66 @@
             "replaces": null,
             "action": "add (new)",
             "figmaChange": "2026-10-30: added in Figma. Label inside the danger switch track. Same in every theme. Matches the fixed color the build already uses, so nothing changes visually."
+          },
+          {
+            "name": "component/switch/track-off-hover",
+            "css": "--rvt-component-switch-track-off-hover",
+            "light": "#14181a",
+            "dark": "#f7f7f8",
+            "crimson": "#f7f7f8",
+            "cssValue": {
+              "light": "--rvt-color-base-dark",
+              "dark": "--rvt-color-base-extra-light",
+              "crimson": "--rvt-color-base-extra-light"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-12: added in Figma. Off switch track on hover, one step darker than text/strong. The build has no hover color."
+          },
+          {
+            "name": "component/switch/track-on-hover",
+            "css": "--rvt-component-switch-track-on-hover",
+            "light": "#0d4a08",
+            "dark": "#0d4a08",
+            "crimson": "#0d4a08",
+            "cssValue": {
+              "light": "--rvt-color-status-success-hover",
+              "dark": "--rvt-color-status-success-hover",
+              "crimson": "--rvt-color-status-success-hover"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-12: added in Figma. On switch track and check on hover, one step darker than background/success-strong. Same in every theme. The build has no hover color."
+          },
+          {
+            "name": "component/switch/track-danger-hover",
+            "css": "--rvt-component-switch-track-danger-hover",
+            "light": "#ab0723",
+            "dark": "#ab0723",
+            "crimson": "#ab0723",
+            "cssValue": {
+              "light": "--rvt-color-status-danger-deep",
+              "dark": "--rvt-color-status-danger-deep",
+              "crimson": "--rvt-color-status-danger-deep"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-12: added in Figma. Danger switch track and check (on) on hover, one step darker than background/danger-strong. Same in every theme. The build has no hover color."
+          },
+          {
+            "name": "component/switch/knob-on",
+            "css": "--rvt-component-switch-knob-on",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-base-ultra-light",
+              "crimson": "--rvt-color-base-ultra-light"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-12: added in Figma. Knob behind the check when a switch is on: white in every theme so the check reads on Dark and Crimson (the build uses the theme background, which is dark there)."
           }
         ]
       }

@@ -30,6 +30,7 @@ An on/off control for a setting that takes effect the moment someone flips it.
 
 ### States
 - **On and off:** Start on the setting's real current state
+- **Hover:** The track turns a shade darker under the pointer
 - **Disabled:** Only when the setting can't change, and say why nearby, like "IU Notify alerts are required"
 
 ## Writing tips
@@ -51,7 +52,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: square track and knob, no radius, no border. Every switch has a 1px white ring outside it (`border/ring`, same as Badge), so it stands out on dark and crimson backgrounds. The knob sits on the Off side (left) or the On side (right), and the On/Off word is centered in the space beside it. Off: track `text/strong`, knob `background/default`, close icon `icon/strong`, word `background/strong`. On: track `background/success-strong`, check icon `background/success-strong`, word `component/switch/label-text-on`. Danger on: track and check `background/danger-strong`, word `component/switch/label-text-danger`. Disabled: whole switch at 40% opacity. Focus: 2px `border/accent-strong` ring right outside the track, no offset. No hover state. The knob slides 150ms ease-out; no motion with reduced motion. No separate Mobile values.
+Shared rules: square track and knob, no radius, no border. Every switch has a 1px white ring outside it (`border/ring`, same as Badge), so it stands out on dark and crimson backgrounds. The knob sits on the Off side (left) or the On side (right), and the On/Off word is centered in the space beside it. Off: track `text/strong`, knob `background/default`, close icon `icon/strong`, word `background/strong`. On: track `background/success-strong`, knob `component/switch/knob-on` (white in every theme), check icon `background/success-strong`, word `component/switch/label-text-on`. Danger on: track and check `background/danger-strong`, word `component/switch/label-text-danger`. Disabled: whole switch at 40% opacity. Focus: 2px `border/accent-strong` ring right outside the track, no offset. Hover (not disabled): the track turns one step darker. Off `component/switch/track-off-hover`, On `component/switch/track-on-hover`, Danger on `component/switch/track-danger-hover`; the On check matches the track. The knob slides 150ms ease-out; no motion with reduced motion. No separate Mobile values.
 
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
