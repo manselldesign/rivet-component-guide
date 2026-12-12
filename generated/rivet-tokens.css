@@ -220,8 +220,8 @@
 		--rvt-spacing-responsive-5xl: 96px;
 		--rvt-spacing-responsive-6xl: 120px;
 		--rvt-spacing-responsive-7xl: 144px;
-		--rvt-layout-section-gap: var(--rvt-spacing-responsive-2xl);
-		--rvt-layout-section-gap-heading: var(--rvt-spacing-responsive-3xl);
+		--rvt-layout-section-gap: var(--rvt-spacing-responsive-xl); /* 44 on Mobile (2026-12-12, was 48) */
+		--rvt-layout-section-gap-heading: var(--rvt-spacing-56); /* 56 on Mobile (2026-12-12, was 60) */
 		--rvt-layout-section-edge: var(--rvt-spacing-responsive-4xl);
 		--rvt-layout-page-top: var(--rvt-spacing-responsive-3xl);
 		--rvt-type-size-responsive-16-18: 16px;
@@ -402,8 +402,7 @@
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-label-text-on: var(--rvt-color-status-success-background);
 	--rvt-component-switch-label-text-danger: var(--rvt-color-base-ultra-light);
-	--rvt-component-switch-track-off: var(--rvt-color-base-main);
-	--rvt-component-switch-track-off-hover: var(--rvt-color-base-ultra-dark);
+	--rvt-component-switch-track-off-hover: var(--rvt-color-base-dark);
 	--rvt-component-switch-track-on-hover: var(--rvt-color-status-success-hover);
 	--rvt-component-switch-track-danger-hover: var(--rvt-color-status-danger-deep);
 	--rvt-component-switch-knob-on: var(--rvt-color-base-ultra-light);
@@ -576,8 +575,7 @@
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-label-text-on: var(--rvt-color-status-success-background);
 	--rvt-component-switch-label-text-danger: var(--rvt-color-base-ultra-light);
-	--rvt-component-switch-track-off: var(--rvt-color-brand-extra-light);
-	--rvt-component-switch-track-off-hover: var(--rvt-color-brand-light);
+	--rvt-component-switch-track-off-hover: var(--rvt-color-base-extra-light);
 	--rvt-component-switch-track-on-hover: var(--rvt-color-status-success-hover);
 	--rvt-component-switch-track-danger-hover: var(--rvt-color-status-danger-deep);
 	--rvt-component-switch-knob-on: var(--rvt-color-brand-extra-light);
@@ -750,8 +748,7 @@
 	--rvt-component-steps-indicator-text-warning: var(--rvt-color-base-main);
 	--rvt-component-switch-label-text-on: var(--rvt-color-status-success-background);
 	--rvt-component-switch-label-text-danger: var(--rvt-color-base-ultra-light);
-	--rvt-component-switch-track-off: var(--rvt-color-brand-extra-light);
-	--rvt-component-switch-track-off-hover: var(--rvt-color-brand-light);
+	--rvt-component-switch-track-off-hover: var(--rvt-color-base-extra-light);
 	--rvt-component-switch-track-on-hover: var(--rvt-color-status-success-hover);
 	--rvt-component-switch-track-danger-hover: var(--rvt-color-status-danger-deep);
 	--rvt-component-switch-knob-on: var(--rvt-color-brand-extra-light);

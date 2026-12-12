@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-10-responsive-3xs">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-12-mobile-section-gaps">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -317,7 +317,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .crumbs [aria-current]{color:var(--text-strong);font-weight:var(--w-bold);text-decoration:none}
 
 /* ---------- Detail ---------- */
-.detail{padding-block:var(--rvt-layout-section-gap-heading) var(--rvt-spacing-responsive-2xl)} /* layout rule: sections that start with a heading get layout/section-gap-heading (96 / 60) */
+.detail{padding-block:var(--rvt-layout-section-gap-heading) var(--rvt-spacing-responsive-2xl)} /* layout rule: sections that start with a heading get layout/section-gap-heading (96 / 56) */
 /* Text stays at the 800px reading width; tables use the full content width so columns have room. */
 .doc{min-width:0}
 .prose>:not(.table-wrap):not(.ex),.doc-foot{max-width:var(--read)}
@@ -438,7 +438,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    Mobile uses the same spacing tokens; the Breakpoint mode scales them: H2 36px (23/32), H3 32px (20/24), Paragraph 24px (16/24),
    List 16px (16/24), Note 24px, H3 under H2 24px. */
 .prose>*{margin-top:var(--rvt-spacing-24);margin-bottom:0}
-.prose>h2{margin-top:var(--rvt-layout-section-gap-heading)} /* section-to-section: layout/section-gap-heading (96 / 60), same as the layouts (2026-12-06) */
+.prose>h2{margin-top:var(--rvt-layout-section-gap-heading)} /* section-to-section: layout/section-gap-heading (96 / 56), same as the layouts (2026-12-06) */
 .prose>h3{margin-top:var(--rvt-spacing-responsive-md)}
 .prose>h4{margin-top:var(--rvt-spacing-responsive-xs)}
 .prose>p{margin-top:var(--rvt-spacing-24)}
@@ -616,7 +616,7 @@ body.is-frame .site-header__badge{display:none}
    Sits directly below the hero. Everything in here is built from --rvt- tokens only (generated/rivet-tokens.css),
    so the example re-themes when the page theme changes. */
 /* Same rhythm as the Details Page text block: H2 → 24 → paragraph; the next section ("What it is") sits 96 below the example (72 on mobile). */
-/* Layout rule (2026-12-06): space only sits on top of each item. The section after the example gets layout/section-gap-heading (96 / 60). */
+/* Layout rule (2026-12-06): space only sits on top of each item. The section after the example gets layout/section-gap-heading (96 / 56). */
 .demo{margin:0}
 .demo+.prose{padding-top:var(--rvt-layout-section-gap-heading)}
 .demo-title{font-size:36px;line-height:40px;font-weight:var(--w-black);color:var(--text-strong);margin:0;text-wrap:balance}
@@ -1591,14 +1591,14 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-hero-profile__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
-     spacing/responsive/md top (32px). Photo (96px) on top, spacing/24 below it, then the text; buttons stacked, each hugging its label.
+     spacing/responsive/md top (32px). Photo (128px) on top, spacing/24 below it, then the text; buttons stacked, each hugging its label.
      Default: spacing/responsive/lg (36px) below the content, then the rule. Contact: spacing/responsive/lg (36px), then the details grid in one column, spacing/16 top and bottom in each item. */
   .rvt-hero-profile{--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-type-size-responsive-29-48:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-52:var(--rvt-type-line-height-32);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24);
     --rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);padding:var(--rvt-spacing-responsive-md) 0 0}
   .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"crumbs" "media" "text";gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-responsive-lg)}
   .rvt-hero-profile__inner>.rvt-hero-crumbs{padding-bottom:0}
   .rvt-hero-profile__media{gap:var(--rvt-spacing-4);flex-direction:row-reverse;justify-content:flex-end}
-  .rvt-hero-profile__media .rvt-avatar{--avatar-size:96px}
+  .rvt-hero-profile__media .rvt-avatar{--avatar-size:128px} /* Mobile photo 128 (2026-12-12, was 96) */
   .rvt-hero-profile__text{flex:none;width:100%}
   .rvt-hero-profile__name{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-52)}
   .rvt-hero-profile__credentials{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
@@ -2409,8 +2409,8 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Large: component/input/height-lg (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
 /* rvt-switch (Figma Switch page, rvt-switch set). A square track with a white knob that slides to the side it's set to.
-   Track: Off component/switch/track-off, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
-   icon in icon/strong, On a check in the track color on component/switch/knob-on. Off track component/switch/track-off and the On knob follow the Strong button: dark/white on Light, cream on Dark and Crimson. Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
+   Track: Off text/strong, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
+   icon in icon/strong, On a check in the track color on component/switch/knob-on: white on Light, cream on Dark and Crimson (the Strong button cream). Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
    spacing/4 from it. Large 80 x 40, spacing/4 padding, 32px knob, 16px icon. Medium 68 x 32 and Small 56 x 24 use 3px padding
    (optical, keeps the knob centered), 26px knob + 14px icon and 18px knob + 12px icon. Every switch has the Badge's 1px border/ring (white) outline outside it, so it stands out on dark and crimson. Disabled: 40% opacity.
    Hover (not disabled): track one step darker, component/switch/track-off-hover, -on-hover or -danger-hover; On check matches the track.
@@ -2424,7 +2424,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-switch-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-switch{--sw-w:80px;--sw-h:40px;--sw-pad:var(--rvt-spacing-4);--sw-knob:32px;--sw-icon:16px;
-  --sw-track:var(--rvt-component-switch-track-off);--sw-mark:var(--rvt-icon-strong);--sw-text:var(--rvt-background-strong);
+  --sw-track:var(--rvt-text-strong);--sw-mark:var(--rvt-icon-strong);--sw-text:var(--rvt-background-strong);
   position:relative;box-sizing:border-box;flex:none;display:flex;align-items:center;width:var(--sw-w);height:var(--sw-h);
   margin:0;padding:var(--sw-pad);border:0;border-radius:0;background:var(--sw-track);cursor:pointer;
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-ring);
@@ -3004,7 +3004,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 .rvt-text-block__h1{margin-top:var(--rvt-layout-section-gap-heading);font:var(--rvt-font-heading-3xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h2{margin-top:var(--rvt-spacing-responsive-lg);font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-text-block__h3{margin-top:var(--rvt-spacing-responsive-md);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
-/* Optional tag: part of the section heading, not a row of its own. The heading group carries layout/section-gap-heading (96 / 60); the tag sits above the title, spacing/8 apart. */
+/* Optional tag: part of the section heading, not a row of its own. The heading group carries layout/section-gap-heading (96 / 56); the tag sits above the title, spacing/8 apart. */
 .rvt-text-block__heading{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin-top:var(--rvt-layout-section-gap-heading)}
 .rvt-text-block__heading>*{margin:0}
 .rvt-text-block__tag{font:var(--rvt-font-tag-lg-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm);color:var(--rvt-text-strong)}
@@ -3012,6 +3012,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 /* Paragraph row: spacing/16 above, wherever it sits (2026-12-06, matches Figma; no paragraph-after-paragraph rule) */
 /* Section heading to its first paragraph: spacing/24 (2026-12-06). Only the paragraph right under a section heading; H3s keep spacing/16. */
 .rvt-text-block__h1+p,.rvt-text-block__heading+p{margin-top:var(--rvt-spacing-24)}
+@media (max-width:767px){.rvt-text-block__h1+p,.rvt-text-block__heading+p{margin-top:var(--rvt-spacing-20)}} /* Mobile: section heading to its first paragraph spacing/20 (2026-12-12) */
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-responsive-xs)}
 /* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.
@@ -3495,7 +3496,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 
 /* ---------- Page spacing rules (one set, 2026-12-06, matches Figma and Foundations > Spacing) ----------
    Components carry only their inside spacing. The page sets the space between sections, always on top, with the layout/* tokens
-   (each has its own Mobile value, so no mobile overrides): layout/section-gap (80 / 48), layout/section-gap-heading (96 / 60) when a
+   (each has its own Mobile value, so no mobile overrides): layout/section-gap (80 / 48), layout/section-gap-heading (96 / 56) when a
    section opens with a heading (text block section headings too), layout/section-edge (128 / 72) where the theme changes and around
    feature sections. The theme-aware rules for direct children of .lp are further down.
    Space above the hero: spacing/responsive/4xl, spacing/responsive/3xl beside the side menu (so the breadcrumbs line up with the menu title), 32 on mobile.
@@ -3541,7 +3542,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* Section-theme spacing rule v4.2 (2026-12-04). There is no page theme: every section picks its own theme (Light, Dark or Crimson), like in the CMS.
    The page compares each section with its neighbours and sets all space between sections with four layout tokens (each has its own Desktop / Mobile value):
    - same theme as the section above: layout/section-gap (80 / 48), on top of the lower section
-   - same theme, the section starts with a heading: layout/section-gap-heading (96 / 60)
+   - same theme, the section starts with a heading: layout/section-gap-heading (96 / 56)
    - theme changes: each side pads its own side by layout/section-edge (128 / 72) next to an open component (image hub, quote, text essay, cards,
      headings); 0 next to an edged component (own full-width lines: stat group), so the colour ends on the component's own line
    - header to the first section (hero): layout/page-top (96 / 60)

@@ -260,12 +260,12 @@
     },
     {
       "component": "Switch — switch.css",
-      "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens. The Off label uses background/strong (same colors as the build). Every switch gets the Badge's 1px white border/ring outline. New hover colors darken the track one step. Off track and On knob follow the Strong button: cream on Dark and Crimson.",
+      "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens. The Off label uses background/strong (same colors as the build). Every switch gets the Badge's 1px white border/ring outline. New hover colors darken the track one step. The On knob is white on Light and cream on Dark and Crimson (the Strong button cream).",
       "use": {
         "border-radius": "0",
         "On label": "--rvt-component-switch-label-text-on",
         "Danger label": "--rvt-component-switch-label-text-danger",
-        "track (off)": "--rvt-component-switch-track-off",
+        "track (off)": "--rvt-text-strong",
         "knob": "--rvt-background-default",
         "knob icon": "--rvt-icon-strong",
         "Off label": "--rvt-background-strong",
@@ -2879,34 +2879,19 @@
             "figmaChange": "2026-10-30: added in Figma. Label inside the danger switch track. Same in every theme. Matches the fixed color the build already uses, so nothing changes visually."
           },
           {
-            "name": "component/switch/track-off",
-            "css": "--rvt-component-switch-track-off",
-            "light": "#1f2528",
-            "dark": "#faf6ef",
-            "crimson": "#faf6ef",
-            "cssValue": {
-              "light": "--rvt-color-base-main",
-              "dark": "--rvt-color-brand-extra-light",
-              "crimson": "--rvt-color-brand-extra-light"
-            },
-            "replaces": "--rvt-text-strong (switch track only)",
-            "action": "add (new)",
-            "figmaChange": "2026-12-12: added in Figma. Off switch track. Same theming as the Strong button: dark on Light, cream on Dark and Crimson (the build uses white there)."
-          },
-          {
             "name": "component/switch/track-off-hover",
             "css": "--rvt-component-switch-track-off-hover",
-            "light": "#000000",
-            "dark": "#edddc4",
-            "crimson": "#edddc4",
+            "light": "#14181a",
+            "dark": "#f7f7f8",
+            "crimson": "#f7f7f8",
             "cssValue": {
-              "light": "--rvt-color-base-ultra-dark",
-              "dark": "--rvt-color-brand-light",
-              "crimson": "--rvt-color-brand-light"
+              "light": "--rvt-color-base-dark",
+              "dark": "--rvt-color-base-extra-light",
+              "crimson": "--rvt-color-base-extra-light"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-12: added in Figma. Off switch track on hover. Same as the Strong button hover (black on Light, darker cream on Dark and Crimson). The build has no hover color."
+            "figmaChange": "2026-12-12: added in Figma. Off switch track on hover, one step darker than text/strong. The build has no hover color."
           },
           {
             "name": "component/switch/track-on-hover",

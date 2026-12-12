@@ -125,15 +125,15 @@ The page, not the component, sets the space between sections. It always sits on 
   Header
      ↕  layout/page-top ............. 96 / 60   above the hero
   Hero
-     ↕  layout/section-gap .......... 80 / 48   same theme as the section above
+     ↕  layout/section-gap .......... 80 / 44   same theme as the section above
   Section
-     ↕  layout/section-gap-heading .. 96 / 60   the section opens with a heading
+     ↕  layout/section-gap-heading .. 96 / 56   the section opens with a heading
   Section that opens with a heading
      ↕  layout/section-edge ......... 128 / 72  the theme changes (each side, in its own colour)
   Crimson section                                or a feature: quote, text essay, image hub with an intro
      ↕  0 ........................... 0         next to an edged component (stat group, footer):
   Stat group                                     the colour ends on its line
-     ↕  layout/section-gap .......... 80 / 48
+     ↕  layout/section-gap .......... 80 / 44
   Footer
 ```
 
