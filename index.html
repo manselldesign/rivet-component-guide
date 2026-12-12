@@ -273,7 +273,8 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    Description: Body/extra-small/regular 14/20, text/default, 8px above, 24px indent. Badge slot 16px above, 24px indent.
    Hover: title text/accent + underline (as rvt-card), arrow icon/accent. */
 .index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-responsive-2xl);display:grid;gap:var(--rvt-spacing-responsive-lg)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 48) */
-:where(.index>*){max-width:920px;min-width:0} /* layout rule (2026-12-12): text, list and table sections under the hero cap at the 920px text width, flush left; only images, cards and stats use the full content width */
+:where(.index>*){max-width:920px;min-width:0} /* layout rule (2026-12-12): text, list and table sections under the hero cap at the 920px text width; only images, cards and stats use the full content width */
+.index{grid-template-columns:minmax(0,920px);justify-content:center} /* single-column rule (2026-12-12, matches .lp-narrow): Components and Layouts indexes have no side menu, so the 920px column centers in the page box; text inside stays left aligned */
 .empty{padding-block:var(--rvt-spacing-24);color:var(--text-muted);font-size:var(--rvt-type-size-16)}
 .hub-title{font-family:var(--font-mono);font-size:var(--rvt-type-size-12);line-height:var(--rvt-type-line-height-16);letter-spacing:2px;text-transform:uppercase;color:var(--text-brand);margin:0;padding-bottom:var(--rvt-spacing-16)}
 .hub{list-style:none;margin:0;padding:0}
