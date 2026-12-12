@@ -4475,25 +4475,25 @@
             "figmaChange": "2026-10-23: weight now 600 (was 700) and tracking now font/tracking/none (was font/tracking/xs). 2026-10-28: width (wdth) 40 and optical size (opsz) 16 set the same on Desktop and Mobile. 2026-11-13: tracking now font/tracking/xs (0.25px, was font/tracking/none)."
           },
           {
-            "name": "component/lockup/campus-title-2line",
-            "css": "--rvt-font-component-lockup-campus-title-2line",
+            "name": "component/lockup/unit-title",
+            "css": "--rvt-font-component-lockup-unit-title",
             "spec": {
               "font": "Roboto Flex",
-              "weight": 350,
-              "size": 12,
-              "lineHeight": 12,
+              "weight": 600,
+              "size": 11,
+              "lineHeight": 11,
               "textTransform": "uppercase"
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-12) var(--rvt-font-family-sans)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-11)/var(--rvt-type-line-height-11) var(--rvt-font-family-sans)",
             "alsoSet": {
               "text-transform": "uppercase",
               "font-stretch": "40%",
               "font-variation-settings": "\"opsz\" 14",
               "letter-spacing": "var(--rvt-font-tracking-xs)"
             },
-            "figmaChange": "2026-10-23: new in Figma. Replaces component/lockup/eyebrow-3line (removed), which is kept in CSS as an alias to this style. 2026-10-28: width (wdth) 40 and optical size (opsz) 14 set the same on Desktop and Mobile. 2026-11-13: weight now font/weight/350 (was 600) and tracking now font/tracking/xs (0.25px, was none). Note: the Figma style still lists its font style as SemiBold."
+            "figmaChange": "2026-10-23: new in Figma. Replaces component/lockup/eyebrow-3line (removed), which is kept in CSS as an alias to this style. 2026-10-28: width (wdth) 40 and optical size (opsz) 14 set the same on Desktop and Mobile. 2026-11-13: weight now font/weight/350 (was 600) and tracking now font/tracking/xs (0.25px, was none). Note: the Figma style still lists its font style as SemiBold. 2026-12-12: renamed from component/lockup/campus-title-2line; now 11/11, weight 600; trimmed to cap height and baseline. Old CSS name kept as an alias."
           },
           {
             "name": "component/lockup/campus-name",
@@ -4519,8 +4519,30 @@
             "figmaChange": "2026-10-23: renamed from component/lockup/eyebrow-2line; tracking now font/tracking/none (was font/tracking/sm). Old CSS name kept as an alias. 2026-10-28: width (wdth) 40 and optical size (opsz) 20 set the same on Desktop and Mobile."
           },
           {
-            "name": "component/lockup/title-2line",
-            "css": "--rvt-font-component-lockup-title-2line",
+            "name": "component/lockup/unit-name",
+            "css": "--rvt-font-component-lockup-unit-name",
+            "spec": {
+              "font": "Roboto Flex",
+              "weight": 700,
+              "size": 15,
+              "lineHeight": 17
+            },
+            "codeToday": "--rvt-font-14-bold",
+            "action": "rename + value change",
+            "valueChanges": [
+              "line-height 20 vs Figma 16",
+              "weight 600 vs Figma 700"
+            ],
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-15)/var(--rvt-type-line-height-17) var(--rvt-font-family-sans)",
+            "alsoSet": {
+              "font-stretch": "90%",
+              "font-variation-settings": "\"opsz\" 14"
+            },
+            "figmaChange": "2026-10-28: width (wdth) 90 and optical size (opsz) 14 set the same on Desktop and Mobile. 2026-12-12: renamed from component/lockup/title-2line; now 15/17 (Desktop). In code the size is fluid: 14/16 at 375px to 15/17 at 1280px, 12/14 at 320px. Old CSS name kept as an alias."
+          },
+          {
+            "name": "component/lockup/unit-name-mobile",
+            "css": "--rvt-font-component-lockup-unit-name-mobile",
             "spec": {
               "font": "Roboto Flex",
               "weight": 700,
@@ -4534,54 +4556,10 @@
               "weight 600 vs Figma 700"
             ],
             "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans)",
+            "figmaChange": "2026-10-23: tracking now font/tracking/none (was font/tracking/2xs, 0.1px). 2026-10-28: width (wdth) 90 and optical size (opsz) 14 set the same on Desktop and Mobile. 2026-12-12: renamed from component/lockup/title-3line; the unit name on Mobile (14/16). Old CSS name kept as an alias.",
             "alsoSet": {
               "font-stretch": "90%",
               "font-variation-settings": "\"opsz\" 14"
-            },
-            "figmaChange": "2026-10-28: width (wdth) 90 and optical size (opsz) 14 set the same on Desktop and Mobile."
-          },
-          {
-            "name": "component/lockup/title-3line",
-            "css": "--rvt-font-component-lockup-title-3line",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 700,
-              "size": 14,
-              "lineHeight": 16
-            },
-            "codeToday": "--rvt-font-14-bold",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 20 vs Figma 16",
-              "weight 600 vs Figma 700"
-            ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans)",
-            "figmaChange": "2026-10-23: tracking now font/tracking/none (was font/tracking/2xs, 0.1px). 2026-10-28: width (wdth) 90 and optical size (opsz) 14 set the same on Desktop and Mobile.",
-            "alsoSet": {
-              "font-stretch": "90%",
-              "font-variation-settings": "\"opsz\" 14"
-            }
-          },
-          {
-            "name": "component/lockup/title-4line",
-            "css": "--rvt-font-component-lockup-title-4line",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 700,
-              "size": 12,
-              "lineHeight": 14
-            },
-            "codeToday": "--rvt-font-12-bold",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 20 vs Figma 14",
-              "weight 600 vs Figma 700"
-            ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-12)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans)",
-            "figmaChange": "2026-10-23: tracking now font/tracking/none (was font/tracking/2xs, 0.1px). 2026-10-28: width (wdth) 90 and optical size (opsz) 12 set the same on Desktop and Mobile.",
-            "alsoSet": {
-              "font-stretch": "90%",
-              "font-variation-settings": "\"opsz\" 12"
             }
           },
           {
@@ -4790,6 +4768,14 @@
       },
       "sizes": [
         {
+          "name": "type/size/11",
+          "css": "--rvt-type-size-11",
+          "value": 11,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-12: new, for INDIANA UNIVERSITY over a unit name in the logo lockup."
+        },
+        {
           "name": "type/size/12",
           "css": "--rvt-type-size-12",
           "value": 12,
@@ -4802,6 +4788,14 @@
           "value": 14,
           "codeToday": "--rvt-size-14 / --rvt-ts-14",
           "action": "rename"
+        },
+        {
+          "name": "type/size/15",
+          "css": "--rvt-type-size-15",
+          "value": 15,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-12: new, for the unit name in the logo lockup (Desktop)."
         },
         {
           "name": "type/size/16",
@@ -4945,6 +4939,14 @@
       ],
       "lineHeights": [
         {
+          "name": "type/line-height/11",
+          "css": "--rvt-type-line-height-11",
+          "value": 11,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-12: new, logo lockup."
+        },
+        {
           "name": "type/line-height/12",
           "css": "--rvt-type-line-height-12",
           "value": 12,
@@ -4964,6 +4966,14 @@
           "value": 16,
           "codeToday": "--rvt-size-16",
           "action": "rename"
+        },
+        {
+          "name": "type/line-height/17",
+          "css": "--rvt-type-line-height-17",
+          "value": 17,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-12: new, for the unit name in the logo lockup (Desktop)."
         },
         {
           "name": "type/line-height/20",

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-12-mobile-section-gaps">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-12-lockup-unit">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -545,6 +545,35 @@ html{scroll-padding-top:var(--header-h)}
 .site-header.rvt-theme-light .rvt-lockup__trident{fill:var(--rvt-icon-on-brand-fixed)}
 .rvt-lockup__title{font:var(--rvt-font-component-lockup-campus-title);font-stretch:40%;font-variation-settings:"opsz" 16;
   letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;white-space:nowrap}
+/* ---------- Logo lockup: Campus and Unit (2026-12-12) ----------
+   Two types. Campus: INDIANA UNIVERSITY (component/lockup/campus-title) over the campus name (component/lockup/campus-name). Unit: everything else.
+   Unit (name up to 52 characters): INDIANA UNIVERSITY (component/lockup/unit-title, 11/11, weight 600) over the name. Unit long (over 52 characters):
+   the name only. The page picks Unit or Unit long from the name's length.
+   Name: component/lockup/unit-name, fluid 14/16 (375px window) to 15/17 (1280px), down to 12/14 at 320px, whole pixels; balanced lines;
+   wraps at 26ch (Unit) or 50ch (Unit long: 2 lines on desktop and tablet). Never truncated.
+   Alignment: the text centers on the 44px tab; once it is taller than the tab it sits flush with the tab's top and grows down
+   (mark align-self:start, text align-self:center). The text box is trimmed to the cap height at the top and the baseline at the bottom. */
+.rvt-lockup__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rvt-lockup__iu{font:var(--rvt-font-component-lockup-unit-title);font-stretch:40%;font-variation-settings:"opsz" 14;letter-spacing:var(--rvt-font-tracking-xs);text-transform:uppercase;white-space:nowrap}
+.rvt-lockup__name{font:var(--rvt-font-component-lockup-unit-name);font-stretch:90%;font-variation-settings:"opsz" 14;letter-spacing:var(--rvt-font-tracking-none);
+  font-size:round(nearest, clamp(var(--rvt-type-size-14), calc(13.586px + 0.1105vw), var(--rvt-type-size-15)), 1px);
+  line-height:round(nearest, clamp(var(--rvt-type-line-height-16), calc(15.586px + 0.1105vw), var(--rvt-type-line-height-17)), 1px);
+  max-width:26ch;text-wrap:balance;overflow-wrap:break-word}
+.rvt-lockup--long .rvt-lockup__name{max-width:50ch}
+@media (max-width:374.98px){ /* smallest phones: Search and Menu never move, so the name scales down to 12/14 at 320px */
+  .rvt-lockup__name{font-size:round(nearest, clamp(var(--rvt-type-size-12), calc(0.364px + 3.636vw), var(--rvt-type-size-14)), 1px);
+    line-height:round(nearest, clamp(var(--rvt-type-line-height-14), calc(2.364px + 3.636vw), var(--rvt-type-line-height-16)), 1px)}
+}
+.rvt-lockup--unit{align-items:flex-start}
+.rvt-lockup--unit .rvt-lockup__text{align-self:center}
+.rvt-lockup--unit .rvt-lockup__text>:first-child{text-box:trim-start cap alphabetic}
+.rvt-lockup--unit .rvt-lockup__text>:last-child{text-box:trim-end cap alphabetic}
+.rvt-lockup--unit .rvt-lockup__text>:only-child{text-box:trim-both cap alphabetic}
+.rvt-lockup--campus .rvt-lockup__iu{font:var(--rvt-font-component-lockup-campus-title);font-stretch:40%;font-variation-settings:"opsz" 16;letter-spacing:var(--rvt-font-tracking-xs)}
+.rvt-lockup__campus{font:var(--rvt-font-component-lockup-campus-name);font-stretch:40%;font-variation-settings:"opsz" 20;text-transform:uppercase;white-space:nowrap}
+/* In the header: at least spacing/24 between the lockup text and the header buttons (spacing/16 under 375px), so names wrap before they crowd Search. */
+body.is-frame .site-header__bar>.rvt-lockup{min-width:0;padding-right:var(--rvt-spacing-24)}
+@media (max-width:374.98px){body.is-frame .site-header__bar>.rvt-lockup{padding-right:var(--rvt-spacing-16)}}
 .site-header :focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 .site-header__menu{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;margin:0;cursor:pointer;
   border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-component-button-form-text);
@@ -2917,6 +2946,14 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
 @media (max-width:1023.98px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
+/* Header on tablet and mobile (2026-12-12): the space above the lockup and icons matches the side padding (spacing/16 Mobile, spacing/24 tablet),
+   and the mobile menu's head follows so nothing jumps when it opens. Search and Menu stay lined up with the 44px tab (6px down) however tall
+   the lockup grows. 10px from the lockup row to Visit and Apply. */
+@media (max-width:1023.98px){
+  .site-header__bar,.site-drawer__head{padding-top:var(--gutter-l)}
+  body.is-frame .site-header__search,body.is-frame .site-header__menu{align-self:start;margin-top:6px}
+  body.is-frame .site-header__bar{row-gap:10px}
+}
 
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
@@ -2929,6 +2966,9 @@ body.is-frame .site-header__tools{display:contents}
    1px border/default above and below every row. The page you are on: text/accent + underline + weight 600 (the title too, on the section page).
    Hover and focus: text/accent + underline. Opens on the section you are in; on pages outside a section it opens on the main menu. */
 @media (max-width:1023.98px){:root{--header-h:80px}.site-nav{display:none}#rail-shell{display:none}}
+/* 2026-12-12: the top padding now matches the side padding: 16 + 44 + 16 = 76 on Mobile, 24 + 44 + 16 = 84 on tablet. */
+@media (max-width:767.98px){:root{--header-h:76px}}
+@media (min-width:768px) and (max-width:1023.98px){:root{--header-h:84px}}
 .site-drawer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);visibility:hidden;pointer-events:none}
 .site-drawer.is-open{visibility:visible;pointer-events:auto}
 @media (min-width:1024px){.site-drawer{display:none}}
@@ -8306,6 +8346,28 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.body.classList.add('is-frame');
     document.title = 'Layout example';
     const lockupTitle = document.querySelector('.rvt-lockup__title'); if (lockupTitle) lockupTitle.textContent = 'Bloomington';
+    /* Logo lockup (2026-12-12): ?lockup=campus|short|medium|long. Campus is chosen in the CMS; for a unit, the name's length picks Unit (52 characters
+       or fewer: INDIANA UNIVERSITY over the name) or Unit long (more: the name only). */
+    {
+      const NAMES = {short: 'Kelley School of Business', medium: 'Kinsey-Kelley Center for Gender Equity in Business',
+        long: 'The Office of the Vice President for Student Success, Enrollment and Institutional Effectiveness'};
+      const name = NAMES[frameQuery.get('lockup')];
+      const lk = document.querySelector('.site-header .rvt-lockup');
+      if (lk && lockupTitle) {
+        if (!name) {
+          lk.classList.add('rvt-lockup--campus');
+          lockupTitle.outerHTML = '<span class="rvt-lockup__text"><span class="rvt-lockup__iu">Indiana University</span><span class="rvt-lockup__campus">Bloomington</span></span>';
+        } else {
+          const isLong = name.trim().length > 52;
+          lk.classList.add('rvt-lockup--unit'); lk.classList.toggle('rvt-lockup--long', isLong);
+          lockupTitle.outerHTML = '<span class="rvt-lockup__text">' + (isLong ? '' : '<span class="rvt-lockup__iu">Indiana University</span>') + '<span class="rvt-lockup__name">' + name + '</span></span>';
+        }
+        lk.setAttribute('aria-label', 'Indiana University ' + (name || 'Bloomington') + ', home');
+      }
+      /* The side menu sits under the header, so it follows the header's real height when a long name makes it taller. */
+      const hdr = document.getElementById('site-header');
+      new ResizeObserver(() => document.body.style.setProperty('--header-h', hdr.offsetHeight + 'px')).observe(hdr);
+    }
     const isIndex = frameSlug === 'layout-index-page';
     /* Rule: the home page (site root) is always one column. So the Index Page without side navigation is the IU Bloomington home page (no section current),
        and with side navigation it is the Admissions section's index page: Admissions is current in the header and its children fill the side menu (2026-12-04). */

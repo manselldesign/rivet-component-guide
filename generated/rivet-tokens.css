@@ -88,8 +88,10 @@
 	--rvt-font-weight-700: 700;
 	--rvt-font-weight-825: 825;
 	/* Type sizes and line heights. Numbered = same on every screen; responsive/<Mobile>-<Desktop> = changes on Mobile. */
+	--rvt-type-size-11: 11px; /* lockup: INDIANA UNIVERSITY over a unit name (2026-12-12) */
 	--rvt-type-size-12: 12px;
 	--rvt-type-size-14: 14px;
+	--rvt-type-size-15: 15px; /* lockup: unit name, Desktop (2026-12-12) */
 	--rvt-type-size-16: 16px;
 	--rvt-type-size-18: 18px;
 	--rvt-type-size-20: 20px;
@@ -108,9 +110,11 @@
 	--rvt-type-size-responsive-36-54: 54px;
 	--rvt-type-size-responsive-36-68: 68px;
 	--rvt-type-size-responsive-36-80: 80px;
+	--rvt-type-line-height-11: 11px; /* lockup (2026-12-12) */
 	--rvt-type-line-height-12: 12px;
 	--rvt-type-line-height-14: 14px;
 	--rvt-type-line-height-16: 16px;
+	--rvt-type-line-height-17: 17px; /* lockup: unit name, Desktop (2026-12-12) */
 	--rvt-type-line-height-20: 20px;
 	--rvt-type-line-height-24: 24px;
 	--rvt-type-line-height-32: 32px;
@@ -839,11 +843,10 @@
 	--rvt-font-link-sm-regular: var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
 	--rvt-font-link-xs-regular: var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-sans);
 	--rvt-font-component-lockup-campus-title: var(--rvt-font-weight-600) var(--rvt-type-size-16)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
-	--rvt-font-component-lockup-campus-title-2line: var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-12) var(--rvt-font-family-sans);
+	--rvt-font-component-lockup-unit-title: var(--rvt-font-weight-600) var(--rvt-type-size-11)/var(--rvt-type-line-height-11) var(--rvt-font-family-sans);
+	--rvt-font-component-lockup-unit-name: var(--rvt-font-weight-700) var(--rvt-type-size-15)/var(--rvt-type-line-height-17) var(--rvt-font-family-sans);
+	--rvt-font-component-lockup-unit-name-mobile: var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
 	--rvt-font-component-lockup-campus-name: var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans);
-	--rvt-font-component-lockup-title-2line: var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
-	--rvt-font-component-lockup-title-3line: var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
-	--rvt-font-component-lockup-title-4line: var(--rvt-font-weight-700) var(--rvt-type-size-12)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans);
 	--rvt-font-component-required-field: var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans);
 	--rvt-font-component-number-strong: var(--rvt-font-weight-825) var(--rvt-type-size-42)/var(--rvt-type-line-height-44) var(--rvt-font-family-sans);
 	--rvt-font-component-number-regular: var(--rvt-font-weight-350) var(--rvt-type-size-42)/var(--rvt-type-line-height-44) var(--rvt-font-family-sans);

@@ -91,7 +91,11 @@
 	--rvt-shadow-heavy: var(--rvt-shadow-lg);
 	--rvt-font-body-lead-regular: var(--rvt-font-body-xl-regular); /* body/lead/regular was removed from Figma 2026-10-21; closest is body/xl/regular */
 	--rvt-font-component-lockup-eyebrow-2line: var(--rvt-font-component-lockup-campus-name); /* renamed in Figma 2026-10-23 to component/lockup/campus-name (tracking now none) */
-	--rvt-font-component-lockup-eyebrow-3line: var(--rvt-font-component-lockup-campus-title-2line); /* removed from Figma 2026-10-23; closest is component/lockup/campus-title-2line (12/12, weight 350) */
+	--rvt-font-component-lockup-eyebrow-3line: var(--rvt-font-component-lockup-unit-title); /* removed from Figma 2026-10-23; now component/lockup/unit-title */
+	--rvt-font-component-lockup-campus-title-2line: var(--rvt-font-component-lockup-unit-title); /* renamed in Figma 2026-12-12 to component/lockup/unit-title (now 11/11, weight 600) */
+	--rvt-font-component-lockup-title-2line: var(--rvt-font-component-lockup-unit-name); /* renamed in Figma 2026-12-12 to component/lockup/unit-name (now 15/17) */
+	--rvt-font-component-lockup-title-3line: var(--rvt-font-component-lockup-unit-name-mobile); /* renamed in Figma 2026-12-12 to component/lockup/unit-name-mobile (14/16) */
+	--rvt-font-component-lockup-title-4line: var(--rvt-font-component-lockup-unit-name-mobile); /* removed from Figma 2026-12-12 (4-line lockup retired); closest is unit-name-mobile */
 	--rvt-font-editorial-xl-regular: var(--rvt-font-editorial-xl-strong); /* renamed in Figma 2026-11-12 to editorial/xl/strong (weight now 600 SemiBold, was 350) */
 	--rvt-font-editorial-lg-regular: var(--rvt-font-editorial-lg-strong); /* renamed in Figma 2026-11-12 to editorial/lg/strong (weight now 600 SemiBold, was 350) */
 	--rvt-font-editorial-md-regular: var(--rvt-font-editorial-md-strong); /* renamed in Figma 2026-11-12 to editorial/md/strong (weight now 600 SemiBold, was 350) */
