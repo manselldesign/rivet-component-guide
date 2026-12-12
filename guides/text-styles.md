@@ -54,7 +54,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 
 **Inline links** (2026-12-10): links that sit in text and are underlined at rest (card details, contact info, accordion text, hero profile details) use a 1px underline at rest. On hover and keyboard focus they take the Link (Normal) hover: `text/brand-strong` and a 2px underline, with a 150ms color fade (instant with reduced motion). Same underline position, no offset.
 
-One exception: the image hub intro links stay 1px at rest and thicken to 3px on hover.
+One exception: the image hub intro links use an underline that grows with their large serif text: 7.5% of the text size at rest and 11% on hover, rounded to whole pixels (4px and 6px on desktop, 3px and 4px on phones).
 
 - **Weights** are exact numbers: 350 regular, 600 strong, 700 bold (headings and display), 825 extra-heavy (caps accents and big numbers)
 - **Width 110%** on display, headings, body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph. Caps display stays at 100%: its heavy, slanted capitals are already wide

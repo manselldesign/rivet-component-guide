@@ -85,8 +85,8 @@ Check these before the page goes live. Each one names who owns it.
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Intro text | `editorial/xl/strong` (54 / 56px, weight 600), `text/brand` | `editorial/xl/strong` (36 / 36px, weight 600), `text/brand` |
-| Intro links | `link/serif-xl/strong` (54 / 56px, weight 600), `text/accent`, underlined. Same size, line height and weight as the intro text | `link/serif-xl/strong` (36 / 36px, weight 600), `text/accent`, underlined. Same as the intro text |
-| Intro links, hover | `text/brand-strong`, underline thickens from 1px to 3px, 150ms ease-out (no motion when reduced motion is on) | Same |
+| Intro links | `link/serif-xl/strong` (54 / 56px, weight 600), `text/accent`, 4px underline (7.5% of the text size, whole pixels). Same size, line height and weight as the intro text | `link/serif-xl/strong` (36 / 36px, weight 600), `text/accent`, 3px underline. Same as the intro text |
+| Intro links, hover | `text/brand-strong`, underline thickens to 6px (11% of the text size, whole pixels), 150ms ease-out (no motion when reduced motion is on) | Same, 4px |
 | Intro links, focus | 2px `border/accent-strong` outline, no offset | Same |
 | Gap, intro to images | `spacing/responsive/lg` (48px), below intro | `spacing/responsive/lg` (36px), below intro |
 | Gap between images | `spacing/8` (8px), rows and columns | `spacing/8` (8px), rows and columns |

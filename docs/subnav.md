@@ -23,7 +23,7 @@ A row of links that moves readers between the pages in one section of a site, wi
 
 ### State
 - **Default:** A link at rest
-- **Hover:** The thick line grows up out of the row line and the link text (and icon) turn the accent color when a reader points at it. Desktop only
+- **Hover:** The thick line grows up out of the row line and the link text (and icon) turn the accent color when a reader points at it. Desktop only. The selected link doesn't change on hover
 - **Selected:** The current page. Shows a thick line under the link and stronger, accent-colored text. Mark only one link
 - **Focus:** A 2px dark outline around the link when a keyboard user tabs to it. On the selected link it wraps the thick line too
 

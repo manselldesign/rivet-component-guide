@@ -26,7 +26,7 @@ The bar at the top of every page with the IU logo, the site's name, the main lin
 ### Color
 - **Light:** On most sites. White background with dark links
 - **Crimson:** When the site should feel bold and official, like a campus home page
-- **Dark:** Not available yet. Don't use it
+- **Dark:** On sites or pages set to the Dark theme. Near-black background with light links
 
 ### Logo lockup
 - **Campus:** "Indiana University" with the campus name below, like "Bloomington"
