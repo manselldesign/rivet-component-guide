@@ -75,7 +75,7 @@ Shared rules: Focus on every link and button in the header is a 2px `border/acce
 | Padding | `spacing/20` (20px) top, `spacing/24` (24px) left and right, `spacing/12` (12px) bottom | Top matches the sides: `spacing/16` (16px) on phones, `spacing/24` (24px) on tablets (768–1023px). `spacing/12` (12px) bottom |
 | Top row | Logo left, tools right, vertically centered, at least 16px apart | Logo left, search and menu right. The buttons line up with the top of the 44px logo tab (6px down) and never move, however tall the logo gets |
 | Logo | Hugs its content | Fills the space left of the buttons, with at least `spacing/24` (24px) between the logo text and search (`spacing/16`, 16px, under 375px), so names wrap before they crowd search |
-| Buttons (Default) | In the top row before search, `spacing/16` between them and before search | Own row under the top row, aligned right, 10px below the logo row, `spacing/8` between |
+| Buttons (Default) | In the top row before search, `spacing/16` between them and before search | Own row under the top row, aligned right, `spacing/12` (12px) below the logo row, `spacing/8` between |
 | Search | `rvt-button` Icon, Normal, Medium (32 × 32px), 12px `rvt-magnifying-glass-12` | Same, followed by the menu button (`rvt-menu-12`), `spacing/8` between |
 | Account button (App) | After search, `spacing/8` between: `rvt-button` Normal, Medium (32px) with a 12px `rvt-user-12` icon and the person's initials | Not shown |
 | Main navigation | Own row under the top row, `spacing/12` above, links left-aligned with `spacing/24` between | Inside the menu |

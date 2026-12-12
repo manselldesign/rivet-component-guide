@@ -2948,11 +2948,11 @@ body.is-frame .site-header__tools{display:contents}
 @media (max-width:1023.98px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
 /* Header on tablet and mobile (2026-12-12): the space above the lockup and icons matches the side padding (spacing/16 Mobile, spacing/24 tablet),
    and the mobile menu's head follows so nothing jumps when it opens. Search and Menu stay lined up with the 44px tab (6px down) however tall
-   the lockup grows. 10px from the lockup row to Visit and Apply. */
+   the lockup grows. spacing/12 from the lockup row to Visit and Apply. */
 @media (max-width:1023.98px){
   .site-header__bar,.site-drawer__head{padding-top:var(--gutter-l)}
   body.is-frame .site-header__search,body.is-frame .site-header__menu{align-self:start;margin-top:6px}
-  body.is-frame .site-header__bar{row-gap:10px}
+  body.is-frame .site-header__bar{row-gap:var(--rvt-spacing-12)}
 }
 
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
@@ -7665,10 +7665,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     sec.querySelectorAll('input[name="demo-option"]').forEach(r => r.addEventListener('change', rerender));
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmtDate = d => {
+  const fmtDate = d => { /* dates read M/D/YY, e.g. 12/12/26 (2026-12-12) */
     if (!d) return '';
     const dt = new Date(d + 'T12:00:00Z');
-    return isNaN(dt) ? esc(d) : dt.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+    return isNaN(dt) ? esc(d) : dt.toLocaleDateString('en-US', {month:'numeric', day:'numeric', year:'2-digit', timeZone:'UTC'});
   };
   const badge = s => {
     const key = STATUS[s] ? s : 'draft';
