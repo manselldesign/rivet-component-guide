@@ -65,3 +65,5 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Earlier page link | `action/sm/regular` (14 / 20px), `text/link-subtle`, no underline | `text/brand-strong`, underlined |
 | Separators | `icon/brand` | No change |
 | Current page | `action/sm/strong` (14 / 20px), `text/strong`, not a link | No change |
+
+Focus (Home and earlier pages): 2px `border/accent-strong` ring, 2px outside the link. The chevron stays outside the ring.

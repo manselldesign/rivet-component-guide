@@ -68,7 +68,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: The header is full width with a 1px `border/default` line along the bottom. Light uses `background/default`; Crimson uses `background/brand-strong`. The colors of the links, buttons and borders come from the header's theme. Default and App use the same layout; App swaps the buttons for an account button and has no button row on phones.
+Shared rules: Focus on every link and button in the header is a 2px `border/accent-strong` ring, 2px outside it. The header is full width with a 1px `border/default` line along the bottom. Light uses `background/default`; Crimson uses `background/brand-strong`. The colors of the links, buttons and borders come from the header's theme. Default and App use the same layout; App swaps the buttons for an account button and has no button row on phones.
 
 ### Header
 

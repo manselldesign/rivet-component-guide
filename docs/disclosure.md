@@ -45,7 +45,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: 1px `border/default` border drawn inside (it doesn't add to the size: closed 56px, open 112px), no fill, no radius. The title row is a real button with `aria-expanded` and `aria-controls`; clicking it, or pressing Enter or Space, opens and closes it. The text slides open and closed (height and fade, 220ms ease-out, off for reduced motion); the arrow swaps, it doesn't spin. Keyboard focus shows a 2px `border/accent-strong` outline, 2px outside the title row. The same values apply on Desktop and Mobile.
+Shared rules: Focus puts a 2px `border/accent-strong` ring 2px outside the title row (the button), not around the opened text. 1px `border/default` border drawn inside (it doesn't add to the size: closed 56px, open 112px), no fill, no radius. The title row is a real button with `aria-expanded` and `aria-controls`; clicking it, or pressing Enter or Space, opens and closes it. The text slides open and closed (height and fade, 220ms ease-out, off for reduced motion); the arrow swaps, it doesn't spin. Keyboard focus shows a 2px `border/accent-strong` outline, 2px outside the title row. The same values apply on Desktop and Mobile.
 
 | Element | Closed | Open |
 | --- | --- | --- |

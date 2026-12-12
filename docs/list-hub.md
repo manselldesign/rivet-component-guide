@@ -80,6 +80,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 - **Dividers:** 1px `border/default` between items. The last item has no line and no padding below. TOC has no lines
 - **Hover (links only):** title turns `text/accent` and underlines, arrow turns `icon/accent`, 150ms. Size never changes. Checklist titles aren't links
+- **Focus (links only):** 2px `border/accent-strong` ring, 2px outside the whole item
 - **Tag and eyebrow:** `tag/sm/regular` and `tag/sm/caps` (12 / 16px), `text/brand`
 - **Text with links intro:** the shared intro block from Section intro – Default. A change to one changes both
 - **Two columns:** Image with links and Text with links use two equal columns. Under 768px wide they stack, intro or image first
