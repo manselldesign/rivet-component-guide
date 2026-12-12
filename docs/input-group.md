@@ -31,6 +31,12 @@ Joins a text field with a button or fixed label, like a search box with a "Searc
 - **Medium:** In tighter spaces, like a sidebar
 - **Small:** In dense areas, like a table filter
 
+### State
+- **Default:** The field at rest
+- **Hover:** The field fills with a light cream tint under the pointer. The button keeps its own hover
+- **Focus:** Shows a ring around the field and its button or label. Never remove it
+- **Disabled:** The field and its button or label fade together. Say why in the helper text
+
 ### Optional parts
 - **Label:** The field's name above it. Keep it on unless the button or a heading already makes the field clear
 - **Leading icon:** An icon at the start of the field, like a magnifying glass for search
@@ -58,7 +64,7 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
 
-Shared rules: 1px `component/input/border` border on all sides, no radius. The button or label shares the field's height and sits flush inside the border. Focus adds a 2px `border/accent-strong` ring outside the field. Field text is `component/input/text`. Label above the field is `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes) at every size, `text/strong`, `spacing/8` below (8px); helper text sits `spacing/4` above the field (4px). Sizes don't change on Mobile.
+Shared rules: 1px `component/input/border` border on all sides, no radius. The button or label shares the field's height and sits flush inside the border. Focus adds a 2px `border/accent-strong` ring outside the field. Hover fills the field with `background/tint`, instantly; the button keeps its own `rvt-button` hover, and a label keeps its fill. Disabled: the whole field, button or label included, at 40% opacity with `cursor: not-allowed`, no hover or focus; the label above and helper text stay at full strength. Field text is `component/input/text`. Label above the field is `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes) at every size, `text/strong`, `spacing/8` below (8px); helper text sits `spacing/4` above the field (4px). Sizes don't change on Mobile.
 
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |

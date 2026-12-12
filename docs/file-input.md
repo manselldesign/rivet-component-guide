@@ -23,6 +23,10 @@ Lets people attach a file to a form, like a transcript or résumé. A button pic
 - **No file yet:** Before a file is picked. The button says "Choose file" and a status badge says "No file selected"
 - **File picked:** After a file is picked. The button says "Change file" and each file shows as a chip with its name and an × to remove it
 
+### State
+- **Default:** Ready for a file
+- **Disabled:** The button fades and can't be clicked. Use it only when uploads aren't open yet, and say why in the helper text
+
 ### Optional parts
 - **Helper text:** Shown by default. List accepted file types and size, like "PDF or Word, up to 10 MB". Leave it out only when the page states them right above
 - **Label:** Leave it out only when a heading right above already names the file
@@ -50,7 +54,7 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. The button and file chips hug their text.
 
-Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Large: `component/button/height-lg`, 40px tall on Desktop and Mobile). Status is `rvt-badge` (Status Warning, Style Subtle). Each file chip is `rvt-button` (Type Form, Style Normal, Size Small) with a close icon that removes the file. Helper text is on by default, the same as other form fields. No outer padding on any breakpoint: the field fills its container and the page provides the side margins. Label, helper text and spacing match every other form field.
+Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Large: `component/button/height-lg`, 40px tall on Desktop and Mobile). Status is `rvt-badge` (Status Warning, Style Subtle). Each file chip is `rvt-button` (Type Form, Style Normal, Size Small) with a close icon that removes the file. Helper text is on by default, the same as other form fields. Disabled: the button is disabled (`rvt-button` at 40% opacity, `cursor: not-allowed`); the label, helper text and status badge stay at full strength. No outer padding on any breakpoint: the field fills its container and the page provides the side margins. Label, helper text and spacing match every other form field.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

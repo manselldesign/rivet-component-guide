@@ -88,6 +88,7 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Options, space above | `spacing/4` (4px) when a status message shows (12px from the message in total); otherwise 0 | Same |
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set 1.5px down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
+| Hover | Instant. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent`. None when disabled | Same |
 | Focus | 2px `border/accent-strong` ring right outside the circle (24px), no offset | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |

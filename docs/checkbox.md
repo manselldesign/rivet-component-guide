@@ -33,6 +33,8 @@ Lets people pick one or more options from a list, like programs they're interest
 
 ### Options
 - **Checked and unchecked:** Each option shows its own state. Start everything unchecked unless the person chose it before
+- **Indeterminate:** Only on a "select all" box when some, not all, of its options are checked, like in a table
+- **Hover:** The box tints under the pointer, so readers know it's clickable
 - **Description:** A short line under an option. Use it when the label alone isn't clear
 - **Disabled:** Only when an option can't be picked yet, and say why nearby
 
@@ -65,7 +67,7 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. Each option hugs its text (the click target is the box or circle plus its label); Inline options sit side by side and wrap to the next line, `spacing/12` (12px) between lines.
 
-Shared rules: Box 20 × 20px, no radius, set 1.5px down so it centers on the first line of the label. Unchecked: 1px `border/strong` border drawn inside, no fill. Checked: `background/brand` fill, 1px `border/accent` border, 16px check icon in `icon/knockout`. Disabled: box at 40% opacity, checked or unchecked; a disabled unchecked box shows a 16px minus icon in `icon/strong`. Focus: 2px `border/accent-strong` ring right outside the box (24px), no offset. No hover state. Label, status message, helper text and spacing match every other form field. No separate Mobile values.
+Shared rules: Box 20 × 20px, no radius, set 1.5px down so it centers on the first line of the label. Unchecked: 1px `border/strong` border drawn inside, no fill. Checked: `background/brand` fill, 1px `border/accent` border, 16px check icon in `icon/knockout`. Disabled: box at 40% opacity, checked or unchecked; a disabled unchecked box shows a 16px minus icon in `icon/strong`. Focus: 2px `border/accent-strong` ring right outside the box (24px), no offset. Hover, instantly: an unchecked box fills with `background/tint`; a checked or indeterminate box turns `background/accent`. No hover when disabled. Indeterminate (set in code with `input.indeterminate = true` on a "select all" box): `background/brand` fill, 1px `border/accent` border, 16px minus icon in `icon/knockout`; screen readers announce it as "mixed". Label, status message, helper text and spacing match every other form field. No separate Mobile values.
 
 | Element | Default | Inline |
 | --- | --- | --- |

@@ -273,6 +273,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    Description: Body/extra-small/regular 14/20, text/default, 8px above, 24px indent. Badge slot 16px above, 24px indent.
    Hover: title text/accent + underline (as rvt-card), arrow icon/accent. */
 .index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-responsive-2xl);display:grid;gap:var(--rvt-spacing-responsive-lg)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 48) */
+:where(.index>*){max-width:920px;min-width:0} /* layout rule (2026-12-12): text, list and table sections under the hero cap at the 920px text width, flush left; only images, cards and stats use the full content width */
 .empty{padding-block:var(--rvt-spacing-24);color:var(--text-muted);font-size:var(--rvt-type-size-16)}
 .hub-title{font-family:var(--font-mono);font-size:var(--rvt-type-size-12);line-height:var(--rvt-type-line-height-16);letter-spacing:2px;text-transform:uppercase;color:var(--text-brand);margin:0;padding-bottom:var(--rvt-spacing-16)}
 .hub{list-style:none;margin:0;padding:0}
@@ -1222,6 +1223,9 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-radio__input:checked::after{content:"";position:absolute;inset:var(--rvt-spacing-4);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand)}
 .rvt-radio__input:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-radio__input:disabled{opacity:.4;cursor:not-allowed}
+/* Hover (2026-12-12), instantly: an empty circle fills with background/tint; a checked circle's dot turns background/accent. */
+.rvt-radio__input:hover:not(:disabled):not(:checked){background:var(--rvt-background-tint)}
+.rvt-radio__input:checked:hover:not(:disabled)::after{background:var(--rvt-background-accent)}
 
 /* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
    Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
@@ -2384,6 +2388,12 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-checkbox__input:checked::after{display:block}
 .rvt-checkbox__input:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-checkbox__input:disabled{opacity:.4;cursor:not-allowed}
+/* Hover and Indeterminate (2026-12-12). Hover, instantly: an empty box fills with background/tint; a checked or indeterminate box turns background/accent (like the Strong button's hover).
+   Indeterminate ("some selected", set with input.indeterminate = true): background/brand fill, border/accent border, 16px minus in icon/knockout. */
+.rvt-checkbox__input:hover:not(:disabled){background:var(--rvt-background-tint)}
+.rvt-checkbox__input:checked:hover:not(:disabled),.rvt-checkbox__input:indeterminate:hover:not(:disabled){background:var(--rvt-background-accent)}
+.rvt-checkbox__input:indeterminate{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent)}
+.rvt-checkbox__input:indeterminate::after{display:block;background:var(--rvt-icon-knockout);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
 .rvt-checkbox__input:disabled:not(:checked)::after{display:block;background:var(--rvt-icon-strong);
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
@@ -2620,6 +2630,19 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-input-group--sm .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-sm);--ig-pad:var(--rvt-spacing-8);--ig-addon-px:var(--rvt-spacing-12)}
 .rvt-input-group__field:has(.rvt-input-group__input:focus, .rvt-button:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0}
 .rvt-input-group__field .rvt-button:focus-visible{outline:none}
+/* Form field states (2026-12-12): Hover fills the field with background/tint, instantly. Disabled fades the field (border, value, icons, and an input group's button or label)
+   to 40% with cursor: not-allowed and no hover; the label, helper text and status message stay at full strength. File input: its button uses rvt-button's own disabled state. */
+.rvt-text-input__field:hover:not(:has(.rvt-text-input__input:disabled)),
+.rvt-select__input:hover:not(:disabled),
+.rvt-textarea__input:hover:not(:disabled),
+.rvt-input-group__field:hover:not(:has(.rvt-input-group__input:disabled)){background-color:var(--rvt-background-tint)}
+.rvt-text-input__field:has(.rvt-text-input__input:disabled),
+.rvt-select:has(.rvt-select__input:disabled),
+.rvt-textarea__field:has(.rvt-textarea__input:disabled),
+.rvt-input-group__field:has(.rvt-input-group__input:disabled){opacity:.4;cursor:not-allowed}
+/* Cancel the browser's own disabled styling (Chrome dims selects to 70% and greys the text), so the field fades only to the 40% above. */
+.rvt-text-input__input:disabled,.rvt-select__input:disabled,.rvt-input-group__input:disabled,.rvt-textarea__input:disabled{opacity:1;color:var(--rvt-component-input-text);-webkit-text-fill-color:var(--rvt-component-input-text);cursor:not-allowed}
+.rvt-textarea__input:disabled{resize:none}
 .rvt-input-group__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-component-input-icon)}
 .rvt-input-group__input{flex:1 1 0;min-width:0;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:transparent;outline:none;
   color:var(--rvt-component-input-text);-webkit-appearance:none;appearance:none;

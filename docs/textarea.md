@@ -29,7 +29,9 @@ A larger field for answers longer than one line, like a comment or a short essay
 
 ### State
 - **Default:** The field at rest
+- **Hover:** The field fills with a light cream tint under the pointer
 - **Focus:** Shows a ring around the field when a reader tabs to it or clicks it. Never remove it
+- **Disabled:** The field fades. Use it only when the field can't be filled yet, and say why in the helper text
 
 ### Optional parts
 - **Label:** The question above the field. Keep it on
@@ -66,7 +68,9 @@ Check these before the page goes live. Each one names who owns it.
 - **Field:** no fill, no radius, 1px `component/input/border` on all sides
 - **Value:** `body/sm/regular` (16 / 24px), `component/input/text`
 - **Resize handle:** readers drag the corner to make the field taller (`resize: vertical`, never shorter than 164px; the width always fills the container). The grip is `rvt-resize-12` (12px), `component/input/icon`, 2px in from the right and bottom, drawn over the browser's own grip
+- **Hover:** the field fills with `background/tint`, instantly (no fade)
 - **Focus:** 2px `border/accent-strong` ring, 2px outside the field
+- **Disabled:** the field (border, value and grip) at 40% opacity, `cursor: not-allowed`, no hover, focus or resizing. Label, helper text and status message stay at full strength
 - **Label:** `heading/sm/strong` (16 / 20px, weight 700, width 110%), `text/strong`, `text/required` asterisk
 - **Status messages:** `rvt-alert` (Inline) between the label and helper text, `spacing/8` above and below
 - **Helper text:** `body/xs/regular` (14 / 20px), `text/default`, `spacing/4` above the field

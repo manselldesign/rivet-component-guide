@@ -35,7 +35,9 @@ A field that opens a list of options so readers can pick one, saving space when 
 
 ### State
 - **Default:** The field at rest
+- **Hover:** The field fills with a light cream tint under the pointer
 - **Focus:** Shows a ring around the field when a reader tabs to it or clicks it. Never remove it
+- **Disabled:** The field fades. Use it only when the field can't be filled yet, and say why in the helper text
 
 ### Optional parts
 - **Label:** the question above the field. Keep it on
@@ -68,7 +70,7 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
 
-Shared rules: No fill and no radius, with a 1px `component/input/border` border on all sides. Value text is `component/input/text`. Both icons are 16px and `component/input/icon`. Focus adds a 2px `border/accent-strong` ring right outside the field, with no gap. There is no hover state. The label is `text/strong` with a `text/required` asterisk. Status messages use `rvt-alert` (Inline) and sit between the label and the helper text, `spacing/8` (8px) above and below. Helper text is `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the field. Sizes don't change on Mobile.
+Shared rules: No fill and no radius, with a 1px `component/input/border` border on all sides. Value text is `component/input/text`. Both icons are 16px and `component/input/icon`. Focus adds a 2px `border/accent-strong` ring right outside the field, with no gap. Hover fills the field with `background/tint`, instantly (no fade). Disabled: the field (border, value and icons) at 40% opacity with `cursor: not-allowed`, no hover or focus; the label, helper text and status message stay at full strength. The label is `text/strong` with a `text/required` asterisk. Status messages use `rvt-alert` (Inline) and sit between the label and the helper text, `spacing/8` (8px) above and below. Helper text is `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the field. Sizes don't change on Mobile.
 
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
