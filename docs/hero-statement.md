@@ -41,7 +41,7 @@ Set automatically from the headline's length. Nobody picks it.
 - **Headline:** Short and bold. 40 characters or fewer gets the large size
 - **Intro:** One or two sentences
 - **Buttons:** Start with a verb, like "Explore programs" or "Give now"
-- **Photos:** At least 2400px wide. They run edge to edge on large screens, so small files look blurry
+- **Photos:** They run edge to edge on large screens, so small files look blurry. Use at least 2400px wide for one photo, 1200px for two, 800px for three
 - **Crop:** Pick photos that still work as a square on mobile
 - **Alt text:** Say what the photo shows, not "image of"
 
@@ -66,7 +66,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Container:** text, buttons and the card sit in the centered 1392px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
 - **Headline length:** the component counts the headline's characters. 40 or fewer adds `rvt-hero-statement--title-lg` (`display/3xl/caps`, 80px). 41 or more keeps `display/2xl/caps` (68px). Count after trimming spaces
 - **Full-bleed photos:** the photo row ignores the page gutter and runs to the window's edges, up to 2560px wide, then centers. Beside the side menu it runs from the menu's edge to the window's right edge. Max 720px tall; extra width crops from the bottom. No sideways scroll
-- **Photo files:** uploads at least 2400px wide. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
+- **Photo files:** uploads at least 2400 × 1200 (Single), 1200 × 1200 each (Double) or 800 × 800 each (Triple), matching the image production template. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
 - **Alignment:** text, buttons and metadata are centered
 - **Buttons:** primary `rvt-link` Strong, Extra-large, comes first (left on Desktop, top on Mobile); secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width, crop to fit, `spacing/8` apart
