@@ -2408,6 +2408,43 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    spacing/8 from the value. Focus: 2px border/accent-strong ring right outside the field, no offset. No hover state. Sizes don't change on Mobile.
    Large: component/input/height-lg (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
+/* rvt-switch (Figma Switch page, rvt-switch set). A square track with a white knob that slides to the side it's set to.
+   Track: Off text/strong, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
+   icon in icon/strong, On a check in the track color. Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
+   spacing/4 from it. Large 80 x 40, spacing/4 padding, 32px knob, 16px icon. Medium 68 x 32 and Small 56 x 24 use 3px padding
+   (optical, keeps the knob centered), 26px knob + 14px icon and 18px knob + 12px icon. Every switch has the Badge's 1px border/ring (white) outline outside it, so it stands out on dark and crimson. Disabled: 40% opacity.
+   Focus: 2px border/accent-strong right outside the track, no offset. No hover state. Knob slides 150ms ease-out; none with reduced motion. */
+.rvt-switch-rows{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-switch-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0}
+.rvt-switch-group__title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-switch-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24) calc(var(--rvt-spacing-24) + var(--rvt-spacing-8));margin:0;padding:0;list-style:none}
+.rvt-switch-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
+.rvt-switch-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-switch{--sw-w:80px;--sw-h:40px;--sw-pad:var(--rvt-spacing-4);--sw-knob:32px;--sw-icon:16px;
+  --sw-track:var(--rvt-text-strong);--sw-mark:var(--rvt-icon-strong);--sw-text:var(--rvt-background-strong);
+  position:relative;box-sizing:border-box;flex:none;display:flex;align-items:center;width:var(--sw-w);height:var(--sw-h);
+  margin:0;padding:var(--sw-pad);border:0;border-radius:0;background:var(--sw-track);cursor:pointer;
+  box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-ring);
+  -webkit-appearance:none;appearance:none;transition:background-color 150ms ease-out}
+.rvt-switch--md{--sw-w:68px;--sw-h:32px;--sw-pad:3px;--sw-knob:26px;--sw-icon:14px}
+.rvt-switch--sm{--sw-w:56px;--sw-h:24px;--sw-pad:3px;--sw-knob:18px;--sw-icon:12px}
+.rvt-switch[aria-checked="true"]{--sw-track:var(--rvt-background-success-strong);--sw-mark:var(--rvt-background-success-strong);--sw-text:var(--rvt-component-switch-label-text-on)}
+.rvt-switch--danger[aria-checked="true"]{--sw-track:var(--rvt-background-danger-strong);--sw-mark:var(--rvt-background-danger-strong);--sw-text:var(--rvt-component-switch-label-text-danger)}
+.rvt-switch__knob{position:absolute;top:var(--sw-pad);left:var(--sw-pad);display:grid;place-items:center;
+  width:var(--sw-knob);height:var(--sw-knob);background:var(--rvt-background-default);color:var(--sw-mark);transition:transform 150ms ease-out}
+.rvt-switch[aria-checked="true"] .rvt-switch__knob{transform:translateX(calc(var(--sw-w) - var(--sw-pad) * 2 - var(--sw-knob)))}
+.rvt-switch__knob svg{display:block;width:var(--sw-icon);height:var(--sw-icon);fill:currentColor}
+.rvt-switch__text{flex:1 1 0;display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:0;
+  margin:0 0 0 var(--sw-knob);padding:0 0 0 var(--rvt-spacing-4);color:var(--sw-text);white-space:nowrap;
+  font:var(--rvt-font-heading-2xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+.rvt-switch[aria-checked="true"] .rvt-switch__text{margin:0 var(--sw-knob) 0 0;padding:0 var(--rvt-spacing-4) 0 0}
+.rvt-switch[aria-checked="true"] :is(.rvt-switch__off,.rvt-switch__close),
+.rvt-switch[aria-checked="false"] :is(.rvt-switch__on,.rvt-switch__check){display:none}
+.rvt-switch:disabled{opacity:.4;cursor:not-allowed}
+.rvt-switch:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0}
+@media (prefers-reduced-motion:reduce){.rvt-switch,.rvt-switch__knob{transition:none}}
 .rvt-select-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
 .rvt-select-input{--si-height:var(--rvt-component-input-height-lg);--si-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
 .rvt-select-input--md{--si-height:var(--rvt-component-input-height-md)}
@@ -4062,6 +4099,28 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     arrowDown: 'M7 1v6.54l3.23-2.722 1.29 1.53L6 10.998.48 6.348l1.29-1.53L5 7.54V1z', // rvt-arrow-down-12
     arrowUpRight: 'M11 9H9V4.414l-6.583 6.583-1.414-1.414L7.586 3H3V1h8z' // rvt-arrow-up-right-12
   };
+  /* rvt-switch example data. Each switch has a real setting as its accessible name; a page pairs it with a visible label. */
+  const SWITCHES = [
+    {title: 'Default', status: 'default', items: [
+      {tag: 'Off', on: false, name: 'Text me when a class is canceled'},
+      {tag: 'On', on: true, name: 'Email me financial aid updates'},
+      {tag: 'Disabled', on: false, disabled: true, name: 'Share my schedule with my advisor'},
+      {tag: 'Disabled', on: true, disabled: true, name: 'IU Notify emergency alerts'}
+    ]},
+    {title: 'Danger', status: 'danger', items: [
+      {tag: 'Off', on: false, name: 'Make my directory listing confidential'},
+      {tag: 'On', on: true, name: 'Cancel my spring meal plan'},
+      {tag: 'Disabled', on: false, disabled: true, name: 'Withdraw my housing application'},
+      {tag: 'Disabled', on: true, disabled: true, name: 'Close my IU email account'}
+    ]}
+  ];
+  const switchEl = (s, size, status) => {
+    const mark = n => size === 'sm'
+      ? `<svg class="rvt-switch__${n}" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[n]}"/></svg>`
+      : `<svg class="rvt-switch__${n}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P[n]}"/></svg>`;
+    return `<button type="button" class="rvt-switch${size === 'lg' ? '' : ` rvt-switch--${size}`}${status === 'danger' ? ' rvt-switch--danger' : ''}" role="switch" aria-checked="${s.on}" aria-label="${esc(s.name)}"${s.disabled ? ' disabled' : ''}><span class="rvt-switch__knob">${mark('close')}${mark('check')}</span><span class="rvt-switch__text" aria-hidden="true"><span class="rvt-switch__on">On</span><span class="rvt-switch__off">Off</span></span></button>`;
+  };
+
   const icon12 = name => `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`;
   /* Status order follows the component: Info, Success, Warning, Danger, Default. Only Info and Success can be dismissed. */
   const ALERTS = [
@@ -6167,6 +6226,25 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           group.classList.remove('rvt-select-input--has-status');
           field.setAttribute('aria-describedby', field.getAttribute('aria-describedby').split(' ').filter(x => x !== alert.id).join(' '));
           field.focus();
+        }));
+      }
+    },
+    /* rvt-switch: Size is the dropdown (Large, Medium, Small). Each size shows both statuses (Default, Danger) stacked spacing/24 apart,
+       each row Off, On, then both disabled. Clicking or Space/Enter flips a switch (role="switch", aria-checked).
+       Switches hug their content and the component has no Breakpoint=Desktop frame, so each size is capped at its measured row width. */
+    switch: {
+      maxWidth: 420, // Large row: 4 x 80px + 3 x 32px = 416px
+      variantLabel: 'Select size', // the dropdown picks the size
+      variants: [
+        {id: 'lg', label: 'Large'},
+        {id: 'md', label: 'Medium', maxWidth: 370}, // 4 x 68px + 3 x 32px = 368px
+        {id: 'sm', label: 'Small', maxWidth: 330} // 4 x 56px + 3 x 32px = 320px; the last "Disabled" label runs to 326px (fallback mono)
+      ],
+      html: size => `<div class="rvt-switch-rows">${SWITCHES.map(g => `<div class="rvt-switch-group"><p class="rvt-switch-group__title" aria-hidden="true">${esc(g.title)}</p><ul class="rvt-switch-row">${g.items.map(s => `<li class="rvt-switch-item">${switchEl(s, size || 'lg', g.status)}<span class="rvt-switch-item__label" aria-hidden="true">${esc(s.tag)}</span></li>`).join('')}</ul></div>`).join('')}</div>`,
+      wire: stage => {
+        stage.querySelectorAll('.rvt-switch').forEach(sw => sw.addEventListener('click', () => {
+          if (sw.disabled) return;
+          sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
         }));
       }
     },
