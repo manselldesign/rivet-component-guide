@@ -157,8 +157,8 @@ Check these before the page goes live.
 | Spacing rule | Space goes on top only. Components have no outside space, so sections can be added, removed or reordered | Same |
 | Space above the hero | `layout/page-top` (96px). With side navigation the menu starts lower so its title lines up with the hero's first line. The hero has no top or bottom space of its own | `layout/page-top` (60px) |
 | Hero | Statement (one, two or three images), Feature or Split, all optional parts on. Headline is the page's `h1`. No breadcrumbs | Same |
-| Gap, same theme | `layout/section-gap` (80px) | 48px |
-| Gap above a section heading | Section intros and list hubs: `layout/section-gap-heading` (96px) | 60px |
+| Gap, same theme | `layout/section-gap` (80px) | 44px |
+| Gap above a section heading | Section intros and list hubs: `layout/section-gap-heading` (96px) | 56px |
 | Gap, theme change | `layout/section-edge` (128px) on each side, in that side's color. 0 next to an edged component: the color ends on its line | 72px; 0 edged |
 | Edged vs open | Edged (own full-width lines): stat group, hero callout. Everything else is open, including the callout (keeps its darker box on Crimson), list hubs and card rows | Same |
 | Last section before the footer | If colored, keeps `layout/section-edge` inside its color at the bottom. The footer is edged, so it adds none. Related content and contact cards are always Light. When quick links take a different color than the section above, they start with `layout/section-edge` inside their color | 72px |

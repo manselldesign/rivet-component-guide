@@ -133,8 +133,8 @@ Check these before the page goes live.
 | Spacing rule | Space goes on top only. Components have no outside space | Same |
 | Space above the hero | `layout/page-top` (96px) | `layout/page-top` (60px) |
 | Breadcrumbs | In the hero, in the eyebrow's spot, `spacing/8` above the headline | Trail wraps |
-| Gap, same theme | `layout/section-gap` (80px) | 48px |
-| Gap above a section heading | `layout/section-gap-heading` (96px) | 60px |
+| Gap, same theme | `layout/section-gap` (80px) | 44px |
+| Gap above a section heading | `layout/section-gap-heading` (96px) | 56px |
 | Gap, theme change | `layout/section-edge` (128px) on each side. 0 next to an edged component | 72px; 0 edged |
 | Edged vs open | Edged: hero callout. Callouts, the timeline and the footer block are open | Same |
 | Themes | The hero picks its own theme; the rest follow the page. Here every section is Light | Same |

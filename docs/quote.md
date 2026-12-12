@@ -71,7 +71,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Avatar layout:** `rvt-avatar` with `background/brand-container`. The photo has empty alt text because the name sits under it
 - **Layout:** one left-aligned column (`flex-direction: column; align-items: flex-start`), flush left with the page content. On a full-width band the background runs edge to edge
 - **Markup:** `<figure>`, quote in `<blockquote>`, name and title in `<figcaption>`
-- **Space on a page:** none of its own (open component). Theme change next to it: the page adds `layout/section-edge` (128px, 72px Mobile) on that side. Same theme as above: `layout/section-gap` (80px, 48px Mobile)
+- **Space on a page:** none of its own (open component). Theme change next to it: the page adds `layout/section-edge` (128px, 72px Mobile) on that side. Same theme as above: `layout/section-gap` (80px, 44px Mobile)
 
 | Element | Desktop Impact | Desktop Compact | Mobile Impact | Mobile Compact |
 | --- | --- | --- | --- | --- |

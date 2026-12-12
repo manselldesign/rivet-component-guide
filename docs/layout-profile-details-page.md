@@ -139,10 +139,11 @@ Check these before the page goes live.
 | Order | Hero, On this page, sections, series nav, footer block | Same, without On this page |
 | Spacing rule | Space goes on top only. Components have no outside space | Same |
 | Space above the hero | `layout/page-top` (96px) | `layout/page-top` (60px) |
-| Hero | Profile, Contact type. Breadcrumbs in the eyebrow's spot, `spacing/8` above the name | Trail wraps |
+| Hero | Profile, Contact type. Breadcrumbs in the eyebrow's spot, `spacing/8` above the name | Trail wraps. Photo 128px |
 | On this page | Single list hub, Compact, titles and arrows only. Without side navigation only | Hidden |
-| Gap, same theme | `layout/section-gap` (80px) | 48px |
-| Gap above a section heading | `layout/section-gap-heading` (96px), carried by the heading | 60px |
+| Gap, same theme | `layout/section-gap` (80px) | 44px |
+| Gap above a section heading | `layout/section-gap-heading` (96px), carried by the heading | 56px |
+| Section heading to its first paragraph | `spacing/24` (24px). Other paragraphs, including under H3s, keep `spacing/16` | 16px |
 | Gap, theme change | `layout/section-edge` (128px) on each side | 72px |
 | Quote | `layout/section-edge` (128px) above it and above the next section | 72px |
 | Image hub | Photo only: normal gaps | Same |
