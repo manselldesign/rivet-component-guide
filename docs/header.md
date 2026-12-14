@@ -82,6 +82,8 @@ Shared rules: Focus on every link and button in the header is a 2px `border/acce
 
 ### Logo lockup
 
+<p><a class="btn" href="downloads/logo-mark-44.svg" download="logo-mark-44.svg">Download logo-mark<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 7.82578L9 1H7L7 7.82578L4.39153 5.58995L3.08995 7.10846L8 11.3171L12.91 7.10847L11.6085 5.58995L9 7.82578Z M3 13V10H1V13C1 14.1046 1.89543 15 3 15H13C14.1046 15 15 14.1046 15 13V10H13V13H3Z"/></svg></a></p>
+
 | Element | Spec |
 | --- | --- |
 | Which type | Campus is set in the CMS. For everything else, count the name's characters (spaces trimmed): 52 or fewer is Unit, more is Unit long |
