@@ -149,7 +149,7 @@ const start = CMS => {
   const clone = o => JSON.parse(JSON.stringify(o));
   const V = x => (x && typeof x === 'object' && !Array.isArray(x) && 'value' in x) ? x.value : x;
   const optVal = o => typeof o === 'string' ? o : o.value;
-  const NO_SUGGESTED = new Set(['theme', 'heroType']); /* the starting setup already uses the suggested theme and hero */
+  const NO_SUGGESTED = new Set(['theme', 'heroType', 'linkType']); /* the starting setup already uses the suggested theme and hero */
   const optText = (o, id) => { if (typeof o === 'string') return o; const l = o.label || o.value; const m = l.match(/^([^:]+?)(\s*\(suggested\))?:\s*(.+)$/); return m ? m[1] + (m[2] && !NO_SUGGESTED.has(id) ? ' (suggested)' : '') : l; };
   const optNote = o => { if (typeof o === 'string') return ''; const m = (o.label || '').match(/^[^:]+?:\s*(.+)$/); const n = m ? m[1] : (o.note || ''); return n.charAt(0).toUpperCase() + n.slice(1); };
   const revealsFor = (f, v) => { if (!f.reveals) return null; if (Array.isArray(f.reveals)) return v ? f.reveals : null;
@@ -354,8 +354,9 @@ const start = CMS => {
       <p><strong>Crimson shows up in ${b.length} places.</strong> Save it for the one or two sections that matter most.</p>
       <p>Crimson: ${b.map(x => esc(x.join(' + '))).join(', ')}. Crimson sections next to each other count as one.</p></div></div>`;
   };
+  let rendering = 0; /* while the panel is redrawn, cards that come back open are not "opened" by the person */
   const render = () => {
-    const y = form.scrollTop;
+    const y = form.scrollTop; rendering++; setTimeout(() => rendering--, 60);
     form.innerHTML = FIELDS.map(f => fieldHTML(f, [])).join('');
     const note = crimsonAlert(); if (note) form.insertAdjacentHTML('afterbegin', note);
     form.querySelectorAll('[data-count]').forEach(updateCount);
@@ -370,8 +371,12 @@ const start = CMS => {
   const pathOf = s => s.split('.').map(k => /^\d+$/.test(k) ? +k : k);
 
   /* ---------- Editing ---------- */
+  let current = null, keep = null;
+  const sectionOf = el => { const c = el.closest && el.closest('[data-focus]:not([data-focus=""])'); return c ? c.dataset.focus : null; };
+  const goTo = key => { current = key; focusFrame(key); };
   form.addEventListener('input', e => {
     const t = e.target; if (!t.dataset.path) return;
+    keep = sectionOf(t) || keep;
     if (t.type === 'checkbox') return;
     setVal(pathOf(t.dataset.path), t.value);
     const c = t.closest('.field').querySelector('[data-count]'); if (c) updateCount(c);
@@ -380,6 +385,7 @@ const start = CMS => {
   });
   form.addEventListener('change', e => {
     const t = e.target; if (!t.dataset.path || t.type === 'text' || t.tagName === 'TEXTAREA') return;
+    keep = sectionOf(t) || keep;
     setVal(pathOf(t.dataset.path), t.type === 'checkbox' ? t.checked : t.value);
     changed(true, t.id);
   });
@@ -388,6 +394,7 @@ const start = CMS => {
     if (small && first && !card.dataset.focus) small.textContent = first.value;
   };
   form.addEventListener('click', e => {
+    keep = sectionOf(e.target) || keep;
     const seg = e.target.closest('.seg button[data-path]');
     if (seg) { setVal(pathOf(seg.dataset.path), seg.dataset.val); changed(true); return; }
     const len = e.target.closest('[data-len]');
@@ -397,7 +404,7 @@ const start = CMS => {
       const p = pathOf(add.dataset.add), list = get(p);
       if (add.dataset.add === 'content.sections') {
         const name = document.getElementById('add-sec').value; list.push(newSection(name));
-        open.add(P([...p, list.length - 1])); changed(true); focusFrame('s' + (list.length - 1)); return;
+        open.add(P([...p, list.length - 1])); changed(true); goTo('s' + (list.length - 1)); return;
       }
       const f = FIELD_AT[add.dataset.add.replace(/\.\d+/g, '.#')] || {};
       const item = initFields(f.fields); const sf = (f.fields || []).find(x => x.summary && visible(x));
@@ -419,14 +426,17 @@ const start = CMS => {
       const ni = a === 'up' ? i - 1 : a === 'down' ? i + 1 : a === 'copy' ? i + 1 : -1;
       if (was && ni >= 0) open.add(P([...p, ni]));
       changed(true);
-      if (isSec && ni >= 0) focusFrame('s' + ni);
+      if (isSec && ni >= 0) goTo('s' + ni);
     }
   });
   form.addEventListener('toggle', e => {
     const d = e.target; if (!d.matches || !d.matches('details')) return;
     d.open ? open.add(d.dataset.path) : open.delete(d.dataset.path);
-    if (d.open && d.dataset.focus) focusFrame(d.dataset.focus);
+    if (rendering) return;
+    if (d.open && d.dataset.focus) goTo(d.dataset.focus);
   }, true);
+  /* Clicking or tabbing into another section's settings takes the preview to that section. */
+  form.addEventListener('focusin', e => { const k = sectionOf(e.target); if (k && k !== current) goTo(k); });
 
   /* ---------- Preview ---------- */
   const frame = document.getElementById('frame');
@@ -439,6 +449,7 @@ const start = CMS => {
     const nav = !!state.hideNav;
     if (nav !== loadedNav) { loadedNav = nav; frame.src = src(); return; } /* side navigation changes the page frame: reload */
     frame.contentWindow.postMessage({lbCfg: clone(state)}, '*');
+    if (keep) frame.contentWindow.postMessage({lbFocus: keep, quiet: true}, '*'); /* scrolls only if the section left the view */
   };
   let pendingFocus = null;
   const focusFrame = key => { pendingFocus = key; clearTimeout(focusFrame.t); focusFrame.t = setTimeout(() => { frame.contentWindow.postMessage({lbFocus: key}, '*'); pendingFocus = null; }, 260); };

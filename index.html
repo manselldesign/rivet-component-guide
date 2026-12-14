@@ -8998,6 +8998,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }
         if (d.lbFocus) {
           const el = document.querySelector(`[data-lb="${d.lbFocus}"]`);
+          /* quiet: after an edit, keep the section in view; move only if it has scrolled out of sight (no outline) */
+          if (el && d.quiet) { const r = el.getBoundingClientRect(), top = (document.getElementById('site-header') || {offsetHeight: 0}).offsetHeight;
+            if (r.bottom < top + 80 || r.top > window.innerHeight - 80) el.scrollIntoView({block: 'start'}); return; }
           if (el) { el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
             el.classList.remove('lb-flash'); void el.offsetWidth; el.classList.add('lb-flash'); }
         }
