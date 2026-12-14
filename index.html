@@ -5800,7 +5800,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     globe: {fill: ['M25.343 19.383C26.961 16.52 29.03 14.803 31.2 14.462V31.2H22.41C22.525 26.553 23.637 22.4 25.343 19.383Z', 'M23.95 18.595C22.089 21.887 20.925 26.321 20.809 31.2H14.418C14.75 23.775 19.682 17.547 26.433 15.298C25.501 16.207 24.667 17.327 23.95 18.595Z', 'M20.809 32.8H14.418C14.75 40.225 19.682 46.452 26.433 48.701C25.501 47.793 24.667 46.673 23.95 45.404C22.089 42.113 20.925 37.679 20.809 32.8Z', 'M31.2 32.8H22.41C22.525 37.447 23.637 41.6 25.343 44.617C26.961 47.48 29.03 49.197 31.2 49.537V32.8Z', 'M38.657 44.617C37.039 47.48 34.97 49.197 32.8 49.537V32.8H41.59C41.475 37.447 40.363 41.6 38.657 44.617Z', 'M40.05 45.404C41.911 42.113 43.075 37.679 43.191 32.8H49.582C49.25 40.225 44.318 46.452 37.567 48.701C38.499 47.793 39.333 46.673 40.05 45.404Z', 'M43.191 31.2H49.582C49.25 23.775 44.318 17.547 37.567 15.298C38.499 16.207 39.333 17.327 40.05 18.595C41.911 21.887 43.075 26.321 43.191 31.2Z', 'M32.8 31.2H41.59C41.475 26.553 40.363 22.4 38.657 19.383C37.039 16.52 34.97 14.803 32.8 14.462V31.2Z'],
       art: ['M51.2 32C51.2 42.604 42.604 51.2 32 51.2C21.396 51.2 12.8 42.604 12.8 32C12.8 21.396 21.396 12.8 32 12.8C42.604 12.8 51.2 21.396 51.2 32ZM31.2 14.462C29.03 14.803 26.961 16.52 25.343 19.383C23.637 22.4 22.525 26.553 22.41 31.2H31.2V14.462ZM20.809 31.2C20.925 26.321 22.089 21.887 23.95 18.595C24.667 17.327 25.501 16.207 26.433 15.298C19.682 17.547 14.75 23.775 14.418 31.2H20.809ZM14.418 32.8H20.809C20.925 37.679 22.089 42.113 23.95 45.404C24.667 46.673 25.501 47.793 26.433 48.701C19.682 46.452 14.75 40.225 14.418 32.8ZM22.41 32.8H31.2V49.537C29.03 49.197 26.961 47.48 25.343 44.617C23.637 41.6 22.525 37.447 22.41 32.8ZM32.8 49.537C34.97 49.197 37.039 47.48 38.657 44.617C40.363 41.6 41.475 37.447 41.59 32.8H32.8V49.537ZM43.191 32.8C43.075 37.679 41.911 42.113 40.05 45.404C39.333 46.673 38.499 47.793 37.567 48.701C44.318 46.452 49.25 40.225 49.582 32.8H43.191ZM49.582 31.2H43.191C43.075 26.321 41.911 21.887 40.05 18.595C39.333 17.327 38.499 16.207 37.567 15.298C44.318 17.547 49.25 23.775 49.582 31.2ZM41.59 31.2H32.8V14.462C34.97 14.803 37.039 16.52 38.657 19.383C40.363 22.4 41.475 26.553 41.59 31.2Z']}
   };
-  const statSticker = name => STAT_STICKER[name] ? `<span class="rvt-stat__sticker"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">${STAT_STICKER[name].fill.map(d => `<path class="fill" d="${d}"/>`).join('')}${STAT_STICKER[name].art.map(d => `<path class="art" fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg></span>` : '';
+  /* Library stickers (2026-12-14): stickers/rivet-stickers.json holds every sticker from the ★Rivet 3 Stickers Figma library (Crimson art on an 80 × 80 box,
+     class fill/art). The layout builder loads it into window.__LBSTK; when a sticker is there, it is drawn from the library. */
+  const lbLibSticker = name => { const m = window.__LBSTK; return m && name && m[name] ? `<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">${m[name]}</svg>` : ''; };
+  const statSticker = name => lbLibSticker(name) ? `<span class="rvt-stat__sticker">${lbLibSticker(name)}</span>` : STAT_STICKER[name] ? `<span class="rvt-stat__sticker"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">${STAT_STICKER[name].fill.map(d => `<path class="fill" d="${d}"/>`).join('')}${STAT_STICKER[name].art.map(d => `<path class="art" fill-rule="evenodd" clip-rule="evenodd" d="${d}"/>`).join('')}</svg></span>` : '';
   /* One stat group. type: 'default' (four across) or 'grid' (two by two). Each stat: {sticker?, number, label}. */
   const statGroupEl = (type, stats, note) => `<div class="rvt-stat-group${type === 'grid' ? ' rvt-stat-group--grid' : ''}">
       <ul class="rvt-stat-group__grid">${stats.map(st => `<li class="rvt-stat">${statSticker(st.sticker)}<p class="rvt-stat__body"><span class="rvt-stat__number"><span class="sr-only">${esc(st.number)}</span><span class="rvt-stat__count" aria-hidden="true">${esc(st.number)}</span></span><span class="rvt-stat__label">${esc(st.label)}</span></p></li>`).join('')}</ul>
@@ -8808,7 +8811,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       const tags = lbOn(c.showTags) ? (lbO(c.showTags).tags || []).map(x => lbT(x.tag)).filter(Boolean) : [];
       let html = lpWith(CARDS, layout, {eyebrow: lbT(c.eyebrow), title, desc, list, meta: lbT(c.metadata), tags}, () => cardEl('vertical', layout, type === 'Compact' ? 'compact' : 'default', 'outlined'));
       if (layout === 'image') html = lpImg(html, lbPic(i), '');
-      if (layout === 'sticker') { const ks = Object.keys(CG_CARD_STICKER); html = html.replace(/<span class="rvt-card__sticker">[\s\S]*?<\/svg><\/span>/, `<span class="rvt-card__sticker"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">${CG_CARD_STICKER[ks[i % ks.length]]}</svg></span>`); }
+      if (layout === 'sticker') { const ks = Object.keys(CG_CARD_STICKER), lib = lbLibSticker(lbV(lbO(c.picture).sticker));
+        html = html.replace(/<span class="rvt-card__sticker">[\s\S]*?<\/svg><\/span>/, `<span class="rvt-card__sticker">${lib || `<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">${CG_CARD_STICKER[ks[i % ks.length]]}</svg>`}</span>`); }
       if (!lbOn(c.featured)) html = html.replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '');
       return lbStrip(html.replace(/\s*<div class="rvt-card__foot">\s*<\/div>/, ''));
     };
@@ -8891,7 +8895,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const lbQuote = s => `<section class="lp-band lp-band--quote${lbCrim(s.theme) ? ' rvt-theme-crimson' : ''}">${lpQuote(lbT(s.quotation) || 'Quotation', lbT(s.source) || 'Name', lbT(s.sourceTitle))
       .replace(/\s*<span class="rvt-quote__title">\s*<\/span>/, '')}</section>`;
     const lbCallout = s => lpSection(lbNoActions(lbDrop(lbDrop(lpH(lpSwap(CALLOUTS, {sticker: {eyebrow: lbT(s.eyebrow), title: lbT(s.title) || 'Callout title', desc: lbT(s.description),
-      links: lbOn(s.showLinks) ? lbLabels(lbO(s.showLinks).links) : []}}, () => calloutEl('left-sticker', 'strong')), 'rvt-callout__title', 2), 'rvt-callout__eyebrow'), 'rvt-callout__desc')));
+      links: lbOn(s.showLinks) ? lbLabels(lbO(s.showLinks).links) : []}}, () => calloutEl('left-sticker', 'strong')), 'rvt-callout__title', 2), 'rvt-callout__eyebrow'), 'rvt-callout__desc'))
+      .replace(/(<span class="rvt-callout__sticker">)<svg[\s\S]*?<\/svg>/, (m, open) => lbLibSticker(lbV(s.sticker)) ? open + lbLibSticker(lbV(s.sticker)) : m));
     const LB_CONTACTS = [CONTACTS.default, LP_CAREER.contact, CONTACTS.avatar];
     const LB_QUICK = ['Apply now', 'Request information', 'Plan a campus visit', 'Tuition and costs', 'Talk to an admissions counselor'];
     const lbFooter = f => {
@@ -9014,14 +9019,16 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.rvtTheme) frameTheme(e.data.rvtTheme); });
     /* Layout builder: redraw with new settings in place (keeps the scroll spot); lbFocus scrolls to a section and outlines it for a moment. */
     if (LB) {
+      const lbRedraw = () => { const y = window.scrollY;
+        lbPaint(); frameTheme('light'); demos['card-contact'].wire(app); demos.accordion.wire(app);
+        document.documentElement.classList.remove('rv-on'); window.scrollTo(0, y); };
+      /* Library stickers: load once, then redraw so picked stickers show. */
+      fetch('stickers/rivet-stickers.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+        if (!j) return; window.__LBSTK = Object.fromEntries(j.stickers.map(x => [x.n, x.s])); lbRedraw(); }).catch(() => {});
       window.addEventListener('message', e => {
         if (e.source !== window.parent) return;
         const d = e.data || {};
-        if (d.lbCfg) {
-          window.__lbCfg = d.lbCfg; const y = window.scrollY;
-          lbPaint(); frameTheme('light'); demos['card-contact'].wire(app); demos.accordion.wire(app);
-          document.documentElement.classList.remove('rv-on'); window.scrollTo(0, y);
-        }
+        if (d.lbCfg) { window.__lbCfg = d.lbCfg; lbRedraw(); }
         if (d.lbFocus) {
           const el = document.querySelector(`[data-lb="${d.lbFocus}"]`);
           /* quiet: after an edit, keep the section in view; move only if it has scrolled out of sight (no outline) */

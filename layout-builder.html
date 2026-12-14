@@ -104,6 +104,22 @@ a.btn{text-decoration:none;white-space:nowrap}
 .multi__add select{width:auto;flex:1}
 .multi__label{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-weight:600}
 .multi__label small{font-weight:400;color:#666}
+/* Sticker picker (2026-12-14): every sticker from the ★Rivet 3 Stickers Figma library (stickers/rivet-stickers.json) */
+.stk-art{display:block;flex:none;border-radius:50%;background:#EDDDC4}.stk-art .fill{fill:#fff}.stk-art .art{fill:#990000}
+.stk-btn{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:1px solid #adb5bd;border-radius:3px;background:#fff;text-align:left;font-size:14px;color:#212529}
+.stk-btn:hover{background:#f8f9fa}.stk-btn .stk-art{width:36px;height:36px}.stk-btn__name{flex:1}.stk-btn__go{font-size:13px;color:#2b4e72}
+.stk-none{display:grid;place-items:center;width:36px;height:36px;border:1px dashed #adb5bd;border-radius:50%;font-size:11px;color:#666}
+.stk-dlg{width:min(720px,92vw);max-height:84vh;padding:0;border:1px solid #ced4da;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.stk-dlg::backdrop{background:rgba(33,37,41,.45)}
+.stk-dlg__head{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #dee2e6;background:#fff}
+.stk-dlg__head h2{margin:0;font-size:16px;flex:none}.stk-dlg__head input{flex:1}
+.stk-dlg__body{padding:4px 16px 16px}
+.stk-dlg__cat{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.stk-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:4px;background:none;font-size:11px;color:#495057;overflow-wrap:anywhere}
+.stk-opt:hover{background:#f1f3f5;border-color:#dee2e6}.stk-opt[aria-pressed=true]{border-color:#4a6c8f;background:#eef3f8;color:#212529;font-weight:600}
+.stk-opt .stk-art{width:48px;height:48px}
+.stk-dlg__empty{margin:16px 0;color:#666}
 @media (prefers-reduced-motion:reduce){.card>summary .chev{transition:none}}
 </style>
 </head>
@@ -131,6 +147,10 @@ a.btn{text-decoration:none;white-space:nowrap}
       <button class="btn" type="button" id="reset">Reset to suggested</button>
     </div>
   </aside>
+  <dialog class="stk-dlg" id="stk-dlg" aria-labelledby="stk-dlg-t">
+    <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose a sticker</h2><label for="stk-q" style="position:absolute;left:-9999px">Search stickers</label><input type="search" id="stk-q" placeholder="Search by name or category"><button type="button" class="btn" id="stk-close">Close</button></div>
+    <div class="stk-dlg__body" id="stk-list"></div>
+  </dialog>
   <button class="split" id="split" type="button" aria-label="Resize the settings panel"></button>
   <main class="stage" id="stage">
     <div class="stage__bar">
@@ -148,13 +168,17 @@ a.btn{text-decoration:none;white-space:nowrap}
 </div>
 <script>
 /* The layout's CMS controls come from cms/<layout>.json, the same file as the layout's CMS form example. */
-const start = CMS => {
+const start = (CMS, LIB) => {
   /* ---------- What the builder shows ----------
      Content and visual controls only. Left out: page basics and advanced settings, links, files and alt text, shared contact blocks,
      and internal labels. Card and section photos use sample photos. */
   const SKIP_TYPES = new Set(['file', 'link', 'block', 'note']);
   const SKIP_IDS = new Set(['alt', 'internalLabel', 'advanced', 'shape']);
-  const STICKERS = [['None', 'None'], ['cap', 'Graduation cap'], ['campus-center', 'Campus center'], ['globe', 'Globe'], ['dollar-sign', 'Dollar sign'], ['lightbulb', 'Lightbulb']];
+  /* Stickers: the full ★Rivet 3 Stickers Figma library, exported to stickers/rivet-stickers.json. */
+  const STK = (LIB && LIB.stickers) || [], STK_BY = Object.fromEntries(STK.map(x => [x.n, x]));
+  const STK_CATS = (LIB && LIB.categories) || [];
+  const stkArt = (name, size) => STK_BY[name] ? `<svg class="stk-art" viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">${STK_BY[name].s}</svg>` : '';
+  const stkLabel = name => String(name || '').replace(/-/g, ' ').replace(/\biu\b/g, 'IU').replace(/\bai\b/g, 'AI').replace(/\bcss\b/g, 'CSS').replace(/\busa\b/g, 'USA').replace(/^./, c => c.toUpperCase());
   const EXTRA_HELP = {body: 'Leave a blank line between paragraphs. Start a line with ## for a subheading.'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -270,21 +294,23 @@ const start = CMS => {
   const P = path => path.join('.');
   const summaryOf = (fields, item) => { const f = (fields || []).find(f => f.summary && visible(f)); return f ? String(V(item[f.id]) ?? '') : ''; };
 
-  /* One field. path = where its value lives in state. ctx.sticker: sticker pickers are shown only where the example uses them. */
+  /* A sticker picker shown for the first time: stats start with none (they're optional, all four or none); a callout, an essay or a sticker card starts on a sticker. */
+  const stkStart = (p, ctx) => ctx.stat ? '' : p.includes('picture') ? 'book' : ctx.essay ? 'lightbulb' : 'megaphone';
+  /* One field. path = where its value lives in state. ctx.stat: inside a stat group (stickers optional there). */
   const fieldHTML = (f, path, ctx = {}) => {
     if (f.type === 'heading') return `<h2 class="heading">${esc(f.text === 'Index Page' ? 'Page' : f.text)}</h2>`;
-    if (!visible(f) || (f.type === 'sticker' && !ctx.sticker)) return '';
+    if (!visible(f)) return '';
     const p = [...path, f.id], id = 'f-' + P(p).replace(/[^a-zA-Z0-9]/g, '-');
     /* A control shown for the first time (a new type, a box just checked) starts on its CMS default. Cards carry over when the card type changes. */
     if (get(p) === undefined && f.type !== 'heading') {
       const parent = get(path) || {};
       const carried = f.id === 'cards' ? (parent.cards || (parent.gridLayout || {}).cards) : null;
-      setAt(p, carried ? clone(carried) : f.id === 'cards' ? [1, 2, 3].map(n => ({title: 'Card ' + n})) : initField(f));
+      setAt(p, carried ? clone(carried) : f.id === 'cards' ? [1, 2, 3].map(n => ({title: 'Card ' + n})) : f.type === 'sticker' ? stkStart(p, ctx) : initField(f));
     }
     const val = V(get(p));
     const helpText = [f.help, f.id === 'body' && ctx.essay ? EXTRA_HELP.body : ''].filter(Boolean).join(' ');
     const help = helpText ? `<p class="field__help">${esc(helpText)}</p>` : '';
-    const reveal = list => list ? `<div class="reveal">${list.map(c => fieldHTML(c, p, {...ctx, sticker: ctx.sticker || f.id === 'showSticker'})).join('')}</div>` : '';
+    const reveal = list => list ? `<div class="reveal">${list.map(c => fieldHTML(c, p, ctx)).join('')}</div>` : '';
     const label = `<label for="${id}">${esc(f.label)}${f.maxChars ? ` <span class="count" data-count="${f.maxChars}"></span>` : ''}</label>`;
     switch (f.type) {
       case 'group': {
@@ -296,7 +322,12 @@ const start = CMS => {
       case 'text': return `<div class="field">${label}<input type="text" id="${id}" data-path="${esc(P(p))}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}">${help}</div>`;
       case 'textarea': case 'wysiwyg': return `<div class="field">${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="${f.id === 'body' && ctx.essay ? 6 : 3}">${esc(val)}</textarea>${help}${hasLinkTool(f) ? textLinksHTML(f, path, val) : ''}</div>`;
       case 'checkbox': return `<div class="field"><label class="check" for="${id}"><input type="checkbox" id="${id}" data-path="${esc(P(p))}"${val ? ' checked' : ''}>${esc(f.label)}</label>${help}${reveal(revealsFor(f, val))}</div>`;
-      case 'sticker': return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-path="${esc(P(p))}">${STICKERS.map(([v, t]) => `<option value="${v}"${(val || 'None') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
+      case 'sticker': {
+        const name = STK_BY[val] ? val : '', optional = !!ctx.stat;
+        return `<div class="field"><span class="field__label" id="${id}-l">${esc(f.label)}</span>
+          <button type="button" class="stk-btn" id="${id}" data-stk="${esc(P(p))}" data-optional="${optional}" aria-labelledby="${id}-l ${id}-v" aria-haspopup="dialog">
+          ${name ? stkArt(name, 36) : '<span class="stk-none" aria-hidden="true">None</span>'}<span class="stk-btn__name" id="${id}-v">${esc(name ? stkLabel(name) : optional ? 'None' : 'Sample sticker')}</span><span class="stk-btn__go">Change</span></button>${help}</div>`;
+      }
       case 'dropdown': {
         const cur = f.options.find(o => optVal(o) === val), note = cur ? optNote(cur) : '';
         return `<div class="field">${label}<select id="${id}" data-path="${esc(P(p))}">${f.options.map(o => `<option value="${esc(optVal(o))}"${optVal(o) === val ? ' selected' : ''}>${esc(optText(o, f.id))}</option>`).join('')}</select>
@@ -340,7 +371,7 @@ const start = CMS => {
         const sub = comp.title || (comp.showIntro || {}).introTitle || (comp.layout || {}).title || (comp.layout || {}).eyebrow || comp.quotation || '';
         title = `<span class="num">${i + 1}</span><span class="sum">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
         dot = theme ? `<span class="theme-dot${theme === 'Crimson' ? ' theme-dot--crimson' : ''}" title="${esc(theme)}"></span>` : '';
-        inner = fieldHTML(COMPONENT_FIELD, ip, {...ctx, essay: name === 'Text essay', sticker: name === 'Stat group'});
+        inner = fieldHTML(COMPONENT_FIELD, ip, {...ctx, essay: name === 'Text essay', stat: name === 'Stat group'});
       } else {
         title = `<span class="sum">${esc(f.itemLabel || 'Item')} ${i + 1}${summaryOf(fields, it) ? `<small>${esc(summaryOf(fields, it))}</small>` : ''}</span>`;
         inner = fields.map(c => fieldHTML(c, ip, ctx)).join('');
@@ -482,6 +513,32 @@ const start = CMS => {
   /* Clicking or tabbing into another section's settings takes the preview to that section. */
   form.addEventListener('focusin', e => { const k = sectionOf(e.target); if (k && k !== current) goTo(k); });
 
+  /* ---------- Sticker picker ---------- */
+  const dlg = document.getElementById('stk-dlg'), stkQ = document.getElementById('stk-q'), stkList = document.getElementById('stk-list');
+  let stkTarget = null;
+  const stkDraw = () => {
+    const q = stkQ.value.trim().toLowerCase(), cur = stkTarget ? V(get(pathOf(stkTarget.dataset.stk))) : '';
+    const hit = x => !q || x.n.includes(q.replace(/\s+/g, '-')) || stkLabel(x.n).toLowerCase().includes(q) || x.c.some(c => c.toLowerCase().includes(q));
+    const opt = x => `<button type="button" class="stk-opt" data-pick="${esc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 48)}<span>${esc(stkLabel(x.n))}</span></button>`;
+    const none = stkTarget && stkTarget.dataset.optional === 'true' && !q ? `<div class="stk-grid"><button type="button" class="stk-opt" data-pick="" aria-pressed="${!cur}"><span class="stk-none" style="width:48px;height:48px" aria-hidden="true">None</span><span>No sticker</span></button></div>` : '';
+    const groups = STK_CATS.map(c => { const list = STK.filter(x => x.c.includes(c) && hit(x)); return list.length ? `<h3 class="stk-dlg__cat">${esc(c)} <small>${list.length}</small></h3><div class="stk-grid">${list.map(opt).join('')}</div>` : ''; }).join('');
+    stkList.innerHTML = none + (groups || `<p class="stk-dlg__empty">No stickers match “${esc(stkQ.value)}”.</p>`);
+  };
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-stk]'); if (!b) return;
+    stkTarget = b; stkQ.value = ''; stkDraw(); dlg.showModal();
+    const on = stkList.querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({block: 'center'}); stkQ.focus();
+  });
+  stkQ.addEventListener('input', stkDraw);
+  stkList.addEventListener('click', e => {
+    const o = e.target.closest('[data-pick]'); if (!o || !stkTarget) return;
+    const id = stkTarget.id; keep = sectionOf(stkTarget) || keep;
+    setVal(pathOf(stkTarget.dataset.stk), o.dataset.pick); dlg.close(); changed(true, id);
+  });
+  document.getElementById('stk-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); /* click outside the box closes it */
+  dlg.addEventListener('close', () => { if (stkTarget && document.getElementById(stkTarget.id)) document.getElementById(stkTarget.id).focus(); });
+
   /* ---------- Preview ---------- */
   const frame = document.getElementById('frame');
   let loadedNav = null, timer = 0;
@@ -533,8 +590,10 @@ const start = CMS => {
 
   render(); send(); fit();
 };
-fetch('cms/layout-index-page.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(CMS => { CMS.slug = 'layout-index-page'; start(CMS); })
+Promise.all([
+  fetch('cms/layout-index-page.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('stickers/rivet-stickers.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)
+]).then(([CMS, LIB]) => { CMS.slug = 'layout-index-page'; start(CMS, LIB); })
   .catch(() => { document.getElementById('form').innerHTML = '<p class="field__help">The layout settings could not be loaded. Try reloading the page.</p>'; });
 </script>
 </body>
