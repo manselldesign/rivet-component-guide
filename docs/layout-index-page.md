@@ -113,6 +113,7 @@ Same on every layout. Always last, in this order. Only the footer is required. Q
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
+- **Header buttons:** The site's buttons (like Visit and Apply), set for this page, or none. See [Header](#header/cms)
 - **Footer block theme:** One setting for quick links and the footer together, picked on each page: Light (suggested) or Crimson. Related content and contact cards are always Light. They have no theme setting
 - **Header, side navigation and breadcrumbs:** Come from the site and template
 
@@ -143,7 +144,7 @@ Check these before the page goes live.
 
 | Element | Desktop, with side navigation | Desktop, without side navigation | Mobile |
 | --- | --- | --- | --- |
-| Header | Full width, stays at the top. Light unless the whole page is Dark | Same | Same |
+| Header | Full width, stays at the top. Always Light, from the site settings | Same | Same |
 | Side navigation | 280px, pinned left under the header, full height. 1px `--rvt-border-default` on the right. No current item: the menu title is this page. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
 | Page container | 1160px column beside the 280px menu (1440 total), 1080px of content. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header, footer and color bands span the window | Full width |

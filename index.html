@@ -2880,6 +2880,76 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.rvt-footer__home,.rvt-footer__link,.rvt-footer__social-link,.rvt-footer__social-link svg{transition:none}}
 
+/* ---------- rvt-header example (Header page, Developer spec checklist) (2026-12-14) ----------
+   Types: Default (Campus lockup, main navigation, Visit and Apply, Search) and App (Unit lockup, main navigation, Search, account button).
+   Sizes follow the header's own width (container query), so the example shows the layout that fits the room it has:
+   1024px and wider = Desktop, 768-1023px = tablet, under 768px = Mobile.
+   Desktop: spacing/20 top, spacing/24 sides, spacing/16 bottom. Top row: lockup left, tools right, vertically centered.
+   Main navigation on its own row, spacing/16 above, items 24px tall and spacing/24 apart. 1px border/default along the bottom, drawn inside (120px in all).
+   Nav item: action/sm/regular (14 / 20px, weight 350, width 110%) text/strong, spacing/4 to a 20px boxed chevron (rvt-dropdown, Header type).
+   Hover: text/accent. Current section: weight 600, text/strong.
+   Tools: Default = Visit and Apply (Normal CTA, Medium) then Search, spacing/16 apart. App = Search then the account button, spacing/8 apart.
+   Under 1024px: the navigation moves into the Menu button, which always shows after Search. Search and Menu line up with the top of the 44px tab (6px down).
+   The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
+   buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
+   Logo: Default lockup (background/brand-strong tab, icon/on-brand-fixed trident) on Light; Inverse lockup on Dark and Crimson. */
+.rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:2}
+.rvt-header{box-sizing:border-box;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);
+  box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default);padding:var(--rvt-spacing-16) var(--rvt-spacing-16) var(--rvt-spacing-12)}
+/* Under 1024px the top row is a grid: lockup, Search, Menu; Visit and Apply on a second row. The lockup keeps spacing/16 + the spacing/8 column gap (24px) from Search. */
+.rvt-header__top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:var(--rvt-spacing-8);row-gap:var(--rvt-spacing-12)}
+.rvt-header__top>.rvt-lockup{grid-column:1;grid-row:1;padding-right:var(--rvt-spacing-16)}
+.rvt-header .rvt-lockup__mark{width:37px;height:44px}
+:root.rvt-theme-light .rvt-header .rvt-lockup__tab{fill:var(--rvt-background-brand-strong)}
+:root.rvt-theme-light .rvt-header .rvt-lockup__trident{fill:var(--rvt-icon-on-brand-fixed)}
+:root.rvt-theme-light .rvt-header .rvt-lockup__campus{color:var(--rvt-text-default)}
+.rvt-header__tools{display:contents}
+.rvt-header .rvt-header__search{grid-column:2;grid-row:1;align-self:start;margin-top:var(--rvt-spacing-6)}
+.rvt-header .rvt-header__menu{grid-column:3;grid-row:1;align-self:start;margin-top:var(--rvt-spacing-6)}
+.rvt-header__ctas{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:var(--rvt-spacing-8)}
+.rvt-header__nav{display:none}
+.rvt-header__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-header__list>li{display:flex;align-items:center;height:var(--rvt-spacing-24);margin:0}
+.rvt-header__link{color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header .rvt-dropdown__link:hover,.rvt-header__link:hover{color:var(--rvt-text-accent);text-decoration:none}
+.rvt-header__link[aria-current]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-header__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
+/* Header buttons: rvt-button Form, Medium (component/button/height-md, 32px), 1px component/button/form-border, component/button/form-text. */
+.rvt-header__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);flex:none;height:var(--rvt-component-button-height-md);
+  min-width:var(--rvt-component-button-height-md);margin:0;padding:0;cursor:pointer;border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;
+  background:transparent;color:var(--rvt-component-button-form-text);-webkit-appearance:none;appearance:none;
+  transition:border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__button:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
+.rvt-header__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-header__account{padding:0 var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-header__account svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-header--app .rvt-header__account{display:none}
+.rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__cta:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-header__cta:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-header :is(.rvt-header__button,.rvt-header__cta):focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
+@container rvt-header (max-width:374.98px){.rvt-header__top>.rvt-lockup{padding-right:var(--rvt-spacing-8)}}
+@container rvt-header (min-width:768px){.rvt-header{padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-12)}}
+@container rvt-header (min-width:1024px){
+  .rvt-header{padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-16)}
+  .rvt-header__top{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16)}
+  .rvt-header__top>.rvt-lockup{flex:0 1 auto;padding-right:0}
+  .rvt-header__tools{display:flex;align-items:center;gap:var(--rvt-spacing-16)}
+  .rvt-header .rvt-header__search,.rvt-header .rvt-header__menu{margin-top:0}
+  .rvt-header--app .rvt-header__tools{gap:var(--rvt-spacing-8)}
+  .rvt-header__ctas{gap:var(--rvt-spacing-16)}
+  .rvt-header .rvt-header__menu{display:none}
+  .rvt-header--app .rvt-header__account{display:inline-flex}
+  .rvt-header__nav{display:block;padding-top:var(--rvt-spacing-16)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-header__link,.rvt-header__button,.rvt-header__cta,.rvt-header__cta svg{transition:none}}
+
 /* ---------- Two-row header, as in the v1.3 Bloomington prototype ----------
    Row 1 (80px): the logo lockup with a 44px mark (37 x 44, as in the prototype), spacing/20 above and spacing/16 below; the Menu button on small screens.
    Row 2 (40px): the guide's sections, Components, Layouts, then Foundations: body/xs/regular (14 / 20px, weight 350, width 110%), text/strong,
@@ -2945,6 +3015,17 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__menu,body.is-frame:not(.has-rail) .site-header__menu[hidden]{display:flex;grid-column:3;grid-row:1} /* Menu always shows on Mobile, as in the prototype (it opens nothing in the example without a side menu) */
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
+/* Layout example headers follow the rvt-header component (2026-12-14): Desktop spacing/16 under the lockup row and under the nav row (120px in all),
+   nav items with a 20px menu box, hover text/accent with no underline, the current section weight 600. The guide's own header keeps its 12px rows. */
+@media (min-width:1024px){
+  body.is-frame{--header-h:120px}
+  body.is-frame .site-header__bar,body.is-frame .site-nav{padding-bottom:var(--rvt-spacing-16)}
+}
+body.is-frame .site-nav{align-items:center}
+body.is-frame .site-nav>.rvt-dropdown{height:var(--rvt-spacing-24)}
+body.is-frame .site-nav__link{padding:0}
+body.is-frame .site-nav__link:hover{color:var(--rvt-text-accent);text-decoration:none}
+body.is-frame .site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-600)}
 @media (max-width:1023.98px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
 /* Header on tablet and mobile (2026-12-12): the space above the lockup and icons matches the side padding (spacing/16 Mobile, spacing/24 tablet),
    and the mobile menu's head follows so nothing jumps when it opens. Search and Menu stay lined up with the 44px tab (6px down) however tall
@@ -5295,6 +5376,64 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       if (link) link.addEventListener('click', e => e.preventDefault());
     });
   };
+  /* rvt-header example (see demos.header). Default: Bloomington campus site. App: a sign-in app from a unit (Office of the Registrar).
+     Nav items with a menu use the rvt-dropdown Header type (the label is the section link, the 20px boxed chevron opens the menu). */
+  const HDR_MARK = `<svg class="rvt-lockup__mark" viewBox="0 0 37 44" width="37" height="44" aria-hidden="true" focusable="false"><path class="rvt-lockup__tab" d="M0 0h37v44H0z"/><path class="rvt-lockup__trident" d="M23 10.5V13h1.5v13.5H21v-18h2V6h-9v2.5h2v18h-3.5V13H14v-2.5H6V13h1.5v15l3.5 3.5h5V35h-2v3h9v-3h-2v-3.5h5l3.5-3.5V13H31v-2.5z"/></svg>`;
+  const HDR_USER12 = 'M7 3a1 1 0 1 0-2 0 1 1 0 0 0 2 0m2 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0m0 7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zm2 2H1v-2a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3z'; // rvt-user-12
+  const HDR_MENU16 = 'M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z'; // rvt-menu
+  const HDR = {
+    default: {
+      home: 'Indiana University Bloomington, home', current: 'Campus Life',
+      nav: [
+        {label: 'Academics', items: ['Degrees & Majors', 'Schools', 'Experiential Learning', 'Classes & Registration', 'Academic Calendars']},
+        {label: 'Admissions', items: ['How to Apply', 'Visit IU', 'Admission Counselors', 'Class Profile', 'Steps to Enroll']},
+        {label: 'Cost & Aid', items: ['Cost of Attendance', 'Financial Aid', 'Scholarships', 'Pay Your Bill']},
+        {label: 'Campus Life', items: ['Housing & Dining', 'Student Organizations', 'Athletics & Recreation', 'Arts and Culture', 'Campus Safety']},
+        {label: 'Research', items: ['Research Centers', 'Student Research', 'Innovation & Entrepreneurship']},
+        {label: 'Alumni & Giving', items: ['IU Alumni Association', 'Give to IU', 'Homecoming']},
+        {label: 'About', items: ['Leadership', 'Campus Map', 'Jobs at IU', 'Contact Us']}
+      ]
+    },
+    app: {
+      home: 'Indiana University Office of the Registrar, home', current: 'Registration', name: 'Office of the Registrar', initials: 'JM', person: 'Jordan Morgan',
+      nav: [
+        {label: 'Registration', items: ['Search classes', 'Add or drop classes', 'Waitlists', 'Registration holds']},
+        {label: 'My schedule'},
+        {label: 'Grades'},
+        {label: 'Transcripts', items: ['Order a transcript', 'Track an order']},
+        {label: 'Forms'}
+      ]
+    }
+  };
+  const hdrNavItem = (type, n, i, current) => {
+    const cur = n.label === current ? ' aria-current="true"' : '';
+    if (!n.items) return `<li><a class="rvt-header__link" href="#header"${cur}>${esc(n.label)}</a></li>`;
+    const id = `hdr-menu-${type}-${i}`;
+    return `<li><div class="rvt-dropdown rvt-dropdown--header" data-rvt-dropdown>
+        <a class="rvt-header__link rvt-dropdown__link" href="#header"${cur}>${esc(n.label)}</a>
+        <button class="rvt-dropdown__chevron" type="button" data-dropdown-toggle aria-expanded="false" aria-controls="${id}">
+          <span class="sr-only">${esc(n.label)} menu</span>
+          <svg class="is-down" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${DD_ICON.chevronDown12}"/></svg><svg class="is-up" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${DD_ICON.chevronUp12}"/></svg>
+        </button>
+        <ul class="rvt-dropdown__menu" id="${id}" aria-label="${esc(n.label)}">${n.items.map(l => `<li><a class="rvt-dropdown__item" href="#header" data-label="${esc(l)}">${esc(l)}</a></li>`).join('')}</ul>
+      </div></li>`;
+  };
+  const headerEl = type => {
+    const h = HDR[type] || HDR.default;
+    const app = type === 'app';
+    const lockup = app
+      ? `<a class="rvt-lockup rvt-lockup--unit" href="#header" aria-label="${esc(h.home)}">${HDR_MARK}<span class="rvt-lockup__text"><span class="rvt-lockup__iu">Indiana University</span><span class="rvt-lockup__name">${esc(h.name)}</span></span></a>`
+      : `<a class="rvt-lockup rvt-lockup--campus" href="#header" aria-label="${esc(h.home)}">${HDR_MARK}<span class="rvt-lockup__text"><span class="rvt-lockup__iu">Indiana University</span><span class="rvt-lockup__campus">Bloomington</span></span></a>`;
+    const search = `<button class="rvt-header__button rvt-header__search" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg><span class="sr-only">Search</span></button>`;
+    const menu = `<button class="rvt-header__button rvt-header__menu" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${HDR_MENU16}"/></svg><span class="sr-only">Menu</span></button>`;
+    const tools = app
+      ? `${search}<button class="rvt-header__button rvt-header__account" type="button"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${HDR_USER12}"/></svg><span aria-hidden="true">${esc(h.initials)}</span><span class="sr-only">Account for ${esc(h.person)}</span></button>${menu}`
+      : `<div class="rvt-header__ctas">${['Visit', 'Apply'].map(t => `<a class="rvt-header__cta" href="#header">${t}${icon12('arrowRight')}</a>`).join('')}</div>${search}${menu}`;
+    return `<div class="rvt-header-wrap"><header class="rvt-header rvt-header--${app ? 'app' : 'default'}">
+      <div class="rvt-header__top">${lockup}<div class="rvt-header__tools">${tools}</div></div>
+      <nav class="rvt-header__nav" aria-label="Main"><ul class="rvt-header__list">${h.nav.map((n, i) => hdrNavItem(app ? 'app' : 'default', n, i, h.current)).join('')}</ul></nav>
+    </header></div>`;
+  };
   /* rvt-footer example (see demos.footer). The trident is the footer's own 22 x 28 mark. */
   const FOOTER_TRIDENT = 'M7.36801 28V25.0528H8.84162L8.84255 22.1053H4.42172L1.4745 19.158L1.47365 5.89474L0 5.89475V3.68434H7.36805L7.36808 5.89475L5.89448 5.89473L5.8944 17.6848L8.84162 17.6833V2.2104L7.36801 2.2119V0.00148403L14.736 0V2.21041L13.2624 2.2104V17.6833L16.2096 17.6848L16.2107 5.89475L14.7371 5.89473L14.7372 3.68432H22.1052V5.89474L20.6316 5.89475L20.6314 19.158L17.6842 22.1053H13.2633L13.2624 25.0528H14.736V28H7.36801Z';
   const FOOTER_INSTAGRAM = {name: 'Instagram', evenodd: true, d: 'M6 0C4.3704 0 4.1664 0.0068 3.5264 0.036C2.8876 0.0652 2.4512 0.1668 2.0696 0.3152C1.6696 0.4656 1.3068 0.7016 1.0068 1.0072C0.701689 1.30685 0.465543 1.6694 0.3148 2.0696C0.1672 2.4512 0.0652 2.888 0.036 3.5268C0.0072 4.1664 0 4.37 0 6C0 7.63 0.0068 7.8336 0.036 8.4736C0.0652 9.1124 0.1668 9.5488 0.3152 9.9304C0.4656 10.3304 0.7016 10.6932 1.0072 10.9932C1.30686 11.2983 1.6694 11.5344 2.0696 11.6852C2.4512 11.8332 2.8876 11.9348 3.5264 11.964C4.1664 11.9932 4.3704 12 6 12C7.6296 12 7.8336 11.9932 8.4736 11.964C9.1124 11.9348 9.5488 11.8332 9.9304 11.6848C10.3304 11.5344 10.6932 11.2984 10.9932 10.9928C11.2983 10.6931 11.5345 10.3306 11.6852 9.9304C11.8332 9.5488 11.9348 9.1124 11.964 8.4736C11.9932 7.8336 12 7.6296 12 6C12 4.3704 11.9932 4.1664 11.964 3.5264C11.9348 2.8876 11.8332 2.4512 11.6848 2.0696C11.5342 1.66923 11.298 1.30653 10.9928 1.0068C10.6931 0.701689 10.3306 0.465543 9.9304 0.3148C9.5488 0.1672 9.112 0.0652 8.4732 0.036C7.8336 0.0072 7.63 0 6 0ZM6 1.0812C7.602 1.0812 7.792 1.0872 8.4248 1.116C9.0096 1.1428 9.3272 1.24 9.5388 1.3228C9.8188 1.4312 10.0188 1.5616 10.2288 1.7712C10.4388 1.9812 10.5688 2.1812 10.6772 2.4612C10.7596 2.6728 10.8572 2.9904 10.884 3.5752C10.9128 4.208 10.9188 4.398 10.9188 6C10.9188 7.602 10.9128 7.792 10.884 8.4248C10.8572 9.0096 10.76 9.3272 10.6772 9.5388C10.5812 9.79942 10.428 10.0352 10.2288 10.2288C10.0352 10.428 9.79944 10.5812 9.5388 10.6772C9.3272 10.7596 9.0096 10.8572 8.4248 10.884C7.792 10.9128 7.6024 10.9188 6 10.9188C4.3976 10.9188 4.208 10.9128 3.5752 10.884C2.9904 10.8572 2.6728 10.76 2.4612 10.6772C2.20058 10.5812 1.9648 10.428 1.7712 10.2288C1.57207 10.0352 1.41885 9.79941 1.3228 9.5388C1.2404 9.3272 1.1428 9.0096 1.116 8.4248C1.0872 7.792 1.0812 7.602 1.0812 6C1.0812 4.398 1.0872 4.208 1.116 3.5752C1.1428 2.9904 1.24 2.6728 1.3228 2.4612C1.4312 2.1812 1.5616 1.9812 1.7712 1.7712C1.96478 1.57202 2.20056 1.41879 2.4612 1.3228C2.6728 1.2404 2.9904 1.1428 3.5752 1.116C4.208 1.0872 4.398 1.0812 6 1.0812ZM6 8.002C5.73709 8.002 5.47676 7.95022 5.23387 7.84961C4.99097 7.749 4.77027 7.60153 4.58437 7.41563C4.39847 7.22973 4.251 7.00903 4.15039 6.76613C4.04978 6.52324 3.998 6.26291 3.998 6C3.998 5.73709 4.04978 5.47676 4.15039 5.23387C4.251 4.99097 4.39847 4.77028 4.58437 4.58437C4.77027 4.39847 4.99097 4.251 5.23387 4.15039C5.47676 4.04978 5.73709 3.998 6 3.998C6.53096 3.998 7.04018 4.20892 7.41563 4.58437C7.79107 4.95982 8.002 5.46904 8.002 6C8.002 6.53096 7.79107 7.04018 7.41563 7.41563C7.04018 7.79108 6.53096 8.002 6 8.002ZM6 2.916C5.18207 2.916 4.39764 3.24092 3.81928 3.81928C3.24092 4.39764 2.916 5.18207 2.916 6C2.916 6.81793 3.24092 7.60236 3.81928 8.18072C4.39764 8.75908 5.18207 9.084 6 9.084C6.81793 9.084 7.60235 8.75908 8.18072 8.18072C8.75908 7.60236 9.084 6.81793 9.084 6C9.084 5.18207 8.75908 4.39764 8.18072 3.81928C7.60235 3.24092 6.81793 2.916 6 2.916ZM9.9812 2.86C9.9812 3.05334 9.90439 3.23877 9.76768 3.37548C9.63097 3.5122 9.44554 3.589 9.2522 3.589C9.05886 3.589 8.87343 3.5122 8.73672 3.37548C8.6 3.23877 8.5232 3.05334 8.5232 2.86C8.5232 2.66666 8.6 2.48123 8.73672 2.34452C8.87343 2.20781 9.05886 2.131 9.2522 2.131C9.44554 2.131 9.63097 2.20781 9.76768 2.34452C9.90439 2.48123 9.9812 2.66666 9.9812 2.86Z'};
@@ -6395,6 +6534,19 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
        Same flush rules as the heroes: no side padding of its own, content flush left with the main content, borders running to the right page edge. "Indiana University" links to the home page.
        Every optional part is shown (Resource links, Social badges). Headings are h3 here because they sit under the "Example" heading;
        on a real page they are h2. Social glyphs: the 12px rvt-link Social icons (CC_SOCIAL plus Instagram, from the footer). */
+    /* rvt-header: Type is the dropdown (Default, App). Capped at the Figma Desktop frame (rvt-header, Breakpoint=Desktop, 1440px);
+       the layout follows the header's own width (container query), so a narrower column shows the tablet or Mobile layout. */
+    header: {
+      maxWidth: 1440, // Figma rvt-header, Breakpoint=Desktop frame width
+      variantLabel: 'Select type',
+      variants: [{id: 'default', label: 'Default'}, {id: 'app', label: 'App'}],
+      html: type => headerEl(type || 'default'),
+      wire: stage => {
+        wireDropdowns(stage);
+        /* Sample links stay on the page. */
+        stage.querySelectorAll('.rvt-header a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+      }
+    },
     footer: {
       maxWidth: 1440, // the preferred max container width; the content stays in the page container, only the borders run on to the right edge
       html: () => footerEl(),
@@ -8377,8 +8529,26 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const nav = layoutNav(frameSlug, frameQuery);
     const SECTIONS = ['Admissions', 'Academics', 'Campus life', 'Research', 'About'];
     const current = nav ? SECTIONS.indexOf(nav.section) : isHome ? -1 : isIndex ? 0 : 1;
-    document.querySelector('.site-nav').innerHTML = SECTIONS.map((t, i) =>
-      `<a class="site-nav__link" href="#"${i === current ? ' aria-current="true"' : ''}>${t}</a>`).join('');
+    /* Each section is a header nav item with a menu (rvt-dropdown, Header type), as in the rvt-header component (2026-12-14). */
+    const SECTION_MENUS = {
+      'Admissions': ADMISSIONS.slice(0, 5),
+      'Academics': HDR.default.nav[0].items,
+      'Campus life': HDR.default.nav[3].items,
+      'Research': HDR.default.nav[4].items,
+      'About': HDR.default.nav[6].items
+    };
+    document.querySelector('.site-nav').innerHTML = SECTIONS.map((t, i) => `<div class="rvt-dropdown rvt-dropdown--header" data-rvt-dropdown>
+        <a class="site-nav__link rvt-dropdown__link" href="#"${i === current ? ' aria-current="true"' : ''}>${t}</a>
+        <button class="rvt-dropdown__chevron" type="button" data-dropdown-toggle aria-expanded="false" aria-controls="site-nav-menu-${i}">
+          <span class="sr-only">${t} menu</span>
+          <svg class="is-down" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${DD_ICON.chevronDown12}"/></svg><svg class="is-up" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${DD_ICON.chevronUp12}"/></svg>
+        </button>
+        <ul class="rvt-dropdown__menu" id="site-nav-menu-${i}" aria-label="${t}">${SECTION_MENUS[t].map(l => `<li><a class="rvt-dropdown__item" href="#" data-label="${esc(l)}">${esc(l)}</a></li>`).join('')}</ul>
+      </div>`).join('');
+    wireDropdowns(document.querySelector('.site-nav'));
+    document.addEventListener('click', e => {
+      document.querySelectorAll('.site-nav [data-rvt-dropdown].is-open').forEach(dd => { if (!dd.contains(e.target)) setDropdown(dd, false); });
+    });
     document.querySelector('.site-nav').setAttribute('aria-label', 'Sample site sections');
     /* Header tools, as in the v1.4 Bloomington prototype: Visit and Apply CTAs, then Search (before the side menu's Menu button). */
     document.getElementById('rail-toggle').insertAdjacentHTML('beforebegin', `<div class="site-header__tools">

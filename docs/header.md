@@ -71,13 +71,14 @@ Shared rules: Focus on every link and button in the header is a 2px `border/acce
 
 | Element | Desktop (1024px and up) | Tablet and phones (under 1024px) |
 | --- | --- | --- |
-| Padding | `spacing/20` (20px) top, `spacing/24` (24px) left and right, `spacing/12` (12px) bottom | Top matches the sides: `spacing/16` (16px) on phones, `spacing/24` (24px) on tablets (768–1023px). `spacing/12` (12px) bottom |
+| Padding | `spacing/20` (20px) top, `spacing/24` (24px) left and right, `spacing/16` (16px) bottom. 120px tall in all, with the 1px bottom line drawn inside | Top matches the sides: `spacing/16` (16px) on phones, `spacing/24` (24px) on tablets (768–1023px). `spacing/12` (12px) bottom |
 | Top row | Logo left, tools right, vertically centered, at least 16px apart | Logo left, search and menu right. The buttons line up with the top of the 44px logo tab (6px down) and never move, however tall the logo gets |
 | Logo | Hugs its content | Fills the space left of the buttons, with at least `spacing/24` (24px) between the logo text and search (`spacing/16`, 16px, under 375px), so names wrap before they crowd search |
 | Buttons (Default) | In the top row before search, `spacing/16` between them and before search | Own row under the top row, aligned right, `spacing/12` (12px) below the logo row, `spacing/8` between |
-| Search | `rvt-button` Icon, Normal, Medium (32 × 32px), 12px `rvt-magnifying-glass-12` | Same, followed by the menu button (`rvt-menu-12`), `spacing/8` between |
-| Account button (App) | After search, `spacing/8` between: `rvt-button` Normal, Medium (32px) with a 12px `rvt-user-12` icon and the person's initials | Not shown |
-| Main navigation | Own row under the top row, `spacing/12` above, links left-aligned with `spacing/24` between | Inside the menu |
+| Search | `rvt-button` Form, Icon, Medium (32 × 32px): 1px `component/button/form-border`, 16px `rvt-magnifying-glass` in `component/button/form-text`. Hover: `component/button/form-border-hover` and `component/button/form-text-hover` | Same, followed by the menu button (16px `rvt-menu`), `spacing/8` between |
+| Account button (App) | After search, `spacing/8` between: `rvt-button` Form, Medium (32px), `spacing/12` sides, a 12px `rvt-user-12` icon, `spacing/8`, then the person's initials in `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`). Its accessible name is the person's name | Not shown |
+| Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall | Inside the menu |
+| Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent`, no underline. Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
 | Mobile menu head | — | Same padding as the header, so the trident and Close button sit exactly where the logo and menu button were |
 
 ### Logo lockup
@@ -87,7 +88,7 @@ Shared rules: Focus on every link and button in the header is a 2px `border/acce
 | Element | Spec |
 | --- | --- |
 | Which type | Campus is set in the CMS. For everything else, count the name's characters (spaces trimmed): 52 or fewer is Unit, more is Unit long |
-| Trident mark | 37 × 44px tab with a 25 × 32px trident centered. Default: `background/brand-strong` tab, `icon/on-brand-fixed` trident. Inverse (on Crimson): `icon/on-brand-fixed` tab, `background/brand-strong` trident. Both colors stay the same in every theme |
+| Trident mark | 37 × 44px tab with a 25 × 32px trident centered. Default (Light): `background/brand-strong` tab, `icon/on-brand-fixed` trident. Inverse (Dark and Crimson): `icon/on-brand-fixed` tab, `background/brand-strong` trident |
 | Mark to text | `spacing/6` (6px) |
 | Unit | "Indiana University" above the name, 2px apart |
 | Unit long | The name only |
@@ -126,3 +127,76 @@ The name scales smoothly between its sizes and rounds to whole pixels.
 | Kelley School of Business (25) | "Indiana University" + 1 line | "Indiana University" + 1 line | "Indiana University" + 1 line | "Indiana University" + 1 line |
 | Kinsey-Kelley Center for Gender Equity in Business (49) | "Indiana University" + 2 lines | "Indiana University" + 2 lines | "Indiana University" + 2 lines | "Indiana University" + 2 lines |
 | The Office of the Vice President for Student Success, Enrollment and Institutional Effectiveness (96) | 2 lines, centered | 2 lines, centered | 4 lines, flush top | 4 lines, flush top |
+
+## CMS suggestions
+
+Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site, in a shared site settings block, so every page shows the same header. Each page has one header field of its own: Header buttons. Fields marked ↳ only appear after the choice above them is turned on.
+
+### Site settings (set once for the whole site)
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Always Light, on every page |
+| Header type | Dropdown: Default, App | <span class="rvt-badge">Required</span> | Suggested: Default |
+| ↳ Show buttons? | Checkbox, on | | Default only. The site's main next steps, like "Visit" and "Apply" |
+| ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | One or two words each. Every page shows them unless it sets its own |
+| Logo | Dropdown: Campus, Unit | <span class="rvt-badge">Required</span> | Campus for a campus home site, Unit for a school, department or office |
+| ↳ Campus | Dropdown: Bloomington, Indianapolis, Columbus, East, Fort Wayne, Kokomo, Northwest, South Bend, Southeast | <span class="rvt-badge">Required</span> | Campus only. Shows under "Indiana University" |
+| ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. The name people know, like "Kelley School of Business". 52 characters or fewer keeps "Indiana University" above it |
+| Show search? | Checkbox, on | | Keep it unless the site is too small to need it |
+| Show main navigation? | Checkbox, on | | Hide it only on very simple sites with one or two pages |
+| ↳ Main navigation, 1 to 8 | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | Suggested: 5 to 8. Labels of one or two words, most visited first |
+| ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Shows when Show menu? is on. Adds the arrow box and its menu |
+
+**Header type dropdown.**
+
+| Option | Note in the dropdown |
+| --- | --- |
+| Default | Websites, like a school, department or program site. Adds up to two buttons |
+| App | Web applications people sign in to. Adds the account button for the person signed in |
+
+### On each page
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| Header buttons | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons |
+| ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Set for this page only. Replaces the site's buttons on this page |
+
+Most pages never touch Header buttons: they keep the site's buttons. Change them only where a page has a better next step, like "Register" on an orientation page, or pick None on pages like an application form.
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Every layout | Same header on every page. Each page form has the Header buttons field |
+
+### Set by the template (no fields)
+
+- Theme: always Light
+- The logo links to the site's home page. Its accessible name is the full name, like "Indiana University Kelley School of Business, home"
+- Unit or Unit long: picked from the name's length (over 52 characters shows the name only)
+- The current section: the nav item for the section the page sits in gets the current style and `aria-current`
+- App account button: the signed-in person's initials, from the sign-in
+- Phones and tablets: the navigation moves into the Menu button, and the buttons move under the logo
+- Skip link, menus opening and closing, hover and focus, spacing
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Site settings | Shared block (data definition), picked once in the site's settings and read by every page template | `siteHeader` |
+| Header type | Dropdown (Default, App) | `headerType` |
+| Show buttons? | Checkbox, Default type only | `hasCtas` |
+| Buttons | Group, multiple, min 1, max 2 | `ctas` |
+| Logo | Dropdown (Campus, Unit) | `logoType` |
+| Campus | Dropdown | `campus` |
+| Unit name | Text. Over 52 characters switches to Unit long | `unitName` |
+| Show search? | Checkbox | `hasSearch` |
+| Show main navigation? | Checkbox | `hasPrimaryNav` |
+| Main navigation | Group, multiple, min 1, max 8 | `navItems` |
+| Label | Text | `label` |
+| Link | Link | `link` |
+| Show menu? | Checkbox | `hasDropdown` |
+| Menu links | Group, multiple, min 2, max 8 | `menuLinks` |
+| Header buttons (page) | Radio. "Use the site's buttons" reads `siteHeader.ctas`; "Set for this page" reads the page's own `headerCtaItems`; "None" hides them | `headerCtas` |
+| Buttons (page) | Group, multiple, min 1, max 2 | `headerCtaItems` |

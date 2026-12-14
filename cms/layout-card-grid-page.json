@@ -109,6 +109,47 @@
    "default": true
   },
   {
+   "id": "headerCtas",
+   "type": "radio",
+   "label": "Header buttons",
+   "help": "The Visit and Apply buttons in the header. Keep the site's buttons on most pages. Suggested: Use the site's buttons.",
+   "options": [
+    "Use the site's buttons",
+    "Set for this page",
+    "None"
+   ],
+   "default": "Use the site's buttons",
+   "reveals": {
+    "Set for this page": [
+     {
+      "id": "headerCtaItems",
+      "type": "multiple",
+      "label": "Buttons, 1 to 2",
+      "itemLabel": "Button",
+      "min": 1,
+      "max": 2,
+      "fields": [
+       {
+        "id": "label",
+        "type": "text",
+        "label": "Label",
+        "required": true,
+        "summary": true,
+        "help": "Limit to 1–2 words, like 'Register'. Replaces the site's buttons on this page."
+       },
+       {
+        "id": "link",
+        "type": "link",
+        "label": "Link",
+        "required": true,
+        "help": "Page or External Link."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "advanced",
    "type": "group",
    "label": "Page Settings (Advanced)",
