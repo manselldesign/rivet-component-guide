@@ -3,7 +3,7 @@
     "file": "Rivet 3 Components (cleaning)",
     "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
   },
-  "syncedAt": "2026-12-11T12:55Z",
+  "syncedAt": "2026-12-14T12:55Z",
   "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
   "variables": {
     "Foundation": {
@@ -690,14 +690,14 @@
           "type": "FLOAT",
           "value": {
             "Desktop": "@spacing/responsive/3xl",
-            "Mobile": "@spacing/responsive/2xl"
+            "Mobile": "@spacing/responsive/xl"
           }
         },
         "layout/section-gap-heading": {
           "type": "FLOAT",
           "value": {
             "Desktop": "@spacing/responsive/4xl",
-            "Mobile": "@spacing/responsive/3xl"
+            "Mobile": "@spacing/56"
           }
         },
         "layout/section-edge": {
@@ -854,6 +854,36 @@
         "component/avatar/type-56": {
           "type": "FLOAT",
           "value": 24
+        },
+        "type/size/responsive/36-80": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 80,
+            "Mobile": 36
+          }
+        },
+        "type/line-height/responsive/36-80": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 80,
+            "Mobile": 36
+          }
+        },
+        "type/size/11": {
+          "type": "FLOAT",
+          "value": 11
+        },
+        "type/size/15": {
+          "type": "FLOAT",
+          "value": 15
+        },
+        "type/line-height/11": {
+          "type": "FLOAT",
+          "value": 11
+        },
+        "type/line-height/17": {
+          "type": "FLOAT",
+          "value": 17
         }
       }
     },
@@ -1968,6 +1998,30 @@
         "component/pagination/border-selected": {
           "type": "COLOR",
           "value": "@border/brand-contrast"
+        },
+        "component/switch/track-off-hover": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/base/dark",
+            "Dark": "@color/base/extra-light",
+            "Crimson": "@color/base/extra-light"
+          }
+        },
+        "component/switch/track-on-hover": {
+          "type": "COLOR",
+          "value": "@color/status/success/hover"
+        },
+        "component/switch/track-danger-hover": {
+          "type": "COLOR",
+          "value": "@color/status/danger/deep"
+        },
+        "component/switch/knob-on": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@color/base/ultra-light",
+            "Dark": "@color/brand/extra-light",
+            "Crimson": "@color/brand/extra-light"
+          }
         }
       }
     }
@@ -3064,78 +3118,6 @@
       },
       "description": ""
     },
-    "component/lockup/campus-title-2line": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "SemiBold",
-      "fontSize": 12,
-      "lineHeight": 12,
-      "letterSpacing": 0.25,
-      "textCase": "UPPER",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/xs",
-        "fontSize": "type/size/12",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/xs",
-        "lineHeight": "type/line-height/12",
-        "fontWeight": "font/weight/350"
-      },
-      "description": ""
-    },
-    "component/lockup/title-2line": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Bold",
-      "fontSize": 14,
-      "lineHeight": 16,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/14",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/16",
-        "fontWeight": "font/weight/700"
-      },
-      "description": ""
-    },
-    "component/lockup/title-3line": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Bold",
-      "fontSize": 14,
-      "lineHeight": 16,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/14",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/16",
-        "fontWeight": "font/weight/700"
-      },
-      "description": ""
-    },
-    "component/lockup/title-4line": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Bold",
-      "fontSize": 12,
-      "lineHeight": 14,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/12",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/14",
-        "fontWeight": "font/weight/700"
-      },
-      "description": ""
-    },
     "body/2xl/italic": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "Italic",
@@ -3449,6 +3431,77 @@
         "fontWeight": "font/weight/600"
       },
       "description": "**Variable adjustments:** wght: 600"
+    },
+    "display/3xl/caps": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 80,
+      "lineHeight": 80,
+      "letterSpacing": 0,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/36-80",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/responsive/36-80",
+        "fontWeight": "font/weight/825"
+      },
+      "description": "Hero – Statement headline, 40 characters or fewer. 80/80 Desktop, 36/36 Mobile (type/size/responsive/36-80, type/line-height/responsive/36-80). Uppercase, slanted, extra-heavy. Longer headlines use display/2xl/caps."
+    },
+    "component/lockup/unit-title": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "SemiBold",
+      "fontSize": 11,
+      "lineHeight": 11,
+      "letterSpacing": 0.25,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/xs",
+        "fontSize": "type/size/11",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/xs",
+        "lineHeight": "type/line-height/11",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "Lockup (Unit): INDIANA UNIVERSITY above the unit name. 11/11, caps, width 40%. Trimmed to cap height and baseline."
+    },
+    "component/lockup/unit-name": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Bold",
+      "fontSize": 15,
+      "lineHeight": 17,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/15",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/17",
+        "fontWeight": "font/weight/700"
+      },
+      "description": "Lockup (Unit / Unit long) name, Desktop: 15/17 bold, width 90%. In code it scales from 14/16 (375px) to 15/17 (1280px), and down to 12/14 at 320px. Trimmed to cap height and baseline."
+    },
+    "component/lockup/unit-name-mobile": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Bold",
+      "fontSize": 14,
+      "lineHeight": 16,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/14",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/16",
+        "fontWeight": "font/weight/700"
+      },
+      "description": "Lockup (Unit / Unit long) name, Mobile (375px): 14/16 bold, width 90%. Trimmed to cap height and baseline."
     }
   },
   "effectStyles": {

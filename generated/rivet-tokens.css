@@ -872,7 +872,7 @@
 	   component avatar      no width (100%)
 	   component number      font-stretch: 150% (no width variable in Figma yet; see the token guide)
 	   component lockup      see the token guide (fixed widths and optical sizes per style)
-	   lockup campus-title, campus-title-2line   letter-spacing: var(--rvt-font-tracking-xs) */
+	   lockup campus-title, unit-title   letter-spacing: var(--rvt-font-tracking-xs) */
 	--rvt-shadow-xs: 0 1px 4px 0px var(--rvt-shadow-color-xs);
 	--rvt-shadow-sm: 0 2px 8px 0px var(--rvt-shadow-color-sm);
 	--rvt-shadow-md: 0 4px 12px 0px var(--rvt-shadow-color-md);
