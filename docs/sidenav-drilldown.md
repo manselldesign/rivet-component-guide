@@ -51,12 +51,12 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: The menu is 280px wide with a `background/default` fill and a 1px `border/default` line on its right edge, drawn inside the 280px so it takes no space. It has `spacing/20` padding on top (20px) and `spacing/24` on the sides and bottom (24px), which leaves 232px for content. Every size sits on the 4px grid: lines are drawn inside, never added. Every text style here uses width 110% (`--rvt-font-width-semi-expanded`). Underlines are 1px, at the font's own position. Sizes don't change on Mobile.
+Shared rules: The menu is 280px wide with a `background/default` fill and a 1px `border/default` line on its right edge, drawn inside the 280px so it takes no space. It has `spacing/40` padding on top (40px) and `spacing/24` on the sides and bottom (24px), which leaves 232px for content. Every size sits on the 4px grid: lines are drawn inside, never added. Every text style here uses width 110% (`--rvt-font-width-semi-expanded`). Underlines are 2px, at the font's own position. Sizes don't change on Mobile.
 
 | Element | Spec |
 | --- | --- |
 | Back link | 24px tall on one line: `spacing/2` (2px) above and below a 20px line. A long label wraps and is never cut; each extra line adds 20px (two lines: 44px). The arrow stays on the first line. 12px `rvt-arrow-left` in `icon/strong`, `spacing/8` (8px) to the label. Label `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/strong`. Hover and focus: label and arrow `text/inverse-strong`, no underline |
-| Section title | `spacing/20` (20px) below the back link, so it starts 64px from the top. `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/strong`. `spacing/12` (12px) to a 1px `border/default` line, drawn inside (36px tall) |
+| Section title | `spacing/28` (28px) below the back link, so it starts 92px from the top. `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/strong`. `spacing/12` (12px) to a 1px `border/default` line, drawn inside (36px tall) |
 | Item | `spacing/12` (12px) top and bottom, no left padding, `spacing/4` (4px) on the right when there's no arrow, then a 1px `border/default` line under every item, including the last, drawn inside, so each one-line item takes 44px. Items sit right under the title line |
 | Item to arrow | `spacing/8` (8px) |
 | Arrow (optional) | 12px `rvt-chevron-right` in `icon/strong`, in a 20px-tall box so it centers on the title's first line. The selected item never has one |
@@ -69,6 +69,6 @@ Shared rules: The menu is 280px wide with a `background/default` fill and a 1px 
 
 Changes are instant, with no transition. The page the reader is on uses `aria-current="page"`. Items that open more pages are buttons; after opening one, or going back, focus moves to the new section title.
 
-In a page layout, the title starts 64px from the top of the menu (20px padding, 24px back link, 20px gap), so it lines up with the hero's breadcrumbs.
+In a page layout, the title starts 92px from the top of the menu (40px padding, 24px back link, 28px gap), so it lines up with the hero's breadcrumbs.
 
-**Rule: when the back link wraps.** The menu moves down and the `spacing/20` gap under the back link always stays, so nothing gets cramped. On those pages the title doesn't have to line up with the breadcrumbs.
+**Rule: when the back link wraps.** The menu moves down and the `spacing/28` gap under the back link always stays, so nothing gets cramped. On those pages the title doesn't have to line up with the breadcrumbs.

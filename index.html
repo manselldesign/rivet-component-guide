@@ -625,6 +625,15 @@ body.is-frame .site-header__badge{display:none}
     padding:var(--rvt-spacing-24) var(--gutter-r) var(--rvt-spacing-8) var(--gutter-l)}
 }
 @media (prefers-reduced-motion:reduce){#rail{transition:none}}
+/* Layout side menu = the built rvt-sidenav (2026-12-14). The shell only places it: sticky, full height, no padding or border of its own;
+   the component (280px, background/default, border/default right edge, spacing/20 top, spacing/24 sides and bottom) runs the full height. */
+/* The guide's own menu rule (#rail li border-bottom) must not reach the component: its items draw their own 1px line, so a second one made 2px lines and 45px rows. */
+#rail.rail--component li{border-bottom:0}
+@media (min-width:1024px){
+  #rail.rail--component{padding:0;border-right:0;background:none}
+  #rail.rail--component #rail-nav{padding:0;min-height:100%;display:flex}
+  #rail.rail--component .rvt-sidenav{flex:1;width:100%}
+}
 
 /* Series nav (rvt-series-nav): previous/next component at the bottom of each detail page.
    Item: background/default, 1px border/default, hover background/tint. Label tag/md/strong + 12px icon/accent arrow, spacing/4 gap.
@@ -816,26 +825,26 @@ body.is-frame .site-header__badge{display:none}
 
 /* ---------- rvt-sidenav, drilldown (Sidenav – Drilldown page, Developer spec checklist) ----------
    Matches the guide's own side menu (2026-12-08). Menu: 280px wide, background/default, 1px border/default on the right edge inside the width,
-   spacing/20 top, spacing/24 sides and bottom.
+   spacing/40 top, spacing/24 sides and bottom (2026-12-14, option C: was spacing/20 top).
    Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon/default).
      Hover/focus: label and arrow text/inverse-strong, no underline (prototype v1.4 A6).
-   Section title: spacing/20 under the back link (title starts 64px down: 20 + 24 + 20), body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
+   Section title: spacing/28 under the back link (title starts 92px down: 40 + 24 + 28, so in a layout it lines up with the hero breadcrumbs; 2026-12-14), body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
    Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon/default), then a 1px border/default line,
      drawn inside, so each one-line item takes 44px (4px grid). Title action/sm/regular text/strong (every state stays regular weight).
      Hover: text/accent + underline, chevron icon/accent (instant, like every link).
      Selected (aria-current="page"): action/sm/regular text/accent + underline, no chevron; hover keeps it.
-     Focus: text/accent + underline, chevron icon/accent, 2px border/accent ring spacing/2 outside the item.
+     Focus: text/accent + underline, chevron icon/accent, 2px border/accent ring spacing/2 outside the item (the ring uses the border/accent token, not the text color; 2026-12-14).
      Chevron sits in a 20px line box so it centers on the label's first line; rows without one stop spacing/4 short of the edge.
-   Underlines use the font's own position, 1px thick. Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
+   Underlines use the font's own position, 2px thick (site-wide underline rule). Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
 .rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
-  box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-24)}
+  box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-40) var(--rvt-spacing-24) var(--rvt-spacing-24)}
 .rvt-sidenav__back{display:flex;box-sizing:border-box;max-width:100%;align-items:flex-start;gap:var(--rvt-spacing-8);min-height:24px;padding:var(--rvt-spacing-2) 0;text-align:left;border:0;background:none;cursor:pointer;
   color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
 .rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-inverse-strong)}
-.rvt-sidenav__menu{padding-top:var(--rvt-spacing-20)}
+.rvt-sidenav__menu{padding-top:var(--rvt-spacing-28)}
 .rvt-sidenav__title{margin:0;padding-bottom:var(--rvt-spacing-12);box-shadow:inset 0 -1px 0 var(--rvt-border-default);color:var(--rvt-text-strong);
   font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__title:focus{outline:none}
@@ -855,6 +864,7 @@ a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
 .rvt-sidenav__item:hover{color:var(--rvt-text-accent)}
 .rvt-sidenav__item:focus-visible{color:var(--rvt-text-accent)}
 .rvt-sidenav__item:focus-visible,.rvt-sidenav__back:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:var(--rvt-spacing-2);z-index:1}
+.rvt-sidenav__item:focus-visible{outline-color:var(--rvt-border-accent)}
 
 /* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
    Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
@@ -4288,6 +4298,21 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
 
   const icon12 = name => `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`;
+  /* rvt-sidenav, drilldown: one builder for the component example AND every layout's side menu, so layouts always use the build (2026-12-14).
+     opts: label (nav name), up (back link text, or '' for none), title (section name), items [{name, count?}] (count = pages under it: a button with a chevron),
+     current (index of the page you are on, or -1). */
+  const sidenavMarkup = ({label, up, title, items, current = -1}) => {
+    const chev = `<svg class="rvt-sidenav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
+    const cur = i => i === current ? ' aria-current="page"' : '';
+    return `<nav class="rvt-sidenav" aria-label="${esc(label)}">
+      ${up ? `<button type="button" class="rvt-sidenav__back">${icon12('arrowLeft')}<span><span class="sr-only">Back to </span>${esc(up)}</span></button>` : ''}
+      <div class="rvt-sidenav__menu">
+        <h2 class="rvt-sidenav__title" tabindex="-1">${esc(title)}</h2>
+        <ul class="rvt-sidenav__list">${items.map((n, i) => n.count
+          ? `<li><button type="button" class="rvt-sidenav__item" data-i="${i}"${cur(i)}><span class="rvt-sidenav__label">${esc(n.name)}</span><span class="sr-only">, ${n.count} pages</span>${chev}</button></li>`
+          : `<li><a class="rvt-sidenav__item" href="#" data-i="${i}"${cur(i)}><span class="rvt-sidenav__label">${esc(n.name)}</span></a></li>`).join('')}</ul>
+      </div></nav>`;
+  };
   /* Status order follows the component: Info, Success, Warning, Danger, Default. Only Info and Success can be dismissed. */
   const ALERTS = [
     {status: 'info', word: 'Info', glyph: 'info', close: true, title: 'New advising hours',
@@ -6847,18 +6872,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         const visit = T.kids[0].kids[2];
         let path = [T, T.kids[0], visit];   // ancestors, last one is the section shown
         let current = visit.kids[3];        // Admissions Counselors
-        const chev = `<svg class="rvt-sidenav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12.chevronRight}"/></svg>`;
         const draw = focusTitle => {
           const sec = path[path.length - 1], up = path[path.length - 2];
-          const cur = n => n === current ? ' aria-current="page"' : '';
-          host.innerHTML = `<nav class="rvt-sidenav" aria-label="${esc(sec.name)} pages">
-            ${up ? `<button type="button" class="rvt-sidenav__back">${icon12('arrowLeft')}<span><span class="sr-only">Back to </span>${esc(up.name)}</span></button>` : ''}
-            <div class="rvt-sidenav__menu">
-              <h2 class="rvt-sidenav__title" tabindex="-1">${esc(sec.name)}</h2>
-              <ul class="rvt-sidenav__list">${sec.kids.map((n, i) => n.kids
-                ? `<li><button type="button" class="rvt-sidenav__item" data-i="${i}"${cur(n)}><span class="rvt-sidenav__label">${esc(n.name)}</span><span class="sr-only">, ${n.kids.length} pages</span>${chev}</button></li>`
-                : `<li><a class="rvt-sidenav__item" href="#" data-i="${i}"${cur(n)}><span class="rvt-sidenav__label">${esc(n.name)}</span></a></li>`).join('')}</ul>
-            </div></nav>`;
+          host.innerHTML = sidenavMarkup({label: `${sec.name} pages`, up: up ? up.name : '', title: sec.name,
+            items: sec.kids.map(n => ({name: n.name, count: n.kids ? n.kids.length : 0})), current: sec.kids.indexOf(current)});
           const back = host.querySelector('.rvt-sidenav__back');
           if (back) back.addEventListener('click', () => { path = path.slice(0, -1); draw(true); });
           host.querySelectorAll('.rvt-sidenav__item').forEach(el => el.addEventListener('click', e => {
@@ -8708,6 +8725,19 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       document.querySelector('#rail .rail-title-label').textContent = nav ? nav.section : isIndex ? 'Admissions' : 'Academics';
       markRail(nav ? 'page-' + nav.current : isIndex ? null : 'page-1'); /* an index page is the section's top page: the menu title, so no item is current */
       railPanel.scrollTop = 0; /* Children only menu: always starts from the top, not at the current page. */
+      /* Layouts use the built rvt-sidenav (Sidenav – Drilldown) as their side menu, not the guide's own menu (2026-12-14). The #rail shell keeps
+         only the sticky, full-height column; the component draws its own fill, padding, title, rows and right border. */
+      railPanel.outerHTML = `<div id="rail" class="rail--component"><div id="rail-nav">${sidenavMarkup({label: 'Section menu', up: 'Home',
+        title: nav ? nav.section : isIndex ? 'Admissions' : 'Academics', items: list.map(c => ({name: c.name})),
+        current: nav ? nav.current : isIndex ? -1 : 1})}</div></div>`;
+      railPanel = document.getElementById('rail'); railNav = document.getElementById('rail-nav');
+      railPanel.querySelectorAll('.rvt-sidenav__back').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+      /* Working example: picking a page makes it the current page, as the real menu does after the page loads. */
+      railPanel.querySelectorAll('a.rvt-sidenav__item').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        railPanel.querySelectorAll('.rvt-sidenav__item[aria-current]').forEach(x => x.removeAttribute('aria-current'));
+        a.setAttribute('aria-current', 'page');
+      }));
     }
     /* Mobile menu in the example: the sample sections; Academics opens its pages (with the side menu), the others are plain links. */
     if (!railToggle) { railToggle = document.getElementById('rail-toggle'); railToggle.hidden = false; railToggle.addEventListener('click', () => setDrawer(true)); desktop.addEventListener('change', () => setDrawer(false)); }
