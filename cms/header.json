@@ -19,7 +19,7 @@
         },
         {
           "value": "App",
-          "label": "App: web applications people sign in to. Adds the account button"
+          "label": "App: web applications people sign in to. Adds the account and Log out buttons"
         }
       ],
       "default": "Default",
@@ -112,6 +112,15 @@
                 }
               }
             ]
+          }
+        ],
+        "App": [
+          {
+            "id": "hasLogout",
+            "type": "checkbox",
+            "label": "Show Log out button?",
+            "default": true,
+            "help": "Optional. Lets people sign out from any page. Suggested: on."
           }
         ]
       }

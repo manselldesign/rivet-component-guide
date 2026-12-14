@@ -21,7 +21,7 @@ The bar at the top of every page with the IU logo, the site's name, the main lin
 
 ### Type
 - **Default:** Websites, like a school, department or program site
-- **App:** Web applications people sign in to. It adds a button with the person's initials for their account
+- **App:** Web applications people sign in to. It adds a button with the person's initials for their account and a Log out button
 
 ### Color
 - **Light:** On most sites. White background with dark links
@@ -38,6 +38,7 @@ The bar at the top of every page with the IU logo, the site's name, the main lin
 - **Dropdown arrows:** Show them on links that open a menu of more pages
 - **Search:** Keep it unless the site is too small to need it
 - **Buttons (Default only):** Up to two short buttons, like "Visit" and "Apply", that take people to the most important next step
+- **Log out (App only):** Keep it so people can sign out from any page
 
 ### On large screens and phones
 - **Large screens:** Logo and buttons on the top row, main navigation on its own row below
@@ -77,8 +78,10 @@ Shared rules: Focus on every link and button in the header is a 2px `border/acce
 | Buttons (Default) | In the top row before search, `spacing/8` (8px) between them and before search | Own row under the top row, aligned right, `spacing/12` (12px) below the logo row, `spacing/8` between |
 | Search | `rvt-button` Form, Icon, Medium (32 × 32px): 1px `component/button/form-border`, 16px `rvt-magnifying-glass` in `component/button/form-text`. Hover: `component/button/form-border-hover` and `component/button/form-text-hover` | Same, followed by the menu button (16px `rvt-menu`), `spacing/8` between |
 | Account button (App) | After search, `spacing/8` between: `rvt-button` Form, Medium (32px), `spacing/12` sides, a 12px `rvt-user-12` icon, `spacing/8`, then the person's initials in `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`). Its accessible name is the person's name | Not shown |
+| Log out button (App, optional) | After the account button, `spacing/8` between: `rvt-button` Form, Medium (32px), `spacing/12` sides, the label "Log out" in `action/sm/strong`, no icon. Signs the person out and returns them to the app's sign-in page | Inside the menu |
 | Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall | Inside the menu |
 | Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent`, no underline. Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
+| Navigation menu | The Dropdown, Header type: `spacing/16` between the text and every edge of the menu, `spacing/8` below the item. **Left aligned:** the menu's links line up on the left with the main menu item above them (the menu sits 16px left of the item, the width of its padding) | Inside the menu |
 | Mobile menu head | — | Same padding as the header, so the trident and Close button sit exactly where the logo and menu button were |
 
 ### Logo lockup
@@ -142,6 +145,7 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 | ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | One or two words each. Every page shows them unless it sets its own |
 | ↳ ↳ Header buttons (on each page) | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons |
 | ↳ ↳ ↳ Buttons for this page, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Set for this page only. Replaces the site's buttons on this page |
+| ↳ Show Log out button? | Checkbox, on | | App only. Lets people sign out from any page |
 | Logo | Dropdown: Campus, Unit | <span class="rvt-badge">Required</span> | Campus for a campus home site, Unit for a school, department or office |
 | ↳ Campus | Dropdown: Bloomington, Indianapolis, Columbus, East, Fort Wayne, Kokomo, Northwest, South Bend, Southeast | <span class="rvt-badge">Required</span> | Campus only. Shows under "Indiana University" |
 | ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. The name people know, like "Kelley School of Business". 52 characters or fewer keeps "Indiana University" above it |
@@ -157,7 +161,7 @@ Most pages never touch Header buttons: they keep the site's buttons. Change them
 | Option | Note in the dropdown |
 | --- | --- |
 | Default | Websites, like a school, department or program site. Adds up to two buttons |
-| App | Web applications people sign in to. Adds the account button for the person signed in |
+| App | Web applications people sign in to. Adds the account button for the person signed in, and a Log out button |
 
 ### On layouts
 
@@ -183,6 +187,7 @@ Most pages never touch Header buttons: they keep the site's buttons. Change them
 | Header type | Dropdown (Default, App) | `headerType` |
 | Show buttons? | Checkbox, Default type only | `hasCtas` |
 | Buttons | Group, multiple, min 1, max 2 | `ctas` |
+| Show Log out button? | Checkbox, App type only. The template links it to the app's sign-out | `hasLogout` |
 | Logo | Dropdown (Campus, Unit) | `logoType` |
 | Campus | Dropdown | `campus` |
 | Unit name | Text. Over 52 characters switches to Unit long | `unitName` |

@@ -930,14 +930,14 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    App: rvt-button (Strong, Extra-large), menu 300px wide, shadow/md, spacing/12 top, spacing/8 bottom, spacing/12 between groups, spacing/16 sides on every row.
    Profile: 64px avatar, spacing/8, name heading/sm/strong, spacing/4, subtitle body/sm/regular. Group titles heading/sm/strong.
    Header (matches the navigation prototype): the label is the page link and a 20px boxed chevron button opens the menu. The menu is a raised card:
-   shadow/sm, no border, spacing/16 sides, and top/bottom padding that leaves spacing/24 around the text on every side; it hugs its longest item
+   shadow/sm, no border, spacing/16 between the text and every edge (2026-12-14; was spacing/24); it hugs its longest item
    and its text lines up with the label above it.
    Motion: opening fades in and moves 6px down in 300ms on cubic-bezier(.32,.08,.24,1); closing is instant. The menu keeps its own layer
    (will-change) so the text is not redrawn when the motion starts and ends, which is what made it flicker. Reduced motion: it just appears.
    The chevron swaps (down to up), it does not spin. */
 .rvt-dropdown-stage{display:flex;align-items:flex-start}
 .rvt-dropdown-stage--app{min-height:472px} /* Figma Type=App, Open=True frame height, so the page below doesn't move when the menu opens */
-.rvt-dropdown-stage--header{min-height:300px;padding-left:var(--rvt-spacing-24)} /* trigger 20px + spacing/8 + the open menu, rounded up */
+.rvt-dropdown-stage--header{min-height:300px;padding-left:var(--rvt-spacing-16)} /* trigger 20px + spacing/8 + the open menu, rounded up */
 .rvt-dropdown{position:relative;display:inline-flex;align-items:center;max-width:100%}
 .rvt-dropdown--header{gap:var(--rvt-spacing-4)}
 .rvt-dropdown__link{color:var(--rvt-text-strong);text-decoration:none;font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
@@ -958,8 +958,10 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 }
 @media (prefers-reduced-motion:reduce){.rvt-dropdown__menu,.rvt-dropdown.is-open .rvt-dropdown__menu{transform:none}.rvt-dropdown__chevron{transition:none}}
 .rvt-dropdown--app .rvt-dropdown__menu{width:300px;max-width:calc(100vw - 2 * var(--rvt-spacing-16));gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-12) 0 var(--rvt-spacing-8);box-shadow:var(--rvt-shadow-md)}
-.rvt-dropdown--header .rvt-dropdown__menu{left:calc(-1 * var(--rvt-spacing-24));align-items:stretch;
-  padding:calc(var(--rvt-spacing-24) - (var(--rvt-spacing-32) - var(--rvt-type-line-height-20)) / 2) var(--rvt-spacing-16);box-shadow:var(--rvt-shadow-sm)}
+/* 2026-12-14: spacing/16 between the text and every edge (8px menu + 8px item sides; 10px + the 6px above/below the text in a 32px row).
+   The menu sits 16px left of its link, so the menu's links line up on the left with the main menu item above them. */
+.rvt-dropdown--header .rvt-dropdown__menu{left:calc(-1 * var(--rvt-spacing-16));align-items:stretch;
+  padding:calc(var(--rvt-spacing-16) - (var(--rvt-spacing-32) - var(--rvt-type-line-height-20)) / 2) var(--rvt-spacing-8);box-shadow:var(--rvt-shadow-sm)}
 .rvt-dropdown__group{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .rvt-dropdown__group>li,.rvt-dropdown--header .rvt-dropdown__menu>li{display:flex;margin:0;padding:0}
 .rvt-dropdown__user{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding:0 var(--rvt-spacing-16)}
@@ -2923,9 +2925,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   transition:border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-header__button:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
 .rvt-header__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
-.rvt-header__account{padding:0 var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-header__account,.rvt-header__logout{padding:0 var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-header__account svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
-.rvt-header--app .rvt-header__account{display:none}
+.rvt-header--app :is(.rvt-header__account,.rvt-header__logout){display:none}
 .rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
@@ -2944,7 +2946,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-header .rvt-header__search,.rvt-header .rvt-header__menu{margin-top:0}
   .rvt-header__ctas{gap:var(--rvt-spacing-8)}
   .rvt-header .rvt-header__menu{display:none}
-  .rvt-header--app .rvt-header__account{display:inline-flex}
+  .rvt-header--app :is(.rvt-header__account,.rvt-header__logout){display:inline-flex}
   .rvt-header__nav{display:block;padding-top:var(--rvt-spacing-16)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-header__link,.rvt-header__button,.rvt-header__cta,.rvt-header__cta svg{transition:none}}
@@ -5427,7 +5429,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const search = `<button class="rvt-header__button rvt-header__search" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg><span class="sr-only">Search</span></button>`;
     const menu = `<button class="rvt-header__button rvt-header__menu" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${HDR_MENU16}"/></svg><span class="sr-only">Menu</span></button>`;
     const tools = app
-      ? `${search}<button class="rvt-header__button rvt-header__account" type="button"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${HDR_USER12}"/></svg><span aria-hidden="true">${esc(h.initials)}</span><span class="sr-only">Account for ${esc(h.person)}</span></button>${menu}`
+      ? `${search}<button class="rvt-header__button rvt-header__account" type="button"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${HDR_USER12}"/></svg><span aria-hidden="true">${esc(h.initials)}</span><span class="sr-only">Account for ${esc(h.person)}</span></button><button class="rvt-header__button rvt-header__logout" type="button">Log out</button>${menu}`
       : `<div class="rvt-header__ctas">${['Visit', 'Apply'].map(t => `<a class="rvt-header__cta" href="#header">${t}${icon12('arrowRight')}</a>`).join('')}</div>${search}${menu}`;
     return `<div class="rvt-header-wrap"><header class="rvt-header rvt-header--${app ? 'app' : 'default'}">
       <div class="rvt-header__top">${lockup}<div class="rvt-header__tools">${tools}</div></div>
