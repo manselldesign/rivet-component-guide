@@ -589,6 +589,10 @@ body.is-frame .site-header__bar>.rvt-lockup{min-width:0;padding-right:var(--rvt-
    prototype's Visit and Apply buttons go, lined up with the right edge of the content. Hidden in layout example frames (they show the CTAs). */
 .site-header__badge{flex:none;margin-left:auto}
 body.is-frame .site-header__badge{display:none}
+/* Layout builder button (2026-12-14): rvt-button Normal, Small, spacing/12 after the version badge. The builder needs a wide screen: hidden under 768px and in layout frames. */
+.site-header__builder{flex:none;margin-left:var(--rvt-spacing-12);text-decoration:none}
+body.is-frame .site-header__builder{display:none}
+@media (max-width:767.98px){.site-header__builder{display:none}}
 @media (prefers-reduced-motion:reduce){.site-header__menu{transition:none}}
 
 /* Desktop: the header is pinned, and the rail sits under it and stays in view while the page scrolls (sticky, the height of the window minus the header). */
@@ -1681,7 +1685,7 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-hero-split__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-split__title{margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+  font:var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-48) var(--rvt-font-family-sans-display);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-split__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
@@ -1728,22 +1732,22 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
      spacing/responsive/md top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/responsive/md above), photo (spacing/responsive/xs above), then the list hub
      (spacing/8 + spacing/responsive/xs above, 32px). Photo 4:5, the same as Desktop. */
   .rvt-hero-split{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-spacing-responsive-4xl:72px;
-    --rvt-type-size-responsive-29-48:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-52:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);
+    --rvt-type-size-responsive-29-48:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-48:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);
     grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "media" "list";padding:var(--rvt-spacing-responsive-md) 0}
   .rvt-hero-split--none{grid-template-areas:"text" "media"}
   .rvt-hero-split__text,.rvt-hero-split--none .rvt-hero-split__text{align-self:start;padding:0}
-  .rvt-hero-split__title{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-52)}
+  .rvt-hero-split__title{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-48)}
   .rvt-hero-split__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-split__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-split__media{padding:var(--rvt-spacing-responsive-xs) 0 0}
   .rvt-hero-split__list{padding:calc(var(--rvt-spacing-8) + var(--rvt-spacing-responsive-xs)) 0 0}
 }
 /* Headline display/lg/caps, fluid: 29px when the hero has 375px of room up to 48px at 1024px or more, in a straight line between, always a whole pixel.
-   Line height is 1.08 times the size, snapped to the 4px grid (29/32 ... 48/52). It follows the hero's own width, not the screen.
+   Line height equals the size, rounded up to the 4px grid (29/32, 38/40, 48/48), the same rule as Hero – Statement (2026-12-14, was 1.08 times: 48/52). It follows the hero's own width, not the screen.
    Browsers without round() keep the two fixed sizes. */
 @supports (font-size:round(nearest,1px,1px)){
   .rvt-hero-split__title{--hs-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0292758),48px),1px);
-    font-size:var(--hs-title);line-height:round(nearest,calc(var(--hs-title) * 1.08),4px)}
+    font-size:var(--hs-title);line-height:round(up,var(--hs-title),4px)}
   /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28), the same as every hero. */
   .rvt-hero-split__body{--hs-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
     font-size:var(--hs-body);line-height:round(nearest,calc(var(--hs-body) * 1.5),4px)}
@@ -4023,6 +4027,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <span class="rvt-lockup__title">Rivet 3 Guide</span>
     </a>
     <span class="rvt-badge site-header__badge"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M8 5a2 2 0 1 0-4 0v1.764c0 .31-.072.617-.21.894L3.617 8h4.764l-.171-.342A2 2 0 0 1 8 6.764zm2 1.764L10.618 8H12v2H0V8h1.382L2 6.764V5a4 4 0 0 1 3-3.874V0h2v1.126c1.725.444 3 2.01 3 3.874z"/></svg><span><span class="sr-only">Version </span>v3.0</span></span>
+    <a class="rvt-button rvt-button--normal rvt-button--sm site-header__builder" href="layout-builder.html">Layout builder</a>
     <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
       <svg class="rail-ic-close" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.50003 2.08578L8.00003 6.58578L12.5 2.08578L13.9142 3.5L9.41424 8L13.9142 12.5L12.5 13.9142L8.00003 9.41421L3.50003 13.9142L2.08582 12.5L6.58582 8L2.08582 3.5L3.50003 2.08578Z"/></svg>
@@ -8747,6 +8752,186 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     if (isHome) drawerHere(null, null, true); /* home page: the menu opens on the top level, nothing current */
     else if (isIndex) drawerHere('Admissions', null, false); /* section index: opens on Admissions, no page current */
     else drawerHere(section, pages.length ? 'page-' + (nav ? nav.current : 1) : null, false);
+    /* ---------- LAYOUT BUILDER (2026-12-14) ----------
+       ?builder=1: the page is drawn from the builder's CMS settings (same field ids as cms/layout-index-page.json) instead of the fixed sample page.
+       The builder sends new settings with postMessage({lbCfg}); the page redraws in place. Photos are sample photos from this guide. */
+    const LB = frameQuery.get('builder') === '1';
+    const lbV = x => (x && typeof x === 'object' && !Array.isArray(x) && 'value' in x) ? x.value : x;
+    const lbOn = x => !!lbV(x);
+    const lbO = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
+    const lbT = s => String(s ?? '').trim();
+    const lbCrim = t => lbV(t) === 'Crimson';
+    const lbLabels = arr => (arr || []).map(x => lbT(x.label ?? x.title)).filter(Boolean);
+    const lbTag = (html, key) => html.replace(/^\s*<(\w+)/, `<$1 data-lb="${key}"`);
+    const lbDrop = (html, cls) => html.replace(new RegExp(`\\s*<p class="${cls}"[^>]*>\\s*</p>`, 'g'), '');
+    const lbNoActions = html => html.replace(/\s*<div class="[a-z-]+__actions">\s*<\/div>/g, '');
+    const lbBand = (theme, inner, head) => lbCrim(theme) ? `<div class="lp-band lp-band--theme rvt-theme-crimson${head ? ' lp-sec--head' : ''}">${inner}</div>` : inner;
+    const LB_PHOTOS = ['img/index-card-feature-01-v2.webp', 'img/index-card-feature-02-v2.webp', 'img/index-card-feature-03-v2.webp', 'img/index-card-news-01.webp',
+      'img/index-card-news-02.webp', 'img/index-card-news-03.webp', ...cgPhotos];
+    const lbPic = i => LB_PHOTOS[i % LB_PHOTOS.length];
+    const LB_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const lbDate = s => { const m = lbT(s).match(/^([A-Za-z]+)\.?\s+(\d{1,2}),?\s*(\d{4})?/); if (!m) return {date: lbT(s), month: '', day: '', year: '', iso: ''};
+      const mi = LB_MONTHS.findIndex(x => m[1].toLowerCase().startsWith(x.toLowerCase())); const mo = mi < 0 ? m[1].slice(0, 3) : LB_MONTHS[mi], y = m[3] || '2027';
+      return {date: `${mo} ${m[2]}, ${y}`, month: mo, day: m[2], year: y, iso: `${y}-${String(mi + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`}; };
+    /* Sample cards for an automatic page feed (no cards to type in). */
+    const LB_FEED = [
+      {eyebrow: 'Academics', title: 'Choose from more than 200 majors', description: 'Study what you love, with faculty who know your name.', date: 'March 4, 2027', time: '2–4 p.m.', place: 'Indiana Memorial Union', jobTitle: 'Admissions Counselor'},
+      {eyebrow: 'Campus life', title: 'Find your people in 750+ student groups', description: 'Play a club sport, start a band or lead a cause.', date: 'March 12, 2027', time: '6–8 p.m.', place: 'Wells Library', jobTitle: 'Academic Advisor'},
+      {eyebrow: 'Paying for college', title: 'Make IU affordable', description: 'Seven in ten first-year students get financial aid.', date: 'March 20, 2027', time: '10 a.m.–noon', place: 'Online', jobTitle: 'Financial Aid Advisor'},
+      {eyebrow: 'Careers', title: 'Graduate ready for what’s next', description: 'Career coaches in every school help you plan your first job.', date: 'April 2, 2027', time: '1–3 p.m.', place: 'Kelley School of Business', jobTitle: 'Career Coach'},
+      {eyebrow: 'Research', title: 'Join a research lab your first year', description: 'Work beside faculty on questions that matter.', date: 'April 9, 2027', time: '3–5 p.m.', place: 'Simon Hall', jobTitle: 'Research Coordinator'},
+      {eyebrow: 'Housing', title: 'Live where you learn', description: 'Residence halls put classes, dining and friends close by.', date: 'April 17, 2027', time: '9 a.m.–noon', place: 'Briscoe Quad', jobTitle: 'Housing Coordinator'}
+    ];
+    const LB_NAMES = ['Jordan Morgan', 'Riley Chen', 'Sam Patel', 'Avery Brooks', 'Maya Johnson', 'Luis Ortega', 'Grace Kim', 'Noah Bennett', 'Priya Shah'];
+    const lbStrip = html => html
+      .replace(/\s*<span class="rvt-badge rvt-card[a-z-]*__(featured|badge)">[\s\S]*?<\/span>/, '')
+      .replace(/\s*<ul class="rvt-card__list">\s*<\/ul>/, '').replace(/\s*<ul class="rvt-card__tags"[^>]*>\s*<\/ul>/, '')
+      .replace(/\s*<p class="rvt-card[a-z-]*__(eyebrow|desc|meta|tag)">\s*<\/p>/g, '')
+      .replace(/\s*<div class="rvt-card-(event|profile)__foot">\s*<p[^>]*>[^<]*<\/p>\s*<ul[^>]*>\s*<\/ul>\s*<\/div>/, '')
+      .replace(/\s*<li class="rvt-card-event__detail">(?:(?!<\/li>)[\s\S])*?<span class="sr-only">[A-Za-z]+: <\/span>(<time datetime="">)?(<\/time>)?<\/span><\/li>/g, '');
+    /* One card. type = the CMS card type; c = the card's fields; o = orientation (Dynamic feature grids). */
+    const lbCard = (type, c, i, o, key) => {
+      const title = lbT(c.title) || 'Card title', desc = lbT(c.description), smp = LB_FEED[i % LB_FEED.length];
+      c = {...c, date: lbT(c.date) || smp.date}; /* cards that came over from another card type get sample dates and details */
+      if (type === 'Event') { c.time = lbT(c.time) || smp.time; c.place = lbT(c.place) || smp.place; }
+      if (type === 'Profile') c.jobTitle = lbT(c.jobTitle) || smp.jobTitle;
+      if (type === 'Feature') return lbStrip(siFeature({eyebrow: lbT(c.eyebrow), title, desc, img: lbPic(i), focus: ''}, o));
+      if (type === 'News') { const d = lbDate(c.date); return lbStrip(noBadge(lpNews({tag: lbT(c.eyebrow), title, iso: d.iso, date: d.date, tags: []}, lbPic(i), ''), 'rvt-card-news__featured')); }
+      if (type === 'Event') { const d = lbDate(c.date); return lbStrip(cgEvent({id: `lb${key}-${i}`, tag: '', title, ...d, time: lbT(c.time), place: lbT(c.place), tags: []}, i)); }
+      if (type === 'Profile') return lbStrip(cgProfile({...PROFILES.image, id: String(i % 9 + 1), tag: '', name: title, role: lbT(c.jobTitle), email: lbT(c.email) || PROFILES.image.email, tags: []}).replace(/cp-tags-\d+/g, `cp-tags-${key}-${i}`));
+      /* Default and Compact: Picture = Image, Sticker or None; optional Featured badge, list, metadata and tags. */
+      const pic = lbV(c.picture) || 'Image', layout = pic === 'Image' ? 'image' : pic === 'Sticker' ? 'sticker' : 'plain';
+      const list = lbOn(c.showList) ? (lbO(c.showList).listItems || []).map(x => lbT(x.item)).filter(Boolean) : [];
+      const tags = lbOn(c.showTags) ? (lbO(c.showTags).tags || []).map(x => lbT(x.tag)).filter(Boolean) : [];
+      let html = lpWith(CARDS, layout, {eyebrow: lbT(c.eyebrow), title, desc, list, meta: lbT(c.metadata), tags}, () => cardEl('vertical', layout, type === 'Compact' ? 'compact' : 'default', 'outlined'));
+      if (layout === 'image') html = lpImg(html, lbPic(i), '');
+      if (layout === 'sticker') { const ks = Object.keys(CG_CARD_STICKER); html = html.replace(/<span class="rvt-card__sticker">[\s\S]*?<\/svg><\/span>/, `<span class="rvt-card__sticker"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">${CG_CARD_STICKER[ks[i % ks.length]]}</svg></span>`); }
+      if (!lbOn(c.featured)) html = html.replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '');
+      return lbStrip(html.replace(/\s*<div class="rvt-card__foot">\s*<\/div>/, ''));
+    };
+    const lbHero = h => {
+      const t = lbO(h.heroType), type = lbV(h.heroType) || 'Statement', ph = LP_ACAD.photos;
+      const base = {meta: lbT(t.metadata), title: lbT(t.title) || 'Page title', body: lbT(t.body), actions: lbOn(t.showLinks) ? lbLabels(lbO(t.showLinks).links) : []};
+      let html;
+      if (type === 'Statement') {
+        const layout = {1: 'single', 2: 'double', 3: 'triple'}[lbV(t.photos)] || 'single', c = lbO(t.showCard);
+        const photos = ph[layout].map(p => ({src: p.src, w: 900, alt: ph[p.alt || 'trophy']}));
+        html = lpH(lpSwap(HERO_STATEMENT, {...base, photos, card: {tag: lbT(c.cardEyebrow), title: lbT(c.cardTitle) || 'Callout card title'}}, () => heroStatementEl(layout)), 'rvt-hero-statement__title', 1);
+        if (!lbOn(t.showCard)) html = html.replace(/\s*<article class="rvt-hero-statement__card">[\s\S]*?<\/article>/, '');
+        html = lbDrop(html, 'rvt-hero-statement__card-tag');
+      } else {
+        const links = lbOn(t.showList) ? lbLabels(lbO(t.showList).listLinks) : [];
+        const feat = type === 'Feature', store = feat ? HERO_FEATURE : HERO_SPLIT;
+        html = lpSwap(store, {...base, listTitle: 'On this page', links}, () => (feat ? heroFeatureEl : heroSplitEl)(links.length ? 'list' : 'none'));
+        html = lpImg(lpH(html, feat ? 'rvt-hero-feature__title' : 'rvt-hero-split__title', 1), ph[feat ? 'feature' : 'split'].src, ph.trophy);
+      }
+      html = lbNoActions(lbDrop(lbDrop(html, 'rvt-hero-[a-z]+__meta'), 'rvt-hero-[a-z]+__body'));
+      return lbCrim(h.theme) ? `<div class="lp-band lp-band--theme rvt-theme-crimson"><div class="wrap">${html}</div></div>` : `<div class="wrap">${html}</div>`;
+    };
+    const lbStats = s => {
+      const stats = (s.stats || []).slice(0, 4).map(x => ({sticker: lbV(x.sticker) && lbV(x.sticker) !== 'None' ? lbV(x.sticker) : '', number: lbT(x.number) || '0', label: lbT(x.label)}));
+      return lbBand(s.theme, lpSection(lpStats(stats, lbT(s.note))));
+    };
+    const lbCardGrid = (s, key) => {
+      const src = lbO(s.source), feed = lbV(s.source) === 'Automatic page feed', ct = lbO(src.cardType), type = lbV(src.cardType) || 'Feature';
+      const dynamic = !feed && type === 'Feature' && (lbV(ct.gridLayout) || 'Dynamic') === 'Dynamic';
+      let cards = feed ? Array.from({length: +lbV(src.count) || 6}, (_, i) => ({...LB_FEED[i % LB_FEED.length], title: type === 'Profile' ? LB_NAMES[i % 9] : LB_FEED[i % LB_FEED.length].title}))
+        : (type === 'Feature' ? lbO(ct.gridLayout).cards : ct.cards) || [];
+      if (dynamic) cards = cards.slice(0, 4);
+      const side = frameQuery.get('sidenav') !== '0';
+      const orient = dynamic ? featureGridOrient('dynamic', cards.length) : [];
+      const html = cards.map((c, i) => lbCard(type, c, i, orient[i] || 'vertical', key));
+      const grid = (dynamic ? featureGridClass('dynamic') : `${type === 'Feature' ? 'featured' : 'cards'} rvt-section-intro__grid--cols-${lbV(s.cardsPerRow) || '3'}`) + (side ? ' rvt-section-intro__grid--side-menu' : '');
+      const intro = lbOn(s.showIntro), it = lbO(s.showIntro);
+      const inner = intro
+        ? lpSectionIntro({meta: lbT(it.introEyebrow), title: lbT(it.introTitle) || 'Section title', body: lbT(it.introTeaser), link: lbOn(it.showLinks) ? lbLabels(lbO(it.showLinks).links)[0] : ''}, html, grid)
+        : `<div class="rvt-section-intro rvt-section-intro--left"><ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${html.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
+      return lbBand(s.theme, `<section class="wrap lp-sec${intro ? ' lp-sec--head' : ''}">${inner}</section>`, intro);
+    };
+    const lbEssay = s => {
+      const body = String(s.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => /^#+\s/.test(p) ? {h: p.replace(/^#+\s*/, '')} : {p});
+      const html = textEssayEl(lbV(s.layout) === 'Two columns' ? 'two-col' : 'centered', {sticker: lbOn(s.showSticker) ? (lbV(lbO(s.showSticker).sticker) || 'lightbulb') : '',
+        eyebrow: lbT(s.eyebrow), title: lbT(s.title) || 'Section title', body, actions: lbOn(s.showLinks) ? lbLabels(lbO(s.showLinks).links) : []});
+      return lbBand(s.theme, `<section class="wrap lp-sec lp-sec--head lp-te">${html}</section>`, true);
+    };
+    const lbImageHub = s => {
+      const L = lbV(s.layout) || 'Landscape', lay = L.toLowerCase(), pos = (lbV(lbO(s.layout).position) || 'Start').toLowerCase();
+      const intro = lbOn(s.showIntro), it = lbO(s.showIntro);
+      const d = lay === 'portrait' ? {...IMAGE_HUB.tall} : {main: {src: 'img/index-image-hub-main.webp', alt: 'Four smiling IU students in crimson and cream pose together at a game day tailgate.'},
+        small: [{src: 'img/index-image-hub-02.webp', alt: 'A student in a crimson Indiana hoodie dances with friends on game day.'}, {src: 'img/index-image-hub-03.webp', alt: 'A graduate wears a mortarboard decorated with a crimson IU trident.'}]};
+      d.intro = esc(lbT(it.intro)); d.caption = lbT(s.caption);
+      let html = lpSwap(IMAGE_HUB, {wide: d, tall: d}, () => imageHubEl(lay, pos));
+      if (!intro) html = html.replace(/\s*<p class="rvt-image-hub__intro">[\s\S]*?<\/p>/, '');
+      if (!d.caption) html = html.replace(/\s*<figcaption class="rvt-image-hub__caption">\s*<\/figcaption>/, '');
+      return lbBand(intro ? it.theme : 'Light', `<section class="wrap lp-sec lp-ih">${html}</section>`);
+    };
+    const lbListHub = (s, key) => {
+      const L = lbV(s.layout) || 'Text with links', o = lbO(s.layout), kind = L === 'Single list' ? 'single' : L === 'Image with links' ? 'image' : 'text';
+      const items = (s.items || []).map(x => ({title: lbT(x.title) || 'Link', desc: lbT(x.description)}));
+      const link = lbOn(o.showLinks) ? lbLabels(lbO(o.showLinks).links)[0] || '' : '';
+      const eyebrow = kind === 'single' ? lbT(o.heading) : kind === 'image' ? lbT(o.eyebrow) : (lbT(o.title) || 'Links');
+      let html = lpSwap(LIST_HUB, {links: {eyebrow, items}, text: {kicker: '', headline: lbT(o.title) || 'Section title', lede: lbT(o.intro), link},
+        image: {src: 'img/layout-details-commencement.webp', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'}}, () => listHubEl(kind, false, false));
+      html = lpH(html, 'rvt-list-hub__headline', 2).replace(/lh-eyebrow/g, 'lh-' + key);
+      if (kind === 'text') html = html.replace('<p class="rvt-list-hub__eyebrow"', '<p class="rvt-list-hub__eyebrow sr-only"');
+      if (kind === 'text' && !link) html = html.replace(/\s*<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">[\s\S]*?<\/a>/, '');
+      html = lbDrop(lbDrop(lbDrop(html, 'rvt-list-hub__kicker'), 'rvt-list-hub__lede'), 'rvt-list-hub__eyebrow');
+      return lbBand(kind === 'single' ? 'Light' : o.theme, `<section class="wrap lp-sec lp-sec--head">${html}</section>`, true);
+    };
+    const LB_BILLBOARD = ['img/index-billboard-01.webp', 'img/index-billboard-02.webp'];
+    const lbBillboard = (s, n) => {
+      const lt = lbO(s.linkType), multi = lbV(s.linkType) === 'Multiple';
+      const html = billboardEl(lbOn(s.reversed), multi, {...BILLBOARD, img: LB_BILLBOARD[n % 2], alt: '', focus: '', eyebrow: lbT(s.eyebrow), title: lbT(s.title) || 'Billboard title',
+        desc: lbT(s.description), button: lbT(lt.buttonLabel) || 'Learn more', links: (lt.links || []).map(x => lbT(x.title)).filter(Boolean), level: 2});
+      return lbBand(s.theme, lpSection(lbDrop(html, 'rvt-billboard__desc')));
+    };
+    const lbQuote = s => `<section class="lp-band lp-band--quote${lbCrim(s.theme) ? ' rvt-theme-crimson' : ''}">${lpQuote(lbT(s.quotation) || 'Quotation', lbT(s.source) || 'Name', lbT(s.sourceTitle))
+      .replace(/\s*<span class="rvt-quote__title">\s*<\/span>/, '')}</section>`;
+    const lbCallout = s => lpSection(lbNoActions(lbDrop(lbDrop(lpH(lpSwap(CALLOUTS, {sticker: {eyebrow: lbT(s.eyebrow), title: lbT(s.title) || 'Callout title', desc: lbT(s.description),
+      links: lbOn(s.showLinks) ? lbLabels(lbO(s.showLinks).links) : []}}, () => calloutEl('left-sticker', 'strong')), 'rvt-callout__title', 2), 'rvt-callout__eyebrow'), 'rvt-callout__desc')));
+    const LB_CONTACTS = [CONTACTS.default, LP_CAREER.contact, CONTACTS.avatar];
+    const LB_QUICK = ['Apply now', 'Request information', 'Plan a campus visit', 'Tuition and costs', 'Talk to an admissions counselor'];
+    const lbFooter = f => {
+      let out = '';
+      if (lbOn(f.showRelated)) out += `<section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: 'Related content'}, (lbO(f.showRelated).related || []).slice(0, 2).map(x => cgRelated({eyebrow: lbT(x.tag), title: lbT(x.title) || 'Related page'})), 'two')}</section>`;
+      if (lbOn(f.showContacts)) {
+        const n = Math.min(3, Math.max(1, (lbO(f.showContacts).contacts || []).length));
+        out += lpNarrow(`<div class="lb-stack">${Array.from({length: n}, (_, i) => lpWith(CONTACTS, 'default', LB_CONTACTS[i], () => cardContactEl('horizontal-default')).replace(/"cc-([a-z]+)"/g, `"cc-$1-${i}"`)).join('')}</div>`);
+      }
+      const q = lbV(f.quickLinks) || 'Use the site’s quick links';
+      const ql = q === 'None' ? [] : q === 'Set for this page' ? (lbO(f.quickLinks).quickLinkItems || []).map(x => lbT(x.title)).filter(Boolean) : LB_QUICK;
+      if (ql.length) out += `<section class="wrap lp-sec lp-sec--head">${lpSwap(LIST_HUB, {links: {eyebrow: 'Quick links', items: ql.map(title => ({title}))},
+        image: {src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}}, () => listHubEl('image', false, false)).replace(/lh-eyebrow/g, 'lh-quick')}</section>`;
+      return lbTag(out + `<div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>`, 'footer');
+    };
+    const lbIndexPage = c => {
+      const secs = (lbO(c.content).sections) || [], fb = lbO(c.footerBlock); let bb = 0;
+      const parts = [lbTag(lbHero(lbO(c.hero)), 'hero')];
+      secs.forEach((s, i) => {
+        const comp = lbO(s.component), k = lbV(s.component), key = 's' + i;
+        let html = '';
+        try {
+          html = k === 'Stat group' ? lbStats(comp) : k === 'Card grid' ? lbCardGrid(comp, key) : k === 'Text essay' ? lbEssay(comp) : k === 'Image hub' ? lbImageHub(comp)
+            : k === 'List hub' ? lbListHub(comp, key) : k === 'Billboard' ? lbBillboard(comp, bb++) : k === 'Quote' ? lbQuote(comp) : k === 'Callout' ? lbCallout(comp) : '';
+        } catch (err) { console.error(err); html = lpSection(lpPlaceholder(k || 'Section', 200)); }
+        if (html) parts.push(lbTag(html, key));
+      });
+      return `<main class="lp" data-fb-default="${lbCrim(fb.theme) ? 'crimson' : 'light'}">${parts.join('')}${lbFooter(fb)}</main>`;
+    };
+    /* Header buttons: the site's (Visit, Apply), this page's own, or none. */
+    const lbHeader = c => {
+      const ctas = document.querySelector('.site-header__ctas'); if (!ctas) return;
+      const h = lbV(c.headerCtas) || 'Use the site’s buttons';
+      const labels = h === 'None' ? [] : h === 'Set for this page' ? lbLabels(lbO(c.headerCtas).headerCtaItems).slice(0, 2) : ['Visit', 'Apply'];
+      ctas.innerHTML = labels.map(t => `<a class="site-header__cta" href="#">${esc(t)}${icon12('arrowRight')}</a>`).join('');
+      ctas.hidden = !labels.length;
+    };
+    if (LB) {
+      try { window.__lbCfg = JSON.parse(decodeURIComponent(location.hash.replace(/^#lb=/, ''))); } catch (err) { window.__lbCfg = {}; }
+      layoutPages[frameSlug] = () => lbIndexPage(window.__lbCfg || {});
+    }
+    const lbPaint = () => {
+    if (LB) lbHeader(window.__lbCfg || {});
     app.innerHTML = layoutPages[frameSlug](frameQuery);
     /* Footer block theme (rule 2026-12-10, replaces 2026-12-09): only quick links and the footer are themeable, together, Light or Crimson, picked per page
        in the CMS (Footer block > Theme). Related content and contact cards are always Light (data-fb-light).
@@ -8759,6 +8944,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       items.forEach(sec => { const band = document.createElement('div'); band.className = 'lp-band lp-band--theme lp-fb' + (sec.classList.contains('lp-sec--head') ? ' lp-sec--head' : ''); if (sec.querySelector('[aria-labelledby="lh-quick"]')) band.dataset.fb = ''; else band.dataset.fbLight = ''; sec.replaceWith(band); band.appendChild(sec); });
       foot.dataset.fb = '';
     });
+    }; lbPaint();
 
     /* Jump to top (every layout): a page anchor at the very top, then the button. Shows after one screen of scrolling. Click: scroll to the top
        (smooth, or instant with reduced motion) and move keyboard focus to the top of the page so Tab starts from the header again. */
@@ -8800,6 +8986,24 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* Sample links stay on the page. */
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
     window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.rvtTheme) frameTheme(e.data.rvtTheme); });
+    /* Layout builder: redraw with new settings in place (keeps the scroll spot); lbFocus scrolls to a section and outlines it for a moment. */
+    if (LB) {
+      window.addEventListener('message', e => {
+        if (e.source !== window.parent) return;
+        const d = e.data || {};
+        if (d.lbCfg) {
+          window.__lbCfg = d.lbCfg; const y = window.scrollY;
+          lbPaint(); frameTheme('light'); demos['card-contact'].wire(app); demos.accordion.wire(app);
+          document.documentElement.classList.remove('rv-on'); window.scrollTo(0, y);
+        }
+        if (d.lbFocus) {
+          const el = document.querySelector(`[data-lb="${d.lbFocus}"]`);
+          if (el) { el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+            el.classList.remove('lb-flash'); void el.offsetWidth; el.classList.add('lb-flash'); }
+        }
+      });
+      if (window.parent !== window) window.parent.postMessage({lbReady: true}, '*');
+    }
     return;
   }
 
@@ -8911,5 +9115,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   }
 }
 </script>
+<style id="lb-style">
+/* Layout builder (layout-builder.html): the section being edited is outlined for a moment; contact cards stack. */
+[data-lb]{scroll-margin-top:var(--header-h,72px)}
+@keyframes lb-flash{0%,60%{box-shadow:inset 0 0 0 3px #2b6cb0}100%{box-shadow:inset 0 0 0 3px transparent}}
+.lb-flash{animation:lb-flash 1.2s ease-out}
+@media (prefers-reduced-motion:reduce){.lb-flash{animation-duration:.01s}}
+.lb-stack{display:grid;gap:var(--rvt-spacing-24)}
+</style>
+<script>if (new URLSearchParams(location.search).get('builder') === '1') document.documentElement.classList.remove('rv-on');</script>
 </body>
 </html>

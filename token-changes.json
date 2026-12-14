@@ -3082,13 +3082,13 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-48) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-display-caps)",
               "text-transform": "uppercase"
             },
-            "figmaChange": "2026-12-03: new style in Figma, the caps version of display/lg/strong (bound to type/size/responsive/29-48, type/line-height/responsive/32-52, font/weight/825, type/paragraph-spacing/md; slant -10). Already cited as the headline style on the Hero split page."
+            "figmaChange": "2026-12-03: new style in Figma, the caps version of display/lg/strong (bound to type/size/responsive/29-48, type/line-height/responsive/32-52, font/weight/825, type/paragraph-spacing/md; slant -10). Already cited as the headline style on the Hero split page. 2026-12-14: line height now type/line-height/responsive/32-48 (48 Desktop, 32 Mobile, was 32-52): caps headlines use line height = size, rounded up to the 4px grid, like Hero – Statement."
           },
           {
             "name": "display/lg/strong",
@@ -5032,6 +5032,14 @@
           "name": "type/line-height/responsive/32-36",
           "css": "--rvt-type-line-height-responsive-32-36",
           "desktop": 36,
+          "mobile": 32,
+          "codeToday": null,
+          "action": "add"
+        },
+        {
+          "name": "type/line-height/responsive/32-48",
+          "css": "--rvt-type-line-height-responsive-32-48",
+          "desktop": 48,
           "mobile": 32,
           "codeToday": null,
           "action": "add"
