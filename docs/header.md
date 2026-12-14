@@ -131,6 +131,37 @@ The name scales smoothly between its sizes and rounds to whole pixels.
 | Kinsey-Kelley Center for Gender Equity in Business (49) | "Indiana University" + 2 lines | "Indiana University" + 2 lines | "Indiana University" + 2 lines | "Indiana University" + 2 lines |
 | The Office of the Vice President for Student Success, Enrollment and Institutional Effectiveness (96) | 2 lines, centered | 2 lines, centered | 4 lines, flush top | 4 lines, flush top |
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/header) ("Header with nav and search") differs from this spec, in the order of the component. Checked December 14, 2026, in Light, Dark and Crimson, at desktop and phone sizes. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Header padding, desktop** | `16px` top and bottom (`--rvt-size-16`); sides `clamp(16px, 4vw, 64px)` (57.6px at 1440px) | `20px` top, `24px` sides, `16px` bottom (`--rvt-size-20`, `--rvt-size-24`, `--rvt-size-16`). 120px tall | Set fixed padding and drop the `clamp()` sides |
+| **Header padding, phone** | `16px` all round | `16px` top and sides, `12px` bottom (`--rvt-size-12`) | Change the bottom to 12px |
+| **Bottom border** | None | 1px `border/default`: Light `#edddc4`, Dark `#000`, Crimson `#510606`, drawn inside | Add it. `--rvt-border` only matches on Dark (core has Light `#efdfc8`, Crimson `#000`), so `border/default` is not in Rivet core yet |
+| **Layout, desktop** | One row: logo, nav aligned right, More, Search | Two rows: logo with the buttons and Search on the right, then the nav on its own row, aligned left, `16px` above it | Move the nav to a second row |
+| **"More" overflow button** | Collapses extra nav items into "More" | Not in the design; 7 nav items at most are suggested so all fit | To confirm: keep it only as a fallback for more than 7 items |
+| **Nav item spacing** | `8px` padding each side of each item (`--rvt-size-8`) | `24px` gap between items (`--rvt-size-24`), no item padding | Replace the padding with a gap |
+| **Nav item height** | `32px` (link has 6px top and bottom padding) | `24px`, `4px` from the link to its menu box (`--rvt-size-4`) | Remove the link's top and bottom padding |
+| **Menu button (chevron)** | 24 × 32px, `8px 4px` padding, no border, 16px chevron | 20 × 20px box, 1px `border/default`, 12px `rvt-chevron-down-12` | Resize it and add the border (same token note as Bottom border) |
+| **Nav link hover** | Color stays `--rvt-color-theme-text-strong` | `text/accent`: `#900` on Light (`--rvt-color-theme-text-accent`), `#faf6ef` on Dark and Crimson | Add the hover color. The Dark and Crimson value is not in Rivet core yet (core gives `#fff`) |
+| **Current section** | `--rvt-color-theme-text-accent`, underlined, `"GRAD" 150` | Weight 600 (`--rvt-font-weight-bold`), `text/strong`, no underline | Change the style. To confirm: no current page is set in the sandbox, so this comes from its CSS |
+| **Dropdown menu padding** | `8px 0` on the menu, `6px 16px` on each link, plus a 1px border: the text sits 17px from each edge | `16px` from the text to every edge: menu `10px 8px`, links `0 8px` in 32px rows | Change the padding |
+| **Dropdown menu border** | 1px `--rvt-border` (`#efdfc8`) | No border | Remove it |
+| **Dropdown menu shadow** | `--rvt-shadow-base` (`0 4px 8px`, 16%) | `shadow/sm` (`0 2px 8px`) | Add `shadow/sm`, not in Rivet core yet |
+| **Dropdown menu position** | Right under the item (0px gap); its links sit 9px right of the main menu item | `8px` below the item (`--rvt-size-8`); its links line up on the left with the main menu item | Move the menu 8px down and 16px left of the item so the text lines up |
+| **Visit and Apply buttons** | Not in the sandbox example | Normal CTA, Medium (32px), `12px` sides (`--rvt-size-12`), `8px` apart and `8px` before Search (`--rvt-size-8`) | Add them to the example (an optional part of the Default type) |
+| **Logo gap** | `12px` (`--rvt-size-12`) | `6px` (`--rvt-size-6`) | Change the gap |
+| **Logo tab** | 46 × 54px (`--rvt-graphic-logo-iu-container-width` / `-height`), trident 30 × 38px | 37 × 44px tab, 25 × 32px trident | New size. A 37px width is not in Rivet core yet |
+| **"Indiana University" line** | 20 / 20px, weight 750 (`--rvt-font-weight-black`), width 50%, no tracking | 16 / 16px, weight 600 (`--rvt-font-weight-bold`), width 40%, `opsz` 16, 0.25px tracking | Replace `--rvt-font-20-black`. The lockup style, 40% width and `font/tracking/xs` are not in Rivet core yet |
+| **Campus name line** | 16 / 16px, weight 350, width 50%, `3px` above (`--rvt-size-3`) | 14 / 14px (`--rvt-size-14`), weight 350, width 40%, `opsz` 20, `2px` above (`--rvt-size-2`) | Change the size, width and gap |
+| **Phone top row** | Buttons centered on the logo; `16px` gap | Buttons line up with the top of the tab (6px down, `--rvt-size-6`); at least `24px` between the logo and the buttons (`--rvt-size-24`) | Top-align the buttons, add 6px, use a 24px gap |
+| **Phone button order** | Menu, then Search | Search, then Menu | Swap the order |
+| **Search button border, Dark and Crimson** | `#fff` (`--rvt-color-theme-text-strong`) | `#faf6ef` (`component/button/form-border`) | Use `--rvt-color-brand-extra-light`. The component token is not in Rivet core yet |
+
+Already matching: nav text (14 / 20px, weight 350, semi-expanded, `--rvt-font-14`), the background on all three themes, the logo colors (white tab on Dark and Crimson), the Search button size (32px with a 16px icon), the 8px gap between the phone buttons, and the focus ring.
+
 ## CMS suggestions
 
 Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site, in a shared site settings block, so every page shows the same header. Each page has one header field of its own: Header buttons, listed with the site's buttons below. Fields marked ↳ only appear after the choice above them is turned on.
