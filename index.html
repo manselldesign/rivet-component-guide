@@ -2888,7 +2888,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Main navigation on its own row, spacing/16 above, items 24px tall and spacing/24 apart. 1px border/default along the bottom, drawn inside (120px in all).
    Nav item: action/sm/regular (14 / 20px, weight 350, width 110%) text/strong, spacing/4 to a 20px boxed chevron (rvt-dropdown, Header type).
    Hover: text/accent. Current section: weight 600, text/strong.
-   Tools: Default = Visit and Apply (Normal CTA, Medium) then Search, spacing/16 apart. App = Search then the account button, spacing/8 apart.
+   Tools: Default = Visit and Apply (Normal CTA, Medium) then Search. App = Search then the account button. Always spacing/8 apart (2026-12-14).
    Under 1024px: the navigation moves into the Menu button, which always shows after Search. Search and Menu line up with the top of the 44px tab (6px down).
    The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
    buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
@@ -2940,10 +2940,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-header{padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-16)}
   .rvt-header__top{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16)}
   .rvt-header__top>.rvt-lockup{flex:0 1 auto;padding-right:0}
-  .rvt-header__tools{display:flex;align-items:center;gap:var(--rvt-spacing-16)}
+  .rvt-header__tools{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
   .rvt-header .rvt-header__search,.rvt-header .rvt-header__menu{margin-top:0}
-  .rvt-header--app .rvt-header__tools{gap:var(--rvt-spacing-8)}
-  .rvt-header__ctas{gap:var(--rvt-spacing-16)}
+  .rvt-header__ctas{gap:var(--rvt-spacing-8)}
   .rvt-header .rvt-header__menu{display:none}
   .rvt-header--app .rvt-header__account{display:inline-flex}
   .rvt-header__nav{display:block;padding-top:var(--rvt-spacing-16)}
@@ -2986,12 +2985,12 @@ body.is-frame .site-header{position:sticky;top:0}
 /* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
 /* Layout example header tools (2026-12-01), matching the v1.4 Bloomington prototype: Visit and Apply CTAs and a Search button.
    CTAs: Normal CTA button, Medium (component/button/height-md, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
-   hover text/brand-strong and border/accent-strong. spacing/16 between the CTAs and spacing/16 before Search. Search: 32px icon-only button, 16px magnifying glass,
+   hover text/brand-strong and border/accent-strong. spacing/8 between the CTAs and spacing/8 before Search (2026-12-14). Search: 32px icon-only button, 16px magnifying glass,
    same outline as the Menu button. Desktop: all in the lockup row, right aligned. Under 1024px: Search (and Menu with a side menu) sit in the lockup row,
    and the CTAs move to their own row, right aligned, spacing/8 apart, with spacing/16 between them and the Search/Menu buttons (matching the spacing/16 below them). */
 .site-header__tools{display:none}
 body.is-frame .site-header__tools{display:contents}
-.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-16)} /* Visit, Apply and Search all spacing/16 apart (2026-12-02) */
+.site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-8)} /* Visit, Apply and Search all spacing/8 apart (2026-12-14; was spacing/16) */
 .site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -3006,7 +3005,8 @@ body.is-frame .site-header__tools{display:contents}
 @media (prefers-reduced-motion:reduce){.site-header__cta,.site-header__cta svg,.site-header__search{transition:none}}
 @media (min-width:1024px){
   body.is-frame .site-header__ctas{margin-left:auto}
-  body.is-frame .site-header__search{margin-left:0} /* the bar's spacing/16 gap only: 16px, the same as between Visit and Apply */
+  body.is-frame .site-header__bar{column-gap:var(--rvt-spacing-8)} /* Apply to Search: spacing/8, the same as between Visit and Apply (2026-12-14) */
+  body.is-frame .site-header__search{margin-left:0}
 }
 @media (max-width:1023.98px){
   body.is-frame .site-header__bar{display:grid;grid-template-columns:1fr auto auto;column-gap:var(--rvt-spacing-8);row-gap:6px;padding-bottom:var(--rvt-spacing-12)} /* 6px + the 6px under the 32px buttons in the 44px lockup row = 12px above Visit and Apply, spacing/12 below (2026-12-03; was 16 and 16) */
