@@ -10,12 +10,12 @@ The bar at the top of every page with the IU logo, the site's name, the main lin
 
 ## When to use it
 - At the top of every page of a website or web app
-- Show the 5 to 8 most important sections of your site
+- Show the 5 to 7 most important sections of your site
 - Give people search from anywhere on the site
 
 ## When not to use it
 - Inside a page or a card. It belongs only at the very top
-- More than 8 links in the main navigation. Group the rest under dropdowns or in the footer
+- More than 7 links in the main navigation. Group the rest under dropdowns or in the footer
 
 ## Types
 
@@ -145,7 +145,7 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 | ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. The name people know, like "Kelley School of Business". 52 characters or fewer keeps "Indiana University" above it |
 | Show search? | Checkbox, on | | Keep it unless the site is too small to need it |
 | Show main navigation? | Checkbox, on | | Hide it only on very simple sites with one or two pages |
-| ↳ Main navigation, 1 to 8 | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | Suggested: 5 to 8. Labels of one or two words, most visited first |
+| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | Strongly suggested: 7 at most, so the row fits and scans at a glance. Labels of one or two words, most visited first |
 | ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Shows when Show menu? is on. Adds the arrow box and its menu |
 
 **Header type dropdown.**
@@ -193,7 +193,7 @@ Most pages never touch Header buttons: they keep the site's buttons. Change them
 | Unit name | Text. Over 52 characters switches to Unit long | `unitName` |
 | Show search? | Checkbox | `hasSearch` |
 | Show main navigation? | Checkbox | `hasPrimaryNav` |
-| Main navigation | Group, multiple, min 1, max 8 | `navItems` |
+| Main navigation | Group, multiple, min 1, no max (7 at most is strongly suggested in the help text) | `navItems` |
 | Label | Text | `label` |
 | Link | Link | `link` |
 | Show menu? | Checkbox | `hasDropdown` |
