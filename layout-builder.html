@@ -533,7 +533,7 @@ const start = CMS => {
 
   render(); send(); fit();
 };
-fetch('cms/layout-index-page.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+fetch('cms/layout-index-page.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(CMS => { CMS.slug = 'layout-index-page'; start(CMS); })
   .catch(() => { document.getElementById('form').innerHTML = '<p class="field__help">The layout settings could not be loaded. Try reloading the page.</p>'; });
 </script>
