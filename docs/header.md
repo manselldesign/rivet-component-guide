@@ -130,7 +130,7 @@ The name scales smoothly between its sizes and rounds to whole pixels.
 
 ## CMS suggestions
 
-Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site, in a shared site settings block, so every page shows the same header. Each page has one header field of its own: Header buttons. Fields marked ↳ only appear after the choice above them is turned on.
+Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site, in a shared site settings block, so every page shows the same header. Each page has one header field of its own: Header buttons, listed with the site's buttons below. Fields marked ↳ only appear after the choice above them is turned on.
 
 ### Site settings (set once for the whole site)
 
@@ -140,6 +140,8 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 | Header type | Dropdown: Default, App | <span class="rvt-badge">Required</span> | Suggested: Default |
 | ↳ Show buttons? | Checkbox, on | | Default only. The site's main next steps, like "Visit" and "Apply" |
 | ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | One or two words each. Every page shows them unless it sets its own |
+| ↳ ↳ Header buttons (on each page) | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons |
+| ↳ ↳ ↳ Buttons for this page, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Set for this page only. Replaces the site's buttons on this page |
 | Logo | Dropdown: Campus, Unit | <span class="rvt-badge">Required</span> | Campus for a campus home site, Unit for a school, department or office |
 | ↳ Campus | Dropdown: Bloomington, Indianapolis, Columbus, East, Fort Wayne, Kokomo, Northwest, South Bend, Southeast | <span class="rvt-badge">Required</span> | Campus only. Shows under "Indiana University" |
 | ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. The name people know, like "Kelley School of Business". 52 characters or fewer keeps "Indiana University" above it |
@@ -148,21 +150,14 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 | ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | Strongly suggested: 7 at most, so the row fits and scans at a glance. Labels of one or two words, most visited first |
 | ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Shows when Show menu? is on. Adds the arrow box and its menu |
 
+Most pages never touch Header buttons: they keep the site's buttons. Change them only where a page has a better next step, like "Register" on an orientation page, or pick None on pages like an application form.
+
 **Header type dropdown.**
 
 | Option | Note in the dropdown |
 | --- | --- |
 | Default | Websites, like a school, department or program site. Adds up to two buttons |
 | App | Web applications people sign in to. Adds the account button for the person signed in |
-
-### On each page
-
-| Field | Type | Required | Note for editors |
-| --- | --- | --- | --- |
-| Header buttons | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons |
-| ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Set for this page only. Replaces the site's buttons on this page |
-
-Most pages never touch Header buttons: they keep the site's buttons. Change them only where a page has a better next step, like "Register" on an orientation page, or pick None on pages like an application form.
 
 ### On layouts
 
