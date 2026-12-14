@@ -41,6 +41,17 @@ body{margin:0;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,
 /* Controls */
 select,input[type=text],textarea{font:inherit;font-size:14px;width:100%;padding:7px 10px;border:1px solid #adb5bd;border-radius:3px;background:#fff;color:inherit}
 textarea{resize:vertical;min-height:64px}
+/* Dropdowns: own chevron, 12px in from the right edge, with room so long option text never runs under it (2026-12-14) */
+select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:ellipsis;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.4 3.8 6 8.4l4.6-4.6' fill='none' stroke='%23495057' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center/12px 12px}
+/* Links in text (2026-12-14): words in a text box that link to another page */
+.tlinks{margin:8px 0 0;padding:8px 10px;border:1px solid #e9ecef;border-radius:3px;background:#f8f9fa}
+.tlinks__label{display:block;margin:0 0 6px;font-size:13px;font-weight:600}
+.tlink{display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;align-items:end;margin:0 0 6px}
+.tlink label{display:block;margin:0 0 2px;font-size:12px;color:#555}
+.tlink input{padding:5px 8px;font-size:13px}
+.tlink__miss{grid-column:1/-1;margin:-2px 0 0;font-size:12px;color:#a15c00}
+.tlinks .btn{font-size:12px;padding:4px 10px}
 button{font:inherit;cursor:pointer}
 .btn{font-size:13px;padding:6px 12px;border:1px solid #4a6c8f;background:#fff;color:#2b4e72;border-radius:3px}
 .btn:hover{background:#eef3f8}
@@ -197,7 +208,8 @@ const start = CMS => {
       {component: {value: 'List hub', layout: {value: 'Image with links', theme: 'Light', eyebrow: 'Degrees by level'},
         items: ['Bachelor’s degrees', 'Master’s degrees', 'Doctoral degrees', 'Professional degrees', 'Certificates and minors'].map(title => ({title}))}},
       {component: {value: 'Image hub', layout: {value: 'Landscape', position: 'Start'}, caption: 'Photos: Indiana University. Hoosiers on game day and at commencement.',
-        showIntro: {value: true, theme: 'Light', intro: 'From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin.'}}},
+        showIntro: {value: true, theme: 'Light', intro: 'From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin.',
+          intro__links: [{words: 'welcome week', page: 'Welcome Week'}, {words: 'commencement', page: 'Commencement'}]}}},
       {component: {value: 'Billboard', theme: 'Light', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers',
         description: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
         linkType: {value: 'Multiple', links: ['Student tickets', 'Little 500', 'Homecoming', 'IU traditions'].map(title => ({title}))}}},
@@ -282,7 +294,7 @@ const start = CMS => {
           <div class="card__body">${f.fields.map(c => fieldHTML(c, p, ctx)).join('')}</div></details>`;
       }
       case 'text': return `<div class="field">${label}<input type="text" id="${id}" data-path="${esc(P(p))}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}">${help}</div>`;
-      case 'textarea': case 'wysiwyg': return `<div class="field">${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="${f.id === 'body' && ctx.essay ? 6 : 3}">${esc(val)}</textarea>${help}</div>`;
+      case 'textarea': case 'wysiwyg': return `<div class="field">${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="${f.id === 'body' && ctx.essay ? 6 : 3}">${esc(val)}</textarea>${help}${hasLinkTool(f) ? textLinksHTML(f, path, val) : ''}</div>`;
       case 'checkbox': return `<div class="field"><label class="check" for="${id}"><input type="checkbox" id="${id}" data-path="${esc(P(p))}"${val ? ' checked' : ''}>${esc(f.label)}</label>${help}${reveal(revealsFor(f, val))}</div>`;
       case 'sticker': return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-path="${esc(P(p))}">${STICKERS.map(([v, t]) => `<option value="${v}"${(val || 'None') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
       case 'dropdown': {
@@ -295,6 +307,21 @@ const start = CMS => {
       case 'multiple': return multipleHTML(f, p, ctx);
     }
     return '';
+  };
+  /* Links in text: the CMS text editor can link words to other pages (its Link tool). Here a designer types the words to link and the page they go to;
+     the preview underlines those words. Stored next to the text as <field id>__links: [{words, page}]. */
+  const hasLinkTool = f => f.type === 'wysiwyg' && (f.tools || []).includes('link');
+  const textLinksHTML = (f, path, text) => {
+    const lp = [...path, f.id + '__links'], key = P(lp), list = get(lp) || [];
+    const rows = list.map((l, i) => {
+      const id = 'f-' + (key + '-' + i).replace(/[^a-zA-Z0-9]/g, '-'), w = String(l.words || '').trim();
+      const miss = w && !String(text || '').toLowerCase().includes(w.toLowerCase());
+      return `<div class="tlink"><div><label for="${id}-w">Words to link</label><input type="text" id="${id}-w" data-path="${esc(key + '.' + i + '.words')}" value="${esc(l.words || '')}" placeholder="Words from the text"></div>
+        <div><label for="${id}-p">Links to</label><input type="text" id="${id}-p" data-path="${esc(key + '.' + i + '.page')}" value="${esc(l.page || '')}" placeholder="Page name"></div>
+        <button type="button" class="icon-btn" data-tl-del="${esc(key)}" data-i="${i}" aria-label="Remove link ${i + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON.del}"/></svg></button>
+        ${miss ? '<p class="tlink__miss" data-tl-miss>These words aren’t in the text yet.</p>' : ''}</div>`;
+    }).join('');
+    return `<div class="tlinks"><span class="tlinks__label">Links in this text</span>${rows}<button type="button" class="btn" data-tl-add="${esc(key)}">Add link</button></div>`;
   };
   const multipleHTML = (f, p, ctx) => {
     const items = get(p) || [], isSec = f.id === 'sections', min = f.min || 0, max = f.max || 99;
@@ -381,6 +408,7 @@ const start = CMS => {
     setVal(pathOf(t.dataset.path), t.value);
     const c = t.closest('.field').querySelector('[data-count]'); if (c) updateCount(c);
     const card = t.closest('.card--item'); if (card && t.matches('input')) refreshSummary(card);
+    refreshMisses(t.closest('.field'));
     changed(false);
   });
   form.addEventListener('change', e => {
@@ -389,6 +417,17 @@ const start = CMS => {
     setVal(pathOf(t.dataset.path), t.type === 'checkbox' ? t.checked : t.value);
     changed(true, t.id);
   });
+  /* Links in text: keep the "aren't in the text" notes current while typing, without redrawing the form. */
+  const refreshMisses = field => {
+    if (!field) return; const box = field.closest('.field:has(> .tlinks)') || (field.querySelector(':scope > .tlinks') ? field : null); if (!box) return;
+    const text = (box.querySelector(':scope > textarea') || {}).value || '';
+    box.querySelectorAll('.tlink').forEach(row => {
+      const w = row.querySelector('input').value.trim(), miss = !!w && !text.toLowerCase().includes(w.toLowerCase());
+      const note = row.querySelector('[data-tl-miss]');
+      if (miss && !note) row.insertAdjacentHTML('beforeend', '<p class="tlink__miss" data-tl-miss>These words aren’t in the text yet.</p>');
+      if (!miss && note) note.remove();
+    });
+  };
   const refreshSummary = card => { /* keep the folded title current while typing, without redrawing the form */
     const small = card.querySelector(':scope > summary .sum small'); const first = card.querySelector(':scope > .card__body input[type=text]');
     if (small && first && !card.dataset.focus) small.textContent = first.value;
@@ -397,6 +436,11 @@ const start = CMS => {
     keep = sectionOf(e.target) || keep;
     const seg = e.target.closest('.seg button[data-path]');
     if (seg) { setVal(pathOf(seg.dataset.path), seg.dataset.val); changed(true); return; }
+    const tlAdd = e.target.closest('[data-tl-add]');
+    if (tlAdd) { const lp = pathOf(tlAdd.dataset.tlAdd); if (!get(lp)) setAt(lp, []); get(lp).push({words: '', page: ''}); changed(true);
+      const ins = form.querySelectorAll(`[data-path^="${CSS.escape(tlAdd.dataset.tlAdd)}."]`); if (ins.length) ins[ins.length - 2].focus(); return; }
+    const tlDel = e.target.closest('[data-tl-del]');
+    if (tlDel) { get(pathOf(tlDel.dataset.tlDel)).splice(+tlDel.dataset.i, 1); changed(true); return; }
     const len = e.target.closest('[data-len]');
     if (len) { const list = get(pathOf(len.dataset.len)); list.length = 0; for (let k = 0; k < +len.dataset.n; k++) list.push({}); changed(true); return; }
     const add = e.target.closest('[data-add]');

@@ -912,6 +912,9 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){text-decoration-thickness:1px!important;
   transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
+html body :where(.lb-link){color:var(--rvt-text-link);text-decoration:underline;text-decoration-thickness:1px!important;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
+@media (prefers-reduced-motion:reduce){html body :where(.lb-link){transition:none}}
 @media (prefers-reduced-motion:reduce){html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){transition:none}}
 
 /* ---------- rvt-disclosure (Disclosure page, Developer spec checklist) ----------
@@ -8930,9 +8933,32 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       try { window.__lbCfg = JSON.parse(decodeURIComponent(location.hash.replace(/^#lb=/, ''))); } catch (err) { window.__lbCfg = {}; }
       layoutPages[frameSlug] = () => lbIndexPage(window.__lbCfg || {});
     }
+    /* Links in text (2026-12-14): the builder stores the words a designer links as <field id>__links: [{words, page}] beside the text.
+       Each section's words are found in its running text (not titles, eyebrows, cards or buttons) and the first match becomes a link. */
+    const lbLinkList = o => { const out = []; const walk = x => { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) return x.forEach(walk);
+      Object.entries(x).forEach(([k, v]) => /__links$/.test(k) && Array.isArray(v) ? v.forEach(l => { if (l && lbT(l.words)) out.push(l); }) : walk(v)); }; walk(o); return out; };
+    const lbTextLinks = c => {
+      const secs = lbO(c.content).sections || [];
+      const groups = [['hero', lbO(c.hero)], ...secs.map((s, i) => ['s' + i, lbO(s.component)])];
+      groups.forEach(([key, cfg]) => {
+        const root = app.querySelector(`[data-lb="${key}"]`); if (!root) return;
+        lbLinkList(cfg).forEach(l => {
+          const w = lbT(l.words).toLowerCase();
+          const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => {
+            const p = n.parentElement;
+            if (!p || p.closest('a, button, h1, h2, h3, h4, h5, h6, figcaption, li, [class*="rvt-card"], [class*="eyebrow"], [class*="__meta"], [class*="caption"], [class*="label"]')) return NodeFilter.FILTER_REJECT;
+            return n.nodeValue.toLowerCase().includes(w) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; }});
+          const n = tw.nextNode(); if (!n) return;
+          const at = n.nodeValue.toLowerCase().indexOf(w), hit = n.splitText(at); hit.splitText(w.length);
+          const a = document.createElement('a'); a.href = '#'; a.className = 'lb-link'; if (lbT(l.page)) a.title = 'Links to ' + lbT(l.page);
+          hit.replaceWith(a); a.appendChild(hit);
+        });
+      });
+    };
     const lbPaint = () => {
     if (LB) lbHeader(window.__lbCfg || {});
     app.innerHTML = layoutPages[frameSlug](frameQuery);
+    if (LB) lbTextLinks(window.__lbCfg || {});
     /* Footer block theme (rule 2026-12-10, replaces 2026-12-09): only quick links and the footer are themeable, together, Light or Crimson, picked per page
        in the CMS (Footer block > Theme). Related content and contact cards are always Light (data-fb-light).
        Each footer block item becomes its own full-width band, so the colour runs edge to edge and the section spacing rules still apply. Example: ?fb=crimson */

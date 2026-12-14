@@ -707,24 +707,6 @@
         ],
         "Card grid": [
          {
-          "id": "theme",
-          "type": "dropdown",
-          "label": "Theme",
-          "options": [
-           {
-            "value": "Light",
-            "label": "Light (suggested): white background. Use for most sections"
-           },
-           {
-            "value": "Crimson",
-            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
-           }
-          ],
-          "required": true,
-          "help": "Background color of this section.",
-          "default": "Light"
-         },
-         {
           "id": "showIntro",
           "type": "checkbox",
           "label": "Show intro?",
@@ -793,6 +775,24 @@
            }
           ],
           "default": true
+         },
+         {
+          "id": "theme",
+          "type": "dropdown",
+          "label": "Theme",
+          "options": [
+           {
+            "value": "Light",
+            "label": "Light (suggested): white background. Use for most sections"
+           },
+           {
+            "value": "Crimson",
+            "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
+           }
+          ],
+          "required": true,
+          "help": "Background color of this section.",
+          "default": "Light"
          },
          {
           "id": "cardsPerRow",
@@ -1632,6 +1632,48 @@
         ],
         "Image hub": [
          {
+          "id": "showIntro",
+          "type": "checkbox",
+          "label": "Show intro?",
+          "help": "Optional. One or two sentences with a link. Adds a background color choice. Suggested: on.",
+          "reveals": [
+           {
+            "id": "theme",
+            "type": "dropdown",
+            "label": "Theme",
+            "options": [
+             {
+              "value": "Light",
+              "label": "Light (suggested): white background. Use for most sections"
+             },
+             {
+              "value": "Crimson",
+              "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
+             }
+            ],
+            "required": true,
+            "help": "Background color of this section.",
+            "default": "Light"
+           },
+           {
+            "id": "intro",
+            "type": "wysiwyg",
+            "label": "Intro",
+            "required": true,
+            "tools": [
+             "bold",
+             "italic",
+             "|",
+             "link",
+             "unlink",
+             "|",
+             "code"
+            ]
+           }
+          ],
+          "default": true
+         },
+         {
           "id": "layout",
           "type": "dropdown",
           "label": "Type",
@@ -1758,48 +1800,6 @@
            ]
           },
           "default": "Landscape"
-         },
-         {
-          "id": "showIntro",
-          "type": "checkbox",
-          "label": "Show intro?",
-          "help": "Optional. One or two sentences with a link. Adds a background color choice. Suggested: on.",
-          "reveals": [
-           {
-            "id": "theme",
-            "type": "dropdown",
-            "label": "Theme",
-            "options": [
-             {
-              "value": "Light",
-              "label": "Light (suggested): white background. Use for most sections"
-             },
-             {
-              "value": "Crimson",
-              "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
-             }
-            ],
-            "required": true,
-            "help": "Background color of this section.",
-            "default": "Light"
-           },
-           {
-            "id": "intro",
-            "type": "wysiwyg",
-            "label": "Intro",
-            "required": true,
-            "tools": [
-             "bold",
-             "italic",
-             "|",
-             "link",
-             "unlink",
-             "|",
-             "code"
-            ]
-           }
-          ],
-          "default": true
          },
          {
           "id": "caption",
