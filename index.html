@@ -7119,11 +7119,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ];
       const features = [
         {eyebrow: 'Business', title: 'Launch your career at Kelley', desc: 'Learn from Kelley School of Business faculty and meet your career coach in your first semester.',
-          img: 'img/index-card-feature-01-v2.webp', focus: ''},
+          img: 'img/index-card-feature-01-v3.webp', focus: ''},
         {eyebrow: 'Music', title: 'Take the stage at Jacobs', desc: 'The Jacobs School of Music puts on more than 1,100 performances a year. Yours could be next.',
-          img: 'img/index-card-feature-02-v2.webp', focus: ''},
+          img: 'img/index-card-feature-02-v3.webp', focus: ''},
         {eyebrow: 'Computing', title: 'Build what’s next at Luddy', desc: 'Study computer science, informatics or data science, and build projects for real clients.',
-          img: 'img/index-card-feature-03-v2.webp', focus: ''}
+          img: 'img/index-card-feature-03-v3.webp', focus: ''}
       ];
       const featureCard = (f, o = 'vertical') => {
         const html = lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl(o, 'image')), f.img, '', f.focus);
@@ -8768,14 +8768,23 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const lbV = x => (x && typeof x === 'object' && !Array.isArray(x) && 'value' in x) ? x.value : x;
     const lbOn = x => !!lbV(x);
     const lbO = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
-    const lbT = s => String(s ?? '').trim();
+    /* Rich text from the builder (2026-12-15) arrives as HTML: plain-text places read just the words. The essay body keeps its paragraphs, subheadings and lists (lbBlocks). */
+    const lbT = s => { const t = String(s ?? ''); if (!/<[a-z][\s\S]*>/i.test(t)) return t.trim();
+      const d = document.createElement('div'); d.innerHTML = t.replace(/<\/(p|h\d|li|div)>/gi, ' </$1>'); return d.textContent.replace(/\s+/g, ' ').trim(); };
+    const lbBlocks = h => { const d = document.createElement('div'); d.innerHTML = h; const out = [];
+      d.childNodes.forEach(n => { const t = n.textContent.replace(/\s+/g, ' ').trim(); if (!t) return;
+        const tag = n.nodeType === 1 ? n.tagName.toLowerCase() : '';
+        if (/^h\d$/.test(tag)) out.push({h: t});
+        else if (tag === 'ul' || tag === 'ol') { const items = [...n.querySelectorAll('li')].map(li => li.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean); if (items.length) out.push({ul: items}); }
+        else out.push({p: t}); });
+      return out; };
     const lbCrim = t => lbV(t) === 'Crimson';
     const lbLabels = arr => (arr || []).map(x => lbT(x.label ?? x.title)).filter(Boolean);
     const lbTag = (html, key) => html.replace(/^\s*<(\w+)/, `<$1 data-lb="${key}"`);
     const lbDrop = (html, cls) => html.replace(new RegExp(`\\s*<p class="${cls}"[^>]*>\\s*</p>`, 'g'), '');
     const lbNoActions = html => html.replace(/\s*<div class="[a-z-]+__actions">\s*<\/div>/g, '');
     const lbBand = (theme, inner, head) => lbCrim(theme) ? `<div class="lp-band lp-band--theme rvt-theme-crimson${head ? ' lp-sec--head' : ''}">${inner}</div>` : inner;
-    const LB_PHOTOS = ['img/index-card-feature-01-v2.webp', 'img/index-card-feature-02-v2.webp', 'img/index-card-feature-03-v2.webp', 'img/index-card-news-01.webp',
+    const LB_PHOTOS = ['img/index-card-feature-01-v3.webp', 'img/index-card-feature-02-v3.webp', 'img/index-card-feature-03-v3.webp', 'img/index-card-news-01.webp',
       'img/index-card-news-02.webp', 'img/index-card-news-03.webp', ...cgPhotos];
     const lbPic = i => LB_PHOTOS[i % LB_PHOTOS.length];
     const LB_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -8859,7 +8868,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       return lbBand(s.theme, `<section class="wrap lp-sec${intro ? ' lp-sec--head' : ''}">${inner}</section>`, intro);
     };
     const lbEssay = s => {
-      const body = String(s.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => /^#+\s/.test(p) ? {h: p.replace(/^#+\s*/, '')} : {p});
+      const body = /<[a-z][\s\S]*>/i.test(String(s.body || '')) ? lbBlocks(String(s.body)) : String(s.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => /^#+\s/.test(p) ? {h: p.replace(/^#+\s*/, '')} : {p});
       const html = textEssayEl(lbV(s.layout) === 'Two columns' ? 'two-col' : 'centered', {sticker: lbOn(s.showSticker) ? (lbV(lbO(s.showSticker).sticker) || 'lightbulb') : '',
         eyebrow: lbT(s.eyebrow), title: lbT(s.title) || 'Section title', body, actions: lbOn(s.showLinks) ? lbLabels(lbO(s.showLinks).links) : []});
       return lbBand(s.theme, `<section class="wrap lp-sec lp-sec--head lp-te">${html}</section>`, true);

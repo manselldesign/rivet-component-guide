@@ -79,6 +79,28 @@ a.btn{text-decoration:none;white-space:nowrap}
 .field__note{margin:4px 0 0;font-size:12px;color:#2b4e72}
 .count{float:right;font-size:12px;font-weight:400;color:#2f7d32;font-family:ui-monospace,Menlo,monospace}
 .count.is-over{color:#a15c00}
+/* Rich text (2026-12-15): fields that are rich text (WYSIWYG) in the CMS get a toolbar and formatted text here too, like the CMS form examples */
+.rte{border:1px solid #adb5bd;border-radius:3px;background:#fff}
+.rte:focus-within{border-color:#2b6cb0;box-shadow:0 0 0 1px #2b6cb0}
+.rte-tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px 4px;border-bottom:1px solid #dee2e6;background:#f8f9fa;border-radius:3px 3px 0 0}
+.rte-tools button{width:28px;height:26px;display:inline-grid;place-items:center;border:0;background:none;border-radius:3px;color:#212529}
+.rte-tools button:hover{background:#e9ecef}
+.rte-tools svg{width:15px;height:15px}
+.rte-tools .sep{width:1px;height:16px;margin:0 4px;background:#ced4da}
+.rte-body{min-height:72px;max-height:320px;overflow:auto;padding:8px 10px;font-size:14px;line-height:1.5}
+.rte-body:focus{outline:none}
+.rte--tall .rte-body{min-height:150px}
+.rte-body>:first-child{margin-top:0}.rte-body>:last-child{margin-bottom:0}
+.rte-body p{margin:0 0 8px}.rte-body h2,.rte-body h3{margin:10px 0 4px;font-size:15px;font-weight:700}
+.rte-body ul,.rte-body ol{margin:0 0 8px;padding-left:20px}
+.rte-body a{color:#2b4e72}
+/* Past the suggested length (2026-12-15): advice the person can close, never a block */
+.len-alert{display:flex;gap:8px;align-items:flex-start;margin:6px 0 0;padding:8px 6px 8px 10px;border:1px solid #e0b252;border-left:4px solid #c98a00;border-radius:3px;background:#fff8e6;font-size:13px;line-height:1.4}
+.len-alert>svg{width:16px;height:16px;flex:none;margin-top:1px;fill:#8a5d00}
+.len-alert p{margin:0;flex:1}
+.len-alert__x{flex:none;width:24px;height:24px;display:grid;place-items:center;margin:-3px 0 -3px;border:0;background:none;border-radius:3px;color:#495057}
+.len-alert__x:hover{background:rgba(0,0,0,.06)}
+.len-alert__x svg{width:12px;height:12px;fill:currentColor}
 .field>label.check,.check{display:flex;align-items:center;gap:8px;font-weight:600}
 .check input{width:16px;height:16px;margin:0;accent-color:#4a6c8f}
 .reveal{margin:8px 0 0;padding:10px 0 2px 14px;border-left:2px solid #dee2e6}
@@ -182,7 +204,59 @@ const start = (CMS, LIB) => {
   const STK_CATS = (LIB && LIB.categories) || [];
   const stkArt = (name, size) => STK_BY[name] ? `<svg class="stk-art" viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">${STK_BY[name].s}</svg>` : '';
   const stkLabel = name => String(name || '').replace(/-/g, ' ').replace(/\biu\b/g, 'IU').replace(/\bai\b/g, 'AI').replace(/\bcss\b/g, 'CSS').replace(/\busa\b/g, 'USA').replace(/^./, c => c.toUpperCase());
-  const EXTRA_HELP = {body: 'Leave a blank line between paragraphs. Start a line with ## for a subheading.'};
+  const EXTRA_HELP = {};
+  /* ---------- Rich text (2026-12-15) ----------
+     Fields that are rich text (WYSIWYG) in the CMS get the same kind of editor here: a toolbar and formatted text, saved as HTML.
+     Older plain values (blank line = new paragraph, ## = subheading) are shown formatted. Code view is left out. The image hub teaser keeps its
+     "Links in this text" box, so its toolbar has no link buttons. Pasted text comes in plain, like the CMS's paste-as-text. */
+  const RTE_ICON = {bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
+    italic: '<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>',
+    ul: '<path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/>',
+    ol: '<path d="M11 5h10M11 12h10M11 19h10M4 4h1v5M4 9h2M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/>',
+    link: '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>',
+    unlink: '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="M17 20v2M2 7h2M20 17h2M7 2v2"/>',
+    h: '<path d="M18 20V4M6 12h12M6 20V4"/>'};
+  const RTE_NAME = {bold: 'Bold', italic: 'Italic', ul: 'Bulleted list', ol: 'Numbered list', link: 'Link', unlink: 'Remove link', h: 'Subheading'};
+  const RTE_CMD = {bold: 'bold', italic: 'italic', ul: 'insertUnorderedList', ol: 'insertOrderedList', unlink: 'unlink'};
+  const rteSvg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RTE_ICON[n]}</svg>`;
+  const isHTML = s => /<[a-z][\s\S]*>/i.test(String(s ?? ''));
+  const toHTML = t => isHTML(t) ? String(t) : String(t ?? '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)
+    .map(x => /^#+\s/.test(x) ? `<h2>${esc(x.replace(/^#+\s*/, ''))}</h2>` : `<p>${esc(x)}</p>`).join('');
+  const plainOf = h => { const d = document.createElement('div'); d.innerHTML = toHTML(h); return d.textContent; };
+  const rteHTML = (f, id, p, val, ctx, noLinks) => {
+    const tools = (f.tools || ['bold', 'italic', '|', 'link', 'unlink']).filter(t => t !== 'code' && !(noLinks && (t === 'link' || t === 'unlink')))
+      .filter((t, i, a) => t !== '|' || (i > 0 && i < a.length - 1 && a[i - 1] !== '|'));
+    return `<div class="rte${f.id === 'body' && ctx.essay ? ' rte--tall' : ''}"><div class="rte-tools" role="toolbar" aria-label="${esc(f.label)} formatting">${tools.map(t => t === '|' ? '<span class="sep" aria-hidden="true"></span>'
+      : `<button type="button" data-rte="${t}" title="${RTE_NAME[t]}" aria-label="${RTE_NAME[t]}">${rteSvg(t)}</button>`).join('')}</div>
+      <div class="rte-body" id="${id}" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="${id}-l" data-path="${esc(P(p))}" data-rich>${toHTML(val)}</div></div>`;
+  };
+  /* ---------- Suggested lengths (2026-12-15) ----------
+     Past a field's suggested length, a note under it says the text may not fit the design. Advice only: the person can close it and keep going.
+     It comes back if the text drops under the limit and goes over again. Characters come from the CMS file (maxChars);
+     rich text uses words, from each component's writing tips. */
+  const WORDS = {essayBody: 150, heroBody: 40, teaser: 45, introTeaser: 40, cardTeaser: 25};
+  const limitOf = (f, path, ctx) => {
+    if (f.maxChars) return {n: f.maxChars, unit: 'characters'};
+    if (f.type !== 'wysiwyg' && f.type !== 'textarea') return null;
+    const k = f.id === 'body' ? (ctx.essay ? 'essayBody' : path.includes('hero') ? 'heroBody' : '') : f.id;
+    return WORDS[k] ? {n: WORDS[k], unit: 'words'} : null;
+  };
+  const limitAttrs = (f, path, ctx) => { const l = limitOf(f, path, ctx); return l ? ` data-limit="${l.n}" data-unit="${l.unit}" data-key="${esc(P([...path, f.id]))}"` : ''; };
+  const dismissed = new Set();
+  const textIn = field => { const r = field.querySelector(':scope > .rte .rte-body'); if (r) return r.textContent;
+    const i = field.querySelector(':scope > input[type=text], :scope > textarea, :scope > .counted > input'); return i ? i.value : ''; };
+  const checkLen = field => {
+    const n = +field.dataset.limit, unit = field.dataset.unit, key = field.dataset.key, t = textIn(field);
+    const size = unit === 'words' ? (t.trim().match(/\S+/g) || []).length : [...t].length, over = size > n;
+    if (!over) dismissed.delete(key);
+    const box = field.querySelector(':scope > .len-alert');
+    if (!over || dismissed.has(key)) { if (box) box.remove(); return; }
+    if (box) return;
+    const ctl = field.querySelector(':scope > .rte, :scope > textarea, :scope > input[type=text]');
+    (ctl || field.lastElementChild).insertAdjacentHTML('afterend', `<div class="len-alert" role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 16 15H0zm-1 5v5h2V5zm0 6v2h2v-2z"/></svg>
+      <p><strong>This may not fit the design.</strong> Text this long can crowd the layout or look off on smaller screens. Try keeping it to about ${n} ${unit}.</p>
+      <button type="button" class="len-alert__x" data-len-x aria-label="Dismiss this note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 2 8 6.6 12.6 2 14 3.4 9.4 8l4.6 4.6-1.4 1.4L8 9.4 3.4 14 2 12.6 6.6 8 2 3.4z"/></svg></button></div>`);
+  };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const clone = o => JSON.parse(JSON.stringify(o));
   const V = x => (x && typeof x === 'object' && !Array.isArray(x) && 'value' in x) ? x.value : x;
@@ -315,7 +389,7 @@ const start = (CMS, LIB) => {
       setAt(p, carried ? clone(carried) : f.id === 'cards' ? [1, 2, 3].map(n => ({title: 'Card ' + n})) : f.type === 'sticker' ? stkStart(p, ctx) : initField(f));
     }
     const val = V(get(p));
-    const helpText = [f.help, f.id === 'body' && ctx.essay ? EXTRA_HELP.body : '', f.id === 'cardsPerRow' && cardsPerRowNote(path) === 'sidenav' ? 'With side navigation on, cards show 2 per row at most.' : ''].filter(Boolean).join(' ');
+    const helpText = [f.help, f.id === 'cardsPerRow' && cardsPerRowNote(path) === 'sidenav' ? 'With side navigation on, cards show 2 per row at most.' : ''].filter(Boolean).join(' ');
     const help = helpText ? `<p class="field__help">${esc(helpText)}</p>` : '';
     const reveal = list => list ? `<div class="reveal">${list.map(c => fieldHTML(c, p, ctx)).join('')}</div>` : '';
     const label = `<label for="${id}">${esc(f.label)}${f.maxChars ? ` <span class="count" data-count="${f.maxChars}"></span>` : ''}</label>`;
@@ -326,8 +400,10 @@ const start = (CMS, LIB) => {
           <summary>${chev}<span class="sum">${esc(f.label)}</span></summary>
           <div class="card__body">${f.fields.map(c => fieldHTML(c, p, ctx)).join('')}</div></details>`;
       }
-      case 'text': return `<div class="field">${label}<input type="text" id="${id}" data-path="${esc(P(p))}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}">${help}</div>`;
-      case 'textarea': case 'wysiwyg': return `<div class="field">${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="${f.id === 'body' && ctx.essay ? 6 : 3}">${esc(val)}</textarea>${help}${hasLinkTool(f, path) ? textLinksHTML(f, path, val) : ''}</div>`;
+      case 'text': return `<div class="field"${limitAttrs(f, path, ctx)}>${label}<input type="text" id="${id}" data-path="${esc(P(p))}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}">${help}</div>`;
+      case 'textarea': return `<div class="field"${limitAttrs(f, path, ctx)}>${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="3">${esc(val)}</textarea>${help}</div>`;
+      case 'wysiwyg': { const lt = hasLinkTool(f, path);
+        return `<div class="field"${limitAttrs(f, path, ctx)}><span class="field__label" id="${id}-l">${esc(f.label)}${f.maxChars ? ` <span class="count" data-count="${f.maxChars}"></span>` : ''}</span>${rteHTML(f, id, p, val, ctx, lt)}${help}${lt ? textLinksHTML(f, path, plainOf(val)) : ''}</div>`; }
       case 'checkbox': return `<div class="field"><label class="check" for="${id}"><input type="checkbox" id="${id}" data-path="${esc(P(p))}"${val ? ' checked' : ''}>${esc(f.label)}</label>${help}${reveal(revealsFor(f, val))}</div>`;
       case 'sticker': {
         const name = STK_BY[val] ? val : '', optional = !!ctx.stat;
@@ -437,11 +513,12 @@ const start = (CMS, LIB) => {
     form.innerHTML = FIELDS.map(f => fieldHTML(f, [])).join('');
     const note = crimsonAlert(); if (note) form.insertAdjacentHTML('afterbegin', note);
     form.querySelectorAll('[data-count]').forEach(updateCount);
+    form.querySelectorAll('.field[data-limit]').forEach(checkLen);
     form.scrollTop = y;
   };
   const updateCount = el => {
-    const input = el.closest('.field').querySelector('input,textarea'); if (!input) return;
-    const n = [...input.value].length, max = +el.dataset.count;
+    const input = el.closest('.field').querySelector('input,textarea,.rte-body'); if (!input) return;
+    const n = [...(input.matches('.rte-body') ? input.textContent : input.value)].length, max = +el.dataset.count;
     el.textContent = `${n}/${max}`; el.classList.toggle('is-over', n > max);
     el.title = n > max ? 'Over the suggested length' : '';
   };
@@ -455,12 +532,18 @@ const start = (CMS, LIB) => {
     const t = e.target; if (!t.dataset.path) return;
     keep = sectionOf(t) || keep;
     if (t.type === 'checkbox') return;
-    setVal(pathOf(t.dataset.path), t.value);
+    setVal(pathOf(t.dataset.path), t.hasAttribute('data-rich') ? (t.textContent.trim() ? t.innerHTML : '') : t.value);
     const c = t.closest('.field').querySelector('[data-count]'); if (c) updateCount(c);
     const card = t.closest('.card--item'); if (card && t.matches('input')) refreshSummary(card);
     refreshMisses(t.closest('.field'));
+    const lim = t.closest('.field[data-limit]'); if (lim) checkLen(lim);
     changed(false);
   });
+  /* Rich text: toolbar buttons keep the text selection; Enter makes a new paragraph; pasted text comes in plain. */
+  try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (err) {}
+  form.addEventListener('mousedown', e => { if (e.target.closest('[data-rte]')) e.preventDefault(); });
+  form.addEventListener('paste', e => { if (!e.target.closest('[data-rich]')) return; e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
   form.addEventListener('change', e => {
     const t = e.target; if (!t.dataset.path || t.type === 'text' || t.tagName === 'TEXTAREA') return;
     keep = sectionOf(t) || keep;
@@ -470,7 +553,7 @@ const start = (CMS, LIB) => {
   /* Links in text: keep the "aren't in the text" notes current while typing, without redrawing the form. */
   const refreshMisses = field => {
     if (!field) return; const box = field.closest('.field:has(> .tlinks)') || (field.querySelector(':scope > .tlinks') ? field : null); if (!box) return;
-    const text = (box.querySelector(':scope > textarea') || {}).value || '';
+    const rb = box.querySelector(':scope > .rte .rte-body'), text = rb ? rb.textContent : (box.querySelector(':scope > textarea') || {}).value || '';
     const list = [...box.querySelectorAll('.tlink')].map(row => ({words: row.querySelector('input').value}));
     const rd = box.querySelector('[data-tl-read]'); if (rd) { const any = list.some(l => l.words.trim()); rd.hidden = !any; rd.innerHTML = any ? markLinks(text, list) : ''; }
     box.querySelectorAll('.tlink').forEach(row => {
@@ -486,6 +569,14 @@ const start = (CMS, LIB) => {
   };
   form.addEventListener('click', e => {
     keep = sectionOf(e.target) || keep;
+    const rx = e.target.closest('[data-len-x]');
+    if (rx) { const fl = rx.closest('.field[data-limit]'); if (fl) dismissed.add(fl.dataset.key); rx.closest('.len-alert').remove(); return; }
+    const rt = e.target.closest('[data-rte]');
+    if (rt) { const body = rt.closest('.rte').querySelector('.rte-body'), c = rt.dataset.rte; body.focus();
+      if (c === 'link') { const u = prompt('Link to (a page name or an https:// address)', 'https://'); if (u) document.execCommand('createLink', false, u); }
+      else if (c === 'h') document.execCommand('formatBlock', false, /h2/i.test(document.queryCommandValue('formatBlock')) ? 'p' : 'h2');
+      else document.execCommand(RTE_CMD[c]);
+      body.dispatchEvent(new Event('input', {bubbles: true})); return; }
     const seg = e.target.closest('.seg button[data-path]');
     if (seg) { setVal(pathOf(seg.dataset.path), seg.dataset.val); changed(true); return; }
     const tlAdd = e.target.closest('[data-tl-add]');
