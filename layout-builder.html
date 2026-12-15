@@ -282,7 +282,7 @@ const start = (CMS, LIB) => {
   const newSection = name => ({component: merge(merge({value: name}, initFields(revealsFor(COMPONENT_FIELD, name))), clone(NEW_SECTION[name] || {}))});
 
   const form = document.getElementById('form');
-  const open = new Set(['hero', 'content']); /* which cards are open, by path */
+  const open = new Set(['content']); /* which cards are open, by path */
   const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.2 1.2 9 6l-4.8 4.8-1.4-1.4L6.2 6 2.8 2.6z"/></svg>';
   const ICON = {up: 'M8 3.6l6 6-1.4 1.4L8 6.4l-4.6 4.6L2 9.6z', down: 'M8 12.4l-6-6 1.4-1.4L8 9.6l4.6-4.6L14 6.4z',
     copy: 'M4 4V1h11v11h-3v3H1V4zm2 0h6v6h1V3H6zM3 6v7h7V6z', del: 'M5 1h6v2h4v2H1V3h4zM3 6h10l-1 9H4zm3 2v5h1V8zm3 0v5h1V8z'};
@@ -479,12 +479,12 @@ const start = (CMS, LIB) => {
       const p = pathOf(add.dataset.add), list = get(p);
       if (add.dataset.add === 'content.sections') {
         const name = document.getElementById('add-sec').value; list.push(newSection(name));
-        open.add(P([...p, list.length - 1])); changed(true); goTo('s' + (list.length - 1)); return;
+        openOnly(p, list.length - 1); changed(true); goTo('s' + (list.length - 1)); return;
       }
       const f = FIELD_AT[add.dataset.add.replace(/\.\d+/g, '.#')] || {};
       const item = initFields(f.fields); const sf = (f.fields || []).find(x => x.summary && visible(x));
       if (sf && !item[sf.id]) item[sf.id] = `${f.itemLabel || 'Item'} ${list.length + 1}`;
-      list.push(item); open.add(P([...p, list.length - 1])); changed(true); return;
+      list.push(item); openOnly(p, list.length - 1); changed(true); return;
     }
     const act = e.target.closest('[data-act]');
     if (act) {
@@ -504,10 +504,14 @@ const start = (CMS, LIB) => {
       if (isSec && ni >= 0) goTo('s' + ni);
     }
   });
+  /* A new item opens on its own: the other items in its list close (accordion). */
+  const openOnly = (p, i) => { const re = new RegExp('^' + P(p).replace(/[.]/g, '\\.') + '\\.\\d+$'); [...open].filter(k => re.test(k)).forEach(k => open.delete(k)); open.add(P([...p, i])); };
   form.addEventListener('toggle', e => {
     const d = e.target; if (!d.matches || !d.matches('details')) return;
     d.open ? open.add(d.dataset.path) : open.delete(d.dataset.path);
     if (rendering) return;
+    /* Accordion (2026-12-15): opening a card closes the other open cards at the same level. */
+    if (d.open) [...d.parentElement.children].forEach(x => { if (x !== d && x.matches('details[open]')) x.open = false; });
     if (d.open && d.dataset.focus) goTo(d.dataset.focus);
   }, true);
   /* Clicking or tabbing into another section's settings takes the preview to that section. */
@@ -561,7 +565,7 @@ const start = (CMS, LIB) => {
   };
   window.addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.lbReady) {
     frame.contentWindow.postMessage({lbCfg: clone(state)}, '*'); if (pendingFocus) focusFrame(pendingFocus); } });
-  document.getElementById('reset').addEventListener('click', () => { state = fresh(); open.clear(); open.add('hero'); open.add('content'); render(); send(); document.getElementById('status').textContent = 'Suggested setup'; });
+  document.getElementById('reset').addEventListener('click', () => { state = fresh(); open.clear(); open.add('content'); render(); send(); document.getElementById('status').textContent = 'Suggested setup'; });
   /* Side navigation is per page in the CMS; the checkbox in the form controls the frame. */
 
   /* Desktop: the page at 1440px wide, scaled to fit. Mobile: 390px wide, full size. */
