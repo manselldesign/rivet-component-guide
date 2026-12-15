@@ -32,7 +32,7 @@
           "type": "wysiwyg",
           "label": "Teaser",
           "required": true,
-          "help": "One or two sentences that end with a link, like 'Explore student life'.",
+          "help": "One or two sentences, about 45 words at most, ending with a link like 'Explore student life'.",
           "tools": [
             "bold",
             "italic",

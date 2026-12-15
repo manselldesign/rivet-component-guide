@@ -72,7 +72,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Title | Text (one line) | <span class="rvt-badge">Required</span> | The main idea, under 40 characters |
 | Show sticker? | Checkbox | | Only when it reinforces the message |
 | ↳ Sticker | Sticker chooser | <span class="rvt-badge">Required</span> | |
-| Body | Rich text: subheadings, bold, italics, lists, links | <span class="rvt-badge">Required</span> | Write a statement with heart: why this place matters and how it feels to be here. Save deadlines and numbers for a callout. Add subheadings only when the text has more than one idea |
+| Body | Rich text: subheadings, bold, italics, lists, links | <span class="rvt-badge">Required</span> | A statement with heart: why this place matters and how it feels to be here. About 150 words at most. Subheadings only for more than one idea. Save deadlines and numbers for a callout |
 | Show buttons? | Checkbox | | Adds buttons that link to a next step |
 | ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Start labels with a verb, like "Apply now". Add a second only for a real second action |
 

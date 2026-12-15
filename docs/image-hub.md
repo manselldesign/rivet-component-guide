@@ -104,7 +104,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | **Themeable?** | <span class="rvt-badge">Yes</span> | | Only with a teaser. Pick its theme in the Theme field below. Without one, it follows the page theme |
 | Show teaser? | Checkbox | | A statement with a link above the photos. Use it only on landing-like pages |
 | ↳ Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Light |
-| ↳ Teaser | Rich text: bold, italic, link | <span class="rvt-badge">Required</span> | One or two sentences that end with a link, like "Explore student life" |
+| ↳ Teaser | Rich text: bold, italic, link | <span class="rvt-badge">Required</span> | One or two sentences, about 45 words at most, ending with a link like "Explore student life" |
 | Layout | Dropdown: Landscape, Portrait, Single | <span class="rvt-badge">Required</span> | Pick the one that fits the main photo. Suggested: Landscape |
 | ↳ Position | Radio: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Where the main photo sits. End varies the rhythm when a page has more than one |
 | ↳ Photos, exactly 3 | Repeatable group: Image (file chooser), Alt text | <span class="rvt-badge">Required</span> | Landscape and Portrait. Main photo first. Sizes below |
