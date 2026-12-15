@@ -52,6 +52,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 .tlink input{padding:5px 8px;font-size:13px}
 .tlink__miss{grid-column:1/-1;margin:-2px 0 0;font-size:12px;color:#a15c00}
 .tlinks .btn{font-size:12px;padding:4px 10px}
+/* The intro as it reads, linked words underlined like image hub intro links: crimson, thick underline (rivet-image-hub__intro a) */
+.tlinks__read{margin:0 0 10px;padding:8px 10px;border:1px solid #e9ecef;border-radius:3px;background:#fff;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.4;color:#990000}
+.tl-u{color:#990000;text-decoration:underline;text-decoration-thickness:.075em;text-underline-position:from-font}
 button{font:inherit;cursor:pointer}
 .btn{font-size:13px;padding:6px 12px;border:1px solid #4a6c8f;background:#fff;color:#2b4e72;border-radius:3px}
 .btn:hover{background:#eef3f8}
@@ -320,7 +323,7 @@ const start = (CMS, LIB) => {
           <div class="card__body">${f.fields.map(c => fieldHTML(c, p, ctx)).join('')}</div></details>`;
       }
       case 'text': return `<div class="field">${label}<input type="text" id="${id}" data-path="${esc(P(p))}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}">${help}</div>`;
-      case 'textarea': case 'wysiwyg': return `<div class="field">${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="${f.id === 'body' && ctx.essay ? 6 : 3}">${esc(val)}</textarea>${help}${hasLinkTool(f) ? textLinksHTML(f, path, val) : ''}</div>`;
+      case 'textarea': case 'wysiwyg': return `<div class="field">${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="${f.id === 'body' && ctx.essay ? 6 : 3}">${esc(val)}</textarea>${help}${hasLinkTool(f, path) ? textLinksHTML(f, path, val) : ''}</div>`;
       case 'checkbox': return `<div class="field"><label class="check" for="${id}"><input type="checkbox" id="${id}" data-path="${esc(P(p))}"${val ? ' checked' : ''}>${esc(f.label)}</label>${help}${reveal(revealsFor(f, val))}</div>`;
       case 'sticker': {
         const name = STK_BY[val] ? val : '', optional = !!ctx.stat;
@@ -341,7 +344,17 @@ const start = (CMS, LIB) => {
   };
   /* Links in text: the CMS text editor can link words to other pages (its Link tool). Here a designer types the words to link and the page they go to;
      the preview underlines those words. Stored next to the text as <field id>__links: [{words, page}]. */
-  const hasLinkTool = f => f.type === 'wysiwyg' && (f.tools || []).includes('link');
+  /* Only the image hub intro gets link controls (2026-12-15): its intro is a statement where words link to pages. Other text boxes don't. */
+  const hasLinkTool = (f, path) => f.type === 'wysiwyg' && f.id === 'intro' && path[path.length - 1] === 'showIntro';
+  /* The text as it will read, with the linked words underlined in the image hub link style (first match of each, like the page). */
+  const markLinks = (text, list) => {
+    const t = String(text || ''), lower = t.toLowerCase(), hits = [];
+    (list || []).forEach(l => { const w = String(l.words || '').trim().toLowerCase(); if (!w) return;
+      const at = lower.indexOf(w); if (at < 0 || hits.some(h => at < h[1] && at + w.length > h[0])) return; hits.push([at, at + w.length]); });
+    hits.sort((a, b) => a[0] - b[0]); let out = '', i = 0;
+    hits.forEach(([a, b]) => { out += esc(t.slice(i, a)) + `<span class="tl-u">${esc(t.slice(a, b))}</span>`; i = b; });
+    return out + esc(t.slice(i));
+  };
   const textLinksHTML = (f, path, text) => {
     const lp = [...path, f.id + '__links'], key = P(lp), list = get(lp) || [];
     const rows = list.map((l, i) => {
@@ -352,7 +365,8 @@ const start = (CMS, LIB) => {
         <button type="button" class="icon-btn" data-tl-del="${esc(key)}" data-i="${i}" aria-label="Remove link ${i + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON.del}"/></svg></button>
         ${miss ? '<p class="tlink__miss" data-tl-miss>These words aren’t in the text yet.</p>' : ''}</div>`;
     }).join('');
-    return `<div class="tlinks"><span class="tlinks__label">Links in this text</span>${rows}<button type="button" class="btn" data-tl-add="${esc(key)}">Add link</button></div>`;
+    const read = list.some(l => String(l.words || '').trim()) ? `<p class="tlinks__read" data-tl-read aria-label="How the text reads with links">${markLinks(text, list)}</p>` : '<p class="tlinks__read" data-tl-read hidden></p>';
+    return `<div class="tlinks"><span class="tlinks__label">Links in this text</span>${read}${rows}<button type="button" class="btn" data-tl-add="${esc(key)}">Add link</button></div>`;
   };
   const multipleHTML = (f, p, ctx) => {
     const items = get(p) || [], isSec = f.id === 'sections', min = f.min || 0, max = f.max || 99;
@@ -452,6 +466,8 @@ const start = (CMS, LIB) => {
   const refreshMisses = field => {
     if (!field) return; const box = field.closest('.field:has(> .tlinks)') || (field.querySelector(':scope > .tlinks') ? field : null); if (!box) return;
     const text = (box.querySelector(':scope > textarea') || {}).value || '';
+    const list = [...box.querySelectorAll('.tlink')].map(row => ({words: row.querySelector('input').value}));
+    const rd = box.querySelector('[data-tl-read]'); if (rd) { const any = list.some(l => l.words.trim()); rd.hidden = !any; rd.innerHTML = any ? markLinks(text, list) : ''; }
     box.querySelectorAll('.tlink').forEach(row => {
       const w = row.querySelector('input').value.trim(), miss = !!w && !text.toLowerCase().includes(w.toLowerCase());
       const note = row.querySelector('[data-tl-miss]');
