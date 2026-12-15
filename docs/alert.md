@@ -147,15 +147,15 @@ Already matching: Light theme status colors for background, border, icon and tit
 
 ## CMS suggestions
 
-Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Only the Default type is in the CMS. Fields marked ↳ only appear after the choice above them is turned on.
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
 | **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
 | Status | Dropdown: Default, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon |
-| Title | Text (one line), 60 characters | <span class="rvt-badge">Required</span> | Say the key point in a few words, like "Fall career fair is September 17" |
-| Body | WYSIWYG rich text (bold, italic, link) | | One or two short sentences. Say what happened and what to do next. Left blank, only the title shows |
-| Show list? | Checkbox | | A few short, related bullet points, like documents to bring |
+| Title | Text (one line) | <span class="rvt-badge">Required</span> | Under 60 characters. The key point, like "Fall career fair is September 17" |
+| Body | WYSIWYG rich text (bold, italic, link) | | One or two short sentences: what happened and what to do next |
+| Show list? | Checkbox | | A few short, related points, like documents to bring |
 | ↳ List items, 1 to 5 | Repeatable group: Item (text, one line) | <span class="rvt-badge">Required</span> | One short line each |
 
 **Status dropdown.**
@@ -172,7 +172,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Layout | What changes |
 | --- | --- |
-| Details Page | Called "Note" in the section list. Default type only, at text width. |
+| Details Page | Called "Note" in the section list. Default type only, at text width |
 
 ### Set by the template (no fields)
 

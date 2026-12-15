@@ -164,7 +164,7 @@ Already matching: nav text (14 / 20px, weight 350, semi-expanded, `--rvt-font-14
 
 ## CMS suggestions
 
-Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site, in a shared site settings block, so every page shows the same header. Each page has one header field of its own: Header buttons, listed with the site's buttons below. Fields marked ↳ only appear after the choice above them is turned on.
+Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site; each page only picks its Header buttons. Fields marked ↳ only appear after the choice above them is turned on.
 
 ### Site settings (set once for the whole site)
 
@@ -173,19 +173,17 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 | **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Always Light, on every page |
 | Header type | Dropdown: Default, App | <span class="rvt-badge">Required</span> | Suggested: Default |
 | ↳ Show buttons? | Checkbox, on | | Default only. The site's main next steps, like "Visit" and "Apply" |
-| ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | One or two words each. Every page shows them unless it sets its own |
-| ↳ ↳ Header buttons (on each page) | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons |
+| ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | 1–2 words each. Every page shows them unless it sets its own |
+| ↳ ↳ Header buttons (on each page) | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons. Change them only for a better next step, like "Register" |
 | ↳ ↳ ↳ Buttons for this page, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Set for this page only. Replaces the site's buttons on this page |
 | ↳ Show Log out button? | Checkbox, on | | App only. Lets people sign out from any page |
 | Logo | Dropdown: Campus, Unit | <span class="rvt-badge">Required</span> | Campus for a campus home site, Unit for a school, department or office |
 | ↳ Campus | Dropdown: Bloomington, Indianapolis, Columbus, East, Fort Wayne, Kokomo, Northwest, South Bend, Southeast | <span class="rvt-badge">Required</span> | Campus only. Shows under "Indiana University" |
-| ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. The name people know, like "Kelley School of Business". 52 characters or fewer keeps "Indiana University" above it |
-| Show search? | Checkbox, on | | Keep it unless the site is too small to need it |
-| Show main navigation? | Checkbox, on | | Hide it only on very simple sites with one or two pages |
-| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | Strongly suggested: 7 at most, so the row fits and scans at a glance. Labels of one or two words, most visited first |
-| ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Shows when Show menu? is on. Adds the arrow box and its menu |
-
-Most pages never touch Header buttons: they keep the site's buttons. Change them only where a page has a better next step, like "Register" on an orientation page, or pick None on pages like an application form.
+| ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. Under 52 characters keeps "Indiana University" above it. The name people know, like "Kelley School of Business" |
+| Show search? | Checkbox, on | | Keep it unless the site is very small |
+| Show main navigation? | Checkbox, on | | Hide it only on simple one- or two-page sites |
+| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | 7 at most, so the row fits. Labels of 1–2 words, most visited first |
+| ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | When Show menu? is on. Adds the arrow and its menu |
 
 **Header type dropdown.**
 

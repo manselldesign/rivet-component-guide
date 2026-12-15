@@ -60,21 +60,18 @@ A mission, vision or editorial statement: a strong title, a few short sentences 
 
 Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
 
-> [!default] Write it with heart
-> A text essay is a statement, not a notice. Say why this place matters and how it feels to be here. Save deadlines, numbers and how-to steps for a callout or a details page. The Body field's note in the CMS says the same thing.
-
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
-| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Light |
-| Type | Radio: Centered, Two columns | <span class="rvt-badge">Required</span> | Centered for a short statement. Two columns for longer context. Suggested: Centered |
-| Eyebrow | Text (one line) | | A topic or department name. Left blank, it's hidden |
-| Title | Text (one line) | <span class="rvt-badge">Required</span> | The main idea, under 40 characters |
-| Show sticker? | Checkbox | | Only when it reinforces the message |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in Theme below |
+| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Section background. Suggested: Light |
+| Type | Radio: Centered, Two columns | <span class="rvt-badge">Required</span> | Centered for a short statement, Two columns for longer text. Suggested: Centered |
+| Eyebrow | Text (one line) | | 1–2 words. A topic or department name |
+| Title | Text (one line) | <span class="rvt-badge">Required</span> | Under 40 characters. The main idea |
+| Show sticker? | Checkbox | | Only when it backs up the message |
 | ↳ Sticker | Sticker chooser | <span class="rvt-badge">Required</span> | |
-| Body | Rich text: subheadings, bold, italics, lists, links | <span class="rvt-badge">Required</span> | A statement with heart: why this place matters and how it feels to be here. About 150 words at most. Subheadings only for more than one idea. Save deadlines and numbers for a callout |
-| Show buttons? | Checkbox | | Adds buttons that link to a next step |
-| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Start labels with a verb, like "Apply now". Add a second only for a real second action |
+| Body | Rich text: subheadings, bold, italics, lists, links | <span class="rvt-badge">Required</span> | About 150 words. Why this place matters, not deadlines or numbers. Subheadings only for more than one idea |
+| Show buttons? | Checkbox | | A next step after reading |
+| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Labels start with a verb, like "Apply now". A second only for a real second action |
 
 ### On layouts
 

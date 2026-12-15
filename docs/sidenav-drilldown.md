@@ -103,13 +103,13 @@ Already matching: default item text color (`--rvt-color-theme-text-strong`), sel
 
 ## CMS suggestions
 
-Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. The menu shows on every page except the home page and builds itself from the site's pages, so editors only name each page and choose whether it's listed.
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. The menu builds itself from the site's pages, so editors only name each page and choose whether it's listed.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
 | **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
-| Display Name | Text (one line) | <span class="rvt-badge">Required</span> | The page's name in the menu, and in the back link on the pages under it. Short, ideally one line, like "Visit IU" |
-| Show in navigation? | Checkbox | | On by default. Uncheck to leave this page out of the menu. The menu still shows on the page itself |
+| Display Name | Text (one line) | <span class="rvt-badge">Required</span> | Short, ideally one line, like "Visit IU". Shows in the menu and in back links |
+| Show in navigation? | Checkbox | | On by default. Uncheck to leave this page out of the menu |
 
 ### On layouts
 

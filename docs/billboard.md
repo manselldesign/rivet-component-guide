@@ -114,18 +114,18 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
-| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Crimson |
-| Image | File chooser | <span class="rvt-badge">Required</span> | JPG or WEBP, 1600 × 1600px. |
-| Alt text | Text (one line) | <span class="rvt-badge">Required</span> | Say what the photo shows, not the title |
-| Reversed? | Checkbox | | Moves the photo to the right. Alternate sides when a page has more than one billboard |
-| Eyebrow | Text (one line) | | The section or topic, 1–2 words, like "Admissions". Left blank, it's hidden |
-| Title | Text (one line), 40 characters | <span class="rvt-badge">Required</span> | Short and easy to read at a glance |
-| Description | Text area, 200 characters | <span class="rvt-badge">Required</span> | About 200 characters, 2 or 3 short sentences |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in Theme below |
+| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Section background. Suggested: Crimson |
+| Image | File chooser | <span class="rvt-badge">Required</span> | JPG or WEBP, 1600 × 1600px |
+| Alt text | Text (one line) | <span class="rvt-badge">Required</span> | What the photo shows, not the title |
+| Reversed? | Checkbox | | Moves the photo to the right. Alternate sides when a page has several |
+| Eyebrow | Text (one line) | | 1–2 words. The section or topic, like "Admissions" |
+| Title | Text (one line) | <span class="rvt-badge">Required</span> | Under 40 characters. Easy to read at a glance |
+| Description | Text area | <span class="rvt-badge">Required</span> | About 200 characters: 2 or 3 short sentences |
 | Links | Dropdown: Single, Multiple | <span class="rvt-badge">Required</span> | A button or a list, never both. Suggested: Single |
 | ↳ Button label | Text (one line) | <span class="rvt-badge">Required</span> | Single only. Say what happens next, like "Get tickets" |
 | ↳ Button link | Link chooser (page, file or external) | <span class="rvt-badge">Required</span> | Single only |
-| ↳ Links, 2 or more | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Multiple only. Suggested: 4 at most. Titles say where each link goes, like "Financial aid" |
+| ↳ Links, 2 or more | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Multiple only. 4 at most. Each title says where it goes, like "Financial aid" |
 
 **Links dropdown.**
 

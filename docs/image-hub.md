@@ -95,23 +95,42 @@ Check these before the page goes live. Each one names who owns it.
 | Gap, images to caption | `spacing/16` (16px), above caption | `spacing/16` (16px), above caption |
 | Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 0.5px `--rvt-font-tracking-sm`), `text/default` | Same |
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/image-hub) differs from this spec, in the order of the component. Checked December 15, 2026, on all three examples (one image, three images, teaser) in Light, Dark and Crimson, at Desktop and Mobile. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Intro text weight** | 350 (`--rvt-font-36-fluid-serif` uses `--rvt-font-weight-normal`) | 600 (`--rvt-font-weight-bold`) for the whole intro | Set the weight to bold after the `font` shorthand, not just on the link |
+| **Intro line height, Mobile** | 40px at the smallest (`--rvt-size-40-56`), 41.6px at 375px | 36px on Mobile, 56px on Desktop (`type/line-height/responsive-36-56`, not in Rivet core yet) | Add a fluid 36 to 56px line height to Rivet tokens |
+| **Intro max width** | 45ch (`--rvt-line-length-short`), about 1361px at 54px, so it never limits the width | 1160px (not in Rivet core yet) | Cap the intro at 1160px; add a line-length token to Rivet tokens |
+| **Intro links, hover underline** | Stays 4px (`0.075em`) | Thickens to 6px on Desktop, 4px on Mobile (11% of the text size, whole pixels) | Add the hover thickness |
+| **Intro links, hover motion** | None (`transition: all` at 0s) | 150ms ease-out, no motion when reduced motion is on | Animate the color and underline |
+| **Intro links, focus ring** | 2px offset (`--rvt-size-2`, from the shared `:focus-visible` rule) | No offset | Set the offset to 0 on intro links. The 2px width and color already match |
+| **Gap, intro to images** | 64px (`--rvt-spacing-xxl`) | 48px Desktop, 36px Mobile (`spacing/responsive/lg`, not in Rivet core yet) | Add the responsive spacing token to Rivet tokens |
+| **Caption type** | 12 / 16px (`--rvt-font-12-mono`, from the shared `figcaption` rule) | 14 / 20px, weight 350 (`tag/md/regular`, not in Rivet core yet) | `--rvt-font-14-mono` is 14 / 16px; use it with a 20px line height or add the token |
+| **Caption letter spacing** | Normal | 0.5px (`--rvt-font-tracking-sm`, not in Rivet core yet) | Add the tracking token to Rivet tokens |
+| **Intro example copy** | No space before the link (`about<a>`) | A space before the link | Fix the example text |
+
+Already matching: 8px between images (`--rvt-spacing-xs`), 2:1, 1:1 and 1:2 image shapes with `object-fit: cover`, 16px above the caption (`--rvt-spacing-sm`), the 54px Desktop intro size (`--rvt-size-36-54`), the link hover color `#6d0808` (`--rvt-color-brand-dark`), the 2px focus ring color, Single at the photo's own shape, and the theme colors (Light `#900` intro and links; Dark and Crimson white intro and caption with `#faf6ef` links).
+
 ## CMS suggestions
 
 Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge">Yes</span> | | Only with a teaser. Pick its theme in the Theme field below. Without one, it follows the page theme |
-| Show teaser? | Checkbox | | A statement with a link above the photos. Use it only on landing-like pages |
-| ↳ Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Light |
-| ↳ Teaser | Rich text: bold, italic, link | <span class="rvt-badge">Required</span> | One or two sentences, about 45 words at most, ending with a link like "Explore student life" |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Only with a teaser. Without one, it follows the page theme |
+| Show teaser? | Checkbox | | A statement with a link above the photos, for landing-like pages |
+| ↳ Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Section background. Suggested: Light |
+| ↳ Teaser | Rich text: bold, italic, link | <span class="rvt-badge">Required</span> | About 45 words: one or two sentences ending with a link, like "Explore student life" |
 | Layout | Dropdown: Landscape, Portrait, Single | <span class="rvt-badge">Required</span> | Pick the one that fits the main photo. Suggested: Landscape |
-| ↳ Position | Radio: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Where the main photo sits. End varies the rhythm when a page has more than one |
+| ↳ Position | Radio: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Where the main photo sits. End varies the rhythm |
 | ↳ Photos, exactly 3 | Repeatable group: Image (file chooser), Alt text | <span class="rvt-badge">Required</span> | Landscape and Portrait. Main photo first. Sizes below |
 | ↳ Shape | Dropdown: Square, 3:2, 2:1, 4:5 | <span class="rvt-badge">Required</span> | Single only. Pick the shape that fits the photo. Suggested: 3:2 |
 | ↳ Image | File chooser | <span class="rvt-badge">Required</span> | Single only. JPG or WEBP, 1700px wide |
-| ↳ Alt text | Text | <span class="rvt-badge">Required</span> | Single only. Say what the photo shows |
-| Show caption? | Checkbox | | A photo credit or a short description of the photos as a group |
+| ↳ Alt text | Text | <span class="rvt-badge">Required</span> | Single only. What the photo shows |
+| Show caption? | Checkbox | | A photo credit or a short note on the photos as a group |
 | ↳ Caption | Text | <span class="rvt-badge">Required</span> | Under 120 characters. Don't repeat the alt text |
 
 **Layout dropdown.**

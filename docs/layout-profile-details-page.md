@@ -47,7 +47,7 @@ One column, top to bottom. The hero always starts the page and the footer block 
 
 ## CMS suggestions
 
-Suggested starting setup. Editors can change any of it. Each name opens that component's CMS suggestions. **Hide** lists the parts turned off.
+Suggested starting setup. Editors can change any of it. Click a name for its CMS suggestions. **Hide** lists the parts turned off.
 
 ### Hero
 
@@ -76,9 +76,6 @@ Up to 12 cards per card grid.
 
 ### Card types
 
-> [!default] Card notes in the CMS
-> Picking a card type shows a short note on what it's for.
-
 | Card type | Component | Hide | Note in the dropdown |
 | --- | --- | --- | --- |
 | News | [Card – news](#card-news/cms) | <ul><li>Tags</li><li>Badge</li></ul> | A story about this person or their work, with its date |
@@ -86,7 +83,7 @@ Up to 12 cards per card grid.
 
 ### Footer block
 
-Same on every layout. Always last, in this order. Only the footer is required. Quick links and the footer share one theme (Light or Crimson), picked on each page. Related content and contact cards are always Light.
+Same on every layout. Always last, in this order. Only the footer is required.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
@@ -98,8 +95,8 @@ Same on every layout. Always last, in this order. Only the footer is required. Q
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page
 - **Header buttons:** The site's buttons (like Visit and Apply), set for this page, or none. See [Header](#header/cms)
-- **Footer block theme:** One setting for quick links and the footer together, picked on each page: Crimson here, Light or Crimson
-- **Header, side navigation and breadcrumbs:** Come from the site and template
+- **Theme:** Quick links and the footer share one theme, picked on each page: Crimson here, or Light. Related content and contact cards are always Light
+- **Header, side navigation and breadcrumbs:** From the site and template
 
 ## Layout tips
 
