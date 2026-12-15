@@ -303,9 +303,53 @@
         ],
         "Image hub": [
          {
+          "id": "showTeaser",
+          "type": "checkbox",
+          "label": "Show teaser?",
+          "help": "Optional. A statement with a link above the photos, for landing-like pages. Adds a theme choice. Suggested: off.",
+          "default": false,
+          "reveals": [
+           {
+            "id": "theme",
+            "type": "dropdown",
+            "label": "Theme",
+            "required": true,
+            "help": "Background color of this section.",
+            "default": "Light",
+            "options": [
+             {
+              "value": "Light",
+              "label": "Light (suggested): white background. Use for most sections"
+             },
+             {
+              "value": "Crimson",
+              "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
+             }
+            ]
+           },
+           {
+            "id": "teaser",
+            "type": "wysiwyg",
+            "label": "Teaser",
+            "required": true,
+            "help": "One or two sentences that end with a link, like 'Explore student life'.",
+            "tools": [
+             "bold",
+             "italic",
+             "|",
+             "link",
+             "unlink"
+            ]
+           }
+          ]
+         },
+         {
           "id": "layout",
           "type": "dropdown",
-          "label": "Type",
+          "label": "Layout",
+          "required": true,
+          "default": "Single",
+          "help": "Pick the one that fits the main photo.",
           "options": [
            {
             "value": "Landscape",
@@ -320,18 +364,17 @@
             "label": "Single (suggested): one photo"
            }
           ],
-          "required": true,
           "reveals": {
            "Landscape": [
             {
              "id": "position",
              "type": "radio",
-             "label": "Main photo",
+             "label": "Position",
              "options": [
               "Start",
               "End"
              ],
-             "help": "End varies the rhythm when a page has more than one.",
+             "help": "Where the main photo sits. End varies the rhythm when a page has more than one. Suggested: Start.",
              "default": "Start"
             },
             {
@@ -352,7 +395,8 @@
                "type": "text",
                "label": "Alt text",
                "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
+               "help": "Say what the photo shows, like 'Students studying in the library'.",
+               "summary": true
               }
              ],
              "min": 3,
@@ -364,12 +408,12 @@
             {
              "id": "position",
              "type": "radio",
-             "label": "Main photo",
+             "label": "Position",
              "options": [
               "Start",
               "End"
              ],
-             "help": "End varies the rhythm when a page has more than one.",
+             "help": "Where the main photo sits. End varies the rhythm when a page has more than one. Suggested: Start.",
              "default": "Start"
             },
             {
@@ -390,7 +434,8 @@
                "type": "text",
                "label": "Alt text",
                "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
+               "help": "Say what the photo shows, like 'Students studying in the library'.",
+               "summary": true
               }
              ],
              "min": 3,
@@ -403,14 +448,27 @@
              "id": "shape",
              "type": "dropdown",
              "label": "Shape",
-             "options": [
-              "Square",
-              "3:2",
-              "2:1",
-              "4:5"
-             ],
              "required": true,
-             "default": "3:2"
+             "default": "3:2",
+             "help": "Pick the shape that fits the photo. Suggested: 3:2.",
+             "options": [
+              {
+               "value": "Square",
+               "label": "Square"
+              },
+              {
+               "value": "3:2",
+               "label": "3:2 (suggested)"
+              },
+              {
+               "value": "2:1",
+               "label": "2:1"
+              },
+              {
+               "value": "4:5",
+               "label": "4:5"
+              }
+             ]
             },
             {
              "id": "image",
@@ -427,56 +485,23 @@
              "help": "Say what the photo shows, like 'Students studying in the library'."
             }
            ]
-          },
-          "default": "Single"
+          }
          },
          {
-          "id": "showIntro",
+          "id": "showCaption",
           "type": "checkbox",
-          "label": "Show intro?",
-          "help": "Optional. One or two sentences with a link. Adds a background color choice. Suggested: off.",
+          "label": "Show caption?",
+          "help": "Optional. A photo credit or a short description of the photos as a group.",
           "reveals": [
            {
-            "id": "theme",
-            "type": "dropdown",
-            "label": "Theme",
-            "options": [
-             {
-              "value": "Light",
-              "label": "Light (suggested): white background. Use for most sections"
-             },
-             {
-              "value": "Crimson",
-              "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
-             }
-            ],
+            "id": "caption",
+            "type": "text",
+            "label": "Caption",
             "required": true,
-            "help": "Background color of this section.",
-            "default": "Light"
-           },
-           {
-            "id": "intro",
-            "type": "wysiwyg",
-            "label": "Intro",
-            "required": true,
-            "tools": [
-             "bold",
-             "italic",
-             "|",
-             "link",
-             "unlink",
-             "|",
-             "code"
-            ]
+            "help": "Don't repeat the alt text.",
+            "maxChars": 120
            }
-          ],
-          "default": false
-         },
-         {
-          "id": "caption",
-          "type": "text",
-          "label": "Caption",
-          "help": "Optional. A photo credit or short description."
+          ]
          }
         ],
         "Stat group": [

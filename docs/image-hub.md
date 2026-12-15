@@ -94,3 +94,69 @@ Check these before the page goes live. Each one names who owns it.
 | Gap between images | `spacing/8` (8px), rows and columns | `spacing/8` (8px), rows and columns |
 | Gap, images to caption | `spacing/16` (16px), above caption | `spacing/16` (16px), above caption |
 | Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 0.5px `--rvt-font-tracking-sm`), `text/default` | Same |
+
+## CMS suggestions
+
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Only with a teaser. Pick its theme in the Theme field below. Without one, it follows the page theme |
+| Show teaser? | Checkbox | | A statement with a link above the photos. Use it only on landing-like pages |
+| ↳ Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Background color of this section. Suggested: Light |
+| ↳ Teaser | Rich text: bold, italic, link | <span class="rvt-badge">Required</span> | One or two sentences that end with a link, like "Explore student life" |
+| Layout | Dropdown: Landscape, Portrait, Single | <span class="rvt-badge">Required</span> | Pick the one that fits the main photo. Suggested: Landscape |
+| ↳ Position | Radio: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Where the main photo sits. End varies the rhythm when a page has more than one |
+| ↳ Photos, exactly 3 | Repeatable group: Image (file chooser), Alt text | <span class="rvt-badge">Required</span> | Landscape and Portrait. Main photo first. Sizes below |
+| ↳ Shape | Dropdown: Square, 3:2, 2:1, 4:5 | <span class="rvt-badge">Required</span> | Single only. Pick the shape that fits the photo. Suggested: 3:2 |
+| ↳ Image | File chooser | <span class="rvt-badge">Required</span> | Single only. JPG or WEBP, 1700px wide |
+| ↳ Alt text | Text | <span class="rvt-badge">Required</span> | Single only. Say what the photo shows |
+| Show caption? | Checkbox | | A photo credit or a short description of the photos as a group |
+| ↳ Caption | Text | <span class="rvt-badge">Required</span> | Under 120 characters. Don't repeat the alt text |
+
+**Layout dropdown.**
+
+| Option | Note in the dropdown |
+| --- | --- |
+| Landscape | Three photos, main one wide |
+| Portrait | Three photos, main one tall |
+| Single | One photo |
+
+**Photo sizes.**
+
+| Layout | Upload size |
+| --- | --- |
+| Landscape | Main photo 1700 × 850px. Others 850 × 850px |
+| Portrait | Main photo 850 × 1700px. Others 850 × 850px |
+| Single | 1700px wide, at the shape picked |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Index Page | Suggested: teaser on, Light, Landscape, Start, caption on |
+| Details Page | Suggested: Single, no teaser. Follows the page theme |
+
+### Set by the template (no fields)
+
+- Breakpoint: set by the screen size
+- Space around it: with a teaser, the page always gives it `layout/section-edge` above it and above the next section. Without one, normal gaps
+- Photo crops: each photo fills its frame
+- The fade-in animation
+- The `figure` and `figcaption` markup
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Show teaser? | Checkbox | `showTeaser` |
+| Theme | Dropdown | `theme` |
+| Teaser | WYSIWYG | `teaser` |
+| Layout | Dropdown | `layout` |
+| Position | Radio (Start, End) | `position` |
+| Photos | Group, multiple, min 3, max 3 | `images` |
+| Image | File | `image` |
+| Alt text | Text | `alt` |
+| Shape | Dropdown | `shape` |
+| Show caption? | Checkbox | `showCaption` |
+| Caption | Text | `caption` |

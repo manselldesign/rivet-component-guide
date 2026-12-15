@@ -42,8 +42,8 @@ One column, top to bottom. The hero always starts the page and the footer block 
 | --- | --- | --- | --- |
 | Hero (Statement, Feature or Split) | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 | Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Featured cards with intro, Dynamic grid | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Text essay | Centered, 640px | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
+| Featured cards with intro, Dynamic grid | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | List hub, image with links | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
 | Billboards | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
@@ -74,8 +74,8 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Feature, Left, Grid layout Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Text Essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Feature, Left, Grid layout Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [List hub](#list-hub/cms) | Image with links, 5 links | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |
 | [Billboard](#billboard/cms) | Stacked | Light | Nothing | <span class="rvt-badge">Yes</span> |
@@ -154,7 +154,7 @@ Check these before the page goes live.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Order | Crimson band (hero, stat group), featured cards, text essay, list hub, image hub, billboards, news cards, Crimson quote, callout, quick links, footer | Same |
+| Order | Crimson band (hero, stat group), text essay, featured cards, list hub, image hub, billboards, news cards, Crimson quote, callout, quick links, footer | Same |
 | Spacing rule | Space goes on top only. Components have no outside space, so sections can be added, removed or reordered | Same |
 | Space above the hero | `layout/page-top` (96px). With side navigation the menu starts lower so its title lines up with the hero's first line. The hero has no top or bottom space of its own | `layout/page-top` (60px) |
 | Hero | Statement (one, two or three images), Feature or Split, all optional parts on. Headline is the page's `h1`. No breadcrumbs | Same |

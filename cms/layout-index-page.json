@@ -1626,15 +1626,19 @@
         ],
         "Image hub": [
          {
-          "id": "showIntro",
+          "id": "showTeaser",
           "type": "checkbox",
-          "label": "Show intro?",
-          "help": "Optional. One or two sentences with a link. Adds a background color choice. Suggested: on.",
+          "label": "Show teaser?",
+          "help": "Optional. A statement with a link above the photos, for landing-like pages. Adds a theme choice. Suggested: on.",
+          "default": true,
           "reveals": [
            {
             "id": "theme",
             "type": "dropdown",
             "label": "Theme",
+            "required": true,
+            "help": "Background color of this section.",
+            "default": "Light",
             "options": [
              {
               "value": "Light",
@@ -1644,33 +1648,31 @@
               "value": "Crimson",
               "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
              }
-            ],
-            "required": true,
-            "help": "Background color of this section.",
-            "default": "Light"
+            ]
            },
            {
-            "id": "intro",
+            "id": "teaser",
             "type": "wysiwyg",
-            "label": "Intro",
+            "label": "Teaser",
             "required": true,
+            "help": "One or two sentences that end with a link, like 'Explore student life'.",
             "tools": [
              "bold",
              "italic",
              "|",
              "link",
-             "unlink",
-             "|",
-             "code"
+             "unlink"
             ]
            }
-          ],
-          "default": true
+          ]
          },
          {
           "id": "layout",
           "type": "dropdown",
-          "label": "Type",
+          "label": "Layout",
+          "required": true,
+          "default": "Landscape",
+          "help": "Pick the one that fits the main photo.",
           "options": [
            {
             "value": "Landscape",
@@ -1685,18 +1687,17 @@
             "label": "Single: one photo"
            }
           ],
-          "required": true,
           "reveals": {
            "Landscape": [
             {
              "id": "position",
              "type": "radio",
-             "label": "Main photo",
+             "label": "Position",
              "options": [
               "Start",
               "End"
              ],
-             "help": "End varies the rhythm when a page has more than one.",
+             "help": "Where the main photo sits. End varies the rhythm when a page has more than one. Suggested: Start.",
              "default": "Start"
             },
             {
@@ -1717,7 +1718,8 @@
                "type": "text",
                "label": "Alt text",
                "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
+               "help": "Say what the photo shows, like 'Students studying in the library'.",
+               "summary": true
               }
              ],
              "min": 3,
@@ -1729,12 +1731,12 @@
             {
              "id": "position",
              "type": "radio",
-             "label": "Main photo",
+             "label": "Position",
              "options": [
               "Start",
               "End"
              ],
-             "help": "End varies the rhythm when a page has more than one.",
+             "help": "Where the main photo sits. End varies the rhythm when a page has more than one. Suggested: Start.",
              "default": "Start"
             },
             {
@@ -1755,7 +1757,8 @@
                "type": "text",
                "label": "Alt text",
                "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
+               "help": "Say what the photo shows, like 'Students studying in the library'.",
+               "summary": true
               }
              ],
              "min": 3,
@@ -1768,14 +1771,27 @@
              "id": "shape",
              "type": "dropdown",
              "label": "Shape",
-             "options": [
-              "Square",
-              "3:2",
-              "2:1",
-              "4:5"
-             ],
              "required": true,
-             "default": "3:2"
+             "default": "3:2",
+             "help": "Pick the shape that fits the photo. Suggested: 3:2.",
+             "options": [
+              {
+               "value": "Square",
+               "label": "Square"
+              },
+              {
+               "value": "3:2",
+               "label": "3:2 (suggested)"
+              },
+              {
+               "value": "2:1",
+               "label": "2:1"
+              },
+              {
+               "value": "4:5",
+               "label": "4:5"
+              }
+             ]
             },
             {
              "id": "image",
@@ -1792,14 +1808,23 @@
              "help": "Say what the photo shows, like 'Students studying in the library'."
             }
            ]
-          },
-          "default": "Landscape"
+          }
          },
          {
-          "id": "caption",
-          "type": "text",
-          "label": "Caption",
-          "help": "Optional. A photo credit or short description."
+          "id": "showCaption",
+          "type": "checkbox",
+          "label": "Show caption?",
+          "help": "Optional. A photo credit or a short description of the photos as a group.",
+          "reveals": [
+           {
+            "id": "caption",
+            "type": "text",
+            "label": "Caption",
+            "required": true,
+            "help": "Don't repeat the alt text.",
+            "maxChars": 120
+           }
+          ]
          }
         ],
         "List hub": [
@@ -2262,6 +2287,15 @@
       },
       {
        "component": {
+        "value": "Text essay",
+        "theme": "Light",
+        "title": "Is college still worth it?",
+        "eyebrow": "The big question",
+        "layout": "Centered"
+       }
+      },
+      {
+       "component": {
         "value": "Card grid",
         "theme": "Light",
         "showIntro": true,
@@ -2272,24 +2306,20 @@
           "value": "Feature",
           "cards": [
            {
-            "title": "Visit campus"
+            "eyebrow": "Business",
+            "title": "Launch your career at Kelley"
            },
            {
-            "title": "Cost and aid"
+            "eyebrow": "Music",
+            "title": "Take the stage at Jacobs"
            },
            {
-            "title": "Apply"
+            "eyebrow": "Computing",
+            "title": "Build what’s next at Luddy"
            }
           ]
          }
         }
-       }
-      },
-      {
-       "component": {
-        "value": "Text essay",
-        "theme": "Light",
-        "title": "A place to find your path"
        }
       },
       {
@@ -2305,12 +2335,18 @@
       {
        "component": {
         "value": "Image hub",
-        "showIntro": {
+        "showTeaser": {
          "value": true,
-         "theme": "Light"
+         "theme": "Light",
+         "teaser": "<p>From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin. <a href=\"#\">Explore student life</a>.</p>"
         },
         "layout": {
-         "value": "Landscape"
+         "value": "Landscape",
+         "position": "Start"
+        },
+        "showCaption": {
+         "value": true,
+         "caption": "Photos: Indiana University. Hoosiers on game day and at commencement."
         }
        }
       },
@@ -2318,7 +2354,7 @@
        "component": {
         "value": "Billboard",
         "theme": "Light",
-        "title": "Tuition and financial aid"
+        "title": "Cheer on the Hoosiers"
        }
       },
       {
@@ -2333,12 +2369,16 @@
           "value": "News",
           "cards": [
            {
-            "title": "New research center opens on campus",
-            "date": "March 4, 2026"
+            "title": "Winter graduates celebrate at Assembly Hall on December 19",
+            "date": "Dec 1, 2026"
            },
            {
-            "title": "Students win national design award",
-            "date": "February 20, 2026"
+            "title": "Record number of first-year students join a living-learning community",
+            "date": "Nov 12, 2026"
+           },
+           {
+            "title": "More than 200 employers come to campus for the fall career fair",
+            "date": "Oct 30, 2026"
            }
           ]
          }
@@ -2349,14 +2389,14 @@
        "component": {
         "value": "Quote",
         "theme": "Crimson",
-        "quotation": "IU felt like home from my first visit.",
-        "source": "Sam Rivera"
+        "quotation": "I came for the campus and stayed for the people I met my first week.",
+        "source": "Priya Shah"
        }
       },
       {
        "component": {
         "value": "Callout",
-        "title": "Questions? Talk to an advisor"
+        "title": "See IU for yourself"
        }
       }
      ],

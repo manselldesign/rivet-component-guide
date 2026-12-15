@@ -7079,7 +7079,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     hero: {meta: 'Hoosiers', title: 'Make your mark at IU',
       body: 'Join students from all 50 states and more than 160 countries on a campus known for its limestone buildings, wooded paths and unforgettable game days.',
       actions: ['Apply now', 'Plan a visit'], listTitle: 'On this page',
-      links: ['Why IU', 'Academics', 'Campus life', 'Visit and apply', 'News'],
+      links: ['Why IU', 'Areas of study', 'Campus life', 'Visit and apply', 'News'],
       card: {tag: 'Deadline', title: 'Apply by November 1 for early action and full scholarship consideration'}},
     /* Photos from the Figma Index Page dochub image assets frame (2026-12-04), one set per hero type, already cropped to each frame. WebP, 1x display size. */
     photos: {
@@ -7104,7 +7104,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const layoutPages = {
 
     /* Index Page (2026-12-02), in the order of the layout: hero (Statement with one, two or three images, Feature or Split, picked with the "Hero type" dropdown),
-       stat group, featured cards, text essay, image hub, list hub (text with links) and billboards (Crimson, 2026-12-04), news cards, quote, callout,
+       stat group, text essay, featured cards, list hub, image hub (text with links) and billboards (Crimson, 2026-12-04), news cards, quote, callout,
        quick links, footer. Card rows, the list hub, billboards, the callout and quick links all use the full content width, so every edge lines up.
        Index pages are top-level pages: no breadcrumbs, and with side navigation no menu item is marked current (the menu title is this page).
        Sample content: the IU Bloomington home page, written for prospective students. Photos come from the Figma Index Page dochub image assets frame (2026-12-04). */
@@ -7118,11 +7118,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           'img/index-card-news-03.webp', 'An employer talks with two students at a campus career fair.']
       ];
       const features = [
-        {eyebrow: 'Academics', title: 'Choose from more than 200 majors', desc: 'Study what you love, from nursing to music to business, with faculty who know your name.',
+        {eyebrow: 'Business', title: 'Launch your career at Kelley', desc: 'Learn from Kelley School of Business faculty and meet your career coach in your first semester.',
           img: 'img/index-card-feature-01-v2.webp', focus: ''},
-        {eyebrow: 'Campus life', title: 'Find your people in 750+ student groups', desc: 'Play a club sport, start a band or lead a cause. Your community is already here.',
+        {eyebrow: 'Music', title: 'Take the stage at Jacobs', desc: 'The Jacobs School of Music puts on more than 1,100 performances a year. Yours could be next.',
           img: 'img/index-card-feature-02-v2.webp', focus: ''},
-        {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.',
+        {eyebrow: 'Computing', title: 'Build what’s next at Luddy', desc: 'Study computer science, informatics or data science, and build projects for real clients.',
           img: 'img/index-card-feature-03-v2.webp', focus: ''}
       ];
       const featureCard = (f, o = 'vertical') => {
@@ -7162,11 +7162,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'}
       ], '*Statistics are current as of 2024'))}
       </div>
-      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
-        body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map((f, i, a) => featureCard(f, featureGridOrient('dynamic', a.length)[i])), featureGridClass('dynamic'))}</section>
-      <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
+      <section class="wrap lp-sec lp-sec--head lp-te">${lpTextEssay({sticker: 'lightbulb', eyebrow: 'The big question', title: 'Is college still worth it?',
           body: ['AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever.'],
           actions: ['Go beyond the classroom']})}</section>
+      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Areas of study', title: 'Find where you fit',
+        body: 'Start with three of our most popular schools. Then explore more than 200 majors.', link: 'Explore all majors'}, features.map((f, i, a) => featureCard(f, featureGridOrient('dynamic', a.length)[i])), featureGridClass('dynamic'))}</section>
       <section class="wrap lp-sec lp-sec--head">${degreesHub}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
       ${lpSection(`<div class="lp-stack lp-stack--billboards">
@@ -7177,8 +7177,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           eyebrow: 'Careers', title: 'Graduate ready for what’s next', level: 2,
           desc: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.', button: 'See where Hoosiers go'})}
       </div>`)}
-      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({align: 'centered', meta: 'News', title: 'What’s happening at IU', link: 'All news'}, news.map(newsCard), 'default')}</section>
-      <section class="lp-band lp-band--quote" data-band>${lpQuote('I came for the campus and stayed for the people. I met my best friends my first week.', 'Priya Shah', 'Class of 2027, Kelley School of Business')}</section>
+      <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({align: 'centered', meta: 'News', title: 'What’s happening at IU', body: 'Catch up on campus stories, from commencement to career fair season.', link: 'See all news'}, news.map(newsCard), 'default')}</section>
+      <section class="lp-band lp-band--quote" data-band>${lpQuote('I came for the campus and stayed for the people I met my first week.', 'Priya Shah', 'Class of 2027, Kelley School of Business')}</section>
       ${lpSection(callout)}
       <section class="wrap lp-sec lp-sec--head">${quickLinks}</section>
       <div class="lp-band lp-band--footer"><div class="wrap">${footerEl()}</div></div>
@@ -8866,10 +8866,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     };
     const lbImageHub = s => {
       const L = lbV(s.layout) || 'Landscape', lay = L.toLowerCase(), pos = (lbV(lbO(s.layout).position) || 'Start').toLowerCase();
-      const intro = lbOn(s.showIntro), it = lbO(s.showIntro);
+      const tz = s.showTeaser ?? s.showIntro, intro = lbOn(tz), it = lbO(tz); /* teaser (was intro, 2026-12-15) */
       const d = lay === 'portrait' ? {...IMAGE_HUB.tall} : {main: {src: 'img/index-image-hub-main.webp', alt: 'Four smiling IU students in crimson and cream pose together at a game day tailgate.'},
         small: [{src: 'img/index-image-hub-02.webp', alt: 'A student in a crimson Indiana hoodie dances with friends on game day.'}, {src: 'img/index-image-hub-03.webp', alt: 'A graduate wears a mortarboard decorated with a crimson IU trident.'}]};
-      d.intro = esc(lbT(it.intro)); d.caption = lbT(s.caption);
+      d.intro = esc(lbT(it.teaser ?? it.intro)); d.caption = s.showCaption !== undefined ? (lbOn(s.showCaption) ? lbT(lbO(s.showCaption).caption) : '') : lbT(s.caption);
       let html = lpSwap(IMAGE_HUB, {wide: d, tall: d}, () => imageHubEl(lay, pos));
       if (!intro) html = html.replace(/\s*<p class="rvt-image-hub__intro">[\s\S]*?<\/p>/, '');
       if (!d.caption) html = html.replace(/\s*<figcaption class="rvt-image-hub__caption">\s*<\/figcaption>/, '');

@@ -229,14 +229,14 @@ const start = (CMS, LIB) => {
           {eyebrow: 'Academics', title: 'Choose from more than 200 majors', description: 'Study what you love, from nursing to music to business, with faculty who know your name.'},
           {eyebrow: 'Campus life', title: 'Find your people in 750+ student groups', description: 'Play a club sport, start a band or lead a cause. Your community is already here.'},
           {eyebrow: 'Paying for college', title: 'Make IU affordable', description: 'Seven in ten first-year students get financial aid. See what you could receive.'}]}}}}},
-      {component: {value: 'Text essay', theme: 'Light', layout: 'Centered', eyebrow: 'The big question', title: 'In the age of AI, is college still worth it?',
+      {component: {value: 'Text essay', theme: 'Light', layout: 'Centered', eyebrow: 'The big question', title: 'Is college still worth it?',
         showSticker: {value: true, sticker: 'lightbulb'}, showLinks: {value: true, links: L(['Go beyond the classroom'])},
         body: "AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever."}},
       {component: {value: 'List hub', layout: {value: 'Image with links', theme: 'Light', eyebrow: 'Degrees by level'},
         items: ['Bachelor’s degrees', 'Master’s degrees', 'Doctoral degrees', 'Professional degrees', 'Certificates and minors'].map(title => ({title}))}},
-      {component: {value: 'Image hub', layout: {value: 'Landscape', position: 'Start'}, caption: 'Photos: Indiana University. Hoosiers on game day and at commencement.',
-        showIntro: {value: true, theme: 'Light', intro: 'From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin.',
-          intro__links: [{words: 'welcome week', page: 'Welcome Week'}, {words: 'commencement', page: 'Commencement'}]}}},
+      {component: {value: 'Image hub', layout: {value: 'Landscape', position: 'Start'}, showCaption: {value: true, caption: 'Photos: Indiana University. Hoosiers on game day and at commencement.'},
+        showTeaser: {value: true, theme: 'Light', teaser: 'From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin.',
+          teaser__links: [{words: 'welcome week', page: 'Welcome Week'}, {words: 'commencement', page: 'Commencement'}]}}},
       {component: {value: 'Billboard', theme: 'Light', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers',
         description: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
         linkType: {value: 'Multiple', links: ['Student tickets', 'Little 500', 'Homecoming', 'IU traditions'].map(title => ({title}))}}},
@@ -265,7 +265,7 @@ const start = (CMS, LIB) => {
     'Card grid': {theme: 'Light', showIntro: {value: true, introTitle: 'Explore your options'}, source: {value: 'Pick cards', cardType: {value: 'Default', cards: [
       {title: 'Visit campus', description: 'See where you’d live and learn.'}, {title: 'Cost and aid', description: 'Find out what IU really costs.'}, {title: 'Apply', description: 'Start your application today.'}]}}},
     'Text essay': {theme: 'Light', title: 'A place to find your path', body: 'Somewhere on this campus is a class that will change your mind and a friend who will change your life.'},
-    'Image hub': {showIntro: {value: true, theme: 'Light', intro: 'Every spring, thousands of Hoosiers cross the stage at commencement.'}},
+    'Image hub': {showTeaser: {value: true, theme: 'Light', teaser: 'Every spring, thousands of Hoosiers cross the stage at commencement.'}},
     'List hub': {layout: {value: 'Text with links', theme: 'Crimson', title: 'Find your program', intro: 'Browse degrees by school and level.'},
       items: ['Majors', 'Minors', 'Certificates'].map(title => ({title}))},
     'Billboard': {theme: 'Crimson', title: 'Tuition and financial aid', description: 'Seven in ten first-year students get financial aid. See what you could receive.', linkType: {value: 'Single', buttonLabel: 'Estimate your cost'}},
@@ -349,8 +349,8 @@ const start = (CMS, LIB) => {
   };
   /* Links in text: the CMS text editor can link words to other pages (its Link tool). Here a designer types the words to link and the page they go to;
      the preview underlines those words. Stored next to the text as <field id>__links: [{words, page}]. */
-  /* Only the image hub intro gets link controls (2026-12-15): its intro is a statement where words link to pages. Other text boxes don't. */
-  const hasLinkTool = (f, path) => f.type === 'wysiwyg' && f.id === 'intro' && path[path.length - 1] === 'showIntro';
+  /* Only the image hub teaser gets link controls (2026-12-15; field renamed from intro to teaser to match the WCMS): its intro is a statement where words link to pages. Other text boxes don't. */
+  const hasLinkTool = (f, path) => f.type === 'wysiwyg' && f.id === 'teaser' && path[path.length - 1] === 'showTeaser';
   /* The text as it will read, with the linked words underlined in the image hub link style (first match of each, like the page). */
   const markLinks = (text, list) => {
     const t = String(text || ''), lower = t.toLowerCase(), hits = [];
@@ -386,7 +386,7 @@ const start = (CMS, LIB) => {
       const ip = [...p, i], key = P(ip);
       let title, inner, dot = '';
       if (isSec) {
-        const comp = it.component || {}, name = V(comp) || 'Section', theme = V(comp.theme) ?? V((comp.layout || {}).theme) ?? V((comp.showIntro || {}).theme);
+        const comp = it.component || {}, name = V(comp) || 'Section', theme = V(comp.theme) ?? V((comp.layout || {}).theme) ?? V((comp.showIntro || {}).theme) ?? V((comp.showTeaser || {}).theme);
         const sub = comp.title || (comp.showIntro || {}).introTitle || (comp.layout || {}).title || (comp.layout || {}).eyebrow || comp.quotation || '';
         title = `<span class="num">${i + 1}</span><span class="sum">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
         dot = theme ? `<span class="theme-dot${theme === 'Crimson' ? ' theme-dot--crimson' : ''}" title="${esc(theme)}"></span>` : '';
@@ -416,7 +416,7 @@ const start = (CMS, LIB) => {
   /* Crimson note: the CMS asks to save Crimson for the one or two sections that matter most. Crimson sections that sit next to each other
      read as one band, so they count once. A note only: it never stops anyone. The footer block has its own theme and isn't counted. */
   const crimsonOf = s => { const c = s.component || {}, k = V(c);
-    const t = k === 'List hub' ? (V(c.layout) === 'Single list' ? '' : V((c.layout || {}).theme)) : k === 'Image hub' ? (V(c.showIntro) ? V((c.showIntro || {}).theme) : '')
+    const t = k === 'List hub' ? (V(c.layout) === 'Single list' ? '' : V((c.layout || {}).theme)) : k === 'Image hub' ? (V(c.showTeaser) ? V((c.showTeaser || {}).theme) : '')
       : k === 'Callout' ? '' : V(c.theme);
     return t === 'Crimson'; };
   const crimsonBands = () => {
