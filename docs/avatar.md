@@ -107,7 +107,6 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | ↳ Image | File chooser | <span class="rvt-badge">Required</span> | A clear, square headshot, 450 × 450px |
 | ↳ Alt text | Text (one line) | | Under 60 characters, like "Photo of Jenn Mansell". Leave blank when the name is beside it |
 | ↳ Initials | Text (one line) | <span class="rvt-badge">Required</span> | 2 characters at most. First and last name, like "JM" |
-| Size | Dropdown: 32px, 40px, 48px, 56px, 64px, 80px, 96px, 128px, 160px, 224px | <span class="rvt-badge">Required</span> | Same size for every person in a list |
 
 **Layout dropdown.**
 
@@ -117,23 +116,15 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Initials | Their initials, when there's no photo |
 | No image | The IU trident, when there's no photo or name |
 
-**Size dropdown.**
-
-| Option | Note in the dropdown |
-| --- | --- |
-| 32px, 40px, 48px | Tight spaces like lists, comments and bylines |
-| 56px | Small spots that need a little more presence |
-| 64px, 80px, 96px | Contact and profile cards |
-| 128px, 160px, 224px | The main image at the top of a profile page |
-
 ### On layouts
 
 | Layout | What changes |
 | --- | --- |
-| All layouts | Not added on its own. It comes inside the contact card, profile card, quote and profile hero, which set its size. Editors only add the photo or initials there |
+| All layouts | Not added on its own. It comes inside the contact card, profile card, quote and profile hero, which set its size |
 
 ### Set by the template (no fields)
 
+- Size: set by the component the avatar sits in
 - Colors: the same light crimson circle and crimson initials or trident on every theme
 - Photo cropping to the circle
 - Desktop or mobile sizing, when the component around it changes size by screen
@@ -146,4 +137,3 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Image | File chooser | `image` |
 | Alt text | Text, max 60 characters. Empty gives empty alt | `alt` |
 | Initials | Text, max 2 characters | `initials` |
-| Size | Dropdown | `size` |
