@@ -100,3 +100,39 @@ The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net
 | **Title gaps** | No title yet | 28px under the back link and 12px above the title line aren't in the spacing scale yet; use `--rvt-size-28` and `--rvt-size-12` for now |
 
 Already matching: default item text color (`--rvt-color-theme-text-strong`), selected text color in all three themes (`--rvt-color-theme-accent`), and the labelled `nav` with `aria-current="page"`.
+
+## CMS suggestions
+
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. The menu builds itself from the site's pages, so editors only name each page and choose whether it shows.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
+| Display Name | Text (one line) | <span class="rvt-badge">Required</span> | The page's name in the menu, and in the back link on the pages under it. Short, ideally one line, like "Visit IU" |
+| Show in navigation? | Checkbox | | On by default. Uncheck to leave this page out of the menu |
+| Hide side navigation? | Checkbox | | Hides the menu on this page and centers the content. Hide it on every page in the same section |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Details Page, Card Grid Page | With or without the menu. Keep it on for pages inside a section |
+| Index Page | Hidden on the home page. Section pages keep it |
+| Every layout, Mobile | No side menu |
+
+### Set by the template (no fields)
+
+- **Back link:** The Display Name of the section above, linking to it
+- **Section title:** The Display Name of the section the reader is in
+- **Items:** The pages in that section, in the order set in the site's folders. Pages with "Show in navigation?" off are left out
+- **Selected item:** The page the reader is on
+- **Arrow:** Shows on items that have pages under them
+- **Levels, states and spacing:** One level at a time; hover, focus, sizes and lines come from the spec above
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Display Name | Built-in page metadata (Display Name) | `displayName` |
+| Show in navigation? | Checkbox | `inNav` |
+| Hide side navigation? | Checkbox | `hideNav` |

@@ -1,0 +1,27 @@
+{
+  "title": "Sidenav – Drilldown",
+  "intro": "A working copy of the page fields that set up the side menu in the WCMS (Cascade CMS). The menu builds itself from the site's pages.",
+  "fields": [
+    {
+      "id": "displayName",
+      "type": "text",
+      "label": "Display Name",
+      "required": true,
+      "help": "The page's name in the menu and back link. Short, ideally one line, like 'Visit IU'.",
+      "default": "Admissions Counselors"
+    },
+    {
+      "id": "inNav",
+      "type": "checkbox",
+      "label": "Show in navigation?",
+      "help": "Optional. Uncheck to leave this page out of the menu. Suggested: checked.",
+      "default": true
+    },
+    {
+      "id": "hideNav",
+      "type": "checkbox",
+      "label": "Hide side navigation?",
+      "help": "Optional. Hides the menu and centers the content. Hide it on every page in the section."
+    }
+  ]
+}
