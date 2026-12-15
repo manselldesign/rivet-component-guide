@@ -72,3 +72,78 @@ Check these before the page goes live. Each one names who owns it.
 | 128px | `component/avatar/128` (56 / 56px) | 51 × 64px |
 | 160px | `component/avatar/160` (72 / 72px) | 63 × 80px |
 | 224px | `component/avatar/224` (108 / 108px) | 88 × 112px |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/avatar) differs from this spec, in the order of the component. Checked December 15, 2026, on the Image, Initials and Responsive examples, in Light, Dark and Crimson. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Sizes** | 6 sizes: 32, 48, 64, 96, 128, 160px | 10 sizes: 32, 40, 48, 56, 64, 80, 96, 128, 160, 224px | Add the 4 missing sizes, with their responsive versions |
+| **40px size** | Missing | 40px (`--rvt-size-40`) | Add a size modifier |
+| **56px size** | Missing | 56px (`--rvt-size-56`) | Add a size modifier |
+| **80px size** | Missing (only the quote sets it) | 80px (`--rvt-size-80`) | Add a size modifier and point the quote to it |
+| **224px size** | Missing (only the profile hero sets it, as 32px × 7) | 224px (not in Rivet core yet) | Add a size token and modifier, and point the hero to it |
+| **Image** | Full width, height set to auto | Photo fills the circle and crops to it | Set the height to 100% and `object-fit: cover`, so photos that aren't square still fill the circle |
+| **Initials size** | Set as 43.75% of the avatar width | A set size for each avatar size, as in the "By size" table | Use the set sizes. Three sizes are off today (below) |
+| **Initials, 48px avatar** | 21px | 20px (`--rvt-size-20`) | Change the size |
+| **Initials, 96px avatar** | 42px | 48px (`--rvt-size-48`) | Change the size |
+| **Initials, 160px avatar** | 70px | 72px (not in Rivet core yet) | Add a 72px size token |
+| **Initials, new sizes** | None | 40px: 16px (`--rvt-size-16`), 56px: 24px (`--rvt-size-24`), 80px: 36px (`--rvt-size-36`), 224px: 108px (`--rvt-size-108`) | Set these with the new size modifiers |
+| **Initials width** | 112.5% (picked up from the page) | 100% (`--rvt-font-width-normal`) | Set the initials to normal width |
+| **Initials type tokens** | None | `component/avatar/type-48` to `type-224` | Not in Rivet core yet. Add them, or map them to the size tokens above |
+| **No image layout** | Not built | IU trident in `--rvt-color-brand-main`, half the avatar's height, centered | Build the No image layout |
+
+Already matching: circle shape (`--rvt-border-radius-circle`), initials color (`--rvt-color-brand-main`), weight 600 (`--rvt-font-weight-bold`), line height 1, centered content, and the same colors in Light, Dark and Crimson.
+
+## CMS suggestions
+
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Looks the same on every theme |
+| Layout | Dropdown: Image, Initials, No image | <span class="rvt-badge">Required</span> | Photo first. Initials when there's no photo |
+| ↳ Image | File chooser | <span class="rvt-badge">Required</span> | A clear, square headshot, 450 × 450px |
+| ↳ Alt text | Text (one line) | | Under 60 characters, like "Photo of Jenn Mansell". Leave blank when the name is beside it |
+| ↳ Initials | Text (one line) | <span class="rvt-badge">Required</span> | 2 characters at most. First and last name, like "JM" |
+| Size | Dropdown: 32px, 40px, 48px, 56px, 64px, 80px, 96px, 128px, 160px, 224px | <span class="rvt-badge">Required</span> | Same size for every person in a list |
+
+**Layout dropdown.**
+
+| Option | Note in the dropdown |
+| --- | --- |
+| Image | A round photo of the person |
+| Initials | Their initials, when there's no photo |
+| No image | The IU trident, when there's no photo or name |
+
+**Size dropdown.**
+
+| Option | Note in the dropdown |
+| --- | --- |
+| 32px, 40px, 48px | Tight spaces like lists, comments and bylines |
+| 56px | Small spots that need a little more presence |
+| 64px, 80px, 96px | Contact and profile cards |
+| 128px, 160px, 224px | The main image at the top of a profile page |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| All layouts | Not added on its own. It comes inside the contact card, profile card, quote and profile hero, which set its size. Editors only add the photo or initials there |
+
+### Set by the template (no fields)
+
+- Colors: the same light crimson circle and crimson initials or trident on every theme
+- Photo cropping to the circle
+- Desktop or mobile sizing, when the component around it changes size by screen
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Layout | Dropdown | `layout` |
+| Image | File chooser | `image` |
+| Alt text | Text, max 60 characters. Empty gives empty alt | `alt` |
+| Initials | Text, max 2 characters | `initials` |
+| Size | Dropdown | `size` |
