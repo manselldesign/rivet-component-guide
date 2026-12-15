@@ -54,12 +54,6 @@
    "text": "Index Page"
   },
   {
-   "id": "hideNav",
-   "type": "checkbox",
-   "label": "Hide side navigation?",
-   "help": "Check it for the home page. Section pages keep the side navigation."
-  },
-  {
    "id": "headerCtas",
    "type": "radio",
    "label": "Header buttons",

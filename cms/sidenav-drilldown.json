@@ -1,6 +1,6 @@
 {
   "title": "Sidenav – Drilldown",
-  "intro": "A working copy of the page fields that set up the side menu in the WCMS (Cascade CMS). The menu builds itself from the site's pages.",
+  "intro": "A working copy of the page fields that set up the side menu in the WCMS (Cascade CMS). The menu shows on every page except the home page.",
   "fields": [
     {
       "id": "displayName",
@@ -16,12 +16,6 @@
       "label": "Show in navigation?",
       "help": "Optional. Uncheck to leave this page out of the menu. Suggested: checked.",
       "default": true
-    },
-    {
-      "id": "hideNav",
-      "type": "checkbox",
-      "label": "Hide side navigation?",
-      "help": "Optional. Hides the menu and centers the content. Hide it on every page in the section."
     }
   ]
 }

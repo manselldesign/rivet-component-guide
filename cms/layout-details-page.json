@@ -54,12 +54,6 @@
    "text": "Details Page"
   },
   {
-   "id": "hideNav",
-   "type": "checkbox",
-   "label": "Hide side navigation?",
-   "help": "If checked, the side navigation is hidden and the content is centered. Hide it on every page in the same section."
-  },
-  {
    "id": "showToc",
    "type": "checkbox",
    "label": "Show table of contents?",

@@ -9024,7 +9024,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     if (LB) {
       const lbRedraw = () => { const y = window.scrollY;
         lbPaint(); frameTheme('light'); demos['card-contact'].wire(app); demos.accordion.wire(app);
-        document.documentElement.classList.remove('rv-on'); window.scrollTo(0, y); };
+        window.scrollTo(0, y); }; /* animations play in the preview (2026-12-15); parts that already played stay put on redraw */
       /* Library stickers: load once, then redraw so picked stickers show. */
       fetch('stickers/rivet-stickers.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
         if (!j) return; window.__LBSTK = Object.fromEntries(j.stickers.map(x => [x.n, x.s])); lbRedraw(); }).catch(() => {});
@@ -9072,7 +9072,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 </script>
 
 <style id="rv-fade">
-/* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen.
+/* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen. Once per page view: redraws don't replay it (2026-12-15).
    Stat group (2026-12-10, option D "Rise + count up"): in each stat only the number and description move, as one block: they rise 24px and fade in while the number counts up.
    The lines, cells, sticker and the note bar (with its text) stay still.
    Text: opacity only. Image hub photos: rise 20px and open upward from their bottom edge while fading in. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
@@ -9088,6 +9088,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @media (prefers-reduced-motion:reduce){.rv-on [data-rv=rise],.rv-on [data-rv=rise].is-in{transform:none}.rv-on [data-rv=rise].is-in{transition:opacity var(--rvt-motion-duration-slow) var(--rvt-motion-easing-standard);transition-delay:0ms}}
 /* Mobile (2026-12-09): stats come in a little faster, 700ms fade with shorter gaps. */
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){.rv-on .rvt-stat>[data-rv].is-in{transition-duration:700ms}}
+.rv-on [data-rv].rv-done{transition:none!important}
 @media print{.rv-on [data-rv]{opacity:1!important;clip-path:none!important;transform:none!important}}
 </style>
 <script>
@@ -9112,12 +9113,26 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       const step = small.matches ? 60 : 120; /* mobile: shorter gaps so stats come in faster */
       return [...stat.parentElement.children].indexOf(stat) * step;
     };
+    /* Once only (2026-12-15): each part plays one time per page view. When an example or builder section is redrawn (theme switch, builder edit),
+       its parts are new elements: a part that already played shows straight away with no motion; one still mid-motion picks up where it was. */
+    const seen = new Map(), RUN = 3000;
+    const keyOf = (el, mi) => { const base = el.closest('[data-lb]') || el.closest(SCOPE) || document.body;
+      const bk = base.dataset.lb ?? [...document.querySelectorAll(SCOPE)].indexOf(base);
+      return bk + '|' + mi + '|' + [...base.querySelectorAll(MAP[mi][0])].indexOf(el); };
     const reveal = (el, delay) => {
       if (el.classList.contains('is-in')) return;
       io.unobserve(el);
+      if (el.dataset.rvKey) seen.set(el.dataset.rvKey, {t: performance.now(), delay});
       el.style.setProperty('--rv-delay', (mq.matches ? 0 : delay) + 'ms');
       el.classList.add('is-in');
       if (!mq.matches) el.querySelectorAll('.rvt-stat__count').forEach(c => countUp(c, delay));
+    };
+    const replay = (el, rec) => {
+      const left = rec.delay - (performance.now() - rec.t);
+      if (mq.matches || performance.now() - rec.t > RUN) { el.classList.add('is-in', 'rv-done'); return; }
+      getComputedStyle(el).opacity; /* start from hidden, then continue the motion part-way through */
+      el.style.setProperty('--rv-delay', left + 'ms'); el.classList.add('is-in');
+      el.querySelectorAll('.rvt-stat__count').forEach(c => countUp(c, left));
     };
     /* Count up (stat group): only the digits count, from 0 to the final value over 1.2s, eased; symbols, letters and commas stay put ("$1B+", "Top 10", "806,000+").
        Visual only: the count is aria-hidden and screen readers read the real number beside it. Off with reduced motion. Updates the text node itself so the page watcher is not woken every frame. */
@@ -9143,12 +9158,13 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         .forEach((el, i) => reveal(el, statDelay(el) ?? Math.min(i, 6) * 120));
     }, {rootMargin: '0px', threshold: 0});
     const mark = () => document.querySelectorAll(SCOPE).forEach(scope =>
-      MAP.forEach(([sel, type]) => scope.querySelectorAll(sel).forEach(el => { if (!el.dataset.rv) { el.dataset.rv = type; io.observe(el); } })));
+      MAP.forEach(([sel, type], mi) => scope.querySelectorAll(sel).forEach(el => { if (el.dataset.rv) return;
+        el.dataset.rv = type; const k = el.dataset.rvKey = keyOf(el, mi), rec = seen.get(k);
+        if (rec) replay(el, rec); else io.observe(el); })));
     mark();
-    /* Examples are rebuilt when the type or theme changes: mark the new parts. */
-    let queued = false;
-    new MutationObserver(() => { if (!queued) { queued = true; setTimeout(() => { queued = false; mark(); }, 0); } })
-      .observe(document.body, {childList: true, subtree: true});
+    /* Examples are rebuilt when the type or theme changes: mark the new parts right away, before they paint. A new page (hash change) starts fresh. */
+    new MutationObserver(mark).observe(document.body, {childList: true, subtree: true});
+    window.addEventListener('hashchange', () => { if (!/^#lb=/.test(location.hash)) seen.clear(); });
     /* Never hide something a keyboard user lands on. */
     document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-rv]:not(.is-in)'); if (el) reveal(el, 0); });
   }
@@ -9162,6 +9178,5 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @media (prefers-reduced-motion:reduce){.lb-flash{animation-duration:.01s}}
 .lb-stack{display:grid;gap:var(--rvt-spacing-24)}
 </style>
-<script>if (new URLSearchParams(location.search).get('builder') === '1') document.documentElement.classList.remove('rv-on');</script>
 </body>
 </html>

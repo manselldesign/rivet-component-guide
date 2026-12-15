@@ -54,12 +54,6 @@
    "text": "Card Grid Page"
   },
   {
-   "id": "hideNav",
-   "type": "checkbox",
-   "label": "Hide side navigation?",
-   "help": "If checked, the content centers under the header. Hide it on every page in the same section."
-  },
-  {
    "id": "showFeatured",
    "type": "checkbox",
    "label": "Show featured card?",

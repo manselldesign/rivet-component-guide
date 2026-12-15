@@ -49,6 +49,8 @@ On phones, both types stack in one column. Under 960px wide, a Full width group 
 
 > [!warning] Developer review needed
 > Can this be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
+> 
+> **Why animate?** A little motion brings key parts of the page to life in a simple way. It also gets ahead of stakeholder requests to "make it move" by giving them one approved pattern.
 
 Each stat's number and description rise into place once, the first time the group reaches the screen, while the number counts up. The lines, the cells, the sticker and the note bar never move.
 

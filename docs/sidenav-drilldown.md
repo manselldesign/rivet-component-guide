@@ -103,25 +103,25 @@ Already matching: default item text color (`--rvt-color-theme-text-strong`), sel
 
 ## CMS suggestions
 
-Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. The menu builds itself from the site's pages, so editors only name each page and choose whether it shows.
+Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. The menu shows on every page except the home page and builds itself from the site's pages, so editors only name each page and choose whether it's listed.
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
 | **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
 | Display Name | Text (one line) | <span class="rvt-badge">Required</span> | The page's name in the menu, and in the back link on the pages under it. Short, ideally one line, like "Visit IU" |
-| Show in navigation? | Checkbox | | On by default. Uncheck to leave this page out of the menu |
-| Hide side navigation? | Checkbox | | Hides the menu on this page and centers the content. Hide it on every page in the same section |
+| Show in navigation? | Checkbox | | On by default. Uncheck to leave this page out of the menu. The menu still shows on the page itself |
 
 ### On layouts
 
 | Layout | What changes |
 | --- | --- |
-| Details Page, Card Grid Page | With or without the menu. Keep it on for pages inside a section |
-| Index Page | Hidden on the home page. Section pages keep it |
+| Every layout | The menu always shows. Editors can't turn it off |
+| Index Page, home page | No menu. The header already lists the sections |
 | Every layout, Mobile | No side menu |
 
 ### Set by the template (no fields)
 
+- **Where it shows:** Every page except the site's home page, which is the index page in the site's top folder. There's no field for it, so it can't be switched off by mistake
 - **Back link:** The Display Name of the section above, linking to it
 - **Section title:** The Display Name of the section the reader is in
 - **Items:** The pages in that section, in the order set in the site's folders. Pages with "Show in navigation?" off are left out
@@ -135,4 +135,5 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | --- | --- | --- |
 | Display Name | Built-in page metadata (Display Name) | `displayName` |
 | Show in navigation? | Checkbox | `inNav` |
-| Hide side navigation? | Checkbox | `hideNav` |
+
+**Hiding it on the home page.** Put the menu in every page template, and have its format skip the menu when the current page is the site root's `index` page. One check in one place covers every layout, and it keeps working if the home page moves to a different layout. A separate home page template would also work, but the Index Page layout is used for section landing pages too, so they'd need two templates for the same layout.
