@@ -72,3 +72,31 @@ Changes are instant, with no transition. The page the reader is on uses `aria-cu
 In a page layout, the title starts 92px from the top of the menu (40px padding, 24px back link, 28px gap), so it lines up with the hero's breadcrumbs.
 
 **Rule: when the back link wraps.** The menu moves down and the `spacing/28` gap under the back link always stays, so nothing gets cramped. On those pages the title doesn't have to line up with the breadcrumbs.
+
+### Converting the sandbox build to the drilldown
+
+The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/sidenav) opens nested pages in place, so it's a different pattern from this design and a straight before-and-after doesn't fit. These steps turn it into the drilldown. Checked December 15, 2026, in Light, Dark and Crimson. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+
+**Change the structure**
+- **One level at a time:** Show only the current section's pages. Drop the nested lists that open in place and their 16px indent
+- **Back link and title:** Replace the "Section pages" eyebrow (`--rvt-font-12-mono`, uppercase) with the back link and section title in the spec above
+- **Items that open more pages:** Make the whole item a `button` with the 12px right arrow inside it (`--rvt-icon-chevron-right`, sized with `--rvt-size-12`). Remove the separate toggle button and its down arrow
+- **Focus:** After drilling in or going back, move focus to the new section title
+- **Remove:** The bold style on an open parent item
+
+**Fix what carries over**
+
+| Element | Now | Change to |
+| --- | --- | --- |
+| **Menu** | No set width, no fill or edge line, 32px top margin (`--rvt-spacing-lg`) | 280px wide, `--rvt-color-theme-background` fill, 1px line on the right, padding 40px top (`--rvt-spacing-xl`) and 24px sides and bottom (`--rvt-spacing-md`) |
+| **Item line** | On top of each item (`--rvt-border`) | Under every item, including the last |
+| **Item line in Dark and Crimson** | Stays `#efdfc8` in every theme, because `--rvt-border` is set once at the page root | Follows the theme: Dark `#000` (`--rvt-color-theme-ui`), Crimson `#510606` (`--rvt-color-brand-extra-dark`; Crimson's `--rvt-color-theme-ui` is `#000`, so this needs its own value) |
+| **Item padding** | 16px all sides (`--rvt-spacing-sm`), 56px tall | 12px top and bottom, 0 left, 4px right with no arrow (`--rvt-spacing-xxs`), 44px tall. 12px isn't in the spacing scale yet, so use `--rvt-size-12` for now |
+| **Item text** | 16 / 24px (`--rvt-font-16`) | 14 / 20px (`--rvt-font-14`) |
+| **Font width** | Shows at 112.5%: Rivet core sets `--rvt-font-width-semi-expanded` to the keyword `semi-expanded` | 110%: set `--rvt-font-width-semi-expanded: 110%` |
+| **Hover** | Tinted background (`--rvt-color-theme-background-strong`), and text drops to `--rvt-color-theme-text` | No background. Text `--rvt-color-theme-text-accent` with a 2px underline; arrow turns accent too |
+| **Selected** | Tinted background, weight 600, no underline | No background, weight 350, `--rvt-color-theme-text-accent`, 2px underline, no arrow |
+| **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `--rvt-color-theme-accent` (`#990000` in Light), 2px outside the item, no background. Dark and Crimson ring color: to confirm in the design |
+| **Title gaps** | No title yet | 28px under the back link and 12px above the title line aren't in the spacing scale yet; use `--rvt-size-28` and `--rvt-size-12` for now |
+
+Already matching: default item text color (`--rvt-color-theme-text-strong`), selected text color in all three themes (`--rvt-color-theme-accent`), and the labelled `nav` with `aria-current="page"`.
