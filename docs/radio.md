@@ -86,13 +86,13 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`; off by default | Same |
 | Gap, helper text to options | `spacing/4` (4px) | Same |
 | Options, space above | `spacing/4` (4px) when a status message shows (12px from the message in total); otherwise 0 | Same |
-| Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set 1.5px down so it centers on the option text's first line | Same |
+| Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
 | Hover | Instant. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent`. None when disabled | Same |
-| Focus | 2px `border/accent-strong` ring right outside the circle (24px), no offset | Same |
+| Focus | 2px `border/accent-strong` ring 2px outside the circle (`focus-ring-offset`) | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |
 | Option text | `action/lg/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | Same |
 | Gap, option text to description | None, the description sits right under the option text | Same |
-| Option description | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, 29px left indent to line up with the option text | Same |
+| Option description | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, 28px left indent (20px circle + `spacing/8`) to line up with the option text | Same |
 | Gap between options | `spacing/12` (12px), stacked | `spacing/24` (24px), side by side; wrapped rows `spacing/12` apart (12px) |

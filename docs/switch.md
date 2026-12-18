@@ -52,12 +52,12 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: square track and knob, no radius, no border. Every switch has a 1px white ring outside it (`border/ring`, same as Badge), so it stands out on dark and crimson backgrounds. The knob sits on the Off side (left) or the On side (right), and the On/Off word is centered in the space beside it. Off: track `text/strong`, knob `background/default`, close icon `icon/strong`, word `background/strong`. On: track `background/success-strong`, knob `component/switch/knob-on` (white on Light, cream on Dark and Crimson, same cream as the Strong button), check icon `background/success-strong`, word `component/switch/label-text-on`. Danger on: track and check `background/danger-strong`, word `component/switch/label-text-danger`. Disabled: whole switch at 40% opacity. Focus: 2px `border/accent-strong` ring right outside the track, no offset. Hover (not disabled): the track turns one step darker. Off `component/switch/track-off-hover`, On `component/switch/track-on-hover`, Danger on `component/switch/track-danger-hover`; the On check matches the track. The knob slides 150ms ease-out; no motion with reduced motion. No separate Mobile values.
+Shared rules: square track and knob, no radius, no border. Every switch has a 1px white ring outside it (`border/ring`, same as Badge), so it stands out on dark and crimson backgrounds. The knob sits on the Off side (left) or the On side (right), and the On/Off word is centered in the space beside it. Off: track `text/strong`, knob `background/default`, close icon `icon/strong`, word `background/strong`. On: track `background/success-strong`, knob `component/switch/knob-on` (white on Light, cream on Dark and Crimson, same cream as the Strong button), check icon `background/success-strong`, word `component/switch/label-text-on`. Danger on: track and check `background/danger-strong`, word `component/switch/label-text-danger`. Disabled: whole switch at 40% opacity. Focus: 2px `border/accent-strong` ring 2px outside the track (`focus-ring-offset`). Hover (not disabled): the track turns one step darker. Off `component/switch/track-off-hover`, On `component/switch/track-on-hover`, Danger on `component/switch/track-danger-hover`; the On check matches the track. The knob slides 150ms ease-out; no motion with reduced motion. No separate Mobile values.
 
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
-| Track | 80 × 40px; `spacing/4` padding all sides (4px) | 68 × 32px; 3px padding all sides | 56 × 24px; 3px padding all sides |
-| Knob | 32 × 32px | 26 × 26px | 18 × 18px |
-| Icon | 16px `rvt-close` / `rvt-check` | 14px `rvt-close` / `rvt-check` | 12px `rvt-close-12` / `rvt-check-12` |
+| Track | 80 × 40px; `spacing/4` padding all sides (4px) | 68 × 32px; `spacing/4` padding all sides (4px) | 56 × 24px; `spacing/4` padding all sides (4px) |
+| Knob | 32 × 32px | 24 × 24px | 16 × 16px |
+| Icon | 16px `rvt-close` / `rvt-check` | 16px `rvt-close` / `rvt-check` | 12px `rvt-close-12` / `rvt-check-12` |
 | Knob to word | `spacing/4` (4px) | Same | Same |
 | On/Off word | `heading/2xs/strong` (12 / 16px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), centered | Same | Same |

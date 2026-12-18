@@ -69,7 +69,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Default and Buttons
 
-Shared rules: icon and title sit side by side on Desktop and Mobile. Description, list and buttons all start `spacing/36` (36px) in: the 28px icon plus an 8px gap, flush with the title text. All spacing is on a 4px grid.
+Shared rules: icon and title sit side by side on Desktop and Mobile. Description, list and buttons all start 32px in: the 24px icon (`size/icon/lg`) plus `spacing/8`, flush with the title text. All spacing is on a 4px grid.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -78,11 +78,11 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Background | `background/{status}-subtle` | Same |
 | Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
 | Title row | Icon and title side by side, `spacing/8` (8px) gap, top-aligned | Same |
-| Status icon | 28px circle, `background/{status}-strong`, 16px glyph centered | Same |
-| Title | `heading/md/strong` (20 / 24px), `text/{status}`, 2px top padding so the first line centers on the 28px icon | Same |
+| Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered | Same |
+| Title | `heading/md/strong` (20 / 24px), `text/{status}`, no top padding: its 24px line matches the 24px icon, so they center | Same |
 | Title colors | Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger`, Default `text/brand` | Same |
 | Close button | 16px icon, `icon/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
-| Description and list indent | `spacing/36` (36px) left: 28px icon + 8px gap, flush with the title text | Same |
+| Description and list indent | 32px left: 24px icon + `spacing/8`, flush with the title text | Same |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, text max width `layout/reading-width` (800px) | Same |
 | List | `body/sm/regular` (16 / 24px), `text/default`, items `spacing/8` (8px) apart, each item 24px tall, bullet 6px `icon/default` centered in a 24px slot, `spacing/8` (8px) bullet to text, max width 920px | Same |
 | Height with title, description and 3 list items | 212px (276px with buttons) | 244px (364px with buttons, stacked) at 327px wide |
@@ -120,7 +120,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Container padding, Desktop** | 16px (`--rvt-spacing-sm`) all sides | 24px (`--rvt-spacing-md`) all sides | Change the padding token. Mobile already matches at 16px |
 | **Text indent** | 56px left padding (padding + 32px icon + 8px gap, set as one calc) | Desktop 60px (24 + 28 + 8), Mobile 52px (16 + 28 + 8) | Follows from the padding and icon fixes. A flex row (icon, then a text column) is simpler than the calc |
-| **Status icon** | 32px circle (`--rvt-spacing-lg`) | 28px circle (`--rvt-size-28`) | Use the size token |
+| **Status icon** | 32px circle (`--rvt-spacing-lg`) | 24px circle (`--rvt-size-icon-lg`) | Use the size token |
 | **Title size** | Fluid 18 to 20px on 24 to 28px line height (`--rvt-font-18-fluid-bold`) | 20px on 24px line height at every screen size (`--rvt-size-20`, `--rvt-size-24`) | Drop the fluid font |
 | **Title weight** | 600 (`--rvt-font-weight-bold`) | 700 (not in Rivet core yet) | Add a 700 weight to Rivet tokens |
 | **Title width** | 125% (`--rvt-font-width-expanded`) | 110% (`--rvt-font-width-semi-expanded`) | Swap the width token |

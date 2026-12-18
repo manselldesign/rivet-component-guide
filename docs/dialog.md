@@ -60,7 +60,7 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Modal position | Centered on the screen, `spacing/responsive/lg` from the edges (48px). A dialog taller than the screen scrolls inside | `spacing/24` from the edges (24px) |
-| Title bar (Default, Form) | `spacing/24` top and bottom (24px), `spacing/responsive/md` sides (40px); `background/brand-subtle` fill, `border/brand` bottom border | `spacing/responsive/md` sides (32px) |
+| Title bar (Default, Form) | `spacing/responsive/md` all sides (40px); `background/brand-subtle` fill, `border/brand` bottom border | `spacing/responsive/md` all sides (32px) |
 | Title area (confirmations) | `spacing/responsive/md` all sides (40px), `spacing/16` gap; fill and bottom border `background/success-subtle` + `border/success`, `background/warning-subtle` + `border/warning`, or `background/danger-subtle` + `border/danger` | `spacing/responsive/md` all sides (32px) |
 | Status sticker | 80px `check`, `minus-circle` or `x` | 64px |
 | Title | `heading/lg/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes); `text/brand`, `text/success`, `text/warning` or `text/danger`. Centered under the sticker in confirmations | `heading/lg/strong` (20 / 24px) |
@@ -68,6 +68,6 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 | Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `body/base/regular` (16 / 24px) |
 | Form fields | `rvt-select-input` Large (`component/input/height-lg`, 48px tall), `rvt-textarea`, `rvt-checkbox`, `spacing/responsive/xs` between. Every field label is `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes) | `spacing/responsive/xs` between (24px) |
 | Buttons | `rvt-button` Form, Large (`component/button/height-lg`, 40px tall). Side by side, secondary then primary, `spacing/16` gap, `spacing/8` above. Centered; left-aligned in Form | Same height (40px). Stacked full width, secondary then primary, `spacing/8` gap |
-| Focus | 2px `border/accent-strong` outline; 2px offset on the close button, no offset on buttons and fields | Same |
+| Focus | 2px `border/accent-strong` outline; 2px outside (`focus-ring-offset`) on the close button, buttons and fields | Same |
 | Keyboard (Modal) | Focus moves into the dialog when it opens (to Cancel in Destructive confirmation). Tab and Shift+Tab stay inside. Escape closes it, except Destructive confirmation. Clicking the overlay doesn't close it. Focus returns to the button that opened it | Same |
 | Motion (Modal) | Dialog and overlay fade in, 180ms ease-out. No movement or scaling. Off when reduced motion is on | Same |

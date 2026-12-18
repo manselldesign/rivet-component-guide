@@ -76,7 +76,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | University name | Same as Group title, and a link to the site's home page; hover `text/accent` with the standard underline (2px, at the font's own underline position, no offset), 150ms; focus 2px `border/accent-strong` | Same |
 | Links and contact text (Secondary) | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/link-subtle`; links stay on one line | Same |
 | Social row | No border; `spacing/16` top and bottom (16px); icons `spacing/8` gap (8px) | Inside the bottom bar, `spacing/8` top and bottom (8px); icons `spacing/12` gap (12px) |
-| Social icon | `rvt-link` Social, Size Sm (24 × 24px), 1px `border/accent` drawn inside, 12px icon `icon/accent`; hover `border/accent-strong` and `icon/accent-strong`, 150ms; focus 2px `border/accent-strong` ring, 1px outside the border | Same |
+| Social icon | `rvt-link` Social, Size Sm (24 × 24px), 1px `border/accent` drawn inside, 12px icon `icon/accent`; hover `border/accent-strong` and `icon/accent-strong`, 150ms; focus 2px `border/accent-strong` ring, 2px outside the border (`focus-ring-offset`) | Same |
 | Bottom bar | No border and no top padding, `spacing/responsive/xs` bottom (32px); trident 22 × 28px `icon/brand`, then legal links in a row, `spacing/24` gap (24px) | No border; `spacing/16` top and bottom (16px), `spacing/20` gap (20px); social and legal links stacked `spacing/8` apart (8px), trident below |
 | Legal links (Tertiary) | `action/sm/regular` (14 / 20px), `spacing/16` gap (16px) | Stacked, `spacing/8` gap (8px) |
 

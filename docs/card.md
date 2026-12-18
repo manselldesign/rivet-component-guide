@@ -134,4 +134,4 @@ Check these before the page goes live. Each one names who owns it.
 | Card, hover | No change | Shadow deepens one step to `shadow/md` while the pointer is anywhere on the card. Fades over 150ms; instant when the user has reduced motion on |
 | Title, hover | When the pointer is anywhere on the card: `text/accent` with the standard underline (2px, at the font's own underline position, no offset). Instant, no transition | Same |
 | Arrow, hover | `icon/accent`, together with the title | Same |
-| Focus | 2px `border/accent-strong` ring, 1px outside the card | Same |
+| Focus | 2px `border/accent-strong` ring, 2px outside the card (`focus-ring-offset`) | Same |
