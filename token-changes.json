@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-14",
+  "updated": "2026-12-18",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -3074,7 +3074,7 @@
                 "mobile": 29
               },
               "lineHeight": {
-                "desktop": 52,
+                "desktop": 48,
                 "mobile": 32
               },
               "textTransform": "uppercase",

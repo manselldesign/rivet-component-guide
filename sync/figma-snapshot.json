@@ -3,7 +3,7 @@
     "file": "Rivet 3 Components (cleaning)",
     "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
   },
-  "syncedAt": "2026-12-14T12:55Z",
+  "syncedAt": "2026-12-18T15:40Z",
   "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
   "variables": {
     "Foundation": {
@@ -12,9 +12,105 @@
         "Mobile"
       ],
       "vars": {
+        "color/brand/ultra-dark": {
+          "type": "COLOR",
+          "value": "#420505"
+        },
+        "color/brand/extra-dark": {
+          "type": "COLOR",
+          "value": "#510606"
+        },
+        "color/brand/dark": {
+          "type": "COLOR",
+          "value": "#6d0808"
+        },
+        "color/brand/main": {
+          "type": "COLOR",
+          "value": "#990000"
+        },
+        "color/brand/medium": {
+          "type": "COLOR",
+          "value": "#db6b57"
+        },
+        "color/brand/light": {
+          "type": "COLOR",
+          "value": "#edddc4"
+        },
+        "color/brand/extra-light": {
+          "type": "COLOR",
+          "value": "#faf6ef"
+        },
+        "color/brand/ultra-light": {
+          "type": "COLOR",
+          "value": "#fdfaf7"
+        },
         "color/base/ultra-dark": {
           "type": "COLOR",
           "value": "#000000"
+        },
+        "color/status/info/main": {
+          "type": "COLOR",
+          "value": "#004f9e"
+        },
+        "color/status/info/background": {
+          "type": "COLOR",
+          "value": "#f5fcff"
+        },
+        "color/status/info/container": {
+          "type": "COLOR",
+          "value": "#d9eefc"
+        },
+        "color/status/info/border": {
+          "type": "COLOR",
+          "value": "#9ed5fd"
+        },
+        "color/status/success/main": {
+          "type": "COLOR",
+          "value": "#13650b"
+        },
+        "color/status/warning/main": {
+          "type": "COLOR",
+          "value": "#ff9602"
+        },
+        "color/status/warning/background": {
+          "type": "COLOR",
+          "value": "#fffbf0"
+        },
+        "color/status/warning/container": {
+          "type": "COLOR",
+          "value": "#ffecc7"
+        },
+        "color/status/warning/border": {
+          "type": "COLOR",
+          "value": "#ffd580"
+        },
+        "color/status/success/background": {
+          "type": "COLOR",
+          "value": "#f5fff6"
+        },
+        "color/status/success/container": {
+          "type": "COLOR",
+          "value": "#dff9d2"
+        },
+        "color/status/success/border": {
+          "type": "COLOR",
+          "value": "#acee8b"
+        },
+        "color/status/danger/main": {
+          "type": "COLOR",
+          "value": "#cd210a"
+        },
+        "color/status/danger/background": {
+          "type": "COLOR",
+          "value": "#fff6f5"
+        },
+        "color/status/danger/container": {
+          "type": "COLOR",
+          "value": "#fdd4ce"
+        },
+        "color/status/danger/border": {
+          "type": "COLOR",
+          "value": "#faa094"
         },
         "color/base/dark": {
           "type": "COLOR",
@@ -44,97 +140,36 @@
           "type": "COLOR",
           "value": "#ffffff"
         },
-        "color/brand/extra-dark": {
-          "type": "COLOR",
-          "value": "#510606"
-        },
-        "color/brand/dark": {
-          "type": "COLOR",
-          "value": "#6d0808"
-        },
-        "color/brand/main": {
-          "type": "COLOR",
-          "value": "#990000"
-        },
-        "color/brand/light": {
-          "type": "COLOR",
-          "value": "#edddc4"
-        },
-        "color/brand/extra-light": {
-          "type": "COLOR",
-          "value": "#faf6ef"
-        },
-        "color/brand/ultra-light": {
-          "type": "COLOR",
-          "value": "#fdfaf7"
-        },
-        "color/status/info/main": {
-          "type": "COLOR",
-          "value": "#004f9e"
-        },
-        "color/status/info/background": {
-          "type": "COLOR",
-          "value": "#f5fcff"
-        },
-        "color/status/info/container": {
-          "type": "COLOR",
-          "value": "#d9eefc"
-        },
-        "color/status/info/border": {
-          "type": "COLOR",
-          "value": "#9ed5fd"
-        },
-        "color/status/danger/main": {
-          "type": "COLOR",
-          "value": "#cd210a"
-        },
-        "color/status/danger/background": {
-          "type": "COLOR",
-          "value": "#fff6f5"
-        },
-        "color/status/danger/container": {
-          "type": "COLOR",
-          "value": "#fdd4ce"
-        },
-        "color/status/danger/border": {
-          "type": "COLOR",
-          "value": "#faa094"
-        },
-        "color/status/success/main": {
-          "type": "COLOR",
-          "value": "#13650b"
-        },
-        "color/status/success/background": {
-          "type": "COLOR",
-          "value": "#f5fff6"
-        },
-        "color/status/success/container": {
-          "type": "COLOR",
-          "value": "#dff9d2"
-        },
-        "color/status/success/border": {
-          "type": "COLOR",
-          "value": "#acee8b"
-        },
-        "color/status/warning/main": {
-          "type": "COLOR",
-          "value": "#ff9602"
-        },
-        "color/status/warning/background": {
-          "type": "COLOR",
-          "value": "#fffbf0"
-        },
-        "color/status/warning/container": {
-          "type": "COLOR",
-          "value": "#ffecc7"
-        },
-        "color/status/warning/border": {
-          "type": "COLOR",
-          "value": "#ffd580"
-        },
         "font/family/sans": {
           "type": "STRING",
           "value": "Roboto Flex"
+        },
+        "type/size/12": {
+          "type": "FLOAT",
+          "value": 12
+        },
+        "type/size/14": {
+          "type": "FLOAT",
+          "value": 14
+        },
+        "type/size/16": {
+          "type": "FLOAT",
+          "value": 16
+        },
+        "type/size/responsive/16-18": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 18,
+            "Mobile": 16
+          }
+        },
+        "type/size/18": {
+          "type": "FLOAT",
+          "value": 18
+        },
+        "type/size/20": {
+          "type": "FLOAT",
+          "value": 20
         },
         "font/family/sans-display": {
           "type": "STRING",
@@ -152,6 +187,34 @@
           "type": "STRING",
           "value": "Crimson Pro"
         },
+        "font/tracking/none": {
+          "type": "FLOAT",
+          "value": 0
+        },
+        "font/tracking/xs": {
+          "type": "FLOAT",
+          "value": 0.25
+        },
+        "font/tracking/sm": {
+          "type": "FLOAT",
+          "value": 0.5
+        },
+        "font/tracking/md": {
+          "type": "FLOAT",
+          "value": 0.75
+        },
+        "font/tracking/lg": {
+          "type": "FLOAT",
+          "value": 1
+        },
+        "font/tracking/xl": {
+          "type": "FLOAT",
+          "value": 2
+        },
+        "font/tracking/2xl": {
+          "type": "FLOAT",
+          "value": 3
+        },
         "font/width/normal": {
           "type": "STRING",
           "value": "100"
@@ -167,29 +230,16 @@
             "Mobile": "125"
           }
         },
-        "font/tracking/sm": {
+        "type/size/responsive/18-20": {
           "type": "FLOAT",
-          "value": 0.5
+          "value": {
+            "Desktop": 20,
+            "Mobile": 18
+          }
         },
-        "font/tracking/lg": {
+        "type/size/23": {
           "type": "FLOAT",
-          "value": 1
-        },
-        "font/tracking/xl": {
-          "type": "FLOAT",
-          "value": 2
-        },
-        "type/size/12": {
-          "type": "FLOAT",
-          "value": 12
-        },
-        "type/size/16": {
-          "type": "FLOAT",
-          "value": 16
-        },
-        "type/size/20": {
-          "type": "FLOAT",
-          "value": 20
+          "value": 23
         },
         "type/size/responsive/20-23": {
           "type": "FLOAT",
@@ -198,6 +248,17 @@
             "Mobile": 20
           }
         },
+        "type/size/responsive/20-26": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 26,
+            "Mobile": 20
+          }
+        },
+        "type/size/29": {
+          "type": "FLOAT",
+          "value": 29
+        },
         "type/size/responsive/23-29": {
           "type": "FLOAT",
           "value": {
@@ -205,9 +266,46 @@
             "Mobile": 23
           }
         },
+        "type/size/responsive/23-36": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 36,
+            "Mobile": 23
+          }
+        },
+        "type/size/42": {
+          "type": "FLOAT",
+          "value": 42
+        },
+        "type/size/responsive/29-48": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 48,
+            "Mobile": 29
+          }
+        },
+        "type/size/responsive/36-54": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 54,
+            "Mobile": 36
+          }
+        },
+        "type/line-height/12": {
+          "type": "FLOAT",
+          "value": 12
+        },
+        "type/line-height/14": {
+          "type": "FLOAT",
+          "value": 14
+        },
         "type/line-height/16": {
           "type": "FLOAT",
           "value": 16
+        },
+        "type/line-height/20": {
+          "type": "FLOAT",
+          "value": 20
         },
         "type/line-height/24": {
           "type": "FLOAT",
@@ -220,12 +318,20 @@
             "Mobile": 24
           }
         },
+        "type/line-height/32": {
+          "type": "FLOAT",
+          "value": 32
+        },
         "type/line-height/responsive/28-32": {
           "type": "FLOAT",
           "value": {
             "Desktop": 32,
             "Mobile": 28
           }
+        },
+        "type/line-height/36": {
+          "type": "FLOAT",
+          "value": 36
         },
         "type/line-height/responsive/32-36": {
           "type": "FLOAT",
@@ -234,11 +340,36 @@
             "Mobile": 32
           }
         },
+        "type/line-height/responsive/28-40": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 40,
+            "Mobile": 28
+          }
+        },
         "type/line-height/responsive/36-40": {
           "type": "FLOAT",
           "value": {
             "Desktop": 40,
             "Mobile": 36
+          }
+        },
+        "type/line-height/44": {
+          "type": "FLOAT",
+          "value": 44
+        },
+        "type/line-height/responsive/32-52": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 52,
+            "Mobile": 32
+          }
+        },
+        "type/line-height/responsive/32-56": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 56,
+            "Mobile": 32
           }
         },
         "type/line-height/responsive/36-56": {
@@ -298,9 +429,17 @@
           "type": "FLOAT",
           "value": 0
         },
+        "spacing/2": {
+          "type": "FLOAT",
+          "value": 2
+        },
         "spacing/4": {
           "type": "FLOAT",
           "value": 4
+        },
+        "spacing/6": {
+          "type": "FLOAT",
+          "value": 6
         },
         "spacing/8": {
           "type": "FLOAT",
@@ -430,29 +569,6 @@
           "type": "COLOR",
           "value": "#ab0723"
         },
-        "type/line-height/14": {
-          "type": "FLOAT",
-          "value": 14
-        },
-        "type/line-height/20": {
-          "type": "FLOAT",
-          "value": 20
-        },
-        "font/tracking/xs": {
-          "type": "FLOAT",
-          "value": 0.25
-        },
-        "type/line-height/12": {
-          "type": "FLOAT",
-          "value": 12
-        },
-        "type/size/responsive/16-18": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 18,
-            "Mobile": 16
-          }
-        },
         "font/slant/standard": {
           "type": "STRING",
           "value": "-10"
@@ -460,14 +576,6 @@
         "font/optical-size/standard": {
           "type": "STRING",
           "value": "14"
-        },
-        "font/tracking/2xl": {
-          "type": "FLOAT",
-          "value": 3
-        },
-        "color/brand/medium": {
-          "type": "COLOR",
-          "value": "#db6b57"
         },
         "border-radius/sm": {
           "type": "FLOAT",
@@ -485,94 +593,6 @@
           "type": "FLOAT",
           "value": 99999
         },
-        "type/size/responsive/20-26": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 26,
-            "Mobile": 20
-          }
-        },
-        "type/size/42": {
-          "type": "FLOAT",
-          "value": 42
-        },
-        "type/size/responsive/36-54": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 54,
-            "Mobile": 36
-          }
-        },
-        "type/line-height/responsive/32-52": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 52,
-            "Mobile": 32
-          }
-        },
-        "type/size/responsive/23-36": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 36,
-            "Mobile": 23
-          }
-        },
-        "type/line-height/responsive/28-40": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 40,
-            "Mobile": 28
-          }
-        },
-        "type/size/responsive/29-48": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 48,
-            "Mobile": 29
-          }
-        },
-        "type/line-height/responsive/32-56": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 56,
-            "Mobile": 32
-          }
-        },
-        "type/size/responsive/18-20": {
-          "type": "FLOAT",
-          "value": {
-            "Desktop": 20,
-            "Mobile": 18
-          }
-        },
-        "type/size/18": {
-          "type": "FLOAT",
-          "value": 18
-        },
-        "type/size/29": {
-          "type": "FLOAT",
-          "value": 29
-        },
-        "type/line-height/36": {
-          "type": "FLOAT",
-          "value": 36
-        },
-        "type/line-height/32": {
-          "type": "FLOAT",
-          "value": 32
-        },
-        "type/line-height/44": {
-          "type": "FLOAT",
-          "value": 44
-        },
-        "type/size/23": {
-          "type": "FLOAT",
-          "value": 23
-        },
-        "type/size/14": {
-          "type": "FLOAT",
-          "value": 14
-        },
         "component/button/height-sm": {
           "type": "FLOAT",
           "value": 24
@@ -585,10 +605,6 @@
           "type": "FLOAT",
           "value": 40
         },
-        "component/button/height-xl": {
-          "type": "FLOAT",
-          "value": 48
-        },
         "component/input/height-sm": {
           "type": "FLOAT",
           "value": 32
@@ -600,10 +616,6 @@
         "component/input/height-lg": {
           "type": "FLOAT",
           "value": 48
-        },
-        "font/tracking/none": {
-          "type": "FLOAT",
-          "value": 0
         },
         "font/tracking/2xs": {
           "type": "FLOAT",
@@ -651,14 +663,6 @@
             "Mobile": 23
           }
         },
-        "color/brand/ultra-dark": {
-          "type": "COLOR",
-          "value": "#420505"
-        },
-        "font/tracking/md": {
-          "type": "FLOAT",
-          "value": 0.75
-        },
         "component/tabs/container-height-lg": {
           "type": "FLOAT",
           "value": 48
@@ -677,6 +681,10 @@
             "Desktop": 32,
             "Mobile": 24
           }
+        },
+        "component/button/height-xl": {
+          "type": "FLOAT",
+          "value": 48
         },
         "layout/reading-width": {
           "type": "FLOAT",
@@ -713,14 +721,6 @@
             "Desktop": "@spacing/responsive/4xl",
             "Mobile": "@spacing/responsive/3xl"
           }
-        },
-        "spacing/2": {
-          "type": "FLOAT",
-          "value": 2
-        },
-        "spacing/6": {
-          "type": "FLOAT",
-          "value": 6
         },
         "spacing/28": {
           "type": "FLOAT",
@@ -884,6 +884,13 @@
         "type/line-height/17": {
           "type": "FLOAT",
           "value": 17
+        },
+        "type/line-height/responsive/32-48": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": 48,
+            "Mobile": 32
+          }
         }
       }
     },
@@ -1863,22 +1870,6 @@
             "Crimson": "@color/brand/dark"
           }
         },
-        "component/tabs/background-hover": {
-          "type": "COLOR",
-          "value": {
-            "Light": "@background/strong",
-            "Dark": "@background/muted",
-            "Crimson": "@background/muted"
-          }
-        },
-        "component/tabs/text-hover": {
-          "type": "COLOR",
-          "value": {
-            "Light": "@text/accent",
-            "Dark": "@text/strong",
-            "Crimson": "@text/strong"
-          }
-        },
         "component/list/marker": {
           "type": "COLOR",
           "value": {
@@ -1918,6 +1909,22 @@
         "component/switch/label-text-danger": {
           "type": "COLOR",
           "value": "@color/base/ultra-light"
+        },
+        "component/tabs/background-hover": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@background/strong",
+            "Dark": "@background/muted",
+            "Crimson": "@background/muted"
+          }
+        },
+        "component/tabs/text-hover": {
+          "type": "COLOR",
+          "value": {
+            "Light": "@text/accent",
+            "Dark": "@text/strong",
+            "Crimson": "@text/strong"
+          }
         },
         "text/on-brand-fixed": {
           "type": "COLOR",
@@ -2027,6 +2034,23 @@
     }
   },
   "textStyles": {
+    "display/3xl/caps": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 80,
+      "lineHeight": 80,
+      "letterSpacing": 0,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/36-80",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/responsive/36-80",
+        "fontWeight": "font/weight/825"
+      },
+      "description": "Hero – Statement headline, 40 characters or fewer. 80/80 Desktop, 36/36 Mobile (type/size/responsive/36-80, type/line-height/responsive/36-80). Uppercase, slanted, extra-heavy. Longer headlines use display/2xl/caps."
+    },
     "display/2xl/caps": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "Regular",
@@ -2085,7 +2109,7 @@
       "fontFamily": "Roboto Flex",
       "fontStyle": "Bold",
       "fontSize": 48,
-      "lineHeight": 52,
+      "lineHeight": 48,
       "letterSpacing": 0,
       "textCase": "UPPER",
       "textDecoration": "NONE",
@@ -2094,7 +2118,7 @@
         "fontSize": "type/size/responsive/29-48",
         "fontFamily": "font/family/sans-display",
         "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/responsive/32-52",
+        "lineHeight": "type/line-height/responsive/32-48",
         "fontWeight": "font/weight/825"
       },
       "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10"
@@ -2369,6 +2393,24 @@
       },
       "description": "**Variable adjustments:** wght: 350, wdth: 110%"
     },
+    "body/2xl/italic": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Italic",
+      "fontSize": 29,
+      "lineHeight": 40,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/26-29",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/responsive/36-40",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+    },
     "body/xl/strong": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "SemiBold",
@@ -2441,6 +2483,42 @@
       },
       "description": "**Variable adjustments:** wght: 600, wdth: 110%"
     },
+    "body/lg/regular": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 23,
+      "lineHeight": 32,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/20-23",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/responsive/28-32",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+    },
+    "body/lg/italic": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Italic",
+      "fontSize": 23,
+      "lineHeight": 32,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/20-23",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/responsive/28-32",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+    },
     "body/md/strong": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "SemiBold",
@@ -2462,6 +2540,24 @@
     "body/md/regular": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "Regular",
+      "fontSize": 20,
+      "lineHeight": 28,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/18-20",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/responsive/24-28",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+    },
+    "body/md/italic": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Italic",
       "fontSize": 20,
       "lineHeight": 28,
       "letterSpacing": 0,
@@ -2567,6 +2663,24 @@
       },
       "description": "**Variable adjustments:** wght: 350, wdth: 110%"
     },
+    "body/sm/italic": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Italic",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/16",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/24",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+    },
     "body/xs/strong": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "SemiBold",
@@ -2588,6 +2702,24 @@
     "body/xs/regular": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/14",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/xs",
+        "lineHeight": "type/line-height/20",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+    },
+    "body/xs/italic": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Italic",
       "fontSize": 14,
       "lineHeight": 20,
       "letterSpacing": 0,
@@ -2657,23 +2789,146 @@
       },
       "description": "**Variable adjustments:** wght: 350, wdth: 110%"
     },
-    "action/xl/strong-fixed": {
-      "fontFamily": "Roboto Flex",
+    "editorial/xl/strong": {
+      "fontFamily": "Crimson Pro",
       "fontStyle": "SemiBold",
-      "fontSize": 20,
-      "lineHeight": 24,
+      "fontSize": 54,
+      "lineHeight": 56,
       "letterSpacing": 0,
       "textCase": "ORIGINAL",
       "textDecoration": "NONE",
       "boundVariables": {
         "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/20",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/24",
+        "fontSize": "type/size/responsive/36-54",
+        "fontFamily": "font/family/serif",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/responsive/36-56",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+    },
+    "editorial/lg/strong": {
+      "fontFamily": "Crimson Pro",
+      "fontStyle": "SemiBold",
+      "fontSize": 48,
+      "lineHeight": 56,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/29-48",
+        "fontFamily": "font/family/serif",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/responsive/32-56",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+    },
+    "editorial/md/strong": {
+      "fontFamily": "Crimson Pro",
+      "fontStyle": "SemiBold",
+      "fontSize": 29,
+      "lineHeight": 36,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/29",
+        "fontFamily": "font/family/serif",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/36",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+    },
+    "editorial/sm/strong": {
+      "fontFamily": "Crimson Pro",
+      "fontStyle": "SemiBold",
+      "fontSize": 23,
+      "lineHeight": 28,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/20-23",
+        "fontFamily": "font/family/serif",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/responsive/24-28",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+    },
+    "link/serif-xl/strong": {
+      "fontFamily": "Crimson Pro",
+      "fontStyle": "SemiBold",
+      "fontSize": 54,
+      "lineHeight": 56,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "UNDERLINE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/36-54",
+        "fontFamily": "font/family/serif",
+        "paragraphSpacing": "type/paragraph-spacing/md",
+        "lineHeight": "type/line-height/responsive/36-56",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+    },
+    "link/base/regular": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 18,
+      "lineHeight": 28,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "UNDERLINE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/responsive/16-18",
+        "fontFamily": "font/family/sans",
+        "lineHeight": "type/line-height/responsive/24-28",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
+    },
+    "link/sm/regular": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "UNDERLINE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/16",
+        "fontFamily": "font/family/sans",
+        "lineHeight": "type/line-height/24",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
+    },
+    "link/xs/regular": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "UNDERLINE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/14",
+        "fontFamily": "font/family/sans",
+        "lineHeight": "type/line-height/20",
+        "fontWeight": "font/weight/350"
+      },
+      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
     },
     "action/xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2687,6 +2942,24 @@
         "letterSpacing": "font/tracking/none",
         "fontSize": "type/size/responsive/18-20",
         "fontFamily": "font/family/sans",
+        "lineHeight": "type/line-height/24",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+    },
+    "action/xl/strong-fixed": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "SemiBold",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/20",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/600"
       },
@@ -2924,147 +3197,6 @@
       },
       "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
     },
-    "editorial/xl/strong": {
-      "fontFamily": "Crimson Pro",
-      "fontStyle": "SemiBold",
-      "fontSize": 54,
-      "lineHeight": 56,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/36-54",
-        "fontFamily": "font/family/serif",
-        "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/responsive/36-56",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
-    },
-    "editorial/lg/strong": {
-      "fontFamily": "Crimson Pro",
-      "fontStyle": "SemiBold",
-      "fontSize": 48,
-      "lineHeight": 56,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/29-48",
-        "fontFamily": "font/family/serif",
-        "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/responsive/32-56",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
-    },
-    "editorial/md/strong": {
-      "fontFamily": "Crimson Pro",
-      "fontStyle": "SemiBold",
-      "fontSize": 29,
-      "lineHeight": 36,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/29",
-        "fontFamily": "font/family/serif",
-        "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/36",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
-    },
-    "editorial/sm/strong": {
-      "fontFamily": "Crimson Pro",
-      "fontStyle": "SemiBold",
-      "fontSize": 23,
-      "lineHeight": 28,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/20-23",
-        "fontFamily": "font/family/serif",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/responsive/24-28",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
-    },
-    "link/serif-xl/strong": {
-      "fontFamily": "Crimson Pro",
-      "fontStyle": "SemiBold",
-      "fontSize": 54,
-      "lineHeight": 56,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "UNDERLINE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/36-54",
-        "fontFamily": "font/family/serif",
-        "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/responsive/36-56",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
-    },
-    "link/base/regular": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Regular",
-      "fontSize": 18,
-      "lineHeight": 28,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "UNDERLINE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/16-18",
-        "fontFamily": "font/family/sans",
-        "lineHeight": "type/line-height/responsive/24-28",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "link/sm/regular": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Regular",
-      "fontSize": 16,
-      "lineHeight": 24,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "UNDERLINE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/16",
-        "fontFamily": "font/family/sans",
-        "lineHeight": "type/line-height/24",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "link/xs/regular": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Regular",
-      "fontSize": 14,
-      "lineHeight": 20,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "UNDERLINE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/14",
-        "fontFamily": "font/family/sans",
-        "lineHeight": "type/line-height/20",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
-    },
     "component/required-field": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "Bold",
@@ -3074,157 +3206,13 @@
       "textCase": "ORIGINAL",
       "textDecoration": "NONE",
       "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/14",
         "fontFamily": "font/family/sans",
         "lineHeight": "type/line-height/14",
-        "fontWeight": "font/weight/700",
-        "fontSize": "type/size/14",
-        "letterSpacing": "font/tracking/none"
+        "fontWeight": "font/weight/700"
       },
       "description": ""
-    },
-    "component/lockup/campus-title": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Bold",
-      "fontSize": 16,
-      "lineHeight": 16,
-      "letterSpacing": 0.25,
-      "textCase": "UPPER",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/xs",
-        "fontSize": "type/size/16",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/16",
-        "fontWeight": "font/weight/600"
-      },
-      "description": ""
-    },
-    "component/lockup/campus-name": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Regular",
-      "fontSize": 14,
-      "lineHeight": 14,
-      "letterSpacing": 0,
-      "textCase": "UPPER",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/14",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/xs",
-        "lineHeight": "type/line-height/14",
-        "fontWeight": "font/weight/350"
-      },
-      "description": ""
-    },
-    "body/2xl/italic": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Italic",
-      "fontSize": 29,
-      "lineHeight": 40,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/26-29",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/responsive/36-40",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "body/lg/regular": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Regular",
-      "fontSize": 23,
-      "lineHeight": 32,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/20-23",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/responsive/28-32",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "body/lg/italic": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Italic",
-      "fontSize": 23,
-      "lineHeight": 32,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/20-23",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/responsive/28-32",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "body/md/italic": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Italic",
-      "fontSize": 20,
-      "lineHeight": 28,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/18-20",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/responsive/24-28",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "body/sm/italic": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Italic",
-      "fontSize": 16,
-      "lineHeight": 24,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/16",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/24",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
-    },
-    "body/xs/italic": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Italic",
-      "fontSize": 14,
-      "lineHeight": 20,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/14",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/xs",
-        "lineHeight": "type/line-height/20",
-        "fontWeight": "font/weight/350"
-      },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
     },
     "component/number/strong": {
       "fontFamily": "Roboto Flex",
@@ -3261,6 +3249,96 @@
         "fontWeight": "font/weight/350"
       },
       "description": "**Variable adjustments:** wght: 350, wdth: 150%"
+    },
+    "component/lockup/campus-title": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Bold",
+      "fontSize": 16,
+      "lineHeight": 16,
+      "letterSpacing": 0.25,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/xs",
+        "fontSize": "type/size/16",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/16",
+        "fontWeight": "font/weight/600"
+      },
+      "description": ""
+    },
+    "component/lockup/unit-title": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "SemiBold",
+      "fontSize": 11,
+      "lineHeight": 11,
+      "letterSpacing": 0.25,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/xs",
+        "fontSize": "type/size/11",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/xs",
+        "lineHeight": "type/line-height/11",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "Lockup (Unit): INDIANA UNIVERSITY above the unit name. 11/11, caps, width 40%. Trimmed to cap height and baseline."
+    },
+    "component/lockup/campus-name": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": 14,
+      "letterSpacing": 0,
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/14",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/xs",
+        "lineHeight": "type/line-height/14",
+        "fontWeight": "font/weight/350"
+      },
+      "description": ""
+    },
+    "component/lockup/unit-name": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Bold",
+      "fontSize": 15,
+      "lineHeight": 17,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/15",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/17",
+        "fontWeight": "font/weight/700"
+      },
+      "description": "Lockup (Unit / Unit long) name, Desktop: 15/17 bold, width 90%. In code it scales from 14/16 (375px) to 15/17 (1280px), and down to 12/14 at 320px. Trimmed to cap height and baseline."
+    },
+    "component/lockup/unit-name-mobile": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "Bold",
+      "fontSize": 14,
+      "lineHeight": 16,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "type/size/14",
+        "fontFamily": "font/family/sans",
+        "paragraphSpacing": "type/paragraph-spacing/sm",
+        "lineHeight": "type/line-height/16",
+        "fontWeight": "font/weight/700"
+      },
+      "description": "Lockup (Unit / Unit long) name, Mobile (375px): 14/16 bold, width 90%. Trimmed to cap height and baseline."
     },
     "component/avatar/224": {
       "fontFamily": "Roboto Flex",
@@ -3364,23 +3442,6 @@
       },
       "description": "**Variable adjustments:** wght: 600"
     },
-    "component/avatar/56": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "SemiBold",
-      "fontSize": 24,
-      "lineHeight": 24,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "component/avatar/type-56",
-        "fontFamily": "font/family/sans",
-        "lineHeight": "component/avatar/type-56",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "**Variable adjustments:** wght: 600"
-    },
     "component/avatar/48": {
       "fontFamily": "Roboto Flex",
       "fontStyle": "SemiBold",
@@ -3394,6 +3455,23 @@
         "fontSize": "component/avatar/type-48",
         "fontFamily": "font/family/sans",
         "lineHeight": "component/avatar/type-48",
+        "fontWeight": "font/weight/600"
+      },
+      "description": "**Variable adjustments:** wght: 600"
+    },
+    "component/avatar/56": {
+      "fontFamily": "Roboto Flex",
+      "fontStyle": "SemiBold",
+      "fontSize": 24,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "letterSpacing": "font/tracking/none",
+        "fontSize": "component/avatar/type-56",
+        "fontFamily": "font/family/sans",
+        "lineHeight": "component/avatar/type-56",
         "fontWeight": "font/weight/600"
       },
       "description": "**Variable adjustments:** wght: 600"
@@ -3431,141 +3509,22 @@
         "fontWeight": "font/weight/600"
       },
       "description": "**Variable adjustments:** wght: 600"
-    },
-    "display/3xl/caps": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Regular",
-      "fontSize": 80,
-      "lineHeight": 80,
-      "letterSpacing": 0,
-      "textCase": "UPPER",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/responsive/36-80",
-        "paragraphSpacing": "type/paragraph-spacing/md",
-        "lineHeight": "type/line-height/responsive/36-80",
-        "fontWeight": "font/weight/825"
-      },
-      "description": "Hero – Statement headline, 40 characters or fewer. 80/80 Desktop, 36/36 Mobile (type/size/responsive/36-80, type/line-height/responsive/36-80). Uppercase, slanted, extra-heavy. Longer headlines use display/2xl/caps."
-    },
-    "component/lockup/unit-title": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "SemiBold",
-      "fontSize": 11,
-      "lineHeight": 11,
-      "letterSpacing": 0.25,
-      "textCase": "UPPER",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/xs",
-        "fontSize": "type/size/11",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/xs",
-        "lineHeight": "type/line-height/11",
-        "fontWeight": "font/weight/600"
-      },
-      "description": "Lockup (Unit): INDIANA UNIVERSITY above the unit name. 11/11, caps, width 40%. Trimmed to cap height and baseline."
-    },
-    "component/lockup/unit-name": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Bold",
-      "fontSize": 15,
-      "lineHeight": 17,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/15",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/17",
-        "fontWeight": "font/weight/700"
-      },
-      "description": "Lockup (Unit / Unit long) name, Desktop: 15/17 bold, width 90%. In code it scales from 14/16 (375px) to 15/17 (1280px), and down to 12/14 at 320px. Trimmed to cap height and baseline."
-    },
-    "component/lockup/unit-name-mobile": {
-      "fontFamily": "Roboto Flex",
-      "fontStyle": "Bold",
-      "fontSize": 14,
-      "lineHeight": 16,
-      "letterSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "boundVariables": {
-        "letterSpacing": "font/tracking/none",
-        "fontSize": "type/size/14",
-        "fontFamily": "font/family/sans",
-        "paragraphSpacing": "type/paragraph-spacing/sm",
-        "lineHeight": "type/line-height/16",
-        "fontWeight": "font/weight/700"
-      },
-      "description": "Lockup (Unit / Unit long) name, Mobile (375px): 14/16 bold, width 90%. Trimmed to cap height and baseline."
     }
   },
   "effectStyles": {
-    "shadow/2xl": [
+    "shadow/xs": [
       {
         "type": "DROP_SHADOW",
         "x": 0,
-        "y": 24,
-        "blur": 56,
-        "spread": 4,
-        "color": "#1f25282e",
-        "boundVariables": {
-          "color": "shadow/color/2xl",
-          "spread": "shadow/spread/2xl",
-          "radius": "shadow/blur/2xl",
-          "offsetY": "shadow/offset-y/2xl"
-        }
-      }
-    ],
-    "shadow/xl": [
-      {
-        "type": "DROP_SHADOW",
-        "x": 0,
-        "y": 14,
-        "blur": 36,
-        "spread": 2,
-        "color": "#1f25282b",
-        "boundVariables": {
-          "color": "shadow/color/xl",
-          "spread": "shadow/spread/xl",
-          "radius": "shadow/blur/xl",
-          "offsetY": "shadow/offset-y/xl"
-        }
-      }
-    ],
-    "shadow/lg": [
-      {
-        "type": "DROP_SHADOW",
-        "x": 0,
-        "y": 8,
-        "blur": 24,
+        "y": 1,
+        "blur": 4,
         "spread": 0,
-        "color": "#1f252829",
+        "color": "#1f25281a",
         "boundVariables": {
-          "color": "shadow/color/lg",
-          "spread": "shadow/spread/lg",
-          "radius": "shadow/blur/lg",
-          "offsetY": "shadow/offset-y/lg"
-        }
-      }
-    ],
-    "shadow/md": [
-      {
-        "type": "DROP_SHADOW",
-        "x": 0,
-        "y": 4,
-        "blur": 12,
-        "spread": 0,
-        "color": "#1f252824",
-        "boundVariables": {
-          "color": "shadow/color/md",
-          "spread": "shadow/spread/md",
-          "radius": "shadow/blur/md",
-          "offsetY": "shadow/offset-y/md"
+          "color": "shadow/color/xs",
+          "spread": "shadow/spread/xs",
+          "offsetY": "shadow/offset-y/xs",
+          "radius": "shadow/blur/xs"
         }
       }
     ],
@@ -3580,24 +3539,72 @@
         "boundVariables": {
           "color": "shadow/color/sm",
           "spread": "shadow/spread/sm",
-          "radius": "shadow/blur/sm",
-          "offsetY": "shadow/offset-y/sm"
+          "offsetY": "shadow/offset-y/sm",
+          "radius": "shadow/blur/sm"
         }
       }
     ],
-    "shadow/xs": [
+    "shadow/md": [
       {
         "type": "DROP_SHADOW",
         "x": 0,
-        "y": 1,
-        "blur": 4,
+        "y": 4,
+        "blur": 12,
         "spread": 0,
-        "color": "#1f25281a",
+        "color": "#1f252824",
         "boundVariables": {
-          "color": "shadow/color/xs",
-          "spread": "shadow/spread/xs",
-          "radius": "shadow/blur/xs",
-          "offsetY": "shadow/offset-y/xs"
+          "color": "shadow/color/md",
+          "spread": "shadow/spread/md",
+          "offsetY": "shadow/offset-y/md",
+          "radius": "shadow/blur/md"
+        }
+      }
+    ],
+    "shadow/lg": [
+      {
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 8,
+        "blur": 24,
+        "spread": 0,
+        "color": "#1f252829",
+        "boundVariables": {
+          "color": "shadow/color/lg",
+          "spread": "shadow/spread/lg",
+          "offsetY": "shadow/offset-y/lg",
+          "radius": "shadow/blur/lg"
+        }
+      }
+    ],
+    "shadow/xl": [
+      {
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 14,
+        "blur": 36,
+        "spread": 2,
+        "color": "#1f25282b",
+        "boundVariables": {
+          "color": "shadow/color/xl",
+          "spread": "shadow/spread/xl",
+          "offsetY": "shadow/offset-y/xl",
+          "radius": "shadow/blur/xl"
+        }
+      }
+    ],
+    "shadow/2xl": [
+      {
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 24,
+        "blur": 56,
+        "spread": 4,
+        "color": "#1f25282e",
+        "boundVariables": {
+          "color": "shadow/color/2xl",
+          "spread": "shadow/spread/2xl",
+          "offsetY": "shadow/offset-y/2xl",
+          "radius": "shadow/blur/2xl"
         }
       }
     ]
