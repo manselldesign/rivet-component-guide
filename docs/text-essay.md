@@ -157,3 +157,41 @@ Check these before the page goes live. Each one names who owns it.
 | Bullet | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) |
 | Space above second subheading | `spacing/responsive/lg` (48px) | `spacing/responsive/md` (40px) | `spacing/responsive/lg` (36px) | `spacing/responsive/md` (32px) |
 | Buttons | `rvt-link` Normal, Extra-large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/responsive/lg` above (48px), `spacing/24` between (24px), centered | Below both columns, `spacing/responsive/xs` above (32px), `spacing/24` between (24px), left-aligned | `spacing/responsive/md` above (32px), stacked `spacing/24` apart, centered | Below the body, `spacing/responsive/xs` above (24px), stacked `spacing/24` apart, left-aligned |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/text-essay) differs from this spec, in the order of the component. Checked December 15, 2026, on the Text Essay (one column) and Text Essay - Wide (two columns) examples, in Light, at desktop and Mobile widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Width, one column** | 690px (`--rvt-line-length-normal`, 75ch) | Max 640px (`layout/reading-width-sm`, not in Rivet core yet) | Narrow the container and add a 640px token |
+| **Paragraph width, two columns** | Max 75ch (`--rvt-line-length-normal`) | Max 800px (`layout/reading-width`, not in Rivet core yet) | Add an 800px token and use it for paragraphs |
+| **Sticker, one column** | 80px | 96px (`--rvt-size-96`) | Use the larger sticker |
+| **Sticker, Mobile** | 80px | 64px (`--rvt-size-64`) | Use the smaller sticker |
+| **Space below sticker, one column** | 24px (`--rvt-spacing-md`) | 32px, 24px on Mobile (`spacing/responsive/xs`, not in Rivet core yet) | Add a responsive token. Until then, use `--rvt-spacing-lg` (32px) |
+| **Space below sticker, Mobile** | 24px | 20px (`--rvt-size-20`) | Reduce on Mobile |
+| **Eyebrow size** | 12–14px, shrinks on Mobile (`--rvt-font-12-fluid-mono`) | 14px at every width (`--rvt-size-14`) | Use a fixed size |
+| **Eyebrow line height** | 16px | 20px (`--rvt-size-20`) | Change the line height |
+| **Eyebrow letter spacing** | 1.68px (`--rvt-letter-spacing-wide`, 0.12em) | 2px (`font/tracking/xl`, not in Rivet core yet) | Add a 2px tracking token |
+| **Title size, one column** | 54 / 56px (`--rvt-size-36-54` / `--rvt-size-40-56`) | 48 / 52px, 29 / 32px on Mobile (`--rvt-size-29-48` / `--rvt-size-32-52`) | Change the size tokens |
+| **Title size, two columns** | 36 / 40px (`--rvt-font-26-fluid-black`) | 48 / 52px, 29 / 32px on Mobile (`--rvt-size-29-48` / `--rvt-size-32-52`) | Change the size tokens. The title is too small today |
+| **Title weight** | 750 (`--rvt-font-weight-black`) | 700 (not in Rivet core yet) | Add a 700 weight token |
+| **Title width** | 87.5% (`--rvt-font-width-semi-condensed`) | 110% (`--rvt-font-width-semi-expanded`) | Change the width token |
+| **Title max width, two columns** | None | 960px (not in Rivet core yet) | Cap the title at 960px |
+| **Space below title, one column** | 40px (`--rvt-size-40`) | 32px (`--rvt-spacing-lg`) | Reduce the space |
+| **Subheading, one column** | 23 / 32px, weight 600 (`--rvt-size-20-23` / `--rvt-size-24-32`) | 29 / 36px, 20 / 24px on Mobile, weight 700 (`--rvt-size-23-29`, line height `32-36` not in Rivet core yet) | Make the subheading larger and add a 32–36px line-height token |
+| **Subheading, two columns** | 23 / 32px, weight 600 | 26 / 32px, weight 700 (`--rvt-size-20-26` / `--rvt-size-24-32`) | Change the size token |
+| **Space below subheading, one column** | 16px (half a line) | 24px (`--rvt-spacing-md`) | Increase the space |
+| **Body text, one column** | 18 / 28px (`--rvt-font-16-fluid`) | 23 / 32px, 20 / 28px on Mobile (`--rvt-size-20-23`, line height `28-32` not in Rivet core yet) | Make body and list text larger and add a 28–32px line-height token |
+| **Body alignment, one column** | Left | Centered (the list stays left-aligned) | Center the paragraphs |
+| **Text color** | #343c42 (`--rvt-color-theme-text`) | #990000 (`--rvt-color-theme-text-accent`) | Set all body and list text to the brand color |
+| **Space between paragraphs** | 28px (one line) | 24px (`--rvt-spacing-md`) | Use the token, not one line height |
+| **Space above list** | 28px (one line) | One column: 32px, 24px on Mobile (`spacing/responsive/xs`, not in Rivet core yet). Two columns: 24px (`--rvt-spacing-md`) | Change the space |
+| **Bullet** | The browser's square bullet, which grows with the text | Drawn square: 8 × 8px in one column, 6 × 6px in two columns (`--rvt-size-8` / `--rvt-size-6`), in `--rvt-color-theme-accent`, centered on the first line of a 16px column | Draw the bullet as a square instead of using the browser's bullet |
+| **List text indent** | 16px (`--rvt-size-16`) | One column: 24px (16px bullet column + 8px gap, `--rvt-spacing-xs`). Two columns: 20px (16px + 4px gap, `--rvt-spacing-xxs`) | Widen the indent |
+| **Space above second subheading** | 32px (one line) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`, not in Rivet core yet). Two columns: 40px, 32px on Mobile | Increase the space |
+| **Space above buttons** | 40px (`--rvt-spacing-xl`) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`). Two columns: 32px, 24px on Mobile (`spacing/responsive/xs`). Neither is in Rivet core yet | Change the space and add the responsive tokens |
+| **Button placement, two columns** | Inside the two-column text, so the buttons land in the right column | One row below both columns, left-aligned | Move the buttons out of the two-column text |
+| **Space between buttons** | 16px (`--rvt-spacing-sm`) | 24px (`--rvt-spacing-md`), also when stacked on Mobile | Increase the space |
+
+Already matching: the two-column sticker (80px, 24px below), space below the eyebrow (12px), space below the two-column title (40px), the gap between columns (64px), the space between list items (8px), the two-column body text (18 / 28px), subheading and bullet colors, one column on Mobile, and the button height, border and text color.
