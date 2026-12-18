@@ -128,3 +128,17 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | List item lines | Label `body/sm/strong`, value `body/sm/regular` (16 / 24px), `text/default` | Same | Label `body/xs/strong`, value `body/xs/regular` (14 / 20px) |
 | Gap between list item lines | `spacing/4` (4px) | `spacing/4` (4px) | `spacing/4` (4px) |
 | Gap, above badge | `spacing/16` (16px); badges `spacing/12` (12px) apart | `spacing/16` (16px) | `spacing/16` (16px) |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/list-hub) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Section title tracking** | 1.44px | 2px (`tag/sm/caps`) | Add a 2px tracking token: affects every eyebrow |
+| **Row padding (Default size)** | 16px on all sides | 20px top/bottom (`--rvt-size-20`), 0 sides; Compact 12px | Remove side padding, adjust top/bottom |
+| **Link title** | 20/28, 600, 125%; mobile 18.2/24.4 | `action/xl/strong-fixed` 20/24, 600, 110%, same at every width | Fixed 20/24 |
+| **Compact size** | Not shown | `action/lg/strong` 16/24 title, 14/20 description, 12px rows | Add Compact example (the Billboard uses it) |
+| **Layouts** | Plain list | Single list, TOC, Text with links, Image with links, and Checklist (check/X icons) | Add the other four layouts |
+
+Already matching: 12px title-to-list, 1px #edddc4 dividers, `text/strong` #1f2528 titles, crimson tag.

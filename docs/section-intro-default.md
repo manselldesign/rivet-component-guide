@@ -101,3 +101,16 @@ The card row is part of the section intro, not a component editors pick on its o
 | Feature cards, Dynamic (`rvt-section-intro__grid--dynamic`) | The template sets each card's orientation from the count. 1 or 2 cards: Horizontal, one per row. 3: Horizontal, Vertical, Vertical; from 600px of row width card 1 runs across the top, cards 2 and 3 sit side by side. 4: Horizontal, Vertical, Vertical, Horizontal; cards 1 and 4 run across, 2 and 3 side by side. On a page with no side navigation, from 900px: card 1 across, cards 2, 3 and 4 three across | 1, every card |
 | Gap, feature cards | `spacing/4` (4px) | `spacing/4` (4px) |
 | Card padding | `spacing/24` (24px) all sides | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/section-intro) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Title** | 36/40, 750, 87.5%; mobile 27/29.2 (fluid, not whole pixels) | `display/md/strong` 36/40 desktop, 23/28 mobile, 700, width 100% | Weight 700, width 100%, snap mobile to 23/28 |
+| **Eyebrow** | 1.44px tracking | `tag/sm/caps` 2px | Add a 2px tracking token: affects every eyebrow |
+| **Description, centred** | 18px | `body/sm/regular` 16/24 | Smaller in centred layout |
+| **Left layout** | Stacked, max 690px | Title column and description column side by side, 64px gap (`spacing/responsive/2xl`) | Two-column left layout |
+| **Space above buttons** | 40px | 32px desktop, 24px mobile (`spacing/responsive/xs` = `--rvt-spacing-lg`) | Reduce |
+| **Buttons** | 40px links | Link Size=Xl, 48px | Use 48px links |

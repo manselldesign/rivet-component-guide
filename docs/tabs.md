@@ -100,3 +100,17 @@ Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab
 | Segmented group fill and border | `background/tint`, 1px `component/input/border`, drawn inside | Same |
 | Segmented tabs | Hug their label, no gap | Same |
 | Segmented label (optional) | `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/strong`, `spacing/8` (8px) above the tab group. Same as the text input label. Give it an `id` and point the tablist's `aria-labelledby` at it. With no visible label, use `aria-label` on the tablist instead | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/tabs) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Tab height and padding** | 57px, 16px all round | 48px (Lg) / 40px (Sm), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
+| **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand` #990000), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
+| **Panel padding** | 16px | 48px desktop, 36px mobile (`spacing/responsive/lg`, not in Rivet core yet) | More padding |
+| **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |
+| **Panel body** | 16/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Larger text |
+| **Segmented tabs** | No example | Segmented type: 40px bar, 4px inset, #fdfaf7 fill, 1px #1f2528 border, with a label above | Add the segmented type |
+| **Mobile** | Tabs wrap 2 by 2 | Tabs stack in one column with 1px gaps | Stack on mobile |

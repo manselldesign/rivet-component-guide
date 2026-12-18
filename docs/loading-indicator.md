@@ -61,3 +61,14 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Loops | Repeats until loading finishes | Same |
 | Announcement | Screen readers announce the label once when it appears | Same |
 | When done | Remove it and show the content or a message. Keep focus where it was | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/loader) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson dots in a circle (`icon/accent` #990000): Sm 24px (5px dots), Md 48px (10px dots), Lg; reduced-motion version with smaller dots | Rebuild as the dotted loader |
+| **Sizes** | xxs, xs, sm, md, lg | Sm, Md, Lg | Align size names |
+
+The loader is the only component allowed to animate, so it ships with motion.

@@ -94,3 +94,15 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Instant, no transition. The border stays | Same |
 | Focus | 2px `border/accent-strong` ring 2px outside the card (`focus-ring-offset`) | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card/card-news) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Title weight** | 350 (Crimson Pro) | `editorial/sm/strong` 600 | Make the serif title semibold |
+| **Title mobile** | 23/28 at every width | 20/24 on mobile | Scale on mobile |
+| **Tags** | Small square buttons | Subtle badges | Same as Card |
+
+Already matching: Crimson Pro 23/28 desktop, 24px padding, eyebrow position, 64px sticker, 192px side image.

@@ -111,3 +111,20 @@ Check these before the page goes live. Each one names who owns it.
 | Open: day | `heading/xs/strong` (14 / 20px), `text/strong` |
 | Open: times | `body/xs/regular` (14 / 20px), `text/default` |
 | Holiday note | `body/xs/italic` (14 / 20px, weight 350, width 110%), `text/default`, slanted with the font's `slnt` axis: `font-style: oblique 10deg` plus `font-variation-settings: "slnt" var(--rvt-font-slant-standard)` (-10), not the browser's own italic; asterisk `body/xs/strong`, `text/required` |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/contact-info) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Sticker** | 64px | 80px (chat-bubbles, crimson container) | Larger sticker |
+| **Sticker to text** | 24px | 16px desktop, 12px mobile (`spacing/responsive/3xs`, not in Rivet core yet) | Reduce |
+| **Office name** | 20/24, 600, 125% | `heading/md/strong` 20/24, 700, 110% (core `--rvt-font-20-black` differs) | Weight 600->700, width 125%->110% |
+| **Space above address** | 8px | 4px (`--rvt-spacing-xxs`) | Reduce |
+| **Hours toggle** | In the right-hand list, after the date | Left column under the address, 12px above (`--rvt-size-12`) | Move Hours under the address |
+| **Right column** | 32px left padding, 8px between rows | 24px left padding (`--rvt-spacing-md`), 12px between rows, 1px left border | Tighten padding, widen row gap |
+| **Date row** | Shown (calendar + date) | Not in the design | Remove the date row |
+| **"Pronouns:" label** | 600, 16/24 | `heading/sm/strong` 16/20, 700 | Weight 700 (Change everywhere: affects every component) |
+
+Already matching: 24px card padding, raised background, eyebrow, 16px icons with 8px gap, crimson links, 1px #edddc4 divider.

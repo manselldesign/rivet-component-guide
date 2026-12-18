@@ -101,6 +101,21 @@ The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net
 
 Already matching: default item text color (`--rvt-color-theme-text-strong`), selected text color in all three themes (`--rvt-color-theme-accent`), and the labelled `nav` with `aria-current="page"`.
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/drilldown) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Back link** | No back link shown | Back link at top: 12px chevron + parent name, `action/sm/strong` 14/20 | Add the back row |
+| **Section title** | 18/32, 600, 125% with 4/8px padding | `body/sm/strong` 16/24, 28px above, 12px below, 1px line under it | Smaller title, design spacing |
+| **Menu item** | 8px padding all round, 49px row, beige fill on the current item | 12px top/bottom, 0 sides (44px row), no fill; current item crimson text (#990000) | Remove fill, change padding |
+| **Item text** | 16/24 | `action/sm/regular` 14/20, #1f2528 | Smaller item text |
+| **"Go deeper" control** | 32px bordered button with 16px chevron | 12px chevron, no button frame, 8px gap | Use a plain 12px chevron |
+| **Panel** | Full content width, no padding | 280px panel, 40px top / 24px other padding, 1px right border, white | Match the panel |
+
+Already matching: 1px #edddc4 row dividers, #1f2528 item text color.
+
 ## CMS suggestions
 
 Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. The menu builds itself from the site's pages, so editors only name each page and choose whether it's listed.

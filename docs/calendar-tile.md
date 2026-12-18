@@ -55,3 +55,14 @@ Check these before the page goes live. Each one names who owns it.
 | Day | `component/number/strong` (42 / 44px, weight 825, width 150%, Roboto Flex, no tracking), trimmed to cap height, `component/calendar-tile/text` (`color/brand/main`) |
 | Year | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), `component/calendar-tile/text` (`color/brand/main`) |
 | Optional parts | Year can be hidden. Month and Day are always shown |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/cal) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Month / year** | Scaled with the tile, caps mono, 0.12em tracking (e.g. 24/30 in a 192px card tile) | `tag/lg/caps` 16/24, 2px tracking | Keep the tile's fluid size, but set month and year to a fixed 16/24 |
+| **Day number** | Scaled with the tile, weight 825, width 150% (e.g. 61.5/76.9 in cards) | `component/number/strong` 42/44 | Fixed 42/44 inside the fluid tile |
+
+Already matching: crimson text on #faf6ef (brand extra light), month/day/year stacked and centred.

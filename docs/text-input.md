@@ -91,3 +91,16 @@ Shared rules: The status message is an `rvt-alert` (Type Inline, Breakpoint Desk
 | Icon badge | `background/info-strong` | `background/success-strong`, `border/success-fixed` outline | `background/warning-strong` | `background/danger-strong` |
 | Icon glyph | `color/base/ultra-light` | `color/base/ultra-light` | `color/base/main` | `color/base/ultra-light` |
 | Close button | 12px, `icon/strong`, hover `component/button/form-text-hover` | 12px, `icon/strong`, hover `component/button/form-text-hover` | None | None |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/text-input) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Label** | 14/20, 600 | `heading/sm/strong` 16/20, 700 | Larger label |
+| **Status message** | Inline message below the field (16px icon, 8px gap), field tinted (e.g. #f5fff6) with a 2px colored border | Status alert (32px, 12px icon, close button) under the label and above the helper text; the field keeps its default border | Move the message into an alert above the helper text; stop tinting the field |
+| **Sizes** | Only 48px shown | Lg 48 / Md 40 / Sm 32 (`component/input/height-`*, not in Rivet core yet) | Add Md and Sm |
+| **Helper text** | No example | `body/xs/regular` 14/20, 4px below the field | Add helper text example |
+
+Already matching: 48px Lg height, 1px #1f2528 border (`component/input/border`), 16/24 text #343c42, 8px label-to-field.

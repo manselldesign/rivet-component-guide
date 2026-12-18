@@ -67,3 +67,17 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Current page | `action/sm/strong` (14 / 20px), `text/strong`, not a link | No change |
 
 Focus (Home and earlier pages): 2px `border/accent-strong` ring, 2px outside the link. The chevron stays outside the ring.
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/breadcrumbs) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Home item** | 16px home icon + "Home" text (59px) | Home icon only, 12px (rvt-home-12), 28px item with chevron | Drop the visible "Home" label (keep it for screen readers) and use the 12px icon |
+| **Chevron color** | first chevron #990000, the rest #343c42 | To confirm: design chevrons follow the item color | Make all chevrons one color |
+| **Text width** | 112.5% | `action/sm` 110% | Change everywhere: affects every component |
+
+the design shows the breadcrumb item only, so the full row's width and wrapping weren't compared.
+
+Already matching: 14/20 text, visited links 350 weight #343c42 (`text/link-subtle`, not in core), current page 600 #1f2528 (`text/strong`), 4px gap (`--rvt-spacing-xxs`).

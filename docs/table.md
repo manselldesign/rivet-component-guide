@@ -119,3 +119,16 @@ App type parts (same on every size and device unless noted). Default text follow
   - The header color always fills every header cell, including the first one, while the table scrolls
   - The right edge softly fades out to show there's more to see. The fade goes away once readers reach the last column, and never shows when the table fits
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/table) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Header row** | Beige (#faf6ef) fill, sans 14/20 600 dark text | Crimson fill (`component/table-header/background` #990000), white `tag/md/regular` mono 14/20, 0.5px tracking | Make the header crimson with mono labels |
+| **Header cell padding** | 16px top/bottom, 24px sides | 16px top/bottom, 20px sides (`--rvt-size-20`); 40px tall on mobile | Sides 24->20 |
+| **Row edges** | Cells touch the table border | 8px inset at each end of a row (`--rvt-spacing-xs`) | Add the row inset |
+| **Column dividers** | 1px vertical lines between cells | Horizontal row lines only | Remove the vertical lines |
+| **Cell types** | Text and links | Also checkbox, arrow, user, status and icon cells; App type with 96px rows | Add cell types as needed |
+
+Already matching: 1px #edddc4 outer border and row lines, 24px data-cell padding on desktop, crimson links.

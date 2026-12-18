@@ -95,3 +95,19 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | Only when the pointer is on the name text: name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Instant, no transition. The border stays | Same |
 | Focus | 2px `border/accent-strong` ring 2px outside the card (`focus-ring-offset`). Detail links get the same ring on their own | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card/card-profile) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Name** | 20/28, 125% width | `action/xl/strong` 20/24, 110% | Same fix as Card title |
+| **Space above person's title** | 0px | 4px (`--rvt-spacing-xxs`) | Add |
+| **Space above contact details** | 16px | 12px (`--rvt-size-12`) | Reduce |
+| **Between contact rows** | 8px | 12px (`--rvt-size-12`) | Increase |
+| **Contact link color** | #343c42 underlined | `text/accent` (crimson #990000) | Use the accent color |
+| **Avatar, horizontal** | 128px | To confirm (design Image layout not checked at this depth) | Check avatar size |
+| **Areas of expertise tags** | Small square buttons | Subtle badges | Same as Card |
+
+Already matching: 16px icons with 8px gap, "Pronouns:" 600 label, 24px above "Areas of expertise", 24px card padding.

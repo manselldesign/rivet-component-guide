@@ -69,3 +69,15 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 - **Desktop:** Use it on larger screens
 - **Mobile:** Use it on phones. Same 32px items and 14px text, with smaller icons; First and Last show only their icons so the row fits on one line
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/pagination) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Item size** | 40px tall | 32x32 (number items) | Smaller items |
+| **Label type** | 16/24, 600 | `action/sm/strong` 14/20 | Smaller labels |
+| **First / Last padding** | 11px + 1px border | 16px sides (`--rvt-spacing-sm`), 4px icon gap | Wider padding |
+| **Mobile** | Same as desktop | First/Last/Back/Forward become 32x32 icon-only buttons with 12px chevrons | Add mobile layout |
+
+Already matching: 1px #edddc4 borders, crimson selected page, 16px chevrons on desktop.

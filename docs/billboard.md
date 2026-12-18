@@ -108,6 +108,24 @@ Rule: each list hub row stays centered between its lines at every type size (the
 | Single link | `rvt-link` Large, `component/button/height-lg` (48px), `spacing/responsive/xs` above | Same | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
 | Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above, items `spacing/12` above and below; no line below the last item and no padding under it. Title fluid like the description | Items `spacing/8` above and below | Items `spacing/12`, full width, `spacing/responsive/xs` (24px) sides and below |
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/billboard) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Outer layout** | 24px padding all round, 24px gap (image 756, 804 tall at 1440) | No outer padding; image panel padded 24px (`--rvt-spacing-md`) top/bottom/outer side, 32px gap between image and text (`spacing/responsive/xs` = `--rvt-spacing-lg` 32, 24 mobile); image 800x800; text panel padded 48px bottom + inner side (`spacing/responsive/lg` 48/36, not in Rivet core yet) | Rework padding |
+| **Title size** | 29/32 at every width (700) | `display/xs/strong` 26/32 desktop, 20/24 mobile, 700 (core has `--rvt-font-20-fluid-black` but different value) | Smaller title, scale on mobile |
+| **Eyebrow tracking** | 1.44px (0.12em) | 2px (`tag/sm/caps`) | Add a 2px tracking token: affects every eyebrow missing |
+| **Space above description** | 24px | 16px (`--rvt-spacing-sm`) | Reduce |
+| **Space above links** | 32px + 12px list margin = 44px | 32px, 24 mobile (`spacing/responsive/xs`) | Remove 12px list margin |
+| **List-hub row** | 16px padding all sides, 57px tall | 12px top/bottom (`--rvt-size-12`), 0 sides, 48px tall | Tighten rows |
+| **List-hub link text** | 600, 125% width, 8px icon gap, icon 16? | `action/lg/strong` 16/24 600, 110%; 12px arrow in 16px column + 4px gap (`--rvt-spacing-xxs`); `text/strong` | Width 125%->110%, gap 8->4 |
+| **Single link (button)** | 40px tall, 7/13px padding (action) | Link Size=Xl: 48px tall, 0 16px padding, 8px gap | Use the 48px (Xl) link |
+| **Mobile image** | full width, no inset | image inset 20px top/sides (`--rvt-size-20`), text 24px padding | To confirm on device |
+
+Already matching: background (`--rvt-color-theme-background-strong` #faf6ef), eyebrow 12/16 mono uppercase brand, 8px eyebrow-to-title, description 16/24, list divider `border/default` #edddc4.
+
 ## CMS suggestions
 
 Suggestions for how this component's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.

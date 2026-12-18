@@ -86,3 +86,18 @@ The footer follows the same breakpoints as the Rivet build, so it only gets room
 - **Tablet (540px to 809px):** The contact details run across the top, with the three link groups side by side below them. The social icons and legal links sit on the left, as on Desktop
 - **Mobile (narrower than 540px):** The contact details run across the top, with the link groups two across below them (a third group wraps below, on the left). The social icons and legal links are centered
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/footer) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Resources padding** | 48px top and bottom | 32px top (`spacing/responsive/xs`), 16px bottom | Reduce |
+| **Side padding** | 4% of the page (57.6px at 1440) | 80px desktop (`spacing/responsive/3xl`, not in Rivet core yet) | Fixed 80px sides |
+| **Gap between resource columns** | 24px | 64px (`spacing/responsive/2xl`) | Increase |
+| **Column title** | To confirm (dark heading) | `heading/sm/strong` 16/20 | Check style |
+| **Column title to links** | 16px | 20px (`--rvt-size-20`); first column 16px | Increase for link columns |
+| **Resource links** | 16/24 | `action/sm/regular` 14/20 | Smaller links |
+| **Legal row bottom padding** | 16px | 32px (`spacing/responsive/xs`) | Increase |
+
+Already matching: 1px #edddc4 top rule, 24px social icons with 8px gap and crimson 1px border, 16px social row padding, legal links 14/20 with 16px gaps, 8px between resource links.

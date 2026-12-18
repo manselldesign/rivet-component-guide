@@ -68,3 +68,13 @@ Shared rules: a 1px `border/default` line runs under the whole row and stays vis
 - **Desktop:** Links sit side by side, each as wide as its text
 - **Mobile:** Links keep their natural width and the row scrolls sideways, so readers can swipe to see more
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/subnav) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Item size** | 52px tall, 16px padding all round, plus 4px list padding | 48px tall, 24px sides (`--rvt-spacing-md`), no list padding | Change padding |
+| **Selected item** | To confirm (not checked) | `action/sm/strong` 14/20 crimson with a 4px crimson bar at the bottom (`border/accent`) | Check the selected bar |
+
+Already matching: 14/20 #1f2528 labels, 16px icons with 8px gap, 1px #edddc4 bottom rule.

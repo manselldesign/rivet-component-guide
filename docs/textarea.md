@@ -85,3 +85,14 @@ Check these before the page goes live. Each one names who owns it.
 ### Status messages
 
 Status messages are the same `rvt-alert` (Type Inline, Breakpoint Desktop) used in Text input and Select input. See those pages for their colors and spacing.
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/textarea) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Label, status message, helper** | Same as Text input | Same as Text input | See Text input rows |
+| **Resize handle** | Browser default | 12px resize icon (rvt-resize-12) | Optional: custom handle |
+
+Already matching: 1px #1f2528 border, 16/24 text, 8px padding, 8px label gap.

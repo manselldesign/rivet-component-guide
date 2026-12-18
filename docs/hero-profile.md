@@ -84,3 +84,20 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Detail item | `spacing/20` top and bottom (20px), `spacing/24` left and right (24px). Label `tag/md/regular` (14 / 20px, 0.5px tracking), `text/strong`, `spacing/4` below plus a `spacing/4` gap (8px total); value `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/strong` | `spacing/16` top and bottom (16px), `spacing/24` left and right (24px); label and value the same |
 | Detail links | Phone, email and address are links: `body/sm/strong`, `text/accent`, the inline link style (1px underline at rest; hover and focus `text/brand-strong` with a 2px underline, 150ms color fade; at the font's own underline position, no offset); focus also gets the 2px `border/accent-strong` outline | Same |
 | Detail item types | Default (text), Tags (`rvt-badge` Subtle, `spacing/8` gap), Social (24px square icon links, `component/button/height-xs`, 1px `border/accent` drawn inside, 12px `icon/accent` glyph, `spacing/8` gap; hover `border/accent-strong` and `icon/accent-strong`) | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/hero/hero-profile) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
+| **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
+| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Title to intro** | 20px | 24px (`--rvt-spacing-md`); Callout 16px (`--rvt-spacing-sm`) | Change per hero |
+| **Name** | 48/52, 750, 87.5% | `display/lg/strong` 48/52, 700, width 100% | Weight 700, width 87.5%->100% |
+| **Credentials** | 26/28, 750, 87.5%, no space above | `display/xs/strong` 26/32, 700, 4px above (`--rvt-spacing-xxs`) | Line height 32, add 4px |
+| **Download button** | 24px small button | 32px icon-only button (Size Md) | Larger button |
+| **Factoid row (Contact layout)** | No example | Factoid strip under the hero (1px #edddc4 borders) | Add Contact layout example |
+
+Already matching: 224px avatar, job title 20/28 with 8px above, 40px above buttons.

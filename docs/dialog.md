@@ -71,3 +71,18 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 | Focus | 2px `border/accent-strong` outline; 2px outside (`focus-ring-offset`) on the close button, buttons and fields | Same |
 | Keyboard (Modal) | Focus moves into the dialog when it opens (to Cancel in Destructive confirmation). Tab and Shift+Tab stay inside. Escape closes it, except Destructive confirmation. Clicking the overlay doesn't close it. Focus returns to the button that opened it | Same |
 | Motion (Modal) | Dialog and overlay fade in, 180ms ease-out. No movement or scaling. Off when reduced motion is on | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/dialog) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Corners** | 8px radius | Square (no radius) | Remove radius |
+| **Width** | Max 600px | 640px | Widen |
+| **Header** | 24px top/bottom, 16px sides, no fill | 24px top/bottom, 40px sides (`spacing/responsive/md` = `--rvt-spacing-xl` 40, 32 mobile), `background/brand-subtle` #fdfaf7 fill, 1px `border/brand` #edddc4 below | Add fill, widen side padding |
+| **Title** | 20px, 600, 125% | `heading/lg/strong` 23/28, 700, `text/brand` crimson | Larger crimson title |
+| **Body** | 16px padding, 16/24 text | 40px padding (`spacing/responsive/md`), `body/base/regular` 18/28 | More padding, larger text |
+| **Buttons** | Separate footer bar: #faf6ef fill, 1px top border, 16px padding | Inside the body, 32px below the text (`spacing/responsive/xs`), no footer bar | Remove the footer bar |
+| **Confirmation dialogs** | Plain header | Success / warning / destructive headers tinted (e.g. #fff6f5 with #faa094 border) and colored title, 40px header padding | Add the tinted confirmation headers |
+| **Overlay** | rgba(7,35,50,0.85) | `background/overlay` #000000 (To confirm opacity) | Check overlay color |

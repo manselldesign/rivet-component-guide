@@ -94,3 +94,15 @@ Icon only uses the same colors as Default.
 | Success | `rvt-check` |
 | Warning | `rvt-minus` |
 | Danger | `rvt-exclamation-mark` |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/badge) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Badge icon** | 16x16 rvt-icon | 12x12 (rvt-*-12 icons) | Use 12px icons |
+| **Icon-only layout** | no example in sandbox | 24x24 circle, icon 12 | To confirm: add Icon only example |
+| **Label weight/width** | 600, 112.5% (`--rvt-font-14-bold`) | `heading/xs/strong` 14/20 700, 110% | Change everywhere: affects every component |
+
+Already matching: all 10 color pairs (bg/border/text), 24px height, 12px side padding (`--rvt-size-12`), 4px gap (`--rvt-spacing-xxs`), full radius (`--rvt-border-radius-circle`), 1px white ring.

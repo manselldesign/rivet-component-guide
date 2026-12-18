@@ -92,3 +92,14 @@ Shared rules: The status message is an `rvt-alert` (Type Inline, Breakpoint Desk
 | Icon badge | `background/info-strong` | `background/success-strong`, `border/success-fixed` outline | `background/warning-strong` | `background/danger-strong` |
 | Icon glyph | `color/base/ultra-light` | `color/base/ultra-light` | `color/base/main` | `color/base/ultra-light` |
 | Close button | 12px, `icon/strong`, hover `component/button/form-text-hover` | 12px, `icon/strong`, hover `component/button/form-text-hover` | None | None |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/select) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Label** | 14/20, 600 | `heading/sm/strong` 16/20, 700 | Same as Text input |
+| **Status message, Md/Sm sizes, helper** | Not shown | Alert above, Lg/Md/Sm 48/40/32, helper 14/20 | Same as Text input |
+
+Already matching: 48px height, 1px #1f2528 border, 16/24 text, 16px chevron, 40px right padding for the chevron.

@@ -125,3 +125,18 @@ One set of tokens, with a value for each theme. The theme class on the section (
 | `--rvt-component-card-sticker-background` | Sticker block (unchanged) | `color/brand/extra-light` #faf6ef | Same | Same |
 
 Contrast: every text color passes WCAG 2.1 AA on its card surface (white on #990000 is 8.3:1, white on #14181a is 18:1, #990000 on white is 8.3:1, #343c42 on white is 11:1).
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card/card-feature) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Card fill** | White with #edddc4 border | Crimson #990000 (`component/card-feature/background`, not in Rivet core yet), no border | Biggest visual gap: make the card crimson |
+| **Text colors** | Eyebrow/title #990000, body #343c42 | Title/eyebrow `component/card-feature/title`, body `component/card-feature/text` (light on crimson) | Swap to card-feature tokens |
+| **Body padding** | 40px (32 mobile) | 24px (`--rvt-spacing-md`) | Reduce |
+| **Eyebrow** | 12/16 mono, sandbox tracking | `tag/sm/caps` 12/16, 2px tracking, caps | Uppercase + 2px |
+| **Title** | 26/28, 750, 87.5%; mobile 20.6/24.4 | `display/2xs/strong` 23/28 desktop, 20/24 mobile, 700, width 100% (not in Rivet core yet) | 23/28, weight 700, width 100%; whole-pixel mobile size |
+| **Title to description** | 20px | 12px (`--rvt-size-12`), description has 24px right padding | Reduce |
+| **Arrow** | inline after title, 8px gap | 40x40 corner box, 8px padding, 1px left+top border (`component/card-feature/arrow-border`) | Move arrow to the corner box |
+| **Default orientation** | Horizontal 50/50 split | Vertical: 3:2 image on top, 444px card | Make vertical the default |

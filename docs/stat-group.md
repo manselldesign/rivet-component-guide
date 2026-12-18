@@ -99,3 +99,16 @@ Check these before the page goes live. Each one names who owns it.
 | Description | `heading/xs/strong` (14 / 20px, weight 700, width 110%), `text/brand`. Not a tag: tags are kept for eyebrows and metadata | Same |
 | Note (optional) | `tag/sm/regular` (12 / 16px, Roboto Mono, weight 350, tracking 0.5px), `text/accent`; `spacing/8` (8px) above and below, flush left, so the note row is 32px tall | Same |
 | Markup | A `ul` of stats, each an `li` with the sticker and a `p` holding the number and description, so screen readers read each stat as one item ("94% Of graduates working…") | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/stat-group) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Stat cell padding** | 48px all sides (32 mobile) | 64px top/bottom, 32px sides (first cell 0 left) | Change padding |
+| **Number to description** | 4px | 16px (`--rvt-spacing-sm`) | Increase |
+| **Description** | Mono 16/24 crimson | `heading/xs/strong` 14/20, 700, sans, `text/brand` | Use the sans heading style |
+| **Note row padding** | 16px top/bottom, 48px sides | 8px below, 24px sides (Side nav: 40px) | Tighter note row |
+
+Already matching: number `component/number/strong` 42/44 825 150% crimson, 64px sticker, #edddc4 grid lines, note `tag/sm/regular` 12/16 crimson.

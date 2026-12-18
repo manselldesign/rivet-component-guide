@@ -77,3 +77,15 @@ Shared rules: 1px `component/input/border` border on all sides, no radius. The b
 | Button padding and text | `spacing/16` left and right (16px), `action/lg/strong` | `spacing/16` (16px), `action/lg/strong` | `spacing/12` (12px), `action/sm/strong` |
 | Button type | Style Strong, `component/button/form-background` | Same | Same |
 | Label type | Style Normal, `background/strong` fill, 1px `component/input/border` on the side facing the field | Same | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/input-group) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Attached button height** | 40px inside a 48px field | 48px, same height as the field (Size Lg) | Match the button to the field size |
+| **Prepended dropdown button** | 40px | 48px | Same |
+| **Visible label** | Visually hidden label | Type=Label shows `heading/sm/strong` 16/20 label above, 8px gap | To confirm: show the label in the Label examples |
+
+Already matching: 1px #1f2528 border, -1px overlap so borders don't double, 16/24 text, 8px padding.

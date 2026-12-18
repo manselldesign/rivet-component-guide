@@ -96,3 +96,13 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Gap, option text to description | None, the description sits right under the option text | Same |
 | Option description | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, 28px left indent (20px circle + `spacing/8`) to line up with the option text | Same |
 | Gap between options | `spacing/12` (12px), stacked | `spacing/24` (24px), side by side; wrapped rows `spacing/12` apart (12px) |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/radio) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Option text color** | #343c42 | `text/strong` #1f2528 (checkbox labels stay `text/default` #343c42) | Darken radio labels |
+| **Group label, spacing** | Same as Checkbox | Same as Checkbox | See Checkbox rows |
+| **Status message** | No example | Alert above the options | Add status examples |

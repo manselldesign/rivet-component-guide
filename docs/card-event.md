@@ -109,3 +109,16 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Instant, no transition. The border or shadow stays | Same |
 | Focus | 2px `border/accent-strong` ring 2px outside the card (`focus-ring-offset`) | Same |
+
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card/card-event) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Card title, tags, eyebrow** | Same as Card | Same as Card | See Card rows (title 20/24 110%, badges for tags, 16px meta-to-tags) |
+| **Space above details** | 16px | 12px (`--rvt-size-12`) | Reduce |
+| **Between detail rows** | 8px | 12px (`--rvt-size-12`) | Increase |
+| **Time row** | Not shown (date + location only) | Date, time and location rows (calendar, clock, map-pin 16px) | To confirm: add the time row example |
+
+Already matching: 16px icons in a 24px row with 8px gap, `body/sm` 16/24 detail text, 24px above meta.

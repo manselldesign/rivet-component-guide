@@ -98,3 +98,20 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Desktop:** Photos run edge to edge below the text. The card overlaps their bottom, lined up with the content's right edge
 - **Mobile:** Everything stacks except the buttons, which stay side by side when they fit and stack when the labels are too long. Buttons are sized to their labels. Photos run edge to edge and the card sits below them
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/hero/hero-statement-1) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
+| **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
+| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Title to intro** | 20px | 24px (`--rvt-spacing-md`); Callout 16px (`--rvt-spacing-sm`) | Change per hero |
+| **Headline** | 54/56 caps | `display/lg/caps` 48/48 (29/32 mobile) | Smaller headline: Split is smaller than Feature and Statement |
+| **Space above buttons** | 40px | 48px (`spacing/responsive/lg`) | Increase |
+| **Text to photos** | 32px | 48px (`spacing/responsive/lg`) | Increase |
+| **Photos** | Inset within the page padding | Full-bleed from 768px of hero width | Run the photos to the window edges from 768px |
+| **Intro mobile** | To confirm | `body/md/regular` 18/24 | Check |
+
+Already matching: intro 20/28, 8px gap between photos, crimson card (`component/hero/background` #990000) overlapping the photos.

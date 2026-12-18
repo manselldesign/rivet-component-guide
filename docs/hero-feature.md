@@ -84,3 +84,18 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Desktop:** Headline across the full width, intro below it with the buttons on the right, photo below
 - **Mobile:** Everything stacks: text, buttons, photo, then the list hub
 
+### Before and after: sandbox vs. design
+
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/hero/hero-feature) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+
+| Element | Before (sandbox build) | After (design spec) | What to change |
+| --- | --- | --- | --- |
+| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
+| **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
+| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Title to intro** | 20px | 24px (`--rvt-spacing-md`); Callout 16px (`--rvt-spacing-sm`) | Change per hero |
+| **Headline mobile** | 37.8/41.6 | `display/xl/caps` 36/36 | Snap to 36/36 |
+| **Buttons placement** | Beside the intro, 32px gap | Beside the intro, 64px gap (`spacing/responsive/2xl`), 24px above | Gap 32->64 |
+| **Image** | 841x420 block | Full-width 2:1 image (1440x720) with 80px sides (`spacing/responsive/3xl`) | To confirm image layout |
+
+Already matching: 54/56 825 caps headline, 18/28 intro.
