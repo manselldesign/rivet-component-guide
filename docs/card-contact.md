@@ -74,6 +74,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Developer:** Email and phone are real `mailto:` and `tel:` links
 - **Developer:** Social links have hidden labels, like "Office of Admissions on Instagram"
 - **Developer:** The address uses an `address` element
+- **Developer:** Every link and button in the card is reachable with Tab, in reading order, each with a visible focus ring
 
 ---
 

@@ -68,6 +68,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** Job titles are written out, without unexplained abbreviations
 - **Developer:** Email and phone are real `mailto:` and `tel:` links
 - **Developer:** The whole card is one link, named by the person's name
+- **Developer:** The card is one Tab stop with a visible focus ring; Enter opens the profile
 
 ---
 

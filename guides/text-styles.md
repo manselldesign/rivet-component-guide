@@ -16,6 +16,14 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 - **Headings** are tighter: about 1.1–1.25× (36/40, 29/36, 20/24)
 - **Large display text** (36–80px) is tightest: about 1.0–1.1× (80/80, 68/68, 54/56, 48/52, 36/40), so big lines read as one block. Smaller display sizes (23–29px) use heading line heights
 - **Single-line component text** (avatar initials, lockups, required marker) mostly uses a line height equal to its size, so it centers exactly in its container
+- **Documented exceptions.** These differ from the tracks on purpose; build them exactly as listed:
+    - `display/lg/strong` and `editorial/lg/strong` are 29/32 on mobile, so big headlines stay compact on small screens
+    - `display/xl/strong`, `editorial/xl/strong` and `link/serif-xl/strong` are 36/36 on mobile, for the same reason
+    - `editorial/lg/strong` is 48/56 on desktop: the serif needs more room than `display/lg/strong` (48/52)
+    - `heading/2xl/strong` (the page H2) is 23/32 on mobile, so section headings have room when they wrap on narrow screens
+    - `body/md/*` is 18/24 on mobile
+    - The logo lockup name is 15/17 (14/16 on mobile) and stat numbers are 42/44, set for optical fit
+- Each text style's description in Figma names its track and any exception
 
 ## Mobile sizes
 Sizes 16px and under never change. Larger text shrinks so it fits a narrow screen, and the line height drops with it, staying on the 4px grid.

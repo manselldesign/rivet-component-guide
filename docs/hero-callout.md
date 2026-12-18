@@ -45,6 +45,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** Button labels start with a verb and say what happens
 - **Developer:** Breadcrumbs come before the title in reading order
 - **Developer:** On phones, the reading order matches the visual order
+- **Developer:** Breadcrumb links and buttons are reachable with Tab, in reading order, each with a visible focus ring
 
 ---
 
