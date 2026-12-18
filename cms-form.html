@@ -88,6 +88,22 @@ select{-webkit-appearance:none;appearance:none;padding-right:36px;cursor:pointer
 .form-h{margin:32px 0 16px;font-size:20px;font-weight:600}
 main>.form-h:first-of-type{margin-top:8px}
 main>.box{margin-bottom:16px}
+/* Sticker picker (2026-12-18): same searchable ★Rivet 3 Stickers library picker as the layout builder (stickers/rivet-stickers.json) */
+.stk-art{display:block;flex:none;border-radius:50%;background:#EDDDC4}.stk-art .fill{fill:#fff}.stk-art .art{fill:#990000}
+.stk-btn{display:inline-flex;align-items:center;gap:10px;min-width:260px;padding:6px 12px;font:inherit;font-size:15px;color:#212529;background:#fff;border:1px solid #4a6c8f;border-radius:3px;text-align:left;cursor:pointer}
+.stk-btn:hover{background:#f8f9fa}.stk-btn .stk-art{width:36px;height:36px}.stk-btn__name{flex:1}.stk-btn__go{font-size:13px;color:#2b4e72}
+.stk-none{display:grid;place-items:center;width:36px;height:36px;border:1px dashed #adb5bd;border-radius:50%;font-size:11px;color:#666}
+.stk-dlg{width:min(720px,92vw);max-height:84vh;padding:0;border:1px solid #ced4da;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.stk-dlg::backdrop{background:rgba(33,37,41,.45)}
+.stk-dlg__head{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #dee2e6;background:#fff}
+.stk-dlg__head h2{margin:0;font-size:16px;flex:none}.stk-dlg__head input{flex:1;height:36px;padding:0 10px;font:inherit;border:1px solid #adb5bd;border-radius:3px}
+.stk-dlg__body{padding:4px 16px 16px}
+.stk-dlg__cat{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.stk-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:4px;background:none;font:inherit;font-size:11px;color:#495057;overflow-wrap:anywhere;cursor:pointer}
+.stk-opt:hover{background:#f1f3f5;border-color:#dee2e6}.stk-opt[aria-pressed=true]{border-color:#4a6c8f;background:#eef3f8;color:#212529;font-weight:600}
+.stk-opt .stk-art{width:48px;height:48px}
+.stk-dlg__empty{margin:16px 0;color:#666}
 </style>
 </head>
 <body>
@@ -101,6 +117,10 @@ main>.box{margin-bottom:16px}
   <span class="status" id="status" role="status" aria-live="polite"></span>
 </div>
 <main id="form"><p class="load">Loading…</p></main>
+<dialog class="stk-dlg" id="stk-dlg" aria-labelledby="stk-dlg-t">
+  <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose a sticker</h2><label for="stk-q" style="position:absolute;left:-9999px">Search stickers</label><input type="search" id="stk-q" placeholder="Search by name or category"><button type="button" class="tb-btn" id="stk-close">Close</button></div>
+  <div class="stk-dlg__body" id="stk-list"></div>
+</dialog>
 <script>
 (() => {
   /* Icons: Lucide (lucide.dev, ISC license), line style to match Cascade (2026-12-07) */
@@ -131,6 +151,37 @@ main>.box{margin-bottom:16px}
     if (html != null) e.innerHTML = html; return e; };
   const TYPE_NAME = {block: 'Block chooser', sticker: 'Sticker picker', text: 'Text', textarea: 'Text area', wysiwyg: 'WYSIWYG', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Radio', file: 'File chooser', link: 'Link chooser', group: 'Group', multiple: 'Group, multiple'};
   let uid = 0; const nid = () => 'f' + (++uid);
+
+  /* ---------- Sticker picker (2026-12-18) ----------
+     Every sticker field opens the same searchable library as the layout builder's stats: the full ★Rivet 3 Stickers Figma library
+     (stickers/rivet-stickers.json), grouped by category, searchable by name or category. Optional sticker fields also offer "No sticker". */
+  let STK = [], STK_CATS = [], STK_BY = {};
+  const STK_READY = fetch('stickers/rivet-stickers.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(j => { STK = (j && j.stickers) || []; STK_CATS = (j && j.categories) || []; STK_BY = Object.fromEntries(STK.map(x => [x.n, x])); });
+  const stkEsc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const stkArt = (name, size) => STK_BY[name] ? `<svg class="stk-art" viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">${STK_BY[name].s}</svg>` : '';
+  const stkLabel = name => String(name || '').replace(/-/g, ' ').replace(/\biu\b/g, 'IU').replace(/\bai\b/g, 'AI').replace(/\bcss\b/g, 'CSS').replace(/\busa\b/g, 'USA').replace(/^./, c => c.toUpperCase());
+  const stkDlg = document.getElementById('stk-dlg'), stkQ = document.getElementById('stk-q'), stkList = document.getElementById('stk-list');
+  let stkState = null;
+  const stkDraw = () => {
+    if (!stkState) return;
+    const q = stkQ.value.trim().toLowerCase(), cur = stkState.cur;
+    const hit = x => !q || x.n.includes(q.replace(/\s+/g, '-')) || stkLabel(x.n).toLowerCase().includes(q) || x.c.some(c => c.toLowerCase().includes(q));
+    const opt = x => `<button type="button" class="stk-opt" data-pick="${stkEsc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 48)}<span>${stkEsc(stkLabel(x.n))}</span></button>`;
+    const none = stkState.optional && !q ? `<div class="stk-grid"><button type="button" class="stk-opt" data-pick="" aria-pressed="${!cur}"><span class="stk-none" style="width:48px;height:48px" aria-hidden="true">None</span><span>No sticker</span></button></div>` : '';
+    const groups = STK_CATS.map(c => { const list = STK.filter(x => x.c.includes(c) && hit(x)); return list.length ? `<h3 class="stk-dlg__cat">${stkEsc(c)} <small>${list.length}</small></h3><div class="stk-grid">${list.map(opt).join('')}</div>` : ''; }).join('');
+    stkList.innerHTML = none + (groups || (STK.length ? `<p class="stk-dlg__empty">No stickers match “${stkEsc(stkQ.value)}”.</p>` : '<p class="stk-dlg__empty">The sticker library didn’t load.</p>'));
+  };
+  const stkOpen = (cur, optional, onPick, from) => {
+    stkState = {cur, optional, onPick, from}; stkQ.value = ''; stkList.innerHTML = '<p class="stk-dlg__empty">Loading stickers…</p>';
+    stkDlg.showModal(); stkQ.focus();
+    STK_READY.then(() => { stkDraw(); const on = stkList.querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({block: 'center'}); });
+  };
+  stkQ.addEventListener('input', stkDraw);
+  stkList.addEventListener('click', e => { const o = e.target.closest('[data-pick]'); if (!o || !stkState) return; const s = stkState; stkDlg.close(); s.onPick(o.dataset.pick); });
+  document.getElementById('stk-close').addEventListener('click', () => stkDlg.close());
+  stkDlg.addEventListener('click', e => { if (e.target === stkDlg) stkDlg.close(); }); /* click outside the box closes it */
+  stkDlg.addEventListener('close', () => { const s = stkState; stkState = null; if (s && s.from && s.from.isConnected) s.from.focus(); });
 
   function label(f, forId) {
     const wrap = document.createDocumentFragment();
@@ -212,8 +263,22 @@ main>.box{margin-bottom:16px}
       const cur = val ?? f.default ?? f.options[0];
       f.options.forEach(o => { const l = el('label', {class: 'radio'}); const r = el('input', {type: 'radio', name, value: o}); r.checked = o === cur; l.append(r, document.createTextNode(o)); g.appendChild(l); });
       box.appendChild(g); input = g; get = () => (g.querySelector('input:checked') || {}).value || '';
-    } else if (['file', 'link', 'block', 'sticker'].includes(f.type)) {
-      const CH = {file: ['file', 'Choose File', '/images/example-photo.jpg'], link: ['link', 'Choose File, Page, or Link', '/admissions/apply'], block: ['block', 'Choose Block', '/_blocks/contacts/office-of-admissions'], sticker: ['sticker', 'Choose Sticker', 'graduation-cap']}[f.type];
+    } else if (f.type === 'sticker') {
+      /* Sticker picker: opens the searchable sticker library (same as the stats in the layout builder) */
+      let cur = val ?? f.default ?? '';
+      const holder = el('div'); box.appendChild(holder);
+      const draw = () => {
+        holder.innerHTML = '';
+        const b = el('button', {type: 'button', class: 'stk-btn', id, 'aria-haspopup': 'dialog', 'aria-describedby': f.help ? id + '-help' : null},
+          (cur && STK_BY[cur] ? stkArt(cur, 36) : cur ? '' : '<span class="stk-none" aria-hidden="true">None</span>') +
+          `<span class="stk-btn__name">${stkEsc(cur ? stkLabel(cur) : 'Choose Sticker')}</span><span class="stk-btn__go">${cur ? 'Change' : 'Choose'}</span>`);
+        b.onclick = () => stkOpen(cur, !f.required, n => { cur = n; draw(); change(); }, b);
+        holder.appendChild(b);
+      };
+      draw(); STK_READY.then(() => { if (holder.isConnected) { const had = document.activeElement === holder.firstChild; draw(); if (had) holder.firstChild.focus(); } });
+      input = holder; get = () => cur;
+    } else if (['file', 'link', 'block'].includes(f.type)) {
+      const CH = {file: ['file', 'Choose File', '/images/example-photo.jpg'], link: ['link', 'Choose File, Page, or Link', '/admissions/apply'], block: ['block', 'Choose Block', '/_blocks/contacts/office-of-admissions']}[f.type];
       let cur = val ?? f.default ?? '';
       const holder = el('div'); box.appendChild(holder);
       const draw = () => {
