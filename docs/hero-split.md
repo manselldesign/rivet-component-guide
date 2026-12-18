@@ -57,7 +57,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Background:** `background/default`
 - **Container:** centered 1392px content container. Side padding is the page gutter, so content lines up with the page's main content. The photo lines up with the right edge
 - **Max width:** body `layout/reading-width` (800px)
-- **Buttons:** primary `rvt-link` Strong, Extra-large, comes first (left on Desktop, top on Mobile; the marketing exception to the Button order rule); secondary is Normal with a `border/accent` border
+- **Buttons:** primary `rvt-link` Strong, Large, comes first (left on Desktop, top on Mobile; the marketing exception to the Button order rule); secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width and crop to fit
 - **List hub:** `rvt-list-hub` (Single list hub, Compact, Breakpoint matching the hero)
 - **Mobile:** one column. Buttons stack, size to their labels and align left

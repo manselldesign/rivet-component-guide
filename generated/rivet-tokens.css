@@ -189,10 +189,10 @@
 	--rvt-type-paragraph-spacing-lg: 40px;
 	--rvt-type-paragraph-spacing-xl: 48px;
 	--rvt-type-paragraph-spacing-2xl: 64px;
-	--rvt-component-button-height-sm: 24px;
-	--rvt-component-button-height-md: 32px;
-	--rvt-component-button-height-lg: 40px;
-	--rvt-component-button-height-xl: 48px;
+	--rvt-component-button-height-xs: 24px;
+	--rvt-component-button-height-sm: 32px;
+	--rvt-component-button-height-md: 40px;
+	--rvt-component-button-height-lg: 48px;
 	--rvt-component-input-height-sm: 32px;
 	--rvt-component-input-height-md: 40px;
 	--rvt-component-input-height-lg: 48px;

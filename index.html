@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-12-lockup-unit">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-18-button-sizes">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -206,7 +206,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 @media (max-width:767px){.hero-compact{margin-top:var(--rvt-spacing-responsive-lg)}.hero-compact--side{margin-top:0}}
 @media (max-width:900px){.hero-inner>.hero-cols{grid-template-columns:1fr;gap:var(--rvt-spacing-responsive-2xl)}}
 @media (max-width:767px){.hero-card{padding:var(--rvt-spacing-24)}.hero-card-title{font-size:var(--rvt-type-size-18);line-height:var(--rvt-type-line-height-24)}.hero-card-desc{font-size:var(--rvt-type-size-16);line-height:var(--rvt-type-line-height-24)}}
-/* rvt-button: CTA, Normal, Extra-large (Dark mode). Link type External = rvt-arrow-up-right; In-page = rvt-arrow-down */
+/* rvt-button: CTA, Normal, Large (Dark mode). Link type External = rvt-arrow-up-right; In-page = rvt-arrow-down */
 .btn{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:48px;padding:0 var(--rvt-spacing-16);border:var(--rvt-border-width-thin) solid var(--rvt-color-brand-extra-light);color:var(--rvt-color-brand-extra-light);background:transparent;
   font-family:var(--font-sans);font-size:var(--rvt-type-size-16);line-height:var(--rvt-type-line-height-24);font-weight:var(--w-bold);text-decoration:none;white-space:nowrap}
 /* Hover/focus from rivet-source .rvt-button--cta on .rvt-theme-dark: background stays transparent;
@@ -522,7 +522,7 @@ body:not(.has-rail) #rail-shell{display:none}
    Logo lockup (Campus): Mark-48 tab 41x48, 6px to the title (Figma value, no spacing token), title component/lockup/campus-title
    (16/16, weight 600, uppercase, width 40%, opsz 16), text/strong. Light uses the Default lockup (crimson tab, white trident);
    Dark and Crimson use the Inverse lockup (white tab, crimson trident).
-   Menu (below 1024px, detail pages): rvt-button Icon-only Medium, 32x32, 1px component/button/form-border, icon component/button/form-text. */
+   Menu (below 1024px, detail pages): rvt-button Icon-only Small, 32x32, 1px component/button/form-border, icon component/button/form-text. */
 /* The header stays pinned to the top of the window on every page and at every width (2026-11-30). */
 .site-header{background:var(--rvt-background-default);color:var(--rvt-text-strong);position:sticky;top:0;z-index:30}
 html{scroll-padding-top:var(--header-h)}
@@ -593,7 +593,7 @@ body.is-frame .site-header__bar>.rvt-lockup{min-width:0;padding-right:var(--rvt-
    prototype's Visit and Apply buttons go, lined up with the right edge of the content. Hidden in layout example frames (they show the CTAs). */
 .site-header__badge{flex:none;margin-left:auto}
 body.is-frame .site-header__badge{display:none}
-/* Layout builder button (2026-12-14): rvt-button Normal, Small, spacing/12 after the version badge. The builder needs a wide screen: hidden under 768px and in layout frames. */
+/* Layout builder button (2026-12-14): rvt-button Normal, Extra-small, spacing/12 after the version badge. The builder needs a wide screen: hidden under 768px and in layout frames. */
 .site-header__builder{flex:none;margin-left:var(--rvt-spacing-12);text-decoration:none}
 body.is-frame .site-header__builder{display:none}
 @media (max-width:767.98px){.site-header__builder{display:none}}
@@ -809,7 +809,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-subnav__scroll::-webkit-scrollbar{display:none}
 .rvt-subnav__list{display:flex;flex:1 0 auto;width:max-content;margin:0;padding:0;list-style:none}
 .rvt-subnav__item{margin:0;padding:0;flex:none}
-.rvt-subnav__link{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-24);
+.rvt-subnav__link{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-24);
   color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;text-align:center;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:color var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
@@ -827,7 +827,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0;z-index:3}
 /* Scroll fade: shared with tables, see "Scroll fade" in the rvt-table block. */
 @media (max-width:767px){
-  .rvt-subnav__link{height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-16)}
+  .rvt-subnav__link{height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-16)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon{transition:none}}
 
@@ -948,7 +948,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Menu (both types): background/raised, no radius, absolutely placed spacing/8 under its trigger. Rows 32px tall (App link items 28px), action/sm/regular text/strong;
    hover text/accent + underline; selected action/sm/strong text/accent + underline (a hidden bold copy holds the width, so bold never shifts the item);
    focus 2px border/accent-strong, no offset.
-   App: rvt-button (Strong, Extra-large), menu 300px wide, shadow/md, spacing/12 top, spacing/8 bottom, spacing/12 between groups, spacing/16 sides on every row.
+   App: rvt-button (Strong, Large), menu 300px wide, shadow/md, spacing/12 top, spacing/8 bottom, spacing/12 between groups, spacing/16 sides on every row.
    Profile: 64px avatar, spacing/8, name heading/sm/strong, spacing/4, subtitle body/sm/regular. Group titles heading/sm/strong.
    Header (matches the navigation prototype): the label is the page link and a 20px boxed chevron button opens the menu. The menu is a raised card:
    shadow/sm, no border, spacing/16 between the text and every edge (2026-12-14; was spacing/24); it hugs its longest item
@@ -1102,14 +1102,14 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 /* Size: Extra-large and Large use action/lg/strong and 16px icons; Medium and Small use action/sm/strong and 12px icons (icon-only Medium keeps 16px). */
-.rvt-button--xl{--btn-h:var(--rvt-component-button-height-xl);--btn-px:var(--rvt-spacing-16)}
 .rvt-button--lg{--btn-h:var(--rvt-component-button-height-lg);--btn-px:var(--rvt-spacing-16)}
-.rvt-button--md{--btn-h:var(--rvt-component-button-height-md);--btn-px:var(--rvt-spacing-12)}
-.rvt-button--sm{--btn-h:var(--rvt-component-button-height-sm);--btn-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
-.rvt-button--md,.rvt-button--sm{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-button--md svg,.rvt-button--sm svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-button--md{--btn-h:var(--rvt-component-button-height-md);--btn-px:var(--rvt-spacing-16)}
+.rvt-button--sm{--btn-h:var(--rvt-component-button-height-sm);--btn-px:var(--rvt-spacing-12)}
+.rvt-button--xs{--btn-h:var(--rvt-component-button-height-xs);--btn-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-button--sm,.rvt-button--xs{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-button--sm svg,.rvt-button--xs svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .rvt-button--icon-only{width:var(--btn-h);padding:0}
-.rvt-button--md.rvt-button--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
+.rvt-button--sm.rvt-button--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
 /* Style */
 .rvt-button--strong{--btn-bg:var(--rvt-component-button-form-background);--btn-text:var(--rvt-text-knockout)}
 .rvt-button--strong:hover:not(:disabled){--btn-bg:var(--rvt-component-button-form-background-hover)}
@@ -1151,14 +1151,14 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-link svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--lnk-icon);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 /* Size: Extra-large and Large use action/lg/strong and 16px arrows; Medium and Small use action/sm/strong and 12px arrows (icon-only Medium keeps 16px). */
-.rvt-link--xl{--lnk-h:var(--rvt-component-button-height-xl);--lnk-px:var(--rvt-spacing-16)}
 .rvt-link--lg{--lnk-h:var(--rvt-component-button-height-lg);--lnk-px:var(--rvt-spacing-16)}
-.rvt-link--md{--lnk-h:var(--rvt-component-button-height-md);--lnk-px:var(--rvt-spacing-12)}
-.rvt-link--sm{--lnk-h:var(--rvt-component-button-height-sm);--lnk-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
-.rvt-link--md,.rvt-link--sm{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-link--md svg,.rvt-link--sm svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-link--md{--lnk-h:var(--rvt-component-button-height-md);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--sm{--lnk-h:var(--rvt-component-button-height-sm);--lnk-px:var(--rvt-spacing-12)}
+.rvt-link--xs{--lnk-h:var(--rvt-component-button-height-xs);--lnk-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-link--sm,.rvt-link--xs{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-link--sm svg,.rvt-link--xs svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .rvt-link--icon-only{width:var(--lnk-h);padding:0}
-.rvt-link--md.rvt-link--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
+.rvt-link--sm.rvt-link--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
 /* Style. Social uses the Normal colors at the Small size (24 x 24px, 12px platform icon). */
 .rvt-link--strong{--lnk-bg:var(--rvt-background-brand);--lnk-text:var(--rvt-text-knockout);--lnk-icon:var(--rvt-icon-knockout)}
 .rvt-link--strong:hover:not([aria-disabled="true"]){--lnk-bg:var(--rvt-background-accent)}
@@ -1229,8 +1229,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 /* Bullet: 6px icon/default square, centered in a 24px-tall slot so it sits on the first line. */
 .rvt-alert__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-default)}
 .rvt-alert__actions{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-8) 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8))}
-/* rvt-button, Form, Large: component/button/height-lg (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Style Strong, Secondary = Style Normal. */
-.rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);margin:0;padding:0 var(--rvt-spacing-16);
+/* rvt-button, Form, Medium: component/button/height-md (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Style Strong, Secondary = Style Normal. */
+.rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);margin:0;padding:0 var(--rvt-spacing-16);
   border:0;border-radius:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1290,7 +1290,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Stacked (under 800px wide): image above content, full width at 3:2, spacing/20 top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
    Stacked always uses the Mobile token values (see the container block below), so the type and spacing scale down with the component, not just with the screen.
    Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand, description body/sm/regular text/default (spacing/16 above); both scale fluidly, see the Fluid title and Fluid body blocks below.
-   Single link: rvt-button Link, Normal, Extra-large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
+   Single link: rvt-button Link, Normal, Large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
 .rvt-billboard-wrap{container:bb / inline-size}
 .rvt-billboard__content{container:bbt / inline-size}
 .rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:end;background:var(--rvt-background-strong)}
@@ -1310,9 +1310,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-billboard__desc{margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
-/* rvt-button, Link, Normal, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
+/* rvt-button, Link, Normal, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
    Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px border/accent-strong, 2px offset. */
-.rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1378,7 +1378,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Side by side: spacing/responsive/4xl top, spacing/responsive/3xl sides (the page gutter: flush with the main content); text and card in a row, spacing/responsive/2xl apart, card 440px wide, aligned to the bottom.
    Stacked: spacing/responsive/4xl top; card under the text, spacing/responsive/2xl above it, 700px wide.
    Metadata tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Headline display/lg/strong text/brand, up to 920px, fluid between its Mobile and Desktop sizes. Body body/base/regular text/default (fluid too), spacing/16 above, up to 800px.
-   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (also between wrapped rows).
+   Buttons: rvt-link Large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (also between wrapped rows).
    Card: rvt-card Compact, Plain, Raised (the Card example's own classes). */
 /* Breadcrumbs in Hero – Callout and Hero – Profile (2026-12-01): they take the eyebrow's spot, spacing/8 below, so the headline sits where it
    does on every hero. Desktop (768px of hero width or more): one row; a trail too long for the row scrolls sideways (scrollbar hidden,
@@ -1409,10 +1409,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
-/* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside, square corners.
+/* rvt-link, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside, square corners.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-hero-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1484,10 +1484,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-feature__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-feature__actions{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
-/* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+/* rvt-link, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-feature__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-hero-feature__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1556,7 +1556,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Layout: Default or Contact. Background background/default. Photo (rvt-avatar 224px) with the download button beside it, aligned to its bottom; text beside the photo, spacing/responsive/lg apart, top aligned.
    Tag tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Name display/lg/strong text/brand, fluid. Credentials display/xs/strong text/brand, spacing/4 above, fluid.
    Job title body/md/regular text/default, spacing/8 above, fluid. Name, credentials and job title up to 920px wide.
-   Buttons: rvt-link Extra-large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (the same buttons as every hero).
+   Buttons: rvt-link Large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (the same buttons as every hero).
    Default: spacing/responsive/4xl below the content, then the 1px border/default rule (flush with the content on the left, running on to the page edge on the right, like Hero – Callout).
    Contact: spacing/responsive/2xl below the content, then the details grid (_rvt-factoid), which closes the hero (no rule).
    Width (Full width / With sidebar) only changes the side padding, which is the page gutter; inside the dochub content column the gutter is already there, so both look the same here. */
@@ -1577,10 +1577,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__inner>.rvt-hero-crumbs{grid-area:crumbs;min-width:0}
 .rvt-hero-profile__text{grid-area:text}
 .rvt-hero-profile__media{grid-area:media}
-/* Download button: rvt-button Form, Medium, icon only. 32px square (component/button/height-md), 1px component/button/form-border drawn inside,
+/* Download button: rvt-button Form, Small, icon only. 32px square (component/button/height-sm), 1px component/button/form-border drawn inside,
    16px rvt-download in component/button/form-text. Hover form border-hover + form text-hover. Focus 2px border/accent-strong, 2px outside. 150ms ease-out. */
 .rvt-hero-profile__download{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;
-  width:var(--rvt-component-button-height-md);height:var(--rvt-component-button-height-md);
+  width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);color:var(--rvt-component-button-form-text);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__download svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-hero-profile__download:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
@@ -1607,9 +1607,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__role{max-width:920px;margin:0;padding-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
-/* rvt-link, Extra-large (the same as Hero – Callout): Strong background/brand + on-brand-alt, hover background/accent; Normal 1px border/accent drawn inside,
+/* rvt-link, Large (the same as Hero – Callout): Strong background/brand + on-brand-alt, hover background/accent; Normal 1px border/accent drawn inside,
    text/accent + icon/accent, hover border/accent-strong + text/brand-strong + icon/accent-strong. spacing/8 to the 16px arrow. 150ms ease-out. */
-.rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1635,9 +1635,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__value a{color:var(--rvt-text-accent);text-decoration:underline;overflow-wrap:anywhere;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__value a:hover{color:var(--rvt-text-brand-strong)}
 .rvt-hero-profile__value a:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-/* Social: 24px square icon links (component/button/height-sm), 1px border/accent drawn inside, 12px icon/accent glyph, spacing/8 apart; hover border/accent-strong + icon/accent-strong. */
+/* Social: 24px square icon links (component/button/height-xs), 1px border/accent drawn inside, 12px icon/accent glyph, spacing/8 apart; hover border/accent-strong + icon/accent-strong. */
 .rvt-hero-profile__social{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
-.rvt-hero-profile__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
+.rvt-hero-profile__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-xs);height:var(--rvt-component-button-height-xs);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
@@ -1697,10 +1697,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-split__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
-/* rvt-link, Extra-large: component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+/* rvt-link, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-split__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-hero-split__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1765,7 +1765,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Layout: Single, Double or Triple image. Background background/default, no rule. The 80px side padding is the page's layout gutter, so the example has none of its own.
    Text block centered: spacing/responsive/5xl top, spacing/responsive/lg below. Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width.
    Headline display/2xl/caps text/brand, fluid. Body body/md/regular text/default, up to layout/reading-width (800px), spacing/24 above, fluid. Statement has its own, larger type: it does not match Hero – Feature or Hero – Split (2026-12-08).
-   Buttons rvt-link Extra-large, Strong first then Normal, centered side by side, spacing/responsive/lg above, spacing/16 apart (also between wrapped rows).
+   Buttons rvt-link Large, Strong first then Normal, centered side by side, spacing/responsive/lg above, spacing/16 apart (also between wrapped rows).
    Photos in a row, spacing/8 apart, spacing/responsive/md below the hero: Single one 2:1 photo, Double two squares, Triple three squares (auto crop, object-fit: cover).
    Card (_rvt-hero-statement-card): 700px wide (never wider than the photos), overlapping the photos, lined up with their right and bottom edges. */
 /* Mobile, every hero with a photo (Feature, Split, Statement): the photo fills the full screen width, no white space left or right (2026-12-02). */
@@ -1783,10 +1783,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
-/* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+/* rvt-link, Large (the same buttons as every hero): component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-statement__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-hero-statement__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1896,7 +1896,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Avatar: rvt-avatar (photo).
    Text block matches the billboard: eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand (26/32, 20/24 on Mobile).
    Description body/sm/regular (16/24), spacing/16 above.
-   Links: rvt-button Link, Normal, Extra-large, side by side spacing/16 apart, spacing/responsive/xs above. */
+   Links: rvt-button Link, Normal, Large, side by side spacing/16 apart, spacing/responsive/xs above. */
 .rvt-callout-wrap{container-type:inline-size}
 .rvt-callout{box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;gap:var(--callout-gap);padding:var(--rvt-spacing-responsive-3xl);
   --callout-gap:var(--rvt-spacing-responsive-xs);--callout-desc:var(--rvt-text-default);--callout-media:80px;
@@ -1918,9 +1918,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-callout__desc{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--callout-desc);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-xs)}
-/* rvt-button, Link, Normal, Extra-large (same as the billboard's single link): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
+/* rvt-button, Link, Normal, Large (same as the billboard's single link): component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
    Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px border/accent-strong, 2px offset. */
-.rvt-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+.rvt-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -2166,7 +2166,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
    arrow icon/accent, instantly (no transition); the border stays. Focus: 2px border/accent-strong ring right outside the card.
    Mobile (under 768px): spacing/24 padding, 64px avatar 12px below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
-.rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-responsive-xs); /* avatar to text: 16 Desktop, 12 Mobile */--cp-guard:12px;
+.rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-responsive-3xs); /* avatar to text: 16 Desktop, 12 Mobile */--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
 .rvt-card-profile--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
@@ -2319,15 +2319,15 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Hours: a button (clock and chevron icon/accent, action/lg/strong text/accent, spacing/8 apart) that opens the week, spacing/8 below.
      Closed shows chevron-down, open swaps it for chevron-up (a swap, no rotation). Rows: spacing/8 + spacing/16 in, spacing/4 top and bottom, day heading/xs/strong text/strong, times body/xs/regular.
      Holiday note body/xs/italic, slanted with the font's slnt axis (-10, font/slant/standard), with a body/xs/strong text/required asterisk. 289px wide in the Horizontal column, full width in Vertical.
-   Social: spacing/24 above, "Social:" tag/sm/regular text/default, spacing/16 to the icons. rvt-link Social, Small: 24px square, 1px border/accent drawn inside,
+   Social: spacing/24 above, "Social:" tag/sm/regular text/default, spacing/16 to the icons. rvt-link Social, Extra-small: 24px square, 1px border/accent drawn inside,
      12px icon/accent glyph, spacing/8 apart. Hover border/accent-strong + icon/accent-strong. Focus 2px border/accent-strong, no offset.
-   Buttons: spacing/24 above, stacked spacing/8 apart, each hugging its label. rvt-link Normal, Large: component/button/height-lg, spacing/16 sides,
+   Buttons: spacing/24 above, stacked spacing/8 apart, each hugging its label. rvt-link Normal, Medium: component/button/height-md, spacing/16 sides,
      spacing/8 to the 16px arrow (Internal = arrow right, External = arrow up-right), 1px border/accent drawn inside, action/lg/strong text/accent.
      Hover border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus 2px border/accent-strong, no offset.
    Under 768px Horizontal stacks exactly like Vertical. */
 .rvt-card-contact{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:var(--rvt-spacing-24);
   --cc-media:80px;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-md);border-radius:0;color:var(--rvt-text-default)}
-.rvt-card-contact__media{flex:none;display:flex;padding-bottom:var(--rvt-spacing-responsive-xs)} /* picture to text: 16 Desktop, 12 Mobile */
+.rvt-card-contact__media{flex:none;display:flex;padding-bottom:var(--rvt-spacing-responsive-3xs)} /* picture to text: 16 Desktop, 12 Mobile */
 .rvt-card-contact .rvt-avatar{--avatar-size:var(--cc-media)}
 .rvt-card-contact__sticker{display:block;width:var(--cc-media);height:var(--cc-media);border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
 .rvt-card-contact__sticker svg{display:block;width:100%;height:100%}
@@ -2381,7 +2381,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__social-label{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-card-contact__social-list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
-.rvt-card-contact__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
+.rvt-card-contact__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-xs);height:var(--rvt-component-button-height-xs);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
@@ -2389,7 +2389,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-card-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-24)}
 /* Buttons never run past the card: they stop at the card's width and long labels wrap (2026-12-07). */
-.rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);max-width:100%;min-height:var(--rvt-component-button-height-lg);padding:var(--rvt-spacing-8) var(--rvt-spacing-16);
+.rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);max-width:100%;min-height:var(--rvt-component-button-height-md);padding:var(--rvt-spacing-8) var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;overflow-wrap:break-word;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -2399,7 +2399,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 /* Horizontal (Desktop): picture beside the text, then two equal columns; the right one has the divider. */
 @media (min-width:768px){
-  .rvt-card-contact--horizontal{flex-direction:row;gap:var(--rvt-spacing-responsive-xs)}
+  .rvt-card-contact--horizontal{flex-direction:row;gap:var(--rvt-spacing-responsive-3xs)}
   .rvt-card-contact--horizontal .rvt-card-contact__media{padding-bottom:0}
   .rvt-card-contact--horizontal .rvt-card-contact__body{flex:1 1 0;flex-direction:row}
   .rvt-card-contact--horizontal .rvt-card-contact__main{flex:1 1 0;padding-right:var(--rvt-spacing-24)}
@@ -2612,7 +2612,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Box: background/raised, shadow/md, no radius. Title bar (Default, Form): spacing/24 top and bottom, spacing/responsive/md sides, background/brand-subtle,
    1px border/brand bottom rule drawn inside. Title area (confirmations): spacing/responsive/md all sides, spacing/16 gap, 80px status sticker (64px on mobile),
    status subtle fill + status border. Title: heading/md/strong. Close: 16px rvt-close, spacing/16 from the top right corner.
-   Content: spacing/responsive/md padding, spacing/responsive/xs gap. Body: body/base/regular, text/default. Buttons: rvt-button Form Large, secondary then primary,
+   Content: spacing/responsive/md padding, spacing/responsive/xs gap. Body: body/base/regular, text/default. Buttons: rvt-button Form Medium, secondary then primary,
    spacing/16 apart, spacing/8 above (centered; left-aligned in Form). Mobile: stacked full width in the same order, spacing/8 apart.
    Modal: a native dialog element opened with showModal(), so focus stays inside, the page behind is inert and focus returns to the button that opened it.
    Overlay: color/base/ultra-dark at 85%, the same in every theme. Sticker colors are the Rivet sticker colors, the same in every theme. */
@@ -2680,8 +2680,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 /* ---------- rvt-file-input (File input page example, Developer spec checklist) ----------
    Types: No file yet (Choose file + "No file selected" status badge) and File picked (Change file + one file chip per file).
    Label heading/sm/strong text/strong with a text/required asterisk, spacing/8 below. Helper text body/xs/regular text/default, spacing/4 below.
-   Button: rvt-button Form, Strong, Large (40px) with the 16px rvt-upload icon. Status: rvt-badge Warning, Subtle, with the 12px rvt-minus icon.
-   File chips: the rvt-button itself (Form, Normal, Small, leading 12px rvt-close), so they share its hover, pressed and focus states;
+   Button: rvt-button Form, Strong, Medium (40px) with the 16px rvt-upload icon. Status: rvt-badge Warning, Subtle, with the 12px rvt-minus icon.
+   File chips: the rvt-button itself (Form, Normal, Extra-small, leading 12px rvt-close), so they share its hover, pressed and focus states;
    they sit in a row that wraps, spacing/8 apart. Desktop: button and status or files side by side, spacing/16 apart.
    Mobile (under 768px): stacked, the button hugs its label, spacing/16 apart. Hugs its content; no fixed width. */
 .rvt-file-input{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0}
@@ -2704,7 +2704,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Text side padding spacing/12 (Large, Medium) or spacing/8 (Small). Field text body/sm/regular (body/xs/regular on Small), component/input/text.
    Gap: spacing/12 between the text and the button or label, on every type and size. The add-on side has no padding (spacing/0): the button or label sits flush.
    Leading icon (Button, Append): 16px rvt-magnifying-glass, component/input/icon, spacing/8 before the text (same as rvt-text-input); icon and text sit together in __value.
-   Button: the rvt-button itself, Style Strong (Extra-large 48 / Large 40 / Medium 32), so it shares its hover and pressed states.
+   Button: the rvt-button itself, Style Strong (Large 48 / Medium 40 / Small 32), so it shares its hover and pressed states.
    Label: background/strong fill, action/lg/strong (action/sm/strong on Small) component/input/text, spacing/16 sides (spacing/12 on Small),
    a 1px component/input/border on the side facing the field.
    Field label above: heading/sm/strong text/strong, spacing/8 below (Label types).
@@ -2757,9 +2757,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    background/strong fill; 2px dashed border/default drawn inside (outline with a -2px offset), so it never adds size (Desktop 364px / 412px tall). No radius.
    Desktop: spacing/responsive/2xl padding; sticker 80px, spacing/16 below; content spacing/responsive/md between the text and the buttons.
    Title heading/md/strong (20 / 24px) text/strong; body body/base/regular text/default, spacing/16 below the title (Desktop and Mobile); text column up to 750px, centered.
-   File chips: the rvt-button itself (Form, Small, Normal, leading 12px rvt-close), so they share its size, hover, pressed and focus states;
+   File chips: the rvt-button itself (Form, Extra-small, Normal, leading 12px rvt-close), so they share its size, hover, pressed and focus states;
    spacing/12 above the row on Desktop (spacing/8 on Mobile), so the row sits 28px (24px) under the body; spacing/12 apart. Each is named "Remove <file>".
-   Buttons: rvt-button Form, Large (40px), Strong first then Normal, spacing/16 apart, so the reading and keyboard order match what people see on every screen.
+   Buttons: rvt-button Form, Medium (40px), Strong first then Normal, spacing/16 apart, so the reading and keyboard order match what people see on every screen.
    Sticker: Crimson, with container, the same in every theme.
    Mobile (under 768px): spacing/responsive/lg top and bottom (36px), spacing/24 sides; content spacing/responsive/xs (24px); body 16 / 24px;
    buttons stack in the same order (Strong on top), each hugging its label, spacing/8 apart. */
@@ -2867,7 +2867,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer__bottom::before{content:none} /* no divider on top of the Mobile bottom bar (2026-11-30) */
 .rvt-footer__links{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);width:100%}
 .rvt-footer__social{display:flex;justify-content:center;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-8) 0}
-.rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
+.rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-xs);height:var(--rvt-component-button-height-xs);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-footer__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-footer__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
@@ -2912,7 +2912,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Main navigation on its own row, spacing/16 above, items 24px tall and spacing/24 apart. 1px border/default along the bottom, drawn inside (120px in all).
    Nav item: action/sm/regular (14 / 20px, weight 350, width 110%) text/strong, spacing/4 to a 20px boxed chevron (rvt-dropdown, Header type).
    Hover: text/accent. Current section: weight 600, text/strong.
-   Tools: Default = Visit and Apply (Normal CTA, Medium) then Search. App = Search then the account button. Always spacing/8 apart (2026-12-14).
+   Tools: Default = Visit and Apply (Normal CTA, Small) then Search. App = Search then the account button. Always spacing/8 apart (2026-12-14).
    Under 1024px: the navigation moves into the Menu button, which always shows after Search. Search and Menu line up with the top of the 44px tab (6px down).
    The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
    buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
@@ -2940,9 +2940,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-header .rvt-dropdown__link:hover,.rvt-header__link:hover{color:var(--rvt-text-accent);text-decoration:none}
 .rvt-header__link[aria-current]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-header__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-/* Header buttons: rvt-button Form, Medium (component/button/height-md, 32px), 1px component/button/form-border, component/button/form-text. */
-.rvt-header__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);flex:none;height:var(--rvt-component-button-height-md);
-  min-width:var(--rvt-component-button-height-md);margin:0;padding:0;cursor:pointer;border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;
+/* Header buttons: rvt-button Form, Small (component/button/height-sm, 32px), 1px component/button/form-border, component/button/form-text. */
+.rvt-header__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);flex:none;height:var(--rvt-component-button-height-sm);
+  min-width:var(--rvt-component-button-height-sm);margin:0;padding:0;cursor:pointer;border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;
   background:transparent;color:var(--rvt-component-button-form-text);-webkit-appearance:none;appearance:none;
   transition:border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-header__button:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
@@ -2950,7 +2950,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-header__account,.rvt-header__logout{padding:0 var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-header__account svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .rvt-header--app :is(.rvt-header__account,.rvt-header__logout){display:none}
-.rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
+.rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -3008,14 +3008,14 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 body.is-frame .site-header{position:sticky;top:0}
 /* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
 /* Layout example header tools (2026-12-01), matching the v1.4 Bloomington prototype: Visit and Apply CTAs and a Search button.
-   CTAs: Normal CTA button, Medium (component/button/height-md, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
+   CTAs: Normal CTA button, Small (component/button/height-sm, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
    hover text/brand-strong and border/accent-strong. spacing/8 between the CTAs and spacing/8 before Search (2026-12-14). Search: 32px icon-only button, 16px magnifying glass,
    same outline as the Menu button. Desktop: all in the lockup row, right aligned. Under 1024px: Search (and Menu with a side menu) sit in the lockup row,
    and the CTAs move to their own row, right aligned, spacing/8 apart, with spacing/16 between them and the Search/Menu buttons (matching the spacing/16 below them). */
 .site-header__tools{display:none}
 body.is-frame .site-header__tools{display:contents}
 .site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-8)} /* Visit, Apply and Search all spacing/8 apart (2026-12-14; was spacing/16) */
-.site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);padding:0 var(--rvt-spacing-12);
+.site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .site-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -3761,7 +3761,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
    Desktop: 32px items, spacing/4 apart, 16px icons. All text is action/sm/strong (14/20) and the icon-to-text gap is spacing/4 on both breakpoints (2026-12-10). Mobile: 32px items, spacing/4 apart, 12px icons (32 x 32 and spacing/4 on both since 2026-12-10). First and Last carry a label next to their icon. */
 .rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
-.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:var(--rvt-component-button-height-md);height:var(--rvt-component-button-height-md);padding:0;
+.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);padding:0;
   border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
@@ -3786,9 +3786,9 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 .rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border-color:var(--rvt-component-pagination-border-selected,var(--rvt-border-brand-contrast));background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
-  .rvt-pagination__item{min-width:var(--rvt-component-button-height-md);height:var(--rvt-component-button-height-md);gap:var(--rvt-spacing-4)}
+  .rvt-pagination__item{min-width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);gap:var(--rvt-spacing-4)}
   /* Mobile: First and Last are icon-only 32 x 32 squares so the row fits on one line (2026-12-10). The links keep aria-label "First page" / "Last page, page N". */
-  .rvt-pagination__item--text{width:var(--rvt-component-button-height-md);padding-inline:0}
+  .rvt-pagination__item--text{width:var(--rvt-component-button-height-sm);padding-inline:0}
   .rvt-pagination__item--text > span[aria-hidden="true"]{display:none}
   .rvt-pagination__icon{display:none}
   .rvt-pagination__icon--sm{display:block}
@@ -4047,7 +4047,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <span class="rvt-lockup__title">Rivet 3 Guide</span>
     </a>
     <span class="rvt-badge site-header__badge"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M8 5a2 2 0 1 0-4 0v1.764c0 .31-.072.617-.21.894L3.617 8h4.764l-.171-.342A2 2 0 0 1 8 6.764zm2 1.764L10.618 8H12v2H0V8h1.382L2 6.764V5a4 4 0 0 1 3-3.874V0h2v1.126c1.725.444 3 2.01 3 3.874z"/></svg><span><span class="sr-only">Version </span>v3.0</span></span>
-    <a class="rvt-button rvt-button--normal rvt-button--sm site-header__builder" href="layout-builder.html">Layout builder</a>
+    <a class="rvt-button rvt-button--normal rvt-button--xs site-header__builder" href="layout-builder.html">Layout builder</a>
     <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
       <svg class="rail-ic-close" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.50003 2.08578L8.00003 6.58578L12.5 2.08578L13.9142 3.5L9.41424 8L13.9142 12.5L12.5 13.9142L8.00003 9.41421L3.50003 13.9142L2.08582 12.5L6.58582 8L2.08582 3.5L3.50003 2.08578Z"/></svg>
@@ -4274,7 +4274,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
                 <p class="rvt-timeline__dates-heading"><span class="rvt-timeline__dates-icon" aria-hidden="true">${TIMELINE_CALENDAR}</span>Important dates:</p>
                 <ul class="rvt-timeline__date-list">${t.dates.map(([n, iso, d]) => `<li><strong>${esc(n)}:</strong> <time datetime="${iso}">${esc(d)}</time></li>`).join('')}</ul>
               </div>` : ''}${t.links ? `
-              <div class="rvt-timeline__actions">${t.links.map(l => `<a class="rvt-link rvt-link--xl rvt-link--normal" href="#timeline">${esc(l)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>` : ''}
+              <div class="rvt-timeline__actions">${t.links.map(l => `<a class="rvt-link rvt-link--lg rvt-link--normal" href="#timeline">${esc(l)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a>`).join('')}</div>` : ''}
             </div>
           </div>
         </li>`;
@@ -4527,9 +4527,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     plus: 'M7 1v4h4v2H7v4H5V7H1V5h4V1z' // rvt-plus-12
   };
   const buttonEl = (style, size, {label, lead, trail, iconOnly, disabled}) => {
-    const small = size === 'md' || size === 'sm';
-    /* Icon-only Medium keeps the 16px glyph; every other Medium and Small icon is 12px. */
-    const glyph = name => (small && !(iconOnly && size === 'md'))
+    const small = size === 'sm' || size === 'xs';
+    /* Icon-only Small keeps the 16px glyph; every other Small and Extra-small icon is 12px. */
+    const glyph = name => (small && !(iconOnly && size === 'sm'))
       ? `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${BTN_ICON12[name]}"/></svg>`
       : `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${name === 'chevronDown' ? P.chevronDown : BTN_ICON[name]}"/></svg>`;
     const cls = `rvt-button rvt-button--${style} rvt-button--${size}${iconOnly ? ' rvt-button--icon-only' : ''}`;
@@ -4546,10 +4546,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     'in-page': {label: 'See deadlines', icon: 'Jump to deadlines'},
     external: {label: 'Visit the Bursar', icon: 'Bursar website', sr: ' (opens another site)'}
   };
-  const LINK_SIZES = [{id: 'xl', tag: 'Extra-large'}, {id: 'lg', tag: 'Large'}, {id: 'md', tag: 'Medium'}, {id: 'sm', tag: 'Small'}];
+  const LINK_SIZES = [{id: 'lg', tag: 'Large'}, {id: 'md', tag: 'Medium'}, {id: 'sm', tag: 'Small'}, {id: 'xs', tag: 'Extra-small'}];
   const linkEl = (style, size, type, {iconOnly, disabled} = {}) => {
     const t = LINK_TYPES[type], name = LINK_ARROW[type];
-    const small = size === 'sm' || (size === 'md' && !iconOnly);
+    const small = size === 'xs' || (size === 'sm' && !iconOnly);
     const glyph = small
       ? `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`
       : `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P[name]}"/></svg>`;
@@ -4560,7 +4560,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     return `<a class="${cls}"${href}>${inner}</a>`;
   };
   /* One column per size plus Disabled (Large): the link with words over the icon-only link, labelled underneath. */
-  const linkTypeRow = (type, style) => `<ul class="rvt-link-row">${LINK_SIZES.concat([{id: 'lg', tag: 'Disabled', disabled: true}]).map(z =>
+  const linkTypeRow = (type, style) => `<ul class="rvt-link-row">${LINK_SIZES.concat([{id: 'md', tag: 'Disabled', disabled: true}]).map(z =>
     `<li class="rvt-link-item">${linkEl(style, z.id, type, {disabled: z.disabled})}${linkEl(style, z.id, type, {iconOnly: true, disabled: z.disabled})}<span class="rvt-link-item__label" aria-hidden="true">${esc(z.tag)}</span></li>`).join('')}</ul>`;
   /* Social: Figma order. 12px platform glyphs (CC_SOCIAL, the footer's Instagram, rvt-envelope-12, rvt-link-12). */
   const LINK_SOCIAL = () => {
@@ -4570,7 +4570,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   const SOCIAL_NAME = {Email: 'Email the Office of Admissions', Facebook: 'IU on Facebook', Instagram: 'IU on Instagram', LinkedIn: 'IU on LinkedIn', X: 'IU on X', YouTube: 'IU on YouTube', Bluesky: 'IU on Bluesky', Link: 'IU news website'};
   const linkSocialRow = () => `<ul class="rvt-link-social">${LINK_SOCIAL().map(x =>
-    `<li class="rvt-link-item"><a class="rvt-link rvt-link--normal rvt-link--sm rvt-link--icon-only" href="#link"><span class="sr-only">${esc(SOCIAL_NAME[x.name])}</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path${x.evenodd ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''} d="${x.d}"/></svg></a><span class="rvt-link-item__label" aria-hidden="true">${esc(x.name)}</span></li>`).join('')}</ul>`;
+    `<li class="rvt-link-item"><a class="rvt-link rvt-link--normal rvt-link--xs rvt-link--icon-only" href="#link"><span class="sr-only">${esc(SOCIAL_NAME[x.name])}</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path${x.evenodd ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''} d="${x.d}"/></svg></a><span class="rvt-link-item__label" aria-hidden="true">${esc(x.name)}</span></li>`).join('')}</ul>`;
   /* tag: the small label above each button, naming what it shows. */
   const BUTTON_ROW = [
     {tag: 'Default', label: 'Submit application'},
@@ -5183,8 +5183,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <p class="rvt-dialog__body" id="${id}-desc">${esc(d.body)}</p>
         ${d.form ? dialogForm(id) : ''}
         <div class="rvt-dialog__actions">
-          <button class="rvt-button rvt-button--lg rvt-button--normal" type="button" data-dialog-close${modal && !d.close ? ' autofocus' : ''}>${esc(d.secondary)}</button>
-          <button class="rvt-button rvt-button--lg rvt-button--strong" type="button" data-dialog-close>${esc(d.primary)}</button>
+          <button class="rvt-button rvt-button--md rvt-button--normal" type="button" data-dialog-close${modal && !d.close ? ' autofocus' : ''}>${esc(d.secondary)}</button>
+          <button class="rvt-button rvt-button--md rvt-button--strong" type="button" data-dialog-close>${esc(d.primary)}</button>
         </div>
       </div>`;
     return modal
@@ -5194,9 +5194,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* rvt-input-group sample content: site search, a course look-up, an IU email field and a website field on an admissions site.
      Each type is shown at every size, Large first. Button types have no visible label, so the text box is named by aria-label. */
   const IG_SIZES = [
-    {id: 'lg', label: 'Large', btn: 'xl'},
-    {id: 'md', label: 'Medium', btn: 'lg'},
-    {id: 'sm', label: 'Small', btn: 'md'}
+    {id: 'lg', label: 'Large', btn: 'lg'},
+    {id: 'md', label: 'Medium', btn: 'md'},
+    {id: 'sm', label: 'Small', btn: 'sm'}
   ];
   const IG = {
     'button-append': {kind: 'button', side: 'append', icon: true, name: 'Search the admissions site', value: 'Financial aid deadlines', type: 'search', action: 'Search'},
@@ -5235,10 +5235,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <p class="rvt-file-input__helper" id="fi-help">${esc(FI.helper)}</p>
         <input type="file" id="fi-input" accept=".pdf,.doc,.docx" multiple hidden tabindex="-1">
         <div class="rvt-file-input__row">
-          <button class="rvt-button rvt-button--lg rvt-button--strong" type="button" data-fi-choose aria-describedby="fi-help${picked ? '' : ' fi-status'}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${FI_UPLOAD}"/></svg>${picked ? 'Change file' : 'Choose file'}</button>
+          <button class="rvt-button rvt-button--md rvt-button--strong" type="button" data-fi-choose aria-describedby="fi-help${picked ? '' : ' fi-status'}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${FI_UPLOAD}"/></svg>${picked ? 'Change file' : 'Choose file'}</button>
           ${picked
             ? `<ul class="rvt-file-input__files" aria-label="Chosen files">${fiFiles.map(f =>
-                `<li><button class="rvt-button rvt-button--sm rvt-button--normal rvt-file-input__file" type="button" data-file="${esc(f)}" aria-label="Remove ${esc(f)}">${icon12('close')}<span>${esc(f)}</span></button></li>`).join('')}</ul>`
+                `<li><button class="rvt-button rvt-button--xs rvt-button--normal rvt-file-input__file" type="button" data-file="${esc(f)}" aria-label="Remove ${esc(f)}">${icon12('close')}<span>${esc(f)}</span></button></li>`).join('')}</ul>`
             : `<span class="rvt-badge rvt-badge--subtle rvt-badge--warning" id="fi-status">${icon12('minus')}<span>${esc(FI.empty)}</span></span>`}
         </div>
       </div>
@@ -5309,11 +5309,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           <h3 class="rvt-empty-state__title" tabindex="-1">${esc(t.title(esFiles.length))}</h3>
           <p class="rvt-empty-state__body">${esc(t.body)}</p>
           ${files ? `<ul class="rvt-empty-state__files" aria-label="Added files">${esFiles.map(f =>
-            `<li><button class="rvt-button rvt-button--sm rvt-button--normal rvt-empty-state__file" type="button" data-file="${esc(f)}" aria-label="Remove ${esc(f)}">${icon12('close')}<span>${esc(f)}</span></button></li>`).join('')}</ul>` : ''}
+            `<li><button class="rvt-button rvt-button--xs rvt-button--normal rvt-empty-state__file" type="button" data-file="${esc(f)}" aria-label="Remove ${esc(f)}">${icon12('close')}<span>${esc(f)}</span></button></li>`).join('')}</ul>` : ''}
         </div>
         <div class="rvt-empty-state__actions">
-          <button class="rvt-button rvt-button--lg rvt-button--strong" type="button"${files ? '' : ' data-es-browse'}>${esc(t.primary)}</button>
-          <button class="rvt-button rvt-button--lg rvt-button--normal" type="button">${esc(t.secondary)}</button>
+          <button class="rvt-button rvt-button--md rvt-button--strong" type="button"${files ? '' : ' data-es-browse'}>${esc(t.primary)}</button>
+          <button class="rvt-button rvt-button--md rvt-button--normal" type="button">${esc(t.secondary)}</button>
         </div>
       </div>
       <p class="sr-only" role="status" aria-live="polite"></p>
@@ -5405,7 +5405,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <ul class="rvt-dropdown__menu" id="dd-menu-header" aria-label="${esc(DD_HEADER.label)}">${DD_HEADER.items.map(l => ddItem(l, l === DD_HEADER.selected)).join('')}</ul>
       </div></div>`
     : `<div class="rvt-dropdown-stage rvt-dropdown-stage--app"><div class="rvt-dropdown rvt-dropdown--app" data-rvt-dropdown>
-        <button class="rvt-button rvt-button--strong rvt-button--xl" type="button" data-dropdown-toggle aria-expanded="false" aria-controls="dd-menu-app">${esc(DD_APP.button)}</button>
+        <button class="rvt-button rvt-button--strong rvt-button--lg" type="button" data-dropdown-toggle aria-expanded="false" aria-controls="dd-menu-app">${esc(DD_APP.button)}</button>
         <div class="rvt-dropdown__menu" id="dd-menu-app">
           <div class="rvt-dropdown__user">
             <span class="rvt-avatar rvt-avatar--64" aria-hidden="true"><svg viewBox="7 7 27 34" focusable="false"><path d="${TRIDENT}"/></svg></span>
@@ -5887,7 +5887,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ? `<figure class="rvt-list-hub__media"><img src="${LIST_HUB.image.src}" alt="${esc(LIST_HUB.image.alt)}" width="1320" height="660"></figure>`
       : layout === 'text'
         ? `<div class="rvt-list-hub__intro"><div class="rvt-list-hub__intro-text"><p class="rvt-list-hub__kicker">${esc(LIST_HUB.text.kicker)}</p><h3 class="rvt-list-hub__headline">${esc(LIST_HUB.text.headline)}</h3><p class="rvt-list-hub__lede">${esc(LIST_HUB.text.lede)}</p></div>
-          <a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(LIST_HUB.text.link)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a></div>`
+          <a class="rvt-link rvt-link--normal rvt-link--lg" href="#">${esc(LIST_HUB.text.link)}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg></a></div>`
         : '';
     const tagName = checklist ? 'section' : 'nav';
     return `<div class="rvt-list-hub-wrap"><${tagName} class="${cls}" aria-labelledby="lh-eyebrow">${lead}${list}</${tagName}></div>`;
@@ -6225,17 +6225,17 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-breadcrumbs a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
-    /* rvt-button: Size is the variant (Extra-large, Large, Medium, Small, largest first) and the Style radio picks Strong, Normal or Subtle.
+    /* rvt-button: Size is the variant (Large, Medium, Small, Extra-small, largest first) and the Style radio picks Strong, Normal or Subtle.
        The stage shows one row of five labelled buttons. Buttons hug their labels and the component has no Breakpoint=Desktop frame,
        so each size is capped at its own row width (measured, rounded up to the next 10px); the row wraps on narrow screens. */
     button: {
       maxWidth: 830, // Extra-large row (822px measured)
       variantLabel: 'Select size', // the dropdown picks the size, so it says so (default label is "Select type")
       variants: [
-        {id: 'xl', label: 'Extra-large'},
-        {id: 'lg', label: 'Large', maxWidth: 820}, // 814px measured
-        {id: 'md', label: 'Medium', maxWidth: 710}, // 703px measured
-        {id: 'sm', label: 'Small', maxWidth: 660} // 655px measured
+        {id: 'lg', label: 'Large'},
+        {id: 'md', label: 'Medium', maxWidth: 820}, // 814px measured
+        {id: 'sm', label: 'Small', maxWidth: 710}, // 703px measured
+        {id: 'xs', label: 'Extra-small', maxWidth: 660} // 655px measured
       ],
       option: {id: 'style', label: 'Style', choices: [
         {id: 'strong', label: 'Strong'},
@@ -6594,7 +6594,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'modal', label: 'Modal', maxWidth: 780} // no frame for the row of buttons: measured row width 771.5px, rounded up
       ],
       html: type => type === 'modal'
-        ? `<div class="rvt-dialog-triggers">${DIALOGS.map(d => `<button class="rvt-button rvt-button--lg rvt-button--normal" type="button" aria-haspopup="dialog" data-dialog-open="dialog-${d.id}">${esc(d.open)}</button>`).join('')}</div>
+        ? `<div class="rvt-dialog-triggers">${DIALOGS.map(d => `<button class="rvt-button rvt-button--md rvt-button--normal" type="button" aria-haspopup="dialog" data-dialog-open="dialog-${d.id}">${esc(d.open)}</button>`).join('')}</div>
           ${DIALOGS.map(d => dialogEl(d, 'modal')).join('')}`
         : `<div class="rvt-dialog-stack">${DIALOGS.map(d => dialogEl(d, 'default')).join('')}</div>`,
       wire: wireDialogs
@@ -7044,7 +7044,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           <h2 class="rvt-section-intro__title">${esc(s.title)}</h2>
           ${s.body ? `<p class="rvt-section-intro__body">${esc(s.body)}</p>` : ''}
         </div>
-        ${s.link ? `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(s.link)}${lpArrow}</a>` : ''}
+        ${s.link ? `<a class="rvt-link rvt-link--normal rvt-link--lg" href="#">${esc(s.link)}${lpArrow}</a>` : ''}
       </div>
       ${s.media ? `<div class="rvt-section-intro__media">${s.media}</div>` : ''}
       ${s.event ? `<div class="rvt-section-intro__event">${s.event}</div>` : ''}
@@ -7061,7 +7061,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         </div>
         ${t.body && t.body.length ? `<div class="rvt-text-essay__body">${t.body.map(b => b.h ? `<h${(t.level || 2) + 1} class="rvt-text-essay__subheading">${esc(b.h)}</h${(t.level || 2) + 1}>`
           : b.ul ? `<ul class="rvt-text-essay__list" role="list">${b.ul.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(b.p)}</p>`).join('')}</div>` : ''}
-        ${t.actions && t.actions.length ? `<div class="rvt-text-essay__actions">${t.actions.map(a => `<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">${esc(a)}${lpArrow}</a>`).join('')}</div>` : ''}
+        ${t.actions && t.actions.length ? `<div class="rvt-text-essay__actions">${t.actions.map(a => `<a class="rvt-link rvt-link--normal rvt-link--lg" href="#">${esc(a)}${lpArrow}</a>`).join('')}</div>` : ''}
       </div>
     </div>`;
   /* Index Page layout: Centered, with sticker, eyebrow, title, paragraphs and two buttons (an optional subheading; the list is left out). */
@@ -8397,7 +8397,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           if (!r.ok || cmsH.parentNode == null || document.getElementById('cms-example')) return;
           const intro = cmsH.nextElementSibling && cmsH.nextElementSibling.tagName === 'P' ? cmsH.nextElementSibling : cmsH;
           const p = document.createElement('p'); p.className = 'cms-example';
-          p.innerHTML = `<a class="rvt-button rvt-button--lg rvt-button--normal" id="cms-example" href="cms-form.html#${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">Open example${icon('linkExternal')}<span class="sr-only"> (opens in a new window)</span></a>`;
+          p.innerHTML = `<a class="rvt-button rvt-button--md rvt-button--normal" id="cms-example" href="cms-form.html#${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">Open example${icon('linkExternal')}<span class="sr-only"> (opens in a new window)</span></a>`;
           intro.after(p);
         }).catch(() => {}); }
       /* The compact CMS card is the jump button itself, so wireJump shows it. */
@@ -8927,7 +8927,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         image: {src: 'img/layout-details-commencement.webp', alt: 'Two graduates in caps and gowns hug at commencement in Memorial Stadium.'}}, () => listHubEl(kind, false, false));
       html = lpH(html, 'rvt-list-hub__headline', 2).replace(/lh-eyebrow/g, 'lh-' + key);
       if (kind === 'text') html = html.replace('<p class="rvt-list-hub__eyebrow"', '<p class="rvt-list-hub__eyebrow sr-only"');
-      if (kind === 'text' && !link) html = html.replace(/\s*<a class="rvt-link rvt-link--normal rvt-link--xl" href="#">[\s\S]*?<\/a>/, '');
+      if (kind === 'text' && !link) html = html.replace(/\s*<a class="rvt-link rvt-link--normal rvt-link--lg" href="#">[\s\S]*?<\/a>/, '');
       html = lbDrop(lbDrop(lbDrop(html, 'rvt-list-hub__kicker'), 'rvt-list-hub__lede'), 'rvt-list-hub__eyebrow');
       return lbBand(kind === 'single' ? 'Light' : o.theme, `<section class="wrap lp-sec lp-sec--head">${html}</section>`, true);
     };

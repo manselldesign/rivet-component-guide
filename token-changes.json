@@ -251,7 +251,7 @@
       }
     },
     {
-      "component": "Small Normal button — .rvt-button--small",
+      "component": "Extra-small Normal button — .rvt-button--small",
       "change": "Figma decision (2026-10-30): keep the Figma styling (same look as the larger Normal button, just smaller). The build gives small buttons a theme-ui border and accent text; match Figma instead.",
       "use": {
         "border": "same as .rvt-button (Normal)",
@@ -5757,29 +5757,29 @@
     },
     "componentSizes": [
       {
+        "name": "component/button/height-xs",
+        "css": "--rvt-component-button-height-xs",
+        "value": 24,
+        "codeToday": null,
+        "action": "add"
+      },
+      {
         "name": "component/button/height-sm",
         "css": "--rvt-component-button-height-sm",
-        "value": 24,
+        "value": 32,
         "codeToday": null,
         "action": "add"
       },
       {
         "name": "component/button/height-md",
         "css": "--rvt-component-button-height-md",
-        "value": 32,
+        "value": 40,
         "codeToday": null,
         "action": "add"
       },
       {
         "name": "component/button/height-lg",
         "css": "--rvt-component-button-height-lg",
-        "value": 40,
-        "codeToday": null,
-        "action": "add"
-      },
-      {
-        "name": "component/button/height-xl",
-        "css": "--rvt-component-button-height-xl",
         "value": 48,
         "codeToday": null,
         "action": "add"
@@ -7161,15 +7161,15 @@
       },
       {
         "before": "button/height/small",
-        "after": "component/button/height-sm"
+        "after": "component/button/height-xs"
       },
       {
         "before": "button/height/medium",
-        "after": "component/button/height-md"
+        "after": "component/button/height-sm"
       },
       {
         "before": "button/height/large",
-        "after": "component/button/height-xl"
+        "after": "component/button/height-lg"
       },
       {
         "before": "input/height/small",

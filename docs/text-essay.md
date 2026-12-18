@@ -138,7 +138,7 @@ Check these before the page goes live. Each one names who owns it.
 - **One column:** sticker, eyebrow, title, subheadings and body centered; the list stays left-aligned. One container, centered, max 640px (`layout/reading-width-sm`), full width on narrow screens. Nothing inside has its own width cap
 - **Two columns:** left-aligned. The body is one rich-text stream that flows into two columns (one on Mobile). Keep a subheading with its text; don't split a list item. Paragraphs max `layout/reading-width` (800px)
 - **Lists:** same text style as the body. Square bullets in `component/list/marker`, centered on the first line in a fixed 16px column
-- **Buttons:** `rvt-link` Normal, Extra-large, once below the body. Stacked on Mobile, `spacing/24` apart
+- **Buttons:** `rvt-link` Normal, Large, once below the body. Stacked on Mobile, `spacing/24` apart
 - **Parts:** all optional except the title. The author sets the title level (H2–H6); its style never changes. Space between parts is the lower part's top margin, so hiding a part never leaves a wrong gap
 - **Space on a page:** none of its own (open component). On a theme change the page adds `layout/section-edge` (128px, 72px Mobile) on that side
 
@@ -156,7 +156,7 @@ Check these before the page goes live. Each one names who owns it.
 | Gap between list items | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Bullet | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) |
 | Space above second subheading | `spacing/responsive/lg` (48px) | `spacing/responsive/md` (40px) | `spacing/responsive/lg` (36px) | `spacing/responsive/md` (32px) |
-| Buttons | `rvt-link` Normal, Extra-large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/responsive/lg` above (48px), `spacing/24` between (24px), centered | Below both columns, `spacing/responsive/xs` above (32px), `spacing/24` between (24px), left-aligned | `spacing/responsive/md` above (32px), stacked `spacing/24` apart, centered | Below the body, `spacing/responsive/xs` above (24px), stacked `spacing/24` apart, left-aligned |
+| Buttons | `rvt-link` Normal, Large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/responsive/lg` above (48px), `spacing/24` between (24px), centered | Below both columns, `spacing/responsive/xs` above (32px), `spacing/24` between (24px), left-aligned | `spacing/responsive/md` above (32px), stacked `spacing/24` apart, centered | Below the body, `spacing/responsive/xs` above (24px), stacked `spacing/24` apart, left-aligned |
 
 ### Before and after: sandbox vs. design
 

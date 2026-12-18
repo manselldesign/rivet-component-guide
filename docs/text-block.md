@@ -51,7 +51,7 @@ Shared rules: no background, border or shadow on the block or its rows. Rows are
 | H3 | `heading/lg/strong` (23 / 28px), `text/strong`, `spacing/responsive/md` above (40px) | `heading/lg/strong` (20 / 24px), `spacing/responsive/md` above (32px) |
 | Paragraph | `body/base/regular` (18 / 28px), `text/default`, `spacing/16` above (16px) under an H3 or another paragraph; `spacing/24` above (24px) when it sits right under a section heading, max width `layout/reading-width` (800px); images, tables, cards and other components keep the full content width | `body/base/regular` (16 / 24px), `spacing/16` above (16px); 16px right under a section heading |
 | List | `spacing/16` above (16px); `spacing/16` between lists (16px); list Size Large | `spacing/16` above (16px); `spacing/12` between lists (12px); list Size Medium |
-| CTA group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` apart (16px); button Link, Subtle, Extra-large | Same |
+| CTA group | `spacing/24` above (24px); buttons in a wrapping row, `spacing/16` apart (16px); button Link, Subtle, Large | Same |
 | Component row: image hub, quote, note, list hub, table, accordion, stats, cards | `spacing/responsive/xs` above (32px) | `spacing/responsive/xs` above (24px) |
 | Cards | Card Compact, Raised, Plain or Sticker (optional eyebrow, title, description). Grid of 3 columns when the row is 900px or wider, 2 from 600px, 1 below (columns follow the row's own width). `spacing/16` apart (16px), cards stretch to the tallest in the row. Up to 12 per grid | One column, `spacing/24` apart (24px) |
 | Nested types | Image hub Single; quote Default, Compact; alert Default; list hub Compact, Single; table Crimson, Default, not striped; stat Grid | Same, Mobile breakpoint |

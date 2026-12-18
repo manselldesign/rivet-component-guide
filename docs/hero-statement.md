@@ -68,7 +68,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Full-bleed photos:** the photo row ignores the page gutter and runs to the window's edges, up to 2560px wide, then centers. Beside the side menu it runs from the menu's edge to the window's right edge. Max 720px tall; extra width crops from the bottom. No sideways scroll
 - **Photo files:** uploads at least 2400 × 1200 (Single), 1200 × 1200 each (Double) or 800 × 800 each (Triple), matching the image production template. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
 - **Alignment:** text, buttons and metadata are centered
-- **Buttons:** primary `rvt-link` Strong, Extra-large, comes first (left on Desktop, top on Mobile); secondary is Normal with a `border/accent` border
+- **Buttons:** primary `rvt-link` Strong, Large, comes first (left on Desktop, top on Mobile); secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width, crop to fit, `spacing/8` apart
 - **Card:** `_rvt-hero-statement-card`: `component/hero/background`, `shadow/sm`. The whole card is the link
 - **Fluid type:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid

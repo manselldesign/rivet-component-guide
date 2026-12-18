@@ -73,7 +73,7 @@ In a page layout: the callout has no outside space and is an open component. It 
 | Title | `display/xs/strong` (26 / 32px, weight 700, width 110% `--rvt-font-width-semi-expanded`) | `display/xs/strong` (20 / 24px) |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `spacing/12` (12px) above, max width `layout/reading-width` (800px) | Same |
 | Button row | `spacing/responsive/xs` (32px) above | `spacing/responsive/xs` (24px on Mobile) above |
-| Buttons | `rvt-link` Normal, Extra-large, side by side, `spacing/16` gap | Stacked, each button hugs its label, left aligned, `spacing/16` gap |
+| Buttons | `rvt-link` Normal, Large, side by side, `spacing/16` gap | Stacked, each button hugs its label, left aligned, `spacing/16` gap |
 | Optional parts | Eyebrow, description, primary and secondary button can each be hidden | Same |
 
 ### Color by tone
