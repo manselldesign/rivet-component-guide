@@ -68,7 +68,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Field:** no fill, no radius, 1px `component/input/border` on all sides
 - **Value:** `body/sm/regular` (16 / 24px), `component/input/text`
 - **Resize handle:** readers drag the corner to make the field taller (`resize: vertical`, never shorter than 160px; the width always fills the container). The grip is `rvt-resize-12` (12px), `component/input/icon`, 2px in from the right and bottom, drawn over the browser's own grip
-- **Hover:** the field fills with `background/tint`, instantly (no fade)
+- **Hover:** the field fills with `background/tint`, with a 150ms ease-out fade
 - **Focus:** 2px `border/accent-strong` ring, 2px outside the field
 - **Disabled:** the field (border, value and grip) at 40% opacity, `cursor: not-allowed`, no hover, focus or resizing. Label, helper text and status message stay at full strength
 - **Label:** `heading/sm/strong` (16 / 20px, weight 700, width 110%), `text/strong`, `text/required` asterisk

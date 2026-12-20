@@ -4037,6 +4037,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   :is(.rvt-text-input__field,.rvt-input-group__field):focus-within{outline:var(--rvt-focus-ring-width) solid Highlight}
   :is(.rvt-tabs__tab,.rvt-tabs__item)[aria-selected="true"]:focus-visible{outline-color:CanvasText}
 }
+
+/* Audit F6 (2026-12-20): every color, fill and underline hover fades over 150ms ease-out (instant with reduced motion: the duration token drops to 0). */
+:is(.rvt-card__link-text,.rvt-card-event__link-text,.rvt-card-news__link-text,.rvt-card-profile__link-text,.rvt-card-feature__link-text,.rvt-hero-statement__card-link-text){text-decoration-line:underline;text-decoration-color:transparent}
+:is(.rvt-card__link-text,.rvt-card__arrow,.rvt-card-event__link-text,.rvt-card-event__arrow,.rvt-card-news__link-text,.rvt-card-news__arrow,.rvt-card-profile__link-text,.rvt-card-profile__arrow,.rvt-card-feature__link-text,.rvt-card-feature__arrow,.rvt-hero-statement__card-link-text,.rvt-radio__input,.rvt-radio__input::after,.rvt-checkbox__input,.rvt-text-input__field,.rvt-select__input,.rvt-textarea__input,.rvt-input-group__field){transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),text-decoration-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+@media (prefers-reduced-motion:reduce){:is(.rvt-card__link-text,.rvt-card__arrow,.rvt-card-event__link-text,.rvt-card-event__arrow,.rvt-card-news__link-text,.rvt-card-news__arrow,.rvt-card-profile__link-text,.rvt-card-profile__arrow,.rvt-card-feature__link-text,.rvt-card-feature__arrow,.rvt-hero-statement__card-link-text,.rvt-radio__input,.rvt-radio__input::after,.rvt-checkbox__input,.rvt-text-input__field,.rvt-select__input,.rvt-textarea__input,.rvt-input-group__field){transition:none}}
 </style>
 </head>
 <body>
@@ -7312,7 +7317,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
      (section intro + five cards, so the last row is uneven), card grid 2 (section intro + three cards), pagination, then the footer block: related content (two cards), contact card, quick links, footer.
      "Card type" picks which cards fill both grids: Category (feature cards with images or stickers), Default, Event, News or Profile. Each card type is its own
      sample page with "fake real" IU Bloomington content. Card photos are decorative stand-ins from this guide (Jenn picks final images). */
-  /* rvt-pagination, built from its Developer spec checklist: Back, Ellipsis, page numbers, Ellipsis, Forward (First and Last removed 2026-12-20). 32px items Desktop and Mobile (2026-12-10). */
+  /* rvt-pagination, built from its Developer spec checklist: First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last (First and Last icon-only, 2026-12-20). 32px items Desktop and Mobile (2026-12-10). */
   const PG_ICON = {
     first: ['M0.585785 8.00015L7 14.4144L8.41421 13.0002L3.41421 8.00015L8.41421 3.00015L7 1.58594L0.585785 8.00015Z', 'M6.58578 8.00015L13 14.4144L14.4142 13.0002L9.41421 8.00015L14.4142 3.00015L13 1.58594L6.58578 8.00015Z'],
     back: ['M9.73661 0.854492L3.69005 8.00044L9.73661 15.1464L11.2634 13.8545L6.30995 8.00044L11.2634 2.14638L9.73661 0.854492Z'],
@@ -7330,17 +7335,19 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* Both icon sizes are in the markup; CSS shows the 16px set from 768px up and the 12px set on phones. */
   const pgIcon = name => `<svg class="rvt-pagination__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${PG_ICON[name].map(d => `<path d="${d}"/>`).join('')}</svg>`
     + `<svg class="rvt-pagination__icon rvt-pagination__icon--sm" viewBox="0 0 12 12" aria-hidden="true" focusable="false">${PG_ICON12[name].map(d => `<path d="${d}"/>`).join('')}</svg>`;
-  /* Real-world order (2026-12-10): an Ellipsis shows only on a side where pages are skipped; Back is left out on page 1, Forward on the last page. */
+  /* Real-world order (2026-12-10): an Ellipsis shows only on a side where pages are skipped; First and Back are left out on page 1, Forward and Last on the last page. */
   const pgGap = `<li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>`;
   const paginationEl = (current, pages, last, label) => { const atStart = current === 1, atEnd = current === last; return `<nav class="rvt-pagination" aria-label="${esc(label)}">
       <ul class="rvt-pagination__list" role="list">
-        ${atStart ? '' : `<li><a class="rvt-pagination__item" href="#" aria-label="Previous page">${pgIcon('back')}</a></li>`}
+        ${atStart ? '' : `<li><a class="rvt-pagination__item" href="#" aria-label="First page">${pgIcon('first')}</a></li>
+        <li><a class="rvt-pagination__item" href="#" aria-label="Previous page">${pgIcon('back')}</a></li>`}
         ${pages[0] > 1 ? pgGap : ''}
         ${pages.map(n => n === current
           ? `<li><a class="rvt-pagination__item rvt-pagination__item--current" href="#" aria-current="page"><span class="sr-only">Page </span>${n}</a></li>`
           : `<li><a class="rvt-pagination__item" href="#"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
         ${pages[pages.length - 1] < last ? pgGap : ''}
-        ${atEnd ? '' : `<li><a class="rvt-pagination__item" href="#" aria-label="Next page">${pgIcon('forward')}</a></li>`}
+        ${atEnd ? '' : `<li><a class="rvt-pagination__item" href="#" aria-label="Next page">${pgIcon('forward')}</a></li>
+        <li><a class="rvt-pagination__item" href="#" aria-label="Last page, page ${last}">${pgIcon('last')}</a></li>`}
       </ul>
     </nav>`; };
   /* Pagination example on its details page: a working row. Every item is a real link (href="?page=N"); the example stops the link and
@@ -7356,6 +7363,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const gap = `<li><span class="rvt-pagination__item rvt-pagination__item--gap">${pgIcon('ellipsis')}<span class="sr-only">More pages</span></span></li>`;
     return `<nav class="rvt-pagination" aria-label="Events, pages">
       <ul class="rvt-pagination__list" role="list">
+        ${current === 1 ? '' : a(1, '', 'First page', pgIcon('first'), 'first')}
         ${current === 1 ? '' : a(current - 1, '', 'Previous page', pgIcon('back'), 'back')}
         ${start > 1 ? gap : ''}
         ${pages.map(n => n === current
@@ -7363,6 +7371,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           : `<li><a class="rvt-pagination__item" href="?page=${n}" data-pg="${n}" data-pg-key="p${n}"><span class="sr-only">Page </span>${n}</a></li>`).join('')}
         ${end < PG_TOTAL ? gap : ''}
         ${current === PG_TOTAL ? '' : a(current + 1, '', 'Next page', pgIcon('forward'), 'forward')}
+        ${current === PG_TOTAL ? '' : a(PG_TOTAL, '', `Last page, page ${PG_TOTAL}`, pgIcon('last'), 'last')}
       </ul>
     </nav>
     <p class="sr-only" aria-live="polite" data-pg-status></p>`;

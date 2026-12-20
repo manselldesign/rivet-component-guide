@@ -65,7 +65,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Body padding (open only) | `spacing/24` left, right and bottom (24px); none on top | Same |
 | Body text | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/default` (`#343c42`), text max width `layout/reading-width` (800px) | Same (16 / 24px) |
 | Body links | `text/link`, 1px underline at rest; hover and focus `text/brand-strong` with a 2px underline, 150ms color fade (the inline link style). Underline at the font's own position, no offset | Same |
-| Background, hover | `background/tint` (`#fdfaf7`), applies to whole item, open or closed | Same |
+| Background, hover | `background/tint` (`#fdfaf7`), applies to whole item, open or closed; 150ms ease-out fade | Same |
 | Focus | 2px `border/accent-strong` outline, 2px offset, around the header button (global `:focus-visible`) | Same |
 
 ### Before and after: sandbox vs. design

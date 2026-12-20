@@ -88,7 +88,7 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Options, space above | `spacing/4` (4px) when a status message shows (12px from the message in total); otherwise 0 | Same |
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
-| Hover | Instant. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent`. None when disabled | Same |
+| Hover | 150ms ease-out fade. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent`. None when disabled | Same |
 | Focus | 2px `border/accent-strong` ring 2px outside the circle (`focus-ring-offset`) | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |
@@ -103,6 +103,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Option text color** | #343c42 | `text/strong` #1f2528 (checkbox labels stay `text/default` #343c42) | Darken radio labels |
+| **Option text color** | #343c42 | `text/strong` #1f2528 (same as Checkbox option labels) | Darken radio labels |
 | **Group label, spacing** | Same as Checkbox | Same as Checkbox | See Checkbox rows |
 | **Status message** | No example | Alert above the options | Add status examples |

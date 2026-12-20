@@ -78,7 +78,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Raised = `shadow/sm`, no border. On hover anywhere on a Raised card the shadow deepens one step to `shadow/md` (150ms fade; instant with reduced motion). Both use `background/raised` fill. Hover, when the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset), instantly (no transition). Horizontal cards stack like Vertical on Mobile.
+Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Raised = `shadow/sm`, no border. On hover anywhere on a Raised card the shadow deepens one step to `shadow/md` (150ms fade; instant with reduced motion). Both use `background/raised` fill. Hover, when the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset), with a 150ms ease-out fade. Horizontal cards stack like Vertical on Mobile.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | Bottom metadata | `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags row | Own toggle. Subtle badges, `spacing/8` gap, wraps | Same |
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
-| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Instant, no transition. The border stays | Same |
+| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Fades over 150ms ease-out. The border stays | Same |
 | Focus | 2px `border/accent-strong` ring 2px outside the card (`focus-ring-offset`) | Same |
 
 ### Before and after: sandbox vs. design
