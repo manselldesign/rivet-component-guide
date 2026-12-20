@@ -3739,6 +3739,10 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 @container (min-width:600px){
   body.is-frame.has-rail :is(.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid:not(.rvt-section-intro__grid--dynamic)){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Four cards never sit 3 + 1 (2026-12-20): a text-block card grid with exactly 4 cards stays 2 across (2 x 2), matching the Details Page layout in Figma. */
+@container (min-width:900px){
+  .rvt-card-grid:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* Feature card grid type (CMS control "Grid type", 2026-12-11; renamed from Grid layout 2026-12-20). Two options; names don't depend on the page type.
    Even rows (default, no modifier; suggested for Card Grid pages): every card Vertical, the normal card row rules.
    Dynamic (rvt-section-intro__grid--dynamic; suggested for Index pages): 1 to 4 cards. The template sets each card's Orientation from the card count:
@@ -3853,9 +3857,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 }
 /* Card grid example only: the grid is drawn at its Figma Desktop width (--cg-w: 1488, or 1176 beside a side menu) so the row-width rules pick the same columns as on a page,
    then scaled to fit the guide's column (wireCardGridDemo). Under 768px it fills the stage (Mobile). */
-.cg-demo{overflow:hidden}
+.cg-demo{overflow:hidden;padding:var(--rvt-spacing-24);margin:calc(var(--rvt-spacing-24) * -1)} /* room for card shadows: the scaled canvas still clips sideways, but shadows are no longer cut off (2026-12-20) */
 .cg-demo__canvas{width:var(--cg-w);transform-origin:0 0;container-type:inline-size}
 .cg-demo--mobile .cg-demo__canvas{width:auto}
+.cg-demo.cg-demo--mobile{overflow:visible;padding:0;margin:0} /* Mobile is drawn at real size, so nothing needs clipping */
 
 /* rvt-series-nav example (2026-12-07). Figma rvt-series-nav: Breakpoint=Desktop 1400px, Mobile 375px; items _rvt-series-nav-item.
    Item: background/default, 1px border/default drawn inside (box-shadow inset) so heights match Figma (Desktop nav 104px).
@@ -7939,9 +7944,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       const mobile = window.innerWidth < 768;
       wrap.classList.toggle('cg-demo--mobile', mobile);
       if (mobile) { canvas.style.transform = ''; wrap.style.height = ''; return; }
-      const sc = Math.min(1, wrap.clientWidth / canvas.offsetWidth);
+      const pad = parseFloat(getComputedStyle(wrap).paddingTop) || 0; // shadow room around the canvas
+      const sc = Math.min(1, (wrap.clientWidth - pad * 2) / canvas.offsetWidth);
       canvas.style.transform = sc < 1 ? `scale(${sc})` : '';
-      wrap.style.height = Math.ceil(canvas.offsetHeight * sc) + 'px';
+      wrap.style.height = Math.ceil(canvas.offsetHeight * sc + pad * 2) + 'px';
     };
     fit();
     if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ro.observe(wrap); ro.observe(canvas); }
