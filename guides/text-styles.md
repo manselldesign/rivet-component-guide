@@ -47,16 +47,17 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 
 | Group | Weight (`wght`) | Width (`wdth`) | Extra axes | Tracking | Case |
 | --- | --- | --- | --- | --- | --- |
-| Display, strong | 700 | 110% | `YTAS` 720, `YTLC` 530 | none | as written |
+| Display, strong | 700 | 100% | `YTAS` 720, `YTLC` 530 | none | as written |
 | Display, caps | 825 | 100% | `slnt` -10 | none | uppercase |
 | Heading | 700 | 110% | `YTAS` 720, `YTLC` 530 | none | as written |
 | Body | 350 regular, 600 strong | 110% | none | none | as written |
 | Action | 350 regular, 600 strong | 110% | none | none | as written |
 | Link (sans) | 350 | 110% | none | none | as written, underlined |
-| Tag (Roboto Mono) | 350 regular, 600 strong | n/a | none | 1px; 2px for caps | caps styles uppercase |
+| Tag (Roboto Mono) | 350 regular, 600 strong | n/a | none | 0.5px; 2px for caps | caps styles uppercase |
 | Editorial (Crimson Pro) | 600 | n/a | none | none | as written |
 | Component: avatar | 600 | 100% | none | none | as written |
 | Component: number | 825 strong, 350 regular | 150% | none | none | as written |
+| Component: lockup | 700 names, 600 titles, 350 campus name | 90% unit name, 40% unit title | none | 0.25px on the two titles | titles and campus name uppercase |
 
 **Underlines, everywhere:** every text underline (hover, focus, selected and current-page states) is 2px, at the font's own underline position, with no offset: `text-decoration-thickness: 2px; text-underline-position: from-font; text-underline-offset: 0`.
 
@@ -65,7 +66,8 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 One exception: the image hub intro links use an underline that grows with their large serif text: 7.5% of the text size at rest and 11% on hover, rounded to whole pixels (4px and 6px on desktop, 3px and 4px on phones).
 
 - **Weights** are exact numbers: 350 regular, 600 strong, 700 bold (headings and display), 825 extra-heavy (caps accents and big numbers)
-- **Width 110%** on display, headings, body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph. Caps display stays at 100%: its heavy, slanted capitals are already wide
+- **Width 110%** on headings, body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph
+- **Width 100%** on all display text. Strong display is already large and bold, so it keeps its normal width. Caps display's heavy, slanted capitals are already wide
 - **Taller ascenders and lowercase** (`YTAS` 720, `YTLC` 530) on headings and strong display text make large text read more clearly. Caps display text doesn't need them: it has no lowercase, and the slant does the work instead
 - **Slant** -10 on caps display text is the one slanted style in the system
 
@@ -74,11 +76,11 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 ## Style groups
 | Group | Sizes | Rationale |
 | --- | --- | --- |
-| Display | 23–68 | For hero and marketing moments. Sizes run `3xl` (80 / 80px) and `2xl` (68 / 68px), both Hero – Statement headline only, then `xl`, `lg`, `md`, `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
+| Display | 23–80 | For hero and marketing moments. Sizes run `3xl` (80 / 80px) and `2xl` (68 / 68px), both Hero – Statement headline only, then `xl`, `lg`, `md`, `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
 | Heading | 12–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
 | Body | 12–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
 | Action | 14–20 | For buttons and controls. Semibold signals "you can click this." `strong-fixed` has tighter leading for compact controls |
-| Tag | 12–16 | Mono with added letter spacing (1px, 2px for caps) for badges, labels and metadata. Same line heights as body text at each size (12/16, 14/20, 16/24) Rule: tags are only for eyebrows, badges and metadata (dates, categories, notes). Descriptive text, like a stat's description, uses a heading or body style |
+| Tag | 12–16 | Mono with added letter spacing (0.5px, 2px for caps) for badges, labels and metadata. Same line heights as body text at each size (12/16, 14/20, 16/24) Rule: tags are only for eyebrows, badges and metadata (dates, categories, notes). Descriptive text, like a stat's description, uses a heading or body style |
 | Editorial | 23–54 | Serif voice for storytelling: quotes, pull quotes and feature intros |
 | Link | 14–18, plus `serif-xl` (54) | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph. `link/serif-xl/strong` matches `editorial/xl/strong` for links inside large editorial intros |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
@@ -314,12 +316,16 @@ The width and extra axes are separate properties, so set them next to the shorth
 
 | Group | After the `font` shorthand, also set |
 | --- | --- |
-| Display, strong | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)` |
+| Display, strong | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-heading)` |
 | Display, caps | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase` |
 | Heading | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)` |
 | Body, Action | `font-stretch: var(--rvt-font-width-semi-expanded)` |
 | Link (sans) | `font-stretch: var(--rvt-font-width-semi-expanded); text-decoration: underline` |
 | Tag | `letter-spacing: var(--rvt-font-tracking-sm)`; caps styles `letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase` |
+| Editorial, Link (serif) | Nothing for editorial. Serif link: `text-decoration: underline` |
+| Component: avatar | Nothing (normal width) |
+| Component: number | `font-stretch: 150%` (no width token yet) |
+| Component: lockup | Unit name `font-stretch: 90%`; unit title `font-stretch: 40%`; both titles `letter-spacing: var(--rvt-font-tracking-xs)`; titles and campus name `text-transform: uppercase` (no width tokens yet) |
 
 ```css
 .rvt-accordion__trigger {

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-20-container-1536">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-20-type-width">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -476,7 +476,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
    Always dark, in both page themes, like the hero. Below 1024px the rail becomes the prototype's
    in-flow disclosure under a compact bar (400ms max-height ease, content pushes down). */
 #rail-shell{--rail-pad:24px;--rail-bg:var(--rvt-color-base-main);--rail-rule:var(--rvt-color-base-ultra-dark);--rail-text:var(--rvt-color-base-ultra-light);--rail-ink:var(--rvt-color-base-ultra-light);--rail-accent:var(--rvt-color-brand-extra-light);--rail-strong:var(--rvt-color-brand-light);color-scheme:dark}
-:root{--rail-w:280px} /* v1.4 Bloomington A6: 280px so fewer labels wrap (2026-12-02; was 260) */
+:root{--rail-w:var(--rvt-layout-side-menu-width,280px)} /* layout/side-menu-width (280px) */
 body:not(.has-rail) #rail-shell{display:none}
 #rail{background:var(--rail-bg);color:var(--rail-text)}
 #rail ul{list-style:none;margin:0;padding:0}
@@ -1306,7 +1306,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-billboard__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-8) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-billboard__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__desc{margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
@@ -1405,7 +1405,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-callout__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-callout__title{max-width:920px;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
@@ -1601,9 +1601,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-profile__name{max-width:920px;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__credentials{max-width:920px;margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__role{max-width:920px;margin:0;padding-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
@@ -1914,7 +1914,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-callout__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-callout__title{margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__desc{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--callout-desc);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-xs)}
@@ -2254,7 +2254,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-component-card-feature-title);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-card-feature__title{margin:0;color:var(--rvt-component-card-feature-title);
-  font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-feature__link{color:inherit;text-decoration:none}
 /* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
 .rvt-card-feature__link-text{position:relative;z-index:2}
@@ -3548,7 +3548,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-section-intro__meta,.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-4);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-section-intro__title,.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
-  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 /* Body: body/base (18px Desktop, 16px Mobile) (2026-12-03). Title to body: spacing/responsive/3xs (16px Desktop, 12px Mobile) (2026-12-10). */
 .rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-responsive-3xs);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
@@ -3601,7 +3601,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__eyebrow{margin:0 0 var(--rvt-spacing-12);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay__body{margin-top:var(--te-body-top)}
 /* Centered type (2026-12-04, matches Figma): ONE container holds everything (sticker, eyebrow, title, body, buttons), centered and capped at 640px (layout/reading-width-sm,
    the Red Antler About intro line length; Figma uses 920). Nothing inside has its own cap; every part fills the container. Body text is centered; all text (body and list too) is text/brand. */
@@ -3613,7 +3613,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__subheading{color:var(--rvt-text-brand);text-align:center;break-after:avoid;
   font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay--two-col .rvt-text-essay__subheading{text-align:left;
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay__body p,.rvt-text-essay__list li{color:var(--rvt-text-brand);orphans:2;widows:2;
   font:var(--rvt-font-body-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay--two-col .rvt-text-essay__body p,.rvt-text-essay--two-col .rvt-text-essay__list li{
