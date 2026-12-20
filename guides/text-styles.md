@@ -56,6 +56,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 | Tag (Roboto Mono) | 350 regular, 600 strong | n/a | none | 0.5px; 2px for caps | caps styles uppercase |
 | Editorial (Crimson Pro) | 600 | n/a | none | none | as written |
 | Component: avatar | 600 | 100% | none | none | as written |
+| Component: required marker | 700 | 110% | `slnt` -10 | none | as written |
 | Component: number | 825 strong, 350 regular | 150% | none | none | as written |
 | Component: lockup | 700 names, 600 titles, 350 campus name | 90% unit name, 40% titles and campus name | none | 0.25px on the two titles | titles and campus name uppercase |
 
@@ -324,6 +325,7 @@ The width and extra axes are separate properties, so set them next to the shorth
 | Tag | `letter-spacing: var(--rvt-font-tracking-sm)`; caps styles `letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase` |
 | Editorial, Link (serif) | Nothing for editorial. Serif link: `text-decoration: underline` |
 | Component: avatar | Nothing (normal width) |
+| Component: required marker | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: "slnt" var(--rvt-font-slant-standard)` |
 | Component: number | `font-stretch: var(--rvt-component-stat-number-width)` (150%) |
 | Component: lockup | Unit name `font-stretch: var(--rvt-component-lockup-unit-name-width)` (90%); unit title, campus title and campus name `font-stretch: var(--rvt-component-lockup-title-width)` (40%); both titles `letter-spacing: var(--rvt-font-tracking-xs)`; titles and campus name `text-transform: uppercase` |
 
