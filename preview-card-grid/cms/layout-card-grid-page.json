@@ -443,12 +443,12 @@
             {
              "id": "gridLayout",
              "type": "radio",
-             "label": "Grid layout",
+             "label": "Grid type",
              "options": [
               "Dynamic",
-              "All vertical"
+              "Even rows"
              ],
-             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). All vertical lines up same-size cards, up to 12 (suggested on Card grid pages).",
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). Even rows lines up same-size cards, up to 12; Cards per row sets how many across (suggested on Card Grid pages).",
              "reveals": {
               "Dynamic": [
                {
@@ -510,7 +510,7 @@
                 "collapsed": true
                }
               ],
-              "All vertical": [
+              "Even rows": [
                {
                 "id": "cards",
                 "type": "multiple",
@@ -571,19 +571,19 @@
                }
               ]
              },
-             "default": "All vertical"
+             "default": "Even rows"
             }
            ],
            "Category, stickers": [
             {
              "id": "gridLayout",
              "type": "radio",
-             "label": "Grid layout",
+             "label": "Grid type",
              "options": [
               "Dynamic",
-              "All vertical"
+              "Even rows"
              ],
-             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). All vertical lines up same-size cards, up to 12 (suggested on Card grid pages).",
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). Even rows lines up same-size cards, up to 12; Cards per row sets how many across (suggested on Card Grid pages).",
              "reveals": {
               "Dynamic": [
                {
@@ -626,7 +626,7 @@
                 "collapsed": true
                }
               ],
-              "All vertical": [
+              "Even rows": [
                {
                 "id": "cards",
                 "type": "multiple",
@@ -668,7 +668,7 @@
                }
               ]
              },
-             "default": "All vertical"
+             "default": "Even rows"
             }
            ],
            "Default": [
@@ -892,58 +892,129 @@
            ],
            "News": [
             {
-             "id": "cards",
-             "type": "multiple",
-             "label": "Cards, up to 12",
-             "itemLabel": "Card",
-             "fields": [
-              {
-               "id": "image",
-               "type": "file",
-               "label": "Image",
-               "required": true,
-               "help": "JPG or WEBP, 900 × 600px."
-              },
-              {
-               "id": "alt",
-               "type": "text",
-               "label": "Alt text",
-               "required": true,
-               "help": "Say what the photo shows, like 'Students studying in the library'."
-              },
-              {
-               "id": "date",
-               "type": "text",
-               "label": "Date",
-               "required": true,
-               "help": "Like 'March 4, 2026'."
-              },
-              {
-               "id": "title",
-               "type": "text",
-               "label": "Title",
-               "required": true,
-               "help": "Limit to a short phrase.",
-               "summary": true
-              },
-              {
-               "id": "description",
-               "type": "textarea",
-               "label": "Description",
-               "help": "Optional. One or two sentences.",
-               "maxChars": 160
-              },
-              {
-               "id": "link",
-               "type": "link",
-               "label": "Link",
-               "required": true,
-               "help": "The whole card links here."
-              }
+             "id": "gridLayout",
+             "type": "radio",
+             "label": "Grid type",
+             "options": [
+              "Lead + list",
+              "Even rows"
              ],
-             "min": 1,
-             "max": 12,
-             "collapsed": true
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). Even rows lines up same-size cards, up to 12; Cards per row sets how many across (suggested on Card Grid pages).",
+             "reveals": {
+              "Lead + list": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, 3 or 4",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 },
+                 {
+                  "id": "date",
+                  "type": "text",
+                  "label": "Date",
+                  "required": true,
+                  "help": "Like 'March 4, 2026'."
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 3,
+                "max": 4,
+                "collapsed": true
+               }
+              ],
+              "Even rows": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 12",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 },
+                 {
+                  "id": "date",
+                  "type": "text",
+                  "label": "Date",
+                  "required": true,
+                  "help": "Like 'March 4, 2026'."
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 12,
+                "collapsed": true
+               }
+              ]
+             },
+             "default": "Even rows"
             }
            ],
            "Profile": [

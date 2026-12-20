@@ -42,11 +42,11 @@ In a grid, feature cards sit close together (4px apart), so the row reads as one
 > - **Opposite color:** a crimson card on a light page pulls the eye, so the main topics stand out from Default cards
 > - **Dynamic grid:** mixes one wide card with tall ones, so a short row of big topics doesn't read like another list
 >
-> Use All vertical on pages that are mostly cards, like a Card grid page, so the cards line up evenly.
+> Use Even rows on pages that are mostly cards, like a Card Grid page, so the cards line up evenly.
 
-### Grid layout
+### Grid type
 - **Dynamic:** Up to 4 cards. The first card runs wide across the top and the rest sit below it, tall. With 2 cards, both run wide. Suggested for Index pages
-- **All vertical:** Up to 12 same-size cards in even rows. Suggested for Card grid pages
+- **Even rows (2, 3 or 4 across):** Up to 12 same-size cards. Suggested for Card Grid pages
 
 ### Optional parts
 - **Badge:** One short label, like "New"
@@ -102,7 +102,7 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `font/tracking/xl`), `component/card-feature/title`, `spacing/4` below | Same |
 | Title | `display/2xs/strong` (weight 700, width 100% `font/width/normal`), `component/card-feature/title`. Fluid: sized by the width of its own text column (the body's content box, a container), not the window. 20 / 24px at 320px or less, 23 / 28px at 400px or more, whole pixels in between; line height snaps to the 4px grid | Same rule: most phone cards land on 20 / 24px |
 | Horizontal width rules | Decided by the card's own width (container query), not the window. 832px or wider: picture column 46.4286% (up to 650px), at least 650:467 tall. 520 to 831px: picture column 40%, at least square, 118px sticker. Under 520px: stacks like Vertical, picture on top at 3:2. The title size follows the fluid title rule | Same |
-| In a grid | Grid layout (set on the card grid, not the card): **Dynamic** sets each card's orientation from the card count; **All vertical** keeps every card Vertical. See [Card grid](#card-grid) | One card per row |
+| In a grid | Grid type (set on the card grid, not the card): **Dynamic** sets each card's orientation from the card count; **Even rows** keeps every card Vertical. See [Card grid](#card-grid) | One card per row |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `component/card-feature/text`, `spacing/12` (12px) above | Same as Desktop |
 | Description (Horizontal) | Up to 750px wide | Stacks like Vertical |
 | Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/arrow-border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |

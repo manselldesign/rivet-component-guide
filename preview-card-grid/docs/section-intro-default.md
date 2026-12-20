@@ -30,8 +30,8 @@ A heading block that opens a section of a page, with an optional tag, short intr
 
 ### Cards
 One kind of card for the whole grid. Never mix kinds. The [Card grid](#card-grid) sets the grid type and how many cards show.
-- **Feature cards:** Big, image-led highlights, like "Find your people"
-- **News cards:** Stories with a date, like campus news
+- **Feature cards:** Big, image-led highlights, like "Find your people". Dynamic mixes wide and tall cards
+- **News cards:** Stories with a date, like campus news. Lead + list puts one top story beside a short list
 - **Default cards:** Resources and services, like advising or housing
 
 ### Alignment

@@ -3737,8 +3737,8 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 @container (min-width:600px){
   body.is-frame.has-rail :is(.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid:not(.rvt-section-intro__grid--dynamic)){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* Feature card grid layout (CMS control "Grid layout", 2026-12-11). Two options; names don't depend on the page type.
-   All vertical (default, no modifier; suggested for Card Grid pages): every card Vertical, the normal card row rules.
+/* Feature card grid type (CMS control "Grid type", 2026-12-11; renamed from Grid layout 2026-12-20). Two options; names don't depend on the page type.
+   Even rows (default, no modifier; suggested for Card Grid pages): every card Vertical, the normal card row rules.
    Dynamic (rvt-section-intro__grid--dynamic; suggested for Index pages): 1 to 4 cards. The template sets each card's Orientation from the card count:
      1 or 2 cards: Horizontal, one per row.
      3 cards: Horizontal, Vertical, Vertical. From 600px of row width: card 1 across the top, cards 2 and 3 side by side below.
@@ -5918,9 +5918,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     [{tag: 'Careers', title: 'More than 200 employers come to campus for the fall career fair', iso: '2026-10-30', date: 'Oct 30, 2026', tags: []},
       'img/layout-details-career-fair.webp', 'Students lean over a table to sign in at a campus career fair.']
   ];
+  const SI_NEWS_LEAD = SI_NEWS.concat([[{tag: 'Campus life', title: 'Welcome Week brings thousands of new Hoosiers to campus', iso: '2026-08-20', date: 'Aug 20, 2026', tags: []},
+    'img/index-card-news-02.webp', 'Two students in crimson shirts sit on the floor of their residence hall room, looking at a notebook together.']]);
   const noBadge = (html, cls) => html.replace(new RegExp(`\\s*<span class="rvt-badge ${cls}">[\\s\\S]*?<\/span>`), '');
   const siFeature = (f, o = 'vertical') => noBadge(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl(o === 'horizontal' ? 'horizontal' : 'vertical', 'image')), f.img, '', f.focus), 'rvt-card-feature__badge');
-  /* Feature card Grid layout (CMS radio, 2026-12-11): 'dynamic' or 'vertical' (All vertical). Returns each card's Orientation, in CMS order. */
+  /* Feature card Grid layout (CMS radio, 2026-12-11): 'dynamic' or 'vertical' (Even rows). Returns each card's Orientation, in CMS order. */
   const featureGridOrient = (layout, n) => {
     const H = 'horizontal', V = 'vertical';
     if (layout !== 'dynamic') return Array(n).fill(V);
@@ -5952,10 +5954,13 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
     .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
   const sectionIntroSlotEl = (content, align) => {
-    const copy = /^feature/.test(content) ? 'featured' : {news: 'default', default: 'plain', list: 'plain', stats: 'image', intro: 'plain'}[content];
+    const copy = /^feature/.test(content) ? 'featured' : /^news/.test(content) ? 'default' : {news: 'default', default: 'plain', list: 'plain', stats: 'image', intro: 'plain'}[content];
     const s = {...SECTION_INTRO[copy], align};
     const fm = /^feature-(dynamic|vertical)-([1-4])$/.exec(content); /* Feature cards: Grid layout + card count */
     if (fm) { const n = +fm[2], o = featureGridOrient(fm[1], n); return lpSectionIntro(s, SI_FEATURES.slice(0, n).map((f, i) => siFeature(f, o[i])), featureGridClass(fm[1])); }
+    const lm = /^news-lead-([34])$/.exec(content); /* News cards: Lead + list, 3 or 4 cards (2026-12-20) */
+    if (lm) return lpSectionIntro(s, SI_NEWS_LEAD.slice(0, +lm[1]).map((n, i) => noBadge((i ? lpNewsH : lpNews)(n[0], n[1], n[2]), 'rvt-card-news__featured')), 'cards rvt-section-intro__grid--lead-list')
+      .replace(/(rvt-section-intro__grid--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-section-intro__lead">');
     if (content === 'news') return lpSectionIntro(s, SI_NEWS.map(siNews), 'default');
     if (content === 'default') return lpSectionIntro({...s, meta: 'Student services', title: 'Help when you need it', body: 'From advising to housing to health care, these offices are here for you.', link: 'All student services'}, SI_DEFAULTS.map(siDefault), 'cards');
     if (content === 'list') return lpSectionIntro({...s, meta: 'Academics', title: 'Find your major', body: 'Explore a few of the more than 200 majors at IU Bloomington.', link: 'All degrees', media: listHubEl('single', false, false)});
@@ -6022,6 +6027,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'feature-dynamic-3', label: 'Feature cards, Dynamic, 3 cards'},
         {id: 'feature-dynamic-2', label: 'Feature cards, Dynamic, 2 cards'},
         {id: 'feature-vertical-3', label: 'Feature cards, 3 across'},
+        {id: 'news-lead-4', label: 'News cards, Lead + list, 4 cards'},
+        {id: 'news-lead-3', label: 'News cards, Lead + list, 3 cards'},
         {id: 'news', label: 'News cards, 3 across'},
         {id: 'default', label: 'Default cards, 3 across'},
         {id: 'list', label: 'List hub'},
@@ -6976,6 +6983,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const lpWith = (store, key, data, fn) => { const old = store[key]; store[key] = data; try { return fn(); } finally { store[key] = old; } };
   /* News cards in a layout link out to the news site: the arrow is rvt-arrow-up-right, and there are no tag badges under the date. */
   const lpNews = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('vertical', 'image', 'outlined'))
+    .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${img}" alt="${esc(alt)}"`)
+    .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
+    .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`);
+  /* Horizontal News card for the Lead + list grid type (2026-12-20): same treatment as lpNews. */
+  const lpNewsH = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('horizontal', 'image', 'outlined'))
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${img}" alt="${esc(alt)}"`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
     .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`);
@@ -8848,7 +8860,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       if (type === 'Event') { c.time = lbT(c.time) || smp.time; c.place = lbT(c.place) || smp.place; }
       if (type === 'Profile') c.jobTitle = lbT(c.jobTitle) || smp.jobTitle;
       if (type === 'Feature') return lbStrip(siFeature({eyebrow: lbT(c.eyebrow), title, desc, img: lbPic(i), focus: ''}, o));
-      if (type === 'News') { const d = lbDate(c.date); return lbStrip(noBadge(lpNews({tag: lbT(c.eyebrow), title, iso: d.iso, date: d.date, tags: []}, lbPic(i), ''), 'rvt-card-news__featured')); }
+      if (type === 'News') { const d = lbDate(c.date); return lbStrip(noBadge((o === 'horizontal' ? lpNewsH : lpNews)({tag: lbT(c.eyebrow), title, iso: d.iso, date: d.date, tags: []}, lbPic(i), ''), 'rvt-card-news__featured')); }
       if (type === 'Event') { const d = lbDate(c.date); return lbStrip(cgEvent({id: `lb${key}-${i}`, tag: '', title, ...d, time: lbT(c.time), place: lbT(c.place), tags: []}, i)); }
       if (type === 'Profile') return lbStrip(cgProfile({...PROFILES.image, id: String(i % 9 + 1), tag: '', name: title, role: lbT(c.jobTitle), email: lbT(c.email) || PROFILES.image.email, tags: []}).replace(/cp-tags-\d+/g, `cp-tags-${key}-${i}`));
       /* Default and Compact: Picture = Image, Sticker or None; optional Featured badge, list, metadata and tags. */
@@ -8888,18 +8900,20 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const lbCardGrid = (s, key) => {
       const src = lbO(s.source), feed = lbV(s.source) === 'Automatic page feed', ct = lbO(src.cardType), type = lbV(src.cardType) || 'Feature';
       const dynamic = !feed && type === 'Feature' && (lbV(ct.gridLayout) || 'Dynamic') === 'Dynamic';
+      const leadList = !feed && type === 'News' && lbV(ct.gridLayout) === 'Lead + list'; /* News Grid type (2026-12-20) */
       let cards = feed ? Array.from({length: +lbV(src.count) || 6}, (_, i) => ({...LB_FEED[i % LB_FEED.length], title: type === 'Profile' ? LB_NAMES[i % 9] : LB_FEED[i % LB_FEED.length].title}))
-        : (type === 'Feature' ? lbO(ct.gridLayout).cards : ct.cards) || [];
-      if (dynamic) cards = cards.slice(0, 4);
+        : (lbO(ct.gridLayout).cards || ct.cards || []);
+      if (dynamic || leadList) cards = cards.slice(0, 4);
       const side = frameQuery.get('sidenav') !== '0';
-      const orient = dynamic ? featureGridOrient('dynamic', cards.length) : [];
+      const orient = dynamic ? featureGridOrient('dynamic', cards.length) : leadList ? cards.map((_, i) => i ? 'horizontal' : 'vertical') : [];
       const html = cards.map((c, i) => lbCard(type, c, i, orient[i] || 'vertical', key));
-      const grid = (dynamic ? featureGridClass('dynamic') : `${type === 'Feature' ? 'featured' : 'cards'} rvt-section-intro__grid--cols-${lbV(s.cardsPerRow) || '3'}`) + (side ? ' rvt-section-intro__grid--side-menu' : '');
+      const grid = (dynamic ? featureGridClass('dynamic') : leadList ? 'cards rvt-section-intro__grid--lead-list' : `${type === 'Feature' ? 'featured' : 'cards'} rvt-section-intro__grid--cols-${lbV(s.cardsPerRow) || '3'}`) + (side ? ' rvt-section-intro__grid--side-menu' : '');
       const intro = lbOn(s.showIntro), it = lbO(s.showIntro);
       const inner = intro
         ? lpSectionIntro({meta: lbT(it.introEyebrow), title: lbT(it.introTitle) || 'Section title', body: lbT(it.introTeaser), link: lbOn(it.showLinks) ? lbLabels(lbO(it.showLinks).links)[0] : ''}, html, grid)
         : `<div class="rvt-section-intro rvt-section-intro--left"><ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${html.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
-      return lbBand(s.theme, `<section class="wrap lp-sec${intro ? ' lp-sec--head' : ''}">${inner}</section>`, intro);
+      const body = inner.replace(/(rvt-section-intro__grid--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-section-intro__lead">');
+      return lbBand(s.theme, `<section class="wrap lp-sec${intro ? ' lp-sec--head' : ''}">${body}</section>`, intro);
     };
     const lbEssay = s => {
       const body = /<[a-z][\s\S]*>/i.test(String(s.body || '')) ? lbBlocks(String(s.body)) : String(s.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => /^#+\s/.test(p) ? {h: p.replace(/^#+\s*/, '')} : {p});

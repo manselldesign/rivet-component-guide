@@ -14,6 +14,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 - **Intro, optional:** a tag, a title, a short description and a link, above the cards. Left or Centered
 - **Grid type:** how the cards are arranged. 2 across, 3 across, 4 across, Dynamic (Feature cards only) or Lead + list (News cards only)
 - **Cards:** how many cards the grid shows. The choices follow the grid type
+- **In the CMS:** Grid type is Even rows, Dynamic (Feature cards) or Lead + list (News cards). With Even rows, Cards per row picks 2, 3 or 4 across
 - **Card:** one card type for the whole grid: Default, Compact, Feature, News, Event or Profile. The contact card isn't part of the grid; it has its own spot in the footer block
 - **Side menu:** set by the page. Beside a side menu the grid is narrower and shows fewer cards across
 

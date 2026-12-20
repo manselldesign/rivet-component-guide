@@ -388,7 +388,8 @@ const start = (CMS, LIB) => {
   /* Cards per row (2026-12-15): the Dynamic feature grid makes its own rows, and side navigation caps every grid at 2 across, so say so. */
   const cardsPerRowNote = path => { const c = get(path) || {}, src = c.source || {}, ct = (src && src.cardType) || {};
     const dynamic = V(src) !== 'Automatic page feed' && (V(ct) || 'Feature') === 'Feature' && (V(ct.gridLayout) || 'Dynamic') === 'Dynamic';
-    return dynamic ? 'dynamic' : !state.hideNav ? 'sidenav' : ''; };
+    const leadList = V(src) !== 'Automatic page feed' && V(ct) === 'News' && V(ct.gridLayout) === 'Lead + list';
+    return dynamic ? 'dynamic' : leadList ? 'lead-list' : !state.hideNav ? 'sidenav' : ''; };
   /* One field. path = where its value lives in state. ctx.stat: inside a stat group (stickers optional there). */
   const fieldHTML = (f, path, ctx = {}) => {
     if (f.type === 'heading') return `<h2 class="heading">${esc(f.text === 'Index Page' ? 'Page' : f.text)}</h2>`;
@@ -397,7 +398,7 @@ const start = (CMS, LIB) => {
     /* A control shown for the first time (a new type, a box just checked) starts on its CMS default. Cards carry over when the card type changes. */
     if (get(p) === undefined && f.type !== 'heading') {
       const parent = get(path) || {};
-      const carried = f.id === 'cards' ? (parent.cards || (parent.gridLayout || {}).cards) : null;
+      const carried = f.id === 'cards' ? (parent.cards || (parent.gridLayout || {}).cards || (get(path.slice(0, -1)) || {}).cards) : null; /* News cards moved under Grid type (2026-12-20) */
       setAt(p, carried ? clone(carried) : f.id === 'cards' ? [1, 2, 3].map(n => ({title: 'Card ' + n})) : f.type === 'sticker' ? stkStart(p, ctx) : initField(f));
     }
     const val = V(get(p));
@@ -428,7 +429,8 @@ const start = (CMS, LIB) => {
         return `<div class="field">${label}<select id="${id}" data-path="${esc(P(p))}">${f.options.map(o => `<option value="${esc(optVal(o))}"${optVal(o) === val ? ' selected' : ''}>${esc(optText(o, f.id))}</option>`).join('')}</select>
           ${note ? `<p class="field__note">${esc(note)}</p>` : ''}${help}${reveal(revealsFor(f, val))}</div>`;
       }
-      case 'radio': if (f.id === 'cardsPerRow') { const note = cardsPerRowNote(path); if (note === 'dynamic') return `<div class="field"><span class="field__label">${esc(f.label)}</span><p class="field__help">Set by the Dynamic grid layout below: it mixes wide and tall cards in its own rows. To pick cards per row, set Grid layout to All vertical.</p></div>`; }
+      case 'radio': if (f.id === 'cardsPerRow') { const note = cardsPerRowNote(path); if (note === 'dynamic') return `<div class="field"><span class="field__label">${esc(f.label)}</span><p class="field__help">Set by the Dynamic grid type below: it mixes wide and tall cards in its own rows. To pick cards per row, set Grid type to Even rows.</p></div>`;
+        if (note === 'lead-list') return `<div class="field"><span class="field__label">${esc(f.label)}</span><p class="field__help">Set by the Lead + list grid type below: one big story with the others stacked beside it. To pick cards per row, set Grid type to Even rows.</p></div>`; }
       return `<div class="field"><span class="field__label" id="${id}-l">${esc(f.label)}</span><div class="seg" role="group" aria-labelledby="${id}-l">${f.options.map(o =>
           `<button type="button" data-path="${esc(P(p))}" data-val="${esc(optVal(o))}" aria-pressed="${optVal(o) === val}">${esc(optText(o, f.id))}</button>`).join('')}</div>${help}${reveal(revealsFor(f, val))}</div>`;
       case 'multiple': return multipleHTML(f, p, ctx);

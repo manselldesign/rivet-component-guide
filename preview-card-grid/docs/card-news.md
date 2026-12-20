@@ -34,6 +34,11 @@ Previews one story, like a research discovery, a faculty award or a campus updat
 - **Vertical:** In grids of two to four cards across
 - **Horizontal:** Picture beside the text. Use it in a single-column list of stories. It stacks to vertical on phones
 
+### Grid type
+Set on the [Card grid](#card-grid), not the card.
+- **Lead + list:** 3 or 4 cards. The top story runs big on the left; the rest stack beside it as Horizontal cards with no tags. Suggested for top news on Index pages
+- **Even rows (2, 3 or 4 across):** Up to 12 same-size cards. Suggested for Card Grid pages
+
 ### Optional parts
 - **Details:** Include only what you have: badge, top category, arrow, bottom details and tags
 - **Badge:** One short label, like "Featured"
