@@ -707,6 +707,17 @@
           "help": "Optional. A heading and a sentence or two above the cards. Suggested: on.",
           "reveals": [
            {
+            "id": "introAlignment",
+            "type": "radio",
+            "label": "Alignment",
+            "options": [
+             "Left",
+             "Centered"
+            ],
+            "default": "Left",
+            "help": "Left for most sections. Centered for short, high-level ones, like news on a home page. Suggested: Left."
+           },
+           {
             "id": "introEyebrow",
             "type": "text",
             "label": "Eyebrow",
@@ -717,7 +728,8 @@
             "type": "text",
             "label": "Title",
             "required": true,
-            "help": "Limit to a few words or a short phrase."
+            "help": "Under 40 characters. Say what the cards are, like 'Upcoming events'.",
+            "maxChars": 40
            },
            {
             "id": "introTeaser",
@@ -797,7 +809,7 @@
            "3",
            "4"
           ],
-          "help": "Phones always show one card per row. Suggested: 3.",
+          "help": "Even rows only; Dynamic and Lead + list set their own columns. Pick full rows: 2 per row = 2, 4 or 6 cards; 3 = 3, 6 or 9; 4 = 4, 8 or 12. Phones always show one card per row. Suggested: 3.",
           "default": "3"
          },
          {
@@ -1566,17 +1578,26 @@
              "default": "Feature"
             },
             {
-             "id": "count",
+             "id": "rows",
              "type": "dropdown",
-             "label": "Number of cards",
-             "options": [
-              "3",
-              "6",
-              "9",
-              "12"
-             ],
+             "label": "Number of rows",
              "required": true,
-             "default": "6"
+             "help": "Full rows only, up to 3. Cards = rows × cards per row. Suggested: 2.",
+             "options": [
+              {
+               "value": "1",
+               "label": "1 row"
+              },
+              {
+               "value": "2",
+               "label": "2 rows (suggested)"
+              },
+              {
+               "value": "3",
+               "label": "3 rows"
+              }
+             ],
+             "default": "2"
             }
            ]
           },

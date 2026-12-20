@@ -74,16 +74,17 @@ Build every option below. The CMS and the page template set them, so editors nev
 
 | Option | Values | Card types | Number of cards | Class | Set by |
 | --- | --- | --- | --- | --- | --- |
-| **Grid type** | 2 across | Any | 2, 4 or 6 | `--cols-2` | CMS: Grid type Even rows, Cards per row 2 |
-| | 3 across (default) | Any | 3, 6 or 9 | `--cols-3` (or no modifier) | CMS: Grid type Even rows, Cards per row 3 |
-| | 4 across | Any | 4, 8 or 12 | `--cols-4` | CMS: Grid type Even rows, Cards per row 4 |
+| **Grid type** | 2 across | Any | 2, 4 or 6 | `--cols-2` | CMS: Cards per row 2 (Even rows) |
+| | 3 across (default) | Any | 3, 6 or 9 | `--cols-3` (or no modifier) | CMS: Cards per row 3 (Even rows) |
+| | 4 across | Any | 4, 8 or 12 | `--cols-4` | CMS: Cards per row 4 (Even rows) |
 | | Dynamic | Feature only | 2, 3 or 4 | `--dynamic` | CMS: Grid type Dynamic |
 | | Lead + list | News only | 3 or 4 | `--lead-list` | CMS: Grid type Lead + list |
 | **Card** | Default, Compact, Feature, News, Event, Profile | One type per grid | | The card's own class | CMS: Card type |
+| **Card source** | Pick cards / Automatic page feed | Any | Feed: 1, 2 or 3 full rows | | CMS: Card source, Number of rows |
 | **Side menu** | Yes / No | Any | | `--side-menu` | The page template |
 | **Intro** | On / Off | Any | | | CMS: Show intro? (off inside a Section intro) |
-| **Intro alignment** | Left / Centered | Any | | To confirm | To confirm (not in the CMS yet) |
-| **Intro link** | On / Off. A Normal, Large link beside the intro, aligned right | Any | | | To confirm (not in the CMS yet) |
+| **Intro alignment** | Left / Centered | Any | | `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
+| **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right | Any | | | CMS: Show button? (under Show intro?) |
 | **Theme** | Light, Dark, Crimson | Any | | The section's theme class | CMS: section theme |
 
 Shared rules: no background, border or shadow on the grid itself. No outside margin. Cards keep their own specs. The CMS "Grid type" puts one modifier on the grid (`rvt-section-intro__grid`); the page template adds `--side-menu` on pages with a side menu. Columns follow the row's own width (CSS container queries), not the window.
@@ -137,3 +138,71 @@ Where the current sandbox build differs from this spec. Checked December 20, 202
 | **Side menu** | Not built | `--side-menu`: 2 across at most; a leftover card sits alone on the left at the same width | Add the side menu modifier |
 | **Equal heights** | Each card fills the row height (`height: 100%`), but text rows inside cards don't line up | Cards share three rows (picture, main text, foot) with CSS subgrid, so every first meta line starts at the same height | Add the subgrid rows |
 | **Extra grid types** | `--sidebar` (1/3 + 2/3) and `--collapse` (no gap) | Not part of the card grid | Keep them on `rvt-grid` for page layout; don't use them for cards |
+
+## CMS suggestions
+
+Suggestions for how the card grid's fields could work in the WCMS (Cascade CMS), top to bottom. Fields marked ↳ only appear after the choice above them is turned on.
+
+| Field | Type | Required | Note for editors |
+| --- | --- | --- | --- |
+| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
+| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Light for most sections. Crimson for the one or two that matter most |
+| Show intro? | Checkbox | | A heading and a sentence or two above the cards |
+| ↳ Alignment | Radio: Left, Centered | | Left for most sections. Centered for short, high-level ones |
+| ↳ Eyebrow | Text | | 1–2 words |
+| ↳ Title | Text | <span class="rvt-badge">Required</span> | Under 40 characters. Says what the cards are |
+| ↳ Teaser | Rich text: bold, italic, link | | About 40 words at most |
+| ↳ Show button? | Checkbox | | One link to see more, like "All news" |
+| ↳ Label, Link | Text, Link chooser | <span class="rvt-badge">Required</span> | Start the label with a verb |
+| Cards per row | Radio: 2, 3, 4 | | Even rows only. Full rows: 2, 4 or 6 / 3, 6 or 9 / 4, 8 or 12 |
+| Card source | Radio: Pick cards, Automatic page feed | | A feed lists pages from a folder, newest first |
+| ↳ Card type | Dropdown | <span class="rvt-badge">Required</span> | One type for every card in the grid |
+| ↳ Grid type (Feature cards) | Radio: Dynamic, Even rows | | Dynamic mixes wide and tall cards, 2 to 4 |
+| ↳ Grid type (News cards) | Radio: Lead + list, Even rows | | Lead + list puts one top story beside a short list, 3 or 4 |
+| ↳ Cards | Repeatable group | <span class="rvt-badge">Required</span> | Dynamic 2 to 4, Lead + list 3 or 4, Even rows full rows up to 12 |
+| ↳ Folder | Link chooser | <span class="rvt-badge">Required</span> | Feed only. Pages in this folder become cards |
+| ↳ Number of rows | Dropdown: 1, 2, 3 | <span class="rvt-badge">Required</span> | Feed only. Cards = rows × cards per row |
+
+**Card type dropdown.**
+
+| Option | Note in the dropdown |
+| --- | --- |
+| Feature | Large card for a topic or category, like an area of study |
+| Default | All-purpose card for pages, programs, resources or highlights |
+| News | A story or announcement, with its date |
+| Event | An upcoming event, with its date, time and place |
+| Profile | A person, like a faculty or staff member |
+| Compact | Smaller card for highlights, like program benefits, or a few quick links |
+
+### On layouts
+
+| Layout | What changes |
+| --- | --- |
+| Index Page | Suggested: Feature cards, Dynamic, with an intro |
+| Card Grid Page | Card types: Category, images and Category, stickers (Feature cards), Default, Event, News, Profile. One card type for the whole page |
+| Details Page and Profile Details Page | Stops at 920px. Suggested: News or Compact, two or three across, no intro |
+| Every layout | Related content in the footer block: two Default cards, tag and title only |
+
+### Set by the template (no fields)
+
+- Side menu: the page template adds it; 2 across at most beside a side menu
+- Columns follow the grid's own width; phones show one card per row
+- Equal card heights, gaps and the leftover-card rule
+- Feeds always use even rows (no Dynamic or Lead + list)
+
+### Developer notes
+
+| Field | Cascade field | Identifier |
+| --- | --- | --- |
+| Theme | Dropdown | `theme` |
+| Show intro? | Checkbox | `showIntro` |
+| Alignment | Radio | `introAlignment` |
+| Eyebrow, Title, Teaser | Text, Text, WYSIWYG | `introEyebrow`, `introTitle`, `introTeaser` |
+| Show button? | Checkbox, group of Label + Link | `showLinks`, `links` |
+| Cards per row | Radio | `cardsPerRow` |
+| Card source | Radio | `source` |
+| Card type | Dropdown | `cardType` |
+| Grid type | Radio | `gridLayout` |
+| Cards | Group, multiple | `cards` |
+| Folder | Link chooser | `folder` |
+| Number of rows | Dropdown | `rows` |
