@@ -145,6 +145,17 @@ a.btn{text-decoration:none;white-space:nowrap}
 .stk-opt:hover{background:#f1f3f5;border-color:#dee2e6}.stk-opt[aria-pressed=true]{border-color:#4a6c8f;background:#eef3f8;color:#212529;font-weight:600}
 .stk-opt .stk-art{width:48px;height:48px}
 .stk-dlg__empty{margin:16px 0;color:#666}
+/* 2026-12-20: sticker fields work like Cascade's File chooser, same as the CMS form examples: one stickers folder, search by file name, list rows with a thumbnail, preview once picked */
+.stk-path{display:flex;align-items:center;gap:6px;padding:8px 16px;font-size:13px;color:#555;border-bottom:1px solid #dee2e6;background:#f8f9fa}
+.stk-path code{color:#212529}
+.stk-rows{list-style:none;margin:0;padding:0}
+.stk-row{display:flex;align-items:center;gap:12px;width:100%;padding:6px 8px;border:0;border-bottom:1px solid #f1f3f5;background:none;font-size:14px;color:#212529;text-align:left;cursor:pointer}
+.stk-row:hover{background:#f1f3f5}.stk-row[aria-pressed=true]{background:#eef3f8;font-weight:600}
+.stk-row .stk-art{width:40px;height:40px}.stk-row__meta{margin-left:auto;font-size:12px;color:#666}
+.stk-chosen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.stk-chosen .stk-art{width:48px;height:48px}
+.stk-chosen code{background:#f1f3f5;padding:4px 8px;border-radius:3px;font-size:13px}
+.stk-link{padding:0;border:0;background:none;color:#2b4e72;text-decoration:underline;font-size:14px;cursor:pointer}
+.stk-choose{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;font-size:14px;color:#2b4e72;background:#fff;border:1px solid #4a6c8f;border-radius:3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.card>summary .chev{transition:none}}
 </style>
 </head>
@@ -173,7 +184,8 @@ a.btn{text-decoration:none;white-space:nowrap}
     </div>
   </aside>
   <dialog class="stk-dlg" id="stk-dlg" aria-labelledby="stk-dlg-t">
-    <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose a sticker</h2><label for="stk-q" style="position:absolute;left:-9999px">Search stickers</label><input type="search" id="stk-q" placeholder="Search by name or category"><button type="button" class="btn" id="stk-close">Close</button></div>
+    <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose File</h2><label for="stk-q" style="position:absolute;left:-9999px">Search files</label><input type="search" id="stk-q" placeholder="Search by file name"><button type="button" class="btn" id="stk-close">Close</button></div>
+    <div class="stk-path">Folder: <code>/_assets/stickers/</code></div>
     <div class="stk-dlg__body" id="stk-list"></div>
   </dialog>
   <button class="split" id="split" type="button" aria-label="Resize the settings panel"></button>
@@ -406,10 +418,10 @@ const start = (CMS, LIB) => {
         return `<div class="field"${limitAttrs(f, path, ctx)}><span class="field__label" id="${id}-l">${esc(f.label)}${f.maxChars ? ` <span class="count" data-count="${f.maxChars}"></span>` : ''}</span>${rteHTML(f, id, p, val, ctx, lt)}${help}${lt ? textLinksHTML(f, path, plainOf(val)) : ''}</div>`; }
       case 'checkbox': return `<div class="field"><label class="check" for="${id}"><input type="checkbox" id="${id}" data-path="${esc(P(p))}"${val ? ' checked' : ''}>${esc(f.label)}</label>${help}${reveal(revealsFor(f, val))}</div>`;
       case 'sticker': {
-        const name = STK_BY[val] ? val : '', optional = !!ctx.stat;
-        return `<div class="field"><span class="field__label" id="${id}-l">${esc(f.label)}</span>
-          <button type="button" class="stk-btn" id="${id}" data-stk="${esc(P(p))}" data-optional="${optional}" aria-labelledby="${id}-l ${id}-v" aria-haspopup="dialog">
-          ${name ? stkArt(name, 36) : '<span class="stk-none" aria-hidden="true">None</span>'}<span class="stk-btn__name" id="${id}-v">${esc(name ? stkLabel(name) : optional ? 'None' : 'Sample sticker')}</span><span class="stk-btn__go">Change</span></button>${help}</div>`;
+        const name = STK_BY[val] ? val : '', optional = !!ctx.stat, P_ = esc(P(p));
+        return `<div class="field"><span class="field__label" id="${id}-l">${esc(f.label)}</span>${name
+          ? `<div class="stk-chosen">${stkArt(name, 48)}<code>/_assets/stickers/${esc(name)}.svg</code><button type="button" class="stk-link" id="${id}" data-stk="${P_}" aria-labelledby="${id} ${id}-l" aria-haspopup="dialog">Change</button>${optional ? `<button type="button" class="stk-link" data-stk-clear="${P_}" data-for="${id}">Clear</button>` : ''}</div>`
+          : `<button type="button" class="stk-choose" id="${id}" data-stk="${P_}" aria-labelledby="${id}-l ${id}" aria-haspopup="dialog">Choose File</button>`}${help}</div>`;
       }
       case 'dropdown': {
         const cur = f.options.find(o => optVal(o) === val), note = cur ? optNote(cur) : '';
@@ -633,13 +645,15 @@ const start = (CMS, LIB) => {
   const dlg = document.getElementById('stk-dlg'), stkQ = document.getElementById('stk-q'), stkList = document.getElementById('stk-list');
   let stkTarget = null;
   const stkDraw = () => {
-    const q = stkQ.value.trim().toLowerCase(), cur = stkTarget ? V(get(pathOf(stkTarget.dataset.stk))) : '';
-    const hit = x => !q || x.n.includes(q.replace(/\s+/g, '-')) || stkLabel(x.n).toLowerCase().includes(q) || x.c.some(c => c.toLowerCase().includes(q));
-    const opt = x => `<button type="button" class="stk-opt" data-pick="${esc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 48)}<span>${esc(stkLabel(x.n))}</span></button>`;
-    const none = stkTarget && stkTarget.dataset.optional === 'true' && !q ? `<div class="stk-grid"><button type="button" class="stk-opt" data-pick="" aria-pressed="${!cur}"><span class="stk-none" style="width:48px;height:48px" aria-hidden="true">None</span><span>No sticker</span></button></div>` : '';
-    const groups = STK_CATS.map(c => { const list = STK.filter(x => x.c.includes(c) && hit(x)); return list.length ? `<h3 class="stk-dlg__cat">${esc(c)} <small>${list.length}</small></h3><div class="stk-grid">${list.map(opt).join('')}</div>` : ''; }).join('');
-    stkList.innerHTML = none + (groups || `<p class="stk-dlg__empty">No stickers match “${esc(stkQ.value)}”.</p>`);
+    const q = stkQ.value.trim().toLowerCase().replace(/\s+/g, '-'), cur = stkTarget ? V(get(pathOf(stkTarget.dataset.stk))) : '';
+    const list = STK.filter(x => !q || (x.n + '.svg').includes(q)).sort((a, b) => a.n.localeCompare(b.n));
+    const row = x => `<li><button type="button" class="stk-row" data-pick="${esc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 40)}<span>${esc(x.n)}.svg</span><span class="stk-row__meta">SVG</span></button></li>`;
+    stkList.innerHTML = list.length ? `<ul class="stk-rows">${list.map(row).join('')}</ul>` : `<p class="stk-dlg__empty">No files match “${esc(stkQ.value)}”.</p>`;
   };
+  form.addEventListener('click', e => {
+    const c = e.target.closest('[data-stk-clear]'); if (!c) return;
+    keep = sectionOf(c) || keep; setVal(pathOf(c.dataset.stkClear), ''); changed(true, c.dataset.for);
+  });
   form.addEventListener('click', e => {
     const b = e.target.closest('[data-stk]'); if (!b) return;
     stkTarget = b; stkQ.value = ''; stkDraw(); dlg.showModal();
