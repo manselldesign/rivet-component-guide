@@ -226,8 +226,9 @@ How every page is built, from the outside in: the window, the header and footer,
 ```
 
 **Card rows at these widths**
-- 3 across without a side menu: three 480px cards with 24px gaps (card images 480 × 320).
-- 4 across only without a side menu (it needs at least 1280px of row width). Beside a side menu, rows top out at 3 across.
+- Columns follow the row's own width: 2 from 600px, 3 from 900px, 4 from 1280px (4 across only). Cards sit spacing/16 apart.
+- Without a side menu: 3 across gives three 485px cards, 4 across gives four 360px cards.
+- Beside a side menu: 2 cards per row at most, whatever the grid type (two 580px cards). A leftover card sits on its own row, flush left, the same width as the others.
 
 ### Inside the content: what fills and what stops
 
