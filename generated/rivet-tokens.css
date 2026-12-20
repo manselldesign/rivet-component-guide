@@ -148,6 +148,9 @@
 	--rvt-font-width-normal: 100%;
 	--rvt-font-width-semi-expanded: 110%;
 	--rvt-font-width-expanded: 115%;
+	--rvt-component-stat-number-width: 150%;
+	--rvt-component-lockup-unit-name-width: 90%;
+	--rvt-component-lockup-title-width: 40%;
 	/* Variable-font axes (Roboto Flex), as set in Figma. */
 	--rvt-font-slant-standard: -10;
 	--rvt-font-optical-size-standard: 14;
@@ -882,8 +885,8 @@
 	   tag caps              letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase
 	   tag strong, regular   letter-spacing: var(--rvt-font-tracking-sm)
 	   component avatar      no width (100%)
-	   component number      font-stretch: 150% (no width variable in Figma yet; see the token guide)
-	   component lockup      see the token guide (fixed widths and optical sizes per style)
+	   component number      font-stretch: var(--rvt-component-stat-number-width)
+	   component lockup      unit name font-stretch: var(--rvt-component-lockup-unit-name-width); titles, campus name var(--rvt-component-lockup-title-width)
 	   lockup campus-title, unit-title   letter-spacing: var(--rvt-font-tracking-xs)
 	   side menu             width: var(--rvt-layout-side-menu-width) */
 	--rvt-shadow-xs: 0 1px 4px 0px var(--rvt-shadow-color-xs);

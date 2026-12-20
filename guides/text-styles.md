@@ -57,7 +57,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 | Editorial (Crimson Pro) | 600 | n/a | none | none | as written |
 | Component: avatar | 600 | 100% | none | none | as written |
 | Component: number | 825 strong, 350 regular | 150% | none | none | as written |
-| Component: lockup | 700 names, 600 titles, 350 campus name | 90% unit name, 40% unit title | none | 0.25px on the two titles | titles and campus name uppercase |
+| Component: lockup | 700 names, 600 titles, 350 campus name | 90% unit name, 40% titles and campus name | none | 0.25px on the two titles | titles and campus name uppercase |
 
 **Underlines, everywhere:** every text underline (hover, focus, selected and current-page states) is 2px, at the font's own underline position, with no offset: `text-decoration-thickness: 2px; text-underline-position: from-font; text-underline-offset: 0`.
 
@@ -324,8 +324,8 @@ The width and extra axes are separate properties, so set them next to the shorth
 | Tag | `letter-spacing: var(--rvt-font-tracking-sm)`; caps styles `letter-spacing: var(--rvt-font-tracking-xl); text-transform: uppercase` |
 | Editorial, Link (serif) | Nothing for editorial. Serif link: `text-decoration: underline` |
 | Component: avatar | Nothing (normal width) |
-| Component: number | `font-stretch: 150%` (no width token yet) |
-| Component: lockup | Unit name `font-stretch: 90%`; unit title `font-stretch: 40%`; both titles `letter-spacing: var(--rvt-font-tracking-xs)`; titles and campus name `text-transform: uppercase` (no width tokens yet) |
+| Component: number | `font-stretch: var(--rvt-component-stat-number-width)` (150%) |
+| Component: lockup | Unit name `font-stretch: var(--rvt-component-lockup-unit-name-width)` (90%); unit title, campus title and campus name `font-stretch: var(--rvt-component-lockup-title-width)` (40%); both titles `letter-spacing: var(--rvt-font-tracking-xs)`; titles and campus name `text-transform: uppercase` |
 
 ```css
 .rvt-accordion__trigger {
