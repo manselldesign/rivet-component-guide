@@ -24,7 +24,7 @@ A single link that opens to show a short extra detail, like fine print, a defini
 - **Closed:** Only the title shows, with an arrow pointing right. This is the starting state
 - **Open:** The arrow points down and the extra text shows below the title
 
-The title underlines on hover, so people know they can click it.
+The box fills with a light cream tint on hover, so people know they can click it.
 
 ## Writing tips
 - **Title:** A question or a clear label, like "Who is eligible?"
@@ -45,15 +45,15 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Focus puts a 2px `border/accent-strong` ring 2px outside the title row (the button), not around the opened text. 1px `border/default` border drawn inside (it doesn't add to the size: closed 56px, open 112px), no fill, no radius. The title row is a real button with `aria-expanded` and `aria-controls`; clicking it, or pressing Enter or Space, opens and closes it. The text slides open and closed (height and fade, 220ms ease-out, off for reduced motion); the arrow swaps, it doesn't spin. Keyboard focus shows a 2px `border/accent-strong` outline, 2px outside the title row. The same values apply on Desktop and Mobile.
+Shared rules: Focus puts a 2px `border/accent-strong` ring 2px outside the title row (the button), not around the opened text. 1px `border/default` border drawn inside (it doesn't add to the size: closed 56px, open 112px), no fill, no radius. The title row is a real button with `aria-expanded` and `aria-controls`; clicking it, or pressing Enter or Space, opens and closes it. The text slides open and closed (height and fade, 220ms ease-out, off for reduced motion); the arrow swaps, it doesn't spin. Keyboard focus shows a 2px `border/accent-strong` outline, 2px outside the title row. Padding drops to `spacing/16` under 768px; everything else is the same on Desktop and Mobile.
 
 | Element | Closed | Open |
 | --- | --- | --- |
-| Padding | `spacing/24` all sides (24px) | `spacing/16` all sides (16px) |
+| Padding | `spacing/24` all sides (24px); `spacing/16` under 768px | Same |
 | Arrow | 16px `rvt-chevron-right`, `icon/accent`, `spacing/4` top offset, `spacing/8` gap to title | 16px `rvt-chevron-down` |
 | Title | `action/lg/strong` (16 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/accent` | Same |
 | Body text | — | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, text max width `layout/reading-width-sm` (640px), `spacing/8` below the title, 24px left indent (`spacing/8` + `spacing/16`) to line up with the title, `spacing/8` below |
-| Hover | Title underlined in `text/accent` (2px, at the font's own underline position, no offset), 150ms ease-out; no fill change | Same |
+| Hover | The whole box fills with `background/tint` (the same hover as Accordion), 150ms ease-out. The title keeps its color, with no underline | Same |
 
 ### Before and after: sandbox vs. design
 
@@ -61,7 +61,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Padding, Desktop** | 16px all sides | 24px all sides (`spacing/24`); 16px on Mobile | Use 24px padding from 768px up |
+| **Padding, Desktop** | 16px all sides | 24px all sides (`spacing/24`); 16px under 768px | Use 24px padding from 768px up |
 | **Toggle text width** | 600, 125% | `action/lg/strong` 600, 110% | Width 125%->110% |
 | **Content text** | 16/24, max 690px | `body/xs/regular` 14/20, max 640px, 8px below; text lines up under the title (24px in, as now) | Smaller text, 640px max |
-| **Focus ring** | To confirm | 2px `border/accent-strong` #6d0808 around the whole box | Check focus |
+| **Focus ring** | To confirm | 2px `border/accent-strong` #6d0808 ring, 2px outside the title row (the button), not the opened text | Check focus |
+| **Hover** | Title underline | Whole box fills `background/tint`, 150ms ease-out; no underline | Swap the underline for the tint fill |

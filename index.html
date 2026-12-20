@@ -927,13 +927,13 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Panel: spacing/8 below the title, 24px left indent (spacing/8 + spacing/16) to line up with the title, spacing/8 bottom; body/xs/regular text/default, max-width 800px.
    Width: every Roboto Flex style here is font/width/semi-expanded (110%), set AFTER the font shorthand (the shorthand resets it).
    Hover: the title underlines (text/accent, default thickness), 150ms ease-out. Focus: 2px border/accent-strong outline, 2px offset, on the toggle. Open/close: height + opacity, 220ms ease-out; the arrow swaps (right to down), it does not spin. */
-.rvt-disclosure{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);padding:var(--rvt-spacing-24);background:transparent;border-radius:0}
+.rvt-disclosure{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);padding:var(--rvt-spacing-24);background:transparent;border-radius:0;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-disclosure:has(.rvt-disclosure__toggle:hover){background:var(--rvt-background-tint)}
 .rvt-disclosure+.rvt-disclosure{margin-top:var(--rvt-spacing-24)}
 .rvt-disclosure__toggle{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;
   color:var(--rvt-text-accent);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvt-disclosure__toggle:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-disclosure__title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-disclosure__toggle:hover .rvt-disclosure__title{text-decoration-color:currentColor}
 .rvt-disclosure__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-accent)}
 .rvt-disclosure__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-disclosure__toggle[aria-expanded="true"] .is-right,.rvt-disclosure__toggle[aria-expanded="false"] .is-down{display:none}
@@ -942,7 +942,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-disclosure__panel>div{min-height:0;overflow:hidden}
 .rvt-disclosure__body{max-width:calc(var(--rvt-layout-reading-width-sm) + var(--rvt-spacing-8) + var(--rvt-spacing-16));margin:0;padding:var(--rvt-spacing-8) 0 var(--rvt-spacing-8) calc(var(--rvt-spacing-8) + var(--rvt-spacing-16));
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-default)}
-@media (prefers-reduced-motion:reduce){.rvt-disclosure__panel,.rvt-disclosure__panel.is-open,.rvt-disclosure__title{transition:none}}
+@media (prefers-reduced-motion:reduce){.rvt-disclosure,.rvt-disclosure__panel,.rvt-disclosure__panel.is-open,.rvt-disclosure__title{transition:none}}
 
 /* ---------- rvt-dropdown (Dropdown page, Developer spec checklist) ----------
    Menu (both types): background/raised, no radius, absolutely placed spacing/8 under its trigger. Rows 32px tall (App link items 28px), action/sm/regular text/strong;

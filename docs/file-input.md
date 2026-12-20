@@ -25,6 +25,8 @@ Lets people attach a file to a form, like a transcript or résumé. A button pic
 
 ### State
 - **Default:** Ready for a file
+- **Hover:** The button darkens under the pointer, the same as every Strong button
+- **Focus:** A ring shows around the button when a reader tabs to it. Never remove it
 - **Disabled:** The button fades and can't be clicked. Use it only when uploads aren't open yet, and say why in the helper text
 
 ### Optional parts
