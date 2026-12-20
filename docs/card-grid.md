@@ -21,6 +21,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 ## Types
 
 - **2, 3 or 4 across:** even rows of same-size cards. Any card type. Cards come in full rows: 2, 4 or 6; 3, 6 or 9; 4, 8 or 12
+- **4 across is for full-width rows only:** pages with no side menu, where the row is 1280px wide or more. In narrower rows, like the Details page text column, use 2 across. Four cards then sit 2 and 2, never 3 plus 1
 - **Dynamic (Feature cards only):** mixes one wide card with tall ones, so a short row of big highlights doesn't read like a list. 2, 3 or 4 cards
 - **Lead + list (News cards only):** one big story on the left and a short list of stories on the right. 3 or 4 cards
 
