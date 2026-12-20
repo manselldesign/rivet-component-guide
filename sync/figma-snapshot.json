@@ -667,7 +667,7 @@
           "type": "FLOAT",
           "value": 48
         },
-        "component/tabs/container-height-sm": {
+        "component/tabs/container-height-md": {
           "type": "FLOAT",
           "value": 40
         },

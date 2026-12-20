@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-20-width-tokens">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-20-tab-sizes">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -750,7 +750,7 @@ body.is-frame .site-header__builder{display:none}
    Focus: 2px border/accent-strong outline outside the tab, no offset.
    Panel: spacing/responsive/lg padding, 1px border/default left, right and bottom drawn inside (inset shadow), so it doesn't add to the size.
    Panel heading heading/lg/strong text/strong, body body/base/regular text/default, list body/sm/regular, spacing/24 between them.
-   Below 768px: tabs stack full width (container-height-sm, 40px; action/sm), the component gets spacing/24 sides, panel padding spacing/responsive/xs (24px).
+   Below 768px: tabs stack full width (container-height-md, 40px; action/sm), the component gets spacing/24 sides, panel padding spacing/responsive/xs (24px).
    Width: every Roboto Flex style here is font/width/semi-expanded (110%), set AFTER each font shorthand; the heading adds the heading axes. */
 .rvt-tabs--contained{display:flex;flex-direction:column;width:100%}
 .rvt-tabs--contained .rvt-tabs__list{display:flex;margin:0;padding:0}
@@ -779,7 +779,7 @@ body.is-frame .site-header__builder{display:none}
 @media (max-width:767px){
   .rvt-tabs--contained{padding:0 var(--rvt-spacing-24)}
   .rvt-tabs--contained .rvt-tabs__list{flex-direction:column}
-  .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-sm);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-md);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-tabs__item+.rvt-tabs__item{border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-top:0}
   .rvt-tabs__item[aria-selected="true"]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-tabs__panel{padding:var(--rvt-spacing-responsive-xs)}

@@ -212,12 +212,12 @@
     },
     {
       "component": "Tabs",
-      "change": "Tab height is set by tab type and size. Container tabs are 48px (Large, Desktop) and 40px (Small, Mobile). Segmented tabs are 40px (Large) and 32px (Small). Labels stay centered vertically.",
+      "change": "Tab height is set by tab type and size, and size names mean the same height as buttons and fields. Container tabs are 48px (Large, Desktop) and 40px (Medium, Mobile). Segmented tabs are 32px at both sizes, inside a 40px group (4px padding). Labels stay centered vertically.",
       "use": {
         "Container, Large": "--rvt-component-tabs-container-height-lg",
-        "Container, Small": "--rvt-component-tabs-container-height-sm",
+        "Container, Medium": "--rvt-component-tabs-container-height-md",
         "Segmented, Large": "--rvt-component-tabs-segmented-height",
-        "Segmented, Small": "--rvt-component-tabs-segmented-height"
+        "Segmented, Medium": "--rvt-component-tabs-segmented-height"
       }
     },
     {
@@ -5885,11 +5885,12 @@
         "action": "add"
       },
       {
-        "name": "component/tabs/container-height-sm",
-        "css": "--rvt-component-tabs-container-height-sm",
+        "name": "component/tabs/container-height-md",
+        "css": "--rvt-component-tabs-container-height-md",
         "value": 40,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "figmaChange": "2026-12-20: renamed from container-height-sm so Md means 40px everywhere; now points to component/input/height-md (Lg points to input/height-lg, segmented-height to input/height-sm)."
       },
       {
         "name": "component/tabs/segmented-height",
@@ -7477,6 +7478,10 @@
         {
           "before": "component/tabs/segmented-height-lg",
           "after": "component/tabs/segmented-height"
+        },
+        {
+          "before": "component/tabs/container-height-sm",
+          "after": "component/tabs/container-height-md"
         },
         {
           "before": "component/switch/on-label",

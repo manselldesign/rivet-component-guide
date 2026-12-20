@@ -63,17 +63,17 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the selected look moves to the new tab instantly instead of sliding or fading, and hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab"` / `role="tabpanel"`, arrow keys move between tabs and Tab moves into the panel. Desktop uses Large tabs, Mobile uses Small tabs. Tab height is set by Type and Size, with the label centered vertically.
+Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab"` / `role="tabpanel"`, arrow keys move between tabs and Tab moves into the panel. Desktop uses Large tabs, Mobile uses Medium tabs. Size names mean the same height as buttons and fields: Large is 48px, Medium is 40px. Tab height is set by Type and Size, with the label centered vertically.
 
 ### Tab item
 
 | Element | Contained | Segmented |
 | --- | --- | --- |
-| Height, Large | `component/tabs/container-height-lg` (48px) | `component/tabs/segmented-height` (32px) |
-| Height, Small | `component/tabs/container-height-sm` (40px) | `component/tabs/segmented-height` (32px) |
+| Height, Large | `component/tabs/container-height-lg` (48px, same as `component/input/height-lg`) | `component/tabs/segmented-height` (32px, same as `component/input/height-sm`); the group is 40px |
+| Height, Medium | `component/tabs/container-height-md` (40px, same as `component/input/height-md`) | `component/tabs/segmented-height` (32px); the group is 40px |
 | Label padding | `spacing/responsive/xs` left and right (32px Desktop, 24px Mobile) | `spacing/16` left and right (16px) |
 | Label, Large | `action/lg/regular` (16 / 24px), `text/strong` | Same |
-| Label, Small | `action/sm/regular` (14 / 20px), `text/strong` | Same |
+| Label, Medium | `action/sm/regular` (14 / 20px), `text/strong` | Same |
 | Border | 1px `border/default`, all sides | None |
 | Corner radius | 0 | 0 |
 | Selected label | `action/lg/strong` or `action/sm/strong`, `component/tabs/text-selected` | Same |
@@ -107,7 +107,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Tab height and padding** | 57px, 16px all round | 48px (Lg) / 40px (Sm), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
+| **Tab height and padding** | 57px, 16px all round | 48px (Lg) / 40px (Md), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
 | **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand` #990000), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
 | **Panel padding** | 16px | 48px desktop (`spacing/responsive/lg`), 24px mobile (`spacing/responsive/xs`) | More padding |
 | **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |

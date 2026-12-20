@@ -437,7 +437,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Control sizes | `component/avatar/type-160` | 72 | — |  | Missing in code |  |
 | Control sizes | `component/avatar/type-224` | 108 | — |  | Missing in code |  |
 | Control sizes | `component/tabs/container-height-lg` | 48 | — |  | Missing in code |  |
-| Control sizes | `component/tabs/container-height-sm` | 40 | — |  | Missing in code |  |
+| Control sizes | `component/tabs/container-height-md` | 40 | — |  | Missing in code |  |
 | Control sizes | `component/tabs/segmented-height` | 32 | — |  | Missing in code |  |
 | Breakpoints | `breakpoint/md` | 768 | `--rvt-breakpoint-md` | 50rem | Value differs | Figma 768 vs code 50rem |
 | Layout and sizes | `size/icon/sm` | 12 | — |  | Missing in code |  |

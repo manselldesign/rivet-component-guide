@@ -4825,8 +4825,8 @@
   },
   {
    "family": "Control sizes",
-   "figma": "component/tabs/container-height-sm",
-   "figmaCss": "--rvt-component-tabs-container-height-sm",
+   "figma": "component/tabs/container-height-md",
+   "figmaCss": "--rvt-component-tabs-container-height-md",
    "figmaValue": 40,
    "codeName": null,
    "codeValue": null,

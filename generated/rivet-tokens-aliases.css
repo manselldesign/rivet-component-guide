@@ -2,6 +2,11 @@
    Load this AFTER rivet-tokens.css only while your code still uses old names, then remove it.
    rivet-tokens.css itself has current names only. */
 
+/* Renamed 2026-12-20 (size names match heights: Md = 40px everywhere). */
+:root {
+	--rvt-component-tabs-container-height-sm: var(--rvt-component-tabs-container-height-md);
+}
+
 /* Renamed 2026-12-09 (token cleanup). */
 :root {
 	--rvt-component-tabs-segmented-height-lg: var(--rvt-component-tabs-segmented-height);
