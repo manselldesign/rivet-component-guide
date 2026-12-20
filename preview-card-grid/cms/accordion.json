@@ -1,0 +1,51 @@
+{
+  "title": "Accordion",
+  "intro": "A working copy of how the Accordion's edit form could look in the WCMS (Cascade CMS). Try adding, moving and removing items.",
+  "fields": [
+    {
+      "id": "items",
+      "type": "multiple",
+      "label": "Items",
+      "itemLabel": "Item",
+      "min": 2,
+      "fields": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Title",
+          "required": true,
+          "help": "A short, specific question or topic, like 'How do I request a transcript?' Add at least 2. Order them by what readers need most."
+        },
+        {
+          "id": "body",
+          "type": "wysiwyg",
+          "label": "Body",
+          "required": true,
+          "tools": [
+            "bold",
+            "italic",
+            "|",
+            "ul",
+            "ol",
+            "|",
+            "link",
+            "unlink",
+            "|",
+            "code"
+          ],
+          "help": "Keep it short. If it runs several screens long, give it its own page."
+        }
+      ],
+      "defaults": [
+        {
+          "title": "How do I request a transcript?",
+          "body": "<p>Order an official transcript online through <a href=\"https://example.iu.edu\">One.IU</a>. Most requests are sent within two business days.</p>"
+        },
+        {
+          "title": "When are tuition payments due?",
+          "body": "<p>Payments are due on the 10th of each month during the semester.</p>"
+        }
+      ]
+    }
+  ]
+}

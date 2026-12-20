@@ -1,0 +1,1245 @@
+{
+ "title": "Card Grid Page",
+ "flat": true,
+ "intro": "A working copy of how the Card Grid Page edit form could look in the WCMS (Cascade CMS), set up with the suggested starting sections. Change anything.",
+ "fields": [
+  {
+   "type": "heading",
+   "text": "Page basics"
+  },
+  {
+   "id": "displayName",
+   "type": "text",
+   "label": "Display Name",
+   "required": true,
+   "help": "Page name that appears in navigation.",
+   "default": "About the Program"
+  },
+  {
+   "id": "pageTitle",
+   "type": "text",
+   "label": "Title",
+   "required": true,
+   "help": "Page title that appears in the browser tab.",
+   "maxChars": 65,
+   "default": "About the Program"
+  },
+  {
+   "id": "description",
+   "type": "textarea",
+   "label": "Description",
+   "required": true,
+   "help": "Shows in search results. One or two sentences.",
+   "maxChars": 160
+  },
+  {
+   "id": "inFeeds",
+   "type": "checkbox",
+   "label": "Show in automatic card grid feeds?"
+  },
+  {
+   "id": "inSearch",
+   "type": "checkbox",
+   "label": "Show in search engines?",
+   "default": true
+  },
+  {
+   "id": "inNav",
+   "type": "checkbox",
+   "label": "Show in navigation?",
+   "default": true
+  },
+  {
+   "type": "heading",
+   "text": "Card Grid Page"
+  },
+  {
+   "id": "showFeatured",
+   "type": "checkbox",
+   "label": "Show featured card?",
+   "help": "Optional. One large card below the hero, above the first card grid. Gets the \"Featured\" badge automatically.",
+   "reveals": [
+    {
+     "id": "image",
+     "type": "file",
+     "label": "Image",
+     "required": true,
+     "help": "JPG or WEBP, 1300 × 930px."
+    },
+    {
+     "id": "alt",
+     "type": "text",
+     "label": "Alt text",
+     "required": true,
+     "help": "Say what the photo shows, like 'Students studying in the library'."
+    },
+    {
+     "id": "eyebrow",
+     "type": "text",
+     "label": "Eyebrow",
+     "help": "Optional. Limit to 1–2 words."
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "label": "Title",
+     "required": true
+    },
+    {
+     "id": "description",
+     "type": "textarea",
+     "label": "Description",
+     "help": "Optional. One or two sentences.",
+     "maxChars": 200
+    },
+    {
+     "id": "link",
+     "type": "link",
+     "label": "Link",
+     "required": true,
+     "help": "The whole card links here."
+    }
+   ],
+   "default": true
+  },
+  {
+   "id": "headerCtas",
+   "type": "radio",
+   "label": "Header buttons",
+   "help": "The Visit and Apply buttons in the header. Keep the site's buttons on most pages. Suggested: Use the site's buttons.",
+   "options": [
+    "Use the site's buttons",
+    "Set for this page",
+    "None"
+   ],
+   "default": "Use the site's buttons",
+   "reveals": {
+    "Set for this page": [
+     {
+      "id": "headerCtaItems",
+      "type": "multiple",
+      "label": "Buttons, 1 to 2",
+      "itemLabel": "Button",
+      "min": 1,
+      "max": 2,
+      "fields": [
+       {
+        "id": "label",
+        "type": "text",
+        "label": "Label",
+        "required": true,
+        "summary": true,
+        "help": "Limit to 1–2 words, like 'Register'. Replaces the site's buttons on this page."
+       },
+       {
+        "id": "link",
+        "type": "link",
+        "label": "Link",
+        "required": true,
+        "help": "Page or External Link."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "advanced",
+   "type": "group",
+   "label": "Page Settings (Advanced)",
+   "fields": [
+    {
+     "id": "bodyId",
+     "type": "text",
+     "label": "Body ID",
+     "help": "Optional. Lowercase letters and dashes only."
+    },
+    {
+     "id": "bodyClasses",
+     "type": "text",
+     "label": "Body CSS classes",
+     "help": "Optional. Custom class names, separated by spaces."
+    }
+   ],
+   "collapsed": true
+  },
+  {
+   "id": "hero",
+   "type": "group",
+   "label": "Hero",
+   "fields": [
+    {
+     "id": "theme",
+     "type": "dropdown",
+     "label": "Theme",
+     "options": [
+      {
+       "value": "Light",
+       "label": "Light: white background. Use for most sections"
+      },
+      {
+       "value": "Crimson",
+       "label": "Crimson (suggested): IU crimson. Save it for the one or two sections that matter most"
+      }
+     ],
+     "required": true,
+     "help": "Background color of this section.",
+     "default": "Crimson"
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "label": "Title",
+     "help": "Optional. Limit to 40 characters. Left blank, the page's Display Name is used.",
+     "maxChars": 40
+    },
+    {
+     "id": "teaser",
+     "type": "wysiwyg",
+     "label": "Teaser",
+     "help": "Optional. One short paragraph.",
+     "tools": [
+      "bold",
+      "italic",
+      "|",
+      "link",
+      "unlink",
+      "|",
+      "code"
+     ]
+    },
+    {
+     "id": "showLinks",
+     "type": "checkbox",
+     "label": "Show buttons?",
+     "help": "Optional. Adds buttons that link to a next step.",
+     "reveals": [
+      {
+       "id": "links",
+       "type": "multiple",
+       "label": "Links, 1 to 2",
+       "itemLabel": "Link",
+       "fields": [
+        {
+         "id": "label",
+         "type": "text",
+         "label": "Label",
+         "required": true,
+         "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action.",
+         "summary": true
+        },
+        {
+         "id": "link",
+         "type": "link",
+         "label": "Link",
+         "required": true,
+         "help": "Page, File, or External Link."
+        }
+       ],
+       "min": 1,
+       "max": 2
+      }
+     ]
+    },
+    {
+     "id": "showCard",
+     "type": "checkbox",
+     "label": "Show callout card?",
+     "help": "Optional. To call out something important or timely, like a deadline or an event.",
+     "reveals": [
+      {
+       "id": "cardEyebrow",
+       "type": "text",
+       "label": "Eyebrow",
+       "help": "Optional. Limit to 1–2 words, like \"Deadline\"."
+      },
+      {
+       "id": "cardTitle",
+       "type": "text",
+       "label": "Title",
+       "required": true,
+       "maxChars": 78
+      },
+      {
+       "id": "cardTeaser",
+       "type": "wysiwyg",
+       "label": "Teaser",
+       "help": "Optional. One or two short sentences.",
+       "tools": [
+        "bold",
+        "italic",
+        "|",
+        "link",
+        "unlink",
+        "|",
+        "code"
+       ]
+      },
+      {
+       "id": "cardLink",
+       "type": "link",
+       "label": "Link",
+       "help": "Optional. The whole card links here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "content",
+   "type": "group",
+   "label": "Card grids",
+   "fields": [
+    {
+     "id": "grids",
+     "type": "multiple",
+     "label": "Card grids",
+     "itemLabel": "Card grid",
+     "fields": [
+      {
+       "id": "theme",
+       "type": "dropdown",
+       "label": "Theme",
+       "options": [
+        {
+         "value": "Light",
+         "label": "Light (suggested): white background. Use for most sections"
+        },
+        {
+         "value": "Crimson",
+         "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
+        }
+       ],
+       "required": true,
+       "help": "Background color of this section. Use the same card type in every grid on this page. Up to 12 cards per grid. Page numbers are added automatically when there are more.",
+       "default": "Light"
+      },
+      {
+       "id": "showIntro",
+       "type": "checkbox",
+       "label": "Show intro?",
+       "help": "Optional. A heading and a sentence or two above the cards.",
+       "reveals": [
+        {
+         "id": "introEyebrow",
+         "type": "text",
+         "label": "Eyebrow",
+         "help": "Optional. Limit to 1–2 words."
+        },
+        {
+         "id": "introTitle",
+         "type": "text",
+         "label": "Title",
+         "required": true,
+         "help": "Limit to a few words or a short phrase."
+        },
+        {
+         "id": "introTeaser",
+         "type": "wysiwyg",
+         "label": "Teaser",
+         "help": "Optional. Limit to a few short sentences.",
+         "tools": [
+          "bold",
+          "italic",
+          "|",
+          "link",
+          "unlink",
+          "|",
+          "code"
+         ]
+        },
+        {
+         "id": "showLinks",
+         "type": "checkbox",
+         "label": "Show button?",
+         "help": "Optional. Adds a button that links to a next step.",
+         "reveals": [
+          {
+           "id": "links",
+           "type": "multiple",
+           "label": "Links",
+           "itemLabel": "Link",
+           "fields": [
+            {
+             "id": "label",
+             "type": "text",
+             "label": "Label",
+             "required": true,
+             "help": "Start with a verb, like 'Apply now'.",
+             "summary": true
+            },
+            {
+             "id": "link",
+             "type": "link",
+             "label": "Link",
+             "required": true,
+             "help": "Page, File, or External Link."
+            }
+           ],
+           "min": 1,
+           "max": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cardsPerRow",
+       "type": "radio",
+       "label": "Cards per row",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "help": "Phones always show one card per row. Suggested: 3.",
+       "default": "3"
+      },
+      {
+       "id": "source",
+       "type": "radio",
+       "label": "Card source",
+       "options": [
+        "Pick cards",
+        "Automatic page feed"
+       ],
+       "help": "An automatic feed lists pages from a folder, newest first.",
+       "reveals": {
+        "Pick cards": [
+         {
+          "id": "cardType",
+          "type": "dropdown",
+          "label": "Card type",
+          "options": [
+           {
+            "value": "Category, images",
+            "label": "Category, images (suggested): feature card with a photo, for broad topics like areas of study"
+           },
+           {
+            "value": "Category, stickers",
+            "label": "Category, stickers: feature card with a sticker, when there is no good photo"
+           },
+           {
+            "value": "Default",
+            "label": "Default: all-purpose card for pages, programs, resources or highlights"
+           },
+           {
+            "value": "Event",
+            "label": "Event: an upcoming event, with its date, time and place"
+           },
+           {
+            "value": "News",
+            "label": "News: a story or announcement, with its date"
+           },
+           {
+            "value": "Profile",
+            "label": "Profile: a person, like a faculty or staff member"
+           }
+          ],
+          "required": true,
+          "help": "Every card in the grid uses it.",
+          "reveals": {
+           "Category, images": [
+            {
+             "id": "gridLayout",
+             "type": "radio",
+             "label": "Grid layout",
+             "options": [
+              "Dynamic",
+              "All vertical"
+             ],
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). All vertical lines up same-size cards, up to 12 (suggested on Card grid pages).",
+             "reveals": {
+              "Dynamic": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 4",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 4,
+                "defaults": [
+                 {
+                  "title": "Visit campus"
+                 },
+                 {
+                  "title": "Cost and aid"
+                 },
+                 {
+                  "title": "Apply"
+                 }
+                ],
+                "collapsed": true
+               }
+              ],
+              "All vertical": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 12",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 12,
+                "defaults": [
+                 {
+                  "title": "Visit campus"
+                 },
+                 {
+                  "title": "Cost and aid"
+                 },
+                 {
+                  "title": "Apply"
+                 }
+                ],
+                "collapsed": true
+               }
+              ]
+             },
+             "default": "All vertical"
+            }
+           ],
+           "Category, stickers": [
+            {
+             "id": "gridLayout",
+             "type": "radio",
+             "label": "Grid layout",
+             "options": [
+              "Dynamic",
+              "All vertical"
+             ],
+             "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). All vertical lines up same-size cards, up to 12 (suggested on Card grid pages).",
+             "reveals": {
+              "Dynamic": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 4",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "sticker",
+                  "type": "sticker",
+                  "label": "Sticker",
+                  "required": true
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 4,
+                "collapsed": true
+               }
+              ],
+              "All vertical": [
+               {
+                "id": "cards",
+                "type": "multiple",
+                "label": "Cards, up to 12",
+                "itemLabel": "Card",
+                "fields": [
+                 {
+                  "id": "sticker",
+                  "type": "sticker",
+                  "label": "Sticker",
+                  "required": true
+                 },
+                 {
+                  "id": "title",
+                  "type": "text",
+                  "label": "Title",
+                  "required": true,
+                  "help": "Limit to a short phrase.",
+                  "summary": true
+                 },
+                 {
+                  "id": "description",
+                  "type": "textarea",
+                  "label": "Description",
+                  "help": "Optional. One or two sentences.",
+                  "maxChars": 160
+                 },
+                 {
+                  "id": "link",
+                  "type": "link",
+                  "label": "Link",
+                  "required": true,
+                  "help": "The whole card links here."
+                 }
+                ],
+                "min": 1,
+                "max": 12,
+                "collapsed": true
+               }
+              ]
+             },
+             "default": "All vertical"
+            }
+           ],
+           "Default": [
+            {
+             "id": "cards",
+             "type": "multiple",
+             "label": "Cards, up to 12",
+             "itemLabel": "Card",
+             "fields": [
+              {
+               "id": "picture",
+               "type": "dropdown",
+               "label": "Picture",
+               "options": [
+                {
+                 "value": "Image",
+                 "label": "Image (suggested): a photo. Use when a picture helps people choose"
+                },
+                {
+                 "value": "Sticker",
+                 "label": "Sticker: an illustration, when there is no good photo"
+                },
+                {
+                 "value": "None",
+                 "label": "None: text only, for simple lists like policies or resources"
+                }
+               ],
+               "required": true,
+               "help": "Use the same on every card in the grid.",
+               "reveals": {
+                "Image": [
+                 {
+                  "id": "image",
+                  "type": "file",
+                  "label": "Image",
+                  "required": true,
+                  "help": "JPG or WEBP, 900 × 600px."
+                 },
+                 {
+                  "id": "alt",
+                  "type": "text",
+                  "label": "Alt text",
+                  "required": true,
+                  "help": "Say what the photo shows, like 'Students studying in the library'."
+                 }
+                ],
+                "Sticker": [
+                 {
+                  "id": "sticker",
+                  "type": "sticker",
+                  "label": "Sticker",
+                  "required": true
+                 }
+                ]
+               },
+               "default": "Image"
+              },
+              {
+               "id": "featured",
+               "type": "checkbox",
+               "label": "Show Featured badge?",
+               "help": "Optional. Use on one card at most."
+              },
+              {
+               "id": "eyebrow",
+               "type": "text",
+               "label": "Eyebrow",
+               "help": "Optional. Limit to 1–2 words."
+              },
+              {
+               "id": "title",
+               "type": "text",
+               "label": "Title",
+               "required": true,
+               "help": "Limit to a short phrase.",
+               "summary": true
+              },
+              {
+               "id": "description",
+               "type": "textarea",
+               "label": "Description",
+               "help": "Optional. One or two sentences.",
+               "maxChars": 160
+              },
+              {
+               "id": "showList",
+               "type": "checkbox",
+               "label": "Show list?",
+               "help": "Optional. Short label and value lines, like \"Deadline: March 1\".",
+               "reveals": [
+                {
+                 "id": "listItems",
+                 "type": "multiple",
+                 "label": "List items, 1 to 4",
+                 "itemLabel": "Item",
+                 "fields": [
+                  {
+                   "id": "item",
+                   "type": "text",
+                   "label": "Item",
+                   "required": true,
+                   "summary": true
+                  }
+                 ],
+                 "min": 1,
+                 "max": 4
+                }
+               ]
+              },
+              {
+               "id": "metadata",
+               "type": "text",
+               "label": "Metadata",
+               "help": "Optional. Like 'Oct 24 · Franklin Hall'."
+              },
+              {
+               "id": "showTags",
+               "type": "checkbox",
+               "label": "Show tags?",
+               "help": "Optional. Small labels at the bottom of the card, like a topic.",
+               "reveals": [
+                {
+                 "id": "tags",
+                 "type": "multiple",
+                 "label": "Tags, 1 to 3",
+                 "itemLabel": "Tag",
+                 "fields": [
+                  {
+                   "id": "tag",
+                   "type": "text",
+                   "label": "Tag",
+                   "required": true,
+                   "help": "Limit to 1–2 words.",
+                   "summary": true
+                  }
+                 ],
+                 "min": 1,
+                 "max": 3
+                }
+               ]
+              },
+              {
+               "id": "link",
+               "type": "link",
+               "label": "Link",
+               "help": "Optional. The whole card links here. Leave it blank for a highlight that doesn't link anywhere, like a program benefit."
+              }
+             ],
+             "min": 1,
+             "max": 12,
+             "collapsed": true
+            }
+           ],
+           "Event": [
+            {
+             "id": "cards",
+             "type": "multiple",
+             "label": "Cards, up to 12",
+             "itemLabel": "Card",
+             "fields": [
+              {
+               "id": "image",
+               "type": "file",
+               "label": "Image",
+               "required": true,
+               "help": "JPG or WEBP, 900 × 600px."
+              },
+              {
+               "id": "alt",
+               "type": "text",
+               "label": "Alt text",
+               "required": true,
+               "help": "Say what the photo shows, like 'Students studying in the library'."
+              },
+              {
+               "id": "date",
+               "type": "text",
+               "label": "Date",
+               "required": true,
+               "help": "Like 'March 4, 2026'."
+              },
+              {
+               "id": "time",
+               "type": "text",
+               "label": "Time",
+               "help": "Optional. Like '2–4 p.m.'"
+              },
+              {
+               "id": "place",
+               "type": "text",
+               "label": "Place",
+               "help": "Optional. Building and room, or \"Online\"."
+              },
+              {
+               "id": "title",
+               "type": "text",
+               "label": "Title",
+               "required": true,
+               "help": "Limit to a short phrase.",
+               "summary": true
+              },
+              {
+               "id": "description",
+               "type": "textarea",
+               "label": "Description",
+               "help": "Optional. One or two sentences.",
+               "maxChars": 160
+              },
+              {
+               "id": "link",
+               "type": "link",
+               "label": "Link",
+               "required": true,
+               "help": "The whole card links here."
+              }
+             ],
+             "min": 1,
+             "max": 12,
+             "collapsed": true
+            }
+           ],
+           "News": [
+            {
+             "id": "cards",
+             "type": "multiple",
+             "label": "Cards, up to 12",
+             "itemLabel": "Card",
+             "fields": [
+              {
+               "id": "image",
+               "type": "file",
+               "label": "Image",
+               "required": true,
+               "help": "JPG or WEBP, 900 × 600px."
+              },
+              {
+               "id": "alt",
+               "type": "text",
+               "label": "Alt text",
+               "required": true,
+               "help": "Say what the photo shows, like 'Students studying in the library'."
+              },
+              {
+               "id": "date",
+               "type": "text",
+               "label": "Date",
+               "required": true,
+               "help": "Like 'March 4, 2026'."
+              },
+              {
+               "id": "title",
+               "type": "text",
+               "label": "Title",
+               "required": true,
+               "help": "Limit to a short phrase.",
+               "summary": true
+              },
+              {
+               "id": "description",
+               "type": "textarea",
+               "label": "Description",
+               "help": "Optional. One or two sentences.",
+               "maxChars": 160
+              },
+              {
+               "id": "link",
+               "type": "link",
+               "label": "Link",
+               "required": true,
+               "help": "The whole card links here."
+              }
+             ],
+             "min": 1,
+             "max": 12,
+             "collapsed": true
+            }
+           ],
+           "Profile": [
+            {
+             "id": "cards",
+             "type": "multiple",
+             "label": "Cards, up to 12",
+             "itemLabel": "Card",
+             "fields": [
+              {
+               "id": "image",
+               "type": "file",
+               "label": "Photo",
+               "required": true,
+               "help": "A clear, square headshot, 300 × 300px."
+              },
+              {
+               "id": "alt",
+               "type": "text",
+               "label": "Alt text",
+               "required": true,
+               "help": "The person's name."
+              },
+              {
+               "id": "title",
+               "type": "text",
+               "label": "Name",
+               "required": true,
+               "summary": true
+              },
+              {
+               "id": "jobTitle",
+               "type": "text",
+               "label": "Job title",
+               "help": "Optional."
+              },
+              {
+               "id": "email",
+               "type": "text",
+               "label": "Email",
+               "help": "Optional."
+              },
+              {
+               "id": "link",
+               "type": "link",
+               "label": "Link",
+               "required": true,
+               "help": "The whole card links here."
+              }
+             ],
+             "min": 1,
+             "max": 12,
+             "collapsed": true
+            }
+           ]
+          },
+          "default": "Category, images"
+         }
+        ],
+        "Automatic page feed": [
+         {
+          "id": "folder",
+          "type": "link",
+          "label": "Folder",
+          "required": true,
+          "help": "Pages in this folder become cards."
+         },
+         {
+          "id": "cardType",
+          "type": "dropdown",
+          "label": "Card type",
+          "options": [
+           {
+            "value": "Category, images",
+            "label": "Category, images (suggested): feature card with a photo, for broad topics like areas of study"
+           },
+           {
+            "value": "Category, stickers",
+            "label": "Category, stickers: feature card with a sticker, when there is no good photo"
+           },
+           {
+            "value": "Default",
+            "label": "Default: all-purpose card for pages, programs, resources or highlights"
+           },
+           {
+            "value": "Event",
+            "label": "Event: an upcoming event, with its date, time and place"
+           },
+           {
+            "value": "News",
+            "label": "News: a story or announcement, with its date"
+           },
+           {
+            "value": "Profile",
+            "label": "Profile: a person, like a faculty or staff member"
+           }
+          ],
+          "required": true,
+          "help": "Every card in the grid uses it.",
+          "default": "Category, images"
+         },
+         {
+          "id": "count",
+          "type": "dropdown",
+          "label": "Number of cards",
+          "options": [
+           "3",
+           "6",
+           "9",
+           "12"
+          ],
+          "required": true,
+          "default": "6"
+         }
+        ]
+       },
+       "default": "Pick cards",
+       "summary": true
+      }
+     ],
+     "min": 1,
+     "defaults": [
+      {
+       "theme": "Light",
+       "showIntro": true,
+       "cardsPerRow": "3",
+       "source": {
+        "value": "Pick cards",
+        "cardType": {
+         "value": "Category, images",
+         "cards": [
+          {
+           "title": "Visit campus"
+          },
+          {
+           "title": "Cost and aid"
+          },
+          {
+           "title": "Apply"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "theme": "Light",
+       "cardsPerRow": "3",
+       "source": {
+        "value": "Pick cards",
+        "cardType": {
+         "value": "Category, images",
+         "cards": [
+          {
+           "title": "Visit campus"
+          },
+          {
+           "title": "Cost and aid"
+          },
+          {
+           "title": "Apply"
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "collapsed": true
+    }
+   ]
+  },
+  {
+   "id": "footerBlock",
+   "type": "group",
+   "label": "Footer block",
+   "fields": [
+    {
+     "id": "theme",
+     "type": "dropdown",
+     "label": "Theme",
+     "help": "One theme for quick links and the footer. Related content and contact cards are always Light.",
+     "options": [
+      {
+       "value": "Light",
+       "label": "Light: white background. Use for most pages"
+      },
+      {
+       "value": "Crimson",
+       "label": "Crimson (suggested): IU crimson. Closes the all-Light card page with a strong brand finish"
+      }
+     ],
+     "default": "Crimson",
+     "summary": true
+    },
+    {
+     "id": "showRelated",
+     "type": "checkbox",
+     "label": "Show related content?",
+     "help": "Optional. Two cards that link to related pages.",
+     "reveals": [
+      {
+       "id": "related",
+       "type": "multiple",
+       "label": "Cards, up to 2",
+       "itemLabel": "Card",
+       "fields": [
+        {
+         "id": "tag",
+         "type": "text",
+         "label": "Tag",
+         "help": "Optional. Limit to 1–2 words. Shows under a \"Related content\" heading."
+        },
+        {
+         "id": "title",
+         "type": "text",
+         "label": "Title",
+         "required": true,
+         "summary": true
+        },
+        {
+         "id": "link",
+         "type": "link",
+         "label": "Link",
+         "required": true
+        }
+       ],
+       "min": 1,
+       "max": 2
+      }
+     ]
+    },
+    {
+     "id": "showContacts",
+     "type": "checkbox",
+     "label": "Show contact cards?",
+     "help": "Optional. Contact details for the office or people behind this page.",
+     "reveals": [
+      {
+       "id": "contacts",
+       "type": "multiple",
+       "label": "Contacts, 1 to 3",
+       "itemLabel": "Contact",
+       "fields": [
+        {
+         "id": "contact",
+         "type": "block",
+         "label": "Contact",
+         "required": true,
+         "help": "Pick a shared contact block. Edit the block once to update every page that uses it. One contact shows wide. Two or three sit side by side automatically.",
+         "summary": true
+        }
+       ],
+       "min": 1,
+       "max": 3
+      }
+     ]
+    },
+    {
+     "id": "quickLinks",
+     "type": "radio",
+     "label": "Quick links",
+     "options": [
+      "Use the site's quick links",
+      "Set for this page",
+      "None"
+     ],
+     "help": "Titles with an arrow, no descriptions.",
+     "reveals": {
+      "Set for this page": [
+       {
+        "id": "quickLinkItems",
+        "type": "multiple",
+        "label": "Links, 2 to 5",
+        "itemLabel": "Link",
+        "fields": [
+         {
+          "id": "title",
+          "type": "text",
+          "label": "Title",
+          "required": true,
+          "summary": true
+         },
+         {
+          "id": "link",
+          "type": "link",
+          "label": "Link",
+          "required": true
+         }
+        ],
+        "min": 2,
+        "max": 5
+       }
+      ]
+     },
+     "default": "Use the site's quick links"
+    }
+   ]
+  }
+ ]
+}

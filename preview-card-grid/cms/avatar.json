@@ -1,0 +1,60 @@
+{
+  "title": "Avatar",
+  "intro": "A working copy of how the Avatar's edit form could look in the WCMS (Cascade CMS). Try switching the layout to Initials.",
+  "fields": [
+    {
+      "id": "layout",
+      "type": "dropdown",
+      "label": "Layout",
+      "required": true,
+      "help": "What shows in the circle. Suggested: Image.",
+      "options": [
+        {
+          "value": "Image",
+          "label": "Image (suggested): a round photo of the person"
+        },
+        {
+          "value": "Initials",
+          "label": "Initials: their initials, when there's no photo"
+        },
+        {
+          "value": "No image",
+          "label": "No image: the IU trident, when there's no photo or name"
+        }
+      ],
+      "default": "Image",
+      "reveals": {
+        "Image": [
+          {
+            "id": "image",
+            "type": "file",
+            "label": "Image",
+            "required": true,
+            "help": "A clear, square headshot, 450 × 450px.",
+            "sample": "jenn-mansell-headshot.jpg"
+          },
+          {
+            "id": "alt",
+            "type": "text",
+            "label": "Alt text",
+            "required": false,
+            "maxChars": 60,
+            "help": "Optional. Like 'Photo of Jenn Mansell'. Leave blank when the name is beside it.",
+            "default": "Photo of Jenn Mansell"
+          }
+        ],
+        "Initials": [
+          {
+            "id": "initials",
+            "type": "text",
+            "label": "Initials",
+            "required": true,
+            "maxChars": 2,
+            "help": "First and last name, 2 characters at most, like 'JM'.",
+            "default": "JM"
+          }
+        ]
+      }
+    }
+  ]
+}

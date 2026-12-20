@@ -1,0 +1,109 @@
+{
+  "title": "Text Essay",
+  "intro": "A working copy of how the Text Essay's edit form could look in the WCMS (Cascade CMS). Try switching the type or turning on the sticker.",
+  "fields": [
+    {
+      "id": "theme",
+      "type": "dropdown",
+      "label": "Theme",
+      "required": true,
+      "help": "Background color of this section. Suggested: Light.",
+      "options": [
+        { "value": "Light", "label": "Light (suggested): white background. Use for most sections" },
+        { "value": "Crimson", "label": "Crimson: IU crimson. Save it for the one or two sections that matter most" }
+      ],
+      "default": "Light"
+    },
+    {
+      "id": "layout",
+      "type": "radio",
+      "label": "Type",
+      "required": true,
+      "help": "Centered for a short statement, Two columns for longer text. Suggested: Centered.",
+      "options": ["Centered", "Two columns"],
+      "default": "Centered"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow",
+      "required": false,
+      "maxChars": 24,
+      "help": "Optional. Limit to 1–2 words, like a topic or department name.",
+      "default": "Our mission"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "required": true,
+      "maxChars": 40,
+      "help": "Under 40 characters. The main idea, like 'Research that serves Indiana'.",
+      "default": "Research that serves Indiana"
+    },
+    {
+      "id": "showSticker",
+      "type": "checkbox",
+      "label": "Show sticker?",
+      "required": false,
+      "help": "Optional. Only when it backs up the message.",
+      "default": false,
+      "reveals": [
+        {
+          "id": "sticker",
+          "type": "sticker",
+          "label": "Sticker",
+          "required": true,
+          "help": "Pick one that matches the message."
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "type": "wysiwyg",
+      "label": "Body",
+      "required": true,
+      "tools": ["h", "|", "bold", "italic", "|", "ul", "ol", "|", "link", "unlink"],
+      "help": "About 150 words. Why this place matters, not deadlines or numbers.",
+      "default": "<p>For more than 200 years, Indiana University has turned curiosity into work that changes lives. Our researchers partner with communities across the state to improve health, strengthen schools and grow local economies.</p><p>Students join that work from their first year, learning by doing alongside faculty who lead their fields.</p>"
+    },
+    {
+      "id": "showLinks",
+      "type": "checkbox",
+      "label": "Show buttons?",
+      "required": false,
+      "help": "Optional. A next step after reading.",
+      "default": true,
+      "reveals": [
+        {
+          "id": "links",
+          "type": "multiple",
+          "label": "Links, 1 to 2",
+          "itemLabel": "Link",
+          "min": 1,
+          "max": 2,
+          "fields": [
+            {
+              "id": "label",
+              "type": "text",
+              "label": "Label",
+              "required": true,
+              "summary": true,
+              "help": "Start with a verb, like 'Apply now'. A second only for a real second action."
+            },
+            {
+              "id": "link",
+              "type": "link",
+              "label": "Link",
+              "required": true
+            }
+          ],
+          "defaults": [
+            { "label": "Explore research" },
+            { "label": "Meet our faculty" }
+          ]
+        }
+      ]
+    }
+  ]
+}

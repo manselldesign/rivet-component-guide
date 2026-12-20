@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout builder · Rivet 3 Guide</title>
+<meta name="claude:search" content="A side-by-side layout builder for the Rivet 3 design system. The left third holds a layout's CMS content and visual controls; the right shows the page layout, redrawn live as sections are added, moved, themed and edited. Works like a page editor preview.">
+<!-- Layout builder (preview 2026-12-14). Left: the layout's CMS controls (content and visual only; page basics, links, files and alt text are left out).
+     Right: the layout example from the Rivet 3 Guide, redrawn as the controls change. Controls come from cms/<layout>.json, so they match the CMS suggestions. -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529;background:#f1f3f5;font-size:14px;line-height:1.45;overflow:hidden}
+.lb{display:grid;grid-template-columns:var(--panel,max(340px,33.333vw)) 6px minmax(0,1fr);height:100vh}
+/* Panel */
+.panel{display:flex;flex-direction:column;min-height:0;background:#fff;border-right:1px solid #dee2e6}
+.panel__head{padding:16px 20px 12px;border-bottom:1px solid #dee2e6}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;font-size:13px;font-weight:600;color:#2b4e72;text-decoration:none}
+.back:hover{text-decoration:underline}
+.back svg{width:12px;height:12px;fill:currentColor}
+.panel__title{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:18px;font-weight:700}
+.panel__tag{font-size:12px;font-weight:600;color:#555;background:#f1f3f5;border:1px solid #dee2e6;padding:1px 8px;border-radius:3px}
+.panel__row{display:flex;gap:8px;align-items:center}
+.panel__row select{flex:1}
+.panel__intro{margin:10px 0 0;color:#555;font-size:13px}
+.panel__body{flex:1;overflow:auto;padding:12px 20px 32px;scrollbar-gutter:stable}
+.panel__foot{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 20px;border-top:1px solid #dee2e6;background:#fff}
+.panel__foot small{color:#555}
+/* Splitter */
+.split{cursor:col-resize;background:#dee2e6;border:0;padding:0}
+.split:hover,.split:focus-visible{background:#4a6c8f;outline:none}
+/* Stage */
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0}
+.stage__bar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#fff;border-bottom:1px solid #dee2e6}
+.stage__bar .spacer{flex:1}
+.stage__note{font-size:12px;color:#555}
+.stage__view{position:relative;flex:1;min-height:0;overflow:hidden}
+.stage__frame{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.stage--mobile .stage__view{overflow:auto;display:flex;justify-content:center;padding:16px}
+.stage--mobile .stage__frame{position:relative;width:390px;height:100%;min-height:600px;transform:none;box-shadow:0 0 0 1px #ced4da,0 8px 24px rgba(0,0,0,.12);border-radius:4px}
+/* Controls */
+select,input[type=text],textarea{font:inherit;font-size:14px;width:100%;padding:7px 10px;border:1px solid #adb5bd;border-radius:3px;background:#fff;color:inherit}
+textarea{resize:vertical;min-height:64px}
+/* Dropdowns: own chevron, 12px in from the right edge, with room so long option text never runs under it (2026-12-14) */
+select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:ellipsis;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.4 3.8 6 8.4l4.6-4.6' fill='none' stroke='%23495057' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center/12px 12px}
+/* Links in text (2026-12-14): words in a text box that link to another page */
+.tlinks{margin:8px 0 0;padding:8px 10px;border:1px solid #e9ecef;border-radius:3px;background:#f8f9fa}
+.tlinks__label{display:block;margin:0 0 6px;font-size:13px;font-weight:600}
+.tlink{display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;align-items:end;margin:0 0 6px}
+.tlink label{display:block;margin:0 0 2px;font-size:12px;color:#555}
+.tlink input{padding:5px 8px;font-size:13px}
+.tlink__miss{grid-column:1/-1;margin:-2px 0 0;font-size:12px;color:#a15c00}
+.tlinks .btn{font-size:12px;padding:4px 10px}
+/* The intro as it reads, linked words underlined like image hub intro links: crimson, thick underline (rivet-image-hub__intro a) */
+.tlinks__read{margin:0 0 10px;padding:8px 10px;border:1px solid #e9ecef;border-radius:3px;background:#fff;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.4;color:#990000}
+.tl-u{color:#990000;text-decoration:underline;text-decoration-thickness:.075em;text-underline-position:from-font}
+button{font:inherit;cursor:pointer}
+.btn{font-size:13px;padding:6px 12px;border:1px solid #4a6c8f;background:#fff;color:#2b4e72;border-radius:3px}
+.btn:hover{background:#eef3f8}
+a.btn{text-decoration:none;white-space:nowrap}
+.btn--primary{background:#4a6c8f;color:#fff}
+.btn--primary:hover{background:#3c5a78}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:#fff}
+.icon-btn{width:28px;height:28px;display:inline-grid;place-items:center;border:1px solid transparent;background:none;border-radius:3px;color:#495057}
+.icon-btn:hover:not(:disabled){background:#e9ecef;border-color:#ced4da}
+.icon-btn:disabled{opacity:.3;cursor:not-allowed}
+.icon-btn svg{width:14px;height:14px;fill:currentColor}
+:focus-visible{outline:2px solid #2b6cb0;outline-offset:2px}
+.seg{display:inline-flex;border:1px solid #adb5bd;border-radius:3px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-right:1px solid #adb5bd;background:#fff;padding:5px 12px;font-size:13px;color:#212529}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#4a6c8f;color:#fff}
+.heading{margin:20px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.heading:first-child{margin-top:4px}
+.field{margin:0 0 14px}
+.field>label,.field__label{display:block;margin:0 0 4px;font-weight:600}
+.field__help{margin:4px 0 0;font-size:12px;color:#666}
+.field__note{margin:4px 0 0;font-size:12px;color:#2b4e72}
+.count{float:right;font-size:12px;font-weight:400;color:#2f7d32;font-family:ui-monospace,Menlo,monospace}
+.count.is-over{color:#a15c00}
+/* Rich text (2026-12-15): fields that are rich text (WYSIWYG) in the CMS get a toolbar and formatted text here too, like the CMS form examples */
+.rte{border:1px solid #adb5bd;border-radius:3px;background:#fff}
+.rte:focus-within{border-color:#2b6cb0;box-shadow:0 0 0 1px #2b6cb0}
+.rte-tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px 4px;border-bottom:1px solid #dee2e6;background:#f8f9fa;border-radius:3px 3px 0 0}
+.rte-tools button{width:28px;height:26px;display:inline-grid;place-items:center;border:0;background:none;border-radius:3px;color:#212529}
+.rte-tools button:hover{background:#e9ecef}
+.rte-tools svg{width:15px;height:15px}
+.rte-tools .sep{width:1px;height:16px;margin:0 4px;background:#ced4da}
+.rte-body{min-height:72px;max-height:320px;overflow:auto;padding:8px 10px;font-size:14px;line-height:1.5}
+.rte-body:focus{outline:none}
+.rte--tall .rte-body{min-height:150px}
+.rte-body>:first-child{margin-top:0}.rte-body>:last-child{margin-bottom:0}
+.rte-body p{margin:0 0 8px}.rte-body h2,.rte-body h3{margin:10px 0 4px;font-size:15px;font-weight:700}
+.rte-body ul,.rte-body ol{margin:0 0 8px;padding-left:20px}
+.rte-body a{color:#2b4e72}
+/* Past the suggested length (2026-12-15): advice the person can close, never a block */
+.len-alert{display:flex;gap:8px;align-items:flex-start;margin:6px 0 0;padding:8px 6px 8px 10px;border:1px solid #e0b252;border-left:4px solid #c98a00;border-radius:3px;background:#fff8e6;font-size:13px;line-height:1.4}
+.len-alert>svg{width:16px;height:16px;flex:none;margin-top:1px;fill:#8a5d00}
+.len-alert p{margin:0;flex:1}
+.len-alert__x{flex:none;width:24px;height:24px;display:grid;place-items:center;margin:-3px 0 -3px;border:0;background:none;border-radius:3px;color:#495057}
+.len-alert__x:hover{background:rgba(0,0,0,.06)}
+.len-alert__x svg{width:12px;height:12px;fill:currentColor}
+.field>label.check,.check{display:flex;align-items:center;gap:8px;font-weight:600}
+.check input{width:16px;height:16px;margin:0;accent-color:#4a6c8f}
+.reveal{margin:8px 0 0;padding:10px 0 2px 14px;border-left:2px solid #dee2e6}
+/* Cards (groups, sections, items) */
+.card{border:1px solid #dee2e6;border-radius:4px;background:#fff;margin:0 0 10px}
+.card>summary{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:700}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary .chev{width:12px;height:12px;flex:none;transition:transform .15s;fill:#495057}
+.card[open]>summary .chev{transform:rotate(90deg)}
+.card>summary .sum{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card>summary .sum small{font-weight:400;color:#666;margin-left:6px}
+.card>summary .tools{display:flex;gap:2px}
+.card__body{padding:4px 12px 4px}
+.card--group{border-color:#ced4da}
+.card--group>summary{font-size:15px;background:#f8f9fa;border-radius:4px}
+.card--group[open]>summary{border-bottom:1px solid #dee2e6;border-radius:4px 4px 0 0}
+.card--group>.card__body{padding:12px}
+.card--item>summary{font-weight:600;padding:7px 10px}
+.num{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e9ecef;font-size:12px;font-weight:700;color:#495057}
+.theme-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #adb5bd;background:#fff}
+.theme-dot--crimson{background:#990000;border-color:#990000}
+.alert{position:sticky;top:-12px;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.08);display:flex;gap:10px;margin:-4px 0 14px;padding:10px 12px;border:1px solid #e0b252;border-left:4px solid #c98a00;border-radius:3px;background:#fff8e6;color:#212529;font-size:13px}
+.alert svg{width:16px;height:16px;flex:none;margin-top:2px;fill:#8a5d00}
+.alert p{margin:0}.alert p+p{margin-top:4px;color:#555}
+.multi__add{display:flex;gap:8px;align-items:center;margin:4px 0 14px}
+.multi__add select{width:auto;flex:1}
+.multi__label{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-weight:600}
+.multi__label small{font-weight:400;color:#666}
+/* Sticker picker (2026-12-14): every sticker from the ★Rivet 3 Stickers Figma library (stickers/rivet-stickers.json) */
+.stk-art{display:block;flex:none;border-radius:50%;background:#EDDDC4}.stk-art .fill{fill:#fff}.stk-art .art{fill:#990000}
+.stk-btn{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:1px solid #adb5bd;border-radius:3px;background:#fff;text-align:left;font-size:14px;color:#212529}
+.stk-btn:hover{background:#f8f9fa}.stk-btn .stk-art{width:36px;height:36px}.stk-btn__name{flex:1}.stk-btn__go{font-size:13px;color:#2b4e72}
+.stk-none{display:grid;place-items:center;width:36px;height:36px;border:1px dashed #adb5bd;border-radius:50%;font-size:11px;color:#666}
+.stk-dlg{width:min(720px,92vw);max-height:84vh;padding:0;border:1px solid #ced4da;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.stk-dlg::backdrop{background:rgba(33,37,41,.45)}
+.stk-dlg__head{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #dee2e6;background:#fff}
+.stk-dlg__head h2{margin:0;font-size:16px;flex:none}.stk-dlg__head input{flex:1}
+.stk-dlg__body{padding:4px 16px 16px}
+.stk-dlg__cat{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.stk-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:4px;background:none;font-size:11px;color:#495057;overflow-wrap:anywhere}
+.stk-opt:hover{background:#f1f3f5;border-color:#dee2e6}.stk-opt[aria-pressed=true]{border-color:#4a6c8f;background:#eef3f8;color:#212529;font-weight:600}
+.stk-opt .stk-art{width:48px;height:48px}
+.stk-dlg__empty{margin:16px 0;color:#666}
+/* 2026-12-20: sticker fields work like Cascade's File chooser, same as the CMS form examples: one stickers folder, search by file name, list rows with a thumbnail, preview once picked */
+.stk-path{display:flex;align-items:center;gap:6px;padding:8px 16px;font-size:13px;color:#555;border-bottom:1px solid #dee2e6;background:#f8f9fa}
+.stk-path code{color:#212529}
+.stk-rows{list-style:none;margin:0;padding:0}
+.stk-row{display:flex;align-items:center;gap:12px;width:100%;padding:6px 8px;border:0;border-bottom:1px solid #f1f3f5;background:none;font-size:14px;color:#212529;text-align:left;cursor:pointer}
+.stk-row:hover{background:#f1f3f5}.stk-row[aria-pressed=true]{background:#eef3f8;font-weight:600}
+.stk-row .stk-art{width:40px;height:40px}.stk-row__meta{margin-left:auto;font-size:12px;color:#666}
+.stk-chosen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.stk-chosen .stk-art{width:48px;height:48px}
+.stk-chosen code{background:#f1f3f5;padding:4px 8px;border-radius:3px;font-size:13px;overflow-wrap:anywhere;min-width:0}
+.stk-link{padding:0;border:0;background:none;color:#2b4e72;text-decoration:underline;font-size:14px;cursor:pointer}
+.stk-choose{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;font-size:14px;color:#2b4e72;background:#fff;border:1px solid #4a6c8f;border-radius:3px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.card>summary .chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="lb" id="lb">
+  <aside class="panel" aria-label="Layout settings">
+    <div class="panel__head">
+      <a class="back" href="./#layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.3 2.3 7.7 3.7 4.4 7H15v2H4.4l3.3 3.3-1.4 1.4L.6 8z"/></svg>Rivet 3 Guide</a>
+      <h1 class="panel__title">Layout builder <span class="panel__tag">Beta</span></h1>
+      <div class="panel__row">
+        <label for="layout" class="sr-only" style="position:absolute;left:-9999px">Layout</label>
+        <select id="layout">
+          <option value="layout-index-page">Index Page</option>
+          <option disabled>Details Page (coming soon)</option>
+          <option disabled>Card Grid Page (coming soon)</option>
+          <option disabled>Timeline Page (coming soon)</option>
+          <option disabled>Profile Details Page (coming soon)</option>
+        </select>
+      </div>
+      <p class="panel__intro">Starts on the suggested setup. Change the content and sections; the page on the right updates as you go. Nothing is saved.</p>
+    </div>
+    <div class="panel__body" id="form"></div>
+    <div class="panel__foot">
+      <small id="status">Suggested setup</small>
+      <button class="btn" type="button" id="reset">Reset to suggested</button>
+    </div>
+  </aside>
+  <dialog class="stk-dlg" id="stk-dlg" aria-labelledby="stk-dlg-t">
+    <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose File</h2><label for="stk-q" style="position:absolute;left:-9999px">Search files</label><input type="search" id="stk-q" placeholder="Search by file name"><button type="button" class="btn" id="stk-close">Close</button></div>
+    <div class="stk-path">Folder: <code>/_assets/stickers/</code></div>
+    <div class="stk-dlg__body" id="stk-list"></div>
+  </dialog>
+  <button class="split" id="split" type="button" aria-label="Resize the settings panel"></button>
+  <main class="stage" id="stage">
+    <div class="stage__bar">
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+      </div>
+      <span class="stage__note" id="scale-note"></span>
+      <span class="spacer"></span>
+      <span class="stage__note">Sample photos</span>
+      <a class="btn" id="open" href="#" target="_blank" rel="noopener">Open in new window <svg viewBox="0 0 16 16" aria-hidden="true" style="width:12px;height:12px;fill:currentColor;vertical-align:-1px"><path d="M9 1h6v6h-2V4.4L7.7 9.7 6.3 8.3 11.6 3H9zM1 3h6v2H3v8h8V9h2v6H1z"/></svg></a>
+    </div>
+    <div class="stage__view" id="view"><iframe class="stage__frame" id="frame" title="Layout preview"></iframe></div>
+  </main>
+</div>
+<script>
+/* The layout's CMS controls come from cms/<layout>.json, the same file as the layout's CMS form example. */
+const start = (CMS, LIB) => {
+  /* ---------- What the builder shows ----------
+     Content and visual controls only. Left out: page basics and advanced settings, links, files and alt text, shared contact blocks,
+     and internal labels. Card and section photos use sample photos. */
+  const SKIP_TYPES = new Set(['file', 'link', 'block', 'note']);
+  const SKIP_IDS = new Set(['alt', 'internalLabel', 'advanced', 'shape']);
+  /* Stickers: the full ★Rivet 3 Stickers Figma library, exported to stickers/rivet-stickers.json. */
+  const STK = (LIB && LIB.stickers) || [], STK_BY = Object.fromEntries(STK.map(x => [x.n, x]));
+  const STK_CATS = (LIB && LIB.categories) || [];
+  const stkArt = (name, size) => STK_BY[name] ? `<svg class="stk-art" viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">${STK_BY[name].s}</svg>` : '';
+  const stkLabel = name => String(name || '').replace(/-/g, ' ').replace(/\biu\b/g, 'IU').replace(/\bai\b/g, 'AI').replace(/\bcss\b/g, 'CSS').replace(/\busa\b/g, 'USA').replace(/^./, c => c.toUpperCase());
+  const EXTRA_HELP = {};
+  /* ---------- Rich text (2026-12-15) ----------
+     Fields that are rich text (WYSIWYG) in the CMS get the same kind of editor here: a toolbar and formatted text, saved as HTML.
+     Older plain values (blank line = new paragraph, ## = subheading) are shown formatted. Code view is left out. The image hub teaser keeps its
+     "Links in this text" box, so its toolbar has no link buttons. Pasted text comes in plain, like the CMS's paste-as-text. */
+  const RTE_ICON = {bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
+    italic: '<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>',
+    ul: '<path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/>',
+    ol: '<path d="M11 5h10M11 12h10M11 19h10M4 4h1v5M4 9h2M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/>',
+    link: '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>',
+    unlink: '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="M17 20v2M2 7h2M20 17h2M7 2v2"/>',
+    h: '<path d="M18 20V4M6 12h12M6 20V4"/>'};
+  const RTE_NAME = {bold: 'Bold', italic: 'Italic', ul: 'Bulleted list', ol: 'Numbered list', link: 'Link', unlink: 'Remove link', h: 'Subheading'};
+  const RTE_CMD = {bold: 'bold', italic: 'italic', ul: 'insertUnorderedList', ol: 'insertOrderedList', unlink: 'unlink'};
+  const rteSvg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RTE_ICON[n]}</svg>`;
+  const isHTML = s => /<[a-z][\s\S]*>/i.test(String(s ?? ''));
+  const toHTML = t => isHTML(t) ? String(t) : String(t ?? '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)
+    .map(x => /^#+\s/.test(x) ? `<h2>${esc(x.replace(/^#+\s*/, ''))}</h2>` : `<p>${esc(x)}</p>`).join('');
+  const plainOf = h => { const d = document.createElement('div'); d.innerHTML = toHTML(h); return d.textContent; };
+  const rteHTML = (f, id, p, val, ctx, noLinks) => {
+    const tools = (f.tools || ['bold', 'italic', '|', 'link', 'unlink']).filter(t => t !== 'code' && !(noLinks && (t === 'link' || t === 'unlink')))
+      .filter((t, i, a) => t !== '|' || (i > 0 && i < a.length - 1 && a[i - 1] !== '|'));
+    return `<div class="rte${f.id === 'body' && ctx.essay ? ' rte--tall' : ''}"><div class="rte-tools" role="toolbar" aria-label="${esc(f.label)} formatting">${tools.map(t => t === '|' ? '<span class="sep" aria-hidden="true"></span>'
+      : `<button type="button" data-rte="${t}" title="${RTE_NAME[t]}" aria-label="${RTE_NAME[t]}">${rteSvg(t)}</button>`).join('')}</div>
+      <div class="rte-body" id="${id}" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="${id}-l" data-path="${esc(P(p))}" data-rich>${toHTML(val)}</div></div>`;
+  };
+  /* ---------- Suggested lengths (2026-12-15) ----------
+     Past a field's suggested length, a note under it says the text may not fit the design. Advice only: the person can close it and keep going.
+     It comes back if the text drops under the limit and goes over again. Characters come from the CMS file (maxChars);
+     rich text uses words, from each component's writing tips. */
+  const WORDS = {essayBody: 150, heroBody: 40, teaser: 45, introTeaser: 40, cardTeaser: 25};
+  const limitOf = (f, path, ctx) => {
+    if (f.maxChars) return {n: f.maxChars, unit: 'characters'};
+    if (f.type !== 'wysiwyg' && f.type !== 'textarea') return null;
+    const k = f.id === 'body' ? (ctx.essay ? 'essayBody' : path.includes('hero') ? 'heroBody' : '') : f.id;
+    return WORDS[k] ? {n: WORDS[k], unit: 'words'} : null;
+  };
+  const limitAttrs = (f, path, ctx) => { const l = limitOf(f, path, ctx); return l ? ` data-limit="${l.n}" data-unit="${l.unit}" data-key="${esc(P([...path, f.id]))}"` : ''; };
+  const dismissed = new Set();
+  const textIn = field => { const r = field.querySelector(':scope > .rte .rte-body'); if (r) return r.textContent;
+    const i = field.querySelector(':scope > input[type=text], :scope > textarea, :scope > .counted > input'); return i ? i.value : ''; };
+  const checkLen = field => {
+    const n = +field.dataset.limit, unit = field.dataset.unit, key = field.dataset.key, t = textIn(field);
+    const size = unit === 'words' ? (t.trim().match(/\S+/g) || []).length : [...t].length, over = size > n;
+    if (!over) dismissed.delete(key);
+    const box = field.querySelector(':scope > .len-alert');
+    if (!over || dismissed.has(key)) { if (box) box.remove(); return; }
+    if (box) return;
+    const ctl = field.querySelector(':scope > .rte, :scope > textarea, :scope > input[type=text]');
+    (ctl || field.lastElementChild).insertAdjacentHTML('afterend', `<div class="len-alert" role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 16 15H0zm-1 5v5h2V5zm0 6v2h2v-2z"/></svg>
+      <p><strong>This may not fit the design.</strong> Text this long can crowd the layout or look off on smaller screens. Try keeping it to about ${n} ${unit}.</p>
+      <button type="button" class="len-alert__x" data-len-x aria-label="Dismiss this note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 2 8 6.6 12.6 2 14 3.4 9.4 8l4.6 4.6-1.4 1.4L8 9.4 3.4 14 2 12.6 6.6 8 2 3.4z"/></svg></button></div>`);
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const V = x => (x && typeof x === 'object' && !Array.isArray(x) && 'value' in x) ? x.value : x;
+  const optVal = o => typeof o === 'string' ? o : o.value;
+  const NO_SUGGESTED = new Set(['theme', 'heroType', 'linkType']); /* the starting setup already uses the suggested theme and hero */
+  const optText = (o, id) => { if (typeof o === 'string') return o; const l = o.label || o.value; const m = l.match(/^([^:]+?)(\s*\(suggested\))?:\s*(.+)$/); return m ? m[1] + (m[2] && !NO_SUGGESTED.has(id) ? ' (suggested)' : '') : l; };
+  const optNote = o => { if (typeof o === 'string') return ''; const m = (o.label || '').match(/^[^:]+?:\s*(.+)$/); const n = m ? m[1] : (o.note || ''); return n.charAt(0).toUpperCase() + n.slice(1); };
+  const revealsFor = (f, v) => { if (!f.reveals) return null; if (Array.isArray(f.reveals)) return v ? f.reveals : null;
+    const k = Object.keys(f.reveals).find(k => k.split('|').includes(String(v))); return k ? f.reveals[k] : null; };
+  const visible = f => !SKIP_TYPES.has(f.type) && !SKIP_IDS.has(f.id);
+
+  /* ---------- Starting values ----------
+     Defaults come from the CMS file; SEED is the suggested Index Page (the same sample content as the Rivet 3 Guide example). */
+  const initField = f => {
+    if (f.type === 'group') return initFields(f.fields);
+    if (f.type === 'multiple') return clone(f.defaults || Array.from({length: f.min || 1}, () => ({})));
+    const v = f.default ?? (f.type === 'checkbox' ? false : (f.type === 'dropdown' || f.type === 'radio') ? optVal(f.options[0]) : '');
+    return f.reveals ? {value: v} : v;
+  };
+  const initFields = fields => { const o = {}; (fields || []).forEach(f => { if (f.id) o[f.id] = initField(f); }); return o; };
+  const merge = (a, b) => { if (b === undefined) return a; if (Array.isArray(b) || b === null || typeof b !== 'object') {
+      if (a && typeof a === 'object' && !Array.isArray(a) && 'value' in a && !Array.isArray(b)) return {...a, value: b}; return clone(b); }
+    const out = (a && typeof a === 'object' && !Array.isArray(a)) ? {...a} : ('value' in b ? {} : {value: a});
+    Object.keys(b).forEach(k => { out[k] = merge(out[k], b[k]); }); return out; };
+  const L = arr => arr.map(label => ({label}));
+  const SEED = {
+    hideNav: true,
+    headerCtas: 'Use the site\'s buttons',
+    hero: {theme: 'Crimson', heroType: {value: 'Statement', metadata: 'Hoosiers', title: 'Make your mark at IU',
+      body: 'Join students from all 50 states and more than 160 countries on a campus known for its limestone buildings, wooded paths and unforgettable game days.',
+      photos: {value: '1'}, showLinks: {value: true, links: L(['Apply now', 'Plan a visit'])},
+      showCard: {value: true, cardEyebrow: 'Deadline', cardTitle: 'Apply by November 1 for early action and full scholarship consideration'},
+      showList: {value: true, listLinks: L(['Why IU', 'Academics', 'Campus life', 'Visit and apply', 'News'])}}},
+    content: {sections: [
+      {component: {value: 'Stat group', theme: 'Crimson', note: '*Statistics are current as of 2024', stats: [
+        {sticker: 'cap', number: '200+', label: 'Majors to choose from'},
+        {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
+        {sticker: 'globe', number: '160+', label: 'Countries our students come from'},
+        {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'}]}},
+      {component: {value: 'Text essay', theme: 'Light', layout: 'Centered', eyebrow: 'The big question', title: 'Is college still worth it?',
+        showSticker: {value: true, sticker: 'lightbulb'}, showLinks: {value: true, links: L(['Go beyond the classroom'])},
+        body: "AI can retrieve. It can generate. What it can’t do is hold a patient’s hand and make a call under pressure, with imperfect information and everything on the line. Our professors have. At IU Bloomington, you learn from scientists who have reshaped their disciplines, policymakers who have navigated real crises and artists who have performed on world stages, people who know what it feels like when the stakes are real. No algorithm teaches judgment. No model pushes back on your thinking until you find the version of your idea that actually holds. That happens here, in seminar rooms, research labs and a town built around curiosity, where Nobel laureates and first-year students share the same coffee shops. The world doesn’t need more information. It needs people who know what to do with it, and that matters more than ever."}},
+      {component: {value: 'Card grid', theme: 'Light', cardsPerRow: '3',
+        showIntro: {value: true, introEyebrow: 'Areas of study', introTitle: 'Find where you fit', introTeaser: 'Start with three of our most popular schools. Then explore more than 200 majors.',
+          showLinks: {value: true, links: L(['Explore all majors'])}},
+        source: {value: 'Pick cards', cardType: {value: 'Feature', gridLayout: {value: 'Dynamic', cards: [
+          {eyebrow: 'Business', title: 'Launch your career at Kelley', description: 'Learn from Kelley School of Business faculty and meet your career coach in your first semester.'},
+          {eyebrow: 'Music', title: 'Take the stage at Jacobs', description: 'The Jacobs School of Music puts on more than 1,100 performances a year. Yours could be next.'},
+          {eyebrow: 'Computing', title: 'Build what’s next at Luddy', description: 'Study computer science, informatics or data science, and build projects for real clients.'}]}}}}},
+      {component: {value: 'List hub', layout: {value: 'Image with links', theme: 'Light', eyebrow: 'Degrees by level'},
+        items: ['Bachelor’s degrees', 'Master’s degrees', 'Doctoral degrees', 'Professional degrees', 'Certificates and minors'].map(title => ({title}))}},
+      {component: {value: 'Image hub', layout: {value: 'Landscape', position: 'Start'}, showCaption: {value: true, caption: 'Photos: Indiana University. Hoosiers on game day and at commencement.'},
+        showTeaser: {value: true, theme: 'Light', teaser: 'From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin.',
+          teaser__links: [{words: 'welcome week', page: 'Welcome Week'}, {words: 'commencement', page: 'Commencement'}]}}},
+      {component: {value: 'Billboard', theme: 'Light', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers',
+        description: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
+        linkType: {value: 'Multiple', links: ['Student tickets', 'Little 500', 'Homecoming', 'IU traditions'].map(title => ({title}))}}},
+      {component: {value: 'Billboard', theme: 'Light', reversed: true, eyebrow: 'Careers', title: 'Graduate ready for what’s next',
+        description: 'Career coaches in every school help you land internships, build your network and plan what comes after graduation.',
+        linkType: {value: 'Single', buttonLabel: 'See where Hoosiers go'}}},
+      {component: {value: 'Card grid', theme: 'Light', cardsPerRow: '3',
+        showIntro: {value: true, introEyebrow: 'News', introTitle: 'What’s happening at IU', introTeaser: 'Catch up on campus stories, from commencement to career fair season.', showLinks: {value: true, links: L(['See all news'])}},
+        source: {value: 'Pick cards', cardType: {value: 'News', cards: [
+          {date: 'December 1, 2026', title: 'Winter graduates celebrate at Assembly Hall on December 19'},
+          {date: 'November 12, 2026', title: 'Record number of first-year students join a living-learning community'},
+          {date: 'October 30, 2026', title: 'More than 200 employers come to campus for the fall career fair'}]}}}},
+      {component: {value: 'Quote', theme: 'Crimson', quotation: 'I came for the campus and stayed for the people I met my first week.',
+        source: 'Priya Shah', sourceTitle: 'Class of 2027, Kelley School of Business'}},
+      {component: {value: 'Callout', eyebrow: 'Visit', title: 'See IU for yourself',
+        description: 'Walk campus with a current student, sit in on a class and meet an admissions counselor. Tours run most weekdays and select Saturdays.',
+        showLinks: {value: true, links: L(['Schedule a visit', 'Take a virtual tour'])}}}
+    ]},
+    footerBlock: {theme: 'Light', showRelated: {value: false, related: [{tag: 'Admissions', title: 'How to apply'}, {tag: 'Paying for college', title: 'Scholarships and aid'}]},
+      showContacts: {value: false, contacts: [{}]}, quickLinks: {value: 'Use the site\'s quick links'}}
+  };
+  /* Sample content for a section added from "Add section". */
+  const NEW_SECTION = {
+    'Stat group': {theme: 'Crimson', stats: [{number: '94%', label: 'Of graduates employed within six months'}, {number: '1,200', label: 'Students in the program'},
+      {number: '#3', label: 'Public program in the nation'}, {number: '18:1', label: 'Student-to-faculty ratio'}]},
+    'Card grid': {theme: 'Light', showIntro: {value: true, introTitle: 'Explore your options'}, source: {value: 'Pick cards', cardType: {value: 'Default', cards: [
+      {title: 'Visit campus', description: 'See where you’d live and learn.'}, {title: 'Cost and aid', description: 'Find out what IU really costs.'}, {title: 'Apply', description: 'Start your application today.'}]}}},
+    'Text essay': {theme: 'Light', title: 'A place to find your path', body: 'Somewhere on this campus is a class that will change your mind and a friend who will change your life.'},
+    'Image hub': {showTeaser: {value: true, theme: 'Light', teaser: 'Every spring, thousands of Hoosiers cross the stage at commencement.'}},
+    'List hub': {layout: {value: 'Text with links', theme: 'Crimson', title: 'Find your program', intro: 'Browse degrees by school and level.'},
+      items: ['Majors', 'Minors', 'Certificates'].map(title => ({title}))},
+    'Billboard': {theme: 'Crimson', title: 'Tuition and financial aid', description: 'Seven in ten first-year students get financial aid. See what you could receive.', linkType: {value: 'Single', buttonLabel: 'Estimate your cost'}},
+    'Quote': {theme: 'Crimson', quotation: 'IU felt like home from my first visit.', source: 'Sam Rivera', sourceTitle: 'Class of 2026'},
+    'Callout': {title: 'Questions? Talk to an advisor', description: 'Advisors can help you plan your next step.', showLinks: {value: true, links: L(['Book a meeting'])}}
+  };
+
+  /* ---------- Fields ---------- */
+  const top = CMS.fields;
+  const start = top.findIndex(f => f.type === 'heading' && f.text !== 'Page basics');
+  const FIELDS = top.slice(start);
+  const SECTIONS_FIELD = FIELDS.find(f => f.id === 'content').fields.find(f => f.id === 'sections');
+  const COMPONENT_FIELD = SECTIONS_FIELD.fields.find(f => f.id === 'component');
+  const fresh = () => merge(initFields(FIELDS), clone(SEED));
+  let state = fresh();
+  /* A new section's starting values: its fields' defaults, then sample content. */
+  const newSection = name => ({component: merge(merge({value: name}, initFields(revealsFor(COMPONENT_FIELD, name))), clone(NEW_SECTION[name] || {}))});
+
+  const form = document.getElementById('form');
+  const open = new Set(['content']); /* which cards are open, by path */
+  const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.2 1.2 9 6l-4.8 4.8-1.4-1.4L6.2 6 2.8 2.6z"/></svg>';
+  const ICON = {up: 'M8 3.6l6 6-1.4 1.4L8 6.4l-4.6 4.6L2 9.6z', down: 'M8 12.4l-6-6 1.4-1.4L8 9.6l4.6-4.6L14 6.4z',
+    copy: 'M4 4V1h11v11h-3v3H1V4zm2 0h6v6h1V3H6zM3 6v7h7V6z', del: 'M5 1h6v2h4v2H1V3h4zM3 6h10l-1 9H4zm3 2v5h1V8zm3 0v5h1V8z'};
+  const iconBtn = (name, label, disabled) => `<button type="button" class="icon-btn" data-act="${name}" aria-label="${esc(label)}"${disabled ? ' disabled' : ''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON[name]}"/></svg></button>`;
+
+  const get = path => path.reduce((o, k) => o == null ? o : o[k], state);
+  const setAt = (path, v) => { const last = path[path.length - 1]; const o = get(path.slice(0, -1)); o[last] = v; };
+  const setVal = (path, v) => { const cur = get(path); if (cur && typeof cur === 'object' && !Array.isArray(cur)) cur.value = v; else setAt(path, v); };
+  const P = path => path.join('.');
+  const summaryOf = (fields, item) => { const f = (fields || []).find(f => f.summary && visible(f)); return f ? String(V(item[f.id]) ?? '') : ''; };
+
+  /* A sticker picker shown for the first time: stats start with none (they're optional, all four or none); a callout, an essay or a sticker card starts on a sticker. */
+  const stkStart = (p, ctx) => ctx.stat ? '' : p.includes('picture') ? 'book' : ctx.essay ? 'lightbulb' : 'megaphone';
+  /* Cards per row (2026-12-15): the Dynamic feature grid makes its own rows, and side navigation caps every grid at 2 across, so say so. */
+  const cardsPerRowNote = path => { const c = get(path) || {}, src = c.source || {}, ct = (src && src.cardType) || {};
+    const dynamic = V(src) !== 'Automatic page feed' && (V(ct) || 'Feature') === 'Feature' && (V(ct.gridLayout) || 'Dynamic') === 'Dynamic';
+    return dynamic ? 'dynamic' : !state.hideNav ? 'sidenav' : ''; };
+  /* One field. path = where its value lives in state. ctx.stat: inside a stat group (stickers optional there). */
+  const fieldHTML = (f, path, ctx = {}) => {
+    if (f.type === 'heading') return `<h2 class="heading">${esc(f.text === 'Index Page' ? 'Page' : f.text)}</h2>`;
+    if (!visible(f)) return '';
+    const p = [...path, f.id], id = 'f-' + P(p).replace(/[^a-zA-Z0-9]/g, '-');
+    /* A control shown for the first time (a new type, a box just checked) starts on its CMS default. Cards carry over when the card type changes. */
+    if (get(p) === undefined && f.type !== 'heading') {
+      const parent = get(path) || {};
+      const carried = f.id === 'cards' ? (parent.cards || (parent.gridLayout || {}).cards) : null;
+      setAt(p, carried ? clone(carried) : f.id === 'cards' ? [1, 2, 3].map(n => ({title: 'Card ' + n})) : f.type === 'sticker' ? stkStart(p, ctx) : initField(f));
+    }
+    const val = V(get(p));
+    const helpText = [f.help, f.id === 'cardsPerRow' && cardsPerRowNote(path) === 'sidenav' ? 'With side navigation on, cards show 2 per row at most.' : ''].filter(Boolean).join(' ');
+    const help = helpText ? `<p class="field__help">${esc(helpText)}</p>` : '';
+    const reveal = list => list ? `<div class="reveal">${list.map(c => fieldHTML(c, p, ctx)).join('')}</div>` : '';
+    const label = `<label for="${id}">${esc(f.label)}${f.maxChars ? ` <span class="count" data-count="${f.maxChars}"></span>` : ''}</label>`;
+    switch (f.type) {
+      case 'group': {
+        const key = P(p);
+        return `<details class="card card--group" data-path="${esc(key)}" data-focus="${f.id === 'hero' ? 'hero' : f.id === 'footerBlock' ? 'footer' : ''}"${open.has(key) ? ' open' : ''}>
+          <summary>${chev}<span class="sum">${esc(f.label)}</span></summary>
+          <div class="card__body">${f.fields.map(c => fieldHTML(c, p, ctx)).join('')}</div></details>`;
+      }
+      case 'text': return `<div class="field"${limitAttrs(f, path, ctx)}>${label}<input type="text" id="${id}" data-path="${esc(P(p))}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}">${help}</div>`;
+      case 'textarea': return `<div class="field"${limitAttrs(f, path, ctx)}>${label}<textarea id="${id}" data-path="${esc(P(p))}" rows="3">${esc(val)}</textarea>${help}</div>`;
+      case 'wysiwyg': { const lt = hasLinkTool(f, path);
+        return `<div class="field"${limitAttrs(f, path, ctx)}><span class="field__label" id="${id}-l">${esc(f.label)}${f.maxChars ? ` <span class="count" data-count="${f.maxChars}"></span>` : ''}</span>${rteHTML(f, id, p, val, ctx, lt)}${help}${lt ? textLinksHTML(f, path, plainOf(val)) : ''}</div>`; }
+      case 'checkbox': return `<div class="field"><label class="check" for="${id}"><input type="checkbox" id="${id}" data-path="${esc(P(p))}"${val ? ' checked' : ''}>${esc(f.label)}</label>${help}${reveal(revealsFor(f, val))}</div>`;
+      case 'sticker': {
+        const name = STK_BY[val] ? val : '', optional = !!ctx.stat, P_ = esc(P(p));
+        return `<div class="field"><span class="field__label" id="${id}-l">${esc(f.label)}</span>${name
+          ? `<div class="stk-chosen">${stkArt(name, 48)}<code>/_assets/stickers/${esc(name)}.svg</code><button type="button" class="stk-link" id="${id}" data-stk="${P_}" aria-labelledby="${id} ${id}-l" aria-haspopup="dialog">Change</button>${optional ? `<button type="button" class="stk-link" data-stk-clear="${P_}" data-for="${id}">Clear</button>` : ''}</div>`
+          : `<button type="button" class="stk-choose" id="${id}" data-stk="${P_}" aria-labelledby="${id}-l ${id}" aria-haspopup="dialog">Choose File</button>`}${help}</div>`;
+      }
+      case 'dropdown': {
+        const cur = f.options.find(o => optVal(o) === val), note = cur ? optNote(cur) : '';
+        return `<div class="field">${label}<select id="${id}" data-path="${esc(P(p))}">${f.options.map(o => `<option value="${esc(optVal(o))}"${optVal(o) === val ? ' selected' : ''}>${esc(optText(o, f.id))}</option>`).join('')}</select>
+          ${note ? `<p class="field__note">${esc(note)}</p>` : ''}${help}${reveal(revealsFor(f, val))}</div>`;
+      }
+      case 'radio': if (f.id === 'cardsPerRow') { const note = cardsPerRowNote(path); if (note === 'dynamic') return `<div class="field"><span class="field__label">${esc(f.label)}</span><p class="field__help">Set by the Dynamic grid layout below: it mixes wide and tall cards in its own rows. To pick cards per row, set Grid layout to All vertical.</p></div>`; }
+      return `<div class="field"><span class="field__label" id="${id}-l">${esc(f.label)}</span><div class="seg" role="group" aria-labelledby="${id}-l">${f.options.map(o =>
+          `<button type="button" data-path="${esc(P(p))}" data-val="${esc(optVal(o))}" aria-pressed="${optVal(o) === val}">${esc(optText(o, f.id))}</button>`).join('')}</div>${help}${reveal(revealsFor(f, val))}</div>`;
+      case 'multiple': return multipleHTML(f, p, ctx);
+    }
+    return '';
+  };
+  /* Links in text: the CMS text editor can link words to other pages (its Link tool). Here a designer types the words to link and the page they go to;
+     the preview underlines those words. Stored next to the text as <field id>__links: [{words, page}]. */
+  /* Only the image hub teaser gets link controls (2026-12-15; field renamed from intro to teaser to match the WCMS): its intro is a statement where words link to pages. Other text boxes don't. */
+  const hasLinkTool = (f, path) => f.type === 'wysiwyg' && f.id === 'teaser' && path[path.length - 1] === 'showTeaser';
+  /* The text as it will read, with the linked words underlined in the image hub link style (first match of each, like the page). */
+  const markLinks = (text, list) => {
+    const t = String(text || ''), lower = t.toLowerCase(), hits = [];
+    (list || []).forEach(l => { const w = String(l.words || '').trim().toLowerCase(); if (!w) return;
+      const at = lower.indexOf(w); if (at < 0 || hits.some(h => at < h[1] && at + w.length > h[0])) return; hits.push([at, at + w.length]); });
+    hits.sort((a, b) => a[0] - b[0]); let out = '', i = 0;
+    hits.forEach(([a, b]) => { out += esc(t.slice(i, a)) + `<span class="tl-u">${esc(t.slice(a, b))}</span>`; i = b; });
+    return out + esc(t.slice(i));
+  };
+  const textLinksHTML = (f, path, text) => {
+    const lp = [...path, f.id + '__links'], key = P(lp), list = get(lp) || [];
+    const rows = list.map((l, i) => {
+      const id = 'f-' + (key + '-' + i).replace(/[^a-zA-Z0-9]/g, '-'), w = String(l.words || '').trim();
+      const miss = w && !String(text || '').toLowerCase().includes(w.toLowerCase());
+      return `<div class="tlink"><div><label for="${id}-w">Words to link</label><input type="text" id="${id}-w" data-path="${esc(key + '.' + i + '.words')}" value="${esc(l.words || '')}" placeholder="Words from the text"></div>
+        <div><label for="${id}-p">Links to</label><input type="text" id="${id}-p" data-path="${esc(key + '.' + i + '.page')}" value="${esc(l.page || '')}" placeholder="Page name"></div>
+        <button type="button" class="icon-btn" data-tl-del="${esc(key)}" data-i="${i}" aria-label="Remove link ${i + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON.del}"/></svg></button>
+        ${miss ? '<p class="tlink__miss" data-tl-miss>These words aren’t in the text yet.</p>' : ''}</div>`;
+    }).join('');
+    const read = list.some(l => String(l.words || '').trim()) ? `<p class="tlinks__read" data-tl-read aria-label="How the text reads with links">${markLinks(text, list)}</p>` : '<p class="tlinks__read" data-tl-read hidden></p>';
+    return `<div class="tlinks"><span class="tlinks__label">Links in this text</span>${read}${rows}<button type="button" class="btn" data-tl-add="${esc(key)}">Add link</button></div>`;
+  };
+  const multipleHTML = (f, p, ctx) => {
+    const items = get(p) || [], isSec = f.id === 'sections', min = f.min || 0, max = f.max || 99;
+    const fields = isSec ? null : f.fields.filter(visible);
+    if (!isSec && !fields.length) { /* nothing to type (shared contact blocks): pick how many */
+      if (!f.max) return '';
+      const id = 'f-' + P(p).replace(/[^a-zA-Z0-9]/g, '-');
+      return `<div class="field"><span class="field__label" id="${id}-l">Number of ${esc((f.itemLabel || 'item').toLowerCase())}s</span><div class="seg" role="group" aria-labelledby="${id}-l">${
+        Array.from({length: max - Math.max(min, 1) + 1}, (_, k) => k + Math.max(min, 1)).map(n => `<button type="button" data-len="${esc(P(p))}" data-n="${n}" aria-pressed="${items.length === n}">${n}</button>`).join('')}</div>${f.fields[0] && f.fields[0].help ? `<p class="field__help">${esc(f.fields[0].help.replace(/^Pick a shared contact block\. Edit the block once to update every page that uses it\. /, ''))}</p>` : ''}</div>`;
+    }
+    const rows = items.map((it, i) => {
+      const ip = [...p, i], key = P(ip);
+      let title, inner, dot = '';
+      if (isSec) {
+        const comp = it.component || {}, name = V(comp) || 'Section', theme = V(comp.theme) ?? V((comp.layout || {}).theme) ?? V((comp.showIntro || {}).theme) ?? V((comp.showTeaser || {}).theme);
+        const sub = comp.title || (comp.showIntro || {}).introTitle || (comp.layout || {}).title || (comp.layout || {}).eyebrow || comp.quotation || '';
+        title = `<span class="num">${i + 1}</span><span class="sum">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
+        dot = theme ? `<span class="theme-dot${theme === 'Crimson' ? ' theme-dot--crimson' : ''}" title="${esc(theme)}"></span>` : '';
+        inner = fieldHTML(COMPONENT_FIELD, ip, {...ctx, essay: name === 'Text essay', stat: name === 'Stat group'});
+      } else {
+        title = `<span class="sum">${esc(f.itemLabel || 'Item')} ${i + 1}${summaryOf(fields, it) ? `<small>${esc(summaryOf(fields, it))}</small>` : ''}</span>`;
+        inner = fields.map(c => fieldHTML(c, ip, ctx)).join('');
+      }
+      const tools = `<span class="tools">${iconBtn('up', 'Move up', i === 0)}${iconBtn('down', 'Move down', i === items.length - 1)}${iconBtn('copy', 'Copy', items.length >= max)}${iconBtn('del', 'Remove', items.length <= min)}</span>`;
+      return `<details class="card card--item" data-path="${esc(key)}" data-list="${esc(P(p))}" data-i="${i}"${isSec ? ` data-focus="s${i}"` : ''}${open.has(key) ? ' open' : ''}>
+        <summary>${chev}${title}${dot}${tools}</summary><div class="card__body">${inner}</div></details>`;
+    }).join('');
+    const add = isSec
+      ? `<div class="multi__add"><label for="add-sec" style="position:absolute;left:-9999px">Component</label><select id="add-sec">${COMPONENT_FIELD.options.map(o => `<option>${esc(optVal(o))}</option>`).join('')}</select><button type="button" class="btn btn--primary" data-add="${esc(P(p))}">Add section</button></div>`
+      : `<div class="multi__add"><button type="button" class="btn" data-add="${esc(P(p))}"${items.length >= max ? ' disabled' : ''}>Add ${esc((f.itemLabel || 'item').toLowerCase())}</button></div>`;
+    return `<div class="field"><div class="multi__label">${esc(isSec ? 'Sections' : f.label)}${isSec ? '<small>Top to bottom</small>' : ''}</div>${rows}${add}</div>`;
+  };
+  const FIELD_AT = {}; /* path string of a list -> its field (for Add) */
+  const indexFields = (fields, path) => (fields || []).forEach(f => {
+    if (!f.id) return; const p = [...path, f.id];
+    if (f.type === 'multiple') FIELD_AT[P(p).replace(/\.\d+/g, '.#')] = f;
+    const kids = [...(f.fields || []), ...(Array.isArray(f.reveals) ? f.reveals : Object.values(f.reveals || {}).flat())];
+    indexFields(kids, f.type === 'multiple' ? [...p, '#'] : p);
+  });
+  indexFields(FIELDS, []);
+
+  /* Crimson note: the CMS asks to save Crimson for the one or two sections that matter most. Crimson sections that sit next to each other
+     read as one band, so they count once. A note only: it never stops anyone. The footer block has its own theme and isn't counted. */
+  const crimsonOf = s => { const c = s.component || {}, k = V(c);
+    const t = k === 'List hub' ? (V(c.layout) === 'Single list' ? '' : V((c.layout || {}).theme)) : k === 'Image hub' ? (V(c.showTeaser) ? V((c.showTeaser || {}).theme) : '')
+      : k === 'Callout' ? '' : V(c.theme);
+    return t === 'Crimson'; };
+  const crimsonBands = () => {
+    const list = [{name: 'Hero', on: V((state.hero || {}).theme) === 'Crimson'},
+      ...((state.content || {}).sections || []).map((s, i) => ({name: `${i + 1}. ${V(s.component) || 'Section'}`, on: crimsonOf(s)}))];
+    const bands = []; list.forEach((x, i) => { if (!x.on) return; if (i && list[i - 1].on) bands[bands.length - 1].push(x.name); else bands.push([x.name]); });
+    return bands;
+  };
+  const crimsonAlert = () => {
+    const b = crimsonBands(); if (b.length <= 2) return '';
+    return `<div class="alert" role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 16 15H0zm-1 5v5h2V5zm0 6v2h2v-2z"/></svg><div>
+      <p><strong>Crimson shows up in ${b.length} places.</strong> Save it for the one or two sections that matter most.</p>
+      <p>Crimson: ${b.map(x => esc(x.join(' + '))).join(', ')}. Crimson sections next to each other count as one.</p></div></div>`;
+  };
+  let rendering = 0; /* while the panel is redrawn, cards that come back open are not "opened" by the person */
+  const render = () => {
+    const y = form.scrollTop; rendering++; setTimeout(() => rendering--, 60);
+    form.innerHTML = FIELDS.map(f => fieldHTML(f, [])).join('');
+    const note = crimsonAlert(); if (note) form.insertAdjacentHTML('afterbegin', note);
+    form.querySelectorAll('[data-count]').forEach(updateCount);
+    form.querySelectorAll('.field[data-limit]').forEach(checkLen);
+    form.scrollTop = y;
+  };
+  const updateCount = el => {
+    const input = el.closest('.field').querySelector('input,textarea,.rte-body'); if (!input) return;
+    const n = [...(input.matches('.rte-body') ? input.textContent : input.value)].length, max = +el.dataset.count;
+    el.textContent = `${n}/${max}`; el.classList.toggle('is-over', n > max);
+    el.title = n > max ? 'Over the suggested length' : '';
+  };
+  const pathOf = s => s.split('.').map(k => /^\d+$/.test(k) ? +k : k);
+
+  /* ---------- Editing ---------- */
+  let current = null, keep = null;
+  const sectionOf = el => { const c = el.closest && el.closest('[data-focus]:not([data-focus=""])'); return c ? c.dataset.focus : null; };
+  const goTo = key => { current = key; focusFrame(key); };
+  form.addEventListener('input', e => {
+    const t = e.target; if (!t.dataset.path) return;
+    keep = sectionOf(t) || keep;
+    if (t.type === 'checkbox') return;
+    setVal(pathOf(t.dataset.path), t.hasAttribute('data-rich') ? (t.textContent.trim() ? t.innerHTML : '') : t.value);
+    const c = t.closest('.field').querySelector('[data-count]'); if (c) updateCount(c);
+    const card = t.closest('.card--item'); if (card && t.matches('input')) refreshSummary(card);
+    refreshMisses(t.closest('.field'));
+    const lim = t.closest('.field[data-limit]'); if (lim) checkLen(lim);
+    changed(false);
+  });
+  /* Rich text: toolbar buttons keep the text selection; Enter makes a new paragraph; pasted text comes in plain. */
+  try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (err) {}
+  form.addEventListener('mousedown', e => { if (e.target.closest('[data-rte]')) e.preventDefault(); });
+  form.addEventListener('paste', e => { if (!e.target.closest('[data-rich]')) return; e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+  form.addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.path || t.type === 'text' || t.tagName === 'TEXTAREA') return;
+    keep = sectionOf(t) || keep;
+    setVal(pathOf(t.dataset.path), t.type === 'checkbox' ? t.checked : t.value);
+    changed(true, t.id);
+  });
+  /* Links in text: keep the "aren't in the text" notes current while typing, without redrawing the form. */
+  const refreshMisses = field => {
+    if (!field) return; const box = field.closest('.field:has(> .tlinks)') || (field.querySelector(':scope > .tlinks') ? field : null); if (!box) return;
+    const rb = box.querySelector(':scope > .rte .rte-body'), text = rb ? rb.textContent : (box.querySelector(':scope > textarea') || {}).value || '';
+    const list = [...box.querySelectorAll('.tlink')].map(row => ({words: row.querySelector('input').value}));
+    const rd = box.querySelector('[data-tl-read]'); if (rd) { const any = list.some(l => l.words.trim()); rd.hidden = !any; rd.innerHTML = any ? markLinks(text, list) : ''; }
+    box.querySelectorAll('.tlink').forEach(row => {
+      const w = row.querySelector('input').value.trim(), miss = !!w && !text.toLowerCase().includes(w.toLowerCase());
+      const note = row.querySelector('[data-tl-miss]');
+      if (miss && !note) row.insertAdjacentHTML('beforeend', '<p class="tlink__miss" data-tl-miss>These words aren’t in the text yet.</p>');
+      if (!miss && note) note.remove();
+    });
+  };
+  const refreshSummary = card => { /* keep the folded title current while typing, without redrawing the form */
+    const small = card.querySelector(':scope > summary .sum small'); const first = card.querySelector(':scope > .card__body input[type=text]');
+    if (small && first && !card.dataset.focus) small.textContent = first.value;
+  };
+  form.addEventListener('click', e => {
+    keep = sectionOf(e.target) || keep;
+    const rx = e.target.closest('[data-len-x]');
+    if (rx) { const fl = rx.closest('.field[data-limit]'); if (fl) dismissed.add(fl.dataset.key); rx.closest('.len-alert').remove(); return; }
+    const rt = e.target.closest('[data-rte]');
+    if (rt) { const body = rt.closest('.rte').querySelector('.rte-body'), c = rt.dataset.rte; body.focus();
+      if (c === 'link') { const u = prompt('Link to (a page name or an https:// address)', 'https://'); if (u) document.execCommand('createLink', false, u); }
+      else if (c === 'h') document.execCommand('formatBlock', false, /h2/i.test(document.queryCommandValue('formatBlock')) ? 'p' : 'h2');
+      else document.execCommand(RTE_CMD[c]);
+      body.dispatchEvent(new Event('input', {bubbles: true})); return; }
+    const seg = e.target.closest('.seg button[data-path]');
+    if (seg) { setVal(pathOf(seg.dataset.path), seg.dataset.val); changed(true); return; }
+    const tlAdd = e.target.closest('[data-tl-add]');
+    if (tlAdd) { const lp = pathOf(tlAdd.dataset.tlAdd); if (!get(lp)) setAt(lp, []); get(lp).push({words: '', page: ''}); changed(true);
+      const ins = form.querySelectorAll(`[data-path^="${CSS.escape(tlAdd.dataset.tlAdd)}."]`); if (ins.length) ins[ins.length - 2].focus(); return; }
+    const tlDel = e.target.closest('[data-tl-del]');
+    if (tlDel) { get(pathOf(tlDel.dataset.tlDel)).splice(+tlDel.dataset.i, 1); changed(true); return; }
+    const len = e.target.closest('[data-len]');
+    if (len) { const list = get(pathOf(len.dataset.len)); list.length = 0; for (let k = 0; k < +len.dataset.n; k++) list.push({}); changed(true); return; }
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const p = pathOf(add.dataset.add), list = get(p);
+      if (add.dataset.add === 'content.sections') {
+        const name = document.getElementById('add-sec').value; list.push(newSection(name));
+        openOnly(p, list.length - 1); changed(true); goTo('s' + (list.length - 1)); return;
+      }
+      const f = FIELD_AT[add.dataset.add.replace(/\.\d+/g, '.#')] || {};
+      const item = initFields(f.fields); const sf = (f.fields || []).find(x => x.summary && visible(x));
+      if (sf && !item[sf.id]) item[sf.id] = `${f.itemLabel || 'Item'} ${list.length + 1}`;
+      list.push(item); openOnly(p, list.length - 1); changed(true); return;
+    }
+    const act = e.target.closest('[data-act]');
+    if (act) {
+      e.preventDefault();
+      const card = act.closest('[data-list]'), p = pathOf(card.dataset.list), list = get(p), i = +card.dataset.i, a = act.dataset.act;
+      const isSec = card.dataset.list === 'content.sections';
+      if (a === 'up' && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+      if (a === 'down' && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+      if (a === 'copy') list.splice(i + 1, 0, clone(list[i]));
+      if (a === 'del') list.splice(i, 1);
+      /* keep open cards with their item */
+      const was = open.has(P([...p, i]));
+      [...open].filter(k => k.startsWith(P(p) + '.')).forEach(k => open.delete(k));
+      const ni = a === 'up' ? i - 1 : a === 'down' ? i + 1 : a === 'copy' ? i + 1 : -1;
+      if (was && ni >= 0) open.add(P([...p, ni]));
+      changed(true);
+      if (isSec && ni >= 0) goTo('s' + ni);
+    }
+  });
+  /* A new item opens on its own: the other items in its list close (accordion). */
+  const openOnly = (p, i) => { const re = new RegExp('^' + P(p).replace(/[.]/g, '\\.') + '\\.\\d+$'); [...open].filter(k => re.test(k)).forEach(k => open.delete(k)); open.add(P([...p, i])); };
+  form.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details')) return;
+    d.open ? open.add(d.dataset.path) : open.delete(d.dataset.path);
+    if (rendering) return;
+    /* Accordion (2026-12-15): opening a card closes the other open cards at the same level. */
+    if (d.open) [...d.parentElement.children].forEach(x => { if (x !== d && x.matches('details[open]')) x.open = false; });
+    if (d.open && d.dataset.focus) goTo(d.dataset.focus);
+  }, true);
+  /* Clicking or tabbing into another section's settings takes the preview to that section. */
+  form.addEventListener('focusin', e => { const k = sectionOf(e.target); if (k && k !== current) goTo(k); });
+
+  /* ---------- Sticker picker ---------- */
+  const dlg = document.getElementById('stk-dlg'), stkQ = document.getElementById('stk-q'), stkList = document.getElementById('stk-list');
+  let stkTarget = null;
+  const stkDraw = () => {
+    const q = stkQ.value.trim().toLowerCase().replace(/\s+/g, '-'), cur = stkTarget ? V(get(pathOf(stkTarget.dataset.stk))) : '';
+    const list = STK.filter(x => !q || (x.n + '.svg').includes(q)).sort((a, b) => a.n.localeCompare(b.n));
+    const row = x => `<li><button type="button" class="stk-row" data-pick="${esc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 40)}<span>${esc(x.n)}.svg</span><span class="stk-row__meta">SVG</span></button></li>`;
+    stkList.innerHTML = list.length ? `<ul class="stk-rows">${list.map(row).join('')}</ul>` : `<p class="stk-dlg__empty">No files match “${esc(stkQ.value)}”.</p>`;
+  };
+  form.addEventListener('click', e => {
+    const c = e.target.closest('[data-stk-clear]'); if (!c) return;
+    keep = sectionOf(c) || keep; setVal(pathOf(c.dataset.stkClear), ''); changed(true, c.dataset.for);
+  });
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-stk]'); if (!b) return;
+    stkTarget = b; stkQ.value = ''; stkDraw(); dlg.showModal();
+    const on = stkList.querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({block: 'center'}); stkQ.focus();
+  });
+  stkQ.addEventListener('input', stkDraw);
+  stkList.addEventListener('click', e => {
+    const o = e.target.closest('[data-pick]'); if (!o || !stkTarget) return;
+    const id = stkTarget.id; keep = sectionOf(stkTarget) || keep;
+    setVal(pathOf(stkTarget.dataset.stk), o.dataset.pick); dlg.close(); changed(true, id);
+  });
+  document.getElementById('stk-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); /* click outside the box closes it */
+  dlg.addEventListener('close', () => { if (stkTarget && document.getElementById(stkTarget.id)) document.getElementById(stkTarget.id).focus(); });
+
+  /* ---------- Preview ---------- */
+  const frame = document.getElementById('frame');
+  let loadedNav = null, timer = 0;
+  const src = () => `index.html?frame=${CMS.slug || 'layout-index-page'}&builder=1&theme=light&sidenav=${state.hideNav ? 0 : 1}#lb=${encodeURIComponent(JSON.stringify(state))}`;
+  /* Open in new window: the page on its own, full size, with the current settings. */
+  const openLink = document.getElementById('open');
+  const send = () => {
+    openLink.href = new URL(src(), location.href).href;
+    const nav = !!state.hideNav;
+    if (nav !== loadedNav) { loadedNav = nav; frame.src = src(); return; } /* side navigation changes the page frame: reload */
+    frame.contentWindow.postMessage({lbCfg: clone(state)}, '*');
+    if (keep) frame.contentWindow.postMessage({lbFocus: keep, quiet: true}, '*'); /* scrolls only if the section left the view */
+  };
+  let pendingFocus = null;
+  const focusFrame = key => { pendingFocus = key; clearTimeout(focusFrame.t); focusFrame.t = setTimeout(() => { frame.contentWindow.postMessage({lbFocus: key}, '*'); pendingFocus = null; }, 260); };
+  const changed = (redraw, keepFocusId) => {
+    if (redraw) { render(); if (keepFocusId) { const el = document.getElementById(keepFocusId); if (el) el.focus(); } }
+    document.getElementById('status').textContent = 'Edited';
+    clearTimeout(timer); timer = setTimeout(send, redraw ? 0 : 150);
+  };
+  window.addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.lbReady) {
+    frame.contentWindow.postMessage({lbCfg: clone(state)}, '*'); if (pendingFocus) focusFrame(pendingFocus); } });
+  document.getElementById('reset').addEventListener('click', () => { state = fresh(); open.clear(); open.add('content'); render(); send(); document.getElementById('status').textContent = 'Suggested setup'; });
+  /* Side navigation is per page in the CMS; the checkbox in the form controls the frame. */
+
+  /* Desktop: the page at 1536px wide, scaled to fit. Mobile: 390px wide, full size. */
+  const stage = document.getElementById('stage'), view = document.getElementById('view'), note = document.getElementById('scale-note');
+  let mode = 'desktop';
+  const fit = () => {
+    if (mode === 'mobile') { frame.style.width = ''; frame.style.height = ''; frame.style.transform = ''; note.textContent = '390px wide'; return; }
+    const w = view.clientWidth, h = view.clientHeight, s = Math.min(1, w / 1536);
+    frame.style.width = '1536px'; frame.style.height = (h / s) + 'px'; frame.style.transform = `scale(${s})`;
+    note.textContent = `1536px wide, shown at ${Math.round(s * 100)}%`;
+  };
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.view; stage.classList.toggle('stage--mobile', mode === 'mobile');
+    document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b)); fit();
+  }));
+  new ResizeObserver(fit).observe(view);
+
+  /* Panel width: drag the divider, or use the arrow keys on it. */
+  const lb = document.getElementById('lb'), split = document.getElementById('split');
+  const setW = w => lb.style.setProperty('--panel', Math.max(340, Math.min(window.innerWidth - 400, w)) + 'px');
+  split.addEventListener('pointerdown', e => { split.setPointerCapture(e.pointerId); frame.style.pointerEvents = 'none';
+    const move = ev => setW(ev.clientX); const up = () => { split.removeEventListener('pointermove', move); frame.style.pointerEvents = ''; };
+    split.addEventListener('pointermove', move); split.addEventListener('pointerup', up, {once: true}); });
+  split.addEventListener('keydown', e => { const w = document.querySelector('.panel').offsetWidth;
+    if (e.key === 'ArrowLeft') setW(w - 24); if (e.key === 'ArrowRight') setW(w + 24); });
+
+  render(); send(); fit();
+};
+Promise.all([
+  fetch('cms/layout-index-page.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('stickers/rivet-stickers.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)
+]).then(([CMS, LIB]) => { CMS.slug = 'layout-index-page'; start(CMS, LIB); })
+  .catch(() => { document.getElementById('form').innerHTML = '<p class="field__help">The layout settings could not be loaded. Try reloading the page.</p>'; });
+</script>
+</body>
+</html>
