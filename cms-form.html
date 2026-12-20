@@ -104,6 +104,16 @@ main>.box{margin-bottom:16px}
 .stk-opt:hover{background:#f1f3f5;border-color:#dee2e6}.stk-opt[aria-pressed=true]{border-color:#4a6c8f;background:#eef3f8;color:#212529;font-weight:600}
 .stk-opt .stk-art{width:48px;height:48px}
 .stk-dlg__empty{margin:16px 0;color:#666}
+/* 2026-12-20: sticker fields work like Cascade's File chooser (closest real option): a folder of sticker files, search by file name, list rows. Sticker preview added as a thumbnail. */
+.stk-path{display:flex;align-items:center;gap:6px;padding:8px 16px;font-size:13px;color:#555;border-bottom:1px solid #dee2e6;background:#f8f9fa}
+.stk-path code{background:none;padding:0;color:#212529}
+.stk-rows{list-style:none;margin:0;padding:0}
+.stk-row{display:flex;align-items:center;gap:12px;width:100%;padding:6px 8px;border:0;border-bottom:1px solid #f1f3f5;background:none;font:inherit;font-size:14px;color:#212529;text-align:left;cursor:pointer}
+.stk-row:hover{background:#f1f3f5}.stk-row[aria-pressed=true]{background:#eef3f8;font-weight:600}
+.stk-row .stk-art{width:40px;height:40px}.stk-row__meta{margin-left:auto;font-size:12px;color:#666}
+.chosen .stk-art{width:48px;height:48px}
+.dev-q{margin:0 0 24px;padding:12px 16px;border-left:4px solid #c46100;background:#fff7ed;font-size:14px;color:#212529}
+.dev-q strong{display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -118,7 +128,8 @@ main>.box{margin-bottom:16px}
 </div>
 <main id="form"><p class="load">Loading…</p></main>
 <dialog class="stk-dlg" id="stk-dlg" aria-labelledby="stk-dlg-t">
-  <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose a sticker</h2><label for="stk-q" style="position:absolute;left:-9999px">Search stickers</label><input type="search" id="stk-q" placeholder="Search by name or category"><button type="button" class="tb-btn" id="stk-close">Close</button></div>
+  <div class="stk-dlg__head"><h2 id="stk-dlg-t">Choose File</h2><label for="stk-q" style="position:absolute;left:-9999px">Search files</label><input type="search" id="stk-q" placeholder="Search by file name"><button type="button" class="tb-btn" id="stk-close">Close</button></div>
+  <div class="stk-path">Folder: <code id="stk-folder"></code></div>
   <div class="stk-dlg__body" id="stk-list"></div>
 </dialog>
 <script>
@@ -149,7 +160,7 @@ main>.box{margin-bottom:16px}
   const el = (tag, attrs = {}, html) => { const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v === true ? '' : v); }
     if (html != null) e.innerHTML = html; return e; };
-  const TYPE_NAME = {block: 'Block chooser', sticker: 'Sticker picker', text: 'Text', textarea: 'Text area', wysiwyg: 'WYSIWYG', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Radio', file: 'File chooser', link: 'Link chooser', group: 'Group', multiple: 'Group, multiple'};
+  const TYPE_NAME = {block: 'Block chooser', sticker: 'File chooser (stickers folder)', text: 'Text', textarea: 'Text area', wysiwyg: 'WYSIWYG', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Radio', file: 'File chooser', link: 'Link chooser', group: 'Group', multiple: 'Group, multiple'};
   let uid = 0; const nid = () => 'f' + (++uid);
 
   /* ---------- Sticker picker (2026-12-18) ----------
@@ -163,14 +174,14 @@ main>.box{margin-bottom:16px}
   const stkLabel = name => String(name || '').replace(/-/g, ' ').replace(/\biu\b/g, 'IU').replace(/\bai\b/g, 'AI').replace(/\bcss\b/g, 'CSS').replace(/\busa\b/g, 'USA').replace(/^./, c => c.toUpperCase());
   const stkDlg = document.getElementById('stk-dlg'), stkQ = document.getElementById('stk-q'), stkList = document.getElementById('stk-list');
   let stkState = null;
+  const STK_FOLDER = '/_assets/stickers/', stkFile = n => n + '.svg';
+  document.getElementById('stk-folder').textContent = STK_FOLDER;
   const stkDraw = () => {
     if (!stkState) return;
-    const q = stkQ.value.trim().toLowerCase(), cur = stkState.cur;
-    const hit = x => !q || x.n.includes(q.replace(/\s+/g, '-')) || stkLabel(x.n).toLowerCase().includes(q) || x.c.some(c => c.toLowerCase().includes(q));
-    const opt = x => `<button type="button" class="stk-opt" data-pick="${stkEsc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 48)}<span>${stkEsc(stkLabel(x.n))}</span></button>`;
-    const none = stkState.optional && !q ? `<div class="stk-grid"><button type="button" class="stk-opt" data-pick="" aria-pressed="${!cur}"><span class="stk-none" style="width:48px;height:48px" aria-hidden="true">None</span><span>No sticker</span></button></div>` : '';
-    const groups = STK_CATS.map(c => { const list = STK.filter(x => x.c.includes(c) && hit(x)); return list.length ? `<h3 class="stk-dlg__cat">${stkEsc(c)} <small>${list.length}</small></h3><div class="stk-grid">${list.map(opt).join('')}</div>` : ''; }).join('');
-    stkList.innerHTML = none + (groups || (STK.length ? `<p class="stk-dlg__empty">No stickers match “${stkEsc(stkQ.value)}”.</p>` : '<p class="stk-dlg__empty">The sticker library didn’t load.</p>'));
+    const q = stkQ.value.trim().toLowerCase().replace(/\s+/g, '-'), cur = stkState.cur;
+    const list = STK.filter(x => !q || stkFile(x.n).includes(q)).sort((a, b) => a.n.localeCompare(b.n));
+    const row = x => `<li><button type="button" class="stk-row" data-pick="${stkEsc(x.n)}" aria-pressed="${x.n === cur}">${stkArt(x.n, 40)}<span>${stkEsc(stkFile(x.n))}</span><span class="stk-row__meta">SVG</span></button></li>`;
+    stkList.innerHTML = list.length ? `<ul class="stk-rows">${list.map(row).join('')}</ul>` : (STK.length ? `<p class="stk-dlg__empty">No files match “${stkEsc(stkQ.value)}”.</p>` : '<p class="stk-dlg__empty">The sticker folder didn’t load.</p>');
   };
   const stkOpen = (cur, optional, onPick, from) => {
     stkState = {cur, optional, onPick, from}; stkQ.value = ''; stkList.innerHTML = '<p class="stk-dlg__empty">Loading stickers…</p>';
@@ -264,18 +275,22 @@ main>.box{margin-bottom:16px}
       f.options.forEach(o => { const l = el('label', {class: 'radio'}); const r = el('input', {type: 'radio', name, value: o}); r.checked = o === cur; l.append(r, document.createTextNode(o)); g.appendChild(l); });
       box.appendChild(g); input = g; get = () => (g.querySelector('input:checked') || {}).value || '';
     } else if (f.type === 'sticker') {
-      /* Sticker picker: opens the searchable sticker library (same as the stats in the layout builder) */
+      /* Sticker = Cascade File chooser limited to the stickers folder. Once picked: sticker preview + file path + Clear */
       let cur = val ?? f.default ?? '';
       const holder = el('div'); box.appendChild(holder);
       const draw = () => {
         holder.innerHTML = '';
-        const b = el('button', {type: 'button', class: 'stk-btn', id, 'aria-haspopup': 'dialog', 'aria-describedby': f.help ? id + '-help' : null},
-          (cur && STK_BY[cur] ? stkArt(cur, 36) : cur ? '' : '<span class="stk-none" aria-hidden="true">None</span>') +
-          `<span class="stk-btn__name">${stkEsc(cur ? stkLabel(cur) : 'Choose Sticker')}</span><span class="stk-btn__go">${cur ? 'Change' : 'Choose'}</span>`);
-        b.onclick = () => stkOpen(cur, !f.required, n => { cur = n; draw(); change(); }, b);
-        holder.appendChild(b);
+        if (cur) {
+          const c = el('div', {class: 'chosen'}); c.insertAdjacentHTML('beforeend', stkArt(cur, 48)); c.appendChild(el('code', {text: STK_FOLDER + stkFile(cur)}));
+          const ch = el('button', {type: 'button', class: 'linkbtn', text: 'Change', 'aria-haspopup': 'dialog'}); ch.onclick = () => stkOpen(cur, !f.required, n => { cur = n; draw(); change(); }, ch);
+          const x = el('button', {type: 'button', class: 'linkbtn', text: 'Clear'}); x.onclick = () => { cur = ''; draw(); change(); };
+          c.append(ch, x); holder.appendChild(c);
+        } else {
+          const bt = el('button', {type: 'button', class: 'chooser', id, 'aria-haspopup': 'dialog', 'aria-describedby': f.help ? id + '-help' : null}, svg('file') + '<span>Choose File</span>');
+          bt.onclick = () => stkOpen(cur, !f.required, n => { cur = n; draw(); change(); }, bt); holder.appendChild(bt);
+        }
       };
-      draw(); STK_READY.then(() => { if (holder.isConnected) { const had = document.activeElement === holder.firstChild; draw(); if (had) holder.firstChild.focus(); } });
+      draw(); STK_READY.then(() => { if (holder.isConnected) draw(); });
       input = holder; get = () => cur;
     } else if (['file', 'link', 'block'].includes(f.type)) {
       const CH = {file: ['file', 'Choose File', '/images/example-photo.jpg'], link: ['link', 'Choose File, Page, or Link', '/admissions/apply'], block: ['block', 'Choose Block', '/_blocks/contacts/office-of-admissions']}[f.type];
@@ -380,6 +395,7 @@ main>.box{margin-bottom:16px}
   function render() {
     const main = document.getElementById('form'); main.innerHTML = '';
     if (spec.intro) main.appendChild(el('p', {class: 'intro', text: spec.intro}));
+    if (JSON.stringify(spec.fields || []).includes('"type":"sticker"')) { const q = el('div', {class: 'dev-q', role: 'note'}); q.innerHTML = '<strong>Developer question: sticker field</strong>Shown here as a Cascade File chooser limited to one folder of sticker files, with a preview once picked. Can Cascade show sticker previews in the chooser itself? Is a visual picker with search possible, or is a file chooser (or a dropdown of names) the best option?'; main.appendChild(q); }
     if (spec.flat) { root = fieldsInto(main, spec.fields, {}); }
     else { const outer = boxShell(spec.title); main.appendChild(outer); root = fieldsInto(outer._body, spec.fields, {}); summarize(outer, spec.fields, root.get); }
     document.getElementById('status').textContent = '';

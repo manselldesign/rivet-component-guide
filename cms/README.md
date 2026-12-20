@@ -22,7 +22,7 @@ When the file exists, the page's **CMS suggestions** section shows an **Open exa
 | `file` | File chooser | `sample` (file shown once picked) |
 | `link` | Link chooser (File, Page or External Link) | `sample` |
 | `block` | Block chooser (shared content, like a contact) | `sample` |
-| `sticker` | Sticker picker | `sample` |
+| `sticker` | File chooser limited to the stickers folder (closest Cascade option). Shows a preview once picked. Open developer question | `default` (sticker name) |
 | `group` | Group | `fields`, `help`, `collapsed` |
 | `multiple` | Group, multiple | `fields`, `itemLabel`, `min`, `max`, `defaults` (sample items), `help`, `collapsed` |
 | `note` | No field: a line of help text | `text` |
