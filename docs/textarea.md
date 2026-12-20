@@ -80,7 +80,7 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- |
 | Label to helper text, no status message | `spacing/8` (8px) |
 | Field height | 160px, no token |
-| Field padding | `spacing/16` (16px) on every side |
+| Field padding | `spacing/12` (12px) on every side, so the text lines up with Text input and Select |
 
 ### Status messages
 
