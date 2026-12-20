@@ -81,7 +81,7 @@ Shared rules: Focus on every link and button in the header is a 2px `border/acce
 | Log out button (App, optional) | After the account button, `spacing/8` between: `rvt-button` Form, Small (32px), `spacing/12` sides, the label "Log out" in `action/sm/strong`, no icon. Signs the person out and returns them to the app's sign-in page | Inside the menu |
 | Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall | Inside the menu |
 | Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent`, no underline. Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
-| Navigation menu | The Dropdown, Header type: `spacing/16` between the text and every edge of the menu, `spacing/8` below the item. **Left aligned:** the menu's links line up on the left with the main menu item above them (the menu sits 16px left of the item, the width of its padding) | Inside the menu |
+| Navigation menu | The Dropdown, Header type: `spacing/16` between the text and every edge of the menu, `spacing/8` below the item, `shadow/md` (the Dropdown menu's shadow). **Left aligned:** the menu's links line up on the left with the main menu item above them (the menu sits 16px left of the item, the width of its padding) | Inside the menu |
 | Mobile menu head | — | Same padding as the header, so the trident and Close button sit exactly where the logo and menu button were |
 
 ### Logo lockup
@@ -149,7 +149,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Current section** | `--rvt-color-theme-text-accent`, underlined, `"GRAD" 150` | Weight 600 (`font/weight/600`), `text/strong`, no underline | Change the style. To confirm: no current page is set in the sandbox, so this comes from its CSS |
 | **Dropdown menu padding** | `8px 0` on the menu, `6px 16px` on each link, plus a 1px border: the text sits 17px from each edge | `16px` from the text to every edge: menu `10px 8px`, links `0 8px` in 32px rows | Change the padding |
 | **Dropdown menu border** | 1px `--rvt-border` (`#efdfc8`) | No border | Remove it |
-| **Dropdown menu shadow** | `--rvt-shadow-base` (`0 4px 8px`, 16%) | `shadow/sm` (`0 2px 8px`) | Add `shadow/sm`, not in Rivet core yet |
+| **Dropdown menu shadow** | `--rvt-shadow-base` (`0 4px 8px`, 16%) | `shadow/md` (`0 4px 12px`), the same shadow as every Dropdown menu | Use `shadow/md`, not in Rivet core yet |
 | **Dropdown menu position** | Right under the item (0px gap); its links sit 9px right of the main menu item | `8px` below the item (`spacing/8`); its links line up on the left with the main menu item | Move the menu 8px down and 16px left of the item so the text lines up |
 | **Visit and Apply buttons** | Not in the sandbox example | Normal CTA, Small (32px), `12px` sides (`spacing/12`), `8px` apart and `8px` before Search (`spacing/8`) | Add them to the example (an optional part of the Default type) |
 | **Logo gap** | `12px` (`--rvt-size-12`) | `6px` (`spacing/6`) | Change the gap |
