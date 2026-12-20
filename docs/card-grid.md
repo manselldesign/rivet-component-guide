@@ -1,6 +1,6 @@
-# Card grid — internal use
+# Card grid
 
-A working tool for the design system team, not an official Rivet component. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
+A row of cards of one kind, with an optional intro. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
 
 > [!note] New grid types for Feature and News cards
 > Two new grid types break up pages that would otherwise be rows of same-size cards. Each works with one card type only:
@@ -14,6 +14,7 @@ A working tool for the design system team, not an official Rivet component. It g
 - **Intro, optional:** a tag, a title, a short description and a link, above the cards. Left or Centered
 - **Grid type:** how the cards are arranged. 2 across, 3 across, 4 across, Dynamic (Feature cards only) or Lead + list (News cards only)
 - **Cards:** how many cards the grid shows. The choices follow the grid type
+- **In the CMS:** Grid type is Even rows, Dynamic (Feature cards) or Lead + list (News cards). With Even rows, Cards per row picks 2, 3 or 4 across
 - **Card:** one card type for the whole grid: Default, Compact, Feature, News, Event or Profile. The contact card isn't part of the grid; it has its own spot in the footer block
 - **Side menu:** set by the page. Beside a side menu the grid is narrower and shows fewer cards across
 
@@ -49,6 +50,7 @@ A working tool for the design system team, not an official Rivet component. It g
 
 ## On a page
 
+- **In a section intro:** turn the grid's own intro off. The [Section intro](#section-intro-default) gives the heading
 - **Width:** card rows that sit with text (Details pages, related content) stop at 920px. Card rows on Index and Card Grid pages use the full content width
 - **Space above:** the page sets it. `layout/section-gap-heading` when the grid opens with its intro title, `layout/section-gap` when it doesn't. The grid has no outside space of its own
 - **Headings go in order:** the intro title is an `h2` on a page, and card titles follow under it

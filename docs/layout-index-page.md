@@ -75,11 +75,11 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | --- | --- | --- | --- | --- |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
 | [Text Essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Feature, Left, Grid layout Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | Feature, Left, Grid type Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [List hub](#list-hub/cms) | Image with links, 5 links | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |
 | [Billboard](#billboard/cms) | Stacked | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | News, Centered, three across, with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
+| [Card grid](#card-grid/cms) | News, Centered, Grid type Even rows, three across (or Lead + list for one top story), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
 | [Callout](#callout/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
 
@@ -165,7 +165,7 @@ Check these before the page goes live.
 | Content width | Stat group, card rows, list hubs, billboards, callout and quick links all share the same left and right edges | Full content width |
 | Reading width | Long body text (section intros, hero intros, list hub ledes) stops at `layout/reading-width` (800px). Only the text is capped | Fills the screen |
 | Stat group | Four across without side navigation; two by two with it. Stickers and note on. Lines run edge to edge; content flush left | Stacked |
-| Featured cards | Section intro (Featured card grid, Left): meta, title, body, button on the right, bottom-aligned, `spacing/responsive/2xl` from the text. `rvt-card-feature` (Image) cards in the Dynamic grid layout, `spacing/4` apart, `spacing/responsive/xs` below the intro, no Featured badge. 3 cards: one wide card across the top, two below. 4 cards: one wide card on top, three below (two below and one wide at the bottom with side navigation). 2 or fewer: wide cards, one per row. Under 600px of row width: stacked | Stacked, button below the text, cards 24px apart |
+| Featured cards | Section intro (Featured card grid, Left): meta, title, body, button on the right, bottom-aligned, `spacing/responsive/2xl` from the text. `rvt-card-feature` (Image) cards in the Dynamic grid type, `spacing/4` apart, `spacing/responsive/xs` below the intro, no Featured badge. 3 cards: one wide card across the top, two below. 4 cards: one wide card on top, three below (two below and one wide at the bottom with side navigation). 2 or fewer: wide cards, one per row. Under 600px of row width: stacked | Stacked, button below the text, cards 24px apart |
 | Card padding | 24px on every side | Same |
 | Text essay | Centered, one 640px column: sticker (96px), eyebrow, title, paragraphs, up to two buttons. No subheading or list | Full width, sticker 64px |
 | Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |

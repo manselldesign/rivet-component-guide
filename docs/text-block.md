@@ -1,6 +1,6 @@
-# Text block — internal use
+# Text block
 
-A working tool for the design system team, not an official Rivet component. It stacks headings, text and other rows in a section with one simple spacing rule, so layouts and the CMS stay consistent.
+Stacks headings, text and other rows in a section with one simple spacing rule, so layouts and the CMS stay consistent.
 
 ## How the spacing works
 

@@ -23,26 +23,16 @@ A heading block that opens a section of a page, with an optional tag, short intr
 ## Types
 
 ### Content
-- **Card row:** Show a few items side by side, like featured programs or recent news
+- **Card grid:** Show a few items side by side, like featured programs or recent news
 - **List hub:** A longer list of links, like degrees and majors
 - **Stat group:** A few big numbers, like class size or financial aid
 - **Intro only:** When the heading and introduction are enough, like a short section on a department page
 
 ### Cards
-One kind of card for the whole row. Never mix kinds.
-- **Feature cards:** Big, image-led highlights, like "Find your people"
-- **News cards:** Stories with a date, like campus news
+One kind of card for the whole grid. Never mix kinds. The [Card grid](#card-grid) sets the grid type and how many cards show.
+- **Feature cards:** Big, image-led highlights, like "Find your people". Dynamic mixes wide and tall cards
+- **News cards:** Stories with a date, like campus news. Lead + list puts one top story beside a short list
 - **Default cards:** Resources and services, like advising or housing
-
-### Grid layout (Feature cards)
-- **Dynamic:** Mixes wide and tall cards, so a short row of big highlights doesn't look like a list. Up to 4 cards. Suggested on Index pages
-- **All vertical:** Same-size cards in even rows. Up to 12 cards. Suggested on Card grid pages
-
-### Columns
-- **3 columns:** Most rows. It fits three to six cards
-- **2 columns:** Two big items, like a pair of programs
-- **4 columns:** Many small items on a page with no side menu
-- **Sidebar:** One item next to a bigger one, like an event beside a news story
 
 ### Alignment
 - **Left:** Most sections. The button sits to the right of the text on desktop
@@ -73,7 +63,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: the section intro has no outside space. The page sets the space above and below it (see the layout spacing rules). The tag, title and body are the shared intro block, also used by List hub (Text with links), so a change to one changes both. The intro and its content are one unit, so a CMS editor can't separate them. The content area holds one card row, one `rvt-list-hub` or one `rvt-stat-group`, or nothing. The button is `rvt-link`, sized to its label on Desktop and Mobile.
+Shared rules: the section intro has no outside space. The page sets the space above and below it (see the layout spacing rules). The tag, title and body are the shared intro block, also used by List hub (Text with links), so a change to one changes both. The intro and its content are one unit, so a CMS editor can't separate them. The content area holds one `rvt-card-grid` (intro off), one `rvt-list-hub` or one `rvt-stat-group`, or nothing. The button is `rvt-link`, sized to its label on Desktop and Mobile.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -87,20 +77,14 @@ Shared rules: the section intro has no outside space. The page sets the space ab
 | Intro hidden | Content starts at the top, no space above | Same |
 | Content hidden | Intro only, no space below | Same |
 
-### Card row
+### Card grid
 
-The card row is part of the section intro, not a component editors pick on its own. Every card in a row is the same kind: `rvt-card` (Vertical, Image, Outlined), `rvt-card-feature` (Vertical, Image) or `rvt-card-news` (Vertical, Image, Outlined). Cards drop the Featured badge and tags. Each card fills its cell, and cards in a row share the tallest card's height. Use CSS grid.
+The content area holds an `rvt-card-grid` with its own intro off, so the section intro is the only heading. Grid types, card counts, columns, gaps and equal heights all follow the [Card grid](#card-grid) spec.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Gap between cards, rows and columns | `spacing/16` (16px) | `spacing/16` (16px) |
-| Columns | Follow the row's own width, not the window: 1 under 600px, 2 from 600px, 3 from 900px, 4 from 1280px (4-column rows only) | 1 |
-| Sidebar | From 900px of row width: 1/3 + 2/3 (`1fr 2fr`). The wide cell holds a horizontal `rvt-card` | 1, stacked |
-| Leftover card | Wraps below, flush left, the same width as the others | Full width |
-| Feature cards, All vertical | Every card Vertical. The column rules above | 1 |
-| Feature cards, Dynamic (`rvt-section-intro__grid--dynamic`) | The template sets each card's orientation from the count. 1 or 2 cards: Horizontal, one per row. 3: Horizontal, Vertical, Vertical; from 600px of row width card 1 runs across the top, cards 2 and 3 sit side by side. 4: Horizontal, Vertical, Vertical, Horizontal; cards 1 and 4 run across, 2 and 3 side by side. On a page with no side navigation, from 900px: card 1 across, cards 2, 3 and 4 three across | 1, every card |
-| Gap, feature cards | `spacing/4` (4px) | `spacing/4` (4px) |
-| Card padding | `spacing/24` (24px) all sides | Same |
+| Card grid | `rvt-card-grid`, intro off. Any grid type and card count from the Card grid spec | Same |
+| Cards | Feature, News or Default. One kind per grid | Same |
 
 ### Before and after: sandbox vs. design
 
