@@ -20,9 +20,11 @@ An on/off control for a setting that takes effect the moment someone flips it.
 ## Types
 
 ### Size
-- **Large:** Use it in most settings lists
-- **Medium:** Use it in tighter lists, like a settings panel
-- **Small:** Use it inside tables or dense rows
+- **Medium (40px):** Use it in most settings lists
+- **Small (32px):** Use it in tighter lists, like a settings panel
+- **Extra small (24px):** Use it inside tables or dense rows
+
+Size names match buttons and form fields by height, so a Medium switch lines up with a Medium text input.
 
 ### Status
 - **Default:** On turns the track green. Use it for most settings
@@ -54,9 +56,9 @@ Check these before the page goes live. Each one names who owns it.
 
 Shared rules: square track and knob, no radius, no border. Every switch has a 1px white ring outside it (`border/ring`, same as Badge), so it stands out on dark and crimson backgrounds. The knob sits on the Off side (left) or the On side (right), and the On/Off word is centered in the space beside it. Off: track `text/strong`, knob `background/default`, close icon `icon/strong`, word `background/strong`. On: track `background/success-strong`, knob `component/switch/knob-on` (white on Light, cream on Dark and Crimson, same cream as the Strong button), check icon `background/success-strong`, word `component/switch/label-text-on`. Danger on: track and check `background/danger-strong`, word `component/switch/label-text-danger`. Disabled: whole switch at 40% opacity. Focus: 2px `border/accent-strong` ring 2px outside the track (`focus-ring-offset`). Hover (not disabled): the track turns one step darker. Off `component/switch/track-off-hover`, On `component/switch/track-on-hover`, Danger on `component/switch/track-danger-hover`; the On check matches the track. The knob slides 150ms ease-out; no motion with reduced motion. No separate Mobile values.
 
-| Element | Large | Medium | Small |
+| Element | Medium | Small | Extra small |
 | --- | --- | --- | --- |
-| Track | 80 × 40px; `spacing/4` padding all sides (4px) | 68 × 32px; `spacing/4` padding all sides (4px) | 56 × 24px; `spacing/4` padding all sides (4px) |
+| Track | 80 × 40px, height `component/button/height-md`; `spacing/4` padding all sides (4px) | 68 × 32px, height `component/button/height-sm`; `spacing/4` padding all sides (4px) | 56 × 24px, height `component/button/height-xs`; `spacing/4` padding all sides (4px) |
 | Knob | 32 × 32px | 24 × 24px | 16 × 16px |
 | Icon | 16px `rvt-close` / `rvt-check` | 16px `rvt-close` / `rvt-check` | 12px `rvt-close-12` / `rvt-check-12` |
 | Knob to word | `spacing/4` (4px) | Same | Same |
@@ -69,7 +71,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Corner radius** | Pill (fully rounded track and knob) | Square, no radius | Remove the radius from the track and knob |
-| **Sizes** | Default and "Medium" examples both 78x40; Small 53x24 | Large 80 × 40 (32px knob), Medium 68 × 32 (24px knob), Small 56 × 24 (16px knob); 4px padding (`spacing/4`) at every size | Fix Medium (renders as Large); set widths 80/68/56 |
-| **On/Off label** | 16/24 350 (14/20 at Small) | `heading/2xs/strong` 12/16, 700, at every size | Smaller, bolder label |
-| **Knob icon** | To confirm | Close (off) / check (on): 16px at Large and Medium, 12px at Small | Check icon sizes |
+| **Sizes** | Default and "Medium" examples both 78x40; Small 53x24 | Medium 80 × 40 (32px knob), Small 68 × 32 (24px knob), Extra small 56 × 24 (16px knob); 4px padding (`spacing/4`) at every size | Fix Medium (renders as Large); set widths 80/68/56 |
+| **On/Off label** | 16/24 350 (14/20 at the smallest size) | `heading/2xs/strong` 12/16, 700, at every size | Smaller, bolder label |
+| **Knob icon** | To confirm | Close (off) / check (on): 16px at Medium and Small, 12px at Extra small | Check icon sizes |
 | **On state knob** | Knob looks clipped at the right edge in the On example | Knob fully inside the track, 4px inset | Visual check needed (To confirm) |

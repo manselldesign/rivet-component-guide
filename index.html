@@ -2485,8 +2485,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   margin:0;padding:var(--sw-pad);border:0;border-radius:0;background:var(--sw-track);cursor:pointer;
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-ring);
   -webkit-appearance:none;appearance:none;transition:background-color 150ms ease-out}
-.rvt-switch--md{--sw-w:68px;--sw-h:32px;--sw-pad:var(--rvt-spacing-4);--sw-knob:24px;--sw-icon:var(--rvt-size-icon-md)}
-.rvt-switch--sm{--sw-w:56px;--sw-h:24px;--sw-pad:var(--rvt-spacing-4);--sw-knob:16px;--sw-icon:var(--rvt-size-icon-sm)}
+.rvt-switch--sm{--sw-w:68px;--sw-h:32px;--sw-pad:var(--rvt-spacing-4);--sw-knob:24px;--sw-icon:var(--rvt-size-icon-md)}
+.rvt-switch--xs{--sw-w:56px;--sw-h:24px;--sw-pad:var(--rvt-spacing-4);--sw-knob:16px;--sw-icon:var(--rvt-size-icon-sm)}
 .rvt-switch[aria-checked="true"]{--sw-knob-bg:var(--rvt-component-switch-knob-on);--sw-track:var(--rvt-background-success-strong);--sw-mark:var(--rvt-background-success-strong);--sw-text:var(--rvt-component-switch-label-text-on)}
 .rvt-switch--danger[aria-checked="true"]{--sw-track:var(--rvt-background-danger-strong);--sw-mark:var(--rvt-background-danger-strong);--sw-text:var(--rvt-component-switch-label-text-danger)}
 .rvt-switch__knob{position:absolute;top:var(--sw-pad);left:var(--sw-pad);display:grid;place-items:center;
@@ -4321,7 +4321,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const mark = n => size === 'sm'
       ? `<svg class="rvt-switch__${n}" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[n]}"/></svg>`
       : `<svg class="rvt-switch__${n}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P[n]}"/></svg>`;
-    return `<button type="button" class="rvt-switch${size === 'lg' ? '' : ` rvt-switch--${size}`}${status === 'danger' ? ' rvt-switch--danger' : ''}" role="switch" aria-checked="${s.on}" aria-label="${esc(s.name)}"${s.disabled ? ' disabled' : ''}><span class="rvt-switch__knob">${mark('close')}${mark('check')}</span><span class="rvt-switch__text" aria-hidden="true"><span class="rvt-switch__on">On</span><span class="rvt-switch__off">Off</span></span></button>`;
+    return `<button type="button" class="rvt-switch${size === 'md' ? '' : ` rvt-switch--${size}`}${status === 'danger' ? ' rvt-switch--danger' : ''}" role="switch" aria-checked="${s.on}" aria-label="${esc(s.name)}"${s.disabled ? ' disabled' : ''}><span class="rvt-switch__knob">${mark('close')}${mark('check')}</span><span class="rvt-switch__text" aria-hidden="true"><span class="rvt-switch__on">On</span><span class="rvt-switch__off">Off</span></span></button>`;
   };
 
   const icon12 = name => `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`;
@@ -6524,18 +6524,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }));
       }
     },
-    /* rvt-switch: Size is the dropdown (Large, Medium, Small). Each size shows both statuses (Default, Danger) stacked spacing/24 apart,
+    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, Extra small 24px; same names and heights as buttons and fields). Each size shows both statuses (Default, Danger) stacked spacing/24 apart,
        each row Off, On, then both disabled. Clicking or Space/Enter flips a switch (role="switch", aria-checked).
        Switches hug their content and the component has no Breakpoint=Desktop frame, so each size is capped at its measured row width. */
     switch: {
-      maxWidth: 420, // Large row: 4 x 80px + 3 x 32px = 416px
+      maxWidth: 420, // Medium row: 4 x 80px + 3 x 32px = 416px
       variantLabel: 'Select size', // the dropdown picks the size
       variants: [
-        {id: 'lg', label: 'Large'},
-        {id: 'md', label: 'Medium', maxWidth: 370}, // 4 x 68px + 3 x 32px = 368px
-        {id: 'sm', label: 'Small', maxWidth: 330} // 4 x 56px + 3 x 32px = 320px; the last "Disabled" label runs to 326px (fallback mono)
+        {id: 'md', label: 'Medium'},
+        {id: 'sm', label: 'Small', maxWidth: 370}, // 4 x 68px + 3 x 32px = 368px
+        {id: 'xs', label: 'Extra small', maxWidth: 330} // 4 x 56px + 3 x 32px = 320px; the last "Disabled" label runs to 326px (fallback mono)
       ],
-      html: size => `<div class="rvt-switch-rows">${SWITCHES.map(g => `<div class="rvt-switch-group"><p class="rvt-switch-group__title" aria-hidden="true">${esc(g.title)}</p><ul class="rvt-switch-row">${g.items.map(s => `<li class="rvt-switch-item">${switchEl(s, size || 'lg', g.status)}<span class="rvt-switch-item__label" aria-hidden="true">${esc(s.tag)}</span></li>`).join('')}</ul></div>`).join('')}</div>`,
+      html: size => `<div class="rvt-switch-rows">${SWITCHES.map(g => `<div class="rvt-switch-group"><p class="rvt-switch-group__title" aria-hidden="true">${esc(g.title)}</p><ul class="rvt-switch-row">${g.items.map(s => `<li class="rvt-switch-item">${switchEl(s, size || 'md', g.status)}<span class="rvt-switch-item__label" aria-hidden="true">${esc(s.tag)}</span></li>`).join('')}</ul></div>`).join('')}</div>`,
       wire: stage => {
         stage.querySelectorAll('.rvt-switch').forEach(sw => sw.addEventListener('click', () => {
           if (sw.disabled) return;
