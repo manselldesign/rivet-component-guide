@@ -149,5 +149,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Meta to tags** | 0px | 16px (`spacing/16`) | Add space |
 | **Eyebrow** | 12/16 mono | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking (To confirm in sandbox) |
 | **Sticker to text (horizontal)** | 24px | 16px desktop, 12px mobile (`spacing/responsive/3xs`, not in Rivet core yet) | Reduce; new token |
-
-Already matching: 24px padding (`--rvt-spacing-md`), 12px under badge, 4px eyebrow-to-title, 16px above description and list, 24px above meta, 64px sticker, white raised background, outlined border #edddc4.

@@ -95,5 +95,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Ordered numbers** | Regular weight | `body/sm/strong` 16/24 (bold numbers) | Bold the numbers |
 | **Description list** | Term 600; 4px to description | `body/base/strong` 16/24 term (700), 8px to description, 20px between groups (Lg) | Increase gaps |
 | **Sizes** | One size | Sm / Md / Lg (Lg 18/28 text) | Add size options |
-
-Already matching: 16/24 text #343c42, crimson bullets.

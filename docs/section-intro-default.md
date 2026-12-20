@@ -113,4 +113,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Description, centred** | 18px | `body/sm/regular` 16/24 | Smaller in centred layout |
 | **Left layout** | Stacked, max 690px | Title column and description column side by side, 64px gap (`spacing/responsive/2xl`) | Two-column left layout |
 | **Space above buttons** | 40px | 32px desktop, 24px mobile (`spacing/responsive/xs`) | Reduce |
-| **Buttons** | 40px links | Link Size=Xl, 48px | Use 48px links |
+| **Buttons** | 40px links | Large link, 48px | Use 48px links |

@@ -109,7 +109,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Tab height and padding** | 57px, 16px all round | 48px (Lg) / 40px (Sm), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
 | **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand` #990000), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
-| **Panel padding** | 16px | 48px desktop, 36px mobile (`spacing/responsive/lg`, not in Rivet core yet) | More padding |
+| **Panel padding** | 16px | 48px desktop (`spacing/responsive/lg`), 24px mobile (`spacing/responsive/xs`) | More padding |
 | **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |
 | **Panel body** | 16/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Larger text |
 | **Segmented tabs** | No example | Segmented type: 40px bar, 4px inset, #fdfaf7 fill, 1px #1f2528 border, with a label above | Add the segmented type |

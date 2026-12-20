@@ -140,5 +140,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Link title** | 20/28, 600, 125%; mobile 18.2/24.4 | `action/xl/strong-fixed` 20/24, 600, 110%, same at every width | Fixed 20/24 |
 | **Compact size** | Not shown | `action/lg/strong` 16/24 title, 14/20 description, 12px rows | Add Compact example (the Billboard uses it) |
 | **Layouts** | Plain list | Single list, TOC, Text with links, Image with links, and Checklist (check/X icons) | Add the other four layouts |
-
-Already matching: 12px title-to-list, 1px #edddc4 dividers, `text/strong` #1f2528 titles, crimson tag.

@@ -101,5 +101,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Label** | 14/20, 600 | `heading/sm/strong` 16/20, 700 | Same as Text input |
 | **Status message, Md/Sm sizes, helper** | Not shown | Alert above, Lg/Md/Sm 48/40/32, helper 14/20 | Same as Text input |
-
-Already matching: 48px height, 1px #1f2528 border, 16/24 text, 16px chevron, 40px right padding for the chevron.

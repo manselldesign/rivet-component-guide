@@ -109,5 +109,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Contact link color** | #343c42 underlined | `text/accent` (crimson #990000) | Use the accent color |
 | **Avatar, horizontal** | 128px | To confirm (design Image layout not checked at this depth) | Check avatar size |
 | **Areas of expertise tags** | Small square buttons | Subtle badges | Same as Card |
-
-Already matching: 16px icons with 8px gap, "Pronouns:" 600 label, 24px above "Areas of expertise", 24px card padding.

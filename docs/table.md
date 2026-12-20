@@ -130,5 +130,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Row edges** | Cells touch the table border | 8px inset at each end of a row (`spacing/8`) | Add the row inset |
 | **Column dividers** | 1px vertical lines between cells | Horizontal row lines only | Remove the vertical lines |
 | **Cell types** | Text and links | Also checkbox, arrow, user, status and icon cells; App type with 96px rows | Add cell types as needed |
-
-Already matching: 1px #edddc4 outer border and row lines, 24px data-cell padding on desktop, crimson links.

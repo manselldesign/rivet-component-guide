@@ -100,5 +100,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Citation name** | 18/24 (Compact) or 20/28 (Impact), 600 | `body/sm/strong` 16/24, 700 | Smaller name |
 | **Citation title** | 18/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Line height 24->28 |
 | **Impact mobile size** | 37.8/41.6 (fluid, not whole pixels) | `editorial/xl/strong` 36/36 on mobile | Snap to 36/36 |
-
-Already matching: Crimson Pro 29/36 Compact quote, crimson text.

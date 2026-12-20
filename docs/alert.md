@@ -125,7 +125,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title weight** | 600 (`--rvt-font-weight-bold`) | 700 (not in Rivet core yet) | Add a 700 weight to Rivet tokens |
 | **Title width** | 125% (`--rvt-font-width-expanded`) | 110% (`font/width/semi-expanded`) | Swap the width token |
 | **Close icon color** | The status color | `#1f2528` (`color/base/main`) | Change the color token |
-| **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover: Light `#000000` (`color/base/ultra-dark`), Dark and Crimson `#efdfc8` (`color/brand/light`), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
+| **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover: Light `#000000` (`color/base/ultra-dark`), Dark and Crimson `#edddc4` (`color/brand/light`), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
 | **Close icon position** | About 25px from the top and right edges | 16px from the top and right edges | Move it in |
 | **Close button visibility** | On all five statuses | Info and Success only | Remove it from Warning, Danger and Default |
 | **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `color/base/body`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
@@ -142,8 +142,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Inline message max width** | None | Desktop 500px; Mobile fills the width, 280px with a close button | Add the max widths |
 | **Inline close button** | Not built | 12px close icon (`size/icon/sm`), `#1f2528` (`color/base/main`), 4px from top and right, Info and Success only, same hover as above | Add the close button |
 | **Inline, Dark and Crimson** | Stays light | Same theming as the Default alert | Same fix as above |
-
-Already matching: Light theme status colors for background, border, icon and title (for example Info `--rvt-color-info-background`, `--rvt-color-info-border`, `--rvt-color-info-main`), the 1px border, 8px from title to description, 16px between description, list and buttons, 24px above the buttons, and the Inline padding (4px), icon circle (24px) and icon-to-text gap (8px).
 
 ## CMS suggestions
 

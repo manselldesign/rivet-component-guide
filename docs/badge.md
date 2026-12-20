@@ -104,5 +104,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Badge icon** | 16x16 rvt-icon | 12x12 (rvt-*-12 icons) | Use 12px icons |
 | **Icon-only layout** | no example in sandbox | 24x24 circle, icon 12 | To confirm: add Icon only example |
 | **Label weight/width** | 600, 112.5% (`--rvt-font-14-bold`) | `heading/xs/strong` 14/20 700, 110% | Change everywhere: affects every component |
-
-Already matching: all 10 color pairs (bg/border/text), 24px height, 12px side padding (`--rvt-size-12`), 4px gap (`--rvt-spacing-xxs`), full radius (`--rvt-border-radius-circle`), 1px white ring.

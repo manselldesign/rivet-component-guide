@@ -93,7 +93,7 @@ Links styled as buttons are a separate component, `rvt-link`. See the Link page.
 
 ### Size (Default and Icon only)
 
-| Element | Large | Medium | Small | Extra-small |
+| Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
 | --- | --- | --- | --- | --- |
 | Height | `component/button/height-lg` (48px) | `component/button/height-md` (40px) | `component/button/height-sm` (32px) | `component/button/height-xs` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
@@ -125,9 +125,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Side padding, Xl (48px)** | 18px (17 + 1px border) | 16px (`spacing/16`) | Reduce by 2px |
-| **Side padding, Lg (40px)** | 14px (13 + 1px border) | 16px (`spacing/16`) | Increase by 2px |
-| **Icon, Sm (24px)** | 16px glyph in a 20px box | 12px icon (rvt-*-12) | Use 12px icons at Sm |
-| **Icon-only Md/Sm boxes** | icon box 20px | Icon only: 32x32 / 24x24 with 16 / 12px icon | To confirm sizes in the Icon only column |
-
-Already matching: heights 48/40/32/24, Md 12px and Sm 8px padding, 8px gap (4px at Sm), 16/24 and 14/20 600 labels, strong #1f2528 fill, normal 1px #1f2528 border, subtle text #343c42.
+| **Side padding, Large (48px)** | 18px (17 + 1px border) | 16px (`spacing/16`) | Reduce by 2px |
+| **Side padding, Medium (40px)** | 14px (13 + 1px border) | 16px (`spacing/16`) | Increase by 2px |
+| **Icon, Extra-small (24px)** | 16px glyph in a 20px box | 12px icon (rvt-*-12) | Use 12px icons at Extra-small |
+| **Icon-only Small / Extra-small boxes** | icon box 20px | Icon only: 32x32 / 24x24 with 16 / 12px icon | To confirm sizes in the Icon only column |

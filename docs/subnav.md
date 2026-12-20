@@ -76,5 +76,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Item size** | 52px tall, 16px padding all round, plus 4px list padding | 48px tall, 24px sides (`spacing/24`), no list padding | Change padding |
 | **Selected item** | To confirm (not checked) | `action/sm/strong` 14/20 crimson with a 4px crimson bar at the bottom (`border/accent`) | Check the selected bar |
-
-Already matching: 14/20 #1f2528 labels, 16px icons with 8px gap, 1px #edddc4 bottom rule.

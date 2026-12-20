@@ -109,7 +109,7 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 
 ### Size (Default and Icon only)
 
-| Element | Large | Medium | Small | Extra-small |
+| Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
 | --- | --- | --- | --- | --- |
 | Height | `component/button/height-lg` (48px) | `component/button/height-md` (40px) | `component/button/height-sm` (32px) | `component/button/height-xs` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
@@ -159,8 +159,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Side padding, Xl / Lg** | 18px / 14px (padding + 1px border) | 16px (`spacing/16`) at both | Same fix as Button |
-| **Arrow icon, Md and Sm** | To confirm (16px in sandbox) | 12px (rvt-arrow-right-12) | Use 12px icons at Md and Sm |
+| **Side padding, Large / Medium** | 18px / 14px (padding + 1px border) | 16px (`spacing/16`) at both | Same fix as Button |
+| **Arrow icon, Small and Extra-small** | To confirm (16px in sandbox) | 12px (rvt-arrow-right-12) | Use 12px icons at Small and Extra-small |
 | **Social links** | Not checked in depth | Platform icons: Email, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook | Check the platform set matches |
-
-Already matching: heights 48/40/32/24, crimson strong fill #990000, crimson 1px border for normal, 8px gap (4 at Sm), 600 labels.

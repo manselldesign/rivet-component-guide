@@ -104,5 +104,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title weight** | 350 (Crimson Pro) | `editorial/sm/strong` 600 | Make the serif title semibold |
 | **Title mobile** | 23/28 at every width | 20/24 on mobile | Scale on mobile |
 | **Tags** | Small square buttons | Subtle badges | Same as Card |
-
-Already matching: Crimson Pro 23/28 desktop, 24px padding, eyebrow position, 64px sticker, 192px side image.

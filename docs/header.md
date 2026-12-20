@@ -160,8 +160,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Phone button order** | Menu, then Search | Search, then Menu | Swap the order |
 | **Search button border, Dark and Crimson** | `#fff` (`--rvt-color-theme-text-strong`) | `#faf6ef` (`component/button/form-border`) | Use `--rvt-color-brand-extra-light`. The component token is not in Rivet core yet |
 
-Already matching: nav text (14 / 20px, weight 350, semi-expanded, `--rvt-font-14`), the background on all three themes, the logo colors (white tab on Dark and Crimson), the Search button size (32px with a 16px icon), the 8px gap between the phone buttons, and the focus ring.
-
 ## CMS suggestions
 
 Suggestions for how the header's fields could work in the WCMS (Cascade CMS), top to bottom. The header is set once for the whole site; each page only picks its Header buttons. Fields marked ↳ only appear after the choice above them is turned on.

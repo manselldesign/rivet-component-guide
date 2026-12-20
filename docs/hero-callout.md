@@ -84,12 +84,10 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
+| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | No eyebrow. `rvt-breadcrumbs` sits in its spot, `spacing/8` below (8px) | Remove the eyebrow and show the breadcrumbs in its place |
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
-| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Buttons** | 40px action links | Large link, 48px | Use 48px links in every hero |
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
 | **Headline** | 48/52, 750, 87.5% | `display/lg/strong` 48/52, 700, width 100%; 29/32 mobile | Weight 700, width 87.5%->100% |
 | **Title to intro** | 20px | 16px | Reduce |
 | **Bottom space** | To confirm | 96px below the hero content | Check |
-
-Already matching: 48/52 size, intro 18/28, 40px above buttons (`spacing/responsive/md`), 64px column gap, raised card on the right.

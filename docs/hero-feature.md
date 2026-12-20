@@ -92,10 +92,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
-| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Buttons** | 40px action links | Large link, 48px | Use 48px links in every hero |
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
 | **Headline mobile** | 37.8/41.6 | `display/xl/caps` 36/36 | Snap to 36/36 |
 | **Buttons placement** | Beside the intro, 32px gap | Beside the intro, 64px gap (`spacing/responsive/2xl`), 24px above | Gap 32->64 |
 | **Image** | 841x420 block | Full-width 2:1 image (1440x720) with 80px sides (`spacing/responsive/3xl`) | To confirm image layout |
-
-Already matching: 54/56 825 caps headline, 18/28 intro.

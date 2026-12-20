@@ -79,5 +79,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Label type** | 16/24, 600 | `action/sm/strong` 14/20 | Smaller labels |
 | **First / Last padding** | 11px + 1px border | 16px sides (`spacing/16`), 4px icon gap | Wider padding |
 | **Mobile** | Same as desktop | First/Last/Back/Forward become 32x32 icon-only buttons with 12px chevrons | Add mobile layout |
-
-Already matching: 1px #edddc4 borders, crimson selected page, 16px chevrons on desktop.

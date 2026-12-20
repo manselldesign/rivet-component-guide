@@ -91,13 +91,11 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
+| **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | No eyebrow. `rvt-breadcrumbs` sits in its spot, `spacing/8` below (8px) | Remove the eyebrow and show the breadcrumbs in its place |
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
-| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Buttons** | 40px action links | Large link, 48px | Use 48px links in every hero |
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
 | **Name** | 48/52, 750, 87.5% | `display/lg/strong` 48/52, 700, width 100% | Weight 700, width 87.5%->100% |
 | **Credentials** | 26/28, 750, 87.5%, no space above | `display/xs/strong` 26/32, 700, 4px above (`spacing/4`) | Line height 32, add 4px |
 | **Download button** | 24px small button | 32px icon-only button (Size Md) | Larger button |
 | **Factoid row (Contact layout)** | No example | Factoid strip under the hero (1px #edddc4 borders) | Add Contact layout example |
-
-Already matching: 224px avatar, job title 20/28 with 8px above, 40px above buttons.

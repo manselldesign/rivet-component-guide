@@ -100,6 +100,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title** | 29/32, weight 750 | `display/xs/strong` 26/32 desktop, 20/24 mobile, 700 | Smaller title, scales on mobile |
 | **Title to description** | 16px | 12px (`spacing/12`) | Reduce |
 | **Description to buttons** | 32px + 16px paragraph margin = 48px | 32px desktop, 24px mobile (`spacing/responsive/xs`) | Remove paragraph bottom margin |
-| **Buttons** | 40px tall action links | Link Size=Xl, 48px tall, 16px sides | Use the 48px link |
-
-Already matching: `border/default` 1px #edddc4, white background, eyebrow 12/16 mono caps brand, description 16/24, 16px gap between buttons, strong tone background #faf6ef.
+| **Buttons** | 40px tall action links | Large link, 48px tall, 16px sides | Use the 48px link |

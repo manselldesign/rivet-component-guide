@@ -93,11 +93,9 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Resources padding** | 48px top and bottom | 32px top (`spacing/responsive/xs`), 16px bottom | Reduce |
-| **Side padding** | 4% of the page (57.6px at 1440) | 80px desktop (`spacing/responsive/3xl`, not in Rivet core yet) | Fixed 80px sides |
+| **Side padding** | 4% of the page (57.6px at 1440) | The page gutter: 24px (`spacing/24`), 16px on Mobile; beside a side menu, the main content column's padding | Use the page gutter instead of 4% |
 | **Gap between resource columns** | 24px | 64px (`spacing/responsive/2xl`) | Increase |
 | **Column title** | To confirm (dark heading) | `heading/sm/strong` 16/20 | Check style |
 | **Column title to links** | 16px | 20px (`spacing/20`); first column 16px | Increase for link columns |
 | **Resource links** | 16/24 | `action/sm/regular` 14/20 | Smaller links |
 | **Legal row bottom padding** | 16px | 32px (`spacing/responsive/xs`) | Increase |
-
-Already matching: 1px #edddc4 top rule, 24px social icons with 8px gap and crimson 1px border, 16px social row padding, legal links 14/20 with 16px gaps, 8px between resource links.

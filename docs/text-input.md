@@ -102,5 +102,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Status message** | Inline message below the field (16px icon, 8px gap), field tinted (e.g. #f5fff6) with a 2px colored border | Status alert (32px, 12px icon, close button) under the label and above the helper text; the field keeps its default border | Move the message into an alert above the helper text; stop tinting the field |
 | **Sizes** | Only 48px shown | Lg 48 / Md 40 / Sm 32 (`component/input/height-`*, not in Rivet core yet) | Add Md and Sm |
 | **Helper text** | No example | `body/xs/regular` 14/20, 4px below the field | Add helper text example |
-
-Already matching: 48px Lg height, 1px #1f2528 border (`component/input/border`), 16/24 text #343c42, 8px label-to-field.

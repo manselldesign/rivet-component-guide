@@ -91,10 +91,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Initials, 160px avatar** | 70px | 72px (not in Rivet core yet) | Add a 72px size token |
 | **Initials, new sizes** | None | 40px: 16px (`component/avatar/40`), 56px: 24px (`component/avatar/56`), 80px: 36px (`component/avatar/80`), 224px: 108px (`component/avatar/224`) | Set these with the new size modifiers |
 | **Initials width** | 112.5% (picked up from the page) | 100% (`font/width/normal`) | Set the initials to normal width |
-| **Initials type tokens** | None | `component/avatar/type-48` to `type-224` | Not in Rivet core yet. Add them, or map them to the size tokens above |
+| **Initials type tokens** | None | The `component/avatar/32` to `component/avatar/224` text styles | Not in Rivet core yet. Add them, or map them to the size tokens above |
 | **No image layout** | Not built | IU trident in `color/brand/main`, half the avatar's height, centered | Build the No image layout |
-
-Already matching: circle shape (`--rvt-border-radius-circle`), initials color (`--rvt-color-brand-main`), weight 600 (`--rvt-font-weight-bold`), line height 1, centered content, and the same colors in Light, Dark and Crimson.
 
 ## CMS suggestions
 

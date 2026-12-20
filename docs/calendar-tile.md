@@ -64,5 +64,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Month / year** | Scaled with the tile, caps mono, 0.12em tracking (e.g. 24/30 in a 192px card tile) | `tag/lg/caps` 16/24, 2px tracking | Keep the tile's fluid size, but set month and year to a fixed 16/24 |
 | **Day number** | Scaled with the tile, weight 825, width 150% (e.g. 61.5/76.9 in cards) | `component/number/strong` 42/44 | Fixed 42/44 inside the fluid tile |
-
-Already matching: crimson text on #faf6ef (brand extra light), month/day/year stacked and centred.

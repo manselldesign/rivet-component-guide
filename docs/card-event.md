@@ -120,5 +120,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space above details** | 16px | 12px (`spacing/12`) | Reduce |
 | **Between detail rows** | 8px | 12px (`spacing/12`) | Increase |
 | **Time row** | Not shown (date + location only) | Date, time and location rows (calendar, clock, map-pin 16px) | To confirm: add the time row example |
-
-Already matching: 16px icons in a 24px row with 8px gap, `body/sm` 16/24 detail text, 24px above meta.

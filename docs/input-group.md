@@ -87,5 +87,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Attached button height** | 40px inside a 48px field | 48px, same height as the field (Size Lg) | Match the button to the field size |
 | **Prepended dropdown button** | 40px | 48px | Same |
 | **Visible label** | Visually hidden label | Type=Label shows `heading/sm/strong` 16/20 label above, 8px gap | To confirm: show the label in the Label examples |
-
-Already matching: 1px #1f2528 border, -1px overlap so borders don't double, 16/24 text, 8px padding.

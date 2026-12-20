@@ -76,14 +76,12 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Item border, Light** | `#efdfc8` (`--rvt-border`, uses `--rvt-color-brand-light`) | `#edddc4` (`border/default`) | Update the `--rvt-color-brand-light` value in Rivet tokens to `#edddc4` |
 | **Item border, Dark** | `#efdfc8`, same as Light | `#000000` (`border/default`, Dark theme) | Apply the theme class so `--rvt-border` follows the theme |
-| **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`color/brand/extra-dark`) | Rivet core's Crimson border is black; use `--rvt-color-brand-extra-dark` in Crimson |
+| **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`border/default` on Crimson) | Rivet core's Crimson border is black; use `--rvt-color-brand-extra-dark` in Crimson |
 | **Title width** | 125% (`--rvt-font-width-expanded`, built into `--rvt-font-18-fluid-bold`) | 110% (`font/width/semi-expanded`) | Keep `--rvt-font-18-fluid-bold`, set the width to `--rvt-font-width-semi-expanded`. A semi-expanded bold fluid token is not in Rivet core yet |
 | **Space under the title, open** | 24px (`--rvt-spacing-md` padding under the header button) | 16px (`spacing/16`) | When an item is open, set the header button's bottom padding to `--rvt-spacing-sm`. Closed items keep `--rvt-spacing-md` |
 | **Semi-expanded width value** | 112.5% (`--rvt-font-width-semi-expanded` is the CSS keyword `semi-expanded`) | 110% | Update the `--rvt-font-width-semi-expanded` value in Rivet tokens to `110%` |
 | **Body max width** | None, so lines run the full width | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
 | **Focus ring, Dark and Crimson** | `#efdfc8` (`--rvt-color-theme-accent-strong`) | To confirm: the design shows focus in Light only | Leave as is for now |
-
-Already matching: the rest of the padding (`--rvt-spacing-md`, `--rvt-spacing-sm`), the gap from title to icon (`--rvt-spacing-xxs`), the plus and minus icons, title size, body text size (16 / 24px at every screen size), text colors (`--rvt-color-theme-text-strong`, `--rvt-color-theme-text`), the hover tint in all three themes (`--rvt-color-theme-background-light`), and the Light focus ring. The sandbox already uses Rivet core token names.
 
 ## CMS suggestions
 

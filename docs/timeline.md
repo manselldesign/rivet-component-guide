@@ -76,7 +76,7 @@ Shared rules: the timeline is an ordered list. Cards use a `background/default` 
 | Dates heading | 16px `rvt-calendar` icon in `icon/accent`, in a 32px `background/strong` circle; `spacing/8` (8px) gap; "Important dates:" in `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/accent` | Same |
 | Date lines | 12px below the heading (`spacing/4` + `spacing/8`), `spacing/8` (8px) between lines; name in `body/sm/strong`, date in `body/sm/regular` (16 / 24px), both `text/default` | Same |
 | Buttons | `spacing/responsive/xs` (32px) above, `spacing/16` (16px) gap, side by side | `spacing/responsive/xs` (24px) above, `spacing/16` (16px) gap, stacked |
-| Centered type | Three columns: card, 32px marker, card, `spacing/24` (24px) apart, with the line in the center. Odd steps sit left of the line, even steps right. Each step has its own row | Not used (shows Default) |
+| Centered type | Three columns: card, 32px marker, card, `spacing/24` (24px) apart, with the line in the center. Odd steps sit left of the line, even steps right. Each step has its own row. Each step also shows its label as a `tag/md/caps` tag (14 / 20px) | Not used (shows Default) |
 
 ### Before and after: sandbox vs. design
 
@@ -89,5 +89,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Description** | 18/28 | `body/sm/regular` 16/24 | Smaller text |
 | **"Important dates"** | 600 | `body/sm/strong` 16/24 (700), `text/accent` | Weight 700 (Change everywhere: affects every component) |
 | **Buttons** | 40px action links | To confirm size in design | Check |
-
-Already matching: crimson label bar, white item card, 16px icons, plain list of dates.

@@ -179,7 +179,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title width** | 87.5% (`--rvt-font-width-semi-condensed`) | 110% (`font/width/semi-expanded`) | Change the width token |
 | **Title max width, two columns** | None | 960px (not in Rivet core yet) | Cap the title at 960px |
 | **Space below title, one column** | 40px (`--rvt-size-40`) | 32px (`spacing/32`) | Reduce the space |
-| **Subheading, one column** | 23 / 32px, weight 600 (`--rvt-size-20-23` / `--rvt-size-24-32`) | 29 / 36px, 20 / 24px on Mobile, weight 700 (`type/size/responsive/23-29`, line height `32-36` not in Rivet core yet) | Make the subheading larger and add a 32–36px line-height token |
+| **Subheading, one column** | 23 / 32px, weight 600 (`--rvt-size-20-23` / `--rvt-size-24-32`) | 29 / 36px, 20 / 24px on Mobile, weight 700 (`heading/2xl/strong`; `heading/lg/strong` on Mobile) | Make the subheading larger and add a 32–36px line-height token |
 | **Subheading, two columns** | 23 / 32px, weight 600 | 26 / 32px, weight 700 (`type/size/responsive/20-26` / `type/line-height/responsive/24-32`) | Change the size token |
 | **Space below subheading, one column** | 16px (half a line) | 24px (`spacing/24`) | Increase the space |
 | **Body text, one column** | 18 / 28px (`--rvt-font-16-fluid`) | 23 / 32px, 20 / 28px on Mobile (`type/size/responsive/20-23`, line height `28-32` not in Rivet core yet) | Make body and list text larger and add a 28–32px line-height token |
@@ -193,5 +193,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space above buttons** | 40px (`--rvt-spacing-xl`) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`). Two columns: 32px, 24px on Mobile (`spacing/responsive/xs`). Neither is in Rivet core yet | Change the space and add the responsive tokens |
 | **Button placement, two columns** | Inside the two-column text, so the buttons land in the right column | One row below both columns, left-aligned | Move the buttons out of the two-column text |
 | **Space between buttons** | 16px (`--rvt-spacing-sm`) | 24px (`spacing/24`), also when stacked on Mobile | Increase the space |
-
-Already matching: the two-column sticker (80px, 24px below), space below the eyebrow (12px), space below the two-column title (40px), the gap between columns (64px), the space between list items (8px), the two-column body text (18 / 28px), subheading and bullet colors, one column on Mobile, and the button height, border and text color.

@@ -75,5 +75,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Label to title** | 8px | 12px desktop (`spacing/12`), 8px mobile | 12px on desktop |
 | **Padding** | 24px all sides | 24px top/bottom, 32px sides desktop (`spacing/responsive/xs`), 24px mobile | Wider sides on desktop |
 | **Arrow** | 16px arrow in the label row | 12px arrows (rvt-arrow-left-12 / right-12) | Use 12px arrows |
-
-Already matching: two cells with shared 1px #edddc4 borders, white background, stacked on mobile.

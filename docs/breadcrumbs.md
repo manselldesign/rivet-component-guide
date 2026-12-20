@@ -79,5 +79,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Text width** | 112.5% | `action/sm` 110% | Change everywhere: affects every component |
 
 the design shows the breadcrumb item only, so the full row's width and wrapping weren't compared.
-
-Already matching: 14/20 text, visited links 350 weight #343c42 (`text/link-subtle`, not in core), current page 600 #1f2528 (`text/strong`), 4px gap (`--rvt-spacing-xxs`).

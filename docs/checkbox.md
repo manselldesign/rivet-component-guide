@@ -89,5 +89,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Label to options** | 12px | 8px (`spacing/8`) | Reduce |
 | **Between options (stacked)** | 12px | 4px (`spacing/4`) | Reduce |
 | **Status message** | No example | Info/Success/Warning/Danger alert above the options (32px, 12px icons) | Add status examples |
-
-Already matching: option text 16/24 #343c42, description 14/20 with 4px above, 8px box-to-label gap.

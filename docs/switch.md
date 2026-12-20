@@ -68,9 +68,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Sizes** | Default and "Medium" examples both 78x40; Small 53x24 | Lg 80x40 (32px knob, 4px inset), Md 68x32 (26px knob, 3px inset), Sm 56x24 (18px knob, 3px inset) | Fix Medium (renders as Large); set widths 80/68/56 |
+| **Corner radius** | Pill (fully rounded track and knob) | Square, no radius | Remove the radius from the track and knob |
+| **Sizes** | Default and "Medium" examples both 78x40; Small 53x24 | Large 80 × 40 (32px knob), Medium 68 × 32 (24px knob), Small 56 × 24 (16px knob); 4px padding (`spacing/4`) at every size | Fix Medium (renders as Large); set widths 80/68/56 |
 | **On/Off label** | 16/24 350 (14/20 at Small) | `heading/2xs/strong` 12/16, 700, at every size | Smaller, bolder label |
-| **Knob icon** | To confirm | Close (off) / check (on): 16px at Lg, 14px at Md, 12px at Sm | Check icon sizes |
+| **Knob icon** | To confirm | Close (off) / check (on): 16px at Large and Medium, 12px at Small | Check icon sizes |
 | **On state knob** | Knob looks clipped at the right edge in the On example | Knob fully inside the track, 4px inset | Visual check needed (To confirm) |
-
-Already matching: track #1f2528 off / #13650b on, pill radius, light label on dark track.

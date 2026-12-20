@@ -94,5 +94,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Label, status message, helper** | Same as Text input | Same as Text input | See Text input rows |
 | **Resize handle** | Browser default | 12px resize icon (rvt-resize-12) | Optional: custom handle |
-
-Already matching: 1px #1f2528 border, 16/24 text, 8px padding, 8px label gap.

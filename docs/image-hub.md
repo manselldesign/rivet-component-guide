@@ -102,7 +102,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Intro text weight** | 350 (`--rvt-font-36-fluid-serif` uses `--rvt-font-weight-normal`) | 600 (`font/weight/600`) for the whole intro | Set the weight to bold after the `font` shorthand, not just on the link |
-| **Intro line height, Mobile** | 40px at the smallest (`--rvt-size-40-56`), 41.6px at 375px | 36px on Mobile, 56px on Desktop (`type/line-height/responsive-36-56`, not in Rivet core yet) | Add a fluid 36 to 56px line height to Rivet tokens |
+| **Intro line height, Mobile** | 40px at the smallest (`--rvt-size-40-56`), 41.6px at 375px | 36px on Mobile, 56px on Desktop (`type/line-height/responsive/36-56`, not in Rivet core yet) | Add a fluid 36 to 56px line height to Rivet tokens |
 | **Intro max width** | 45ch (`--rvt-line-length-short`), about 1361px at 54px, so it never limits the width | 1160px (not in Rivet core yet) | Cap the intro at 1160px; add a line-length token to Rivet tokens |
 | **Intro links, hover underline** | Stays 4px (`0.075em`) | Thickens to 6px on Desktop, 4px on Mobile (11% of the text size, whole pixels) | Add the hover thickness |
 | **Intro links, hover motion** | None (`transition: all` at 0s) | 150ms ease-out, no motion when reduced motion is on | Animate the color and underline |
@@ -111,8 +111,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Caption type** | 12 / 16px (`--rvt-font-12-mono`, from the shared `figcaption` rule) | 14 / 20px, weight 350 (`tag/md/regular`, not in Rivet core yet) | `--rvt-font-14-mono` is 14 / 16px; use it with a 20px line height or add the token |
 | **Caption letter spacing** | Normal | 0.5px (`font/tracking/sm`, not in Rivet core yet) | Add the tracking token to Rivet tokens |
 | **Intro example copy** | No space before the link (`about<a>`) | A space before the link | Fix the example text |
-
-Already matching: 8px between images (`--rvt-spacing-xs`), 2:1, 1:1 and 1:2 image shapes with `object-fit: cover`, 16px above the caption (`--rvt-spacing-sm`), the 54px Desktop intro size (`--rvt-size-36-54`), the link hover color `#6d0808` (`--rvt-color-brand-dark`), the 2px focus ring color, Single at the photo's own shape, and the theme colors (Light `#900` intro and links; Dark and Crimson white intro and caption with `#faf6ef` links).
 
 ## CMS suggestions
 

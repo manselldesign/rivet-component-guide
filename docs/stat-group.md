@@ -109,6 +109,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Stat cell padding** | 48px all sides (32 mobile) | 64px top/bottom, 32px sides (first cell 0 left) | Change padding |
 | **Number to description** | 4px | 16px (`spacing/16`) | Increase |
 | **Description** | Mono 16/24 crimson | `heading/xs/strong` 14/20, 700, sans, `text/brand` | Use the sans heading style |
-| **Note row padding** | 16px top/bottom, 48px sides | 8px below, 24px sides (Side nav: 40px) | Tighter note row |
-
-Already matching: number `component/number/strong` 42/44 825 150% crimson, 64px sticker, #edddc4 grid lines, note `tag/sm/regular` 12/16 crimson.
+| **Note row padding** | 16px top/bottom, 48px sides | 8px above and below (`spacing/8`), flush left with the page content; no side padding of its own | Tighter note row |

@@ -106,12 +106,10 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
-| **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
+| **Buttons** | 40px action links | Large link, 48px | Use 48px links in every hero |
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
-| **Headline** | 54/56 caps | `display/lg/caps` 48/48 (29/32 mobile) | Smaller headline: Split is smaller than Feature and Statement |
+| **Headline** | 54/56 caps | `display/3xl/caps` 80 / 80px for headlines of 40 characters or fewer, `display/2xl/caps` 68 / 68px for longer ones; both 36px on Mobile | Pick the size from the headline length (`rvt-hero-statement--title-lg` for 40 or fewer) |
 | **Space above buttons** | 40px | 48px (`spacing/responsive/lg`) | Increase |
 | **Text to photos** | 32px | 48px (`spacing/responsive/lg`) | Increase |
 | **Photos** | Inset within the page padding | Full-bleed from 768px of hero width | Run the photos to the window edges from 768px |
 | **Intro mobile** | To confirm | `body/md/regular` 18/24 | Check |
-
-Already matching: intro 20/28, 8px gap between photos, crimson card (`component/hero/background` #990000) overlapping the photos.

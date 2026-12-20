@@ -99,8 +99,6 @@ The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net
 | **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `--rvt-color-theme-accent` (`#990000` in Light), 2px outside the item, no background. Dark and Crimson ring color: to confirm in the design |
 | **Title gaps** | No title yet | 28px under the back link and 12px above the title line aren't in the spacing scale yet; use `--rvt-size-28` and `--rvt-size-12` for now |
 
-Already matching: default item text color (`--rvt-color-theme-text-strong`), selected text color in all three themes (`--rvt-color-theme-accent`), and the labelled `nav` with `aria-current="page"`.
-
 ### Before and after: sandbox vs. design
 
 Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/drilldown) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
@@ -113,8 +111,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Item text** | 16/24 | `action/sm/regular` 14/20, #1f2528 | Smaller item text |
 | **"Go deeper" control** | 32px bordered button with 16px chevron | 12px chevron, no button frame, 8px gap | Use a plain 12px chevron |
 | **Panel** | Full content width, no padding | 280px panel, 40px top / 24px other padding, 1px right border, white | Match the panel |
-
-Already matching: 1px #edddc4 row dividers, #1f2528 item text color.
 
 ## CMS suggestions
 

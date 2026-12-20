@@ -126,5 +126,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Right column** | 32px left padding, 8px between rows | 24px left padding (`spacing/24`), 12px between rows, 1px left border | Tighten padding, widen row gap |
 | **Date row** | Shown (calendar + date) | Not in the design | Remove the date row |
 | **"Pronouns:" label** | 600, 16/24 | `heading/sm/strong` 16/20, 700 | Weight 700 (Change everywhere: affects every component) |
-
-Already matching: 24px card padding, raised background, eyebrow, 16px icons with 8px gap, crimson links, 1px #edddc4 divider.

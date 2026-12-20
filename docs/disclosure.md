@@ -61,8 +61,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
+| **Padding, Desktop** | 16px all sides | 24px all sides (`spacing/24`); 16px on Mobile | Use 24px padding from 768px up |
 | **Toggle text width** | 600, 125% | `action/lg/strong` 600, 110% | Width 125%->110% |
 | **Content text** | 16/24, max 690px | `body/xs/regular` 14/20, max 640px, 8px below; text lines up under the title (24px in, as now) | Smaller text, 640px max |
 | **Focus ring** | To confirm | 2px `border/accent-strong` #6d0808 around the whole box | Check focus |
-
-Already matching: 16px padding, 1px #edddc4 border, crimson toggle text, 16px chevron with 8px gap, 8px above content.
