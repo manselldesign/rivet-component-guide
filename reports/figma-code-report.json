@@ -8891,15 +8891,15 @@
   },
   {
    "figma": "rvt-card-grid",
-   "figmaPage": "Card Grid (internal use)",
+   "figmaPage": "Card Grid",
    "variants": 354,
    "figmaProps": "Has intro:B | Has buttons:B | Breakpoint=[Desktop,Mobile] | Side menu=[Yes,No] | Card=[Feature,Default,Compact,News,Profile,Event] | Grid type=[2 across,3 across,4 across,Dynamic (Feature cards only),Lead + list (News cards only)] | Cards=[2,3,4,6,9,8,12] | Alignment=[Left,Centered]",
    "codeElement": "rvt-grid",
-   "codeStatus": "v2 (old classes)",
+   "codeStatus": "Not built (sandbox has rvt-grid and rvt-card-grid only)",
    "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-grid",
    "dochubStatus": "ready-for-dev",
-   "dochubUpdated": "2026-12-14",
-   "compareTable": false,
+   "dochubUpdated": "2026-12-20",
+   "compareTable": true,
    "hasAnimationSection": false,
    "motionWords": [],
    "props": [
@@ -9520,5 +9520,30 @@
   "stat",
   "sticker",
   "validation"
- ]
+ ],
+ "mustBuild": {
+  "note": "Components whose options are easy to miss. Build every option listed; each links to its dochub options table and build checklist.",
+  "components": [
+   {
+    "figma": "rvt-card-grid",
+    "name": "Card grid",
+    "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-grid",
+    "today": "Not built. The sandbox has rvt-grid (general layout grid) and rvt-card-grid (auto-fit) only.",
+    "options": [
+     "Grid type 2 across (--cols-2): any card, 2/4/6 cards",
+     "Grid type 3 across (--cols-3, default): any card, 3/6/9 cards",
+     "Grid type 4 across (--cols-4): any card, 4/8/12 cards",
+     "Grid type Dynamic (--dynamic): Feature cards only, 2/3/4 cards",
+     "Grid type Lead + list (--lead-list): News cards only, 3/4 cards",
+     "Side menu (--side-menu): 2 across at most, leftover card alone on the left",
+     "Card: Default, Compact, Feature, News, Event, Profile (one type per grid)",
+     "Intro on/off, Left/Centered, intro link on/off",
+     "Columns follow the grid's own width (container queries): 2 from 600px, 3 from 900px, 4 from 1280px",
+     "Equal heights with subgrid rows: picture, main text, foot (meta lines line up)",
+     "Gap 16px; Feature cards 4px",
+     "Up to 12 cards; Light, Dark, Crimson"
+    ]
+   }
+  ]
+ }
 }

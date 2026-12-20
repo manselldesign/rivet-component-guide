@@ -718,7 +718,7 @@ body.is-frame .site-header__builder{display:none}
 /* Hover only on devices with a real pointer (no sticky hover after a tap), and never while the selection is switching. */
 @media (hover:hover){.rvt-tabs--segmented:not(.is-switching) .rvt-tabs__tab:not([aria-selected="true"]):hover{background:var(--rvt-component-tabs-background-hover);color:var(--rvt-component-tabs-text-hover)}}
 .rvt-tabs__tab[aria-selected="true"]{background:var(--rvt-background-brand);color:var(--rvt-component-tabs-text-selected);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);}
-.rvt-tabs__tab:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0;position:relative;z-index:2}
+.rvt-tabs__tab:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:calc(-1 * var(--rvt-focus-ring-width));position:relative;z-index:2}
 /* Selection motion: the selected look (background/brand fill + action/strong component/tabs/text-selected label) is one layer that sits on
    top of the tabs and is cropped to the selected tab. The crop is three nested boxes that only ever move (transform), never repaint:
    the outer box sets the left/top edge, the middle box the right/bottom edge, and the inner box moves back by the same amount so the
@@ -761,7 +761,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-tabs__item+.rvt-tabs__item{border-left:0}
 .rvt-tabs__item:not([aria-selected="true"]):hover{background:var(--rvt-background-tint)}
 .rvt-tabs__item[aria-selected="true"]{background:var(--rvt-background-brand);color:var(--rvt-component-tabs-text-selected);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-tabs__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0;position:relative;z-index:1}
+.rvt-tabs__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:calc(-1 * var(--rvt-focus-ring-width));position:relative;z-index:1}
 .rvt-tabs__panel{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);padding:var(--rvt-spacing-responsive-lg);
   box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default)}
 .rvt-tabs__panel[hidden]{display:none}
@@ -824,7 +824,7 @@ body.is-frame .site-header__builder{display:none}
   .rvt-subnav__link:not([aria-current="page"]):hover .rvt-subnav__icon{fill:var(--rvt-icon-accent)}
   .rvt-subnav__link:not([aria-current="page"]):hover::after{transform:none}
 }
-.rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:0;z-index:3}
+.rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:calc(-1 * var(--rvt-focus-ring-width));z-index:3}
 /* Scroll fade: shared with tables, see "Scroll fade" in the rvt-table block. */
 @media (max-width:767px){
   .rvt-subnav__link{height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-16)}
@@ -4035,6 +4035,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   .rvt-tabs__indicator-label{forced-color-adjust:none;color:HighlightText}
   :is(.rvt-button,.rvt-link,.rvt-alert__btn,.rvt-switch,.rvt-checkbox__input,.rvt-radio__input,.rvt-select__input,.rvt-tabs__tab,.rvt-tabs__item,.rvt-dropdown__item,.rvt-dropdown__action,.rvt-dropdown__chevron,.rvt-subnav__link,.rvt-pagination__item,.rvt-series-nav__item):focus-visible,
   :is(.rvt-text-input__field,.rvt-input-group__field):focus-within{outline:var(--rvt-focus-ring-width) solid Highlight}
+  :is(.rvt-tabs__tab,.rvt-tabs__item)[aria-selected="true"]:focus-visible{outline-color:CanvasText}
 }
 </style>
 </head>

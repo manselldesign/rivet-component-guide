@@ -46,6 +46,27 @@ Families with the most differences, largest first. Each row in the tables below 
 | Corner radius | 1 of 4 | 0 | 1 |
 | Breakpoints | 1 of 2 | 0 | 1 |
 
+## Must build: options that are easy to miss
+
+Components whose options are easy to miss. Build every option listed; each links to its dochub options table and build checklist.
+
+### Card grid (`rvt-card-grid`)
+
+Today: Not built. The sandbox has rvt-grid (general layout grid) and rvt-card-grid (auto-fit) only. Options table and build checklist: [Card grid page](https://manselldesign.github.io/rivet-component-guide/#card-grid).
+
+- [ ] Grid type 2 across (--cols-2): any card, 2/4/6 cards
+- [ ] Grid type 3 across (--cols-3, default): any card, 3/6/9 cards
+- [ ] Grid type 4 across (--cols-4): any card, 4/8/12 cards
+- [ ] Grid type Dynamic (--dynamic): Feature cards only, 2/3/4 cards
+- [ ] Grid type Lead + list (--lead-list): News cards only, 3/4 cards
+- [ ] Side menu (--side-menu): 2 across at most, leftover card alone on the left
+- [ ] Card: Default, Compact, Feature, News, Event, Profile (one type per grid)
+- [ ] Intro on/off, Left/Centered, intro link on/off
+- [ ] Columns follow the grid's own width (container queries): 2 from 600px, 3 from 900px, 4 from 1280px
+- [ ] Equal heights with subgrid rows: picture, main text, foot (meta lines line up)
+- [ ] Gap 16px; Feature cards 4px
+- [ ] Up to 12 cards; Light, Dark, Crimson
+
 ## How to use this with Claude
 
 Give Claude `figma-code-report.json` (same content, structured) and ask, for example:
@@ -566,7 +587,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | `rvt-card-feature` | `<rvt-card>` | v2 (old classes) | Not yet | transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-feature) |
 | `rvt-card-news` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-news) |
 | `rvt-card-profile` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-profile) |
-| `rvt-card-grid` | `<rvt-grid>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#card-grid) |
+| `rvt-card-grid` | `<rvt-grid>` | Not built (see Must build) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#card-grid) |
 | `rvt-checkbox` | `<rvt-checkbox>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#checkbox) |
 | `rvt-dialog` | `<rvt-dialog>` | v2 (old classes) | Not yet | ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#dialog) |
 | `rvt-disclosure` | `<rvt-disclosure>` | v2 (old classes) | Not yet | 150ms, animates, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#disclosure) |
