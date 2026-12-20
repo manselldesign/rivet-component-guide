@@ -1256,6 +1256,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 @media (max-width:767px){
   .rvt-alert{padding:var(--rvt-spacing-16)}
   .rvt-alert__desc{max-width:none}
+  /* Inline keeps its spacing/4 padding on Mobile (Dec 20 2026; the line above was overriding it). */
+  .rvt-alert--inline{padding:var(--rvt-spacing-4)}
   /* Mobile buttons stack, spacing/16 apart, each hugging its label. */
   .rvt-alert__actions{flex-direction:column;align-items:flex-start}
   .rvt-alert--inline .rvt-alert__message{flex:1 1 auto;max-width:none}
