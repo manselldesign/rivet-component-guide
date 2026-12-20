@@ -61,7 +61,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 **Shared rules**
 
 - **Background:** `background/default`
-- **Container:** centered 1392px content container. Side padding is the page gutter, so content lines up with the page's main content
+- **Container:** centered 1488px content container. Side padding is the page gutter, so content lines up with the page's main content
 - **Text:** name and credentials `text/brand`; job title `text/default`
 - **Buttons:** primary `rvt-link` Strong (`background/brand`); secondary has a 1px `border/accent` border
 - **Mobile:** one column. Buttons stack, size to their labels and align left

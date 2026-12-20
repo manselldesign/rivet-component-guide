@@ -56,7 +56,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 **Shared rules**
 
 - **Background:** `background/default`, with a 1px `border/default` bottom line that starts flush with the content and runs to the right page edge
-- **Container:** centered 1392px content container. Side padding is the page gutter, so content lines up with the page's main content
+- **Container:** centered 1488px content container. Side padding is the page gutter, so content lines up with the page's main content
 - **Max widths:** headline 920px, body `layout/reading-width` (800px)
 - **Buttons:** primary `rvt-link` Strong (`background/brand`); secondary has a 1px `border/accent` border
 - **Card:** `rvt-card`, Compact, Raised (`background/raised`, `shadow/sm`). See Card for its full spec

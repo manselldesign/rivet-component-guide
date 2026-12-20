@@ -56,7 +56,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 **Shared rules**
 
 - **Background:** `background/default`
-- **Container:** centered 1392px content container. Side padding is the page gutter, so content lines up with the page's main content
+- **Container:** centered 1488px content container. Side padding is the page gutter, so content lines up with the page's main content
 - **Max widths:** headline 950px, body `layout/reading-width` (800px)
 - **Buttons:** primary `rvt-link` Strong, Large, comes first; secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width: 2:1 Desktop, 3:2 Mobile

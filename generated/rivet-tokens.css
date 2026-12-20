@@ -162,10 +162,18 @@
 	--rvt-layout-section-gap-heading: var(--rvt-spacing-responsive-4xl);
 	--rvt-layout-section-edge: var(--rvt-spacing-responsive-5xl);
 	--rvt-layout-page-top: var(--rvt-spacing-responsive-4xl);
+	/* Page container (2026-12-20): one 1536px page box, centered above 1536px. Beside the 280px side menu, a 1256px column with 40px each side. */
+	--rvt-layout-page-max: 1536px;
+	--rvt-layout-gutter: var(--rvt-spacing-24);
+	--rvt-layout-side-menu-width: 280px;
+	--rvt-layout-column-max: 1256px;
+	--rvt-layout-gutter-side-menu: var(--rvt-spacing-40);
+	--rvt-layout-text-width: 920px;
 	/* Breakpoints. CSS can't read variables inside @media, so write the number there:
-	   Mobile = max-width 767px; md and up = min-width 768px; lg and up = min-width 1024px (below it: max-width 1023.98px). */
+	   Mobile = max-width 767px; md and up = min-width 768px; lg and up = min-width 1024px (below it: max-width 1023.98px); 2xl and up = min-width 1536px. */
 	--rvt-breakpoint-md: 768px;
 	--rvt-breakpoint-lg: 1024px;
+	--rvt-breakpoint-2xl: 1536px; /* the page box stops growing and centers */
 	/* Icon sizes. */
 	--rvt-size-icon-sm: 12px;
 	--rvt-size-icon-md: 16px;
@@ -229,6 +237,8 @@
 		--rvt-layout-section-gap-heading: var(--rvt-spacing-56); /* 56 on Mobile (2026-12-12, was 60) */
 		--rvt-layout-section-edge: var(--rvt-spacing-responsive-4xl);
 		--rvt-layout-page-top: var(--rvt-spacing-responsive-3xl);
+		--rvt-layout-gutter: var(--rvt-spacing-16);
+		--rvt-layout-gutter-side-menu: var(--rvt-spacing-16);
 		--rvt-type-size-responsive-16-18: 16px;
 		--rvt-type-size-responsive-18-20: 18px;
 		--rvt-type-size-responsive-20-23: 20px;

@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -5898,6 +5898,62 @@
         "codeToday": null,
         "action": "add",
         "figmaChange": "2026-10-30: 40 → 32 so the Segmented tab group is 40px tall in total (4px padding around 32px tabs). Large tabs keep their action/lg text."
+      },
+      {
+        "name": "layout/page-max",
+        "css": "--rvt-layout-page-max",
+        "value": 1536,
+        "codeToday": null,
+        "action": "add",
+        "note": "Max width of the page box. Centered on screens wider than 1536px."
+      },
+      {
+        "name": "layout/gutter",
+        "css": "--rvt-layout-gutter",
+        "value": "24 (16 on Mobile)",
+        "codeToday": null,
+        "action": "add",
+        "note": "Side padding of the page box, header and footer. Aliases spacing/24, spacing/16 on Mobile."
+      },
+      {
+        "name": "layout/side-menu-width",
+        "css": "--rvt-layout-side-menu-width",
+        "value": 280,
+        "codeToday": null,
+        "action": "add",
+        "note": "Width of the side menu."
+      },
+      {
+        "name": "layout/column-max",
+        "css": "--rvt-layout-column-max",
+        "value": 1256,
+        "codeToday": null,
+        "action": "add",
+        "note": "Column beside the side menu (1536 − 280)."
+      },
+      {
+        "name": "layout/gutter-side-menu",
+        "css": "--rvt-layout-gutter-side-menu",
+        "value": "40 (16 on Mobile)",
+        "codeToday": null,
+        "action": "add",
+        "note": "Side padding of the column beside the side menu. Aliases spacing/40, spacing/16 on Mobile."
+      },
+      {
+        "name": "layout/text-width",
+        "css": "--rvt-layout-text-width",
+        "value": 920,
+        "codeToday": null,
+        "action": "add",
+        "note": "Max width of text blocks, tables and list hubs."
+      },
+      {
+        "name": "breakpoint/2xl",
+        "css": "--rvt-breakpoint-2xl",
+        "value": 1536,
+        "codeToday": null,
+        "action": "add",
+        "note": "Wide desktop. The page box stops growing here."
       }
     ],
     "layoutAndMotion": {

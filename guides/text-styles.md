@@ -182,51 +182,52 @@ How every page is built, from the outside in: the window, the header and footer,
 
 ### Breakpoints
 
-| Name | Window width | What changes |
-| --- | --- | --- |
-| Mobile | under 768px | 16px gutters. Header shows the Menu button; the section links and side menu move into the full-screen menu |
-| Tablet | 768px to 1023px | 24px gutters. Still no side menu |
-| Desktop | 1024px and up | 24px gutters. Section links show in the header; pages that have one show the 280px side menu |
+| Name | Window width | Token | What changes |
+| --- | --- | --- | --- |
+| Mobile | under 768px | | 16px gutters. Header shows the Menu button; the section links and side menu move into the full-screen menu |
+| Tablet | 768px to 1023px | `breakpoint/md` (768) | 24px gutters. Still no side menu |
+| Desktop | 1024px to 1535px | `breakpoint/lg` (1024) | 24px gutters. Section links show in the header; pages that have one show the 280px side menu |
+| Wide | 1536px and up | `breakpoint/2xl` (1536) | The page box stops growing and centers in the window |
 
 ### Header and footer
 
 - Always `width: 100%` of the window. **No `max-width`, no centering.** They scale with the window and never shift between pages or widths.
-- Side padding: `padding-inline: var(--rvt-spacing-24)` (`--rvt-spacing-16` under 768px). The lockup sits 24px from the left edge and the last header item 24px from the right edge on every page.
+- Side padding: `padding-inline: var(--rvt-layout-gutter)` (24px, 16px under 768px). The lockup sits 24px from the left edge and the last header item 24px from the right edge on every page.
 - The footer uses the same padding, so its left edge lines up with the header lockup.
 
 ### Page box (the main content)
 
 | | No side menu | With side menu (1024px and up) | Mobile |
 | --- | --- | --- | --- |
-| Box | `max-width: 1440px`, flush left (`margin-inline: 0 auto`) | 280px side menu, then a column `max-width: 1160px`, flush against the menu | `width: 100%` |
-| Padding | 24px left, 24px right | 48px left (from the menu's border), 24px right | 16px left, 16px right |
-| Content width (max) | 1392px | 1088px | window − 32px |
+| Box | `max-width: 1536px` (`layout/page-max`), centered | 280px side menu (`layout/side-menu-width`), then a column `max-width: 1256px` (`layout/column-max`), centered in the space beside the menu | `width: 100%` |
+| Padding | 24px left, 24px right (`layout/gutter`) | 40px left (from the menu's border), 40px right (`layout/gutter-side-menu`) | 16px left, 16px right |
+| Content width (max) | 1488px | 1176px | window − 32px |
 
-- The page box is **flush left, not centered**, so content always starts in line with the header lockup. On windows wider than 1440px the extra space falls on the right.
+- Up to 1536px the page box fills the window. **Wider than 1536px it centers**, with equal space on both sides. Beside a side menu, the menu stays at the left edge and the column centers in the space to its right.
+- 1536px is the common wide-desktop size and the standard `2xl` container width, so most laptops and desktops see the full design with no empty bands.
 - Only the page box has side padding. **Components and sections never add their own side padding**; they fill the content width (`width: 100%`).
 - The side menu is `position: sticky` under the header, full height, with a 1px `--rvt-border-default` on its right edge.
 
 ```css
-:root {
-  --page-max: 1440px;          /* page box, no side menu */
-  --page-max-with-menu: 1160px; /* column after the side menu */
-  --side-menu: 280px;
-  --gutter: var(--rvt-spacing-16);
-}
-@media (min-width: 768px) { :root { --gutter: var(--rvt-spacing-24); } }
-
-.site-header, .site-footer { padding-inline: var(--gutter); }   /* full width, no max-width */
+.site-header, .site-footer { padding-inline: var(--rvt-layout-gutter); }   /* full width, no max-width */
 
 .page {
-  max-width: var(--page-max);
-  margin-inline: 0 auto;                                          /* flush left */
-  padding-inline: var(--gutter);
+  max-width: var(--rvt-layout-page-max);          /* 1536px */
+  margin-inline: auto;                             /* centers above 1536px */
+  padding-inline: var(--rvt-layout-gutter);       /* 24px, 16px on Mobile */
 }
 @media (min-width: 1024px) {
-  .has-side-menu { display: grid; grid-template-columns: var(--side-menu) minmax(0, var(--page-max-with-menu)); }
-  .has-side-menu .page { padding-inline: var(--rvt-spacing-responsive-lg) var(--rvt-spacing-24); }
+  .has-side-menu { display: grid; grid-template-columns: var(--rvt-layout-side-menu-width) minmax(0, 1fr); }
+  .has-side-menu .page {
+    max-width: var(--rvt-layout-column-max);      /* 1256px */
+    padding-inline: var(--rvt-layout-gutter-side-menu); /* 40px each side */
+  }
 }
 ```
+
+**Card rows at these widths**
+- 3 across without a side menu: three 480px cards with 24px gaps (card images 480 × 320).
+- 4 across only without a side menu (it needs at least 1280px of row width). Beside a side menu, rows top out at 3 across.
 
 ### Inside the content: what fills and what stops
 
@@ -235,13 +236,13 @@ Wide things fill the content width. Text stops at a cap so it stays easy to read
 | What | `max-width` | Use it on |
 | --- | --- | --- |
 | Full width | none (`width: 100%`) | Heroes, image hubs, card rows and grids, stat groups, the quote band, section intros with cards |
-| Text column | `920px` | Text blocks, tables, list hubs, the contact card, and cards that sit with text |
+| Text column | `920px` (`layout/text-width`) | Text blocks, tables, list hubs, the contact card, and cards that sit with text |
 | Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in `body/base` (18px) and `body/sm` (16px) |
 | Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in `body/xs` (14px), and the form column |
 | Forms | `640px` on the form column | Form controls and their alerts are `width: 100%` of the column |
 
 ```css
-.text-block, .table-wrap, .list-hub { max-width: 920px; }
+.text-block, .table-wrap, .list-hub { max-width: var(--rvt-layout-text-width); }
 .text-block p { max-width: var(--rvt-layout-reading-width); }
 .form-column { max-width: var(--rvt-layout-reading-width-sm); }
 .form-column input, .form-column select, .form-column textarea { width: 100%; }
@@ -263,7 +264,20 @@ Some backgrounds and rules run past the gutter (the quote band, stat group lines
 
 ### Tokens
 
-Gutters, reading widths and page spacing are tokens (`--rvt-spacing-16/24/48`, `--rvt-layout-reading-width`, `--rvt-layout-reading-width-sm`, `--rvt-layout-page-top`, `--rvt-layout-section-gap`, `--rvt-layout-section-gap-heading`, `--rvt-layout-section-edge`). The page box (1440), column (1160), side menu (280) and text column (920) don't have tokens yet: keep them as the local custom properties above so they can be swapped for tokens later without hunting for numbers.
+Every container size is a token, so nothing here needs a hard-coded number:
+
+| Token | Value | What it sets |
+| --- | --- | --- |
+| `layout/page-max` | 1536 | Page box, no side menu |
+| `layout/gutter` | 24 (16 on Mobile) | Side padding of the page box, header and footer |
+| `layout/side-menu-width` | 280 | Side menu |
+| `layout/column-max` | 1256 | Column beside the side menu |
+| `layout/gutter-side-menu` | 40 (16 on Mobile) | Side padding of the column beside the side menu |
+| `layout/text-width` | 920 | Text column |
+| `layout/reading-width` / `-sm` | 800 / 640 | Paragraph caps, form column |
+| `breakpoint/md` / `lg` / `2xl` | 768 / 1024 / 1536 | Tablet, Desktop, Wide |
+
+Page spacing stays on `layout/page-top`, `layout/section-gap`, `layout/section-gap-heading` and `layout/section-edge`.
 
 ## Theming
 

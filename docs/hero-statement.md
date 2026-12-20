@@ -63,7 +63,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 **Shared rules**
 
 - **Background:** `background/default`, no bottom line
-- **Container:** text, buttons and the card sit in the centered 1392px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
+- **Container:** text, buttons and the card sit in the centered 1488px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
 - **Headline length:** the component counts the headline's characters. 40 or fewer adds `rvt-hero-statement--title-lg` (`display/3xl/caps`, 80px). 41 or more keeps `display/2xl/caps` (68px). Count after trimming spaces
 - **Full-bleed photos:** the photo row ignores the page gutter and runs to the window's edges, up to 2560px wide, then centers. Beside the side menu it runs from the menu's edge to the window's right edge. Max 720px tall; extra width crops from the bottom. No sideways scroll
 - **Photo files:** uploads at least 2400 × 1200 (Single), 1200 × 1200 each (Double) or 800 × 800 each (Triple), matching the image production template. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
