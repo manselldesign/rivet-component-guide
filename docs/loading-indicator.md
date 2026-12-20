@@ -64,7 +64,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/loader) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/loader) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |

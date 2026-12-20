@@ -72,14 +72,14 @@ Shared rules: circles are full round. The current step uses the strong weight an
 | Element | Default (row) | Vertical |
 | --- | --- | --- |
 | Circle | 40 × 40px | 32 × 32px |
-| Number | `action/lg/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`); selected `action/lg/strong` (weight 600) | Same |
+| Number | `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`); selected `action/lg/strong` (weight 600) | Same |
 | Icon (status steps) | 16px, centered in the circle | 16px, centered in the circle |
 | Circle side padding | `spacing/4` (4px) left and right | `spacing/4` (4px) top and bottom |
 | Connector line | 1px `border/default`, fills the space on each side of the circle | 1px `border/default`, 16px long, under each circle except the last |
 | Gap, circle to label | `spacing/8` (8px), label below | `spacing/8` (8px), label to the right |
 | Step width | Equal columns that share the row (CSS grid, `1fr` each); on Mobile each column is as wide as the widest step and the row scrolls | Hugs its label |
 | Label padding | None on Desktop; `spacing/12` (12px) left and right on Mobile | None |
-| Label | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, centered; wraps inside its step on Desktop (steps align to the top, so circles stay level), one line on Mobile; selected `action/sm/strong` (weight 600), `text/strong` | Same, left aligned |
+| Label | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, centered; wraps inside its step on Desktop (steps align to the top, so circles stay level), one line on Mobile; selected `action/sm/strong` (weight 600), `text/strong` | Same, left aligned |
 
 | Step status | Circle | Number or icon |
 | --- | --- | --- |
@@ -93,11 +93,11 @@ A selected Success, Warning or Danger step keeps its circle and icon; only the l
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/steps) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/steps) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Order of number and label** | Label above the circle | Circle first, label 8px below (`--rvt-spacing-xs`) | Put the label under the number |
+| **Order of number and label** | Label above the circle | Circle first, label 8px below (`spacing/8`) | Put the label under the number |
 | **Circle size** | 32px | 40px number container | Larger circle (To confirm circle diameter in the design) |
 | **Status steps** | Colored circle still shows the number | Success, warning, danger show a 16px icon (check, minus, exclamation) instead of the number | Swap numbers for icons |
 | **Number type** | 16/24, 600, white on crimson for all steps | Unselected: `action/lg/regular` 16/24 `text/strong`; selected: `action/lg/strong`, `text/inverse` | Only the current step is filled |

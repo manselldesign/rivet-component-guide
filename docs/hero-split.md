@@ -69,13 +69,13 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Columns | Text on the left, photo on the right, `spacing/responsive/lg` between them (48px). The text column and the photo column (with its `spacing/responsive/2xl` left padding) share the width 672 : 720, so at 1440px the text column is 672px and the photo 656px | One column: text, buttons, photo, then the list hub |
 | Text column, with list hub | Text sits at the bottom of the column, `spacing/responsive/4xl` top (96px); the list hub follows | Stacked |
 | Text column, without list hub | Text is centered in the column, `spacing/responsive/lg` top and bottom (48px) | Stacked |
-| Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
-| Headline | `display/lg/caps` (48 / 48px, weight 825, width 100% `--rvt-font-width-normal`, `--rvt-font-axes-display-caps`, uppercase), `text/brand`. Fluid: 29px at 375px of hero width to 48px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (29 / 32, 38 / 40, 48 / 48px) | `display/lg/caps` (29 / 32px) at 375px |
-| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`; `spacing/24` above (24px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
+| Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
+| Headline | `display/lg/caps` (48 / 48px, weight 825, width 100% `font/width/normal`, `(code) font/axes/display-caps`, uppercase), `text/brand`. Fluid: 29px at 375px of hero width to 48px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (29 / 32, 38 / 40, 48 / 48px) | `display/lg/caps` (29 / 32px) at 375px |
+| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/24` above (24px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
 | Buttons | Side by side, `spacing/responsive/lg` above (48px), `spacing/16` gap (16px), wrapping when the column is narrow; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked, each button hugs its label, left aligned, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
 | Photo | 4:5. `spacing/responsive/md` top and bottom (40px), `spacing/responsive/2xl` left (64px). Sits at the bottom with list hub, centered without. The photo sets the hero's height | `spacing/responsive/xs` above (24px), full width, 4:5 |
 | List hub | Under the text, `spacing/responsive/2xl` above (64px), `spacing/responsive/xs` below (32px), full width of the text column | Below the photo, `spacing/8` gap plus `spacing/responsive/xs` top padding (32px total) |
-| List hub title | `tag/sm/caps` (12 / 16px, Roboto Mono, `--rvt-font-tracking-xl`), `text/brand`; `spacing/8` below (8px) | Same |
+| List hub title | `tag/sm/caps` (12 / 16px, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px) | Same |
 | List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
 | List hub hover | Title `text/accent` with an underline, arrow `icon/accent`, 150ms | Same |
 
@@ -85,14 +85,14 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/hero/hero-split) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/hero/hero-split) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Eyebrow** | Mono 14/16, 1.68px tracking; shrinks to 12.2px on mobile | `tag/md/caps` 14/20, 2px tracking, 14px at every width | Line height 20, fixed size, 2px tracking |
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
 | **Buttons** | 40px action links | Link Size=Xl, 48px | Use 48px links in every hero |
-| **Title to intro** | 20px | 24px (`--rvt-spacing-md`); Callout 16px (`--rvt-spacing-sm`) | Change per hero |
+| **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
 | **Headline** | 54/56 caps | `display/lg/caps` 48/48 (29/32 mobile) | Smaller headline: Split is smaller than Feature and Statement |
 | **Title to intro** | 20px | 24px | Increase |
 | **Space above buttons** | 40px | 48px desktop, 36px mobile (`spacing/responsive/lg`) | Increase |

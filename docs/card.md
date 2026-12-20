@@ -138,15 +138,15 @@ Check these before the page goes live. Each one names who owns it.
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Title** | 20/28, 600, width 125%; mobile 18.2/24.4 (fluid, not whole pixels) | `action/xl/strong` 20/24 desktop, 18/24 mobile, 600, 110% (core `--rvt-font-18-fluid-bold` differs) | Line height 28->24, width 125%->110%, snap mobile to 18/24 |
-| **Title to arrow gap** | 8px | 16px (`--rvt-spacing-sm`) | Increase |
-| **List inside card** | 12px between items | rvt-list Md: 8px (`--rvt-spacing-xs`) | Reduce |
+| **Title** | 20/28, 600, width 125%; mobile 18.2/24.4 (fluid, not whole pixels) | `action/xl/strong` 20/24 desktop, 18/24 mobile, 600, 110% | Line height 28->24, width 125%->110%, snap mobile to 18/24 |
+| **Title to arrow gap** | 8px | 16px (`spacing/16`) | Increase |
+| **List inside card** | 12px between items | rvt-list Md: 8px (`spacing/8`) | Reduce |
 | **Tags row** | Small square buttons (rvt-button size=small, 1px #1f2528 border) | Subtle Default badges (pill, #faf6ef fill, #edddc4 border) | Use badges, not buttons |
-| **Meta to tags** | 0px | 16px (`--rvt-spacing-sm`) | Add space |
+| **Meta to tags** | 0px | 16px (`spacing/16`) | Add space |
 | **Eyebrow** | 12/16 mono | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking (To confirm in sandbox) |
 | **Sticker to text (horizontal)** | 24px | 16px desktop, 12px mobile (`spacing/responsive/3xs`, not in Rivet core yet) | Reduce; new token |
 

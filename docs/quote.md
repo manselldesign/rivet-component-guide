@@ -83,20 +83,20 @@ Check these before the page goes live. Each one names who owns it.
 | Gap from icon or avatar to quote | `spacing/24` (24px) | `spacing/20` (20px) | `spacing/16` (16px) | `spacing/20` (20px) |
 | Gap from quote to name | `spacing/responsive/xs` (32px) | `spacing/24` (24px) | `spacing/responsive/xs` (24px) | `spacing/24` (24px) |
 | Quote | `editorial/xl/strong` (54 / 56px, weight 600), up to 1160px wide | `editorial/md/strong` (29 / 36px, weight 600), up to 985px wide | `editorial/xl/strong` (36 / 36px, weight 600) | `editorial/md/strong` (29 / 36px, weight 600) |
-| Name | `body/sm/strong` (16 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) |
+| Name | `body/sm/strong` (16 / 24px, weight 600, width 110% `font/width/semi-expanded`) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) |
 | Title or school | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) |
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/quote) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/quote) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Quote weight** | 350 (Crimson Pro) | `editorial/md/strong` (Compact 29/36) and `editorial/xl/strong` (Impact) are semibold | Make quotes semibold |
 | **Quote mark (Default layout)** | No quote icon | 64x48 quote mark above the quote, 20px gap | Add the quote mark |
 | **Avatar** | 128px | 80px desktop, 64px mobile | Smaller avatar |
-| **Avatar / icon to quote** | 16px | 20px (`--rvt-size-20`); Impact mobile 16px | Increase |
-| **Quote to citation** | 16px (Compact) / 32px (Impact) | 24px (`--rvt-spacing-md`); Impact 32/24 (`spacing/responsive/xs`) | Compact 16->24 |
+| **Avatar / icon to quote** | 16px | 20px (`spacing/20`); Impact mobile 16px | Increase |
+| **Quote to citation** | 16px (Compact) / 32px (Impact) | 24px (`spacing/24`); Impact 32/24 (`spacing/responsive/xs`) | Compact 16->24 |
 | **Citation name** | 18/24 (Compact) or 20/28 (Impact), 600 | `body/sm/strong` 16/24, 700 | Smaller name |
 | **Citation title** | 18/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Line height 24->28 |
 | **Impact mobile size** | 37.8/41.6 (fluid, not whole pixels) | `editorial/xl/strong` 36/36 on mobile | Snap to 36/36 |

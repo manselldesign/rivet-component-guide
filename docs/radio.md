@@ -80,10 +80,10 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 
 | Element | Default | Inline |
 | --- | --- | --- |
-| Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/strong` | Same |
+| Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `text/strong` | Same |
 | Gap between label, status message and options | `spacing/8` (8px) | Same |
 | Status message | Inline `rvt-alert`, `spacing/4` (4px) padding; Info and Success have a 12px close button `spacing/4` from the top right | Same |
-| Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`; off by default | Same |
+| Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; off by default | Same |
 | Gap, helper text to options | `spacing/4` (4px) | Same |
 | Options, space above | `spacing/4` (4px) when a status message shows (12px from the message in total); otherwise 0 | Same |
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
@@ -92,14 +92,14 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Focus | 2px `border/accent-strong` ring 2px outside the circle (`focus-ring-offset`) | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |
-| Option text | `action/lg/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | Same |
+| Option text | `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/strong` | Same |
 | Gap, option text to description | None, the description sits right under the option text | Same |
-| Option description | `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, 28px left indent (20px circle + `spacing/8`) to line up with the option text | Same |
+| Option description | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, 28px left indent (20px circle + `spacing/8`) to line up with the option text | Same |
 | Gap between options | `spacing/12` (12px), stacked | `spacing/24` (24px), side by side; wrapped rows `spacing/12` apart (12px) |
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/radio) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/radio) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |

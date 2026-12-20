@@ -55,8 +55,8 @@ Shared rules: a 1px `border/default` line runs under the whole row and stays vis
 | Link height | `spacing/48` (48px) | `spacing/32` (32px) |
 | Link padding | `spacing/24` (24px) left and right | `spacing/16` (16px) left and right |
 | Icon (optional) | 16px Rivet icon before the label, `spacing/8` (8px) gap, `icon/strong`; `icon/accent` when selected or hovered. On every link or none | Same |
-| Link text | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, centered | Same |
-| Selected text | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/accent` | Same |
+| Link text | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`, centered | Same |
+| Selected text | `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), `text/accent` | Same |
 | Selected line | 4px `border/accent` at the bottom of the link, inside its height | Same |
 | Row line | 1px `border/default` under the whole row, under the selected line; runs past the page padding to the right edge of the screen | Same |
 | Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon/accent`; no fill. With reduced motion it changes instantly | None |
@@ -70,11 +70,11 @@ Shared rules: a 1px `border/default` line runs under the whole row and stays vis
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/subnav) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/subnav) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Item size** | 52px tall, 16px padding all round, plus 4px list padding | 48px tall, 24px sides (`--rvt-spacing-md`), no list padding | Change padding |
+| **Item size** | 52px tall, 16px padding all round, plus 4px list padding | 48px tall, 24px sides (`spacing/24`), no list padding | Change padding |
 | **Selected item** | To confirm (not checked) | `action/sm/strong` 14/20 crimson with a 4px crimson bar at the bottom (`border/accent`) | Check the selected bar |
 
 Already matching: 14/20 #1f2528 labels, 16px icons with 8px gap, 1px #edddc4 bottom rule.

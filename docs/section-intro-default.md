@@ -78,9 +78,9 @@ Shared rules: the section intro has no outside space. The page sets the space ab
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Section padding | None (`spacing/0`). The page sets the space around it | Same |
-| Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `--rvt-font-tracking-xl`, all caps), `text/brand`, `spacing/4` (4px) below | Same |
-| Title | `display/md/strong` (36 / 40px, weight 700, width 110% `--rvt-font-width-semi-expanded`), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
-| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/responsive/3xs` (16px) above | `body/base/regular` (16 / 24px), `spacing/responsive/3xs` (12px) above, full width |
+| Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `font/tracking/xl`, all caps), `text/brand`, `spacing/4` (4px) below | Same |
+| Title | `display/md/strong` (36 / 40px, weight 700, width 110% `font/width/semi-expanded`), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
+| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/responsive/3xs` (16px) above | `body/base/regular` (16 / 24px), `spacing/responsive/3xs` (12px) above, full width |
 | Gap, text to button | Left: `spacing/responsive/2xl` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/responsive/xs` (32px), stacked | `spacing/responsive/xs` (24px), stacked |
 | Button | `rvt-link`, Normal, Large: 48px tall (`component/button/height-lg`), `spacing/16` (16px) sides, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, 1px `border/accent` drawn inside, 16px arrow `spacing/8` (8px) after the label | Same |
 | Gap, intro to content | `spacing/responsive/xs` (32px) | `spacing/responsive/xs` (24px) |
@@ -104,7 +104,7 @@ The card row is part of the section intro, not a component editors pick on its o
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/section-intro) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/section-intro) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
@@ -112,5 +112,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Eyebrow** | 1.44px tracking | `tag/sm/caps` 2px | Add a 2px tracking token: affects every eyebrow |
 | **Description, centred** | 18px | `body/sm/regular` 16/24 | Smaller in centred layout |
 | **Left layout** | Stacked, max 690px | Title column and description column side by side, 64px gap (`spacing/responsive/2xl`) | Two-column left layout |
-| **Space above buttons** | 40px | 32px desktop, 24px mobile (`spacing/responsive/xs` = `--rvt-spacing-lg`) | Reduce |
+| **Space above buttons** | 40px | 32px desktop, 24px mobile (`spacing/responsive/xs`) | Reduce |
 | **Buttons** | 40px links | Link Size=Xl, 48px | Use 48px links |

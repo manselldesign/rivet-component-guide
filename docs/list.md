@@ -86,12 +86,12 @@ Shared rules: lists fill their container. Items stack with `spacing/8` (8px) bet
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/list) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/list) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Space between items (Md)** | 12px | 8px (`--rvt-spacing-xs`) | Reduce |
-| **Bullet indent** | 32px list padding + 4px item padding | 6px square bullet + 8px gap (Md); nested lists 24px in (`--rvt-spacing-md`) | Use the design bullet column (see Text essay for drawn square bullets) |
+| **Space between items (Md)** | 12px | 8px (`spacing/8`) | Reduce |
+| **Bullet indent** | 32px list padding + 4px item padding | 6px square bullet + 8px gap (Md); nested lists 24px in (`spacing/24`) | Use the design bullet column (see Text essay for drawn square bullets) |
 | **Ordered numbers** | Regular weight | `body/sm/strong` 16/24 (bold numbers) | Bold the numbers |
 | **Description list** | Term 600; 4px to description | `body/base/strong` 16/24 term (700), 8px to description, 20px between groups (Lg) | Increase gaps |
 | **Sizes** | One size | Sm / Md / Lg (Lg 18/28 text) | Add size options |

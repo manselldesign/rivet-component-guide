@@ -70,8 +70,8 @@ In a page layout: the callout has no outside space and is an open component. It 
 | Media-to-text gap | Left: `spacing/responsive/xs` (32px). Top: `spacing/24` (24px) | `spacing/20` (20px) |
 | Text column offset (Left only) | `spacing/8` above | None |
 | Eyebrow (tag) | `tag/sm/caps` (12 / 16px), `font/tracking/xl` (2px), `spacing/4` below | Same |
-| Title | `display/xs/strong` (26 / 32px, weight 700, width 110% `--rvt-font-width-semi-expanded`) | `display/xs/strong` (20 / 24px) |
-| Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `spacing/12` (12px) above, max width `layout/reading-width` (800px) | Same |
+| Title | `display/xs/strong` (26 / 32px, weight 700, width 110% `font/width/semi-expanded`) | `display/xs/strong` (20 / 24px) |
+| Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `spacing/12` (12px) above, max width `layout/reading-width` (800px) | Same |
 | Button row | `spacing/responsive/xs` (32px) above | `spacing/responsive/xs` (24px on Mobile) above |
 | Buttons | `rvt-link` Normal, Large, side by side, `spacing/16` gap | Stacked, each button hugs its label, left aligned, `spacing/16` gap |
 | Optional parts | Eyebrow, description, primary and secondary button can each be hidden | Same |
@@ -88,17 +88,17 @@ In a page layout: the callout has no outside space and is an open component. It 
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/callout) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/callout) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Inner padding** | 64px all sides; 24px on mobile | 80px desktop (`spacing/responsive/3xl`, not in Rivet core yet); mobile 24px top/sides, 32px bottom | Increase; add responsive token |
 | **Width** | Inner box max 75% of the row, centred, border on the full row | Top orientation: 950px wide box; text max 850px | To confirm: box width rule |
 | **Sticker size** | 64px | 80px desktop, 64px mobile | Larger sticker on desktop |
-| **Sticker to text** | 32px | Top: 24px (`--rvt-spacing-md`), 20px mobile; Left: 32px (`spacing/responsive/xs`) | Use 24px when stacked |
-| **Eyebrow to title** | 8px | 4px (`--rvt-spacing-xxs`) | Reduce |
+| **Sticker to text** | 32px | Top: 24px (`spacing/24`), 20px mobile; Left: 32px (`spacing/responsive/xs`) | Use 24px when stacked |
+| **Eyebrow to title** | 8px | 4px (`spacing/4`) | Reduce |
 | **Title** | 29/32, weight 750 | `display/xs/strong` 26/32 desktop, 20/24 mobile, 700 | Smaller title, scales on mobile |
-| **Title to description** | 16px | 12px (`--rvt-size-12`) | Reduce |
+| **Title to description** | 16px | 12px (`spacing/12`) | Reduce |
 | **Description to buttons** | 32px + 16px paragraph margin = 48px | 32px desktop, 24px mobile (`spacing/responsive/xs`) | Remove paragraph bottom margin |
 | **Buttons** | 40px tall action links | Link Size=Xl, 48px tall, 16px sides | Use the 48px link |
 

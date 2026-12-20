@@ -125,7 +125,7 @@ Check these before the page goes live.
 | Element | Desktop, with side navigation | Desktop, without side navigation | Mobile |
 | --- | --- | --- | --- |
 | Header | Full width, stays at the top. Always Light, from the site settings | Same | Same |
-| Side navigation | 280px, pinned left under the header, full height. 1px `--rvt-border-default` on the right. Light unless the whole page is Dark | None | None |
+| Side navigation | 280px, pinned left under the header, full height. 1px `border/default` on the right. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
 | Page container | 1160px column beside the 280px menu (1440 total), 1080px of content. Wider screens: the column centers beside the menu | 1440px box (1392px of content), centered. Header, footer and color bands span the window | Full width |
 | Gutter | `spacing/responsive/md` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |

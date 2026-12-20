@@ -66,20 +66,20 @@ Keyboard: Enter, Space or the down arrow on the button opens the menu and moves 
 | --- | --- | --- |
 | Button | `rvt-button` (form, Strong, Large), `spacing/8` above the menu | 20px square arrow button, `spacing/4` after the header link: 12px `rvt-chevron-down-12` (`rvt-chevron-up-12` when open), `icon/strong`, 1px `border/default` drawn inside; `background/tint` on hover and when open; focus 2px `border/accent-strong`, 2px offset |
 | Menu | `shadow/md`; `spacing/12` between groups, `spacing/12` top padding, `spacing/8` bottom padding | `shadow/md`, no border; `spacing/8` sides and 10px top and bottom, so there is `spacing/16` between the text and every edge; hugs its longest item. The menu sits 16px left of its link, so the menu's links line up on the left with the header link above them |
-| Profile header | `spacing/16` sides; 64px `rvt-avatar`, `spacing/8` below it; name `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `spacing/4` below it; subtitle `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`); both `text/strong` | — |
-| Group title | 32px tall, `spacing/16` sides; `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes), `text/strong` | — |
-| Item | 28px tall, `spacing/16` sides; `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, `background/default` | 32px tall, `spacing/8` sides; `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/strong` |
+| Profile header | `spacing/16` sides; 64px `rvt-avatar`, `spacing/8` below it; name `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `spacing/4` below it; subtitle `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`); both `text/strong` | — |
+| Group title | 32px tall, `spacing/16` sides; `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `text/strong` | — |
+| Item | 28px tall, `spacing/16` sides; `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`, `background/default` | 32px tall, `spacing/8` sides; `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong` |
 | Item hover | `action/sm/regular`, `text/accent`, underline | Same |
-| Selected item | `action/sm/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/accent`, underline | Same |
-| Action item | 32px tall, `spacing/16` sides, 16px icon, `spacing/4` gap; `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), always underlined. Text and icon are always the same color: `text/strong` + `icon/strong`; on hover `text/accent` + `icon/accent` | — |
+| Selected item | `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), `text/accent`, underline | Same |
+| Action item | 32px tall, `spacing/16` sides, 16px icon, `spacing/4` gap; `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), always underlined. Text and icon are always the same color: `text/strong` + `icon/strong`; on hover `text/accent` + `icon/accent` | — |
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/dropdown) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/dropdown) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Menu item** | 14/20, 8px top/bottom, 16px sides (36px row) | `action/sm/regular` 14/20, 12px top/bottom (`--rvt-size-12`), 16px sides | Increase item padding (To confirm: the design item frame is 28px tall although it has 12px padding) |
+| **Menu item** | 14/20, 8px top/bottom, 16px sides (36px row) | `action/sm/regular` 14/20, 12px top/bottom (`spacing/12`), 16px sides | Increase item padding (To confirm: the design item frame is 28px tall although it has 12px padding) |
 | **Selected item** | No example | `action/sm/strong` 14/20, `text/accent` crimson | Add selected style |
 | **Group heading** | 16/24, 600, 125%; 16px top, 4px bottom padding | `heading/sm/strong` 16/20, 700, 110%; 32px row | Tighter heading |
 | **Focus ring** | To confirm | 2px `border/accent-strong` #6d0808 ring, 2px outside the item | Check focus ring |

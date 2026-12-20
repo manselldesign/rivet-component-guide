@@ -72,9 +72,9 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Resource links area | `spacing/responsive/xs` top (32px), `spacing/16` bottom (16px), so links to social icons is 32px with the social row's top padding; groups in a row, `spacing/responsive/2xl` gap (64px) | `spacing/responsive/md` top (32px); groups stacked, `spacing/responsive/md` gap (32px) |
 | Contact group | `spacing/16` name to details (16px), `spacing/8` between lines (8px) | `spacing/8` gap plus `spacing/8` top padding on the details (16px total), `spacing/8` between lines (8px) |
 | Link group | `spacing/20` title to links (20px), `spacing/8` between links (8px) | `spacing/16` title to links (16px), `spacing/12` between links (12px) |
-| Group title (Title) | `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, `--rvt-font-axes-heading`), `text/strong` | Same |
+| Group title (Title) | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, `(code) font/axes/heading`), `text/strong` | Same |
 | University name | Same as Group title, and a link to the site's home page; hover `text/accent` with the standard underline (2px, at the font's own underline position, no offset), 150ms; focus 2px `border/accent-strong` | Same |
-| Links and contact text (Secondary) | `action/sm/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/link-subtle`; links stay on one line | Same |
+| Links and contact text (Secondary) | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/link-subtle`; links stay on one line | Same |
 | Social row | No border; `spacing/16` top and bottom (16px); icons `spacing/8` gap (8px) | Inside the bottom bar, `spacing/8` top and bottom (8px); icons `spacing/12` gap (12px) |
 | Social icon | `rvt-link` Social, Size Sm (24 × 24px), 1px `border/accent` drawn inside, 12px icon `icon/accent`; hover `border/accent-strong` and `icon/accent-strong`, 150ms; focus 2px `border/accent-strong` ring, 2px outside the border (`focus-ring-offset`) | Same |
 | Bottom bar | No border and no top padding, `spacing/responsive/xs` bottom (32px); trident 22 × 28px `icon/brand`, then legal links in a row, `spacing/24` gap (24px) | No border; `spacing/16` top and bottom (16px), `spacing/20` gap (20px); social and legal links stacked `spacing/8` apart (8px), trident below |
@@ -88,7 +88,7 @@ The footer follows the same breakpoints as the Rivet build, so it only gets room
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/footer) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/footer) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Side padding** | 4% of the page (57.6px at 1440) | 80px desktop (`spacing/responsive/3xl`, not in Rivet core yet) | Fixed 80px sides |
 | **Gap between resource columns** | 24px | 64px (`spacing/responsive/2xl`) | Increase |
 | **Column title** | To confirm (dark heading) | `heading/sm/strong` 16/20 | Check style |
-| **Column title to links** | 16px | 20px (`--rvt-size-20`); first column 16px | Increase for link columns |
+| **Column title to links** | 16px | 20px (`spacing/20`); first column 16px | Increase for link columns |
 | **Resource links** | 16/24 | `action/sm/regular` 14/20 | Smaller links |
 | **Legal row bottom padding** | 16px | 32px (`spacing/responsive/xs`) | Increase |
 

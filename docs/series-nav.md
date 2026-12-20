@@ -66,13 +66,13 @@ Check these before the page goes live. Each one names who owns it.
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/series-nav) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/series-nav) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **"Previous / Next" label** | Mono 14/16, weight 350, caps, 1.68px tracking | `tag/md/strong` mono 14/20, weight 600, 0.5px tracking, `text/accent` | Line height 20, weight 600, tracking 0.5px |
 | **Title** | 20/24, 600, 125%, #343c42 | `action/xl/strong-fixed` 20/24, 600, 110%, `text/default` | Width 125%->110% |
-| **Label to title** | 8px | 12px desktop (`--rvt-size-12`), 8px mobile | 12px on desktop |
+| **Label to title** | 8px | 12px desktop (`spacing/12`), 8px mobile | 12px on desktop |
 | **Padding** | 24px all sides | 24px top/bottom, 32px sides desktop (`spacing/responsive/xs`), 24px mobile | Wider sides on desktop |
 | **Arrow** | 16px arrow in the label row | 12px arrows (rvt-arrow-left-12 / right-12) | Use 12px arrows |
 

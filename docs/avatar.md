@@ -75,24 +75,24 @@ Check these before the page goes live. Each one names who owns it.
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/avatar) differs from this spec, in the order of the component. Checked December 15, 2026, on the Image, Initials and Responsive examples, in Light, Dark and Crimson. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/avatar) differs from this spec, in the order of the component. Checked December 15, 2026, on the Image, Initials and Responsive examples, in Light, Dark and Crimson. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Sizes** | 6 sizes: 32, 48, 64, 96, 128, 160px | 10 sizes: 32, 40, 48, 56, 64, 80, 96, 128, 160, 224px | Add the 4 missing sizes, with their responsive versions |
-| **40px size** | Missing | 40px (`--rvt-size-40`) | Add a size modifier |
-| **56px size** | Missing | 56px (`--rvt-size-56`) | Add a size modifier |
-| **80px size** | Missing (only the quote sets it) | 80px (`--rvt-size-80`) | Add a size modifier and point the quote to it |
+| **40px size** | Missing | 40px | Add a size modifier |
+| **56px size** | Missing | 56px | Add a size modifier |
+| **80px size** | Missing (only the quote sets it) | 80px | Add a size modifier and point the quote to it |
 | **224px size** | Missing (only the profile hero sets it, as 32px × 7) | 224px (not in Rivet core yet) | Add a size token and modifier, and point the hero to it |
 | **Image** | Full width, height set to auto | Photo fills the circle and crops to it | Set the height to 100% and `object-fit: cover`, so photos that aren't square still fill the circle |
 | **Initials size** | Set as 43.75% of the avatar width | A set size for each avatar size, as in the "By size" table | Use the set sizes. Three sizes are off today (below) |
-| **Initials, 48px avatar** | 21px | 20px (`--rvt-size-20`) | Change the size |
-| **Initials, 96px avatar** | 42px | 48px (`--rvt-size-48`) | Change the size |
+| **Initials, 48px avatar** | 21px | 20px (`component/avatar/48`) | Change the size |
+| **Initials, 96px avatar** | 42px | 48px (`component/avatar/96`) | Change the size |
 | **Initials, 160px avatar** | 70px | 72px (not in Rivet core yet) | Add a 72px size token |
-| **Initials, new sizes** | None | 40px: 16px (`--rvt-size-16`), 56px: 24px (`--rvt-size-24`), 80px: 36px (`--rvt-size-36`), 224px: 108px (`--rvt-size-108`) | Set these with the new size modifiers |
-| **Initials width** | 112.5% (picked up from the page) | 100% (`--rvt-font-width-normal`) | Set the initials to normal width |
+| **Initials, new sizes** | None | 40px: 16px (`component/avatar/40`), 56px: 24px (`component/avatar/56`), 80px: 36px (`component/avatar/80`), 224px: 108px (`component/avatar/224`) | Set these with the new size modifiers |
+| **Initials width** | 112.5% (picked up from the page) | 100% (`font/width/normal`) | Set the initials to normal width |
 | **Initials type tokens** | None | `component/avatar/type-48` to `type-224` | Not in Rivet core yet. Add them, or map them to the size tokens above |
-| **No image layout** | Not built | IU trident in `--rvt-color-brand-main`, half the avatar's height, centered | Build the No image layout |
+| **No image layout** | Not built | IU trident in `color/brand/main`, half the avatar's height, centered | Build the No image layout |
 
 Already matching: circle shape (`--rvt-border-radius-circle`), initials color (`--rvt-color-brand-main`), weight 600 (`--rvt-font-weight-bold`), line height 1, centered content, and the same colors in Light, Dark and Crimson.
 

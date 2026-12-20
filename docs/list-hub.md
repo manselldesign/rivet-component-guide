@@ -91,9 +91,9 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Intro tag | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/4` (4px) below | Same |
-| Headline | `display/md/strong` (36 / 40px, weight 700, width 110% `--rvt-font-width-semi-expanded`, `YTAS 720 / YTLC 530`), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
+| Headline | `display/md/strong` (36 / 40px, weight 700, width 110% `font/width/semi-expanded`, `YTAS 720 / YTLC 530`), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
 | Gap, headline to intro text | `spacing/responsive/3xs` (16px), above | `spacing/responsive/3xs` (12px) |
-| Intro text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`) | `body/base/regular` (16 / 24px), full width |
+| Intro text | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`) | `body/base/regular` (16 / 24px), full width |
 | Gap, intro text to button | `spacing/responsive/xs` (32px) | `spacing/responsive/xs` (24px) |
 | Image | 3:2, fills its column | 3:2, full width |
 | Gap, introduction or image to list | `spacing/responsive/lg` (48px), side by side, two equal columns | `spacing/responsive/xs` (24px), stacked |
@@ -118,7 +118,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Gap, arrow to title | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/4` (4px) |
 | Gap, marker to title | `spacing/12` (12px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Gap, metadata to title | `spacing/4` (4px), below | `spacing/4` (4px), below | `spacing/4` (4px), below |
-| Title | `action/xl/strong-fixed` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong`, up to 800px wide | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` |
+| Title | `action/xl/strong-fixed` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong`, up to 800px wide | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` |
 | Hover (links only) | Title `text/accent` + underline, arrow `icon/accent`, 150ms; same size | Same | Same |
 | Arrow text indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/20` (20px), left |
 | Checklist text indent | 44px (32px marker + 12px gap), left | `spacing/responsive/md` (32px), left | `spacing/responsive/xs` (32px) Desktop, `spacing/responsive/md` (32px) Mobile, left |
@@ -131,12 +131,12 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/list-hub) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/list-hub) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Section title tracking** | 1.44px | 2px (`tag/sm/caps`) | Add a 2px tracking token: affects every eyebrow |
-| **Row padding (Default size)** | 16px on all sides | 20px top/bottom (`--rvt-size-20`), 0 sides; Compact 12px | Remove side padding, adjust top/bottom |
+| **Row padding (Default size)** | 16px on all sides | 20px top/bottom (`spacing/20`), 0 sides; Compact 12px | Remove side padding, adjust top/bottom |
 | **Link title** | 20/28, 600, 125%; mobile 18.2/24.4 | `action/xl/strong-fixed` 20/24, 600, 110%, same at every width | Fixed 20/24 |
 | **Compact size** | Not shown | `action/lg/strong` 16/24 title, 14/20 description, 12px rows | Add Compact example (the Billboard uses it) |
 | **Layouts** | Plain list | Single list, TOC, Text with links, Image with links, and Checklist (check/X icons) | Add the other four layouts |

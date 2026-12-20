@@ -63,10 +63,10 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 | Title bar (Default, Form) | `spacing/responsive/md` all sides (40px); `background/brand-subtle` fill, `border/brand` bottom border | `spacing/responsive/md` all sides (32px) |
 | Title area (confirmations) | `spacing/responsive/md` all sides (40px), `spacing/16` gap; fill and bottom border `background/success-subtle` + `border/success`, `background/warning-subtle` + `border/warning`, or `background/danger-subtle` + `border/danger` | `spacing/responsive/md` all sides (32px) |
 | Status sticker | 80px `check`, `minus-circle` or `x` | 64px |
-| Title | `heading/lg/strong` (23 / 28px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes); `text/brand`, `text/success`, `text/warning` or `text/danger`. Centered under the sticker in confirmations | `heading/lg/strong` (20 / 24px) |
+| Title | `heading/lg/strong` (23 / 28px, weight 700, width 110% `font/width/semi-expanded`, heading axes); `text/brand`, `text/success`, `text/warning` or `text/danger`. Centered under the sticker in confirmations | `heading/lg/strong` (20 / 24px) |
 | Content | `spacing/responsive/md` all sides (40px), `spacing/responsive/xs` gap (32px) | 32px all sides, 24px gap |
-| Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default` | `body/base/regular` (16 / 24px) |
-| Form fields | `rvt-select-input` Large (`component/input/height-lg`, 48px tall), `rvt-textarea`, `rvt-checkbox`, `spacing/responsive/xs` between. Every field label is `heading/sm/strong` (16 / 20px, weight 700, width 110% `--rvt-font-width-semi-expanded`, heading axes) | `spacing/responsive/xs` between (24px) |
+| Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default` | `body/base/regular` (16 / 24px) |
+| Form fields | `rvt-select-input` Large (`component/input/height-lg`, 48px tall), `rvt-textarea`, `rvt-checkbox`, `spacing/responsive/xs` between. Every field label is `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes) | `spacing/responsive/xs` between (24px) |
 | Buttons | `rvt-button` Form, Medium (`component/button/height-md`, 40px tall). Side by side, secondary then primary, `spacing/16` gap, `spacing/8` above. Centered; left-aligned in Form | Same height (40px). Stacked full width, secondary then primary, `spacing/8` gap |
 | Focus | 2px `border/accent-strong` outline; 2px outside (`focus-ring-offset`) on the close button, buttons and fields | Same |
 | Keyboard (Modal) | Focus moves into the dialog when it opens (to Cancel in Destructive confirmation). Tab and Shift+Tab stay inside. Escape closes it, except Destructive confirmation. Clicking the overlay doesn't close it. Focus returns to the button that opened it | Same |
@@ -74,13 +74,13 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/dialog) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/dialog) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Corners** | 8px radius | Square (no radius) | Remove radius |
 | **Width** | Max 600px | 640px | Widen |
-| **Header** | 24px top/bottom, 16px sides, no fill | 24px top/bottom, 40px sides (`spacing/responsive/md` = `--rvt-spacing-xl` 40, 32 mobile), `background/brand-subtle` #fdfaf7 fill, 1px `border/brand` #edddc4 below | Add fill, widen side padding |
+| **Header** | 24px top/bottom, 16px sides, no fill | 24px top/bottom, 40px sides (`spacing/responsive/md`, 40 / 32 mobile), `background/brand-subtle` #fdfaf7 fill, 1px `border/brand` #edddc4 below | Add fill, widen side padding |
 | **Title** | 20px, 600, 125% | `heading/lg/strong` 23/28, 700, `text/brand` crimson | Larger crimson title |
 | **Body** | 16px padding, 16/24 text | 40px padding (`spacing/responsive/md`), `body/base/regular` 18/28 | More padding, larger text |
 | **Buttons** | Separate footer bar: #faf6ef fill, 1px top border, 16px padding | Inside the body, 32px below the text (`spacing/responsive/xs`), no footer bar | Remove the footer bar |

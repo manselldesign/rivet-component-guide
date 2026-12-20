@@ -98,11 +98,11 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 | Text column (Horizontal) | `spacing/4` top | — |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
-| Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
+| Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Title (Horizontal) | Up to 800px wide | Stacks like Vertical |
 | Arrow icon | 16px `rvt-arrow-right`, `icon/strong`, `spacing/16` gap from title, centered on the first title line (24px box, 4px from top) | Same |
 | Details group | 24px above (`spacing/12` + `spacing/12`), `spacing/12` between rows | Same |
-| Detail row | 16px icon (calendar, clock, map pin) centered in a box as tall as one text line (`type/line-height/24`, 24px), `spacing/8` gap; icons `icon/default`; text `body/sm/regular` (16 / 24px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default` | Same |
+| Detail row | 16px icon (calendar, clock, map pin) centered in a box as tall as one text line (`type/line-height/24`, 24px), `spacing/8` gap; icons `icon/default`; text `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/default` | Same |
 | Bottom group | Label and tags show and hide together. `spacing/24` above, `spacing/16` gap | Same |
 | Bottom label | "Tags:" `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags row | Subtle badges, `spacing/8` gap, wraps | Same |
@@ -112,13 +112,13 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card/card-event) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
+Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/card/card-event) differs from this spec, in the order of the component. Checked December 18, 2026, in Light, at desktop (1440px) and mobile (375px) widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name. Two differences affect every component: bold text is 600 in code but 700 in the design, and the semi-expanded width renders at 112.5% in code but 110% in the design.
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Card title, tags, eyebrow** | Same as Card | Same as Card | See Card rows (title 20/24 110%, badges for tags, 16px meta-to-tags) |
-| **Space above details** | 16px | 12px (`--rvt-size-12`) | Reduce |
-| **Between detail rows** | 8px | 12px (`--rvt-size-12`) | Increase |
+| **Space above details** | 16px | 12px (`spacing/12`) | Reduce |
+| **Between detail rows** | 8px | 12px (`spacing/12`) | Increase |
 | **Time row** | Not shown (date + location only) | Date, time and location rows (calendar, clock, map-pin 16px) | To confirm: add the time row example |
 
 Already matching: 16px icons in a 24px row with 8px gap, `body/sm` 16/24 detail text, 24px above meta.
