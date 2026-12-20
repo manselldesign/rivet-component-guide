@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preview: container A vs B (Index Page)</title>
+<title>Preview: container A vs A+ (Index Page)</title>
 <style>
 body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#1f2528;background:#f7f7f8}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #edddc4;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -13,19 +13,19 @@ main{display:grid;gap:24px;padding:24px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.col{min-width:0}
 @media (max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><h1>Index Page: Option A (1440) vs Option B (1600)</h1>
+<header><h1>Index Page: Option A (1440) vs Option A+ (1536)</h1>
 <label>Side menu <select id="side"><option value="0">No side menu</option><option value="1">With side menu</option></select></label>
-<label>Window drawn at <select id="w"><option>1440</option><option>1600</option><option selected>1920</option><option>2560</option></select> px</label>
+<label>Window drawn at <select id="w"><option>1440</option><option>1536</option><option selected>1920</option><option>2560</option></select> px</label>
 </header>
 <main class="two">
 <div class="col"><h2>A · current rule (1392 / 1080 content)</h2><div class="stage" id="sa"><iframe id="fa" title="Option A"></iframe></div></div>
-<div class="col"><h2>B · larger (1552 / 1240 content)</h2><div class="stage" id="sb"><iframe id="fb" title="Option B"></iframe></div></div>
+<div class="col"><h2>A+ · 1536 (1488 / 1176 content)</h2><div class="stage" id="sb"><iframe id="fb" title="Option A+"></iframe></div></div>
 </main>
 <script>
 const H=3200;
 function load(){
   const side=document.getElementById('side').value, W=+document.getElementById('w').value;
-  [['fa','sa','index.html'],['fb','sb','preview-container-b.html']].forEach(([f,s,file])=>{
+  [['fa','sa','index.html'],['fb','sb','preview-container-aplus.html']].forEach(([f,s,file])=>{
     const fr=document.getElementById(f), st=document.getElementById(s);
     const src=file+'?frame=layout-index-page&sidenav='+side;
     if(fr.dataset.src!==src){fr.src=src;fr.dataset.src=src;}

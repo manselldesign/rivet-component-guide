@@ -46,7 +46,7 @@
   --font-sans:var(--rvt-font-family-sans);
   --font-mono:var(--rvt-font-family-mono);
   --w-normal:var(--rvt-font-weight-350); --w-bold:var(--rvt-font-weight-600); --w-black:var(--rvt-font-weight-700);
-  --page:1600px; --read:var(--rvt-layout-reading-width);
+  --page:1536px; --read:var(--rvt-layout-reading-width);
 }
 /* Before the page script adds .rvt-theme-dark, a dark system setting gets the Dark values straight from the palette (same values). */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not(.rvt-theme-light):not(.rvt-theme-crimson){
@@ -106,7 +106,7 @@ svg.i{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentC
    Inside the content: full-width items (heroes, images, cards, stats) fill it; text caps at the reading width (800px) or 920px. Nothing runs into the gutter. */
 :root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16)}
 @media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24)}}
-@media (min-width:1024px){body.has-rail{--page:1320px;--gutter-l:var(--rvt-spacing-responsive-md);--gutter-r:var(--rvt-spacing-responsive-md)}body.has-rail #app .wrap{margin-inline:auto}}
+@media (min-width:1024px){body.has-rail{--page:1256px;--gutter-l:var(--rvt-spacing-responsive-md);--gutter-r:var(--rvt-spacing-responsive-md)}body.has-rail #app .wrap{margin-inline:auto}}
 .wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter-l) var(--gutter-r)}
 /* Layouts without side navigation (2026-12-03): on screens wider than the 1440px page box, the page box centers in the window,
    so the content never sits against the left edge with empty space on the right. The header and footer keep spanning the window. Bands keep their full-width color; their content centers inside.
@@ -2995,7 +2995,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    A layout example is the real page in a frame: Desktop is drawn 1440px wide and scaled to fit the column, Mobile is 375px wide.
    The frame has a 1px border/default line; the page inside scrolls on its own. */
 .layout-frame{position:relative;box-sizing:content-box;overflow:hidden;border:var(--rvt-border-width-thin) solid var(--rvt-border-default);background:var(--rvt-background-default)}
-.layout-frame iframe{display:block;border:0;transform-origin:0 0;width:1600px;height:900px}
+.layout-frame iframe{display:block;border:0;transform-origin:0 0;width:1536px;height:900px}
 .layout-frame--mobile{width:auto}
 .layout-frame--mobile iframe{width:100%;height:720px;transform:none}
 .layout-example{display:flex;flex-direction:column;align-items:flex-end;gap:var(--rvt-spacing-16)}
@@ -4036,7 +4036,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 }
 </style>
 </head>
-<!--preview-b--><body><div style="position:fixed;z-index:9999;left:12px;bottom:12px;background:#990000;color:#fff;font:600 13px/1 system-ui;padding:8px 12px">PREVIEW: Option B (1600 / 1320)</div>
+<body><div style="position:fixed;z-index:9999;left:12px;bottom:12px;background:#990000;color:#fff;font:600 13px/1 system-ui;padding:8px 12px">PREVIEW: Option A+ (1536 / 1256)</div>
 
 <!-- rvt-header (Type=Default) without nav items: Campus logo lockup as the only title; Menu button on mobile opens the component list.
      Theme follows the page: .rvt-theme-dark by default (the guide's dark frame), switched with the example theme tabs. -->
@@ -6014,7 +6014,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
        Shown at the content width, like the layouts: the Figma Desktop frames are 1600px (1440px content plus the spacing/responsive/3xl layout gutter), so the section's own
        padding is left to the page, as in the Index Page layout. */
     'section-intro-default': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select content', // the dropdown picks what sits in the Content area (2026-12-04)
       variants: [
         {id: 'intro', label: 'Intro only'}, // starts on Intro only (2026-12-08)
@@ -6036,7 +6036,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */
     'image-hub': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout and Position
       variants: [
         {id: 'landscape-start', label: 'Landscape, Start'},
@@ -6657,14 +6657,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* rvt-hero-callout: one layout, so no dropdown and no Style radio. The card sits beside the text when there is room (1200px or more)
        and wraps under it otherwise; under 768px the hero switches to Mobile (container query, so it follows the room it has). */
     'hero-callout': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       html: () => heroCalloutEl('side'),
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-hero-callout a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-hero-feature: Type is the dropdown (With list hub, Without list hub). Under 768px of room the hero switches to Mobile (container query). */
     'hero-feature': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
         {id: 'list', label: 'With list hub'},
@@ -6677,7 +6677,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     /* rvt-hero-profile: Layout is the dropdown (Default, Contact). Under 768px of room the hero switches to Mobile (container query).
        Width (Full width, With sidebar) only changes the page gutter, which the dochub content column already provides, so it is not a choice here. */
     'hero-profile': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout
       variants: [
         {id: 'default', label: 'Default'},
@@ -6697,7 +6697,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-hero-split: Type is the dropdown (With list hub, Without list hub). Under 768px of room the hero switches to Mobile (container query). */
     'hero-split': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select type', // the dropdown picks the Type
       variants: [
         {id: 'list', label: 'With list hub'},
@@ -6709,7 +6709,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-hero-statement: Layout is the dropdown (Single image, Double image, Triple image). Under 768px of room the hero switches to Mobile (container query). */
     'hero-statement': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select layout', // the dropdown picks the Layout
       variants: [
         {id: 'single', label: 'Single image'},
@@ -6747,7 +6747,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
        layout: the Figma Breakpoint=Desktop frames are 1600px (1440px content plus the spacing/responsive/3xl layout gutter), so the section's own padding is left to
        the page. Centered caps its own column at 920px inside it. */
     'text-essay': {
-      maxWidth: 1552, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
+      maxWidth: 1488, // full content width: the 1440 page box minus the spacing/24 gutters (2026-12-02)
       variantLabel: 'Select type', // the dropdown picks the Type (Columns)
       variants: [
         {id: 'centered', label: 'Centered'},
@@ -7908,7 +7908,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       .replace(/(rvt-section-intro__grid--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-section-intro__lead">');
     /* The grid is drawn at its real width (1392px, or 1080px beside a side menu) so its columns follow the same row-width rules as on a page,
        then scaled down to fit the guide's content column. Under 768px it fills the stage at its real (Mobile) width. */
-    return `<div class="cg-demo"><div class="cg-demo__canvas" style="--cg-w:${side === 'yes' ? 1240 : 1552}px">${grid}</div></div>`;
+    return `<div class="cg-demo"><div class="cg-demo__canvas" style="--cg-w:${side === 'yes' ? 1176 : 1488}px">${grid}</div></div>`;
   };
   const wireCardGridDemo = stage => {
     stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
@@ -7928,10 +7928,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     window.addEventListener('resize', fit);
   };
   demos['card-grid'] = {
-    maxWidth: 1552, // Figma rvt-card-grid, Breakpoint=Desktop, Side menu=No frames (1392px)
+    maxWidth: 1488, // Figma rvt-card-grid, Breakpoint=Desktop, Side menu=No frames (1392px)
     variantLabel: 'Select grid type',
     variants: ['2', '3', '4', 'dynamic', 'lead-list'].map(id => ({id, label: {dynamic: 'Dynamic (Feature cards only)', 'lead-list': 'Lead + list (News cards only)'}[id] || id + ' across',
-      maxWidthByOption: {no: 1552, yes: 1240}})), // Side menu=Yes frames are 1080px
+      maxWidthByOption: {no: 1488, yes: 1176}})), // Side menu=Yes frames are 1080px
     select2: {label: 'Cards', choices: CG_COUNTS['2'].map(id => ({id, label: id})), choicesFor: t => (CG_COUNTS[t] || CG_COUNTS['2']).map(id => ({id, label: id}))},
     select3: {label: 'Card', choices: CG_DEMO_CARDS,
       choicesFor: t => t === 'dynamic' ? CG_DEMO_CARDS.filter(c => c.id === 'feature') : t === 'lead-list' ? CG_DEMO_CARDS.filter(c => c.id === 'news') : CG_DEMO_CARDS},
