@@ -67,7 +67,7 @@ Shared rules: `background/raised` fill, `shadow/md`, no radius. Modal adds a ful
 | Content | `spacing/responsive/md` all sides (40px), `spacing/responsive/xs` gap (32px) | 32px all sides, 24px gap |
 | Body text | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default` | `body/base/regular` (16 / 24px) |
 | Form fields | `rvt-select-input` Large (`component/input/height-lg`, 48px tall), `rvt-textarea`, `rvt-checkbox`, `spacing/responsive/xs` between. Every field label is `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes) | `spacing/responsive/xs` between (24px) |
-| Buttons | `rvt-button` Form, Medium (`component/button/height-md`, 40px tall). Side by side, secondary then primary, `spacing/16` gap, `spacing/8` above. Centered; left-aligned in Form | Same height (40px). Stacked full width, secondary then primary, `spacing/8` gap |
+| Buttons | `rvt-button` Form, Medium (`component/button/height-md`, 40px tall). Side by side, secondary then primary, `spacing/16` gap, `spacing/8` above. Centered; left-aligned in Form | Same height (40px). Stacked full width, secondary then primary, `spacing/16` gap |
 | Focus | 2px `border/accent-strong` outline; 2px outside (`focus-ring-offset`) on the close button, buttons and fields | Same |
 | Keyboard (Modal) | Focus moves into the dialog when it opens (to Cancel in Destructive confirmation). Tab and Shift+Tab stay inside. Escape closes it, except Destructive confirmation. Clicking the overlay doesn't close it. Focus returns to the button that opened it | Same |
 | Motion (Modal) | Dialog and overlay fade in, 180ms ease-out. No movement or scaling. Off when reduced motion is on | Same |

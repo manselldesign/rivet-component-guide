@@ -2389,7 +2389,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
 .rvt-card-contact__social-link:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-card-contact__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-.rvt-card-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-24)}
+.rvt-card-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
 /* Buttons never run past the card: they stop at the card's width and long labels wrap (2026-12-07). */
 .rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);max-width:100%;min-height:var(--rvt-component-button-height-md);padding:var(--rvt-spacing-8) var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;overflow-wrap:break-word;
@@ -2675,7 +2675,7 @@ dialog.rvt-dialog[open],dialog.rvt-dialog[open]::backdrop{animation:rvt-dialog-i
 html:has(dialog.rvt-dialog[open]){overflow:hidden}
 @media (max-width:767px){
   .rvt-dialog__sticker{width:64px;height:64px}
-  .rvt-dialog__actions{flex-direction:column;gap:var(--rvt-spacing-8);padding-top:0}
+  .rvt-dialog__actions{flex-direction:column;gap:var(--rvt-spacing-16);padding-top:0}
   .rvt-dialog__actions .rvt-button{width:100%}
   dialog.rvt-dialog{width:calc(100vw - 2 * var(--rvt-spacing-24));max-height:calc(100dvh - 2 * var(--rvt-spacing-24))}
 }
@@ -2785,7 +2785,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   .rvt-empty-state{padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-24)}
   .rvt-empty-state__content{gap:var(--rvt-spacing-responsive-xs)}
   .rvt-empty-state__files{padding-top:var(--rvt-spacing-8)}
-  .rvt-empty-state__actions{flex-direction:column;gap:var(--rvt-spacing-8)}
+  .rvt-empty-state__actions{flex-direction:column;gap:var(--rvt-spacing-16)}
 }
 @media (prefers-reduced-motion:reduce){
   .rvt-dialog__close{transition:none}
@@ -3627,7 +3627,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__list li{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:var(--te-marker-gap);break-inside:avoid}
 .rvt-text-essay__list li+li{margin-top:var(--rvt-spacing-8)}
 .rvt-text-essay__list li::before{content:"";justify-self:center;width:var(--te-marker);height:var(--te-marker);margin-top:calc((1lh - var(--te-marker)) / 2);background:var(--rvt-component-list-marker)}
-.rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-24);margin-top:var(--te-actions-top)}
+.rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--te-actions-top)}
 .rvt-text-essay--two-col .rvt-text-essay__actions{justify-content:flex-start}
 @media (min-width:768px){
   .rvt-text-essay--two-col .rvt-text-essay__body{columns:2;column-gap:var(--rvt-spacing-responsive-2xl)}

@@ -156,7 +156,7 @@ Check these before the page goes live. Each one names who owns it.
 | Gap between list items | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Bullet | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) | 8 × 8px square, `spacing/8` gap to text (8px) | 6 × 6px square, `spacing/4` gap to text (4px) |
 | Space above second subheading | `spacing/responsive/lg` (48px) | `spacing/responsive/md` (40px) | `spacing/responsive/lg` (36px) | `spacing/responsive/md` (32px) |
-| Buttons | `rvt-link` Normal, Large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/responsive/lg` above (48px), `spacing/24` between (24px), centered | Below both columns, `spacing/responsive/xs` above (32px), `spacing/24` between (24px), left-aligned | `spacing/responsive/md` above (32px), stacked `spacing/24` apart, centered | Below the body, `spacing/responsive/xs` above (24px), stacked `spacing/24` apart, left-aligned |
+| Buttons | `rvt-link` Normal, Large (48px tall, `action/lg/strong` 16 / 24px, weight 600, width 110%), `spacing/responsive/lg` above (48px), `spacing/16` between (16px), centered | Below both columns, `spacing/responsive/xs` above (32px), `spacing/24` between (24px), left-aligned | `spacing/responsive/md` above (32px), stacked `spacing/16` apart, centered | Below the body, `spacing/responsive/xs` above (24px), stacked `spacing/16` apart, left-aligned |
 
 ### Before and after: sandbox vs. design
 
@@ -192,4 +192,3 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space above second subheading** | 32px (one line) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`, not in Rivet core yet). Two columns: 40px, 32px on Mobile | Increase the space |
 | **Space above buttons** | 40px (`--rvt-spacing-xl`) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`). Two columns: 32px, 24px on Mobile (`spacing/responsive/xs`). Neither is in Rivet core yet | Change the space and add the responsive tokens |
 | **Button placement, two columns** | Inside the two-column text, so the buttons land in the right column | One row below both columns, left-aligned | Move the buttons out of the two-column text |
-| **Space between buttons** | 16px (`--rvt-spacing-sm`) | 24px (`spacing/24`), also when stacked on Mobile | Increase the space |

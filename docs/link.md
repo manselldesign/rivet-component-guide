@@ -93,7 +93,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 Links keep the same height on Desktop and Mobile: every size uses its own fixed `component/button/height-*` token, so nothing shrinks on phones.
 
-Link groups: Desktop places buttons side by side with the Strong button last (right), `spacing/16` gap. Mobile stacks them with the Strong button first (top), `spacing/8` gap; each button hugs its label.
+Link groups: Desktop places buttons side by side with the Strong button last (right), `spacing/16` gap. Mobile stacks them with the Strong button first (top), `spacing/16` gap (the same as side by side); each button hugs its label.
 
 Marketing components (heroes, billboards): Strong button first on Desktop and Mobile.
 
