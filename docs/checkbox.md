@@ -76,6 +76,7 @@ Shared rules: Box 20 × 20px, no radius, set `spacing/2` (2px) down so it center
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/4` below (4px); off by default | Same |
 | Options group | Stacked, `spacing/12` between options (12px) | One row, `spacing/24` between options (24px); wrapped rows `spacing/12` apart (12px) |
 | Box to label | `spacing/8` gap | Same |
+| Gap between options | `spacing/12` (12px), stacked. Inline type: `spacing/24` (24px) side by side, wrapped rows `spacing/12` apart (the same as Radio) | Same |
 | Option label | `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/strong` (same as Radio option text) | Same |
 | Description | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, 28px left indent (20px box + `spacing/8`) to line up with the label, right under the label with no gap | Same |
 
@@ -87,5 +88,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Group label (legend)** | 16/24, 600 | `heading/sm/strong` 16/20, 700 | Line height 24->20, weight 700 |
 | **Label to options** | 12px | 8px (`spacing/8`) | Reduce |
-| **Between options (stacked)** | 12px | 4px (`spacing/4`) | Reduce |
 | **Status message** | No example | Info/Success/Warning/Danger alert above the options (32px, 12px icons) | Add status examples |
