@@ -108,7 +108,7 @@ App type parts (same on every size and device unless noted). Default text follow
 | User cell padding (Mobile Default) | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right |
 | User avatar | 32 × 32px, `spacing/8` (8px) gap to the name |
 | User name and email | Desktop Default `body/sm/regular` (16 / 24px); Mobile and Compact `body/xs/regular` (14 / 20px); `text/default`; email can be turned off |
-| Status | `rvt-badge` (Default, Strong) |
+| Status | `rvt-badge` (Normal, Strong) |
 | Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon/strong`, `spacing/12` (12px) apart. Each is a button with a text label for screen readers, like "Edit Admit News"; focus is a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) |
 | Arrow icon | 16px, `icon/strong` |
 

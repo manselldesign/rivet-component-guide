@@ -96,7 +96,7 @@ The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net
 | **Font width** | Shows at 112.5%: Rivet core sets `--rvt-font-width-semi-expanded` to the keyword `semi-expanded` | 110%: set `--rvt-font-width-semi-expanded: 110%` |
 | **Hover** | Tinted background (`--rvt-color-theme-background-strong`), and text drops to `--rvt-color-theme-text` | No background. Text `--rvt-color-theme-text-accent` with a 2px underline; arrow turns accent too |
 | **Selected** | Tinted background, weight 600, no underline | No background, weight 350, `--rvt-color-theme-text-accent`, 2px underline, no arrow |
-| **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `--rvt-color-theme-accent` (`#990000` in Light), 2px outside the item, no background. Dark and Crimson ring color: to confirm in the design |
+| **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `--rvt-color-theme-accent` (`#990000` in Light), 2px outside the item, no background. Dark and Crimson: `border/accent` (#FAF6EF, `color/brand/extra-light`) |
 | **Title gaps** | No title yet | 28px under the back link and 12px above the title line aren't in the spacing scale yet; use `--rvt-size-28` and `--rvt-size-12` for now |
 
 ### Before and after: sandbox vs. design

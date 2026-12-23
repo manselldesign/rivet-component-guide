@@ -81,7 +81,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space under the title, open** | 24px (`--rvt-spacing-md` padding under the header button) | 16px (`spacing/16`) | When an item is open, set the header button's bottom padding to `--rvt-spacing-sm`. Closed items keep `--rvt-spacing-md` |
 | **Semi-expanded width value** | 112.5% (`--rvt-font-width-semi-expanded` is the CSS keyword `semi-expanded`) | 110% | Update the `--rvt-font-width-semi-expanded` value in Rivet tokens to `110%` |
 | **Body max width** | None, so lines run the full width | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
-| **Focus ring, Dark and Crimson** | `#efdfc8` (`--rvt-color-theme-accent-strong`) | To confirm: the design shows focus in Light only | Leave as is for now |
+| **Focus ring, Dark and Crimson** | `#efdfc8` (`--rvt-color-theme-accent-strong`) | `focus/ring-color` (`border/accent-strong`): #EDDDC4 (`color/brand/light`) on Dark and Crimson | Use `focus/ring-color` (#EDDDC4, a shade off #efdfc8) |
 
 ## CMS suggestions
 

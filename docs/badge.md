@@ -20,8 +20,8 @@ A small label that shows the status or category of something at a glance, like "
 
 ## Types
 
-### Status
-- **Default:** Neutral tags, like a category or format
+### Intent
+- **Normal:** Neutral tags, like a category or format
 - **Info:** Helpful notes, like "New" or "Updated"
 - **Success:** Good or finished states, like "Open" or "Approved"
 - **Warning:** When something needs attention soon, like "Closing soon"
@@ -70,10 +70,10 @@ Check these before the page goes live. Each one names who owns it.
 
 Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`border/outline-fixed`), so it stands out on dark and crimson backgrounds.
 
-| Status | Style | Background | Border | Label and icon |
+| Intent | Style | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
-| Default | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-foreground` |
-| Default | Subtle | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-foreground` |
+| Normal | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-foreground` |
+| Normal | Subtle | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-foreground` |
 | Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-foreground` |
 | Info | Subtle | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-foreground` |
 | Success | Strong | `component/badge/success-strong-background` | none | `component/badge/success-strong-foreground` |
@@ -87,9 +87,9 @@ Icon only uses the same colors as Default.
 
 ### Icons
 
-| Status | Icon |
+| Intent | Icon |
 | --- | --- |
-| Default | `rvt-star` (swappable) |
+| Normal | `rvt-star` (swappable) |
 | Info | `rvt-info` |
 | Success | `rvt-check` |
 | Warning | `rvt-minus` |
@@ -102,5 +102,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Badge icon** | 16x16 rvt-icon | 12x12 (rvt-*-12 icons) | Use 12px icons |
-| **Icon-only layout** | no example in sandbox | 24x24 circle, icon 12 | To confirm: add Icon only example |
+| **Icon-only layout** | no example in sandbox | 24x24 circle, icon 12 | Add an Icon only example |
 | **Label weight/width** | 600, 112.5% (`--rvt-font-14-bold`) | `heading/xs/strong` 14/20 700, 110% | Change everywhere: affects every component |

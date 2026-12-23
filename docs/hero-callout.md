@@ -90,4 +90,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
 | **Headline** | 48/52, 750, 87.5% | `display/lg/strong` 48/52, 700, width 100%; 29/32 mobile | Weight 700, width 87.5%->100% |
 | **Title to intro** | 20px | 16px | Reduce |
-| **Bottom space** | To confirm | 96px below the hero content | Check |
+| **Bottom space** | None: 0px below the content (the sandbox's theme band adds the space) | 96px below the hero content (`spacing/responsive/4xl`) | Add the 96px bottom space |

@@ -119,4 +119,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Card title, tags, eyebrow** | Same as Card | Same as Card | See Card rows (title 20/24 110%, badges for tags, 16px meta-to-tags) |
 | **Space above details** | 16px | 12px (`spacing/12`) | Reduce |
 | **Between detail rows** | 8px | 12px (`spacing/12`) | Increase |
-| **Time row** | Not shown (date + location only) | Date, time and location rows (calendar, clock, map-pin 16px) | To confirm: add the time row example |
+| **Time row** | Not shown (date + location only) | Date, time and location rows (calendar, clock, map-pin 16px) | Add the time row (clock icon) to the examples |

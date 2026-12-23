@@ -1,15 +1,15 @@
 {
   "title": "Alert",
-  "intro": "A working copy of how the Alert's edit form could look in the WCMS (Cascade CMS). Only the Default type is in the CMS. Try changing the status and adding a list.",
+  "intro": "A working copy of how the Alert's edit form could look in the WCMS (Cascade CMS). Only the Default type is in the CMS. Try changing the intent and adding a list.",
   "fields": [
     {
-      "id": "status",
+      "id": "intent",
       "type": "dropdown",
-      "label": "Status",
+      "label": "Intent",
       "required": true,
       "help": "Sets the color and icon.",
       "options": [
-        { "value": "Default", "label": "Default: general notice that fits no status" },
+        { "value": "Normal", "label": "Normal: general notice that fits no status" },
         { "value": "Info", "label": "Info: helpful news that isn't urgent" },
         { "value": "Success", "label": "Success: confirms something worked" },
         { "value": "Warning", "label": "Warning: something could go wrong soon" },

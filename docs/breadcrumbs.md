@@ -75,7 +75,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Home item** | 16px home icon + "Home" text (59px) | Home icon only, 12px (rvt-home-12), 28px item with chevron | Drop the visible "Home" label (keep it for screen readers) and use the 12px icon |
-| **Chevron color** | first chevron #990000, the rest #343c42 | To confirm: design chevrons follow the item color | Make all chevrons one color |
+| **Chevron color** | first chevron #990000, the rest #343c42 | Every chevron `icon/brand` (crimson); link text stays `text/link-subtle` | Make every chevron `icon/brand` |
 | **Text width** | 112.5% | `action/sm` 110% | Change everywhere: affects every component |
 
 the design shows the breadcrumb item only, so the full row's width and wrapping weren't compared.

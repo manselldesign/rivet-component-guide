@@ -66,7 +66,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Outer padding | None of its own (the side padding is the page gutter) | `spacing/responsive/md` top and bottom (32px); `spacing/24` left and right on each block (24px) |
-| Columns | Text on the left, photo on the right, `spacing/responsive/lg` between them (48px). The text column and the photo column (with its `spacing/responsive/2xl` left padding) share the width 672 : 720, so at 1440px the text column is 672px and the photo 656px | One column: text, buttons, photo, then the list hub |
+| Columns | Text on the left, photo on the right, `spacing/responsive/lg` between them (48px). The text column and the photo column (with its `spacing/responsive/2xl` left padding) share the width 672 : 720, so at the 1536px container the photo column is 745px and the photo 681px wide | One column: text, buttons, photo, then the list hub |
 | Text column, with list hub | Text sits at the bottom of the column, `spacing/responsive/4xl` top (96px); the list hub follows | Stacked |
 | Text column, without list hub | Text is centered in the column, `spacing/responsive/lg` top and bottom (48px) | Stacked |
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
@@ -96,5 +96,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Headline** | 54/56 caps | `display/lg/caps` 48/48 (29/32 mobile) | Smaller headline: Split is smaller than Feature and Statement |
 | **Title to intro** | 20px | 24px | Increase |
 | **Space above buttons** | 40px | 48px desktop, 36px mobile (`spacing/responsive/lg`) | Increase |
-| **Image column** | 614x768, no padding | 656x820 image with 64px inner / 80px outer padding | To confirm image sizing |
+| **Image column** | 614x768, no padding | 4:5 photo, 681x851 at the 1536px container: 745px photo column with 64px left padding (`spacing/responsive/2xl`), no outer padding | Larger 4:5 photo with 64px left padding |
 | **List hub option** | No example | Optional list hub under the buttons, 64px above | Add example |

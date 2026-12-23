@@ -36,8 +36,8 @@ A group of options where readers can pick only one. Every choice stays visible, 
 - **Default:** Most forms. Options stack one per line, so they're easy to scan
 - **Inline:** Two to four short options, like "Yes" and "No". Options sit side by side
 
-### Status
-- **Default:** Use it before the reader has answered, or when there's nothing to report
+### Intent
+- **Normal:** Use it before the reader has answered, or when there's nothing to report
 - **Info:** Add a helpful note, like when a choice can be changed later. Readers can dismiss it
 - **Success:** Confirm an answer was accepted. Readers can dismiss it
 - **Warning:** When a choice may cause a problem, like a late application fee

@@ -128,4 +128,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Side padding, Large (48px)** | 18px (17 + 1px border) | 16px (`spacing/16`) | Reduce by 2px |
 | **Side padding, Medium (40px)** | 14px (13 + 1px border) | 16px (`spacing/16`) | Increase by 2px |
 | **Icon, Extra-small (24px)** | 16px glyph in a 20px box | 12px icon (rvt-*-12) | Use 12px icons at Extra-small |
-| **Icon-only Small / Extra-small boxes** | icon box 20px | Icon only: 32x32 / 24x24 with 16 / 12px icon | To confirm sizes in the Icon only column |
+| **Icon-only Small / Extra-small boxes** | icon box 20px | Icon only: 32x32 / 24x24 with 16 / 12px icon | Size the Icon only boxes 32x32 (Small) and 24x24 (X-small) |

@@ -26,8 +26,8 @@ An on/off control for a setting that takes effect the moment someone flips it.
 
 Size names match buttons and form fields by height, so a Medium switch lines up with a Medium text input.
 
-### Status
-- **Default:** On turns the track green. Use it for most settings
+### Intent
+- **Normal:** On turns the track green. Use it for most settings
 - **Danger:** On turns the track red. Use it when turning a setting on has serious effects, like making a student record confidential
 
 ### States
@@ -73,5 +73,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Corner radius** | Pill (fully rounded track and knob) | Square, no radius | Remove the radius from the track and knob |
 | **Sizes** | Default and "Medium" examples both 78x40; Small 53x24 | Medium 80 × 40 (32px knob), Small 68 × 32 (24px knob), X-small 56 × 24 (16px knob); 4px padding (`spacing/4`) at every size | Fix Medium (renders as Large); set widths 80/68/56 |
 | **On/Off label** | 16/24 350 (14/20 at the smallest size) | `heading/2xs/strong` 12/16, 700, at every size | Smaller, bolder label |
-| **Knob icon** | To confirm | Close (off) / check (on): 16px at Medium and Small, 12px at X-small | Check icon sizes |
-| **On state knob** | Knob looks clipped at the right edge in the On example | Knob fully inside the track, 4px inset | Visual check needed (To confirm) |
+| **Knob icon** | 16px in every size, even the 24px-tall switch (18px knob) | Close (off) / check (on): 16px at Medium and Small, 12px at X-small | Use the 12px icon at X-small |
+| **On state knob** | Knob runs 4px past the track's right edge | Knob fully inside the track, 4px inset | Keep the knob 4px inside the track |

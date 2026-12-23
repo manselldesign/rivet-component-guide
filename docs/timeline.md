@@ -88,4 +88,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Item title** | 20px, 600, 125% | `heading/md/strong` 20/24, 700, 110% | Weight 700, width 110% |
 | **Description** | 18/28 | `body/sm/regular` 16/24 | Smaller text |
 | **"Important dates"** | 600 | `body/sm/strong` 16/24 (700), `text/accent` | Weight 700 (Change everywhere: affects every component) |
-| **Buttons** | 40px action links | To confirm size in design | Check |
+| **Buttons** | 40px action links | Large links, 48px (`component/button/height-large`) | Use Large (48px) links |

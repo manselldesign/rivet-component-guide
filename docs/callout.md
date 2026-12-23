@@ -93,7 +93,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Inner padding** | 64px all sides; 24px on mobile | 80px desktop (`spacing/responsive/3xl`, not in Rivet core yet); mobile 24px top/sides, 32px bottom | Increase; add responsive token |
-| **Width** | Inner box max 75% of the row, centred, border on the full row | Top orientation: 950px wide box; text max 850px | To confirm: box width rule |
+| **Width** | Inner box max 75% of the row, centred, border on the full row | Top orientation: box 950px wide at most, text max 850px. Left orientation: fills the content width | Replace the 75% rule with the 950px box (Top) and full content width (Left) |
 | **Sticker size** | 64px | 80px desktop, 64px mobile | Larger sticker on desktop |
 | **Sticker to text** | 32px | Top: 24px (`spacing/24`), 20px mobile; Left: 32px (`spacing/responsive/xs`) | Use 24px when stacked |
 | **Eyebrow to title** | 8px | 4px (`spacing/4`) | Reduce |

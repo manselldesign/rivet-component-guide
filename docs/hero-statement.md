@@ -112,4 +112,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space above buttons** | 40px | 48px (`spacing/responsive/lg`) | Increase |
 | **Text to photos** | 32px | 48px (`spacing/responsive/lg`) | Increase |
 | **Photos** | Inset within the page padding | Full-bleed from 768px of hero width | Run the photos to the window edges from 768px |
-| **Intro mobile** | To confirm | `body/md/regular` 18/24 | Check |
+| **Intro mobile** | 18.2 / 24.4px, weight 350 (scales, not whole numbers) | `body/md/regular` 18/24 | Use 18/24 (whole numbers) |

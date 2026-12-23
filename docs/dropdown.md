@@ -63,7 +63,7 @@ Shared rules: Menus use `background/raised` fill, no radius, and sit `spacing/8`
 
 Motion: opening fades in and moves 6px down into place in 300ms on `cubic-bezier(0.32, 0.08, 0.24, 1)`; closing is instant. Keep the menu on its own layer (`will-change: opacity, transform`) so the text doesn't flicker when the motion starts and ends. With reduced motion the menu just appears. The arrow swaps between down and up, it doesn't spin.
 
-Keyboard: Enter, Space or the down arrow on the button opens the menu and moves focus to the first item. Up and down arrows, Home and End move through the items. Escape closes it and returns focus to the button. Tabbing out or clicking outside closes it. Focus on an item shows a 2px `focus/ring-color` ring (`focus/ring-width`), no offset. The button carries `aria-expanded` and `aria-controls`.
+Keyboard: Enter, Space or the down arrow on the button opens the menu and moves focus to the first item. Up and down arrows, Home and End move through the items. Escape closes it and returns focus to the button. Tabbing out or clicking outside closes it. Focus on an item shows a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`). The button carries `aria-expanded` and `aria-controls`.
 
 | Element | App | Header |
 | --- | --- | --- |
@@ -82,8 +82,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Menu item** | 14/20, 8px top/bottom, 16px sides (36px row) | `action/sm/regular` 14/20, 12px top/bottom (`spacing/12`), 16px sides | Increase item padding (To confirm: the design item frame is 28px tall although it has 12px padding) |
+| **Menu item** | 14/20, 8px top/bottom, 16px sides (36px row) | `action/sm/regular` 14/20, 28px tall: 4px top/bottom (`spacing/4`), 16px sides (`spacing/16`) | Shorter rows: 28px |
 | **Selected item** | No example | `action/sm/strong` 14/20, `text/accent` crimson | Add selected style |
 | **Group heading** | 16/24, 600, 125%; 16px top, 4px bottom padding | `heading/sm/strong` 16/20, 700, 110%; 32px row | Tighter heading |
-| **Focus ring** | To confirm | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | Check focus ring |
+| **Focus ring** | 2px #6d0808 outline, 2px outside the item | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | None (matches) |
 | **User header** | No example | Avatar 64 + name `heading/sm/strong` + subtitle 16/24 | Add example or drop from design |

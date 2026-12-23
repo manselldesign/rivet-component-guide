@@ -147,5 +147,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **List inside card** | 12px between items | rvt-list Small: 8px (`spacing/8`) | Reduce |
 | **Tags row** | Small square buttons (rvt-button size=small, 1px #1f2528 border) | Subtle Default badges (pill, `component/badge/default-subtle-background` fill, `component/badge/default-subtle-border` border) | Use badges, not buttons |
 | **Meta to tags** | 0px | 16px (`spacing/16`) | Add space |
-| **Eyebrow** | 12/16 mono | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking (To confirm in sandbox) |
+| **Eyebrow** | 12/16 mono, no letter spacing | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking |
 | **Sticker to text (horizontal)** | 24px | 16px desktop, 12px mobile (`spacing/responsive/3xs`, not in Rivet core yet) | Reduce; new token |

@@ -235,7 +235,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose .cms-sub{display:block;padding-left:var(--rvt-spacing-8)} /* sub-field rows (↳) in the CMS setup tables, 8px in */
 
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------
-   Default = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
+   Normal = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
 .badge{display:inline-flex;align-items:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);border-radius:var(--rvt-border-radius-full);
   background:var(--rvt-component-badge-default-strong-background);color:var(--rvt-component-badge-default-strong-foreground);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:var(--w-bold);white-space:nowrap;
   /* border/outline-fixed (was component/badge/ring, then border/outline-fixed; renamed 2026-12-23): 1px white outline outside badges, the jump-to-top button and filled Steps circles, same in Light, Dark and Crimson */
@@ -250,7 +250,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .badge[data-s="ready-for-dev"],.badge[data-s="released"]{background:var(--rvt-component-badge-success-strong-background);color:var(--rvt-component-badge-success-strong-foreground)}
 .badge[data-s="in-review"]{background:var(--rvt-component-badge-info-strong-background);color:var(--rvt-component-badge-info-strong-foreground)}
 .badge[data-s="in-progress"]{background:var(--rvt-component-badge-warning-strong-background);color:var(--rvt-component-badge-warning-strong-foreground)}
-/* Status=Warning, Style=Strong: background/warning-strong, text + icon ramp/base/main */
+/* Intent=Warning, Style=Strong: background/warning-strong, text + icon ramp/base/main */
 .badge[data-s="working"]{background:var(--rvt-component-badge-warning-strong-background);color:var(--rvt-component-badge-warning-strong-foreground)}
 .badge[data-s="deprecated"]{background:var(--rvt-component-badge-danger-strong-background);color:var(--rvt-component-badge-danger-strong-foreground)}
 
@@ -1033,7 +1033,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-select__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 
 /* ---------- rvt-badge (Badge page example, Developer spec checklist) ----------
-   Status: Default, Info, Success, Warning, Danger. Style: Strong (solid fill) or Subtle (tint + 1px border). Layout: Default (icon + label) or Icon Only.
+   Intent: Normal, Info, Success, Warning, Danger. Style: Strong (solid fill) or Subtle (tint + 1px border). Layout: Default (icon + label) or Icon Only.
    24px tall, border-radius/full. Default layout hugs its label: spacing/12 sides, spacing/4 icon-to-label gap. Icon Only is a fixed 24 x 24 circle, 12px icon centered.
    The Subtle 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px border/outline-fixed outside.
    Label: heading/xs/strong (14 / 20px, weight 700, width 110%, heading axes). Badge tokens are the same in Light, Dark and Crimson. */
@@ -4313,7 +4313,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   /* rvt-switch example data. Each switch has a real setting as its accessible name; a page pairs it with a visible label. */
   const SWITCHES = [
-    {title: 'Default', status: 'default', items: [
+    {title: 'Normal', status: 'default', items: [
       {tag: 'Off', on: false, name: 'Text me when a class is canceled'},
       {tag: 'On', on: true, name: 'Email me financial aid updates'},
       {tag: 'Disabled', on: false, disabled: true, name: 'Share my schedule with my advisor'},
@@ -4349,7 +4349,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           : `<li><a class="rvt-sidenav__item" href="#" data-i="${i}"${cur(i)}><span class="rvt-sidenav__label">${esc(n.name)}</span></a></li>`).join('')}</ul>
       </div></nav>`;
   };
-  /* Status order follows the component: Info, Success, Warning, Danger, Default. Only Info and Success can be dismissed. */
+  /* Intent order on this example: Info, Success, Warning, Danger, Normal. Only Info and Success can be dismissed. */
   const ALERTS = [
     {status: 'info', word: 'Info', glyph: 'info', close: true, title: 'New advising hours',
       desc: 'Advising now meets Monday through Thursday, 9 a.m. to 6 p.m., in Wells Library.',
@@ -4401,8 +4401,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     if (layout === 'no-image') return `<span class="${cls}" role="img" aria-label="No profile photo"><svg viewBox="7 7 27 34" aria-hidden="true" focusable="false"><path d="${TRIDENT}"/></svg></span>`;
     return `<span class="${cls}"><img src="img/avatar-example.jpg" width="600" height="600" alt="Jordan Morgan"></span>`;
   };
-  /* rvt-badge example. Status order follows the component: Default, Info, Success, Warning, Danger.
-     Default uses rvt-star-12 (swappable); the others reuse the 12px Rivet glyphs in P12. Icon Only badges carry their label for screen readers. */
+  /* rvt-badge example. Intent order follows the component: Normal, Info, Success, Warning, Danger.
+     Normal uses rvt-star-12 (swappable); the others reuse the 12px Rivet glyphs in P12. Icon Only badges carry their label for screen readers. */
   P12.star = 'm7.7 4.113 4.319.204L8.821 7.41l1.024 4.029L6 9.459l-3.845 1.979 1.023-4.029-3.197-3.092 4.32-.204L6 .563zM5.846 5.517l-.258.539-.888.042.704.68-.144.562-.074.289.356-.183L6 7.211l.813.418-.073-.29-.144-.56.418-.404.286-.277-.888-.042L6 5.194z';
   const BADGES = [
     {status: 'default', glyph: 'star', label: 'Online'},
@@ -4946,7 +4946,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </article>`;
   };
-  /* rvt-checkbox example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
+  /* rvt-checkbox example. Intent order follows the component: Normal, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
      `stacked` and `inline` hold the options for each Type. o = [label, {checked, disabled, desc}]. */
   const CHECKBOXES = [
     {status: 'default', label: 'Which programs interest you?', helper: 'Pick all that apply.',
@@ -4985,7 +4985,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
-  /* rvt-radio-input example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
+  /* rvt-radio-input example. Intent order follows the component: Normal, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
      `stacked` and `inline` hold the options for each Type. o = [label, {checked, disabled, desc}]. Info and Success messages can be dismissed, as in the component. */
   const RADIOS = [
     {status: 'default', label: 'Which campus will you attend?', helper: 'You can change your campus until May 1.',
@@ -5027,7 +5027,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
-  /* rvt-select-input example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
+  /* rvt-select-input example. Intent order follows the component: Normal, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question;
      the first option is what the field shows. Info and Success messages can be dismissed, as in the component. Danger is required and starts on its neutral first option. */
   const SELECTS = [
     {status: 'default', label: 'Which campus will you attend?', helper: 'Choose the campus you plan to attend.',
@@ -5059,7 +5059,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
-  /* rvt-text-input example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question.
+  /* rvt-text-input example. Intent order follows the component: Normal, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question.
      Default shows both optional icons as a course search: the magnifying glass before the text and an x that clears it (hidden while the field is empty).
      Info and Success messages can be dismissed, as in the component. Danger is required and invalid. */
   const TEXT_INPUTS = [
@@ -5096,7 +5096,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   };
-  /* rvt-textarea example. Status order follows the component: Default, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question.
+  /* rvt-textarea example. Intent order follows the component: Normal, Info, Success, Warning, Danger, stacked 32px apart. Each status is its own question.
      Default is empty, as readers first see it. Info and Success messages can be dismissed, as in the component. Danger is required, empty and invalid. */
   const TEXTAREAS = [
     {status: 'default', label: 'Why are you interested in this program?', value: '', maxlength: 500,
@@ -6475,7 +6475,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       /* Sample link stays on the page. */
       wire: stage => stage.querySelectorAll('.rvt-card-feature__link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
-    /* rvt-checkbox: Type is the dropdown (Default, Inline). The stage shows every Status (Default, Info, Success, Warning, Danger) stacked 32px apart for the chosen type.
+    /* rvt-checkbox: Type is the dropdown (Default, Inline). The stage shows every Intent (Normal, Info, Success, Warning, Danger) stacked 32px apart for the chosen type.
        Every form control fills its container; the layout's form column sets the width, up to 640px (every rvt-checkbox frame is 640 wide, 2026-12-01). Native checkboxes: Tab to move, Space to check. */
     checkbox: {
       maxWidth: 640, // Figma rvt-checkbox, every frame (Default and Inline) is 640px wide, the form column width
@@ -6488,7 +6488,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     },
     /* rvt-dialog: Type is the dropdown (Default, Modal). Default shows every purpose (Default, Success, Warning, Destructive, Form) stacked 32px apart.
        Modal shows one button per purpose; each opens a working modal over the dimmed page. */
-    /* rvt-radio-input: Type is the dropdown (Default, Inline). Each type shows every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    /* rvt-radio-input: Type is the dropdown (Default, Inline). Each type shows every intent (Normal, Info, Success, Warning, Danger) stacked 32px apart. */
     radio: {
       maxWidth: 640, // Figma rvt-radio, every frame (Default and Inline) is 640px wide, the form column width
       variantLabel: 'Select type', // the dropdown picks the Type
@@ -6510,7 +6510,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }));
       }
     },
-    /* rvt-select-input: Size is the dropdown (Large, Medium, Small). Each size shows every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    /* rvt-select-input: Size is the dropdown (Large, Medium, Small). Each size shows every intent (Normal, Info, Success, Warning, Danger) stacked 32px apart. */
     'select-input': {
       maxWidth: 640, // Figma rvt-select-input, every frame (all sizes and statuses) is 640px wide, the form column width
       variantLabel: 'Select size', // the dropdown picks the Size
@@ -6533,7 +6533,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }));
       }
     },
-    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, X-small 24px; same names and heights as buttons and fields). Each size shows both statuses (Default, Danger) stacked spacing/24 apart,
+    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, X-small 24px; same names and heights as buttons and fields). Each size shows both intents (Normal, Danger) stacked spacing/24 apart,
        each row Off, On, then both disabled. Clicking or Space/Enter flips a switch (role="switch", aria-checked).
        Switches hug their content and the component has no Breakpoint=Desktop frame, so each size is capped at its measured row width. */
     switch: {
@@ -6552,7 +6552,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }));
       }
     },
-    /* rvt-text-input: Size is the dropdown (Large, Medium, Small). Each size shows every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    /* rvt-text-input: Size is the dropdown (Large, Medium, Small). Each size shows every intent (Normal, Info, Success, Warning, Danger) stacked 32px apart. */
     'text-input': {
       maxWidth: 640, // Figma rvt-text-input, every frame (all sizes and statuses) is 640px wide, the form column width
       variantLabel: 'Select size', // the dropdown picks the Size
@@ -6589,7 +6589,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         stage.querySelectorAll('.rvt-text-input__input').forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); }));
       }
     },
-    /* rvt-textarea: one type, so no dropdown. Every status (Default, Info, Success, Warning, Danger) stacked 32px apart. */
+    /* rvt-textarea: one type, so no dropdown. Every intent (Normal, Info, Success, Warning, Danger) stacked 32px apart. */
     textarea: {
       maxWidth: 640, // Figma rvt-textarea, every frame (all statuses and states) is 640px wide, the form column width
       html: () => `<div class="rvt-textarea-stack">${TEXTAREAS.map(textareaEl).join('')}</div>`,

@@ -25,8 +25,8 @@ A field where readers type a short answer, like a name, email address or search 
 - **Medium:** Most forms, like an event registration or a settings page
 - **Small:** In dense layouts, like filtering a table of course enrollments
 
-### Status
-- **Default:** Use it before the reader has answered, or when there's nothing to report
+### Intent
+- **Normal:** Use it before the reader has answered, or when there's nothing to report
 - **Info:** Add a helpful note, like where to find a university ID number
 - **Success:** Confirm an answer was accepted, like an available username
 - **Warning:** When an answer may cause a problem, like an email outside the university
@@ -82,7 +82,7 @@ Shared rules: No fill and no radius, with a 1px `component/input/border` border 
 
 ### Status messages
 
-Shared rules: The status message is an `rvt-alert` (Type Inline, Breakpoint Desktop) in every status except Default. It spans the field's full width and is the same at every size. Padding is `spacing/4` (4px) on all sides and the 1px border is drawn inside, so a one-line message is 32px tall. There's a `spacing/4` gap (4px) between the icon and message. The message is `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`. Links are `link/xs/regular` (14 / 20px), underlined. The status icon is a 24px badge with a 12px glyph.
+Shared rules: The status message is an `rvt-alert` (Type Inline, Breakpoint Desktop) for every intent except Normal. It spans the field's full width and is the same at every size. Padding is `spacing/4` (4px) on all sides and the 1px border is drawn inside, so a one-line message is 32px tall. There's a `spacing/4` gap (4px) between the icon and message. The message is `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`. Links are `link/xs/regular` (14 / 20px), underlined. The status icon is a 24px badge with a 12px glyph.
 
 | Element | Info | Success | Warning | Danger |
 | --- | --- | --- | --- | --- |

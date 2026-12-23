@@ -20,8 +20,8 @@ A larger field for answers longer than one line, like a comment or a short essay
 
 ## Types
 
-### Status
-- **Default:** Use it before the reader has answered, or when there's nothing to report
+### Intent
+- **Normal:** Use it before the reader has answered, or when there's nothing to report
 - **Info:** Add a helpful note, like what a strong answer includes
 - **Success:** Confirm an answer was saved
 - **Warning:** When an answer may cause a problem, like going over a suggested length

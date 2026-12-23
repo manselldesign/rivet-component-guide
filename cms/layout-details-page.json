@@ -582,13 +582,13 @@
         ],
         "Note": [
          {
-          "id": "status",
+          "id": "intent",
           "type": "dropdown",
-          "label": "Status",
+          "label": "Intent",
           "options": [
            {
-            "value": "Default",
-            "label": "Default: general notice that fits no status"
+            "value": "Normal",
+            "label": "Normal: general notice that fits no status"
            },
            {
             "value": "Info",
@@ -1155,7 +1155,7 @@
                "label": "Compact (suggested): smaller card for highlights, like program benefits, or a few quick links"
               },
               {
-               "value": "Default",
+               "value": "Normal",
                "label": "Default: all-purpose card for pages, programs, resources or highlights"
               },
               {
@@ -1734,7 +1734,7 @@
                "label": "Compact (suggested): smaller card for highlights, like program benefits, or a few quick links"
               },
               {
-               "value": "Default",
+               "value": "Normal",
                "label": "Default: all-purpose card for pages, programs, resources or highlights"
               },
               {
@@ -1815,7 +1815,7 @@
       {
        "component": {
         "value": "Note",
-        "status": "Info",
+        "intent": "Info",
         "title": "Fall career fair is September 17"
        }
       },

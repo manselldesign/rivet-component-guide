@@ -37,8 +37,8 @@ A numbered row of steps that shows readers where they are in a longer process an
 - **Default:** Most processes. Steps sit in a row with a line between them
 - **Vertical:** In narrow spaces or on phones, like a sidebar. Steps stack top to bottom
 
-### Step status
-- **Default:** A step the reader hasn't reached yet or that has nothing to report. Shows its number
+### Intent
+- **Normal:** A step the reader hasn't reached yet or that has nothing to report. Shows its number
 - **Success:** A step that's complete. Shows a check mark
 - **Warning:** A step that needs attention but won't block the reader. Shows a minus
 - **Danger:** A step with a problem the reader must fix, like a missing document. Shows an exclamation mark
@@ -83,8 +83,8 @@ Shared rules: circles are full round. The current step uses the strong weight an
 
 | Step status | Circle | Number or icon |
 | --- | --- | --- |
-| Default | `background/default` fill, 1px `border/default` | Number, `text/strong` |
-| Default, selected | `background/inverse` fill (main black in Light, white in Dark and Crimson), 1px `border/outline-fixed` outside | Number, `text/inverse` |
+| Normal | `background/default` fill, 1px `border/default` | Number, `text/strong` |
+| Normal, selected | `background/inverse` fill (main black in Light, white in Dark and Crimson), 1px `border/outline-fixed` outside | Number, `text/inverse` |
 | Success | `background/success-strong`, 1px `border/outline-fixed` outside | `rvt-check`, `component/steps/indicator-text-fixed` |
 | Warning | `background/warning-strong`, 1px `border/outline-fixed` outside | `rvt-minus`, `component/steps/indicator-text-warning` |
 | Danger | `background/danger-strong`, 1px `border/outline-fixed` outside | `rvt-exclamation-mark`, `component/steps/indicator-text-fixed` |
@@ -98,8 +98,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Order of number and label** | Label above the circle | Circle first, label 8px below (`spacing/8`) | Put the label under the number |
-| **Circle size** | 32px | 40px number container | Larger circle (To confirm circle diameter in the design) |
+| **Circle size** | 32px | 40px circle on Default steps; Vertical steps keep 32px | Use a 40px circle on Default steps |
 | **Status steps** | Colored circle still shows the number | Success, warning, danger show a 16px icon (check, minus, exclamation) instead of the number | Swap numbers for icons |
 | **Number type** | 16/24, 600, white on crimson for all steps | Unselected: `action/lg/regular` 16/24 `text/strong`; selected: `action/lg/strong`, `text/inverse` | Only the current step is filled |
 | **Label type** | 14/20 regular for all | Unselected `action/sm/regular` 14/20 `text/default`; selected `action/sm/strong` `text/strong` | Bold the current label |
-| **Vertical spacing** | 32px between steps | Number + label row with 8px gap; 16px connector column | To confirm vertical rhythm |
+| **Vertical spacing** | 32px between steps | 40px number + label row (`spacing/8` gap), then a 16px connector: 16px between steps | Tighter: 16px between steps |

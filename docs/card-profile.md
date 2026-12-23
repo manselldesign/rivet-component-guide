@@ -107,5 +107,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space above contact details** | 16px | 12px (`spacing/12`) | Reduce |
 | **Between contact rows** | 8px | 12px (`spacing/12`) | Increase |
 | **Contact link color** | #343c42 underlined | `text/accent` (crimson) | Use the accent color |
-| **Avatar, horizontal** | 128px | To confirm (design Image layout not checked at this depth) | Check avatar size |
+| **Avatar, horizontal** | 128px | 128px | None (matches) |
 | **Areas of expertise tags** | Small square buttons | Subtle badges | Same as Card |

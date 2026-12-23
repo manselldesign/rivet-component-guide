@@ -160,5 +160,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Side padding, Large / Medium** | 18px / 14px (padding + 1px border) | 16px (`spacing/16`) at both | Same fix as Button |
-| **Arrow icon, Small and Extra-small** | To confirm (16px in sandbox) | 12px (rvt-arrow-right-12) | Use 12px icons at Small and Extra-small |
-| **Social links** | Not checked in depth | Platform icons: Email, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook | Check the platform set matches |
+| **Arrow icon, Small and Extra-small** | 16px | 12px (rvt-arrow-right-12) | Use 12px icons at Small and Extra-small |
+| **Social links** | Email, Bluesky, Facebook, Instagram, LinkedIn, YouTube, X | Platform icons: Email, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook | None (same set) |

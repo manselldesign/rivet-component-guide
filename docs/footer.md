@@ -95,7 +95,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Resources padding** | 48px top and bottom | 32px top (`spacing/responsive/xs`), 16px bottom | Reduce |
 | **Side padding** | 4% of the page (57.6px at 1440) | The page gutter: 24px (`spacing/24`), 16px on Mobile; beside a side menu, the main content column's padding | Use the page gutter instead of 4% |
 | **Gap between resource columns** | 24px | 64px (`spacing/responsive/2xl`) | Increase |
-| **Column title** | To confirm (dark heading) | `heading/sm/strong` 16/20 | Check style |
+| **Column title** | 18/24, weight 350 (not bold), #343c42 | `heading/sm/strong` 16/20 | Smaller, bold title: `heading/sm/strong` |
 | **Column title to links** | 16px | 20px (`spacing/20`); first column 16px | Increase for link columns |
 | **Resource links** | 16/24 | `action/sm/regular` 14/20 | Smaller links |
 | **Legal row bottom padding** | 16px | 32px (`spacing/responsive/xs`) | Increase |

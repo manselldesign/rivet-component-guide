@@ -75,4 +75,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Item size** | 52px tall, 16px padding all round, plus 4px list padding | 48px tall, 24px sides (`spacing/24`), no list padding | Change padding |
-| **Selected item** | To confirm (not checked) | `action/sm/strong` 14/20 crimson with a 4px crimson bar at the bottom (`border/accent`) | Check the selected bar |
+| **Selected item** | 14/20, weight 600, #990000, 4px #990000 bar at the bottom | `action/sm/strong` 14/20 crimson with a 4px crimson bar at the bottom (`border/accent`) | None (matches) |

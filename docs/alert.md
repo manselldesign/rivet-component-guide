@@ -25,13 +25,13 @@ A colored box for news readers shouldn't miss, like a deadline change or a form 
 
 ## Types
 
-### Status
+### Intent
 
+- **Normal:** General notices with no status, like a campus-wide announcement
 - **Info:** Helpful, not urgent, like new advising hours
 - **Success:** Something worked, like a submitted form
 - **Warning:** Something could go wrong, like a deadline coming up
 - **Danger:** Something went wrong or needs action now, like a failed payment
-- **Default:** General notices with no status, like a campus-wide announcement
 
 ### Type
 
@@ -42,7 +42,7 @@ A colored box for news readers shouldn't miss, like a deadline change or a form 
 ### Optional parts
 
 - **Close button:** Info and Success only, so readers can dismiss news they've read
-- **No close button:** Warning, Danger and Default. They stay until the issue is fixed or the notice ends
+- **No close button:** Normal, Warning and Danger. They stay until the issue is fixed or the notice ends
 
 ## Writing tips
 
@@ -80,7 +80,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Title row | Icon and title side by side, `spacing/8` (8px) gap, top-aligned | Same |
 | Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered, glyph `icon/on-status-strong` (`icon/on-warning-strong` on Warning) | Same |
 | Title | `heading/md/strong` (20 / 24px), `text/{status}`, no top padding: its 24px line matches the 24px icon, so they center | Same |
-| Title colors | Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger`, Default `text/brand` | Same |
+| Title colors | Normal `text/brand`, Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger` | Same |
 | Close button | 16px icon, `icon/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 | Description and list indent | 32px left: 24px icon + `spacing/8`, flush with the title text | Same |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, text max width `layout/reading-width` (800px) | Same |
@@ -127,7 +127,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Close icon color** | The status color | `icon/strong` | Change the color token |
 | **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover, `component/button/form-text-hover` (follows the theme), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
 | **Close icon position** | About 25px from the top and right edges | 16px from the top and right edges | Move it in |
-| **Close button visibility** | On all five statuses | Info and Success only | Remove it from Warning, Danger and Default |
+| **Close button visibility** | On all five statuses | Info and Success only | Remove it from Normal, Warning and Danger |
 | **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `icon/default`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
 | **List item gap** | 4px (`--rvt-spacing-xxs`) | 8px (`spacing/8`) | Change the gap token |
 | **Description max width** | None | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
@@ -150,17 +150,17 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
 | **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
-| Status | Dropdown: Default, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon |
+| Intent | Dropdown: Normal, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon |
 | Title | Text (one line) | <span class="rvt-badge">Required</span> | Under 60 characters. The key point, like "Fall career fair is September 17" |
 | Body | WYSIWYG rich text (bold, italic, link) | | One or two short sentences: what happened and what to do next |
 | Show list? | Checkbox | | A few short, related points, like documents to bring |
 | ↳ List items, 1 to 5 | Repeatable group: Item (text, one line) | <span class="rvt-badge">Required</span> | One short line each |
 
-**Status dropdown.**
+**Intent dropdown.**
 
 | Option | Note in the dropdown |
 | --- | --- |
-| Default | General notice that fits no status |
+| Normal | General notice that fits no status |
 | Info | Helpful news that isn't urgent |
 | Success | Confirms something worked |
 | Warning | Something could go wrong soon |
@@ -175,8 +175,8 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 ### Set by the template (no fields)
 
 - Type: always Default. The Buttons and Inline types are for apps and forms, so they aren't in the CMS
-- Close button: shown on Info and Success only, set by the status
-- The status icon, colors and border, set by the status
+- Close button: shown on Info and Success only, set by the intent
+- The status icon, colors and border, set by the intent
 - Desktop or mobile sizing, set by the screen size
 - Hover and focus
 - Spacing and the list bullets
@@ -185,7 +185,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Cascade field | Identifier |
 | --- | --- | --- |
-| Status | Dropdown | `status` |
+| Intent | Dropdown | `intent` |
 | Title | Text, max 60 characters | `title` |
 | Body | WYSIWYG. Empty hides the body (`hasBody` off) | `body` |
 | Show list? | Checkbox | `showList` |

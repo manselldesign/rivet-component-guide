@@ -73,8 +73,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `font/width/normal`, `(code) font/axes/display-caps`, uppercase), `text/brand`. Fluid: 36px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (36 / 36, 45 / 48, 54 / 56px) | `display/xl/caps` (36 / 36px) at 375px |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/24` above (24px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
 | Buttons | Side by side. Beside the body they line up with its bottom edge (no extra space above); under the body (narrow screens), `spacing/responsive/lg` above (48px); with no body, `spacing/24` below the headline (24px); `spacing/16` gap (16px); `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked, each button hugs its label, left aligned, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
-| Photo, without list hub | Full width inside `spacing/responsive/3xl` left and right (80px), 2:1 | `spacing/responsive/xs` above (24px), full width, 3:2 |
-| Photo, with list hub | Right side, `spacing/responsive/3xl` right (80px), 2:1 | Same as without |
+| Photo, without list hub | Full content width, no side padding, 2:1 | `spacing/responsive/xs` above (24px), full width, 3:2 |
+| Photo, with list hub | Right side, flush with the content's right edge, 2:1 | Same as without |
 | List hub | Left of the photo, aligned to its bottom; `spacing/responsive/md` right (40px). The photo takes 986 of 1440 parts of the width, the list hub the rest. With less than 900px of room it moves under the photo, as on Mobile | Below the photo, `spacing/8` gap plus `spacing/responsive/xs` top padding (32px total) |
 | List hub title | `tag/sm/caps` (12 / 16px, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px) | Same |
 | List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
@@ -96,4 +96,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
 | **Headline mobile** | 37.8/41.6 | `display/xl/caps` 36/36 | Snap to 36/36 |
 | **Buttons placement** | Beside the intro, 32px gap | Beside the intro, 64px gap (`spacing/responsive/2xl`), 24px above | Gap 32->64 |
-| **Image** | 841x420 block | Full-width 2:1 image (1440x720) with 80px sides (`spacing/responsive/3xl`) | To confirm image layout |
+| **Image** | 841x420 block | 2:1 photo, full content width, no side padding. With list hub: 986 of 1440 parts of the width, on the right | Make the photo fill the content width at 2:1 |

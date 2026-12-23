@@ -146,7 +146,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Nav item height** | `32px` (link has 6px top and bottom padding) | `24px`, `4px` from the link to its menu box (`spacing/4`) | Remove the link's top and bottom padding |
 | **Menu button (chevron)** | 24 × 32px, `8px 4px` padding, no border, 16px chevron | 20 × 20px box, 1px `border/default`, 12px `rvt-chevron-down-12` | Resize it and add the border (same token note as Bottom border) |
 | **Nav link hover** | Color stays `--rvt-color-theme-text-strong` | `text/accent` (follows the theme) | Add the hover color. The Dark and Crimson value is not in Rivet core yet (core gives `#fff`) |
-| **Current section** | `--rvt-color-theme-text-accent`, underlined, `"GRAD" 150` | Weight 600 (`font/weight/600`), `text/strong`, no underline | Change the style. To confirm: no current page is set in the sandbox, so this comes from its CSS |
+| **Current section** | `--rvt-color-theme-text-accent`, underlined, `"GRAD" 150` | Weight 600 (`font/weight/600`), `text/strong`, no underline | Change the style (read from the sandbox CSS; its example sets no current page) |
 | **Dropdown menu padding** | `8px 0` on the menu, `6px 16px` on each link, plus a 1px border: the text sits 17px from each edge | `16px` from the text to every edge: menu `10px 8px`, links `0 8px` in 32px rows | Change the padding |
 | **Dropdown menu border** | 1px `--rvt-border` (`#efdfc8`) | No border | Remove it |
 | **Dropdown menu shadow** | `--rvt-shadow-base` (`0 4px 8px`, 16%) | `shadow/md` (`0 4px 12px`), the same shadow as every Dropdown menu | Use `shadow/md`, not in Rivet core yet |

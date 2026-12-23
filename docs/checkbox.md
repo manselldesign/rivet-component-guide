@@ -24,8 +24,8 @@ Lets people pick one or more options from a list, like programs they're interest
 - **Default:** Options stacked in a column. Use it in most forms
 - **Inline:** Options in one row. Use it for two to four short options, like "Undergraduate" and "Graduate"
 
-### Status
-- **Default:** No message. Use it in most cases
+### Intent
+- **Normal:** No message. Use it in most cases
 - **Info:** A neutral tip above the options, like "Pick all that apply"
 - **Success:** Confirms the answer is fine
 - **Warning:** Points out something to double-check
