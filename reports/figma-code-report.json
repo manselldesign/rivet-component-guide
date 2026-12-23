@@ -19,7 +19,7 @@
  "summary": {
   "tokens": {
    "Match": 24,
-   "Same value, different name": 101,
+   "Same value, different name": 99,
    "Missing in code": 194,
    "Different name and value": 13,
    "Name clash": 1,
@@ -850,25 +850,6 @@
   },
   {
    "family": "Role (theme) colors",
-   "figma": "background/inverse-contrast",
-   "figmaCss": "--rvt-background-inverse-contrast",
-   "figmaValue": {
-    "light": "#1f2528",
-    "dark": "#ffffff",
-    "crimson": "#ffffff"
-   },
-   "codeName": "--rvt-color-theme-text-strong",
-   "codeValue": {
-    "light": "#1f2528",
-    "dark": "#fff",
-    "crimson": "#fff"
-   },
-   "status": "Same value, different name",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Role (theme) colors",
    "figma": "background/inverse-strong",
    "figmaCss": "--rvt-background-inverse-strong",
    "figmaValue": {
@@ -1285,25 +1266,6 @@
    "status": "Missing in code",
    "detail": null,
    "note": "Interactive text or icons with no underline by default, like header nav items. Cream on Dark and Crimson, matching buttons."
-  },
-  {
-   "family": "Role (theme) colors",
-   "figma": "text/on-brand",
-   "figmaCss": "--rvt-text-on-brand",
-   "figmaValue": {
-    "light": "#ffffff",
-    "dark": "#990000",
-    "crimson": "#990000"
-   },
-   "codeName": "--rvt-color-theme-text-accent-inverse",
-   "codeValue": {
-    "light": "#fff",
-    "dark": "#900",
-    "crimson": "#900"
-   },
-   "status": "Same value, different name",
-   "detail": null,
-   "note": null
   },
   {
    "family": "Role (theme) colors",

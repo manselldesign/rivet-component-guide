@@ -2,6 +2,20 @@
    Load this AFTER rivet-tokens.css only while your code still uses old names, then remove it.
    rivet-tokens.css itself has current names only. */
 
+/* Retired 2026-12-23: not used by any live component. Exact old values kept per theme. */
+:is(:root, .rvt-theme-light) {
+	--rvt-background-inverse-contrast: var(--rvt-color-base-main);
+	--rvt-text-on-brand: var(--rvt-color-base-ultra-light);
+}
+.rvt-theme-dark {
+	--rvt-background-inverse-contrast: var(--rvt-color-base-ultra-light);
+	--rvt-text-on-brand: var(--rvt-color-brand-main);
+}
+.rvt-theme-crimson {
+	--rvt-background-inverse-contrast: var(--rvt-color-base-ultra-light);
+	--rvt-text-on-brand: var(--rvt-color-brand-main);
+}
+
 /* Merged 2026-12-23 (same values; background-accent-subtle → muted differs on Crimson only: #510606 → #420505). */
 :root {
 	--rvt-text-link: var(--rvt-text-accent);

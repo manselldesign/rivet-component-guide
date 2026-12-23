@@ -9,7 +9,7 @@ Generated 2026-12-18 16:08 UTC · Figma snapshot 2026-12-18T15:40Z · `@rivet-iu
 | Area | Result |
 | --- | --- |
 | Tokens: Match | 24 |
-| Tokens: Same value, different name | 101 |
+| Tokens: Same value, different name | 99 |
 | Tokens: Missing in code | 194 |
 | Tokens: Different name and value | 13 |
 | Tokens: Name clash | 1 |
@@ -159,7 +159,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `background/info-strong` | light: #004f9e, dark: #004f9e, crimson: #004f9e | — |  | Missing in code |  |
 | Role (theme) colors | `background/info-subtle` | light: #f5fcff, dark: #000000, crimson: #420505 | — |  | Missing in code |  |
 | Role (theme) colors | `background/inverse` | light: #1f2528, dark: #ffffff, crimson: #faf6ef | `--rvt-color-theme-background-inverse` | light: #1f2528, dark: #fff, crimson: #faf6ef | Same value, different name |  |
-| Role (theme) colors | `background/inverse-contrast` | light: #1f2528, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-text-strong` | light: #1f2528, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `background/inverse-strong` | light: #000000, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-background-inverse-strong` | light: #000, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `background/inverse-subtle` | light: #343c42, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-text` | light: #343c42, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `background/muted` | light: #edddc4, dark: #000000, crimson: #420505 | `--rvt-color-theme-ui` | light: #edddc4, dark: #000, crimson: #000 | Different name and value | crimson: Figma #420505 vs code #000 |
@@ -185,7 +184,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `text/inverse-strong` | light: #000000, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-background-inverse-strong` | light: #000, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `text/link-subtle` | light: #343c42, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Role (theme) colors | `text/link-strong` | light: #1f2528, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
-| Role (theme) colors | `text/on-brand` | light: #ffffff, dark: #990000, crimson: #990000 | `--rvt-color-theme-text-accent-inverse` | light: #fff, dark: #900, crimson: #900 | Same value, different name |  |
 | Role (theme) colors | `text/knockout` | light: #ffffff, dark: #1f2528, crimson: #990000 | `--rvt-color-theme-background` | light: #fff, dark: #1f2528, crimson: #900 | Same value, different name |  |
 | Role (theme) colors | `text/on-brand-fixed` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Role (theme) colors | `text/required` | light: #cd210a, dark: #fdd4ce, crimson: #fdd4ce | — |  | Missing in code |  |
