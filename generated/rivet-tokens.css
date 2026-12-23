@@ -432,6 +432,7 @@
 	--rvt-component-table-header-background: var(--rvt-color-brand-main);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);
+	/* Shadow colors: Light = base main #1F2528, Dark = #000000, Crimson = #300404, each at the opacity shown. Kept as values (Figma color tokens can't alias at a different opacity). */
 	--rvt-shadow-color-xs: rgb(31 37 40 / 10%);
 	--rvt-shadow-color-sm: rgb(31 37 40 / 12%);
 	--rvt-shadow-color-md: rgb(31 37 40 / 14%);
