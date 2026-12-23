@@ -79,7 +79,7 @@ Shared rules: Focus on every link and button in the header is a 2px `focus/ring-
 | Search | `rvt-button` Form, Icon, Small (32 × 32px): 1px `component/button/form-border`, 16px `rvt-magnifying-glass` in `component/button/form-text`. Hover: `component/button/form-border-hover` and `component/button/form-text-hover` | Same, followed by the menu button (16px `rvt-menu`), `spacing/8` between |
 | Account button (App) | After search, `spacing/8` between: `rvt-button` Form, Small (32px), `spacing/12` sides, a 12px `rvt-user-12` icon, `spacing/8`, then the person's initials in `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`). Its accessible name is the person's name | Not shown |
 | Log out button (App, optional) | After the account button, `spacing/8` between: `rvt-button` Form, Small (32px), `spacing/12` sides, the label "Log out" in `action/sm/strong`, no icon. Signs the person out and returns them to the app's sign-in page | Inside the menu |
-| Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall | Inside the menu |
+| Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall. Links that don't fit wrap onto the next row, left-aligned, `spacing/24` between rows. No "More" button | Inside the menu |
 | Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent`, no underline. Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
 | Navigation menu | The Dropdown, Header type: `spacing/16` between the text and every edge of the menu, `spacing/8` below the item, `shadow/md` (the Dropdown menu's shadow). **Left aligned:** the menu's links line up on the left with the main menu item above them (the menu sits 16px left of the item, the width of its padding) | Inside the menu |
 | Mobile menu head | — | Same padding as the header, so the trident and Close button sit exactly where the logo and menu button were |
@@ -141,7 +141,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Header padding, phone** | `16px` all round | `16px` top and sides, `12px` bottom (`spacing/12`) | Change the bottom to 12px |
 | **Bottom border** | None | 1px `border/default` (follows the theme), drawn inside | Add it. `--rvt-border` only matches on Dark (core has Light `#efdfc8`, Crimson `#000`), so `border/default` is not in Rivet core yet |
 | **Layout, desktop** | One row: logo, nav aligned right, More, Search | Two rows: logo with the buttons and Search on the right, then the nav on its own row, aligned left, `16px` above it | Move the nav to a second row |
-| **"More" overflow button** | Collapses extra nav items into "More" | Not in the design; 7 nav items at most are suggested so all fit | To confirm: keep it only as a fallback for more than 7 items |
+| **"More" overflow button** | Collapses extra nav items into "More" | No "More" button. Links that don't fit wrap onto a new row below, left-aligned, `spacing/24` between rows (7 at most is still suggested) | Remove "More"; let the links wrap |
 | **Nav item spacing** | `8px` padding each side of each item (`--rvt-size-8`) | `24px` gap between items (`spacing/24`), no item padding | Replace the padding with a gap |
 | **Nav item height** | `32px` (link has 6px top and bottom padding) | `24px`, `4px` from the link to its menu box (`spacing/4`) | Remove the link's top and bottom padding |
 | **Menu button (chevron)** | 24 × 32px, `8px 4px` padding, no border, 16px chevron | 20 × 20px box, 1px `border/default`, 12px `rvt-chevron-down-12` | Resize it and add the border (same token note as Bottom border) |
@@ -180,7 +180,7 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 | ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. Under 52 characters keeps "Indiana University" above it. The name people know, like "Kelley School of Business" |
 | Show search? | Checkbox, on | | Keep it unless the site is very small |
 | Show main navigation? | Checkbox, on | | Hide it only on simple one- or two-page sites |
-| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | 7 at most, so the row fits. Labels of 1–2 words, most visited first |
+| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | 7 at most suggested, so the links fit on one row; more wrap onto a second row. Labels of 1–2 words, most visited first |
 | ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | When Show menu? is on. Adds the arrow and its menu |
 
 **Header type dropdown.**
