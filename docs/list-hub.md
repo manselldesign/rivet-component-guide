@@ -121,7 +121,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Title | `action/xl/strong-fixed` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong`, up to 800px wide | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` |
 | Hover (links only) | Title `text/accent` + underline, arrow `icon/accent`, 150ms; same size | Same | Same |
 | Arrow text indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/20` (20px), left |
-| Checklist text indent | 44px (32px marker + 12px gap), left | `spacing/responsive/md` (32px), left | `spacing/responsive/xs` (32px) Desktop, `spacing/responsive/md` (32px) Mobile, left |
+| Checklist text indent | `component/list-hub/indent` (44px: 32px marker + 12px gap), left | `component/list-hub/indent` (32px: 24px marker + 8px gap), left | `spacing/32` (32px: 24px marker + 8px gap), left |
 | Gap, title to description | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/8` (8px), above | `spacing/4` (4px), above |
 | Description | `body/base/regular` (18 / 28px, width 110%), `text/default`, text max width `layout/reading-width` (800px) plus the indent (compact: max width `layout/reading-width-sm` (640px)) | `body/base/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
 | Gap, description to list items | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/12` (12px), above | `spacing/8` (8px), above |

@@ -73,7 +73,7 @@ Shared rules: Focus on every link and button in the header is a 2px `focus/ring-
 | Element | Desktop (1024px and up) | Tablet and phones (under 1024px) |
 | --- | --- | --- |
 | Padding | `spacing/20` (20px) top, `spacing/24` (24px) left and right, `spacing/16` (16px) bottom. 120px tall in all, with the 1px bottom line drawn inside | Top matches the sides: `spacing/16` (16px) on phones, `spacing/24` (24px) on tablets (768–1023px). `spacing/12` (12px) bottom |
-| Top row | Logo left, tools right, vertically centered, at least 16px apart | Logo left, search and menu right. The buttons line up with the top of the 44px logo tab (6px down) and never move, however tall the logo gets |
+| Top row | Logo left, tools right, vertically centered, at least `spacing/16` (16px) apart | Logo left, search and menu right. The buttons line up with the top of the 44px logo tab (6px down) and never move, however tall the logo gets |
 | Logo | Hugs its content | Fills the space left of the buttons, with at least `spacing/24` (24px) between the logo text and search (`spacing/16`, 16px, under 375px), so names wrap before they crowd search |
 | Buttons (Default) | In the top row before search, `spacing/8` (8px) between them and before search | Own row under the top row, aligned right, `spacing/12` (12px) below the logo row, `spacing/8` between |
 | Search | `rvt-button` Form, Icon, Small (32 × 32px): 1px `component/button/form-border`, 16px `rvt-magnifying-glass` in `component/button/form-text`. Hover: `component/button/form-border-hover` and `component/button/form-text-hover` | Same, followed by the menu button (16px `rvt-menu`), `spacing/8` between |

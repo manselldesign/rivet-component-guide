@@ -123,6 +123,7 @@ There are two sets. **Fixed** tokens are the same size on every screen, and the 
 | `spacing/responsive/7xl` | 192 | 144 |
 
 - **Component use only:** `spacing/2` and `spacing/6` are for fine-tuning inside components. Don't use them for layouts or new designs. They're hidden from the Figma library.
+- **Optical alignment only:** `optical/0-5`, `optical/1`, `optical/1-5` and `optical/2-5` are tiny nudges that line an icon or text up with the first line of text. They're hidden from the Figma library. In code, align with flexbox and line height instead of copying them.
 - **Use fixed** for small, tight space that should look the same everywhere: inside buttons, cards, tags and inputs, gaps between cards (`spacing/16`), and page gutters.
 - **Use responsive** for big padding that would waste room on a phone, like the inside of heroes and billboards.
 - **Headline to description:** the space under a headline follows the headline's size. Large headlines (about 29px and up) get 16px, small ones (about 26px and under) get 12px. The section intro headline is 36px on Desktop but 23px on Mobile, so it uses `spacing/responsive/3xs` (16 Desktop, 12 Mobile). Cards always have small headlines, so they keep `spacing/12`.

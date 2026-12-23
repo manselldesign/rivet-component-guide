@@ -324,6 +324,14 @@
         "focus outline": "outline: var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color); outline-offset: var(--rvt-focus-ring-offset)",
         "white outline": "box-shadow: 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed) (was --rvt-border-ring; the aliases file keeps the old name)"
       }
+    },
+    {
+      "component": "Untokened values: List hub, Hero – Statement, Table, Header (2026-12-23)",
+      "change": "Every remaining raw spacing value in these components is now on a token. No visual change. List hub Check/X indent uses the new component/list-hub/indent (44 Desktop, 32 Mobile) on Default size and spacing/32 on Compact. Sub-pixel optical nudges use new hidden optical/* tokens (0.5, 1, 1.5, 2.5). Table header checkbox cell padding: spacing/16 Desktop, spacing/12 Mobile (the box is centered in the row, so the padding only sets a minimum). Header desktop top row: spacing/16 minimum between logo and tools.",
+      "use": {
+        "list hub indent": "padding-left: var(--rvt-component-list-hub-indent)",
+        "optical nudges": "don't copy: center the icon on the first line with flexbox/line height"
+      }
     }
   ],
   "tokens": {
@@ -5677,6 +5685,60 @@
           "mobile": 144,
           "codeToday": "--rvt-spacing-4-xl",
           "action": "rename + add mobile value; renamed 2026-12-06 (was a numbered token that shrank on Mobile)"
+        },
+        {
+          "name": "optical/0-5",
+          "css": "--rvt-optical-0-5",
+          "componentOnly": true,
+          "usage": "Optical alignment only, component use only: a Figma-only nudge that lines an icon or text up with the first line of text. In code, align with flexbox and line height instead of copying the value. Hidden from the Figma library.",
+          "desktop": 0.5,
+          "mobile": 0.5,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-23: new; binds the sub-pixel nudges in List hub, Hero – Statement card and Logo lockup that were raw values."
+        },
+        {
+          "name": "optical/1",
+          "css": "--rvt-optical-1",
+          "componentOnly": true,
+          "usage": "Optical alignment only, component use only: a Figma-only nudge that lines an icon or text up with the first line of text. In code, align with flexbox and line height instead of copying the value. Hidden from the Figma library.",
+          "desktop": 1,
+          "mobile": 1,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-23: new; binds the sub-pixel nudges in List hub, Hero – Statement card and Logo lockup that were raw values."
+        },
+        {
+          "name": "optical/1-5",
+          "css": "--rvt-optical-1-5",
+          "componentOnly": true,
+          "usage": "Optical alignment only, component use only: a Figma-only nudge that lines an icon or text up with the first line of text. In code, align with flexbox and line height instead of copying the value. Hidden from the Figma library.",
+          "desktop": 1.5,
+          "mobile": 1.5,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-23: new; binds the sub-pixel nudges in List hub, Hero – Statement card and Logo lockup that were raw values."
+        },
+        {
+          "name": "optical/2-5",
+          "css": "--rvt-optical-2-5",
+          "componentOnly": true,
+          "usage": "Optical alignment only, component use only: a Figma-only nudge that lines an icon or text up with the first line of text. In code, align with flexbox and line height instead of copying the value. Hidden from the Figma library.",
+          "desktop": 2.5,
+          "mobile": 2.5,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-23: new; binds the sub-pixel nudges in List hub, Hero – Statement card and Logo lockup that were raw values."
+        },
+        {
+          "name": "component/list-hub/indent",
+          "css": "--rvt-component-list-hub-indent",
+          "desktop": 44,
+          "mobile": 32,
+          "codeToday": null,
+          "action": "add",
+          "usage": "List hub Check and X types (Default size): left indent of the tag, description, meta and buttons so they line up with the title. Icon box plus its gap (32 + 12 Desktop, 24 + 8 Mobile). Compact uses spacing/32.",
+          "figmaChange": "2026-12-23: new; replaces a raw 44px and two responsive tokens that only matched by chance."
         }
       ]
     },

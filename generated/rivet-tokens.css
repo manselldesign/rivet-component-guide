@@ -65,6 +65,12 @@
 	--rvt-spacing-128: 128px;
 	--rvt-spacing-160: 160px;
 	--rvt-spacing-192: 192px;
+	/* Optical alignment, component use only: Figma-only nudges that line an icon or text up with the first line of text.
+	   In code, align with flexbox and line height; don't copy these values. */
+	--rvt-optical-0-5: 0.5px;
+	--rvt-optical-1: 1px;
+	--rvt-optical-1-5: 1.5px;
+	--rvt-optical-2-5: 2.5px;
 	/* Responsive spacing: tightens on Mobile (see the mobile block). Use for space between big blocks. */
 	--rvt-spacing-responsive-3xs: 16px; /* 16 Desktop, 12 Mobile: space between a large headline and its description (section intro, Text with links) */
 	--rvt-spacing-responsive-2xs: 28px;
@@ -223,6 +229,7 @@
 	--rvt-component-avatar-type-128: 56px;
 	--rvt-component-avatar-type-160: 72px;
 	--rvt-component-avatar-type-224: 108px;
+	--rvt-component-list-hub-indent: 44px; /* Check and X types: icon box + gap (32 + 12) */
 }
 
 /* Mobile values (Figma "Mobile" mode): below --rvt-breakpoint-md. */
@@ -233,6 +240,7 @@
 		--rvt-spacing-responsive-xs: 24px;
 		--rvt-spacing-responsive-sm: 28px;
 		--rvt-spacing-responsive-md: 32px;
+		--rvt-component-list-hub-indent: 32px; /* 24 + 8 */
 		--rvt-spacing-responsive-lg: 36px;
 		--rvt-spacing-responsive-xl: 44px;
 		--rvt-spacing-responsive-2xl: 48px;

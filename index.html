@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-focus-tokens">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-optical">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -3239,8 +3239,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   --lh-desc-gap:var(--rvt-spacing-12);--lh-meta-gap:var(--rvt-spacing-12);--lh-eyebrow-gap:var(--rvt-spacing-12)}
 .rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-20);--lh-gap:var(--rvt-spacing-4);
   --lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
-.rvt-list-hub--checklist{--lh-indent:calc(32px + var(--rvt-spacing-12));--lh-gap:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-8)}
-.rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-responsive-xs);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist{--lh-indent:var(--rvt-component-list-hub-indent,44px);--lh-gap:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-32);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
 .rvt-list-hub__eyebrow{margin:0 0 var(--lh-eyebrow-gap,var(--rvt-spacing-12));font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
 .rvt-list-hub__items{list-style:none;margin:0;padding:0}
 .rvt-list-hub__item{margin:0;padding:var(--lh-pad-y,var(--rvt-spacing-20)) var(--lh-pad-x,0px);border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
@@ -3438,8 +3438,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 @media (max-width:767px){
   .rvt-list-hub{--lh-pad-y:var(--rvt-spacing-16);--lh-pad-x:0px;--lh-desc-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
   .rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-4)}
-  .rvt-list-hub--checklist{--lh-indent:var(--rvt-spacing-responsive-md);--lh-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-12)}
-  .rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-responsive-md);--lh-meta-gap:var(--rvt-spacing-8)}
+  .rvt-list-hub--checklist{--lh-indent:var(--rvt-component-list-hub-indent,32px);--lh-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-12)}
+  .rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-32);--lh-meta-gap:var(--rvt-spacing-8)}
   .rvt-list-hub--checklist .rvt-list-hub__marker{width:24px;height:24px}
   .rvt-list-hub--checklist .rvt-list-hub__marker svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
   .rvt-list-hub--checklist .rvt-list-hub__title{padding-top:0}
