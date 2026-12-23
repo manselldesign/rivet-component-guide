@@ -125,7 +125,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Header row** | Beige (#faf6ef) fill, sans 14/20 600 dark text | Crimson fill (`component/table-header/background` #990000), white `tag/md/regular` mono 14/20, 0.5px tracking | Make the header crimson with mono labels |
+| **Header row** | Beige (#faf6ef) fill, sans 14/20 600 dark text | Crimson fill (`component/table-header/background`), white `tag/md/regular` mono 14/20, 0.5px tracking | Make the header crimson with mono labels |
 | **Header cell padding** | 16px top/bottom, 24px sides | 16px top/bottom, 20px sides (`spacing/20`); 40px tall on mobile | Sides 24->20 |
 | **Row edges** | Cells touch the table border | 8px inset at each end of a row (`spacing/8`) | Add the row inset |
 | **Column dividers** | 1px vertical lines between cells | Horizontal row lines only | Remove the vertical lines |

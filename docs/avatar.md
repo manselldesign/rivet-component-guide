@@ -54,8 +54,8 @@ Check these before the page goes live. Each one names who owns it.
 | Shape | Circle, `border-radius/full` |
 | Background (all layouts) | `background/brand-container` |
 | Image | Image fill, covers the full circle |
-| Initials text color | `color/brand/main` |
-| No image trident | `color/brand/main`, height is half the avatar size |
+| Initials text color | `component/avatar/foreground` |
+| No image trident | `component/avatar/foreground`, height is half the avatar size |
 | Content alignment | Centered vertically and horizontally |
 
 ### By size
@@ -92,7 +92,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Initials, new sizes** | None | 40px: 16px (`component/avatar/40`), 56px: 24px (`component/avatar/56`), 80px: 36px (`component/avatar/80`), 224px: 108px (`component/avatar/224`) | Set these with the new size modifiers |
 | **Initials width** | 112.5% (picked up from the page) | 100% (`font/width/normal`) | Set the initials to normal width |
 | **Initials type tokens** | None | The `component/avatar/32` to `component/avatar/224` text styles | Not in Rivet core yet. Add them, or map them to the size tokens above |
-| **No image layout** | Not built | IU trident in `color/brand/main`, half the avatar's height, centered | Build the No image layout |
+| **No image layout** | Not built | IU trident in `component/avatar/foreground`, half the avatar's height, centered | Build the No image layout |
 
 ## CMS suggestions
 

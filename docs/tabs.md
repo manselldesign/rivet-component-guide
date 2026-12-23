@@ -107,10 +107,10 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Tab height and padding** | 57px, 16px all round | 48px (Large) / 40px (Medium), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
-| **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand` #990000), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
+| **Tab height and padding** | 57px, 16px all round | 48px (Large) / 40px (Medium), 32px sides desktop (`spacing/responsive/xs`), 1px `border/default` border | Change padding |
+| **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand`), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
 | **Panel padding** | 16px | 48px desktop (`spacing/responsive/lg`), 24px mobile (`spacing/responsive/xs`) | More padding |
 | **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |
 | **Panel body** | 16/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Larger text |
-| **Segmented tabs** | No example | Segmented type: 40px bar, 4px inset, #fdfaf7 fill, 1px #1f2528 border, with a label above | Add the segmented type |
+| **Segmented tabs** | No example | Segmented type: 40px bar, 4px inset, `background/tint` fill, 1px `component/input/border` border, with a label above | Add the segmented type |
 | **Mobile** | Tabs wrap 2 by 2 | Tabs stack in one column with 1px gaps | Stack on mobile |

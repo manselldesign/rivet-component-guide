@@ -94,7 +94,7 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Card surface | `component/card-feature/background` | Same |
 | Image (Vertical) | Full width, 3:2, at the top | Same |
 | Image (Horizontal) | Fills its column edge to edge (`object-fit: cover`, focal point from the image focus setting). The column is at least 650:467 tall; when the text runs longer, the card grows and the picture crops taller to match | Stacks like Vertical on phones |
-| Sticker block (Vertical) | Full width, 3:2, `component/card/sticker-background`, 148px sticker in `color/brand/main` centered. Same in every theme | Same, 118px sticker |
+| Sticker block (Vertical) | Full width, 3:2, `component/card/sticker-background`, 148px crimson sticker (its own fixed colors) centered. Same in every theme | Same, 118px sticker |
 | Sticker block (Horizontal) | 466 × 311px, as tall as the card, `component/card/sticker-background`, 154px sticker centered | Stacks like Vertical |
 | Content padding | `spacing/24` all sides (24px), Vertical and Horizontal | `spacing/24` all sides (24px) |
 | Text padding (Horizontal) | `spacing/48` above and below the text, `spacing/24` on the sides; text centered beside the picture | Same while side by side |
@@ -113,18 +113,18 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 
 ### Color tokens
 
-One set of tokens, with a value for each theme. The theme class on the section (`.rvt-theme-light`, `.rvt-theme-dark`, `.rvt-theme-crimson`) picks the value, so the card needs no theme rules of its own.
+One set of tokens, with a value for each theme. Exact values are in the token file. The theme class on the section (`.rvt-theme-light`, `.rvt-theme-dark`, `.rvt-theme-crimson`) picks the value, so the card needs no theme rules of its own.
 
 | Token | Used for | Light | Dark | Crimson |
 | --- | --- | --- | --- | --- |
-| `component/card-feature/background` | Card surface | `color/brand/main` #990000 | `color/base/dark` #14181a | `color/base/ultra-light` #ffffff |
-| `component/card-feature/title` | Eyebrow, title, arrow icon | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/brand/main` #990000 |
-| `component/card-feature/text` | Description | `color/base/ultra-light` #ffffff | `color/base/ultra-light` #ffffff | `color/base/body` #343c42 |
-| `component/card-feature/arrow-border` | Arrow box lines (match the page background) | `color/base/ultra-light` #ffffff | `color/base/main` #1f2528 | `color/brand/main` #990000 |
-| `component/card-feature/arrow-background-hover` | Arrow box fill on hover | `color/brand/dark` #6d0808 | `color/base/ultra-dark` #000000 | `color/brand/ultra-light` #fdfaf7 |
-| `component/card/sticker-background` | Sticker block (unchanged) | `color/brand/extra-light` #faf6ef | Same | Same |
+| `component/card-feature/background` | Card surface | Crimson | Near-black | White |
+| `component/card-feature/title` | Eyebrow, title, arrow icon | White | White | Crimson |
+| `component/card-feature/text` | Description | White | White | Dark gray |
+| `component/card-feature/arrow-border` | Arrow box lines (match the page background) | White | Darkest gray | Crimson |
+| `component/card-feature/arrow-background-hover` | Arrow box fill on hover | Dark crimson | Black | Lightest cream |
+| `component/card/sticker-background` | Sticker block (unchanged) | Light cream | Same | Same |
 
-Contrast: every text color passes WCAG 2.1 AA on its card surface (white on #990000 is 8.3:1, white on #14181a is 18:1, #990000 on white is 8.3:1, #343c42 on white is 11:1).
+Contrast: every text color passes WCAG 2.1 AA on its card surface (white on crimson is 8.3:1, white on near-black is 18:1, crimson on white is 8.3:1, dark gray on white is 11:1).
 
 ### Before and after: sandbox vs. design
 
@@ -132,7 +132,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Card fill** | White with #edddc4 border | Crimson #990000 (`component/card-feature/background`, not in Rivet core yet), no border | Biggest visual gap: make the card crimson |
+| **Card fill** | White with #edddc4 border | Crimson (`component/card-feature/background`, not in Rivet core yet), no border | Biggest visual gap: make the card crimson |
 | **Text colors** | Eyebrow/title #990000, body #343c42 | Title/eyebrow `component/card-feature/title`, body `component/card-feature/text` (light on crimson) | Swap to card-feature tokens |
 | **Body padding** | 40px (32 mobile) | 24px (`spacing/24`) | Reduce |
 | **Eyebrow** | 12/16 mono, sandbox tracking | `tag/sm/caps` 12/16, 2px tracking, caps | Uppercase + 2px |

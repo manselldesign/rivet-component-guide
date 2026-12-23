@@ -85,5 +85,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Menu item** | 14/20, 8px top/bottom, 16px sides (36px row) | `action/sm/regular` 14/20, 12px top/bottom (`spacing/12`), 16px sides | Increase item padding (To confirm: the design item frame is 28px tall although it has 12px padding) |
 | **Selected item** | No example | `action/sm/strong` 14/20, `text/accent` crimson | Add selected style |
 | **Group heading** | 16/24, 600, 125%; 16px top, 4px bottom padding | `heading/sm/strong` 16/20, 700, 110%; 32px row | Tighter heading |
-| **Focus ring** | To confirm | 2px `focus/ring-color` ring (`focus/ring-width`), #6d0808 on Light, 2px outside the item (`focus/ring-offset`) | Check focus ring |
+| **Focus ring** | To confirm | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | Check focus ring |
 | **User header** | No example | Avatar 64 + name `heading/sm/strong` + subtitle 16/24 | Add example or drop from design |

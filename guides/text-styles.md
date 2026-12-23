@@ -364,7 +364,7 @@ Load Roboto Flex with the `wght`, `wdth`, `slnt`, `YTAS` and `YTLC` axes, or the
 The tokens are built in three tiers. Each tier answers a different question, and a token's name tells you which tier it belongs to.
 
 ### Tier 1: Foundation (`color/…`, `spacing/…`, `type/…`)
-**What colors and sizes exist?** Raw values with no opinion about use. `color/brand/main` is simply `#990000`. The ramps run ultra-dark to ultra-light for `brand` and `base`, plus the four status families. Nothing in a component points here directly; foundation values only feed the semantic tier.
+**What colors and sizes exist?** Raw values with no opinion about use. `color/brand/main` is simply `#990000`. The ramps run ultra-dark to ultra-light for `brand` and `base`, plus the four status families. Nothing in a component points here directly; foundation values only feed the semantic tier. The color primitives are hidden from the Figma library, so designers pick from the semantic and component tiers.
 
 ### Tier 2: Semantic (`text/…`, `icon/…`, `background/…`, `border/…`)
 **What is this thing for?** Each name is a role, and each role has a value for every theme (Light, Dark and Crimson). This is the tier that makes theming work: a component bound to `text/strong` gets the right color in every theme without changing.

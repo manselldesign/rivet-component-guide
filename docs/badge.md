@@ -61,27 +61,27 @@ Check these before the page goes live. Each one names who owns it.
 | Padding | `spacing/12` (12px) left and right, 0 top and bottom | n/a |
 | Corner radius | `border-radius/full` | `border-radius/full` |
 | Border (Subtle only) | 1px inside | 1px inside |
-| Outline (all badges) | 1px white outline outside the badge, `border/outline-fixed` (`#ffffff`). Same in Light, Dark and Crimson | Same |
+| Outline (all badges) | 1px white outline outside the badge, `border/outline-fixed`. Same in Light, Dark and Crimson | Same |
 | Icon | 12 × 12px, can be hidden | 12 × 12px |
 | Icon to label gap | `spacing/4` (4px) | n/a |
 | Label | `heading/xs/strong` (14 / 20px) | n/a |
 
 ### Color
 
-Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`border/outline-fixed`, `#ffffff`), so it stands out on dark and crimson backgrounds.
+Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`border/outline-fixed`), so it stands out on dark and crimson backgrounds.
 
 | Status | Style | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
-| Default | Strong | `component/badge/default-strong-background` (`#1f2528`) | none | `component/badge/default-strong-text` / `-icon` (`#ffffff`) |
-| Default | Subtle | `component/badge/default-subtle-background` (`#faf6ef`) | `component/badge/default-subtle-border` (`#edddc4`) | `component/badge/default-subtle-text` / `-icon` (`#990000`) |
-| Info | Strong | `component/badge/info-strong-background` (`#004f9e`) | none | `component/badge/info-strong-text` / `-icon` (`#ffffff`) |
-| Info | Subtle | `component/badge/info-subtle-background` (`#f5fcff`) | `component/badge/info-subtle-border` (`#9ed5fd`) | `component/badge/info-subtle-text` / `-icon` (`#004f9e`) |
-| Success | Strong | `component/badge/success-strong-background` (`#13650b`) | none | `component/badge/success-strong-text` / `-icon` (`#ffffff`) |
-| Success | Subtle | `component/badge/success-subtle-background` (`#f5fff6`) | `component/badge/success-subtle-border` (`#acee8b`) | `component/badge/success-subtle-text` / `-icon` (`#13650b`) |
-| Warning | Strong | `component/badge/warning-strong-background` (`#ff9602`) | none | `component/badge/warning-strong-text` / `-icon` (`#1f2528`) |
-| Warning | Subtle | `component/badge/warning-subtle-background` (`#fffbf0`) | `component/badge/warning-subtle-border` (`#ffd580`) | `component/badge/warning-subtle-text` / `-icon` (`#1f2528`) |
-| Danger | Strong | `component/badge/danger-strong-background` (`#cd210a`) | none | `component/badge/danger-strong-text` / `-icon` (`#ffffff`) |
-| Danger | Subtle | `component/badge/danger-subtle-background` (`#fff6f5`) | `component/badge/danger-subtle-border` (`#faa094`) | `component/badge/danger-subtle-text` / `-icon` (`#cd210a`) |
+| Default | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-text` / `-icon` |
+| Default | Subtle | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-text` / `-icon` |
+| Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-text` / `-icon` |
+| Info | Subtle | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-text` / `-icon` |
+| Success | Strong | `component/badge/success-strong-background` | none | `component/badge/success-strong-text` / `-icon` |
+| Success | Subtle | `component/badge/success-subtle-background` | `component/badge/success-subtle-border` | `component/badge/success-subtle-text` / `-icon` |
+| Warning | Strong | `component/badge/warning-strong-background` | none | `component/badge/warning-strong-text` / `-icon` |
+| Warning | Subtle | `component/badge/warning-subtle-background` | `component/badge/warning-subtle-border` | `component/badge/warning-subtle-text` / `-icon` |
+| Danger | Strong | `component/badge/danger-strong-background` | none | `component/badge/danger-strong-text` / `-icon` |
+| Danger | Subtle | `component/badge/danger-subtle-background` | `component/badge/danger-subtle-border` | `component/badge/danger-subtle-text` / `-icon` |
 
 Icon only uses the same colors as Default.
 

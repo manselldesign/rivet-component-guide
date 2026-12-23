@@ -339,6 +339,15 @@
       "use": {
         "header menu padding": "padding-block: var(--rvt-component-dropdown-header-padding-y)"
       }
+    },
+    {
+      "component": "Color primitives hidden (2026-12-23)",
+      "change": "The 38 color/* primitives are hidden from the Figma library and from every color picker; theme and component tokens still point to them, so nothing changes visually. Use theme or component tokens, never --rvt-color-* primitives, in component CSS. The last direct uses were moved to theme tokens: Feature and News card badge outlines → border/outline-fixed; Form header text → text/on-brand-fixed; status icon glyphs in Alert, Text input and Select input → new icon/on-status-strong and icon/on-warning-strong. Spec pages now name tokens only; hex codes stay in the Before (sandbox) columns.",
+      "use": {
+        "status glyph (Default, Info, Success, Danger)": "color: var(--rvt-icon-on-status-strong)",
+        "status glyph (Warning)": "color: var(--rvt-icon-on-warning-strong)",
+        "badge outline": "var(--rvt-border-outline-fixed)"
+      }
     }
   ],
   "tokens": {
@@ -1516,6 +1525,36 @@
             "codeToday": null,
             "action": "add",
             "note": "Always white in every theme. For icons and marks on a fixed crimson background, like the trident in the logo lockup."
+          },
+          {
+            "name": "icon/on-status-strong",
+            "css": "--rvt-icon-on-status-strong",
+            "light": "#ffffff",
+            "dark": "#ffffff",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-base-ultra-light",
+              "crimson": "--rvt-color-base-ultra-light"
+            },
+            "codeToday": null,
+            "action": "add",
+            "note": "Always white. The glyph inside a strong status circle or fill (Default, Info, Success, Danger): Alert, Text input and Select input status messages. 2026-12-23: new; replaces glyphs that were tied straight to color/base/ultra-light."
+          },
+          {
+            "name": "icon/on-warning-strong",
+            "css": "--rvt-icon-on-warning-strong",
+            "light": "#1f2528",
+            "dark": "#1f2528",
+            "crimson": "#1f2528",
+            "cssValue": {
+              "light": "--rvt-color-base-main",
+              "dark": "--rvt-color-base-main",
+              "crimson": "--rvt-color-base-main"
+            },
+            "codeToday": null,
+            "action": "add",
+            "note": "Always dark, for contrast on the orange Warning fill. The glyph inside the strong Warning circle: Alert, Text input and Select input status messages. 2026-12-23: new; replaces glyphs that were tied straight to color/base/main."
           },
           {
             "name": "icon/required",

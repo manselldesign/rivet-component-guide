@@ -184,7 +184,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Space below subheading, one column** | 16px (half a line) | 24px (`spacing/24`) | Increase the space |
 | **Body text, one column** | 18 / 28px (`--rvt-font-16-fluid`) | 23 / 32px, 20 / 28px on Mobile (`type/size/responsive/20-23`, line height `28-32` not in Rivet core yet) | Make body and list text larger and add a 28–32px line-height token |
 | **Body alignment, one column** | Left | Centered (the list stays left-aligned) | Center the paragraphs |
-| **Text color** | #343c42 (`--rvt-color-theme-text`) | #990000 (`text/brand`) | Set all body and list text to the brand color |
+| **Text color** | #343c42 (`--rvt-color-theme-text`) | `text/brand` | Set all body and list text to the brand color |
 | **Space between paragraphs** | 28px (one line) | 24px (`spacing/24`) | Use the token, not one line height |
 | **Space above list** | 28px (one line) | One column: 32px, 24px on Mobile (`spacing/responsive/xs`, not in Rivet core yet). Two columns: 24px (`spacing/24`) | Change the space |
 | **Bullet** | The browser's square bullet, which grows with the text | Drawn square: 8 × 8px in one column, 6 × 6px in two columns, in `icon/accent`, centered on the first line of a 16px column | Draw the bullet as a square instead of using the browser's bullet |

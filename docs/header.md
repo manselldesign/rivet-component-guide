@@ -99,7 +99,7 @@ Shared rules: Focus on every link and button in the header is a 2px `focus/ring-
 | Alignment | The text centers on the 44px tab. When it's taller than the tab, its top lines up with the tab's top and it grows down: `align-items: flex-start` on the lockup, `align-self: center` on the text column |
 | Trim | The text column is trimmed to the cap height at the top and the baseline at the bottom (`text-box`), so "centered" is centered by eye and "flush" is truly flush. Browsers without `text-box` show normal line spacing, a few pixels lower |
 | Campus | Unchanged: "Indiana University" over the campus name, centered on the tab |
-| Text color | `text/strong` for the name and "Indiana University", `text/default` for the campus name. Inverse: `color/base/ultra-light` |
+| Text color | `text/strong` for the name and "Indiana University", `text/default` for the campus name. Inverse: `text/on-brand-fixed` |
 
 ### Lockup type settings
 
@@ -139,13 +139,13 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Header padding, desktop** | `16px` top and bottom (`--rvt-size-16`); sides `clamp(16px, 4vw, 64px)` (57.6px at 1440px) | `20px` top, `24px` sides, `16px` bottom (`spacing/20`, `spacing/24`, `spacing/16`). 120px tall | Set fixed padding and drop the `clamp()` sides |
 | **Header padding, phone** | `16px` all round | `16px` top and sides, `12px` bottom (`spacing/12`) | Change the bottom to 12px |
-| **Bottom border** | None | 1px `border/default`: Light `#edddc4`, Dark `#000`, Crimson `#510606`, drawn inside | Add it. `--rvt-border` only matches on Dark (core has Light `#efdfc8`, Crimson `#000`), so `border/default` is not in Rivet core yet |
+| **Bottom border** | None | 1px `border/default` (follows the theme), drawn inside | Add it. `--rvt-border` only matches on Dark (core has Light `#efdfc8`, Crimson `#000`), so `border/default` is not in Rivet core yet |
 | **Layout, desktop** | One row: logo, nav aligned right, More, Search | Two rows: logo with the buttons and Search on the right, then the nav on its own row, aligned left, `16px` above it | Move the nav to a second row |
 | **"More" overflow button** | Collapses extra nav items into "More" | Not in the design; 7 nav items at most are suggested so all fit | To confirm: keep it only as a fallback for more than 7 items |
 | **Nav item spacing** | `8px` padding each side of each item (`--rvt-size-8`) | `24px` gap between items (`spacing/24`), no item padding | Replace the padding with a gap |
 | **Nav item height** | `32px` (link has 6px top and bottom padding) | `24px`, `4px` from the link to its menu box (`spacing/4`) | Remove the link's top and bottom padding |
 | **Menu button (chevron)** | 24 × 32px, `8px 4px` padding, no border, 16px chevron | 20 × 20px box, 1px `border/default`, 12px `rvt-chevron-down-12` | Resize it and add the border (same token note as Bottom border) |
-| **Nav link hover** | Color stays `--rvt-color-theme-text-strong` | `text/accent`: `#900` on Light, `#faf6ef` on Dark and Crimson | Add the hover color. The Dark and Crimson value is not in Rivet core yet (core gives `#fff`) |
+| **Nav link hover** | Color stays `--rvt-color-theme-text-strong` | `text/accent` (follows the theme) | Add the hover color. The Dark and Crimson value is not in Rivet core yet (core gives `#fff`) |
 | **Current section** | `--rvt-color-theme-text-accent`, underlined, `"GRAD" 150` | Weight 600 (`font/weight/600`), `text/strong`, no underline | Change the style. To confirm: no current page is set in the sandbox, so this comes from its CSS |
 | **Dropdown menu padding** | `8px 0` on the menu, `6px 16px` on each link, plus a 1px border: the text sits 17px from each edge | `16px` from the text to every edge: menu `10px 8px`, links `0 8px` in 32px rows | Change the padding |
 | **Dropdown menu border** | 1px `--rvt-border` (`#efdfc8`) | No border | Remove it |
@@ -158,7 +158,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Campus name line** | 16 / 16px, weight 350, width 50%, `3px` above (`--rvt-size-3`) | 14 / 14px (`component/lockup/campus-name`), weight 350, width 40%, `opsz` 20, `2px` above (`spacing/2`) | Change the size, width and gap |
 | **Phone top row** | Buttons centered on the logo; `16px` gap | Buttons line up with the top of the tab (6px down, `spacing/6`); at least `24px` between the logo and the buttons (`spacing/24`) | Top-align the buttons, add 6px, use a 24px gap |
 | **Phone button order** | Menu, then Search | Search, then Menu | Swap the order |
-| **Search button border, Dark and Crimson** | `#fff` (`--rvt-color-theme-text-strong`) | `#faf6ef` (`component/button/form-border`) | Use `--rvt-color-brand-extra-light`. The component token is not in Rivet core yet |
+| **Search button border, Dark and Crimson** | `#fff` (`--rvt-color-theme-text-strong`) | `component/button/form-border` | Use `--rvt-color-brand-extra-light`. The component token is not in Rivet core yet |
 
 ## CMS suggestions
 

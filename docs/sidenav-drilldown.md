@@ -107,8 +107,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Back link** | No back link shown | Back link at top: 12px chevron + parent name, `action/sm/strong` 14/20 | Add the back row |
 | **Section title** | 18/32, 600, 125% with 4/8px padding | `body/sm/strong` 16/24, 28px above, 12px below, 1px line under it | Smaller title, design spacing |
-| **Menu item** | 8px padding all round, 49px row, beige fill on the current item | 12px top/bottom, 0 sides (44px row), no fill; current item crimson text (#990000) | Remove fill, change padding |
-| **Item text** | 16/24 | `action/sm/regular` 14/20, #1f2528 | Smaller item text |
+| **Menu item** | 8px padding all round, 49px row, beige fill on the current item | 12px top/bottom, 0 sides (44px row), no fill; current item crimson text (`text/accent`) | Remove fill, change padding |
+| **Item text** | 16/24 | `action/sm/regular` 14/20, `text/strong` | Smaller item text |
 | **"Go deeper" control** | 32px bordered button with 16px chevron | 12px chevron, no button frame, 8px gap | Use a plain 12px chevron |
 | **Panel** | Full content width, no padding | 280px panel, 40px top / 24px other padding, 1px right border, white | Match the panel |
 

@@ -98,4 +98,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Name** | 48/52, 750, 87.5% | `display/lg/strong` 48/52, 700, width 100% | Weight 700, width 87.5%->100% |
 | **Credentials** | 26/28, 750, 87.5%, no space above | `display/xs/strong` 26/32, 700, 4px above (`spacing/4`) | Line height 32, add 4px |
 | **Download button** | 24px small button | 32px icon-only button (Size Small) | Larger button |
-| **Factoid row (Contact layout)** | No example | Factoid strip under the hero (1px #edddc4 borders) | Add Contact layout example |
+| **Factoid row (Contact layout)** | No example | Factoid strip under the hero (1px `border/default` borders) | Add Contact layout example |

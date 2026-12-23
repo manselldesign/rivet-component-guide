@@ -47,13 +47,13 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- |
 | Tile size | 128 × 128px, fixed |
 | Tile padding | `spacing/16` all sides |
-| Background | `component/calendar-tile/background` (`color/brand/extra-light`, #FAF6EF), the same in every theme |
+| Background | `component/calendar-tile/background`, the same in every theme |
 | Corner radius | 0 |
 | Content alignment | Centered, stacked vertically |
 | Gap between month, day and year | `spacing/12` |
-| Month | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), uppercase, `component/calendar-tile/text` (`color/brand/main`) |
-| Day | `component/number/strong` (42 / 44px, weight 825, width 150%, Roboto Flex, no tracking), trimmed to cap height, `component/calendar-tile/text` (`color/brand/main`) |
-| Year | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), `component/calendar-tile/text` (`color/brand/main`) |
+| Month | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), uppercase, `component/calendar-tile/text` |
+| Day | `component/number/strong` (42 / 44px, weight 825, width 150%, Roboto Flex, no tracking), trimmed to cap height, `component/calendar-tile/text` |
+| Year | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), `component/calendar-tile/text` |
 | Optional parts | Year can be hidden. Month and Day are always shown |
 
 ### Before and after: sandbox vs. design

@@ -55,17 +55,17 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Item border | 1px `border/default` (`#edddc4`), all sides; items share one 1px rule where they meet (no doubled line) | Same |
+| Item border | 1px `border/default`, all sides; items share one 1px rule where they meet (no doubled line) | Same |
 | Background, default | None | None |
 | Header padding | `spacing/24` all sides (24px); when open, `spacing/16` below (16px from title to body) | Same |
-| Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` (`#1f2528`) | `action/xl/strong` (18 / 24px) |
+| Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Gap, title to icon | `spacing/16` (16px) | `spacing/16` (16px) |
 | Icon | `rvt-plus` (closed) / `rvt-minus` (open), 16px, `icon/strong`, `spacing/4` above (4px) to align with first line of title | Same |
 | Whole header is the click target | Yes, rendered as a `button` | Same |
 | Body padding (open only) | `spacing/24` left, right and bottom (24px); none on top | Same |
-| Body text | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/default` (`#343c42`), text max width `layout/reading-width` (800px) | Same (16 / 24px) |
+| Body text | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, text max width `layout/reading-width` (800px) | Same (16 / 24px) |
 | Body links | `text/link`, 1px underline at rest; hover and focus `text/brand-strong` with a 2px underline, 150ms color fade (the inline link style). Underline at the font's own position, no offset | Same |
-| Background, hover | `background/tint` (`#fdfaf7`), applies to whole item, open or closed; 150ms ease-out fade | Same |
+| Background, hover | `background/tint`, applies to whole item, open or closed; 150ms ease-out fade | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the header button (`focus/ring-offset`) (global `:focus-visible`) | Same |
 
 ### Before and after: sandbox vs. design
@@ -74,9 +74,9 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Item border, Light** | `#efdfc8` (`--rvt-border`, uses `--rvt-color-brand-light`) | `#edddc4` (`border/default`) | Update the `--rvt-color-brand-light` value in Rivet tokens to `#edddc4` |
-| **Item border, Dark** | `#efdfc8`, same as Light | `#000000` (`border/default`, Dark theme) | Apply the theme class so `--rvt-border` follows the theme |
-| **Item border, Crimson** | `#efdfc8`, same as Light | `#510606` (`border/default` on Crimson) | Rivet core's Crimson border is black; use `--rvt-color-brand-extra-dark` in Crimson |
+| **Item border, Light** | `#efdfc8` (`--rvt-border`, uses `--rvt-color-brand-light`) | `border/default` | Update the `--rvt-color-brand-light` value in Rivet tokens to `#edddc4` |
+| **Item border, Dark** | `#efdfc8`, same as Light | `border/default` (Dark theme) | Apply the theme class so `--rvt-border` follows the theme |
+| **Item border, Crimson** | `#efdfc8`, same as Light | `border/default` (Crimson theme) | Rivet core's Crimson border is black; use `--rvt-color-brand-extra-dark` in Crimson |
 | **Title width** | 125% (`--rvt-font-width-expanded`, built into `--rvt-font-18-fluid-bold`) | 110% (`font/width/semi-expanded`) | Keep `--rvt-font-18-fluid-bold`, set the width to `--rvt-font-width-semi-expanded`. A semi-expanded bold fluid token is not in Rivet core yet |
 | **Space under the title, open** | 24px (`--rvt-spacing-md` padding under the header button) | 16px (`spacing/16`) | When an item is open, set the header button's bottom padding to `--rvt-spacing-sm`. Closed items keep `--rvt-spacing-md` |
 | **Semi-expanded width value** | 112.5% (`--rvt-font-width-semi-expanded` is the CSS keyword `semi-expanded`) | 110% | Update the `--rvt-font-width-semi-expanded` value in Rivet tokens to `110%` |

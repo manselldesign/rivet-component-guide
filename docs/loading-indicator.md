@@ -68,7 +68,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson circles in a ring (`icon/accent` #990000), each 20% of the size: X-small 24px (4.8px circles), Large 48px (9.6px), X-large 64px (12.8px); with reduced motion the circles hold at 80% scale | Rebuild as the dotted loader |
+| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson circles in a ring (`icon/accent`), each 20% of the size: X-small 24px (4.8px circles), Large 48px (9.6px), X-large 64px (12.8px); with reduced motion the circles hold at 80% scale | Rebuild as the dotted loader |
 | **Sizes** | xxs, xs, sm, md, lg | X-small, Large, X-large | Use the shared size words: `size="x-small"`, `"large"`, `"x-large"` (24 / 48 / 64px) |
 
 The loader is the only component allowed to animate, so it ships with motion.

@@ -92,7 +92,7 @@ Check these before the page goes live. Each one names who owns it.
 | Columns | Full width: four across (two by two when the group is under 960px wide). Side nav: two across | One column |
 | Dividers between stats | 1px `border/default` between columns; no outer left or right border | None; stacked stats are separated by the horizontal lines |
 | Stat padding | `spacing/responsive/2xl` top and bottom (64px); `spacing/responsive/xs` (32px) after a divider and on the right; none before the first stat in a row | `spacing/responsive/2xl` top and bottom (48px), no side padding |
-| Sticker (optional, on by default) | 64 x 64px, `color/brand/light` circle, `color/base/ultra-light` fill, `color/brand/main` art; the same in every theme. Decorative, hidden from screen readers | Same |
+| Sticker (optional, on by default) | 64 x 64px; the sticker keeps its own fixed colors in every theme (white fill, cream circle, crimson art). Decorative, hidden from screen readers | Same |
 | Sticker to number | `spacing/24` (24px) | `spacing/24` (24px) |
 | Number | `component/number/strong` (42 / 44px, weight 825, width 150%), `text/brand`; trimmed to cap height and baseline (`text-box: trim-both cap alphabetic`), so it measures 30px tall | Same |
 | Number to description | `spacing/16` (16px) | `spacing/16` (16px) |

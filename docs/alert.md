@@ -78,7 +78,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Background | `background/{status}-subtle` | Same |
 | Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
 | Title row | Icon and title side by side, `spacing/8` (8px) gap, top-aligned | Same |
-| Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered | Same |
+| Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered, glyph `icon/on-status-strong` (`icon/on-warning-strong` on Warning) | Same |
 | Title | `heading/md/strong` (20 / 24px), `text/{status}`, no top padding: its 24px line matches the 24px icon, so they center | Same |
 | Title colors | Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger`, Default `text/brand` | Same |
 | Close button | 16px icon, `icon/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
@@ -97,8 +97,8 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Button height | `component/button/height-medium` (40px) | Same |
 | Button padding | `spacing/16` (16px) left and right | Same |
 | Button label | `action/lg/strong` (16 / 24px) | Same |
-| Primary button | `component/button/form-background` (`#1f2528`), label `text/knockout` | Same |
-| Secondary button | 1px `component/button/form-border` (`#1f2528`), label `component/button/form-text` | Same |
+| Primary button | `component/button/form-background`, label `text/knockout` | Same |
+| Secondary button | 1px `component/button/form-border`, label `component/button/form-text` | Same |
 
 ### Inline
 
@@ -108,7 +108,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Gap | `spacing/4` (4px) icon to text. Icon and text top-aligned | Same |
 | Background | `background/{status}-subtle` | Same |
 | Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
-| Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered, in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
+| Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered (`icon/on-status-strong`; `icon/on-warning-strong` on Warning), in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
 | Message | `body/xs/regular` (14 / 20px), `text/default`, 2px top padding so the first line centers on the 24px icon, hugs its text, max width 500px | `body/xs/regular` (14 / 20px), fills the width and wraps. With a close button, max width 280px so the text clears the button |
 | Close button | 12px icon, `icon/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 
@@ -124,23 +124,23 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title size** | Fluid 18 to 20px on 24 to 28px line height (`--rvt-font-18-fluid-bold`) | 20px on 24px line height at every screen size (`type/size/20`, `type/line-height/24`) | Drop the fluid font |
 | **Title weight** | 600 (`--rvt-font-weight-bold`) | 700 (not in Rivet core yet) | Add a 700 weight to Rivet tokens |
 | **Title width** | 125% (`--rvt-font-width-expanded`) | 110% (`font/width/semi-expanded`) | Swap the width token |
-| **Close icon color** | The status color | `#1f2528` (`color/base/main`) | Change the color token |
-| **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover: Light `#000000` (`color/base/ultra-dark`), Dark and Crimson `#edddc4` (`color/brand/light`), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
+| **Close icon color** | The status color | `icon/strong` | Change the color token |
+| **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover, `component/button/form-text-hover` (follows the theme), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
 | **Close icon position** | About 25px from the top and right edges | 16px from the top and right edges | Move it in |
 | **Close button visibility** | On all five statuses | Info and Success only | Remove it from Warning, Danger and Default |
-| **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `color/base/body`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
+| **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `icon/default`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
 | **List item gap** | 4px (`--rvt-spacing-xxs`) | 8px (`spacing/8`) | Change the gap token |
 | **Description max width** | None | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
 | **Buttons** | `rvt-button--medium`: 32px tall, 14 / 20px label (`--rvt-font-14-bold`) | 40px tall (`component/button/height-medium`), 16 / 24px label (`action/lg/strong`), 16px side padding | Rivet core has 48, 32 and 24px buttons; add a 40px size to Rivet tokens |
 | **Space between buttons** | 8px (`--rvt-spacing-xs`) | 16px (`spacing/16`) | Change the gap token |
 | **Buttons, Mobile** | Side by side, wrapping | Stacked, 16px apart (`spacing/16`) | Stack the buttons on Mobile |
-| **Dark theme** | Stays light (the alert resets itself to the Light theme) | Background `#000000` (`color/base/ultra-dark`); title, text, bullets and close icon `#ffffff` (`color/base/ultra-light`); border and icon keep the status colors | Remove the Light theme reset so the alert follows the theme |
-| **Crimson theme** | Stays light | Background `#420505` (`brand-ultra-dark`, not in Rivet core yet); text `#ffffff` (`color/base/ultra-light`) | Add the token, then theme the alert the same way as Dark |
+| **Dark theme** | Stays light (the alert resets itself to the Light theme) | Background `background/brand-subtle` (black on Dark); title, text, bullets and close icon follow their theme tokens and turn white; border and icon keep the status colors | Remove the Light theme reset so the alert follows the theme |
+| **Crimson theme** | Stays light | Background `background/brand-subtle` (darkest crimson on Crimson, not in Rivet core yet); text follows its theme tokens and turns white | Add the token, then theme the alert the same way as Dark |
 | **Inline message text** | 16 / 24px (`--rvt-font-16`) | 14 / 20px (`body/xs/regular`) | Swap the font token |
 | **Inline icon glyph** | 16px | 12px (`size/icon/sm`), centered in the 24px circle | Shrink the glyph |
 | **Inline message top padding** | None | 2px, so the first line centers on the 24px icon | Add after the font change |
 | **Inline message max width** | None | Desktop 500px; Mobile fills the width, 280px with a close button | Add the max widths |
-| **Inline close button** | Not built | 12px close icon (`size/icon/sm`), `#1f2528` (`color/base/main`), 4px from top and right, Info and Success only, same hover as above | Add the close button |
+| **Inline close button** | Not built | 12px close icon (`size/icon/sm`), `icon/strong`, 4px from top and right, Info and Success only, same hover as above | Add the close button |
 | **Inline, Dark and Crimson** | Stays light | Same theming as the Default alert | Same fix as above |
 
 ## CMS suggestions

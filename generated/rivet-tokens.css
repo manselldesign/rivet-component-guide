@@ -350,6 +350,8 @@
 	--rvt-icon-link-strong: var(--rvt-color-base-main);
 	--rvt-icon-knockout: var(--rvt-color-base-ultra-light);
 	--rvt-icon-on-brand-fixed: var(--rvt-color-base-ultra-light);
+	--rvt-icon-on-status-strong: var(--rvt-color-base-ultra-light); /* glyph on strong Default/Info/Success/Danger fills, every theme */
+	--rvt-icon-on-warning-strong: var(--rvt-color-base-main); /* glyph on the strong Warning fill, every theme */
 	--rvt-icon-required: var(--rvt-color-status-danger-main);
 	--rvt-icon-strong: var(--rvt-color-base-main);
 	--rvt-icon-success: var(--rvt-color-status-success-main);
@@ -524,6 +526,8 @@
 	--rvt-icon-link-strong: var(--rvt-color-brand-extra-light);
 	--rvt-icon-knockout: var(--rvt-color-base-main);
 	--rvt-icon-on-brand-fixed: var(--rvt-color-base-ultra-light);
+	--rvt-icon-on-status-strong: var(--rvt-color-base-ultra-light); /* glyph on strong Default/Info/Success/Danger fills, every theme */
+	--rvt-icon-on-warning-strong: var(--rvt-color-base-main); /* glyph on the strong Warning fill, every theme */
 	--rvt-icon-required: var(--rvt-color-status-danger-container);
 	--rvt-icon-strong: var(--rvt-color-base-ultra-light);
 	--rvt-icon-success: var(--rvt-color-base-ultra-light);
@@ -698,6 +702,8 @@
 	--rvt-icon-link-strong: var(--rvt-color-brand-extra-light);
 	--rvt-icon-knockout: var(--rvt-color-brand-main);
 	--rvt-icon-on-brand-fixed: var(--rvt-color-base-ultra-light);
+	--rvt-icon-on-status-strong: var(--rvt-color-base-ultra-light); /* glyph on strong Default/Info/Success/Danger fills, every theme */
+	--rvt-icon-on-warning-strong: var(--rvt-color-base-main); /* glyph on the strong Warning fill, every theme */
 	--rvt-icon-required: var(--rvt-color-status-danger-container);
 	--rvt-icon-strong: var(--rvt-color-base-ultra-light);
 	--rvt-icon-success: var(--rvt-color-base-ultra-light);

@@ -102,6 +102,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Option text color** | #343c42 | `text/strong` #1f2528 (same as Checkbox option labels) | Darken radio labels |
+| **Option text color** | #343c42 | `text/strong` (same as Checkbox option labels) | Darken radio labels |
 | **Group label, spacing** | Same as Checkbox | Same as Checkbox | See Checkbox rows |
 | **Status message** | No example | Alert above the options | Add status examples |
