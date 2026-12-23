@@ -179,6 +179,22 @@ In code: compare each section's theme with the one before and after it, and add 
 - **Paragraph spacing** (`--rvt-type-paragraph-spacing-xs` to `-06`: 16, 24, 32, 40, 48, 64; steps 03 and 04 are 24 and 32 on Mobile) is the space between paragraphs inside a text style.
 - **Radius:** `border-radius/sm` 2, `/md` 4, `/lg` 8, `/full` (pills, circles).
 
+## Component sizes
+
+Every sized control uses one scale. A size name always means the same height, so a Medium button sits flush beside a Medium field.
+
+| Size | Height | Token | Code | Used by |
+| --- | --- | --- | --- | --- |
+| Large | 48px | `control/height/large` | `size="large"` | Button, action link, text input, select input, input group, contained tabs (Desktop) |
+| Medium (default) | 40px | `control/height/medium` | `size="medium"`, or leave `size` off | All of the above, plus switch and contained tabs (Mobile) |
+| Small | 32px | `control/height/small` | `size="small"` | Button, action link, fields, input group, switch, segmented tabs |
+| X-small | 24px | `control/height/x-small` | `size="x-small"` | Button, action link, social links, switch |
+
+- **Name sizes in words.** Use Large, Medium, Small and X-small, never Lg, Md, Sm or Xs. In code, the same words are lowercase (`x-small`), like the CSS `font-size` keywords.
+- **Component height tokens point here.** `component/button/height-*`, `component/input/height-*` and `component/tabs/container-height-*` all use the same size words and point to `control/height/*`. Change a height once and every control follows.
+- **Sizes outside the control scale use the same words.** The loading indicator is X-small (24px), Large (48px) or X-large (64px). Text components such as List and Text essay follow the type scale: Medium = `base`, Small = `sm`, X-small = `xs`, Large = `lg`.
+- **Avatars keep pixel names** (32px to 224px), because they have more sizes than the scale.
+
 ## Page containers
 
 How every page is built, from the outside in: the window, the header and footer, the page box, then the content and text inside it. Same rules on every page and every layout.
@@ -363,7 +379,7 @@ The tokens are built in three tiers. Each tier answers a different question, and
 Two rules keep this tier honest. A semantic token only ever points at a foundation token, never at a hex value. And `brand` means identity, while `accent` means "you can click this"; they look the same in Light and part ways in Dark and Crimson.
 
 ### Tier 3: Component (`component/<name>/…`)
-**What is special about this one component?** Created only when a component needs something the semantic tier cannot say: a value that differs from the generic role per theme (`component/tabs/text-selected`, `component/tabs/text-hover`) or a size that belongs to one component (`component/tabs/segmented-height`, `component/button/height-md`). Component tokens alias semantic tokens, never raw colors. They are the exception, not the habit.
+**What is special about this one component?** Created only when a component needs something the semantic tier cannot say: a value that differs from the generic role per theme (`component/tabs/text-selected`, `component/tabs/text-hover`) or a size that belongs to one component (`component/tabs/segmented-height`, `component/button/height-medium`). Component tokens alias semantic tokens, never raw colors. They are the exception, not the habit.
 
 ### Reading any token
 Every name is `tier / role / modifier`. `text/link-subtle` reads as "a text color, for links, the quiet version." When a new need comes up: if it can be named with an existing role, it is semantic; if it only makes sense inside one component, it is a component token; if it is a brand-new color, it goes in foundation first and gets a semantic name second. In code every token is `--rvt-` plus the Figma name with `/` turned into `-`, and the full list is in the [token guide](#token-changes).

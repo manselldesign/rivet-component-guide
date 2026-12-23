@@ -4,7 +4,7 @@
 
 /* Renamed 2026-12-20 (size names match heights: Md = 40px everywhere). */
 :root {
-	--rvt-component-tabs-container-height-sm: var(--rvt-component-tabs-container-height-md);
+	--rvt-component-tabs-container-height-sm: var(--rvt-component-tabs-container-height-medium);
 }
 
 /* Renamed 2026-12-09 (token cleanup). */
@@ -123,4 +123,14 @@
 	--rvt-color-theme-text-inverse: var(--rvt-text-inverse);
 	--rvt-color-theme-text-strong: var(--rvt-background-inverse-contrast);
 	--rvt-color-theme-ui: var(--rvt-background-muted);
+	/* 2026-12-23: size names spelled out (Large 48, Medium 40, Small 32, X-small 24) */
+	--rvt-component-button-height-xs: var(--rvt-component-button-height-x-small);
+	--rvt-component-button-height-sm: var(--rvt-component-button-height-small);
+	--rvt-component-button-height-md: var(--rvt-component-button-height-medium);
+	--rvt-component-button-height-lg: var(--rvt-component-button-height-large);
+	--rvt-component-input-height-sm: var(--rvt-component-input-height-small);
+	--rvt-component-input-height-md: var(--rvt-component-input-height-medium);
+	--rvt-component-input-height-lg: var(--rvt-component-input-height-large);
+	--rvt-component-tabs-container-height-lg: var(--rvt-component-tabs-container-height-large);
+	--rvt-component-tabs-container-height-md: var(--rvt-component-tabs-container-height-medium);
 }

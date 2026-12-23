@@ -68,7 +68,7 @@ Shared rules: 1px `component/input/border` border on all sides, no radius. The b
 
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
-| Field height | `component/input/height-lg` (48px) | `component/input/height-md` (40px) | `component/input/height-sm` (32px) |
+| Field height | `component/input/height-large` (48px) | `component/input/height-medium` (40px) | `component/input/height-small` (32px) |
 | Field padding | `spacing/12` on the text side (12px), `spacing/0` on the button or label side | `spacing/12` (12px), `spacing/0` | `spacing/8` (8px), `spacing/0` |
 | Field text | `body/sm/regular` (16 / 24px) | `body/sm/regular` (16 / 24px) | `body/xs/regular` (14 / 20px) |
 | Gap, leading icon to text | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
@@ -84,6 +84,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Attached button height** | 40px inside a 48px field | 48px, same height as the field (Size Lg) | Match the button to the field size |
+| **Attached button height** | 40px inside a 48px field | 48px, same height as the field (Size Large) | Match the button to the field size |
 | **Prepended dropdown button** | 40px | 48px | Same |
 | **Visible label** | Visually hidden label | Type=Label shows `heading/sm/strong` 16/20 label above, 8px gap | To confirm: show the label in the Label examples |

@@ -105,7 +105,7 @@ Rule: each list hub row stays centered between its lines at every type size (the
 | Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below. Optional | Same | Same |
 | Title | `display/xs/strong`, `text/brand`. Fluid by text column: 20 / 24 at 280px up to 26 / 32 at 480px | Same rule (about 21 to 24px) | Fluid by billboard width: 20 / 24 at 375px, about 22 / 28 at 799px |
 | Description | `body/sm/regular`, `text/default`, `spacing/16` above. Fluid by text column: 14 / 20 at 280px up to 16 / 24 at 480px | Same rule (14 or 15px) | 16 / 24 |
-| Single link | `rvt-link` Large, `component/button/height-lg` (48px), `spacing/responsive/xs` above | Same | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
+| Single link | `rvt-link` Large, `component/button/height-large` (48px), `spacing/responsive/xs` above | Same | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
 | Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above, items `spacing/12` above and below; no line below the last item and no padding under it. Title fluid like the description | Items `spacing/8` above and below | Items `spacing/12`, full width, `spacing/responsive/xs` (24px) sides and below |
 
 ### Before and after: sandbox vs. design

@@ -11,7 +11,7 @@ A ring of eight small circles that grow and fade in turn, to show something is o
 ## When to use it
 - When something takes longer than about a second, like loading search results or saving a form
 - In the spot where the content will appear, so people know where to look
-- Inside a button or small area with the Sm size, like "Submit" while a form sends
+- Inside a button or small area with the X-small size, like "Submit" while a form sends
 
 ## When not to use it
 - Quick changes that finish in under a second. The flash is more distracting than helpful
@@ -22,9 +22,9 @@ A ring of eight small circles that grow and fade in turn, to show something is o
 ## Types
 
 ### Size
-- **Sm (24px):** Inside buttons, form fields and other tight spaces
-- **Md (48px):** In most cases, like a card or a section that's loading
-- **Lg (64px):** When a whole page or a large area is loading
+- **X-small (24px):** Inside buttons, form fields and other tight spaces
+- **Large (48px):** In most cases, like a card or a section that's loading
+- **X-large (64px):** When a whole page or a large area is loading
 
 ### Reduced motion
 With reduced motion on, the circles stop growing and only fade, in a slower wave. People still see that something is happening.
@@ -53,8 +53,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Element | Default | Reduced motion |
 | --- | --- | --- |
 | Wrapper | `role="status"` with a visually hidden label ("Loading" or what's loading). Square, no padding, no fill | Same |
-| Size | Sm 24px, Md 48px (default), Lg 64px | Same |
-| Circles | 8 circles, each 20% of the size (Sm 4.8px, Md 9.6px, Lg 12.8px), `border-radius/full`, `aria-hidden="true"` | Same circles, held at 80% scale |
+| Size | X-small 24px, Large 48px (default), X-large 64px | Same |
+| Circles | 8 circles, each 20% of the size (X-small 4.8px, Large 9.6px, X-large 12.8px), `border-radius/full`, `aria-hidden="true"` | Same circles, held at 80% scale |
 | Placement | Evenly spaced in a ring, every 45°, starting at the top. Each circle's center sits 40% of the size from the middle | Same |
 | Color | `icon/accent`, so it follows the theme | Same |
 | Motion | Each circle grows from 60% to full size and fades from 50% to full opacity, then eases back and rests. One loop is 1.6s, `cubic-bezier(.45, 0, .55, 1)`: up over the first 25%, back down by 50%, resting for the rest. Circles start 0.2s apart, clockwise from the top | Opacity only: 35% to full and back. One loop is 2.4s: up over the first 30%, back down for the rest. Circles start 0.3s apart, clockwise |
@@ -68,7 +68,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson circles in a ring (`icon/accent` #990000), each 20% of the size: Sm 24px (4.8px circles), Md 48px (9.6px), Lg 64px (12.8px); with reduced motion the circles hold at 80% scale | Rebuild as the dotted loader |
-| **Sizes** | xxs, xs, sm, md, lg | Sm, Md, Lg | Align size names |
+| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson circles in a ring (`icon/accent` #990000), each 20% of the size: X-small 24px (4.8px circles), Large 48px (9.6px), X-large 64px (12.8px); with reduced motion the circles hold at 80% scale | Rebuild as the dotted loader |
+| **Sizes** | xxs, xs, sm, md, lg | X-small, Large, X-large | Use the shared size words: `size="x-small"`, `"large"`, `"x-large"` (24 / 48 / 64px) |
 
 The loader is the only component allowed to animate, so it ships with motion.

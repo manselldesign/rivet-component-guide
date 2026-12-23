@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-20-tab-sizes">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-size-names">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -745,7 +745,7 @@ body.is-frame .site-header__builder{display:none}
 
 /* ---------- rvt-tabs, Type=Contained (Tabs page, Developer spec checklist) ----------
    Tab row: tabs share the width equally; one shared 1px border/default rule between tabs (the second tab on drops its touching border).
-   Tab: component/tabs/container-height-lg (48px), spacing/responsive/xs sides, action/lg/regular text/strong, label centered.
+   Tab: component/tabs/container-height-large (48px), spacing/responsive/xs sides, action/lg/regular text/strong, label centered.
    Selected: background/brand fill inside the border, action/lg/strong component/tabs/text-selected. Hover (unselected): background/tint fill, label unchanged.
    Focus: 2px border/accent-strong outline outside the tab, no offset.
    Panel: spacing/responsive/lg padding, 1px border/default left, right and bottom drawn inside (inset shadow), so it doesn't add to the size.
@@ -754,7 +754,7 @@ body.is-frame .site-header__builder{display:none}
    Width: every Roboto Flex style here is font/width/semi-expanded (110%), set AFTER each font shorthand; the heading adds the heading axes. */
 .rvt-tabs--contained{display:flex;flex-direction:column;width:100%}
 .rvt-tabs--contained .rvt-tabs__list{display:flex;margin:0;padding:0}
-.rvt-tabs__item{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:var(--rvt-component-tabs-container-height-lg);padding:0 var(--rvt-spacing-responsive-xs);margin:0;
+.rvt-tabs__item{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:var(--rvt-component-tabs-container-height-large);padding:0 var(--rvt-spacing-responsive-xs);margin:0;
   border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-strong);
   font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);white-space:nowrap;text-align:center;
   cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -779,7 +779,7 @@ body.is-frame .site-header__builder{display:none}
 @media (max-width:767px){
   .rvt-tabs--contained{padding:0 var(--rvt-spacing-24)}
   .rvt-tabs--contained .rvt-tabs__list{flex-direction:column}
-  .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-md);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-medium);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-tabs__item+.rvt-tabs__item{border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-top:0}
   .rvt-tabs__item[aria-selected="true"]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-tabs__panel{padding:var(--rvt-spacing-responsive-xs)}
@@ -809,7 +809,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-subnav__scroll::-webkit-scrollbar{display:none}
 .rvt-subnav__list{display:flex;flex:1 0 auto;width:max-content;margin:0;padding:0;list-style:none}
 .rvt-subnav__item{margin:0;padding:0;flex:none}
-.rvt-subnav__link{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-24);
+.rvt-subnav__link{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-24);
   color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;text-align:center;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:color var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
@@ -827,7 +827,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:calc(-1 * var(--rvt-focus-ring-width));z-index:3}
 /* Scroll fade: shared with tables, see "Scroll fade" in the rvt-table block. */
 @media (max-width:767px){
-  .rvt-subnav__link{height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-16)}
+  .rvt-subnav__link{height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-16)}
 }
 @media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon{transition:none}}
 
@@ -1020,9 +1020,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 @media (max-width:767px){.demo-control--end{margin-left:0}}
 /* rvt-select-input (no helper text): 1px component/input/border, no fill, no radius, spacing/12 sides, body/sm/regular component/input/text,
    16px chevron-down in component/input/icon, spacing/8 from the value. Focus = 2px border/accent-strong ring, no offset.
-   Size Medium: component/input/height-md (40px) on every screen, the same height as the Segmented tabs beside it. Width: 300px; it shrinks to fit narrow screens. */
+   Size Medium: component/input/height-medium (40px) on every screen, the same height as the Segmented tabs beside it. Width: 300px; it shrinks to fit narrow screens. */
 .rvt-select{position:relative;display:flex;align-items:center;width:300px;max-width:100%}
-.rvt-select__input{width:100%;height:var(--rvt-component-input-height-md);max-width:100%;margin:0;
+.rvt-select__input{width:100%;height:var(--rvt-component-input-height-medium);max-width:100%;margin:0;
   padding:0 calc(var(--rvt-spacing-12) + var(--rvt-spacing-16) + var(--rvt-spacing-8)) 0 var(--rvt-spacing-12);
   border:var(--rvt-border-width-thin) solid var(--rvt-component-input-border);border-radius:0;background:transparent;color:var(--rvt-component-input-text);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
@@ -1102,10 +1102,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 /* Size: Extra-large and Large use action/lg/strong and 16px icons; Medium and Small use action/sm/strong and 12px icons (icon-only Medium keeps 16px). */
-.rvt-button--lg{--btn-h:var(--rvt-component-button-height-lg);--btn-px:var(--rvt-spacing-16)}
-.rvt-button--md{--btn-h:var(--rvt-component-button-height-md);--btn-px:var(--rvt-spacing-16)}
-.rvt-button--sm{--btn-h:var(--rvt-component-button-height-sm);--btn-px:var(--rvt-spacing-12)}
-.rvt-button--xs{--btn-h:var(--rvt-component-button-height-xs);--btn-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-button--lg{--btn-h:var(--rvt-component-button-height-large);--btn-px:var(--rvt-spacing-16)}
+.rvt-button--md{--btn-h:var(--rvt-component-button-height-medium);--btn-px:var(--rvt-spacing-16)}
+.rvt-button--sm{--btn-h:var(--rvt-component-button-height-small);--btn-px:var(--rvt-spacing-12)}
+.rvt-button--xs{--btn-h:var(--rvt-component-button-height-x-small);--btn-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
 .rvt-button--sm,.rvt-button--xs{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-button--sm svg,.rvt-button--xs svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .rvt-button--icon-only{width:var(--btn-h);padding:0}
@@ -1151,10 +1151,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-link svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--lnk-icon);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 /* Size: Extra-large and Large use action/lg/strong and 16px arrows; Medium and Small use action/sm/strong and 12px arrows (icon-only Medium keeps 16px). */
-.rvt-link--lg{--lnk-h:var(--rvt-component-button-height-lg);--lnk-px:var(--rvt-spacing-16)}
-.rvt-link--md{--lnk-h:var(--rvt-component-button-height-md);--lnk-px:var(--rvt-spacing-16)}
-.rvt-link--sm{--lnk-h:var(--rvt-component-button-height-sm);--lnk-px:var(--rvt-spacing-12)}
-.rvt-link--xs{--lnk-h:var(--rvt-component-button-height-xs);--lnk-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-link--lg{--lnk-h:var(--rvt-component-button-height-large);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--md{--lnk-h:var(--rvt-component-button-height-medium);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--sm{--lnk-h:var(--rvt-component-button-height-small);--lnk-px:var(--rvt-spacing-12)}
+.rvt-link--xs{--lnk-h:var(--rvt-component-button-height-x-small);--lnk-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
 .rvt-link--sm,.rvt-link--xs{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-link--sm svg,.rvt-link--xs svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .rvt-link--icon-only{width:var(--lnk-h);padding:0}
@@ -1229,8 +1229,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 /* Bullet: 6px icon/default square, centered in a 24px-tall slot so it sits on the first line. */
 .rvt-alert__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-default)}
 .rvt-alert__actions{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-8) 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8))}
-/* rvt-button, Form, Medium: component/button/height-md (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Style Strong, Secondary = Style Normal. */
-.rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-md);margin:0;padding:0 var(--rvt-spacing-16);
+/* rvt-button, Form, Medium: component/button/height-medium (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Style Strong, Secondary = Style Normal. */
+.rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-medium);margin:0;padding:0 var(--rvt-spacing-16);
   border:0;border-radius:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1270,7 +1270,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Circle 20px: unchecked 1px border/strong ring, no fill; checked 1px border/accent ring with a background/brand dot.
    Focus: 2px border/accent-strong ring right outside the circle (24px), no offset. Disabled: the circle at 40% opacity. The label sits spacing/8 above the options, as on the other two controls; the group
    reserves the same 40px as the tabs and dropdown beside it so the three labels line up, with the options at the top of that space. */
-.rvt-radio-group{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:var(--rvt-spacing-24);row-gap:var(--rvt-spacing-12);min-height:var(--rvt-component-input-height-md)}
+.rvt-radio-group{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:var(--rvt-spacing-24);row-gap:var(--rvt-spacing-12);min-height:var(--rvt-component-input-height-medium)}
 .rvt-radio{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);cursor:pointer;color:var(--rvt-text-strong);
   font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-radio__input{box-sizing:border-box;flex:none;position:relative;width:20px;height:20px;margin:0;border:var(--rvt-border-width-thin) solid var(--rvt-border-strong);border-radius:var(--rvt-border-radius-full);
@@ -1312,9 +1312,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-billboard__desc{margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
-/* rvt-button, Link, Normal, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
+/* rvt-button, Link, Normal, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
    Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px border/accent-strong, 2px offset. */
-.rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1411,10 +1411,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
-/* rvt-link, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside, square corners.
+/* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside, square corners.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-hero-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1486,10 +1486,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-feature__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-feature__actions{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
-/* rvt-link, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+/* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-feature__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-hero-feature__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1579,10 +1579,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__inner>.rvt-hero-crumbs{grid-area:crumbs;min-width:0}
 .rvt-hero-profile__text{grid-area:text}
 .rvt-hero-profile__media{grid-area:media}
-/* Download button: rvt-button Form, Small, icon only. 32px square (component/button/height-sm), 1px component/button/form-border drawn inside,
+/* Download button: rvt-button Form, Small, icon only. 32px square (component/button/height-small), 1px component/button/form-border drawn inside,
    16px rvt-download in component/button/form-text. Hover form border-hover + form text-hover. Focus 2px border/accent-strong, 2px outside. 150ms ease-out. */
 .rvt-hero-profile__download{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;
-  width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);
+  width:var(--rvt-component-button-height-small);height:var(--rvt-component-button-height-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);color:var(--rvt-component-button-form-text);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__download svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-hero-profile__download:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
@@ -1611,7 +1611,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
 /* rvt-link, Large (the same as Hero – Callout): Strong background/brand + on-brand-alt, hover background/accent; Normal 1px border/accent drawn inside,
    text/accent + icon/accent, hover border/accent-strong + text/brand-strong + icon/accent-strong. spacing/8 to the 16px arrow. 150ms ease-out. */
-.rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1637,9 +1637,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__value a{color:var(--rvt-text-accent);text-decoration:underline;overflow-wrap:anywhere;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__value a:hover{color:var(--rvt-text-brand-strong)}
 .rvt-hero-profile__value a:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-/* Social: 24px square icon links (component/button/height-xs), 1px border/accent drawn inside, 12px icon/accent glyph, spacing/8 apart; hover border/accent-strong + icon/accent-strong. */
+/* Social: 24px square icon links (component/button/height-x-small), 1px border/accent drawn inside, 12px icon/accent glyph, spacing/8 apart; hover border/accent-strong + icon/accent-strong. */
 .rvt-hero-profile__social{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
-.rvt-hero-profile__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-xs);height:var(--rvt-component-button-height-xs);
+.rvt-hero-profile__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
@@ -1699,10 +1699,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-split__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
-/* rvt-link, Large: component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+/* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-split__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-hero-split__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1785,10 +1785,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
-/* rvt-link, Large (the same buttons as every hero): component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+/* rvt-link, Large (the same buttons as every hero): component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
    Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
    hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
-.rvt-hero-statement__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-hero-statement__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -1920,9 +1920,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-callout__desc{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--callout-desc);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-xs)}
-/* rvt-button, Link, Normal, Large (same as the billboard's single link): component/button/height-lg, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
+/* rvt-button, Link, Normal, Large (same as the billboard's single link): component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
    Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px border/accent-strong, 2px offset. */
-.rvt-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-lg);padding:0 var(--rvt-spacing-16);
+.rvt-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -2323,7 +2323,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
      Holiday note body/xs/italic, slanted with the font's slnt axis (-10, font/slant/standard), with a body/xs/strong text/required asterisk. 289px wide in the Horizontal column, full width in Vertical.
    Social: spacing/24 above, "Social:" tag/sm/regular text/default, spacing/16 to the icons. rvt-link Social, Extra-small: 24px square, 1px border/accent drawn inside,
      12px icon/accent glyph, spacing/8 apart. Hover border/accent-strong + icon/accent-strong. Focus 2px border/accent-strong, no offset.
-   Buttons: spacing/24 above, stacked spacing/8 apart, each hugging its label. rvt-link Normal, Medium: component/button/height-md, spacing/16 sides,
+   Buttons: spacing/24 above, stacked spacing/8 apart, each hugging its label. rvt-link Normal, Medium: component/button/height-medium, spacing/16 sides,
      spacing/8 to the 16px arrow (Internal = arrow right, External = arrow up-right), 1px border/accent drawn inside, action/lg/strong text/accent.
      Hover border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus 2px border/accent-strong, no offset.
    Under 768px Horizontal stacks exactly like Vertical. */
@@ -2383,7 +2383,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__social-label{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-card-contact__social-list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
-.rvt-card-contact__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-xs);height:var(--rvt-component-button-height-xs);
+.rvt-card-contact__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
@@ -2391,7 +2391,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-card-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
 /* Buttons never run past the card: they stop at the card's width and long labels wrap (2026-12-07). */
-.rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);max-width:100%;min-height:var(--rvt-component-button-height-md);padding:var(--rvt-spacing-8) var(--rvt-spacing-16);
+.rvt-card-contact__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);max-width:100%;min-height:var(--rvt-component-button-height-medium);padding:var(--rvt-spacing-8) var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;overflow-wrap:break-word;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -2461,7 +2461,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    spacing/8 between the label, message and field block (Small with no message: spacing/4); helper text sits spacing/4 above the field.
    Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border, no fill, no radius. 16px chevron-down in component/input/icon,
    spacing/8 from the value. Focus: 2px border/accent-strong ring right outside the field, no offset. No hover state. Sizes don't change on Mobile.
-   Large: component/input/height-lg (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
+   Large: component/input/height-large (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
 /* rvt-switch (Figma Switch page, rvt-switch set). A square track with a white knob that slides to the side it's set to.
    Track: Off text/strong, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
@@ -2506,9 +2506,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-switch:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 @media (prefers-reduced-motion:reduce){.rvt-switch,.rvt-switch__knob{transition:none}}
 .rvt-select-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
-.rvt-select-input{--si-height:var(--rvt-component-input-height-lg);--si-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
-.rvt-select-input--md{--si-height:var(--rvt-component-input-height-md)}
-.rvt-select-input--sm{--si-height:var(--rvt-component-input-height-sm);--si-side:var(--rvt-spacing-8)}
+.rvt-select-input{--si-height:var(--rvt-component-input-height-large);--si-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-select-input--md{--si-height:var(--rvt-component-input-height-medium)}
+.rvt-select-input--sm{--si-height:var(--rvt-component-input-height-small);--si-side:var(--rvt-spacing-8)}
 .rvt-select-input--sm:not(.rvt-select-input--has-status){gap:var(--rvt-spacing-4)}
 .rvt-select-input__label{margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
@@ -2528,12 +2528,12 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border drawn inside, no fill, no radius.
    Optional 16px leading and trailing icons in component/input/icon, spacing/8 from the value.
    Focus: 2px border/accent-strong ring, 2px outside the field (Figma Focus ring: outside stroke, 2px clear of the field). No hover state. Sizes don't change on Mobile.
-   Large: component/input/height-lg (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
+   Large: component/input/height-large (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. */
 .rvt-text-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
-.rvt-text-input{--ti-height:var(--rvt-component-input-height-lg);--ti-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
-.rvt-text-input--md{--ti-height:var(--rvt-component-input-height-md)}
-.rvt-text-input--sm{--ti-height:var(--rvt-component-input-height-sm);--ti-side:var(--rvt-spacing-8)}
+.rvt-text-input{--ti-height:var(--rvt-component-input-height-large);--ti-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-text-input--md{--ti-height:var(--rvt-component-input-height-medium)}
+.rvt-text-input--sm{--ti-height:var(--rvt-component-input-height-small);--ti-side:var(--rvt-spacing-8)}
 .rvt-text-input--sm:not(.rvt-text-input--has-status){gap:var(--rvt-spacing-4)}
 .rvt-text-input__label{margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
@@ -2657,7 +2657,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-dialog__helper{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-dialog .rvt-select{width:100%}
-.rvt-dialog .rvt-select__input{height:var(--rvt-component-input-height-md);background:transparent}
+.rvt-dialog .rvt-select__input{height:var(--rvt-component-input-height-medium);background:transparent}
 .rvt-dialog__textarea{box-sizing:border-box;display:block;width:100%;height:160px;min-height:160px;margin:0;padding:var(--rvt-spacing-16);
   border:var(--rvt-border-width-thin) solid var(--rvt-component-input-border);border-radius:0;background:transparent;color:var(--rvt-component-input-text);resize:vertical;
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
@@ -2716,14 +2716,14 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-input-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
 .rvt-input-group__label{display:block;margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-input-group__field{--ig-h:var(--rvt-component-input-height-lg);--ig-pad:var(--rvt-spacing-12);--ig-gap:var(--rvt-spacing-12);--ig-addon-px:var(--rvt-spacing-16);
+.rvt-input-group__field{--ig-h:var(--rvt-component-input-height-large);--ig-pad:var(--rvt-spacing-12);--ig-gap:var(--rvt-spacing-12);--ig-addon-px:var(--rvt-spacing-16);
   position:relative;box-sizing:border-box;display:flex;align-items:center;gap:var(--ig-gap);height:var(--ig-h);min-width:0}
 .rvt-input-group__field::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border);pointer-events:none;z-index:1}
 .rvt-input-group--append .rvt-input-group__field{padding-left:var(--ig-pad)}
 .rvt-input-group--prepend .rvt-input-group__field{padding-right:var(--ig-pad)}
 .rvt-input-group__value{flex:1 1 0;display:flex;align-items:center;gap:var(--rvt-spacing-8);min-width:0;height:100%}
-.rvt-input-group--md .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-md)}
-.rvt-input-group--sm .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-sm);--ig-pad:var(--rvt-spacing-8);--ig-addon-px:var(--rvt-spacing-12)}
+.rvt-input-group--md .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-medium)}
+.rvt-input-group--sm .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-small);--ig-pad:var(--rvt-spacing-8);--ig-addon-px:var(--rvt-spacing-12)}
 .rvt-input-group__field:has(.rvt-input-group__input:focus, .rvt-button:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-input-group__field .rvt-button:focus-visible{outline:none}
 /* Form field states (2026-12-12): Hover fills the field with background/tint, instantly. Disabled fades the field (border, value, icons, and an input group's button or label)
@@ -2867,7 +2867,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer__bottom::before{content:none} /* no divider on top of the Mobile bottom bar (2026-11-30) */
 .rvt-footer__links{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);width:100%}
 .rvt-footer__social{display:flex;justify-content:center;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-8) 0}
-.rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-xs);height:var(--rvt-component-button-height-xs);
+.rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-footer__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-footer__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
@@ -2940,9 +2940,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-header .rvt-dropdown__link:hover,.rvt-header__link:hover{color:var(--rvt-text-accent);text-decoration:none}
 .rvt-header__link[aria-current]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-header__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-/* Header buttons: rvt-button Form, Small (component/button/height-sm, 32px), 1px component/button/form-border, component/button/form-text. */
-.rvt-header__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);flex:none;height:var(--rvt-component-button-height-sm);
-  min-width:var(--rvt-component-button-height-sm);margin:0;padding:0;cursor:pointer;border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;
+/* Header buttons: rvt-button Form, Small (component/button/height-small, 32px), 1px component/button/form-border, component/button/form-text. */
+.rvt-header__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);flex:none;height:var(--rvt-component-button-height-small);
+  min-width:var(--rvt-component-button-height-small);margin:0;padding:0;cursor:pointer;border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;
   background:transparent;color:var(--rvt-component-button-form-text);-webkit-appearance:none;appearance:none;
   transition:border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-header__button:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
@@ -2950,7 +2950,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-header__account,.rvt-header__logout{padding:0 var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-header__account svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .rvt-header--app :is(.rvt-header__account,.rvt-header__logout){display:none}
-.rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-12);
+.rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -3008,14 +3008,14 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 body.is-frame .site-header{position:sticky;top:0}
 /* Side menu in the frame (Children only): it sits under the pinned header like everywhere else and always starts from its top; it never scrolls itself to the current page. */
 /* Layout example header tools (2026-12-01), matching the v1.4 Bloomington prototype: Visit and Apply CTAs and a Search button.
-   CTAs: Normal CTA button, Small (component/button/height-sm, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
+   CTAs: Normal CTA button, Small (component/button/height-small, 32px), spacing/12 sides, spacing/8 to the 12px arrow, action/sm/strong, text/accent with a 1px border/accent;
    hover text/brand-strong and border/accent-strong. spacing/8 between the CTAs and spacing/8 before Search (2026-12-14). Search: 32px icon-only button, 16px magnifying glass,
    same outline as the Menu button. Desktop: all in the lockup row, right aligned. Under 1024px: Search (and Menu with a side menu) sit in the lockup row,
    and the CTAs move to their own row, right aligned, spacing/8 apart, with spacing/16 between them and the Search/Menu buttons (matching the spacing/16 below them). */
 .site-header__tools{display:none}
 body.is-frame .site-header__tools{display:contents}
 .site-header__ctas{display:flex;align-items:center;gap:var(--rvt-spacing-8)} /* Visit, Apply and Search all spacing/8 apart (2026-12-14; was spacing/16) */
-.site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-sm);padding:0 var(--rvt-spacing-12);
+.site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .site-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -3765,7 +3765,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 /* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
    Desktop: 32px items, spacing/4 apart, 16px icons. All text is action/sm/strong (14/20) and the icon-to-text gap is spacing/4 on both breakpoints (2026-12-10). Mobile: 32px items, spacing/4 apart, 12px icons (32 x 32 and spacing/4 on both since 2026-12-10). First and Last carry a label next to their icon. */
 .rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
-.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);padding:0;
+.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:var(--rvt-component-button-height-small);height:var(--rvt-component-button-height-small);padding:0;
   border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
@@ -3790,9 +3790,9 @@ a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
 .rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border-color:var(--rvt-component-pagination-border-selected,var(--rvt-border-brand-contrast));background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
 @media (max-width:767px){
   .rvt-pagination__list{gap:var(--rvt-spacing-4)}
-  .rvt-pagination__item{min-width:var(--rvt-component-button-height-sm);height:var(--rvt-component-button-height-sm);gap:var(--rvt-spacing-4)}
+  .rvt-pagination__item{min-width:var(--rvt-component-button-height-small);height:var(--rvt-component-button-height-small);gap:var(--rvt-spacing-4)}
   /* Mobile: First and Last are icon-only 32 x 32 squares so the row fits on one line (2026-12-10). The links keep aria-label "First page" / "Last page, page N". */
-  .rvt-pagination__item--text{width:var(--rvt-component-button-height-sm);padding-inline:0}
+  .rvt-pagination__item--text{width:var(--rvt-component-button-height-small);padding-inline:0}
   .rvt-pagination__item--text > span[aria-hidden="true"]{display:none}
   .rvt-pagination__icon{display:none}
   .rvt-pagination__icon--sm{display:block}
@@ -6533,7 +6533,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }));
       }
     },
-    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, Extra small 24px; same names and heights as buttons and fields). Each size shows both statuses (Default, Danger) stacked spacing/24 apart,
+    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, X-small 24px; same names and heights as buttons and fields). Each size shows both statuses (Default, Danger) stacked spacing/24 apart,
        each row Off, On, then both disabled. Clicking or Space/Enter flips a switch (role="switch", aria-checked).
        Switches hug their content and the component has no Breakpoint=Desktop frame, so each size is capped at its measured row width. */
     switch: {
@@ -6542,7 +6542,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       variants: [
         {id: 'md', label: 'Medium'},
         {id: 'sm', label: 'Small', maxWidth: 370}, // 4 x 68px + 3 x 32px = 368px
-        {id: 'xs', label: 'Extra small', maxWidth: 330} // 4 x 56px + 3 x 32px = 320px; the last "Disabled" label runs to 326px (fallback mono)
+        {id: 'xs', label: 'X-small', maxWidth: 330} // 4 x 56px + 3 x 32px = 320px; the last "Disabled" label runs to 326px (fallback mono)
       ],
       html: size => `<div class="rvt-switch-rows">${SWITCHES.map(g => `<div class="rvt-switch-group"><p class="rvt-switch-group__title" aria-hidden="true">${esc(g.title)}</p><ul class="rvt-switch-row">${g.items.map(s => `<li class="rvt-switch-item">${switchEl(s, size || 'md', g.status)}<span class="rvt-switch-item__label" aria-hidden="true">${esc(s.tag)}</span></li>`).join('')}</ul></div>`).join('')}</div>`,
       wire: stage => {
@@ -6747,7 +6747,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'default', label: 'Default'},
         {id: 'reduced', label: 'Reduced motion'}
       ]},
-      html: (_, motion) => `<ul class="rvt-loading-indicator-row">${[['sm', 'Sm'], ['md', 'Md'], ['lg', 'Lg']].map(([sz, lbl]) =>
+      html: (_, motion) => `<ul class="rvt-loading-indicator-row">${[['sm', 'X-small'], ['md', 'Large'], ['lg', 'X-large']].map(([sz, lbl]) =>
         `<li class="rvt-loading-indicator-item">${loaderEl(sz, motion === 'reduced')}<span class="rvt-loading-indicator-item__label" aria-hidden="true">${lbl}</span></li>`).join('')}</ul>`
     },
     'empty-state': {
@@ -6878,9 +6878,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'definition', label: 'Definition'}
       ],
       option: {id: 'size', label: 'Size', choices: [
-        {id: 'sm', label: 'Small'},
-        {id: 'md', label: 'Medium'},
-        {id: 'lg', label: 'Large'}
+        {id: 'sm', label: 'X-small'},
+        {id: 'md', label: 'Small'},
+        {id: 'lg', label: 'Medium'}
       ]},
       html: (kind, size) => {
         kind = kind || 'unordered'; size = size || 'sm';

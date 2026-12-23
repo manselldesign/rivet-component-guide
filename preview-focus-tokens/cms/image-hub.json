@@ -1,0 +1,222 @@
+{
+  "title": "Image hub",
+  "intro": "A working copy of how the Image hub's edit form could look in the WCMS (Cascade CMS). Try switching Layout to Single, or turning the teaser off.",
+  "fields": [
+    {
+      "id": "showTeaser",
+      "type": "checkbox",
+      "label": "Show teaser?",
+      "help": "Optional. A statement with a link above the photos, for landing-like pages. Adds a theme choice. Suggested: on.",
+      "default": true,
+      "reveals": [
+        {
+          "id": "theme",
+          "type": "dropdown",
+          "label": "Theme",
+          "required": true,
+          "help": "Background color of this section.",
+          "default": "Light",
+          "options": [
+            {
+              "value": "Light",
+              "label": "Light (suggested): white background. Use for most sections"
+            },
+            {
+              "value": "Crimson",
+              "label": "Crimson: IU crimson. Save it for the one or two sections that matter most"
+            }
+          ]
+        },
+        {
+          "id": "teaser",
+          "type": "wysiwyg",
+          "label": "Teaser",
+          "required": true,
+          "help": "One or two sentences, about 45 words at most, ending with a link like 'Explore student life'.",
+          "tools": [
+            "bold",
+            "italic",
+            "|",
+            "link",
+            "unlink"
+          ],
+          "default": "<p>From your first welcome week to the day you cross the stage at commencement, IU is where friendships, traditions and big plans begin. <a href=\"#\">Explore student life</a>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "dropdown",
+      "label": "Layout",
+      "required": true,
+      "default": "Landscape",
+      "help": "Pick the one that fits the main photo.",
+      "options": [
+        {
+          "value": "Landscape",
+          "label": "Landscape (suggested): three photos, main one wide"
+        },
+        {
+          "value": "Portrait",
+          "label": "Portrait: three photos, main one tall"
+        },
+        {
+          "value": "Single",
+          "label": "Single: one photo"
+        }
+      ],
+      "reveals": {
+        "Landscape": [
+          {
+            "id": "position",
+            "type": "radio",
+            "label": "Position",
+            "options": [
+              "Start",
+              "End"
+            ],
+            "help": "Where the main photo sits. End varies the rhythm when a page has more than one. Suggested: Start.",
+            "default": "Start"
+          },
+          {
+            "id": "images",
+            "type": "multiple",
+            "label": "Photos, exactly 3",
+            "itemLabel": "Photo",
+            "fields": [
+              {
+                "id": "image",
+                "type": "file",
+                "label": "Image",
+                "required": true,
+                "help": "JPG or WEBP. Main photo first, 1700 × 850px. Others 850 × 850px.",
+                "sample": "game-day-tailgate.jpg"
+              },
+              {
+                "id": "alt",
+                "type": "text",
+                "label": "Alt text",
+                "required": true,
+                "help": "Say what the photo shows, like 'Students studying in the library'.",
+                "summary": true
+              }
+            ],
+            "min": 3,
+            "max": 3,
+            "collapsed": true,
+            "defaults": [
+              {
+                "alt": "Four smiling IU students in crimson and cream pose together at a game day tailgate."
+              },
+              {
+                "alt": "A student in a crimson Indiana hoodie dances with friends in the afternoon sun on game day."
+              },
+              {
+                "alt": "A graduate wears a mortarboard decorated with a glittering crimson IU trident."
+              }
+            ]
+          }
+        ],
+        "Portrait": [
+          {
+            "id": "position",
+            "type": "radio",
+            "label": "Position",
+            "options": [
+              "Start",
+              "End"
+            ],
+            "help": "Where the main photo sits. End varies the rhythm when a page has more than one. Suggested: Start.",
+            "default": "Start"
+          },
+          {
+            "id": "images",
+            "type": "multiple",
+            "label": "Photos, exactly 3",
+            "itemLabel": "Photo",
+            "fields": [
+              {
+                "id": "image",
+                "type": "file",
+                "label": "Image",
+                "required": true,
+                "help": "JPG or WEBP. Main photo first, 850 × 1700px. Others 850 × 850px."
+              },
+              {
+                "id": "alt",
+                "type": "text",
+                "label": "Alt text",
+                "required": true,
+                "help": "Say what the photo shows, like 'Students studying in the library'.",
+                "summary": true
+              }
+            ],
+            "min": 3,
+            "max": 3,
+            "collapsed": true
+          }
+        ],
+        "Single": [
+          {
+            "id": "shape",
+            "type": "dropdown",
+            "label": "Shape",
+            "required": true,
+            "default": "3:2",
+            "help": "Pick the shape that fits the photo. Suggested: 3:2.",
+            "options": [
+              {
+                "value": "Square",
+                "label": "Square"
+              },
+              {
+                "value": "3:2",
+                "label": "3:2 (suggested)"
+              },
+              {
+                "value": "2:1",
+                "label": "2:1"
+              },
+              {
+                "value": "4:5",
+                "label": "4:5"
+              }
+            ]
+          },
+          {
+            "id": "image",
+            "type": "file",
+            "label": "Image",
+            "required": true,
+            "help": "JPG or WEBP, 1700px wide."
+          },
+          {
+            "id": "alt",
+            "type": "text",
+            "label": "Alt text",
+            "required": true,
+            "help": "Say what the photo shows, like 'Students studying in the library'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "showCaption",
+      "type": "checkbox",
+      "label": "Show caption?",
+      "help": "Optional. A photo credit or a short description of the photos as a group.",
+      "reveals": [
+        {
+          "id": "caption",
+          "type": "text",
+          "label": "Caption",
+          "required": true,
+          "help": "Don't repeat the alt text.",
+          "maxChars": 120,
+          "default": "Photos: Indiana University. Hoosiers on game day and at commencement."
+        }
+      ],
+      "default": true
+    }
+  ]
+}

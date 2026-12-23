@@ -144,7 +144,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Title** | 20/28, 600, width 125%; mobile 18.2/24.4 (fluid, not whole pixels) | `action/xl/strong` 20/24 desktop, 18/24 mobile, 600, 110% | Line height 28->24, width 125%->110%, snap mobile to 18/24 |
 | **Title to arrow gap** | 8px | 16px (`spacing/16`) | Increase |
-| **List inside card** | 12px between items | rvt-list Md: 8px (`spacing/8`) | Reduce |
+| **List inside card** | 12px between items | rvt-list Small: 8px (`spacing/8`) | Reduce |
 | **Tags row** | Small square buttons (rvt-button size=small, 1px #1f2528 border) | Subtle Default badges (pill, #faf6ef fill, #edddc4 border) | Use badges, not buttons |
 | **Meta to tags** | 0px | 16px (`spacing/16`) | Add space |
 | **Eyebrow** | 12/16 mono | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking (To confirm in sandbox) |

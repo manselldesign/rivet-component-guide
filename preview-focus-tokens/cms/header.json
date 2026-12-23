@@ -1,0 +1,275 @@
+{
+  "title": "Header",
+  "intro": "A working copy of how the header's edit forms could look in the WCMS (Cascade CMS): the site settings block, set once, then the one header field on each page. Try switching Header type and Header buttons.",
+  "fields": [
+    {
+      "type": "heading",
+      "text": "Site settings (set once for the whole site)"
+    },
+    {
+      "id": "headerType",
+      "type": "dropdown",
+      "label": "Header type",
+      "required": true,
+      "help": "The same header shows on every page, always Light. Suggested: Default.",
+      "options": [
+        {
+          "value": "Default",
+          "label": "Default (suggested): websites, like a school, department or program site"
+        },
+        {
+          "value": "App",
+          "label": "App: web applications people sign in to. Adds the account and Log out buttons"
+        }
+      ],
+      "default": "Default",
+      "reveals": {
+        "Default": [
+          {
+            "id": "hasCtas",
+            "type": "checkbox",
+            "label": "Show buttons?",
+            "default": true,
+            "help": "Optional. The site's main next steps, like 'Visit' and 'Apply'. Suggested: on.",
+            "reveals": [
+              {
+                "id": "ctas",
+                "type": "multiple",
+                "label": "Buttons, 1 to 2",
+                "itemLabel": "Button",
+                "min": 1,
+                "max": 2,
+                "fields": [
+                  {
+                    "id": "label",
+                    "type": "text",
+                    "label": "Label",
+                    "required": true,
+                    "summary": true,
+                    "help": "Limit to 1–2 words, like 'Apply'. Every page shows these unless it sets its own."
+                  },
+                  {
+                    "id": "link",
+                    "type": "link",
+                    "label": "Link",
+                    "required": true,
+                    "help": "Page or External Link."
+                  }
+                ],
+                "defaults": [
+                  {
+                    "label": "Visit"
+                  },
+                  {
+                    "label": "Apply"
+                  }
+                ]
+              },
+              {
+                "id": "headerCtas",
+                "type": "radio",
+                "label": "Header buttons (on each page)",
+                "help": "Set on each page, not here. Keep the site's buttons on most pages. Suggested: Use the site's buttons.",
+                "options": [
+                  "Use the site's buttons",
+                  "Set for this page",
+                  "None"
+                ],
+                "default": "Use the site's buttons",
+                "reveals": {
+                  "Set for this page": [
+                    {
+                      "id": "headerCtaItems",
+                      "type": "multiple",
+                      "label": "Buttons, 1 to 2",
+                      "itemLabel": "Button",
+                      "min": 1,
+                      "max": 2,
+                      "fields": [
+                        {
+                          "id": "label",
+                          "type": "text",
+                          "label": "Label",
+                          "required": true,
+                          "summary": true,
+                          "help": "Limit to 1–2 words, like 'Register'. Replaces the site's buttons on this page."
+                        },
+                        {
+                          "id": "link",
+                          "type": "link",
+                          "label": "Link",
+                          "required": true,
+                          "help": "Page or External Link."
+                        }
+                      ],
+                      "defaults": [
+                        {
+                          "label": "Register"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "App": [
+          {
+            "id": "hasLogout",
+            "type": "checkbox",
+            "label": "Show Log out button?",
+            "default": true,
+            "help": "Optional. Lets people sign out from any page. Suggested: on."
+          }
+        ]
+      }
+    },
+    {
+      "id": "logoType",
+      "type": "dropdown",
+      "label": "Logo",
+      "required": true,
+      "help": "Campus for a campus home site, Unit for a school, department or office.",
+      "options": [
+        {
+          "value": "Campus",
+          "label": "Campus: 'Indiana University' over the campus name"
+        },
+        {
+          "value": "Unit",
+          "label": "Unit: 'Indiana University' over your school, department or office name"
+        }
+      ],
+      "default": "Campus",
+      "reveals": {
+        "Campus": [
+          {
+            "id": "campus",
+            "type": "dropdown",
+            "label": "Campus",
+            "required": true,
+            "help": "Shows under 'Indiana University'.",
+            "options": [
+              "Bloomington",
+              "Indianapolis",
+              "Columbus",
+              "East",
+              "Fort Wayne",
+              "Kokomo",
+              "Northwest",
+              "South Bend",
+              "Southeast"
+            ],
+            "default": "Bloomington"
+          }
+        ],
+        "Unit": [
+          {
+            "id": "unitName",
+            "type": "text",
+            "label": "Unit name",
+            "required": true,
+            "help": "The name people know, like 'Kelley School of Business'. 52 characters or fewer keeps 'Indiana University' above it.",
+            "default": "Kelley School of Business"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hasSearch",
+      "type": "checkbox",
+      "label": "Show search?",
+      "default": true,
+      "help": "Optional. Keep it unless the site is too small to need it. Suggested: on."
+    },
+    {
+      "id": "hasPrimaryNav",
+      "type": "checkbox",
+      "label": "Show main navigation?",
+      "default": true,
+      "help": "Optional. Hide it only on very simple sites with one or two pages. Suggested: on.",
+      "reveals": [
+        {
+          "id": "navItems",
+          "type": "multiple",
+          "label": "Main navigation, 1 or more",
+          "itemLabel": "Nav item",
+          "min": 1,
+          "collapsed": true,
+          "fields": [
+            {
+              "id": "label",
+              "type": "text",
+              "label": "Label",
+              "required": true,
+              "summary": true,
+              "help": "Limit to 1–2 words, like 'Admissions'. Strongly suggested: 7 items at most, most visited first."
+            },
+            {
+              "id": "link",
+              "type": "link",
+              "label": "Link",
+              "required": true,
+              "help": "The section's main page."
+            },
+            {
+              "id": "hasDropdown",
+              "type": "checkbox",
+              "label": "Show menu?",
+              "help": "Optional. Adds the arrow box and a menu of the section's main pages.",
+              "reveals": [
+                {
+                  "id": "menuLinks",
+                  "type": "multiple",
+                  "label": "Menu links, 2 to 8",
+                  "itemLabel": "Link",
+                  "min": 2,
+                  "max": 8,
+                  "fields": [
+                    {
+                      "id": "title",
+                      "type": "text",
+                      "label": "Title",
+                      "required": true,
+                      "summary": true
+                    },
+                    {
+                      "id": "link",
+                      "type": "link",
+                      "label": "Link",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "defaults": [
+            {
+              "label": "Academics"
+            },
+            {
+              "label": "Admissions"
+            },
+            {
+              "label": "Cost & Aid"
+            },
+            {
+              "label": "Campus Life"
+            },
+            {
+              "label": "Research"
+            },
+            {
+              "label": "Alumni & Giving"
+            },
+            {
+              "label": "About"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

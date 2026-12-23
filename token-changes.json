@@ -214,8 +214,8 @@
       "component": "Tabs",
       "change": "Tab height is set by tab type and size, and size names mean the same height as buttons and fields. Container tabs are 48px (Large, Desktop) and 40px (Medium, Mobile). Segmented tabs are 32px at both sizes, inside a 40px group (4px padding). Labels stay centered vertically.",
       "use": {
-        "Container, Large": "--rvt-component-tabs-container-height-lg",
-        "Container, Medium": "--rvt-component-tabs-container-height-md",
+        "Container, Large": "--rvt-component-tabs-container-height-large",
+        "Container, Medium": "--rvt-component-tabs-container-height-medium",
         "Segmented, Large": "--rvt-component-tabs-segmented-height",
         "Segmented, Medium": "--rvt-component-tabs-segmented-height"
       }
@@ -5787,32 +5787,76 @@
     },
     "componentSizes": [
       {
-        "name": "component/button/height-xs",
-        "css": "--rvt-component-button-height-xs",
+        "name": "control/height/x-small",
+        "css": "--rvt-control-height-x-small",
         "value": 24,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "figmaChange": "2026-12-23: new shared control height scale; button, input and tabs height tokens point here. Code size attribute: size=\"x-small\"."
       },
       {
-        "name": "component/button/height-sm",
-        "css": "--rvt-component-button-height-sm",
+        "name": "control/height/small",
+        "css": "--rvt-control-height-small",
         "value": 32,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "figmaChange": "2026-12-23: new shared control height scale; button, input and tabs height tokens point here. Code size attribute: size=\"small\"."
       },
       {
-        "name": "component/button/height-md",
-        "css": "--rvt-component-button-height-md",
+        "name": "control/height/medium",
+        "css": "--rvt-control-height-medium",
         "value": 40,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "figmaChange": "2026-12-23: new shared control height scale; button, input and tabs height tokens point here. Code size attribute: size=\"medium\" (default)."
       },
       {
-        "name": "component/button/height-lg",
-        "css": "--rvt-component-button-height-lg",
+        "name": "control/height/large",
+        "css": "--rvt-control-height-large",
         "value": 48,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "figmaChange": "2026-12-23: new shared control height scale; button, input and tabs height tokens point here. Code size attribute: size=\"large\"."
+      },
+      {
+        "name": "component/button/height-x-small",
+        "css": "--rvt-component-button-height-x-small",
+        "value": 24,
+        "codeToday": null,
+        "action": "add",
+        "aliasOf": "control/height/x-small",
+        "cssValue": "var(--rvt-control-height-x-small)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/x-small."
+      },
+      {
+        "name": "component/button/height-small",
+        "css": "--rvt-component-button-height-small",
+        "value": 32,
+        "codeToday": null,
+        "action": "add",
+        "aliasOf": "control/height/small",
+        "cssValue": "var(--rvt-control-height-small)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/small."
+      },
+      {
+        "name": "component/button/height-medium",
+        "css": "--rvt-component-button-height-medium",
+        "value": 40,
+        "codeToday": null,
+        "action": "add",
+        "aliasOf": "control/height/medium",
+        "cssValue": "var(--rvt-control-height-medium)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/medium."
+      },
+      {
+        "name": "component/button/height-large",
+        "css": "--rvt-component-button-height-large",
+        "value": 48,
+        "codeToday": null,
+        "action": "add",
+        "aliasOf": "control/height/large",
+        "cssValue": "var(--rvt-control-height-large)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/large."
       },
       {
         "name": "layout/reading-width",
@@ -5831,25 +5875,34 @@
         "note": "Max width for long small body text (body/xs)."
       },
       {
-        "name": "component/input/height-sm",
-        "css": "--rvt-component-input-height-sm",
+        "name": "component/input/height-small",
+        "css": "--rvt-component-input-height-small",
         "value": 32,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "aliasOf": "control/height/small",
+        "cssValue": "var(--rvt-control-height-small)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/small."
       },
       {
-        "name": "component/input/height-md",
-        "css": "--rvt-component-input-height-md",
+        "name": "component/input/height-medium",
+        "css": "--rvt-component-input-height-medium",
         "value": 40,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "aliasOf": "control/height/medium",
+        "cssValue": "var(--rvt-control-height-medium)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/medium."
       },
       {
-        "name": "component/input/height-lg",
-        "css": "--rvt-component-input-height-lg",
+        "name": "component/input/height-large",
+        "css": "--rvt-component-input-height-large",
         "value": 48,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "aliasOf": "control/height/large",
+        "cssValue": "var(--rvt-control-height-large)",
+        "figmaChange": "2026-12-23: renamed to spelled-out size words and pointed to control/height/large."
       },
       {
         "name": "component/avatar/type-48",
@@ -5908,23 +5961,24 @@
         "action": "add"
       },
       {
-        "name": "component/tabs/container-height-lg",
-        "css": "--rvt-component-tabs-container-height-lg",
+        "name": "component/tabs/container-height-large",
+        "css": "--rvt-component-tabs-container-height-large",
         "value": 48,
         "codeToday": null,
         "action": "add",
-        "aliasOf": "component/input/height-lg",
-        "cssValue": "var(--rvt-component-input-height-lg)"
+        "aliasOf": "control/height/large",
+        "cssValue": "var(--rvt-control-height-large)",
+        "figmaChange": " 2026-12-23: renamed to spelled-out size words and pointed to control/height/large."
       },
       {
-        "name": "component/tabs/container-height-md",
-        "css": "--rvt-component-tabs-container-height-md",
+        "name": "component/tabs/container-height-medium",
+        "css": "--rvt-component-tabs-container-height-medium",
         "value": 40,
         "codeToday": null,
         "action": "add",
-        "figmaChange": "2026-12-20: renamed from container-height-sm so Md means 40px everywhere; now points to component/input/height-md (Lg points to input/height-lg, segmented-height to input/height-sm).",
-        "aliasOf": "component/input/height-md",
-        "cssValue": "var(--rvt-component-input-height-md)"
+        "figmaChange": "2026-12-20: renamed from container-height-sm so Md means 40px everywhere; now points to component/input/height-medium (Lg points to input/height-lg, segmented-height to input/height-sm). 2026-12-23: renamed to spelled-out size words and pointed to control/height/medium.",
+        "aliasOf": "control/height/medium",
+        "cssValue": "var(--rvt-control-height-medium)"
       },
       {
         "name": "component/tabs/segmented-height",
@@ -5933,8 +5987,8 @@
         "codeToday": null,
         "action": "add",
         "figmaChange": "2026-10-30: 40 → 32 so the Segmented tab group is 40px tall in total (4px padding around 32px tabs). Large tabs keep their action/lg text.",
-        "aliasOf": "component/input/height-sm",
-        "cssValue": "var(--rvt-component-input-height-sm)"
+        "aliasOf": "control/height/small",
+        "cssValue": "var(--rvt-control-height-small)"
       },
       {
         "name": "layout/page-max",
@@ -7254,27 +7308,27 @@
       },
       {
         "before": "button/height/small",
-        "after": "component/button/height-xs"
+        "after": "component/button/height-x-small"
       },
       {
         "before": "button/height/medium",
-        "after": "component/button/height-sm"
+        "after": "component/button/height-small"
       },
       {
         "before": "button/height/large",
-        "after": "component/button/height-lg"
+        "after": "component/button/height-large"
       },
       {
         "before": "input/height/small",
-        "after": "component/input/height-sm"
+        "after": "component/input/height-small"
       },
       {
         "before": "input/height/medium",
-        "after": "component/input/height-md"
+        "after": "component/input/height-medium"
       },
       {
         "before": "input/height/large",
-        "after": "component/input/height-lg"
+        "after": "component/input/height-large"
       },
       {
         "before": "font/tracking/xl",
@@ -7517,7 +7571,7 @@
         },
         {
           "before": "component/tabs/container-height-sm",
-          "after": "component/tabs/container-height-md"
+          "after": "component/tabs/container-height-medium"
         },
         {
           "before": "component/switch/on-label",
@@ -7575,6 +7629,53 @@
         "type/size/42-68",
         "type/size/56-64",
         "type/size/64-72"
+      ]
+    },
+    "sizes20261223": {
+      "note": "Size names spelled out to match the code size attribute (CSS font-size keywords). Large 48, Medium 40, Small 32, X-small 24 for every control.",
+      "renamed": [
+        {
+          "before": "component/button/height-xs",
+          "after": "component/button/height-x-small"
+        },
+        {
+          "before": "component/button/height-sm",
+          "after": "component/button/height-small"
+        },
+        {
+          "before": "component/button/height-md",
+          "after": "component/button/height-medium"
+        },
+        {
+          "before": "component/button/height-lg",
+          "after": "component/button/height-large"
+        },
+        {
+          "before": "component/input/height-sm",
+          "after": "component/input/height-small"
+        },
+        {
+          "before": "component/input/height-md",
+          "after": "component/input/height-medium"
+        },
+        {
+          "before": "component/input/height-lg",
+          "after": "component/input/height-large"
+        },
+        {
+          "before": "component/tabs/container-height-lg",
+          "after": "component/tabs/container-height-large"
+        },
+        {
+          "before": "component/tabs/container-height-md",
+          "after": "component/tabs/container-height-medium"
+        }
+      ],
+      "added": [
+        "control/height/x-small",
+        "control/height/small",
+        "control/height/medium",
+        "control/height/large"
       ]
     }
   }

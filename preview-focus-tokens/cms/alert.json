@@ -1,0 +1,71 @@
+{
+  "title": "Alert",
+  "intro": "A working copy of how the Alert's edit form could look in the WCMS (Cascade CMS). Only the Default type is in the CMS. Try changing the status and adding a list.",
+  "fields": [
+    {
+      "id": "status",
+      "type": "dropdown",
+      "label": "Status",
+      "required": true,
+      "help": "Sets the color and icon.",
+      "options": [
+        { "value": "Default", "label": "Default: general notice that fits no status" },
+        { "value": "Info", "label": "Info: helpful news that isn't urgent" },
+        { "value": "Success", "label": "Success: confirms something worked" },
+        { "value": "Warning", "label": "Warning: something could go wrong soon" },
+        { "value": "Danger", "label": "Danger: something went wrong or needs action now" }
+      ],
+      "default": "Info"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "required": true,
+      "maxChars": 60,
+      "help": "Say the key point in a few words, like 'Fall career fair is September 17'.",
+      "default": "Fall career fair is September 17"
+    },
+    {
+      "id": "body",
+      "type": "wysiwyg",
+      "label": "Body",
+      "required": false,
+      "tools": ["bold", "italic", "|", "link", "unlink", "|", "code"],
+      "help": "Optional. One or two short sentences. Say what happened and what to do next.",
+      "default": "<p>Meet more than 80 employers in the Indiana Memorial Union. <a href=\"https://example.iu.edu\">Register by September 10</a>.</p>"
+    },
+    {
+      "id": "showList",
+      "type": "checkbox",
+      "label": "Show list?",
+      "help": "Optional. A few short, related bullet points, like documents to bring.",
+      "default": true,
+      "reveals": [
+        {
+          "id": "listItems",
+          "type": "multiple",
+          "label": "List items, 1 to 5",
+          "itemLabel": "Item",
+          "min": 1,
+          "max": 5,
+          "fields": [
+            {
+              "id": "item",
+              "type": "text",
+              "label": "Item",
+              "required": true,
+              "summary": true,
+              "help": "One short line, like 'Printed résumé'."
+            }
+          ],
+          "defaults": [
+            { "item": "Printed résumé" },
+            { "item": "Crimson Card" },
+            { "item": "Business casual clothes" }
+          ]
+        }
+      ]
+    }
+  ]
+}

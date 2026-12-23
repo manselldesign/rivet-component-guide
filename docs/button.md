@@ -50,7 +50,7 @@ Medium is the default. Go bigger or smaller only to match how roomy the layout i
 | Large (48px) | Roomy marketing pages and heroes | "Get started" on a landing page |
 | Medium (40px, default) | Forms and main page content | "Submit application" |
 | Small (32px) | Filter sidebars and compact headers | "Apply filters" |
-| Extra small (24px) | Tables and dense dashboards | "Export" in a table row |
+| X-small (24px) | Tables and dense dashboards | "Export" in a table row |
 
 ### Icons
 
@@ -81,7 +81,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Buttons inside app components (Alert buttons, Dialog, File input, Empty state) are always Medium (`component/button/height-md`, 40px), never Large.
+Buttons inside app components (Alert buttons, Dialog, File input, Empty state) are always Medium (`component/button/height-medium`, 40px), never Large.
 
 Buttons keep the same height on Desktop and Mobile: every size uses its own fixed `component/button/height-*` token, so nothing shrinks on phones.
 
@@ -95,14 +95,14 @@ Links styled as buttons are a separate component, `rvt-link`. See the Link page.
 
 | Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
 | --- | --- | --- | --- | --- |
-| Height | `component/button/height-lg` (48px) | `component/button/height-md` (40px) | `component/button/height-sm` (32px) | `component/button/height-xs` (24px) |
+| Height | `component/button/height-large` (48px) | `component/button/height-medium` (40px) | `component/button/height-small` (32px) | `component/button/height-x-small` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
 | Padding (Subtle) | Same as Normal: the box is identical, the border is just invisible | same | same | same |
 | Corner radius | 0 | 0 | 0 | 0 |
 | Leading or trailing icon | 16px | 16px | 12px | 12px |
 | Icon-to-text gap | `spacing/8` | `spacing/8` | `spacing/8` | `spacing/4` |
 | Label | `action/lg/strong` (16 / 24px) | `action/lg/strong` (16 / 24px) | `action/sm/strong` (14 / 20px) | `action/sm/strong` (14 / 20px) |
-| Icon only (square) | `component/button/height-lg` (48 × 48px) | `component/button/height-md` (40 × 40px) | `component/button/height-sm` (32 × 32px) | `component/button/height-xs` (24 × 24px) |
+| Icon only (square) | `component/button/height-large` (48 × 48px) | `component/button/height-medium` (40 × 40px) | `component/button/height-small` (32 × 32px) | `component/button/height-x-small` (24 × 24px) |
 | Icon only, icon size | 16px, centered | 16px, centered | 16px, centered | 12px, centered |
 
 ### Color by style

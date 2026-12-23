@@ -28,9 +28,9 @@ A group of related items shown with bullets, numbers or no markers, so readers c
 - **Definition:** A term followed by its explanation, like "Credit hour" and what it means
 
 ### Size
-- **Small:** In tight spaces, like sidebars and cards
-- **Medium:** Most page content
-- **Large:** Use it next to larger body text, like a program page introduction
+- **X-small:** In tight spaces, like sidebars and cards
+- **Small:** Most page content
+- **Medium:** Use it next to larger body text, like a program page introduction
 
 ### Type
 - **Default:** In regular page content. Bullets and numbers use the brand color
@@ -60,7 +60,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Shared rules: lists fill their container. Items stack with `spacing/8` (8px) between them. Bullets are squares, filled for top-level items and a 1px outline for nested items, centered on the first line of the item. Nested lists sit inside their parent item, `spacing/8` below it, and nested ordered items count with lowercase letters, starting again at a. (`list-style: lower-alpha` or `counter(…, lower-alpha)`), so the two levels never look alike. Definition lists have no start indent. Default bullets use `icon/brand` and numbers `text/brand`. Alert bullets use `icon/default` and numbers `text/default`. Item text uses `text/default`.
 
-| Element | Small | Medium | Large |
+| Element | X-small | Small | Medium |
 | --- | --- | --- | --- |
 | Item text | `body/xs/regular` (14 / 20px) | `body/sm/regular` (16 / 24px) | `body/base/regular` (18 / 28px) |
 | Number | `body/xs/strong` (14 / 20px) | `body/sm/strong` (16 / 24px) | `body/base/strong` (18 / 28px) |
@@ -77,7 +77,7 @@ Shared rules: lists fill their container. Items stack with `spacing/8` (8px) bet
 | Gap, term to description | `spacing/4` (4px) | `spacing/4` (4px) | `spacing/8` (8px) |
 | Gap between definition pairs | `spacing/20` (20px) | `spacing/20` (20px) | `spacing/20` (20px) |
 
-| Element | Alert (Medium only) |
+| Element | Alert (Small only) |
 | --- | --- |
 | Item text and number | `body/sm/regular` (16 / 24px) / `body/sm/strong` (16 / 24px), `text/default` |
 | Top-level indent | 0 |
@@ -90,8 +90,8 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Space between items (Md)** | 12px | 8px (`spacing/8`) | Reduce |
-| **Bullet indent** | 32px list padding + 4px item padding | 6px square bullet + 8px gap (Md); nested lists 24px in (`spacing/24`) | Use the design bullet column (see Text essay for drawn square bullets) |
+| **Space between items (Small)** | 12px | 8px (`spacing/8`) | Reduce |
+| **Bullet indent** | 32px list padding + 4px item padding | 6px square bullet + 8px gap (Small); nested lists 24px in (`spacing/24`) | Use the design bullet column (see Text essay for drawn square bullets) |
 | **Ordered numbers** | Regular weight | `body/sm/strong` 16/24 (bold numbers) | Bold the numbers |
-| **Description list** | Term 600; 4px to description | `body/base/strong` 16/24 term (700), 8px to description, 20px between groups (Lg) | Increase gaps |
-| **Sizes** | One size | Sm / Md / Lg (Lg 18/28 text) | Add size options |
+| **Description list** | Term 600; 4px to description | `body/base/strong` 16/24 term (700), 8px to description, 20px between groups (Medium) | Increase gaps |
+| **Sizes** | One size | X-small / Small / Medium (Medium 18/28 text; size words follow the type scale: Medium = base, Small = sm, X-small = xs) | Add size options |

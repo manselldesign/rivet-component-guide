@@ -94,7 +94,7 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Actions row | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent, buttons stacked, `spacing/16` (16px) apart |
 | Buttons | `rvt-button` Form, Medium, no style overrides. Primary = Style Strong, Secondary = Style Normal. The primary button is always shown with the row; the secondary button is optional | Same |
 | Row hidden | When the alert has no buttons, the whole row is removed, including its top padding, so nothing is left below the text | Same |
-| Button height | `component/button/height-md` (40px) | Same |
+| Button height | `component/button/height-medium` (40px) | Same |
 | Button padding | `spacing/16` (16px) left and right | Same |
 | Button label | `action/lg/strong` (16 / 24px) | Same |
 | Primary button | `component/button/form-background` (`#1f2528`), label `text/knockout` | Same |
@@ -131,7 +131,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `color/base/body`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
 | **List item gap** | 4px (`--rvt-spacing-xxs`) | 8px (`spacing/8`) | Change the gap token |
 | **Description max width** | None | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
-| **Buttons** | `rvt-button--medium`: 32px tall, 14 / 20px label (`--rvt-font-14-bold`) | 40px tall (`component/button/height-md`), 16 / 24px label (`action/lg/strong`), 16px side padding | Rivet core has 48, 32 and 24px buttons; add a 40px size to Rivet tokens |
+| **Buttons** | `rvt-button--medium`: 32px tall, 14 / 20px label (`--rvt-font-14-bold`) | 40px tall (`component/button/height-medium`), 16 / 24px label (`action/lg/strong`), 16px side padding | Rivet core has 48, 32 and 24px buttons; add a 40px size to Rivet tokens |
 | **Space between buttons** | 8px (`--rvt-spacing-xs`) | 16px (`spacing/16`) | Change the gap token |
 | **Buttons, Mobile** | Side by side, wrapping | Stacked, 16px apart (`spacing/16`) | Stack the buttons on Mobile |
 | **Dark theme** | Stays light (the alert resets itself to the Light theme) | Background `#000000` (`color/base/ultra-dark`); title, text, bullets and close icon `#ffffff` (`color/base/ultra-light`); border and icon keep the status colors | Remove the Light theme reset so the alert follows the theme |

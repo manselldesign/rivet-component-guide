@@ -69,8 +69,8 @@ Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab
 
 | Element | Contained | Segmented |
 | --- | --- | --- |
-| Height, Large | `component/tabs/container-height-lg` (48px, same as `component/input/height-lg`) | `component/tabs/segmented-height` (32px, same as `component/input/height-sm`); the group is 40px |
-| Height, Medium | `component/tabs/container-height-md` (40px, same as `component/input/height-md`) | `component/tabs/segmented-height` (32px); the group is 40px |
+| Height, Large | `component/tabs/container-height-large` (48px, same as `component/input/height-large`) | `component/tabs/segmented-height` (32px, same as `component/input/height-small`); the group is 40px |
+| Height, Medium | `component/tabs/container-height-medium` (40px, same as `component/input/height-medium`) | `component/tabs/segmented-height` (32px); the group is 40px |
 | Label padding | `spacing/responsive/xs` left and right (32px Desktop, 24px Mobile) | `spacing/16` left and right (16px) |
 | Label, Large | `action/lg/regular` (16 / 24px), `text/strong` | Same |
 | Label, Medium | `action/sm/regular` (14 / 20px), `text/strong` | Same |
@@ -107,7 +107,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Tab height and padding** | 57px, 16px all round | 48px (Lg) / 40px (Md), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
+| **Tab height and padding** | 57px, 16px all round | 48px (Large) / 40px (Medium), 32px sides desktop (`spacing/responsive/xs`), 1px #edddc4 border | Change padding |
 | **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand` #990000), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
 | **Panel padding** | 16px | 48px desktop (`spacing/responsive/lg`), 24px mobile (`spacing/responsive/xs`) | More padding |
 | **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |

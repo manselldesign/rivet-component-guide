@@ -50,14 +50,14 @@ The arrow tells people what kind of trip they're about to take. Pick the one tha
 
 ### Size
 
-Medium is the default. Go bigger or smaller only to match how roomy the layout is. Size names match Button and the form fields by height (Large 48px, Medium 40px, Small 32px, Extra small 24px).
+Medium is the default. Go bigger or smaller only to match how roomy the layout is. Size names match Button and the form fields by height (Large 48px, Medium 40px, Small 32px, X-small 24px).
 
 | Size | Use it for | Example |
 | --- | --- | --- |
 | Large (48px) | Roomy marketing pages and heroes | "Apply now" in a hero |
 | Medium (40px, default) | Main page content, cards and sidebars | "Schedule an appointment" on a contact card |
 | Small (32px) | Compact areas, like search results | "View program" on each result |
-| Extra small (24px) | Tables and dense layouts | "Details" in a table row |
+| X-small (24px) | Tables and dense layouts | "Details" in a table row |
 
 On marketing pages where Large is the norm, still use Medium inside cards, sidebars and text blocks.
 
@@ -111,14 +111,14 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 
 | Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
 | --- | --- | --- | --- | --- |
-| Height | `component/button/height-lg` (48px) | `component/button/height-md` (40px) | `component/button/height-sm` (32px) | `component/button/height-xs` (24px) |
+| Height | `component/button/height-large` (48px) | `component/button/height-medium` (40px) | `component/button/height-small` (32px) | `component/button/height-x-small` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
 | Padding (Subtle) | Same as Normal: the box is identical, the border is just invisible | same | same | same |
 | Corner radius | 0 | 0 | 0 | 0 |
 | Label | `action/lg/strong` (16 / 24px) | `action/lg/strong` (16 / 24px) | `action/sm/strong` (14 / 20px) | `action/sm/strong` (14 / 20px) |
 | Label-to-arrow gap | `spacing/8` | `spacing/8` | `spacing/8` | `spacing/4` |
 | Arrow icon | 16px, after label | 16px, after label | 12px, after label (`rvt-arrow-*-12`) | 12px, after label (`rvt-arrow-*-12`) |
-| Icon only (square) | `component/button/height-lg` (48 × 48px) | `component/button/height-md` (40 × 40px) | `component/button/height-sm` (32 × 32px) | `component/button/height-xs` (24 × 24px) |
+| Icon only (square) | `component/button/height-large` (48 × 48px) | `component/button/height-medium` (40 × 40px) | `component/button/height-small` (32 × 32px) | `component/button/height-x-small` (24 × 24px) |
 | Icon only, icon size | 16px, centered | 16px, centered | 16px, centered | 12px, centered |
 
 ### Color by style

@@ -75,7 +75,7 @@ Shared rules: No fill and no radius, with a 1px `component/input/border` border 
 | --- | --- | --- | --- |
 | Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes) | Same | Same |
 | Label to helper text, no status message | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/4` (4px) |
-| Field height | `component/input/height-lg` (48px) | `component/input/height-md` (40px) | `component/input/height-sm` (32px) |
+| Field height | `component/input/height-large` (48px) | `component/input/height-medium` (40px) | `component/input/height-small` (32px) |
 | Field padding | `spacing/12` left and right (12px) | `spacing/12` left and right (12px) | `spacing/8` left and right (8px) |
 | Value text | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`) | `body/sm/regular` (16 / 24px, weight 350, width 110%) | `body/xs/regular` (14 / 20px, weight 350, width 110%) |
 | Gap, icon to value to icon | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/8` (8px) |
@@ -100,5 +100,5 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Label** | 14/20, 600 | `heading/sm/strong` 16/20, 700 | Larger label |
 | **Status message** | Inline message below the field (16px icon, 8px gap), field tinted (e.g. #f5fff6) with a 2px colored border | Status alert (32px, 12px icon, close button) under the label and above the helper text; the field keeps its default border | Move the message into an alert above the helper text; stop tinting the field |
-| **Sizes** | Only 48px shown | Lg 48 / Md 40 / Sm 32 (`component/input/height-`*, not in Rivet core yet) | Add Md and Sm |
+| **Sizes** | Only 48px shown | Large 48 / Medium 40 / Small 32 (`control/height/*`, not in Rivet core yet) | Add Medium and Small |
 | **Helper text** | No example | `body/xs/regular` 14/20, 4px below the field | Add helper text example |
