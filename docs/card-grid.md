@@ -82,7 +82,7 @@ Build every option below. The CMS and the page template set them, so editors nev
 | | Lead + list | News only | 3 or 4 | `--lead-list` | CMS: Grid type Lead + list |
 | **Card** | Default, Compact, Feature, News, Event, Profile | One type per grid | | The card's own class | CMS: Card type |
 | **Card source** | Pick cards / Automatic page feed | Any | Feed: 1, 2 or 3 full rows | | CMS: Card source, Number of rows |
-| **Side menu** | Yes / No | Any | | `--side-menu` | The page template |
+| **Side menu** | On / Off | Any | | `--side-menu` | The page template |
 | **Intro** | On / Off | Any | | | CMS: Show intro? (off inside a Section intro) |
 | **Intro alignment** | Left / Centered | Any | | `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
 | **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right | Any | | | CMS: Show button? (under Show intro?) |

@@ -7952,14 +7952,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     window.addEventListener('resize', fit);
   };
   demos['card-grid'] = {
-    maxWidth: 1488, // Figma rvt-card-grid, Breakpoint=Desktop, Side menu=No frames (1488px)
+    maxWidth: 1488, // Figma rvt-card-grid, Breakpoint=Desktop, Side menu=False frames (1488px)
     variantLabel: 'Select grid type',
     variants: ['2', '3', '4', 'dynamic', 'lead-list'].map(id => ({id, label: {dynamic: 'Dynamic (Feature cards only)', 'lead-list': 'Lead + list (News cards only)'}[id] || id + ' across',
-      maxWidthByOption: {no: 1488, yes: 1176}})), // Side menu=Yes frames are 1176px
+      maxWidthByOption: {no: 1488, yes: 1176}})), // Side menu=True frames are 1176px
     select2: {label: 'Cards', choices: CG_COUNTS['2'].map(id => ({id, label: id})), choicesFor: t => (CG_COUNTS[t] || CG_COUNTS['2']).map(id => ({id, label: id}))},
     select3: {label: 'Card', choices: CG_DEMO_CARDS,
       choicesFor: t => t === 'dynamic' ? CG_DEMO_CARDS.filter(c => c.id === 'feature') : t === 'lead-list' ? CG_DEMO_CARDS.filter(c => c.id === 'news') : CG_DEMO_CARDS},
-    option: {id: 'side-menu', label: 'Side menu', choices: [{id: 'no', label: 'No'}, {id: 'yes', label: 'Yes'}]},
+    option: {id: 'side-menu', label: 'Side menu', choices: [{id: 'no', label: 'Off'}, {id: 'yes', label: 'On'}]},
     html: (type, side, count, card) => cardGridDemoEl(type || '2', side || 'no', count, card),
     wire: wireCardGridDemo
   };
