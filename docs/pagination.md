@@ -59,7 +59,7 @@ Shared rules: items have square corners and a 1px `border/default` border. Items
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Current page | 1px border inside the item (`component/pagination/border-selected` = `border/brand-contrast`: crimson on Light, white on Dark and Crimson), so it is 32 x 32 like every other item, `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | Same |
-| Ellipsis | No fill, no border; dots in `icon/strong`, in a 32 x 32 box with no gap on either side (it sits right against its neighbors). Shows only on a side where pages are skipped (none on page 1 of 3). Not a link; screen readers hear "More pages" | Same |
+| Ellipsis | No fill, no border; dots in `icon/strong`, in a 32 x 32 box with no gap on either side (it sits right against its neighbors). Shows only on a side where pages are skipped (none on page 1 of 3). Not a link, so it has no hover, focus or current-page state; screen readers hear "More pages" | Same |
 
 ### Desktop and mobile
 - **Desktop:** Use it on larger screens
