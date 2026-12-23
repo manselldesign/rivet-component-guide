@@ -93,4 +93,6 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Label, status message, helper** | Same as Text input | Same as Text input | See Text input rows |
-| **Resize handle** | Browser default | 12px resize icon (rvt-resize-12) | Optional: custom handle |
+| **Field height** | 120px | 160px, and never shorter when resized | Taller field |
+| **Field padding** | 8px on every side | `spacing/12` (12px) on every side, so the text lines up with Text input and Select | More padding |
+| **Resize handle** | Browser default grip; resizes in both directions | 12px resize icon (rvt-resize-12); resizes taller or shorter only (`resize: vertical`), the width always fills the container | Resize vertically only. Optional: custom handle |

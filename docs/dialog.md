@@ -79,12 +79,12 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Corners** | 8px radius | Square (no radius) | Remove radius |
-| **Shadow** | To confirm | `shadow/lg` (`0 8px 24px`, 16%), one step above Dropdown menus | Use `shadow/lg` |
-| **Form fields** | To confirm | Select Medium, 40px tall (`component/input/height-medium`), the same height as the buttons | Use the 40px field size |
+| **Shadow** | No drop shadow. Its only `box-shadow` is a 99999px spread in rgba(7,35,50,0.85) that draws the overlay | `shadow/lg` (`0 8px 24px`, 16%), one step above Dropdown menus | Add `shadow/lg`; draw the overlay as its own layer so it doesn't use the dialog's `box-shadow` |
+| **Form fields** | Text input and select 48px tall, 8px padding; textarea 120px tall | Select Medium, 40px tall (`component/input/height-medium`), the same height as the buttons; textarea as on the Textarea page | Use the 40px field size |
 | **Width** | Max 600px | 640px | Widen |
 | **Header** | 24px top/bottom, 16px sides, no fill | 24px top/bottom, 40px sides (`spacing/responsive/md`, 40 / 32 mobile), `background/brand-subtle` fill, 1px `border/brand` below | Add fill, widen side padding |
 | **Title** | 20px, 600, 125% | `heading/lg/strong` 23/28, 700, `text/brand` crimson | Larger crimson title |
 | **Body** | 16px padding, 16/24 text | 40px padding (`spacing/responsive/md`), `body/base/regular` 18/28 | More padding, larger text |
 | **Buttons** | Separate footer bar: #faf6ef fill, 1px top border, 16px padding | Inside the body, 32px below the text (`spacing/responsive/xs`), no footer bar | Remove the footer bar |
 | **Confirmation dialogs** | Plain header | Success / warning / destructive headers tinted (e.g. `background/danger-subtle` with a `border/danger` border) and colored title, 40px header padding | Add the tinted confirmation headers |
-| **Overlay** | rgba(7,35,50,0.85) | `background/overlay` (To confirm opacity) | Check overlay color |
+| **Overlay** | Dark navy, rgba(7,35,50,0.85) | `background/overlay` (black) at 85%, the same in every theme | Change the color to `background/overlay`; the 85% opacity already matches |
