@@ -237,9 +237,9 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------
    Default = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
 .badge{display:inline-flex;align-items:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);border-radius:var(--rvt-border-radius-full);
-  background:var(--rvt-color-base-main);color:var(--rvt-color-base-ultra-light);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:var(--w-bold);white-space:nowrap;
+  background:var(--rvt-component-badge-default-strong-background);color:var(--rvt-component-badge-default-strong-foreground);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:var(--w-bold);white-space:nowrap;
   /* border/outline-fixed (was component/badge/ring, then border/outline-fixed; renamed 2026-12-23): 1px white outline outside badges, the jump-to-top button and filled Steps circles, same in Light, Dark and Crimson */
-  box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-color-base-ultra-light)}
+  box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)}
 /* rvt-badge Strong colors are fixed across themes: component/badge/<status>-strong-background / -text / -icon */
 .badge svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor;flex:none}
 /* rvt-badge Layout=Icon Only: 24 x 24 fixed, border-radius/circle, 12px icon centered; status read out by screen readers */
@@ -247,12 +247,12 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 /* rvt-badge Layout=Default (icon + label): hug width, spacing/12 sides, spacing/4 gap */
 .badge.has-label{width:auto;padding:0 var(--rvt-spacing-12)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.badge[data-s="ready-for-dev"],.badge[data-s="released"]{background:var(--rvt-color-status-success-main);color:var(--rvt-color-base-ultra-light)}
-.badge[data-s="in-review"]{background:var(--rvt-color-status-info-main);color:var(--rvt-color-base-ultra-light)}
-.badge[data-s="in-progress"]{background:var(--rvt-color-status-warning-main);color:var(--rvt-color-base-main)}
+.badge[data-s="ready-for-dev"],.badge[data-s="released"]{background:var(--rvt-component-badge-success-strong-background);color:var(--rvt-component-badge-success-strong-foreground)}
+.badge[data-s="in-review"]{background:var(--rvt-component-badge-info-strong-background);color:var(--rvt-component-badge-info-strong-foreground)}
+.badge[data-s="in-progress"]{background:var(--rvt-component-badge-warning-strong-background);color:var(--rvt-component-badge-warning-strong-foreground)}
 /* Status=Warning, Style=Strong: background/warning-strong, text + icon ramp/base/main */
-.badge[data-s="working"]{background:var(--rvt-color-status-warning-main);color:var(--rvt-color-base-main)}
-.badge[data-s="deprecated"]{background:var(--rvt-color-status-danger-main);color:var(--rvt-color-base-ultra-light)}
+.badge[data-s="working"]{background:var(--rvt-component-badge-warning-strong-background);color:var(--rvt-component-badge-warning-strong-foreground)}
+.badge[data-s="deprecated"]{background:var(--rvt-component-badge-danger-strong-background);color:var(--rvt-component-badge-danger-strong-foreground)}
 
 /* ---------- rvt-text-input ---------- */
 .field{display:grid;gap:var(--rvt-spacing-8);max-width:24rem;min-width:0}
@@ -401,11 +401,11 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 
 /* Do / Don't */
 .dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--rvt-spacing-16);margin:var(--rvt-spacing-16) 0 var(--rvt-spacing-24)}
-.dd-card{border:var(--rvt-border-width-thin) solid var(--border);border-top:4px solid var(--rvt-color-status-success-main);padding:var(--rvt-spacing-24);min-width:0}
-.dd-card.dont{border-top-color:var(--rvt-color-status-danger-main)}
+.dd-card{border:var(--rvt-border-width-thin) solid var(--border);border-top:4px solid var(--rvt-border-success-fixed);padding:var(--rvt-spacing-24);min-width:0}
+.dd-card.dont{border-top-color:var(--rvt-border-danger-fixed)}
 .dd-card h3{margin:0 0 var(--rvt-spacing-12);font-size:var(--rvt-type-size-20);line-height:var(--rvt-type-line-height-24);display:flex;align-items:center;gap:var(--rvt-spacing-8)}
-.dd-card h3 .alert-ic{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--rvt-color-status-success-main);color:var(--rvt-color-base-ultra-light)}
-.dd-card.dont h3 .alert-ic{background:var(--rvt-color-status-danger-main)}
+.dd-card h3 .alert-ic{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--rvt-background-success-strong);color:var(--rvt-icon-on-status-strong)}
+.dd-card.dont h3 .alert-ic{background:var(--rvt-background-danger-strong)}
 .dd-card h3 .alert-ic svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .dd-card ul,.dd-card ol{margin:0}
 /* Bad / good examples: side-by-side figures, full content width, stacked under 900px */
@@ -1197,11 +1197,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/4 to the text (Dec 20 2026, was spacing/8), body/xs/regular 2px down to center on the badge.
    Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges. */
 .rvt-alert-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
-.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-color-base-ultra-light);--alert-title:var(--rvt-text-info);
+.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-on-status-strong);--alert-title:var(--rvt-text-info);
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0;padding:var(--rvt-spacing-24);
   background:var(--alert-bg);border:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--alert-border);color:var(--rvt-text-default)}
 .rvt-alert--success{--alert-bg:var(--rvt-background-success-subtle);--alert-border:var(--rvt-border-success);--alert-badge:var(--rvt-background-success-strong);--alert-badge-border:var(--rvt-border-success-fixed);--alert-title:var(--rvt-text-success)}
-.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-color-base-main);--alert-title:var(--rvt-text-warning)}
+.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-icon-on-warning-strong);--alert-title:var(--rvt-text-warning)}
 .rvt-alert--danger{--alert-bg:var(--rvt-background-danger-subtle);--alert-border:var(--rvt-border-danger);--alert-badge:var(--rvt-background-danger-strong);--alert-title:var(--rvt-text-danger)}
 .rvt-alert--default{--alert-bg:var(--rvt-background-brand-subtle);--alert-border:var(--rvt-border-brand);--alert-badge:var(--rvt-background-brand-strong);--alert-title:var(--rvt-text-brand)}
 .rvt-alert[hidden]{display:none}
@@ -1812,7 +1812,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-statement__card{position:absolute;right:0;bottom:0;z-index:1;box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);
   width:700px;max-width:100%;padding:var(--rvt-spacing-16);background:var(--rvt-component-hero-background);box-shadow:var(--rvt-shadow-sm)}
 .rvt-hero-statement__card:has(.rvt-hero-statement__card-link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
-.rvt-hero-statement__sticker{flex:none;display:block;width:48px;height:48px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-hero-statement__sticker{flex:none;display:block;width:48px;height:48px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-hero-statement__sticker svg{display:block;width:100%;height:100%}
 .rvt-hero-statement__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-hero-statement__sticker .art{fill:currentColor}
@@ -1907,7 +1907,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-callout--top{flex-direction:column;justify-content:flex-start;--callout-gap:var(--rvt-spacing-24)}
 .rvt-callout__media{flex:none;display:flex}
 .rvt-callout .rvt-avatar{--avatar-size:var(--callout-media)}
-.rvt-callout__sticker{display:block;width:var(--callout-media);height:var(--callout-media);border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-callout__sticker{display:block;width:var(--callout-media);height:var(--callout-media);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-callout__sticker svg{display:block;width:100%;height:100%}
 .rvt-callout__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-callout__sticker .art{fill:currentColor}
@@ -1981,7 +1981,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card__media{flex:none;margin:0 0 var(--card-media-gap)}
 .rvt-card__image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
 .rvt-card--sticker .rvt-card__media{margin-bottom:var(--card-sticker-gap)}
-.rvt-card__sticker{display:block;width:var(--card-sticker);height:var(--card-sticker);border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-card__sticker{display:block;width:var(--card-sticker);height:var(--card-sticker);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-card__sticker svg{display:block;width:100%;height:100%}
 .rvt-card__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-card__sticker .art{fill:currentColor}
@@ -2117,7 +2117,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-news__media{flex:none;margin:0 0 var(--cn-media-gap)}
 .rvt-card-news--sticker .rvt-card-news__media{margin-bottom:var(--cn-sticker-gap)}
 .rvt-card-news__image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
-.rvt-card-news__sticker{display:block;width:var(--cn-sticker);height:var(--cn-sticker);border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-card-news__sticker{display:block;width:var(--cn-sticker);height:var(--cn-sticker);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-card-news__sticker svg{display:block;width:100%;height:100%}
 .rvt-card-news__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-card-news__sticker .art{fill:currentColor}
@@ -2331,7 +2331,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   --cc-media:80px;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-sm);border-radius:0;color:var(--rvt-text-default)}
 .rvt-card-contact__media{flex:none;display:flex;padding-bottom:var(--rvt-spacing-responsive-3xs)} /* picture to text: 16 Desktop, 12 Mobile */
 .rvt-card-contact .rvt-avatar{--avatar-size:var(--cc-media)}
-.rvt-card-contact__sticker{display:block;width:var(--cc-media);height:var(--cc-media);border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-card-contact__sticker{display:block;width:var(--cc-media);height:var(--cc-media);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-card-contact__sticker svg{display:block;width:100%;height:100%}
 .rvt-card-contact__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-card-contact__sticker .art{fill:currentColor}
@@ -2622,11 +2622,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;margin:0;padding:0;border:0;
   background:var(--rvt-background-raised);color:var(--rvt-text-default);box-shadow:var(--rvt-shadow-lg)}
 .rvt-dialog--success{--dlg-fill:var(--rvt-background-success-subtle);--dlg-rule:var(--rvt-border-success);--dlg-title:var(--rvt-text-success);
-  --dlg-sticker:var(--rvt-color-status-success-container);--dlg-sticker-art:var(--rvt-color-status-success-main)}
+  --dlg-sticker:var(--rvt-background-success-container);--dlg-sticker-art:var(--rvt-color-status-success-main)}
 .rvt-dialog--warning{--dlg-fill:var(--rvt-background-warning-subtle);--dlg-rule:var(--rvt-border-warning);--dlg-title:var(--rvt-text-warning);
-  --dlg-sticker:var(--rvt-color-status-warning-container);--dlg-sticker-art:var(--rvt-color-base-main)}
+  --dlg-sticker:var(--rvt-background-warning-container);--dlg-sticker-art:var(--rvt-color-base-main)}
 .rvt-dialog--danger{--dlg-fill:var(--rvt-background-danger-subtle);--dlg-rule:var(--rvt-border-danger);--dlg-title:var(--rvt-text-danger);
-  --dlg-sticker:var(--rvt-color-status-danger-container);--dlg-sticker-art:var(--rvt-color-status-danger-main)}
+  --dlg-sticker:var(--rvt-background-danger-container);--dlg-sticker-art:var(--rvt-color-status-danger-main)}
 .rvt-dialog__header{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-responsive-md);
   background:var(--dlg-fill);box-shadow:inset 0 -1px 0 var(--dlg-rule)}
 .rvt-dialog--confirm .rvt-dialog__header{flex-direction:column;justify-content:center;padding:var(--rvt-spacing-responsive-md);text-align:center}
@@ -2667,7 +2667,7 @@ dialog.rvt-dialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw 
   max-height:calc(100dvh - 2 * var(--rvt-spacing-responsive-lg));overflow:auto;overscroll-behavior:contain}
 dialog.rvt-dialog:not([open]){display:none}
 dialog.rvt-dialog:focus{outline:none}
-dialog.rvt-dialog::backdrop{background:color-mix(in srgb,var(--rvt-color-base-ultra-dark) 85%,transparent)}
+dialog.rvt-dialog::backdrop{background:color-mix(in srgb,var(--rvt-background-overlay) 85%,transparent)}
 dialog.rvt-dialog[open],dialog.rvt-dialog[open]::backdrop{animation:rvt-dialog-in var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
 @keyframes rvt-dialog-in{from{opacity:0}}
 html:has(dialog.rvt-dialog[open]){overflow:hidden}
@@ -2765,7 +2765,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    buttons stack in the same order (Strong on top), each hugging its label, spacing/8 apart. */
 .rvt-empty-state{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-16);
   padding:var(--rvt-spacing-responsive-2xl);background:var(--rvt-background-strong);outline:var(--rvt-focus-ring-width) dashed var(--rvt-border-default);outline-offset:-2px;text-align:center}
-.rvt-empty-state__sticker{flex:none;display:block;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-empty-state__sticker{flex:none;display:block;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-empty-state__sticker svg{display:block;width:100%;height:100%}
 .rvt-empty-state__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-empty-state__sticker .art{fill:currentColor}
@@ -3326,7 +3326,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-stat-group--grid .rvt-stat:nth-child(n+3){border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
 .rvt-stat::before{display:none;top:-1px}
 .rvt-stat-group--grid .rvt-stat:nth-child(n+3)::before{display:block}
-.rvt-stat__sticker{flex:none;display:block;width:64px;height:64px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-stat__sticker{flex:none;display:block;width:64px;height:64px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
 .rvt-stat__sticker svg{display:block;width:100%;height:100%}
 .rvt-stat__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-stat__sticker .art{fill:currentColor}
@@ -4018,11 +4018,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
    Reduced motion: no movement and no smooth scroll; it simply appears. */
 .rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:40;box-sizing:border-box;width:48px;height:48px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--rvt-border-radius-full);
-  background:var(--rvt-color-brand-main);color:var(--rvt-color-base-ultra-light);text-decoration:none;
+  background:var(--rvt-background-brand-strong);color:var(--rvt-text-on-brand-fixed);text-decoration:none;
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);font:var(--rvt-font-action-sm-strong);letter-spacing:var(--rvt-font-tracking-none);
   opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity var(--rvt-motion-duration-base) ease,transform var(--rvt-motion-duration-base) ease,visibility 0s linear var(--rvt-motion-duration-base),background-color var(--rvt-motion-duration-fast) ease}
 .rvt-jump-top.is-visible{opacity:1;visibility:visible;transform:none;transition:opacity var(--rvt-motion-duration-base) ease,transform var(--rvt-motion-duration-base) ease,visibility 0s,background-color var(--rvt-motion-duration-fast) ease}
-.rvt-jump-top:hover{background:var(--rvt-color-brand-dark);color:var(--rvt-color-base-ultra-light);text-decoration:none}
+.rvt-jump-top:hover{background:var(--rvt-color-brand-dark);color:var(--rvt-text-on-brand-fixed);text-decoration:none}
 .rvt-jump-top:focus-visible{outline:none;box-shadow:0 0 0 var(--rvt-border-width-thick) var(--rvt-border-outline-fixed),0 0 0 4px var(--rvt-color-base-main)}
 .rvt-jump-top svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor;flex:none}
 @media (max-width:767px){.rvt-jump-top{right:var(--rvt-spacing-16);bottom:var(--rvt-spacing-16)}}
