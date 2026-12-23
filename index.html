@@ -187,7 +187,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .btn.btn-subtle:hover{border-color:transparent;color:var(--rvt-color-brand-light)}
 .hero-card-msg{margin:var(--rvt-spacing-8) 0 0;font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);color:var(--rvt-color-base-ultra-light)}
 .hero-card-msg:empty{display:none}
-/* rvt-hero-callout Column(s)=2, Dark mode: rvt-card (Size=Compact, Layout=Plain, Style=Raised, Vertical) sits under the actions,
+/* rvt-hero-callout Column(s)=2, Dark mode: rvt-card (Spacing=Compact, Layout=Plain, Style=Raised, Vertical) sits under the actions,
    spacing/responsive/2xl below them, 700px wide. Card: background/raised (#14181a on Dark), shadow/sm, spacing/16 padding, no radius; the whole card is the link.
    Tag: tag/sm/regular 12/16 text/brand, spacing/4 below, 2px left. Title row: action/lg/strong 16/24 text/strong + rvt-arrow-right-12 in a 12px slot, spacing/16 gap.
    Body: body/xs/regular 14/20 text/default, spacing/8 above. Hover: title text/accent + underline, arrow icon/accent. */
@@ -265,7 +265,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .field input:focus,.field input:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--input-focus);outline-offset:var(--rvt-focus-ring-offset)}
 .field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 
-/* ---------- rvt-list-hub: Single List Hub, Size=Compact (List hub page, local _rvt-list-hub-item) ----------
+/* ---------- rvt-list-hub: Single List Hub, Spacing=Compact (List hub page, local _rvt-list-hub-item) ----------
    Item: 16px top/bottom, 0 sides, 1px border/default dividers.
    Tag: Tag/small/regular mono 12/16, text/brand, 24px indent, 4px below.
    Title row: rvt-arrow-right-12 (12px, icon/strong) in a 16px slot, 8px down desktop / 6px mobile, 8px gap;
@@ -355,10 +355,10 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose ol{padding-left:44px}
 .prose ol>li::marker{color:var(--icon-brand);font-weight:var(--w-bold)}
 
-/* rvt-table: Type=Default, Striped=False, Size=Default (local Table page spec)
+/* rvt-table: Type=Default, Striped=False, Spacing=Normal (local Table page spec)
    Table: background/default fill, 1px border/default outline. Rows: 0 8px inset, 1px border/default bottom.
    Header row/cells: component/table-header/background; label tag/md/regular = Roboto Mono Regular (wght 350) 14/20, 0.5px tracking (desktop + mobile), component/table-header/text; 16px top/bottom, spacing/20 left/right (48px row desktop, 44px mobile).
-   First column = Main Item (body/sm/strong SemiBold 16/24, text/strong); others = Default (body/sm/regular 16/24, text/default); 24px top/bottom, spacing/20 left/right (Compact size: spacing/12).
+   First column = Main Item (body/sm/strong SemiBold 16/24, text/strong); others = Default (body/sm/regular 16/24, text/default); 24px top/bottom, spacing/20 left/right (Compact spacing: spacing/12).
    Row inset spacing/8 adds to the first and last cell, so the outer edge is 28px. Mobile: 16/20 padding, Main Item body/xs/strong SemiBold 14/20, Default body/xs/regular 14/20. */
 .table-wrap{overflow-x:auto;margin:0 0 var(--rvt-spacing-24);border:var(--rvt-border-width-thin) solid var(--table-border);background:var(--bg)}
 /* Separate borders (not collapsed) so the sticky first column on mobile carries its own borders and fill while scrolling: no seams or gaps in the header color. Row lines sit on the cells. */
@@ -413,7 +413,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .ex-item{margin:0;min-width:0}
 .prose .ex-item img{width:100%;height:auto;margin:0;border:var(--rvt-border-width-thin) solid var(--table-border)}
 .prose .ex-item h3{font-size:var(--rvt-type-size-20);line-height:28px;margin:var(--rvt-spacing-24) 0 var(--rvt-spacing-8)}
-/* rvt-list-hub, Type=Check, Size=Compact, title only: four "where to use it" examples directly under the "What it is" paragraph on every page (spacing/responsive/xs above).
+/* rvt-list-hub, Type=Check, Spacing=Compact, title only: four "where to use it" examples directly under the "What it is" paragraph on every page (spacing/responsive/xs above).
    "When to use it" / "When not to use it" stay plain bullet lists.
    Item: spacing/12 top and bottom, one shared 1px border/default rule between items (top on every item, bottom on the last only).
    Marker: 24px circle, component/list-hub/check-background (Check) or component/list-hub/x-background (X), 12px rvt-check / rvt-close glyph in component/list-hub/icon, spacing/8 to the title.
@@ -431,7 +431,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 /* Examples list: no rule above the first item or below the last; those items drop their outer padding so the 32px above and the section gap below stay true. */
 .prose ul.rvt-list-hub--examples>li:first-child{border-top:0;padding-top:0}
 .prose ul.rvt-list-hub--examples>li:last-child{border-bottom:0;padding-bottom:0}
-/* Accessibility checklist (the list under "## Accessibility checklist" on a component page): rvt-list-hub, Type=Check, Size=Compact, title only,
+/* Accessibility checklist (the list under "## Accessibility checklist" on a component page): rvt-list-hub, Type=Check, Spacing=Compact, title only,
    plus an rvt-badge (Normal tone, Normal intent) at the end of each item naming who owns that check: Design, Content or Developer. */
 .prose ul.rvt-list-hub--a11y .rvt-badge{flex:none}
 @media (max-width:900px){.ex{grid-template-columns:1fr;gap:var(--rvt-spacing-40)}}
@@ -5882,7 +5882,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <a class="rvt-list-hub__link" href="#"><span class="rvt-list-hub__arrow" aria-hidden="true"><svg viewBox="0 0 ${compact ? '12 12' : '16 16'}" focusable="false"><path d="${compact ? P12.arrowRight : P.arrowRight}"/></svg></span><span class="rvt-list-hub__label">${esc(it.title)}</span></a>
         ${parts}</li>`;
   };
-  /* layout: single | image | text | toc; checklist: Type=Checklist; compact: Size=Compact. */
+  /* layout: single | image | text | toc; checklist: Type=Checklist; compact: Spacing=Compact. */
   const listHubEl = (layout, checklist, compact) => {
     const cls = `rvt-list-hub${layout === 'image' || layout === 'text' ? ' rvt-list-hub--split' : ''}${layout === 'toc' ? ' rvt-list-hub--toc' : ''}${checklist ? ' rvt-list-hub--checklist' : ''}${compact ? ' rvt-list-hub--compact' : ''}`;
     if (layout === 'toc') return `<div class="rvt-list-hub-wrap"><nav class="${cls}" aria-labelledby="lh-eyebrow">
@@ -6290,16 +6290,16 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       maxWidth: 920, // text width, like the Details Page layout (Figma Desktop frame is 1400px)
       variantLabel: 'Select type',
       variants: [
-        {id: 'single', label: 'Single list hub', maxWidthByOption: {compact: 480}}, // Figma Breakpoint=Desktop, Single list hub, Size=Compact frame: 480px
+        {id: 'single', label: 'Single list hub', maxWidthByOption: {compact: 480}}, // Figma Breakpoint=Desktop, Single list hub, Spacing=Compact frame: 480px
         {id: 'image', label: 'Image with links'},
         {id: 'text', label: 'Text with links'},
-        {id: 'toc', label: 'Table of contents', maxWidth: 800}, // Figma Breakpoint=Desktop, Layout=TOC frame: 800px (both sizes)
+        {id: 'toc', label: 'Table of contents', maxWidth: 800}, // Figma Breakpoint=Desktop, Layout=TOC frame: 800px (both spacings)
         {id: 'single-checklist', label: 'Single list hub, Checklist', maxWidthByOption: {compact: 480}},
         {id: 'image-checklist', label: 'Image with links, Checklist'},
         {id: 'text-checklist', label: 'Text with links, Checklist'}
       ],
-      option: {id: 'size', label: 'Size', choices: [
-        {id: 'default', label: 'Default'},
+      option: {id: 'size', label: 'Spacing', choices: [
+        {id: 'default', label: 'Normal'},
         {id: 'compact', label: 'Compact'}
       ]},
       html: (v, size) => { const [layout, type] = (v || 'single').split('-'); return listHubEl(layout, type === 'checklist', size === 'compact'); },
@@ -6338,7 +6338,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       wire: stage => stage.querySelectorAll('.rvt-callout a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-card: Orientation and Layout share the type dropdown (Figma order: Vertical then Horizontal; Image, Sticker, Plain); Style (Outlined, Raised) is the radio.
-       Every type shows both sizes, Default then Compact, labelled underneath. Vertical cards sit side by side: two 440px Breakpoint=Desktop frames, spacing/responsive/xs apart (912px).
+       Every type shows both spacings, Normal then Compact, labelled underneath. Vertical cards sit side by side: two 440px Breakpoint=Desktop frames, spacing/responsive/xs apart (912px).
        Horizontal cards stack, each capped at its 1200px Breakpoint=Desktop frame. */
     card: {
       maxWidth: 912, // two Figma rvt-card, Breakpoint=Desktop, Orientation=Vertical frames (440px) spacing/responsive/xs apart
@@ -6356,7 +6356,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ]},
       html: (v, style) => {
         const [orientation, layout] = (v || 'vertical-image').split('-');
-        return `<ul class="rvt-card-set rvt-card-set--${orientation}">${['default', 'compact'].map(size => `<li class="rvt-card-set__item">${cardEl(orientation, layout, size, style || 'outlined')}<span class="rvt-card-set__label" aria-hidden="true">${size === 'compact' ? 'Compact' : 'Default'}</span></li>`).join('')}</ul>`;
+        return `<ul class="rvt-card-set rvt-card-set--${orientation}">${['default', 'compact'].map(size => `<li class="rvt-card-set__item">${cardEl(orientation, layout, size, style || 'outlined')}<span class="rvt-card-set__label" aria-hidden="true">${size === 'compact' ? 'Compact' : 'Normal'}</span></li>`).join('')}</ul>`;
       },
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-card__link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
@@ -6840,8 +6840,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'default', label: 'Default'},
         {id: 'app', label: 'App'}
       ],
-      option: {id: 'size', label: 'Size', choices: [
-        {id: 'default', label: 'Default'},
+      option: {id: 'size', label: 'Spacing', choices: [
+        {id: 'default', label: 'Normal'},
         {id: 'compact', label: 'Compact'}
       ]},
       html: (type, size) => `<div class="rvt-table-stack">${[false, true].map(striped =>

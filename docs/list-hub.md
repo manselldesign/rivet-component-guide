@@ -42,8 +42,8 @@ A section that gathers related links, each with a title and optional details, so
 - **Default:** Links. Each item has an arrow
 - **Checklist:** Things to have or do, like application materials. Items can show a check mark (included) or an X (not included)
 
-### Size
-- **Default:** In the main page content
+### Spacing
+- **Normal:** In the main page content
 - **Compact:** In narrower spaces or when the list sits beside other content
 
 ### Optional parts
@@ -102,11 +102,11 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | TOC border | 1px `border/default`, all sides, drawn inside | Same |
 | TOC eyebrow padding | `spacing/16` (16px) top and bottom, `spacing/24` (24px) sides; Compact `spacing/8` (8px) below | `spacing/12` (12px) top and bottom, `spacing/24` (24px) sides; Compact `spacing/8` (8px) below |
 | TOC list padding | 1px `border/default` line above, `spacing/20` (20px) top and bottom, `spacing/24` (24px) sides | `spacing/16` (16px) top and bottom, `spacing/24` (24px) sides |
-| TOC items | Compact item, title only, no lines (both sizes) | Same |
+| TOC items | Compact item, title only, no lines (both spacings) | Same |
 
 ### Item
 
-| Element | Default, Desktop | Default, Mobile | Compact |
+| Element | Normal, Desktop | Normal, Mobile | Compact |
 | --- | --- | --- | --- |
 | Item padding | `spacing/20` (20px) top and bottom, 0 sides: items sit flush with their divider lines | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
 | Last item | No divider line below it and no padding below it (`padding-bottom: 0`) | Same | Same |
@@ -136,7 +136,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Section title tracking** | 1.44px | 2px (`tag/sm/caps`) | Add a 2px tracking token: affects every eyebrow |
-| **Row padding (Default size)** | 16px on all sides | 20px top/bottom (`spacing/20`), 0 sides; Compact 12px | Remove side padding, adjust top/bottom |
+| **Row padding (Normal spacing)** | 16px on all sides | 20px top/bottom (`spacing/20`), 0 sides; Compact 12px | Remove side padding, adjust top/bottom |
 | **Link title** | 20/28, 600, 125%; mobile 18.2/24.4 | `action/xl/strong-fixed` 20/24, 600, 110%, same at every width | Fixed 20/24 |
-| **Compact size** | Not shown | `action/lg/strong` 16/24 title, 14/20 description, 12px rows | Add Compact example (the Billboard uses it) |
+| **Compact spacing** | Not shown | `action/lg/strong` 16/24 title, 14/20 description, 12px rows | Add Compact example (the Billboard uses it) |
 | **Layouts** | Plain list | Single list, TOC, Text with links, Image with links, and Checklist (check/X icons) | Add the other four layouts |

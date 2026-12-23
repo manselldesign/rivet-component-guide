@@ -35,8 +35,8 @@ A grid of rows and columns that lets readers compare facts side by side, like tu
 - **Default:** Plain text data on public pages, like a fee schedule
 - **App:** In staff tools. Rows can hold a checkbox, a person with their photo, a status badge and action icons like edit and delete
 
-### Size
-- **Default:** Most tables. Rows have room to breathe
+### Spacing
+- **Normal:** Most tables. Rows have room to breathe
 - **Compact:** Long tables in staff tools, where seeing more rows at once matters more than space
 
 ### Striped
@@ -74,7 +74,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Mobile:** `width: 100%`. Scrolls sideways only when the columns overflow. Only the first column is sticky
 - **Cell:** the hidden `_rvt-table-cell` component
 
-| Element | Desktop Default | Mobile Default | Compact (both devices) |
+| Element | Desktop Normal | Mobile Normal | Compact (both devices) |
 | --- | --- | --- | --- |
 | Header cell padding | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right | `spacing/8` (8px) top and bottom, `spacing/12` (12px) left and right |
 | Header label | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) | `tag/sm/regular` (12 / 16px) |
@@ -93,7 +93,7 @@ Mobile scrolling and the sticky first column:
 | First column divider | 1px `border/default` on its right edge, body rows only. The header cell has no divider, so the header reads as one solid bar |
 | Header fill | `component/table-header/background` fills every header cell edge to edge, including the sticky one, at every scroll position. Use separate cell borders (`border-collapse: separate; border-spacing: 0`) with row lines on the cells, not collapsed borders, so the sticky column has no gaps or flicker |
 | Header row | Scrolls with the table; only the first column is sticky |
-| App type | The checkbox column (`left: 0`) and the first column (`left` = checkbox column width: 48px Default, 40px Compact) both stay in place; the first column carries the divider |
+| App type | The checkbox column (`left: 0`) and the first column (`left` = checkbox column width: 48px Normal, 40px Compact) both stay in place; the first column carries the divider |
 | Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells |
 | Scroll only when needed | `overflow-x: auto` on the table's wrapper, which also needs to be keyboard-focusable and named for screen readers |
 | Scroll fade | While there's more to the right, the last 64px (`spacing/64`) of the wrapper fades out to the page: a `mask-image` gradient on the wrapper, so there is no shadow color and it looks the same in every theme. Eases in and out over 0.2s, goes away at the end of the scroll and never shows when the table fits. No transition for readers who turn off motion |
@@ -103,11 +103,11 @@ App type parts (same on every size and device unless noted). Default text follow
 | Element | Spec |
 | --- | --- |
 | Checkbox | 20 × 20px box, centered vertically in its row, no right padding on its cell (the next cell's padding is the gap); header checkbox border `component/table-header/border`, body `border/strong`. Header checkbox checks or clears every row; when only some rows are checked it shows a dash (indeterminate). Checked header checkbox: `component/table-header/border` fill with a `component/table-header/background` check |
-| Column widths (Desktop, Default and Compact) | Title 200px, Owner 400px, Subscribers 200px, Status 250px, Actions fills the rest (shares of the full table). The checkbox column only takes the box's own width plus the row and cell padding on its left |
+| Column widths (Desktop, Normal and Compact) | Title 200px, Owner 400px, Subscribers 200px, Status 250px, Actions fills the rest (shares of the full table). The checkbox column only takes the box's own width plus the row and cell padding on its left |
 | Cell alignment | Every cell is centred vertically |
-| User cell padding (Mobile Default) | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right |
+| User cell padding (Mobile Normal) | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right |
 | User avatar | 32 × 32px, `spacing/8` (8px) gap to the name |
-| User name and email | Desktop Default `body/sm/regular` (16 / 24px); Mobile and Compact `body/xs/regular` (14 / 20px); `text/default`; email can be turned off |
+| User name and email | Desktop Normal `body/sm/regular` (16 / 24px); Mobile and Compact `body/xs/regular` (14 / 20px); `text/default`; email can be turned off |
 | Status | `rvt-badge` (Normal, Strong) |
 | Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon/strong`, `spacing/12` (12px) apart. Each is a button with a text label for screen readers, like "Edit Admit News"; focus is a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) |
 | Arrow icon | 16px, `icon/strong` |

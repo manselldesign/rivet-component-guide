@@ -71,8 +71,8 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 - **Vertical:** Picture above the text. Use in grids of two to four cards
 - **Horizontal:** Picture beside the text. Use for single-column lists, like search results
 
-### Size
-- **Default:** In most places
+### Spacing
+- **Normal:** In most places
 - **Compact:** Tighter spacing and smaller text. Use in sidebars or long lists
 
 ## Writing tips
@@ -101,9 +101,9 @@ Check these before the page goes live. Each one names who owns it.
 - **Desktop:** Use on larger screens
 - **Mobile:** Use on phones. Horizontal cards stack like vertical ones
 
-### Size
+### Spacing
 
-| Element | Default | Compact |
+| Element | Normal | Compact |
 | --- | --- | --- |
 | Card padding | `spacing/24` all sides (24px), Desktop and Mobile | `spacing/16` all sides |
 | Background | `background/raised` | `background/raised` |
