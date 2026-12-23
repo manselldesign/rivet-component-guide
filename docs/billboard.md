@@ -102,7 +102,7 @@ Rule: each list hub row stays centered between its lines at every type size (the
 | Image | 1:1, framed: `spacing/24` (24px) top, bottom and outer side, bottom-aligned | 1:1, framed `spacing/24`, **top-aligned**: when the text runs taller, the extra space falls below the picture | Full width, 3:2, framed: `spacing/20` (20px) top, left and right |
 | Image crop | `object-fit: cover`, anchored at `--image-focus` (default top centre). Authors never crop by hand; a page can move the focal point per image | Same | Same |
 | Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned. No fixed height: the billboard grows to fit whichever column is taller | `spacing/responsive/xs` (32px) top, outer side and bottom, content bottom-aligned | `spacing/responsive/xs` (24px) all sides |
-| Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/8` below. Optional | Same | Same |
+| Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/4` below. Optional | Same | Same |
 | Title | `display/xs/strong`, `text/brand`. Fluid by text column: 20 / 24 at 280px up to 26 / 32 at 480px | Same rule (about 21 to 24px) | Fluid by billboard width: 20 / 24 at 375px, about 22 / 28 at 799px |
 | Description | `body/sm/regular`, `text/default`, `spacing/16` above. Fluid by text column: 14 / 20 at 280px up to 16 / 24 at 480px | Same rule (14 or 15px) | 16 / 24 |
 | Single link | `rvt-link` Large, `component/button/height-large` (48px), `spacing/responsive/xs` above | Same | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
