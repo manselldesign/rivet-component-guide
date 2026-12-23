@@ -84,7 +84,7 @@ Check these before the page goes live. Each one names who owns it.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Surface | `background/raised`, `shadow/md`, no border, no corner radius | Same |
+| Surface | `background/raised`, `shadow/sm` (the same as other Raised cards at rest; no hover shadow, since the card has links inside), no border, no corner radius | Same |
 | Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
 | Sticker (Default) | 80×80 sticker, Crimson, contained, `spacing/responsive/3xs` to the text (below on Vertical, beside on Horizontal) | 64×64 |
 | Photo (Avatar) | `rvt-avatar` Image, 80px, Crimson, same spacing as the sticker | 64px |
