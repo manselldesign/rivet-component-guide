@@ -85,7 +85,6 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Status message | Inline `rvt-alert`, `spacing/4` (4px) padding; Info and Success have a 12px close button `spacing/4` from the top right | Same |
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; off by default | Same |
 | Gap, helper text to options | `spacing/4` (4px) | Same |
-| Options, space above | `spacing/4` (4px) when a status message shows (12px from the message in total); otherwise 0 | Same |
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
 | Hover | 150ms ease-out fade. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent`. None when disabled | Same |
