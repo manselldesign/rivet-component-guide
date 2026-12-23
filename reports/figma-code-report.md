@@ -10,7 +10,7 @@ Generated 2026-12-18 16:08 UTC · Figma snapshot 2026-12-18T15:40Z · `@rivet-iu
 | --- | --- |
 | Tokens: Match | 24 |
 | Tokens: Same value, different name | 103 |
-| Tokens: Missing in code | 211 |
+| Tokens: Missing in code | 212 |
 | Tokens: Different name and value | 13 |
 | Tokens: Name clash | 1 |
 | Tokens: Value differs | 3 |
@@ -37,7 +37,7 @@ Families with the most differences, largest first. Each row in the tables below 
 | Control sizes | 20 of 20 | 20 | 0 |
 | Font axes | 10 of 10 | 8 | 2 |
 | Letter spacing | 8 of 8 | 7 | 1 |
-| Layout and sizes | 7 of 7 | 7 | 0 |
+| Layout and sizes | 8 of 8 | 8 | 0 |
 | Shadows | 6 of 6 | 3 | 3 |
 | Motion | 6 of 6 | 6 | 0 |
 | Font weight | 4 of 4 | 1 | 3 |
@@ -111,7 +111,7 @@ Pages that spec a 150ms fade or transition on hover or focus (41): accordion, al
 | Shadows |  |  |  | 3 | 3 |  |
 | Control sizes |  |  |  |  | 20 |  |
 | Breakpoints | 1 |  | 1 |  |  |  |
-| Layout and sizes |  |  |  |  | 7 |  |
+| Layout and sizes |  |  |  |  | 8 |  |
 | Motion |  |  |  |  | 6 |  |
 
 **Status key:** **Match:** Same name and value. Nothing to do. **Same value, different name:** Code has it under another name. Developer picks the final name; Figma is renamed later. **Value differs:** Same name, different value. Code updates to the Figma value. **Different name and value:** Code updates the value and picks the final name. **Missing in code:** Code adds it. **Name clash:** The Figma token's code name is already used in code for something else. Code picks a new name.
@@ -229,7 +229,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `border/success-fixed` | light: #13650b, dark: #13650b, crimson: #13650b | — |  | Missing in code |  |
 | Role (theme) colors | `border/warning` | light: #ffd580, dark: #ffd580, crimson: #ffd580 | — |  | Missing in code |  |
 | Role (theme) colors | `border/warning-fixed` | light: #ff9602, dark: #ff9602, crimson: #ff9602 | — |  | Missing in code |  |
-| Role (theme) colors | `border/ring` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Role (theme) colors | `border/outline-fixed` (was `border/ring`) | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/badge/default-subtle-background` | light: #faf6ef, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Component colors | `component/badge/default-subtle-border` | light: #edddc4, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
 | Component colors | `component/badge/default-subtle-text` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
@@ -447,6 +447,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Layout and sizes | `border-width/thick` | 2 | — |  | Missing in code |  |
 | Layout and sizes | `focus/ring-width` | 2 | — |  | Missing in code |  |
 | Layout and sizes | `focus/ring-offset` | 2 | — |  | Missing in code |  |
+| Layout and sizes | `focus/ring-color` | light: #6d0808, dark: #edddc4, crimson: #edddc4 (→ `border/accent-strong`) | — |  | Missing in code | Code uses `--rvt-color-theme-accent-strong` directly |
 | Motion | `motion/duration/fast` | 150ms | — |  | Missing in code |  |
 | Motion | `motion/duration/base` | 200ms | — |  | Missing in code |  |
 | Motion | `motion/duration/slow` | 300ms | — |  | Missing in code |  |

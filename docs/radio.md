@@ -88,7 +88,7 @@ Shared rules: the same specs apply on Desktop and Mobile. Required labels end wi
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
 | Hover | 150ms ease-out fade. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent`. None when disabled | Same |
-| Focus | 2px `border/accent-strong` ring 2px outside the circle (`focus-ring-offset`) | Same |
+| Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the circle (`focus/ring-offset`) | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |
 | Option text | `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/strong` | Same |

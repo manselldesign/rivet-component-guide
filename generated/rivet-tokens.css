@@ -181,7 +181,7 @@
 	--rvt-size-icon-sm: 12px;
 	--rvt-size-icon-md: 16px;
 	--rvt-size-icon-lg: 24px;
-	/* Border widths and the keyboard focus ring (color: --rvt-border-accent-strong). */
+	/* Border widths and the keyboard focus ring. Its color, --rvt-focus-ring-color, is set per theme below. */
 	--rvt-border-width-thin: 1px;
 	--rvt-border-width-thick: 2px;
 	--rvt-focus-ring-width: 2px;
@@ -363,7 +363,8 @@
 	--rvt-border-success-fixed: var(--rvt-color-status-success-main);
 	--rvt-border-warning: var(--rvt-color-status-warning-border);
 	--rvt-border-warning-fixed: var(--rvt-color-status-warning-main);
-	--rvt-border-ring: var(--rvt-color-base-ultra-light);
+	--rvt-border-outline-fixed: var(--rvt-color-base-ultra-light);
+	--rvt-focus-ring-color: var(--rvt-border-accent-strong);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
 	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
@@ -536,7 +537,8 @@
 	--rvt-border-success-fixed: var(--rvt-color-status-success-main);
 	--rvt-border-warning: var(--rvt-color-status-warning-border);
 	--rvt-border-warning-fixed: var(--rvt-color-status-warning-main);
-	--rvt-border-ring: var(--rvt-color-base-ultra-light);
+	--rvt-border-outline-fixed: var(--rvt-color-base-ultra-light);
+	--rvt-focus-ring-color: var(--rvt-border-accent-strong);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
 	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
@@ -709,7 +711,8 @@
 	--rvt-border-success-fixed: var(--rvt-color-status-success-main);
 	--rvt-border-warning: var(--rvt-color-status-warning-border);
 	--rvt-border-warning-fixed: var(--rvt-color-status-warning-main);
-	--rvt-border-ring: var(--rvt-color-base-ultra-light);
+	--rvt-border-outline-fixed: var(--rvt-color-base-ultra-light);
+	--rvt-focus-ring-color: var(--rvt-border-accent-strong);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
 	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);

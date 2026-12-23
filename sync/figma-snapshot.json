@@ -820,6 +820,10 @@
           "type": "FLOAT",
           "value": 2
         },
+        "focus/ring-color": {
+          "type": "COLOR",
+          "value": "@border/accent-strong"
+        },
         "motion/duration/fast": {
           "type": "FLOAT",
           "value": 150
@@ -1716,7 +1720,7 @@
           "type": "COLOR",
           "value": "@color/base/ultra-light"
         },
-        "border/ring": {
+        "border/outline-fixed": {
           "type": "COLOR",
           "value": "@color/base/ultra-light"
         },

@@ -92,7 +92,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Card title | `action/lg/strong` (16 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/on-brand-fixed`, up to 3 lines | Same |
 | Card arrow | `rvt-arrow-right-12` (12px), `icon/on-brand-fixed`, centered on the first line of the title; `spacing/16` gap (16px) | Same |
 | Card hover | When the pointer is anywhere on the card: the title turns `component/hero/text-hover` with the browser's default underline. Fades over 150ms ease-out. The whole card stays clickable | Same |
-| Card focus | 2px `border/accent-strong` ring, 2px outside the card | Same |
+| Card focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 
 ### Desktop and mobile
 - **Desktop:** Photos run edge to edge below the text. The card overlaps their bottom, lined up with the content's right edge

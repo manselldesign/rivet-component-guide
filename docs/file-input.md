@@ -63,7 +63,7 @@ Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Medium: `com
 | Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `text/strong`; asterisk `text/required`; `spacing/8` below (8px) | Same |
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/4` below (4px) | Same |
 | Button | `rvt-button` Form, Strong, Medium with the leading 16px `rvt-upload` icon, `action/lg/strong` (16 / 24px, weight 600, width 110%) | Same |
-| Button focus | Uses the `rvt-button` focus ring: 2px `border/accent-strong` ring, 2px outside the button's box, square corners. Keyboard focus lands on the button; the label and helper text are tied to it | Same |
+| Button focus | Uses the `rvt-button` focus ring: 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Keyboard focus lands on the button; the label and helper text are tied to it | Same |
 | Status | `rvt-badge` Warning, Subtle with the 12px `rvt-minus` icon, `heading/xs/strong` (14 / 20px, weight 700, width 110%, heading axes) | Same |
 | Button and status or files | Side by side, `spacing/16` gap (16px) | Stacked, button hugs its label, `spacing/16` gap (16px) |
 | File chips | In a row that wraps, `spacing/8` gap (8px) | Same |

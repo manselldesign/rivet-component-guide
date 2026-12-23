@@ -98,7 +98,7 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Sticker block (Horizontal) | 466 × 311px, as tall as the card, `component/card/sticker-background`, 154px sticker centered | Stacks like Vertical |
 | Content padding | `spacing/24` all sides (24px), Vertical and Horizontal | `spacing/24` all sides (24px) |
 | Text padding (Horizontal) | `spacing/48` above and below the text, `spacing/24` on the sides; text centered beside the picture | Same while side by side |
-| Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `border/ring` outside, `spacing/16` below | Same |
+| Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `border/outline-fixed` outside, `spacing/16` below | Same |
 | Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `font/tracking/xl`), `component/card-feature/title`, `spacing/4` below | Same |
 | Title | `display/2xs/strong` (weight 700, width 100% `font/width/normal`), `component/card-feature/title`. Fluid: sized by the width of its own text column (the body's content box, a container), not the window. 20 / 24px at 320px or less, 23 / 28px at 400px or more, whole pixels in between; line height snaps to the 4px grid | Same rule: most phone cards land on 20 / 24px |
 | Horizontal width rules | Decided by the card's own width (container query), not the window. 832px or wider: picture column 46.4286% (up to 650px), at least 650:467 tall. 520 to 831px: picture column 40%, at least square, 118px sticker. Under 520px: stacks like Vertical, picture on top at 3:2. The title size follows the fluid title rule | Same |
@@ -108,7 +108,7 @@ Shared rules: the card takes the opposite surface of its section (see Color toke
 | Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/arrow-border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |
 | Arrow box clearance | The last text block (description, or the title if there is none) stops `spacing/8` before the arrow box: `spacing/24` (24px) in from the right padding edge. Long words wrap | Same |
 | Hover | When the pointer is anywhere on the card: the title keeps its color and gets the standard underline (2px, at the font's own underline position, no offset), and the arrow box fills with `component/card-feature/arrow-background-hover`. Fades over 150ms ease-out. The arrow color and the lines stay as they are | Same |
-| Focus | 2px `border/accent-strong` ring 2px outside the card (`focus-ring-offset`) | Same |
+| Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 | In a card grid | `spacing/4` (4px) between cards, rows and columns. Other card types keep `spacing/16` | Same |
 
 ### Color tokens

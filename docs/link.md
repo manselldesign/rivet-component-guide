@@ -97,7 +97,7 @@ Link groups: Desktop places buttons side by side with the Strong button last (ri
 
 Marketing components (heroes, billboards): Strong button first on Desktop and Mobile.
 
-Focus (all styles): 2px `border/accent-strong` ring, 2px outside the button's box, square corners. Subtle buttons keep the same box as Normal buttons (same height and padding, border transparent), so the ring has the same breathing room on every style.
+Focus (all styles): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Subtle buttons keep the same box as Normal buttons (same height and padding, border transparent), so the ring has the same breathing room on every style.
 
 There is no Active (pressed) state on any Link.
 
@@ -149,7 +149,7 @@ Social buttons use the Normal style's colors and states.
 | Border, hover | `border/accent-strong` |
 | Icon | 12px platform icon, centered, `icon/accent` |
 | Icon, hover | `icon/accent-strong` |
-| Focus | Same focus ring as every button: 2px `border/accent-strong`, 2px outside the box, square corners |
+| Focus | Same focus ring as every button: 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the box (`focus/ring-offset`), square corners |
 | States | Default, Hover, Focus |
 | Platforms | Email, Facebook, Instagram, LinkedIn, X, YouTube, Bluesky, Link |
 

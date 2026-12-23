@@ -95,17 +95,17 @@ Check these before the page goes live. Each one names who owns it.
 | Title | `heading/md/strong` (20 / 24px), `text/default` | Same |
 | Address | `body/sm/regular` (16 / 24px), `text/default`, `spacing/4` above (4px) | Same |
 | Contact info group | `spacing/24` above, `spacing/12` between rows | Same |
-| Contact info row | 16px icon (`icon/strong`), `spacing/8` gap; link `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/accent`, the inline link style (1px underline at rest; hover and focus `text/brand-strong` with a 2px underline, 150ms color fade; at the font's own underline position, no offset); focus also gets the 2px `border/accent-strong` outline, no offset | Same |
+| Contact info row | 16px icon (`icon/strong`), `spacing/8` gap; link `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/accent`, the inline link style (1px underline at rest; hover and focus `text/brand-strong` with a 2px underline, 150ms color fade; at the font's own underline position, no offset); focus also gets the 2px `focus/ring-color` ring (`focus/ring-width`), no offset | Same |
 | Pronouns row | `rvt-user` 16px (`icon/strong`, like the other contact icons), `spacing/4` gap; label `heading/sm/strong` (16 / 20px), `text/strong`; value `body/sm/regular` (16 / 24px) | Same |
-| Social links | `spacing/24` above; label "Social:" `tag/sm/regular` (12 / 16px), `text/default`; `spacing/16` to icons; `rvt-link` Social, Extra-small: 24×24, 1px `border/accent` drawn inside, 12px `icon/accent` glyph, `spacing/8` between; hover `border/accent-strong` + `icon/accent-strong`; focus 2px `border/accent-strong`, 2px outside (`focus-ring-offset`) | Same |
-| Buttons | `spacing/24` above; `rvt-link` Normal, Medium (`component/button/height-medium`, 40px), arrow by link type (Internal for a scheduling page, External for a map); stacked, `spacing/16` between, each hugging its label; label `action/lg/strong` (16 / 24px, weight 600, width 110%); hover `border/accent-strong`, `text/brand-strong`, `icon/accent-strong`; focus 2px `border/accent-strong`, 2px outside (`focus-ring-offset`) | Same: each button hugs its label, left aligned |
+| Social links | `spacing/24` above; label "Social:" `tag/sm/regular` (12 / 16px), `text/default`; `spacing/16` to icons; `rvt-link` Social, Extra-small: 24×24, 1px `border/accent` drawn inside, 12px `icon/accent` glyph, `spacing/8` between; hover `border/accent-strong` + `icon/accent-strong`; focus 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) | Same |
+| Buttons | `spacing/24` above; `rvt-link` Normal, Medium (`component/button/height-medium`, 40px), arrow by link type (Internal for a scheduling page, External for a map); stacked, `spacing/16` between, each hugging its label; label `action/lg/strong` (16 / 24px, weight 600, width 110%); hover `border/accent-strong`, `text/brand-strong`, `icon/accent-strong`; focus 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) | Same: each button hugs its label, left aligned |
 
 ### Hours (`_rvt-card-contact-hours`)
 
 | Element | Spec |
 | --- | --- |
 | Placement | Right under the address, `spacing/12` above; before the contact info. Hidden cleanly when there are no hours |
-| Closed | "Hours" toggle button, 16px clock and chevron in `icon/accent` (follows the theme), `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, `spacing/8` between; focus 2px `border/accent-strong`, 2px outside (`focus-ring-offset`) |
+| Closed | "Hours" toggle button, 16px clock and chevron in `icon/accent` (follows the theme), `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, `spacing/8` between; focus 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) |
 | Opening | `spacing/8` below the toggle; the list opens with height and opacity, 220ms ease-out (none with reduced motion); the chevron swaps to chevron-up (no rotation) |
 | Open: list | `spacing/8` left indent, each row `spacing/4` top, `spacing/16` left |
 | Open: day | `heading/xs/strong` (14 / 20px), `text/strong` |

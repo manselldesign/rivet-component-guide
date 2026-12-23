@@ -66,7 +66,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Separators | `icon/brand` | No change |
 | Current page | `action/sm/strong` (14 / 20px), `text/strong`, not a link | No change |
 
-Focus (Home and earlier pages): 2px `border/accent-strong` ring, 2px outside the link. The chevron stays outside the ring.
+Focus (Home and earlier pages): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the link (`focus/ring-offset`). The chevron stays outside the ring.
 
 ### Before and after: sandbox vs. design
 

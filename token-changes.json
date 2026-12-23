@@ -120,7 +120,7 @@
       "change": "No visual change: the build is already right. Badges keep the same colors in Light, Dark and Crimson, with a 1px white ring outside every badge (box-shadow: 0 0 0 1px). Figma now matches. Point the badge at its new component tokens so both sides use the same names.",
       "use": {
         ":is(span, strong).rvt-badge": {
-          "box-shadow color": "--rvt-border-ring"
+          "box-shadow color": "--rvt-border-outline-fixed"
         },
         "span.rvt-badge (Subtle)": {
           "--color-background": "--rvt-component-badge-<status>-subtle-background",
@@ -222,10 +222,11 @@
     },
     {
       "component": "Focus ring — every interactive component",
-      "change": "Figma now shows a Focus state on every interactive component. It matches reset.css exactly: 2px outline in border-accent-strong, 2px offset, outside the element. Checkbox and radio ring the control only; cards ring the whole card (:focus-within). No code change needed — keep the global :focus-visible rule and never remove it.",
+      "change": "Figma now shows a Focus state on every interactive component. It matches reset.css exactly: 2px outline in focus/ring-color (points to border/accent-strong), 2px offset, outside the element. Checkbox and radio ring the control only; cards ring the whole card (:focus-within). No code change needed — keep the global :focus-visible rule and never remove it.",
       "use": {
-        "outline color": "--rvt-border-accent-strong",
-        "outline": "2px solid, outline-offset 2px"
+        "outline color": "--rvt-focus-ring-color",
+        "outline width": "--rvt-focus-ring-width",
+        "outline-offset": "--rvt-focus-ring-offset (inset rings on Tabs and Subnav: calc(-1 * var(--rvt-focus-ring-width)))"
       }
     },
     {
@@ -260,7 +261,7 @@
     },
     {
       "component": "Switch — switch.css",
-      "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens. The Off label uses background/strong (same colors as the build). Every switch gets the Badge's 1px white border/ring outline. New hover colors darken the track one step. The On knob is white on Light and cream on Dark and Crimson (the Strong button cream).",
+      "change": "Squared off: track and knob have no radius (the build uses a pill). Labels use the new switch tokens. The Off label uses background/strong (same colors as the build). Every switch gets the Badge's 1px white border/outline-fixed outline. New hover colors darken the track one step. The On knob is white on Light and cream on Dark and Crimson (the Strong button cream).",
       "use": {
         "border-radius": "0",
         "On label": "--rvt-component-switch-label-text-on",
@@ -269,7 +270,7 @@
         "knob": "--rvt-background-default",
         "knob icon": "--rvt-icon-strong",
         "Off label": "--rvt-background-strong",
-        "outline": "box-shadow: 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-ring)",
+        "outline": "box-shadow: 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)",
         "track (off) hover": "--rvt-component-switch-track-off-hover",
         "track + check (on) hover": "--rvt-component-switch-track-on-hover",
         "track + check (danger on) hover": "--rvt-component-switch-track-danger-hover",
@@ -306,14 +307,22 @@
     },
     {
       "component": "Ring token rename + Steps — border/ring",
-      "change": "component/badge/ring is now border/ring (--rvt-border-ring), same white value in every theme, so any component can use it. Badges, the feature card badge and the jump-to-top button just swap the name. New: Steps puts the 1px ring outside its filled circles (Success, Warning, Danger and the selected step).",
+      "change": "component/badge/ring is now border/ring (--rvt-border-outline-fixed), same white value in every theme, so any component can use it. Badges, the feature card badge and the jump-to-top button just swap the name. New: Steps puts the 1px ring outside its filled circles (Success, Warning, Danger and the selected step).",
       "use": {
         ":is(span, strong).rvt-badge": {
-          "box-shadow color": "--rvt-border-ring (was --rvt-component-badge-ring)"
+          "box-shadow color": "--rvt-border-outline-fixed (was --rvt-border-outline-fixed, before that --rvt-component-badge-ring)"
         },
         ".rvt-steps filled circles": {
-          "box-shadow": "0 0 0 1px var(--rvt-border-ring)"
+          "box-shadow": "0 0 0 1px var(--rvt-border-outline-fixed)"
         }
+      }
+    },
+    {
+      "component": "Focus tokens — every interactive component (2026-12-23)",
+      "change": "New focus/ring-color (--rvt-focus-ring-color) points to border/accent-strong, so the focus ring has its own color token beside focus/ring-width and focus/ring-offset. Same colors as before: no visual change. border/ring is renamed border/outline-fixed: it was never the focus ring, it is the fixed white 1px outline on badges, switches, the jump-to-top button and filled Steps circles.",
+      "use": {
+        "focus outline": "outline: var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color); outline-offset: var(--rvt-focus-ring-offset)",
+        "white outline": "box-shadow: 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed) (was --rvt-border-ring; the aliases file keeps the old name)"
       }
     }
   ],
@@ -1804,8 +1813,8 @@
             "action": "add (new)"
           },
           {
-            "name": "border/ring",
-            "css": "--rvt-border-ring",
+            "name": "border/outline-fixed",
+            "css": "--rvt-border-outline-fixed",
             "light": "#ffffff",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1814,8 +1823,9 @@
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
-            "replaces": "--rvt-component-badge-ring (component/badge/ring, renamed 2026-12-08, same value)",
-            "action": "add (new)"
+            "replaces": "--rvt-border-ring (border/ring, renamed 2026-12-23) and --rvt-component-badge-ring (component/badge/ring, renamed 2026-12-08); same value",
+            "action": "add (new)",
+            "figmaChange": "2026-12-23: renamed from border/ring, which read like the focus ring. It is the fixed white 1px outline outside badges, switches, the jump-to-top button and filled Steps circles."
           },
           {
             "name": "component/badge/default-subtle-background",
@@ -6112,7 +6122,7 @@
           "value": 2,
           "codeToday": null,
           "action": "add (new)",
-          "note": "Keyboard focus outline width; color --rvt-border-accent-strong."
+          "note": "Keyboard focus outline width. Color: --rvt-focus-ring-color."
         },
         {
           "name": "focus/ring-offset",
@@ -6120,7 +6130,19 @@
           "value": 2,
           "codeToday": null,
           "action": "add (new)",
-          "note": "Gap between the element and its focus outline."
+          "note": "Gap between the element and its focus outline (outside rings). Inset rings on packed rows (Tabs, Subnav) use minus focus/ring-width instead."
+        },
+        {
+          "name": "focus/ring-color",
+          "css": "--rvt-focus-ring-color",
+          "value": "var(--rvt-border-accent-strong)",
+          "light": "#6d0808",
+          "dark": "#edddc4",
+          "crimson": "#edddc4",
+          "codeToday": "--rvt-color-theme-accent-strong (used directly in reset.css)",
+          "action": "add (new)",
+          "figmaChange": "2026-12-23: added. Points to border/accent-strong. Every Focus layer in the Figma components is bound to it.",
+          "note": "Keyboard focus outline color. Set it in each theme block (light, dark, crimson), not only :root, so it follows the theme."
         },
         {
           "name": "motion/duration/fast",
@@ -7592,6 +7614,10 @@
         {
           "before": "component/required/required-field",
           "after": "component/required-field"
+        },
+        {
+          "before": "border/ring",
+          "after": "border/outline-fixed"
         }
       ],
       "merged": [

@@ -20,7 +20,7 @@
   "tokens": {
    "Match": 24,
    "Same value, different name": 103,
-   "Missing in code": 211,
+   "Missing in code": 212,
    "Different name and value": 13,
    "Name clash": 1,
    "Value differs": 3
@@ -104,7 +104,7 @@
    "Match": 1
   },
   "Layout and sizes": {
-   "Missing in code": 7
+   "Missing in code": 8
   },
   "Motion": {
    "Missing in code": 6
@@ -2024,8 +2024,8 @@
   },
   {
    "family": "Role (theme) colors",
-   "figma": "border/ring",
-   "figmaCss": "--rvt-border-ring",
+   "figma": "border/outline-fixed",
+   "figmaCss": "--rvt-border-outline-fixed",
    "figmaValue": {
     "light": "#ffffff",
     "dark": "#ffffff",
@@ -2035,7 +2035,7 @@
    "codeValue": null,
    "status": "Missing in code",
    "detail": null,
-   "note": null
+   "note": "Renamed from border/ring 2026-12-23."
   },
   {
    "family": "Component colors",
@@ -4931,7 +4931,7 @@
    "codeValue": null,
    "status": "Missing in code",
    "detail": null,
-   "note": "Keyboard focus outline width; color --rvt-border-accent-strong."
+   "note": "Keyboard focus outline width; color --rvt-focus-ring-color."
   },
   {
    "family": "Layout and sizes",
@@ -4943,6 +4943,21 @@
    "status": "Missing in code",
    "detail": null,
    "note": "Gap between the element and its focus outline."
+  },
+  {
+   "family": "Layout and sizes",
+   "figma": "focus/ring-color",
+   "figmaCss": "--rvt-focus-ring-color",
+   "figmaValue": {
+    "light": "#6d0808",
+    "dark": "#edddc4",
+    "crimson": "#edddc4"
+   },
+   "codeName": null,
+   "codeValue": null,
+   "status": "Missing in code",
+   "detail": null,
+   "note": "Added 2026-12-23; points to border/accent-strong. Code's reset.css uses --rvt-color-theme-accent-strong directly (same values)."
   },
   {
    "family": "Motion",

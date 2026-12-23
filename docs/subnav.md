@@ -61,7 +61,7 @@ Shared rules: a 1px `border/default` line runs under the whole row and stays vis
 | Row line | 1px `border/default` under the whole row, under the selected line; runs past the page padding to the right edge of the screen | Same |
 | Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon/accent`; no fill. With reduced motion it changes instantly | None |
 | Scroll fade | When the row scrolls and there's more to the right, the last 64px (`spacing/64`) of the links fade out to the page (a mask, no shadow color), easing in and out over 200ms; hidden when the links fit | Same |
-| Focus | 2px `border/accent-strong` ring drawn inside the link's edge (offset −2px), so it never covers the next link; on the selected link it sits over the selected line | Same |
+| Focus | 2px `focus/ring-color` ring (`focus/ring-width`), drawn inside the link's edge (offset −2px: minus `focus/ring-width`), so it never covers the next link; on the selected link it sits over the selected line | Same |
 | Markup | `nav` with an `aria-label`, a `ul` of links, `aria-current="page"` on the current link; icons are decorative (`aria-hidden="true"`) | Same |
 
 ### Desktop and mobile

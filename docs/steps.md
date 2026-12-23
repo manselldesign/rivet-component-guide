@@ -84,12 +84,12 @@ Shared rules: circles are full round. The current step uses the strong weight an
 | Step status | Circle | Number or icon |
 | --- | --- | --- |
 | Default | `background/default` fill, 1px `border/default` | Number, `text/strong` |
-| Default, selected | `background/inverse` fill (main black in Light, white in Dark and Crimson), 1px `border/ring` outside | Number, `text/inverse` |
-| Success | `background/success-strong`, 1px `border/ring` outside | `rvt-check`, `component/steps/indicator-text-fixed` |
-| Warning | `background/warning-strong`, 1px `border/ring` outside | `rvt-minus`, `component/steps/indicator-text-warning` |
-| Danger | `background/danger-strong`, 1px `border/ring` outside | `rvt-exclamation-mark`, `component/steps/indicator-text-fixed` |
+| Default, selected | `background/inverse` fill (main black in Light, white in Dark and Crimson), 1px `border/outline-fixed` outside | Number, `text/inverse` |
+| Success | `background/success-strong`, 1px `border/outline-fixed` outside | `rvt-check`, `component/steps/indicator-text-fixed` |
+| Warning | `background/warning-strong`, 1px `border/outline-fixed` outside | `rvt-minus`, `component/steps/indicator-text-warning` |
+| Danger | `background/danger-strong`, 1px `border/outline-fixed` outside | `rvt-exclamation-mark`, `component/steps/indicator-text-fixed` |
 
-A selected Success, Warning or Danger step keeps its circle and icon; only the label turns strong. The `border/ring` (white in every theme) sits outside the circle, so it adds nothing to the size; leave room for it (and the focus ring) inside any scroller.
+A selected Success, Warning or Danger step keeps its circle and icon; only the label turns strong. The `border/outline-fixed` (white in every theme) sits outside the circle, so it adds nothing to the size; leave room for it (and the focus ring) inside any scroller.
 
 ### Before and after: sandbox vs. design
 
