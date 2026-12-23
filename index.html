@@ -180,7 +180,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero-card-link:hover{color:var(--rvt-color-brand-light);text-decoration:underline}
 .hero-card-link svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .hero-card-link:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:var(--rvt-focus-ring-offset)}
-/* rvt-button CTA, Style=Subtle (rivet-source .rvt-button--cta.rvt-button--subtle on .rvt-theme-dark):
+/* rvt-button CTA, Tone=Subtle (rivet-source .rvt-button--cta.rvt-button--subtle on .rvt-theme-dark):
    no border, transparent background; text accent (brand/ultra-light #fdfaf7) -> accent-strong #efdfc8 on hover. */
 .btn.btn-subtle{border-color:transparent;margin-top:var(--rvt-spacing-16)}
 .hero-card .btn.btn-subtle{padding-left:0;border-left:0}
@@ -250,7 +250,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .badge[data-s="ready-for-dev"],.badge[data-s="released"]{background:var(--rvt-component-badge-success-strong-background);color:var(--rvt-component-badge-success-strong-foreground)}
 .badge[data-s="in-review"]{background:var(--rvt-component-badge-info-strong-background);color:var(--rvt-component-badge-info-strong-foreground)}
 .badge[data-s="in-progress"]{background:var(--rvt-component-badge-warning-strong-background);color:var(--rvt-component-badge-warning-strong-foreground)}
-/* Intent=Warning, Style=Strong: background/warning-strong, text + icon ramp/base/main */
+/* Intent=Warning, Tone=Strong: background/warning-strong, text + icon ramp/base/main */
 .badge[data-s="working"]{background:var(--rvt-component-badge-warning-strong-background);color:var(--rvt-component-badge-warning-strong-foreground)}
 .badge[data-s="deprecated"]{background:var(--rvt-component-badge-danger-strong-background);color:var(--rvt-component-badge-danger-strong-foreground)}
 
@@ -432,7 +432,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose ul.rvt-list-hub--examples>li:first-child{border-top:0;padding-top:0}
 .prose ul.rvt-list-hub--examples>li:last-child{border-bottom:0;padding-bottom:0}
 /* Accessibility checklist (the list under "## Accessibility checklist" on a component page): rvt-list-hub, Type=Check, Size=Compact, title only,
-   plus an rvt-badge (Subtle, Default) at the end of each item naming who owns that check: Design, Content or Developer. */
+   plus an rvt-badge (Normal tone, Normal intent) at the end of each item naming who owns that check: Design, Content or Developer. */
 .prose ul.rvt-list-hub--a11y .rvt-badge{flex:none}
 @media (max-width:900px){.ex{grid-template-columns:1fr;gap:var(--rvt-spacing-40)}}
 @media (max-width:767px){.prose .ex-item h3{font-size:var(--rvt-type-size-18);line-height:var(--rvt-type-line-height-24);margin-top:var(--rvt-spacing-16)}}
@@ -1033,9 +1033,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-select__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 
 /* ---------- rvt-badge (Badge page example, Developer spec checklist) ----------
-   Intent: Normal, Info, Success, Warning, Danger. Style: Strong (solid fill) or Subtle (tint + 1px border). Layout: Default (icon + label) or Icon Only.
+   Intent: Normal, Info, Success, Warning, Danger. Tone: Strong (solid fill) or Normal (tint + 1px border). Layout: Default (icon + label) or Icon Only.
    24px tall, border-radius/full. Default layout hugs its label: spacing/12 sides, spacing/4 icon-to-label gap. Icon Only is a fixed 24 x 24 circle, 12px icon centered.
-   The Subtle 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px border/outline-fixed outside.
+   The Normal-tone 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px border/outline-fixed outside.
    Label: heading/xs/strong (14 / 20px, weight 700, width 110%, heading axes). Badge tokens are the same in Light, Dark and Crimson. */
 .rvt-badge-rows{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
 /* Badges in a row sit spacing/16 apart and wrap on narrow screens (rows stay spacing/24 apart). */
@@ -1082,7 +1082,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-avatar--224{--avatar-size:224px}.rvt-avatar--224 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-224);font-stretch:var(--rvt-font-width-normal)}
 
 /* ---------- rvt-button (Button page example, Developer spec checklist) ----------
-   Size is the variant (Extra-large, Large, Medium, Small); the Style radio (Strong, Normal, Subtle) sits beside it.
+   Size is the variant (Extra-large, Large, Medium, Small); the Tone radio (Strong, Normal, Subtle) sits beside it.
    One row: a label-only button, a leading icon, a trailing chevron (opens a menu), an icon-only button and a disabled button, spacing/24 apart.
    Each button has a small label under it in tag/sm/regular (12 / 16px, weight 350, Roboto Mono, 0.5px tracking) text/default, spacing/8 below the button.
    The label wraps to the button's width and never widens its slot (contain: inline-size), so the buttons stay exactly spacing/24 apart.
@@ -1125,7 +1125,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 @media (prefers-reduced-motion:reduce){.rvt-button{transition:none}}
 
 /* ---------- rvt-link (Link page example, Developer spec checklist) ----------
-   Laid out like the Button example. Type is the dropdown (Internal, In-page, External, Social) and the Style radio picks Strong, Normal or Subtle
+   Laid out like the Button example. Type is the dropdown (Internal, In-page, External, Social) and the Tone radio picks Strong, Normal or Subtle
    (Social has one style, so the radio is hidden for it).
    Internal, In-page and External: one row of five columns, spacing/24 apart: Extra-large, Large, Medium, Small and Disabled (Large).
    Each column stacks the link with words over the icon-only link, spacing/8 apart (the Mobile link-group gap), with a tag/sm/regular label
@@ -1229,7 +1229,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 /* Bullet: 6px icon/default square, centered in a 24px-tall slot so it sits on the first line. */
 .rvt-alert__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-default)}
 .rvt-alert__actions{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-8) 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8))}
-/* rvt-button, Form, Medium: component/button/height-medium (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Style Strong, Secondary = Style Normal. */
+/* rvt-button, Form, Medium: component/button/height-medium (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Tone Strong, Secondary = Tone Normal. */
 .rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-medium);margin:0;padding:0 var(--rvt-spacing-16);
   border:0;border-radius:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
@@ -2680,7 +2680,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 /* ---------- rvt-file-input (File input page example, Developer spec checklist) ----------
    Types: No file yet (Choose file + "No file selected" status badge) and File picked (Change file + one file chip per file).
    Label heading/sm/strong text/strong with a text/required asterisk, spacing/8 below. Helper text body/xs/regular text/default, spacing/4 below.
-   Button: rvt-button Form, Strong, Medium (40px) with the 16px rvt-upload icon. Status: rvt-badge Warning, Subtle, with the 12px rvt-minus icon.
+   Button: rvt-button Form, Strong, Medium (40px) with the 16px rvt-upload icon. Status: rvt-badge Warning, Normal tone, with the 12px rvt-minus icon.
    File chips: the rvt-button itself (Form, Normal, Extra-small, leading 12px rvt-close), so they share its hover, pressed and focus states;
    they sit in a row that wraps, spacing/8 apart. Desktop: button and status or files side by side, spacing/16 apart.
    Mobile (under 768px): stacked, the button hugs its label, spacing/16 apart. Hugs its content; no fixed width. */
@@ -2704,7 +2704,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Text side padding spacing/12 (Large, Medium) or spacing/8 (Small). Field text body/sm/regular (body/xs/regular on Small), component/input/text.
    Gap: spacing/12 between the text and the button or label, on every type and size. The add-on side has no padding (spacing/0): the button or label sits flush.
    Leading icon (Button, Append): 16px rvt-magnifying-glass, component/input/icon, spacing/8 before the text (same as rvt-text-input); icon and text sit together in __value.
-   Button: the rvt-button itself, Style Strong (Large 48 / Medium 40 / Small 32), so it shares its hover and pressed states.
+   Button: the rvt-button itself, Tone Strong (Large 48 / Medium 40 / Small 32), so it shares its hover and pressed states.
    Label: background/strong fill, action/lg/strong (action/sm/strong on Small) component/input/text, spacing/16 sides (spacing/12 on Small),
    a 1px component/input/border on the side facing the field.
    Field label above: heading/sm/strong text/strong, spacing/8 below (Label types).
@@ -6201,14 +6201,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ],
       html: v => `<p class="rvt-avatar-row">${AVATAR_SIZES.map(n => avatarEl(v, n)).join('')}</p>`
     },
-    /* rvt-badge: Style (Strong, Subtle) is the radio. Statuses sit inline in one row, like the theme showcase: the Default layout (icon + label) row, then the Icon Only row.
+    /* rvt-badge: Tone (Strong, Normal) is the radio. Statuses sit inline in one row, like the theme showcase: the Default layout (icon + label) row, then the Icon Only row.
        Badges hug their content, so the cap is the Figma theme showcase row width (the component has no Breakpoint=Desktop frame). */
     badge: {
       maxWidth: 492, // Figma Badge page, theme-showcase "Badges" row width; the spacing/16 row (489px) still fits (no Breakpoint=Desktop frame)
-      /* Style is always a radio, never the dropdown; Badge has no other axis, so there is no dropdown. */
-      option: {id: 'style', label: 'Style', choices: [
+      /* Tone is always a radio, never the dropdown; Badge has no other axis, so there is no dropdown. */
+      option: {id: 'style', label: 'Tone', choices: [
         {id: 'strong', label: 'Strong'},
-        {id: 'subtle', label: 'Subtle'}
+        {id: 'subtle', label: 'Normal'}
       ]},
       html: (_, style) => `<div class="rvt-badge-rows">${[false, true].map(io => `<p class="rvt-badge-row">${BADGES.map(b => badgeEl(b, style || 'strong', io)).join('')}</p>`).join('')}</div>`
     },
@@ -6243,7 +6243,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       /* Sample links stay on the page. */
       wire: stage => stage.querySelectorAll('.rvt-breadcrumbs a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
-    /* rvt-button: Size is the variant (Large, Medium, Small, Extra-small, largest first) and the Style radio picks Strong, Normal or Subtle.
+    /* rvt-button: Size is the variant (Large, Medium, Small, Extra-small, largest first) and the Tone radio picks Strong, Normal or Subtle.
        The stage shows one row of five labelled buttons. Buttons hug their labels and the component has no Breakpoint=Desktop frame,
        so each size is capped at its own row width (measured, rounded up to the next 10px); the row wraps on narrow screens. */
     button: {
@@ -6255,14 +6255,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'sm', label: 'Small', maxWidth: 710}, // 703px measured
         {id: 'xs', label: 'Extra-small', maxWidth: 660} // 655px measured
       ],
-      option: {id: 'style', label: 'Style', choices: [
+      option: {id: 'style', label: 'Tone', choices: [
         {id: 'strong', label: 'Strong'},
         {id: 'normal', label: 'Normal'},
         {id: 'subtle', label: 'Subtle'}
       ]},
       html: (size, style) => `<ul class="rvt-button-row">${BUTTON_ROW.map(b => `<li class="rvt-button-item">${buttonEl(style || 'strong', size, b)}<span class="rvt-button-item__label" aria-hidden="true">${esc(b.tag)}</span></li>`).join('')}</ul>`
     },
-    /* rvt-link: laid out like Button. Type is the dropdown (Internal, In-page, External, Social) and the Style radio picks Strong, Normal or Subtle.
+    /* rvt-link: laid out like Button. Type is the dropdown (Internal, In-page, External, Social) and the Tone radio picks Strong, Normal or Subtle.
        Link types show every size with words and as icon only, plus Disabled; Social shows the eight platforms and hides the Style radio (noOption).
        Links hug their labels and the component has no Breakpoint=Desktop frame, so each type is capped at its measured row width,
        rounded up with room for the web font; the row wraps on narrow screens. */
@@ -6274,7 +6274,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'external', label: 'External', maxWidth: 900}, // 884px measured
         {id: 'social', label: 'Social', maxWidth: 720, noOption: true} // 703px measured
       ],
-      option: {id: 'style', label: 'Style', choices: [
+      option: {id: 'style', label: 'Tone', choices: [
         {id: 'strong', label: 'Strong'},
         {id: 'normal', label: 'Normal'},
         {id: 'subtle', label: 'Subtle'}

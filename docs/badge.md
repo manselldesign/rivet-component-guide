@@ -27,9 +27,9 @@ A small label that shows the status or category of something at a glance, like "
 - **Warning:** When something needs attention soon, like "Closing soon"
 - **Danger:** Problems or closed states, like "Full" or "Canceled"
 
-### Style
+### Tone
 - **Strong:** When the status needs to stand out. Use it sparingly
-- **Subtle:** In lists or pages with many badges, so they don't compete
+- **Normal:** In lists or pages with many badges, so they don't compete
 
 ### Layout
 - **Default:** Icon and text. Use this in most cases
@@ -60,7 +60,7 @@ Check these before the page goes live. Each one names who owns it.
 | Size | Hug width, 24px tall | 24 × 24px fixed, content centered |
 | Padding | `spacing/12` (12px) left and right, 0 top and bottom | n/a |
 | Corner radius | `border-radius/full` | `border-radius/full` |
-| Border (Subtle only) | 1px inside | 1px inside |
+| Border (Normal tone only) | 1px inside | 1px inside |
 | Outline (all badges) | 1px white outline outside the badge, `border/outline-fixed`. Same in Light, Dark and Crimson | Same |
 | Icon | 12 × 12px, can be hidden | 12 × 12px |
 | Icon to label gap | `spacing/4` (4px) | n/a |
@@ -70,18 +70,18 @@ Check these before the page goes live. Each one names who owns it.
 
 Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`border/outline-fixed`), so it stands out on dark and crimson backgrounds.
 
-| Intent | Style | Background | Border | Label and icon |
+| Intent | Tone | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
 | Normal | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-foreground` |
-| Normal | Subtle | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-foreground` |
+| Normal | Normal | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-foreground` |
 | Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-foreground` |
-| Info | Subtle | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-foreground` |
+| Info | Normal | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-foreground` |
 | Success | Strong | `component/badge/success-strong-background` | none | `component/badge/success-strong-foreground` |
-| Success | Subtle | `component/badge/success-subtle-background` | `component/badge/success-subtle-border` | `component/badge/success-subtle-foreground` |
+| Success | Normal | `component/badge/success-subtle-background` | `component/badge/success-subtle-border` | `component/badge/success-subtle-foreground` |
 | Warning | Strong | `component/badge/warning-strong-background` | none | `component/badge/warning-strong-foreground` |
-| Warning | Subtle | `component/badge/warning-subtle-background` | `component/badge/warning-subtle-border` | `component/badge/warning-subtle-foreground` |
+| Warning | Normal | `component/badge/warning-subtle-background` | `component/badge/warning-subtle-border` | `component/badge/warning-subtle-foreground` |
 | Danger | Strong | `component/badge/danger-strong-background` | none | `component/badge/danger-strong-foreground` |
-| Danger | Subtle | `component/badge/danger-subtle-background` | `component/badge/danger-subtle-border` | `component/badge/danger-subtle-foreground` |
+| Danger | Normal | `component/badge/danger-subtle-background` | `component/badge/danger-subtle-border` | `component/badge/danger-subtle-foreground` |
 
 Icon only uses the same colors as Default.
 

@@ -56,7 +56,7 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. The button and file chips hug their text.
 
-Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Medium: `component/button/height-medium`, 40px tall on Desktop and Mobile). Status is `rvt-badge` (Status Warning, Style Subtle). Each file chip is `rvt-button` (Type Form, Style Normal, Size Extra-small) with a close icon that removes the file. Helper text is on by default, the same as other form fields. Disabled: the button is disabled (`rvt-button` at 40% opacity, `cursor: not-allowed`); the label, helper text and status badge stay at full strength. No outer padding on any breakpoint: the field fills its container and the page provides the side margins. Label, helper text and spacing match every other form field.
+Shared rules: Button is `rvt-button` (Type Form, Tone Strong, Size Medium: `component/button/height-medium`, 40px tall on Desktop and Mobile). Status is `rvt-badge` (Intent Warning, Tone Normal). Each file chip is `rvt-button` (Type Form, Tone Normal, Size X-small) with a close icon that removes the file. Helper text is on by default, the same as other form fields. Disabled: the button is disabled (`rvt-button` at 40% opacity, `cursor: not-allowed`); the label, helper text and status badge stay at full strength. No outer padding on any breakpoint: the field fills its container and the page provides the side margins. Label, helper text and spacing match every other form field.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Medium: `com
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/4` below (4px) | Same |
 | Button | `rvt-button` Form, Strong, Medium with the leading 16px `rvt-upload` icon, `action/lg/strong` (16 / 24px, weight 600, width 110%) | Same |
 | Button focus | Uses the `rvt-button` focus ring: 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Keyboard focus lands on the button; the label and helper text are tied to it | Same |
-| Status | `rvt-badge` Warning, Subtle with the 12px `rvt-minus` icon, `heading/xs/strong` (14 / 20px, weight 700, width 110%, heading axes) | Same |
+| Status | `rvt-badge` Warning intent, Normal tone, with the 12px `rvt-minus` icon, `heading/xs/strong` (14 / 20px, weight 700, width 110%, heading axes) | Same |
 | Button and status or files | Side by side, `spacing/16` gap (16px) | Stacked, button hugs its label, `spacing/16` gap (16px) |
 | File chips | In a row that wraps, `spacing/8` gap (8px) | Same |
 | File chip | `rvt-button` Form, Normal, Extra-small (`component/button/height-x-small`, 24px tall): `spacing/8` left and right (8px), `spacing/4` icon to name (4px), leading 12px `rvt-close` icon, `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), 1px `component/button/form-border` drawn inside | Same |

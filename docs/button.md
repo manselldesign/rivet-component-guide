@@ -35,7 +35,7 @@ Does something on the page people are already on, in one click. Buttons never en
 
 ## Types
 
-### Style
+### Tone
 
 - **Strong:** The most important action in a section. One per section, so people know the next step at a glance
 - **Normal:** Secondary actions, like "Cancel" next to "Save", or routine actions on their own
@@ -87,7 +87,7 @@ Buttons keep the same height on Desktop and Mobile: every size uses its own fixe
 
 Button groups: Desktop places buttons side by side with the Strong button last (right), `spacing/16` gap. Mobile stacks them with the Strong button first (top), `spacing/16` gap (the same as side by side); each button hugs its label. Exception: Dialog buttons stack full width.
 
-Focus (all styles): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Subtle buttons keep the same box as Normal buttons (same height and padding, border transparent), so the ring has the same breathing room on every style.
+Focus (all tones): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Subtle buttons keep the same box as Normal buttons (same height and padding, border transparent), so the ring has the same breathing room on every style.
 
 Links styled as buttons are a separate component, `rvt-link`. See the Link page.
 

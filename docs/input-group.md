@@ -75,8 +75,8 @@ Shared rules: 1px `component/input/border` border on all sides, no radius. The b
 | Gap, text to button or label | `spacing/12` (12px) | `spacing/12` (12px) | `spacing/12` (12px) |
 | Button size | `rvt-button` Size Large (48px) | Size Medium (40px) | Size Small (32px) |
 | Button padding and text | `spacing/16` left and right (16px), `action/lg/strong` | `spacing/16` (16px), `action/lg/strong` | `spacing/12` (12px), `action/sm/strong` |
-| Button type | Style Strong, `component/button/form-background` | Same | Same |
-| Label type | Style Normal, `background/strong` fill, 1px `component/input/border` on the side facing the field | Same | Same |
+| Button type | Tone Strong, `component/button/form-background` | Same | Same |
+| Label type | Tone Normal, `background/strong` fill, 1px `component/input/border` on the side facing the field | Same | Same |
 
 ### Before and after: sandbox vs. design
 

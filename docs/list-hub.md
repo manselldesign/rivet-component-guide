@@ -84,7 +84,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Tag and eyebrow:** `tag/sm/regular` and `tag/sm/caps` (12 / 16px), `text/brand`
 - **Text with links intro:** the shared intro block from Section intro – Default. A change to one changes both
 - **Two columns:** Image with links and Text with links use two equal columns. Under 768px wide they stack, intro or image first
-- **Parts:** badges `rvt-badge` (Default, Strong); main button `rvt-link` (Normal, Large); images 3:2, `object-fit: cover`
+- **Parts:** badges `rvt-badge` (Normal intent, Strong tone); main button `rvt-link` (Normal, Large); images 3:2, `object-fit: cover`
 
 ### Hub
 

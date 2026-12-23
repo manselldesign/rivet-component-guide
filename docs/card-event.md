@@ -105,7 +105,7 @@ Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shado
 | Detail row | 16px icon (calendar, clock, map pin) centered in a box as tall as one text line (`type/line-height/24`, 24px), `spacing/8` gap; icons `icon/default`; text `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/default` | Same |
 | Bottom group | Label and tags show and hide together. `spacing/24` above, `spacing/16` gap | Same |
 | Bottom label | "Tags:" `tag/sm/regular` (12 / 16px), `text/default` | Same |
-| Tags row | Subtle badges, `spacing/8` gap, wraps | Same |
+| Tags row | Normal-tone badges, `spacing/8` gap, wraps | Same |
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Fades over 150ms ease-out. The border or shadow stays | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |

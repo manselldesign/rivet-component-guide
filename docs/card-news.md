@@ -95,7 +95,7 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | Arrow icon | 16px `rvt-arrow-right`, `icon/strong`, `spacing/16` gap from title, centered on the first title line (6px from top; 7px on Horizontal) | Same, 4px from top |
 | Bottom group | Own toggle. `spacing/24` above, `spacing/16` gap | Same |
 | Bottom metadata | `tag/sm/regular` (12 / 16px), `text/default` | Same |
-| Tags row | Own toggle. Subtle badges, `spacing/8` gap, wraps | Same |
+| Tags row | Own toggle. Normal-tone badges, `spacing/8` gap, wraps | Same |
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Fades over 150ms ease-out. The border stays | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
@@ -108,4 +108,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | --- | --- | --- | --- |
 | **Title weight** | 350 (Crimson Pro) | `editorial/sm/strong` 600 | Make the serif title semibold |
 | **Title mobile** | 23/28 at every width | 20/24 on mobile | Scale on mobile |
-| **Tags** | Small square buttons | Subtle badges | Same as Card |
+| **Tags** | Small square buttons | Normal-tone badges | Same as Card |

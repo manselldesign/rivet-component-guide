@@ -42,7 +42,7 @@ The arrow tells people what kind of trip they're about to take. Pick the one tha
 - **In-page ({{icon:arrow-down}}):** A section further down this page, like "Jump to FAQs"
 - **External ({{icon:arrow-up-right}}):** A different website, like "Register on Eventbrite"
 
-### Style
+### Tone
 
 - **Strong:** The most important destination in a section. One per section
 - **Normal:** Secondary destinations, like "View all programs" next to "Apply now"
@@ -97,7 +97,7 @@ Link groups: Desktop places buttons side by side with the Strong button last (ri
 
 Marketing components (heroes, billboards): Strong button first on Desktop and Mobile.
 
-Focus (all styles): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Subtle buttons keep the same box as Normal buttons (same height and padding, border transparent), so the ring has the same breathing room on every style.
+Focus (all tones): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the button's box (`focus/ring-offset`), square corners. Subtle buttons keep the same box as Normal buttons (same height and padding, border transparent), so the ring has the same breathing room on every style.
 
 There is no Active (pressed) state on any Link.
 

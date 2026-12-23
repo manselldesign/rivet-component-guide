@@ -91,7 +91,7 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | Pronouns row | 16px `rvt-user`, `icon/default`; label `body/sm/strong` (16 / 24px, weight 600, width 110%) `spacing/8` from the icon; value `body/sm/regular` (16 / 24px) `spacing/4` after the label; both `text/default` | Same |
 | Bottom group | Label and tags show and hide together. `spacing/24` above, `spacing/16` gap | Same |
 | Bottom label | "Area(s) of expertise:" `tag/sm/regular` (12 / 16px), `text/default` | Same |
-| Tags row | Subtle badges, `spacing/8` gap, wraps | Same |
+| Tags row | Normal-tone badges, `spacing/8` gap, wraps | Same |
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
 | Hover | Only when the pointer is on the name text: name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Fades over 150ms ease-out. The border stays | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`). Detail links get the same ring on their own | Same |
@@ -108,4 +108,4 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Between contact rows** | 8px | 12px (`spacing/12`) | Increase |
 | **Contact link color** | #343c42 underlined | `text/accent` (crimson) | Use the accent color |
 | **Avatar, horizontal** | 128px | 128px | None (matches) |
-| **Areas of expertise tags** | Small square buttons | Subtle badges | Same as Card |
+| **Areas of expertise tags** | Small square buttons | Normal-tone badges | Same as Card |
