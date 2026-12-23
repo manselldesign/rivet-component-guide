@@ -332,6 +332,13 @@
         "list hub indent": "padding-left: var(--rvt-component-list-hub-indent)",
         "optical nudges": "don't copy: center the icon on the first line with flexbox/line height"
       }
+    },
+    {
+      "component": "Dropdown (2026-12-23)",
+      "change": "Added Breakpoint (Desktop/Mobile). App dropdowns are the same on both; the Header type is Desktop only (on Mobile the header links move into the menu). The Header menu's 10px top and bottom padding is now the new component/dropdown/header-padding-y token. No visual change.",
+      "use": {
+        "header menu padding": "padding-block: var(--rvt-component-dropdown-header-padding-y)"
+      }
     }
   ],
   "tokens": {
@@ -5739,6 +5746,16 @@
           "action": "add",
           "usage": "List hub Check and X types (Default size): left indent of the tag, description, meta and buttons so they line up with the title. Icon box plus its gap (32 + 12 Desktop, 24 + 8 Mobile). Compact uses spacing/32.",
           "figmaChange": "2026-12-23: new; replaces a raw 44px and two responsive tokens that only matched by chance."
+        },
+        {
+          "name": "component/dropdown/header-padding-y",
+          "css": "--rvt-component-dropdown-header-padding-y",
+          "desktop": 10,
+          "mobile": 10,
+          "codeToday": null,
+          "action": "add",
+          "usage": "Header dropdown menu: top and bottom padding. Optical value: with 32px items (20px line height) it leaves 16px between the item text and every menu edge, matching the spacing/8 sides plus item padding.",
+          "figmaChange": "2026-12-23: new; replaces a raw 10px on the Header type (the dochub CSS already worked it out as 16 - (32 - 20) / 2)."
         }
       ]
     },

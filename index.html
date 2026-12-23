@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-optical">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-dropdown">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -983,7 +983,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 /* 2026-12-14: spacing/16 between the text and every edge (8px menu + 8px item sides; 10px + the 6px above/below the text in a 32px row).
    The menu sits 16px left of its link, so the menu's links line up on the left with the main menu item above them. */
 .rvt-dropdown--header .rvt-dropdown__menu{left:calc(-1 * var(--rvt-spacing-16));align-items:stretch;
-  padding:calc(var(--rvt-spacing-16) - (var(--rvt-spacing-32) - var(--rvt-type-line-height-20)) / 2) var(--rvt-spacing-8);box-shadow:var(--rvt-shadow-md)}
+  padding:var(--rvt-component-dropdown-header-padding-y,10px) var(--rvt-spacing-8);box-shadow:var(--rvt-shadow-md)}
 .rvt-dropdown__group{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .rvt-dropdown__group>li,.rvt-dropdown--header .rvt-dropdown__menu>li{display:flex;margin:0;padding:0}
 .rvt-dropdown__user{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding:0 var(--rvt-spacing-16)}

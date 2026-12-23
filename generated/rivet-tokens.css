@@ -230,6 +230,7 @@
 	--rvt-component-avatar-type-160: 72px;
 	--rvt-component-avatar-type-224: 108px;
 	--rvt-component-list-hub-indent: 44px; /* Check and X types: icon box + gap (32 + 12) */
+	--rvt-component-dropdown-header-padding-y: 10px; /* Header dropdown menu top/bottom. Optical: 16px from item text to menu edge with 32px items */
 }
 
 /* Mobile values (Figma "Mobile" mode): below --rvt-breakpoint-md. */
