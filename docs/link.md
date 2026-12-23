@@ -126,7 +126,7 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 | Element | Strong | Normal | Subtle |
 | --- | --- | --- | --- |
 | Background | `background/brand` | none | none |
-| Background, hover | `background/accent` | none | none |
+| Background, hover | `background/accent-strong` | none | none |
 | Border | none | `border/accent` (1px inside) | none (transparent 1px border in code so the box matches Normal) |
 | Border, hover | none | `border/accent-strong` | none |
 | Text | `text/knockout` | `text/accent` | `text/accent` |

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-primitives">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-merges">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -64,7 +64,7 @@
 :root[data-theme="crimson"]{
   --bg:var(--rvt-background-default);--surface:var(--rvt-background-strong);--border:var(--rvt-border-default);
   --text:var(--rvt-text-default);--text-strong:var(--rvt-text-strong);--text-brand:var(--rvt-text-accent);--text-accent:var(--rvt-text-accent);
-  --text-link-subtle:var(--rvt-text-link);--icon-link-subtle:var(--rvt-icon-accent);
+  --text-link-subtle:var(--rvt-text-accent);--icon-link-subtle:var(--rvt-icon-accent);
   --text-brand-strong:var(--rvt-text-brand-strong);--icon-accent-strong:var(--rvt-icon-accent-strong);--border-accent-strong:var(--rvt-border-accent-strong);
   --icon-brand:var(--rvt-icon-accent);--icon-default:var(--rvt-icon-default);--icon-accent:var(--rvt-icon-accent);
   --text-muted:var(--rvt-color-brand-light);--code-bg:var(--rvt-background-tint);--th-bg:var(--rvt-background-strong);--th-fg:var(--rvt-text-default);
@@ -904,7 +904,7 @@ a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
 .rvt-accordion__body{padding:0 var(--rvt-spacing-24) var(--rvt-spacing-24);max-width:calc(var(--rvt-layout-reading-width) + var(--rvt-spacing-24) * 2);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-default)}
 .rvt-accordion__body>*{margin:0}
 .rvt-accordion__body>*+*{margin-top:var(--rvt-spacing-16)}
-.rvt-accordion__body a{color:var(--rvt-text-link);text-underline-offset:3px;text-decoration-thickness:1px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-accordion__body a{color:var(--rvt-text-accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-accordion__body a:hover{text-decoration-thickness:2px}
 /* Underlines, everywhere (site chrome and every example), decided 2026-12-02: every text underline is 2px, at the font's own
    underline position, with no offset, at rest, on hover and on focus. Exception: image hub intro links (1px at rest, 3px on hover). */
@@ -916,7 +916,7 @@ html body *{text-decoration-thickness:2px!important;text-underline-position:from
 html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){text-decoration-thickness:1px!important;
   transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
-html body :where(.lb-link){color:var(--rvt-text-link);text-decoration:underline;text-decoration-thickness:1px!important;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+html body :where(.lb-link){color:var(--rvt-text-accent);text-decoration:underline;text-decoration-thickness:1px!important;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
 @media (prefers-reduced-motion:reduce){html body :where(.lb-link){transition:none}}
 @media (prefers-reduced-motion:reduce){html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){transition:none}}
@@ -1040,22 +1040,22 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-badge-rows{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
 /* Badges in a row sit spacing/16 apart and wrap on narrow screens (rows stay spacing/24 apart). */
 .rvt-badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0}
-.rvt-badge{--badge-bg:var(--rvt-component-badge-default-strong-background);--badge-border:transparent;--badge-text:var(--rvt-component-badge-default-strong-text);--badge-icon:var(--rvt-component-badge-default-strong-icon);
+.rvt-badge{--badge-bg:var(--rvt-component-badge-default-strong-background);--badge-border:transparent;--badge-text:var(--rvt-component-badge-default-strong-foreground);--badge-icon:var(--rvt-component-badge-default-strong-foreground);
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);
   border-radius:var(--rvt-border-radius-full);background:var(--badge-bg);color:var(--badge-text);white-space:nowrap;
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--badge-border),0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);
   font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-badge svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--badge-icon)}
 .rvt-badge--icon-only{width:var(--rvt-size-icon-lg);padding:0}
-.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-strong-background);--badge-text:var(--rvt-component-badge-info-strong-text);--badge-icon:var(--rvt-component-badge-info-strong-icon)}
-.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-strong-background);--badge-text:var(--rvt-component-badge-success-strong-text);--badge-icon:var(--rvt-component-badge-success-strong-icon)}
-.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-strong-background);--badge-text:var(--rvt-component-badge-warning-strong-text);--badge-icon:var(--rvt-component-badge-warning-strong-icon)}
-.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-strong-background);--badge-text:var(--rvt-component-badge-danger-strong-text);--badge-icon:var(--rvt-component-badge-danger-strong-icon)}
-.rvt-badge--subtle{--badge-bg:var(--rvt-component-badge-default-subtle-background);--badge-border:var(--rvt-component-badge-default-subtle-border);--badge-text:var(--rvt-component-badge-default-subtle-text);--badge-icon:var(--rvt-component-badge-default-subtle-icon)}
-.rvt-badge--subtle.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-subtle-background);--badge-border:var(--rvt-component-badge-info-subtle-border);--badge-text:var(--rvt-component-badge-info-subtle-text);--badge-icon:var(--rvt-component-badge-info-subtle-icon)}
-.rvt-badge--subtle.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-subtle-background);--badge-border:var(--rvt-component-badge-success-subtle-border);--badge-text:var(--rvt-component-badge-success-subtle-text);--badge-icon:var(--rvt-component-badge-success-subtle-icon)}
-.rvt-badge--subtle.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-subtle-background);--badge-border:var(--rvt-component-badge-warning-subtle-border);--badge-text:var(--rvt-component-badge-warning-subtle-text);--badge-icon:var(--rvt-component-badge-warning-subtle-icon)}
-.rvt-badge--subtle.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-subtle-background);--badge-border:var(--rvt-component-badge-danger-subtle-border);--badge-text:var(--rvt-component-badge-danger-subtle-text);--badge-icon:var(--rvt-component-badge-danger-subtle-icon)}
+.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-strong-background);--badge-text:var(--rvt-component-badge-info-strong-foreground);--badge-icon:var(--rvt-component-badge-info-strong-foreground)}
+.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-strong-background);--badge-text:var(--rvt-component-badge-success-strong-foreground);--badge-icon:var(--rvt-component-badge-success-strong-foreground)}
+.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-strong-background);--badge-text:var(--rvt-component-badge-warning-strong-foreground);--badge-icon:var(--rvt-component-badge-warning-strong-foreground)}
+.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-strong-background);--badge-text:var(--rvt-component-badge-danger-strong-foreground);--badge-icon:var(--rvt-component-badge-danger-strong-foreground)}
+.rvt-badge--subtle{--badge-bg:var(--rvt-component-badge-default-subtle-background);--badge-border:var(--rvt-component-badge-default-subtle-border);--badge-text:var(--rvt-component-badge-default-subtle-foreground);--badge-icon:var(--rvt-component-badge-default-subtle-foreground)}
+.rvt-badge--subtle.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-subtle-background);--badge-border:var(--rvt-component-badge-info-subtle-border);--badge-text:var(--rvt-component-badge-info-subtle-foreground);--badge-icon:var(--rvt-component-badge-info-subtle-foreground)}
+.rvt-badge--subtle.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-subtle-background);--badge-border:var(--rvt-component-badge-success-subtle-border);--badge-text:var(--rvt-component-badge-success-subtle-foreground);--badge-icon:var(--rvt-component-badge-success-subtle-foreground)}
+.rvt-badge--subtle.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-subtle-background);--badge-border:var(--rvt-component-badge-warning-subtle-border);--badge-text:var(--rvt-component-badge-warning-subtle-foreground);--badge-icon:var(--rvt-component-badge-warning-subtle-foreground)}
+.rvt-badge--subtle.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-subtle-background);--badge-border:var(--rvt-component-badge-danger-subtle-border);--badge-text:var(--rvt-component-badge-danger-subtle-foreground);--badge-icon:var(--rvt-component-badge-danger-subtle-foreground)}
 
 /* ---------- rvt-avatar (Avatar page example, Developer spec checklist) ----------
    Layout: Image, No Image (IU trident) or Initials. Sizes 32, 40, 48, 56, 64, 80, 96, 128, 160, 224px, shown inline in one row, smallest first,
@@ -1161,7 +1161,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-link--sm.rvt-link--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
 /* Style. Social uses the Normal colors at the Small size (24 x 24px, 12px platform icon). */
 .rvt-link--strong{--lnk-bg:var(--rvt-background-brand);--lnk-text:var(--rvt-text-knockout);--lnk-icon:var(--rvt-icon-knockout)}
-.rvt-link--strong:hover:not([aria-disabled="true"]){--lnk-bg:var(--rvt-background-accent)}
+.rvt-link--strong:hover:not([aria-disabled="true"]){--lnk-bg:var(--rvt-background-accent-strong)}
 .rvt-link--normal{--lnk-ring:var(--rvt-border-accent)}
 .rvt-link--normal:hover:not([aria-disabled="true"]){--lnk-ring:var(--rvt-border-accent-strong);--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-accent-strong)}
 .rvt-link--subtle:hover:not([aria-disabled="true"]){--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-accent-strong)}
@@ -1281,7 +1281,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-radio__input:disabled{opacity:.4;cursor:not-allowed}
 /* Hover (2026-12-12), instantly: an empty circle fills with background/tint; a checked circle's dot turns background/accent. */
 .rvt-radio__input:hover:not(:disabled):not(:checked){background:var(--rvt-background-tint)}
-.rvt-radio__input:checked:hover:not(:disabled)::after{background:var(--rvt-background-accent)}
+.rvt-radio__input:checked:hover:not(:disabled)::after{background:var(--rvt-background-accent-strong)}
 
 /* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
    Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
@@ -1423,7 +1423,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-callout__button:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-hero-callout__button--strong,.rvt-hero-callout__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
 .rvt-hero-callout__button--strong svg,.rvt-hero-callout__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
-.rvt-hero-callout__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-callout__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-callout__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* The card is never wider than 440px, beside the text or on its own line, in Mobile mode too, so its arrow stays close to the title. With less room than that it fills the width. */
 .rvt-hero-callout__card{flex:none;width:440px;max-width:100%}
@@ -1498,7 +1498,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-feature__button:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-hero-feature__button--strong,.rvt-hero-feature__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
 .rvt-hero-feature__button--strong svg,.rvt-hero-feature__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
-.rvt-hero-feature__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-feature__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-feature__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-hero-feature__media{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
 .rvt-hero-feature__photo{margin:0}
@@ -1620,7 +1620,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__button:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-hero-profile__button--strong,.rvt-hero-profile__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
 .rvt-hero-profile__button--strong svg,.rvt-hero-profile__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
-.rvt-hero-profile__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-profile__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-profile__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* Details grid (_rvt-factoid): two columns; one 1px border/default line around and between the cells, never doubled
    (each cell draws its top and left line, the grid draws the right and bottom, all inside their boxes so a text cell is 92px tall, as designed). Cells in a row stretch to the taller one. */
@@ -1711,7 +1711,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-split__button:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-hero-split__button--strong,.rvt-hero-split__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
 .rvt-hero-split__button--strong svg,.rvt-hero-split__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
-.rvt-hero-split__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-split__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-split__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-hero-split__media{grid-area:media;display:flex;align-items:flex-end;min-width:0;padding:var(--rvt-spacing-responsive-md) 0 var(--rvt-spacing-responsive-md) var(--rvt-spacing-responsive-2xl)}
 .rvt-hero-split--none .rvt-hero-split__media{align-items:center}
@@ -1797,7 +1797,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-statement__button:hover svg{fill:var(--rvt-icon-accent-strong)}
 .rvt-hero-statement__button--strong,.rvt-hero-statement__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
 .rvt-hero-statement__button--strong svg,.rvt-hero-statement__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
-.rvt-hero-statement__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-statement__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-statement__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-hero-statement__media{position:relative}
 .rvt-hero-statement__photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
@@ -2446,7 +2446,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 /* Hover and Indeterminate (2026-12-12). Hover, instantly: an empty box fills with background/tint; a checked or indeterminate box turns background/accent (like the Strong button's hover).
    Indeterminate ("some selected", set with input.indeterminate = true): background/brand fill, border/accent border, 16px minus in icon/knockout. */
 .rvt-checkbox__input:hover:not(:disabled){background:var(--rvt-background-tint)}
-.rvt-checkbox__input:checked:hover:not(:disabled),.rvt-checkbox__input:indeterminate:hover:not(:disabled){background:var(--rvt-background-accent)}
+.rvt-checkbox__input:checked:hover:not(:disabled),.rvt-checkbox__input:indeterminate:hover:not(:disabled){background:var(--rvt-background-accent-strong)}
 .rvt-checkbox__input:indeterminate{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent)}
 .rvt-checkbox__input:indeterminate::after{display:block;background:var(--rvt-icon-knockout);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
 .rvt-checkbox__input:disabled:not(:checked)::after{display:block;background:var(--rvt-icon-strong);

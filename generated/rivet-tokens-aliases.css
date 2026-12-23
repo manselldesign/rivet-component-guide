@@ -2,6 +2,41 @@
    Load this AFTER rivet-tokens.css only while your code still uses old names, then remove it.
    rivet-tokens.css itself has current names only. */
 
+/* Merged 2026-12-23 (same values; background-accent-subtle → muted differs on Crimson only: #510606 → #420505). */
+:root {
+	--rvt-text-link: var(--rvt-text-accent);
+	--rvt-background-accent: var(--rvt-background-accent-strong);
+	--rvt-background-accent-subtle: var(--rvt-background-muted);
+	--rvt-component-badge-default-subtle-text: var(--rvt-component-badge-default-subtle-foreground);
+	--rvt-component-badge-default-subtle-icon: var(--rvt-component-badge-default-subtle-foreground);
+	--rvt-component-badge-default-strong-text: var(--rvt-component-badge-default-strong-foreground);
+	--rvt-component-badge-default-strong-icon: var(--rvt-component-badge-default-strong-foreground);
+	--rvt-component-badge-info-subtle-text: var(--rvt-component-badge-info-subtle-foreground);
+	--rvt-component-badge-info-subtle-icon: var(--rvt-component-badge-info-subtle-foreground);
+	--rvt-component-badge-info-strong-text: var(--rvt-component-badge-info-strong-foreground);
+	--rvt-component-badge-info-strong-icon: var(--rvt-component-badge-info-strong-foreground);
+	--rvt-component-badge-success-subtle-text: var(--rvt-component-badge-success-subtle-foreground);
+	--rvt-component-badge-success-subtle-icon: var(--rvt-component-badge-success-subtle-foreground);
+	--rvt-component-badge-success-strong-text: var(--rvt-component-badge-success-strong-foreground);
+	--rvt-component-badge-success-strong-icon: var(--rvt-component-badge-success-strong-foreground);
+	--rvt-component-badge-warning-subtle-text: var(--rvt-component-badge-warning-subtle-foreground);
+	--rvt-component-badge-warning-subtle-icon: var(--rvt-component-badge-warning-subtle-foreground);
+	--rvt-component-badge-warning-strong-text: var(--rvt-component-badge-warning-strong-foreground);
+	--rvt-component-badge-warning-strong-icon: var(--rvt-component-badge-warning-strong-foreground);
+	--rvt-component-badge-danger-subtle-text: var(--rvt-component-badge-danger-subtle-foreground);
+	--rvt-component-badge-danger-subtle-icon: var(--rvt-component-badge-danger-subtle-foreground);
+	--rvt-component-badge-danger-strong-text: var(--rvt-component-badge-danger-strong-foreground);
+	--rvt-component-badge-danger-strong-icon: var(--rvt-component-badge-danger-strong-foreground);
+	--rvt-component-avatar-type-48: 20px;
+	--rvt-component-avatar-type-56: 24px;
+	--rvt-component-avatar-type-64: 28px;
+	--rvt-component-avatar-type-80: 36px;
+	--rvt-component-avatar-type-96: 48px;
+	--rvt-component-avatar-type-128: 56px;
+	--rvt-component-avatar-type-160: 72px;
+	--rvt-component-avatar-type-224: 108px;
+}
+
 /* Renamed 2026-12-23 (border/ring was the white badge and switch outline, not the focus ring). */
 :root {
 	--rvt-border-ring: var(--rvt-border-outline-fixed);
@@ -115,9 +150,9 @@
 /* Old theme names → their closest new name (same values). Use role-specific names in new CSS. */
 :is(:root, .rvt-theme-light, .rvt-theme-dark, .rvt-theme-crimson) {
 	--rvt-color-theme-accent: var(--rvt-background-brand);
-	--rvt-color-theme-accent-strong: var(--rvt-background-accent);
+	--rvt-color-theme-accent-strong: var(--rvt-background-accent-strong);
 	--rvt-color-theme-background: var(--rvt-background-default);
-	--rvt-color-theme-background-accent-strong: var(--rvt-background-accent-subtle);
+	--rvt-color-theme-background-accent-strong: var(--rvt-background-muted);
 	--rvt-color-theme-background-inverse: var(--rvt-background-inverse);
 	--rvt-color-theme-background-inverse-strong: var(--rvt-background-inverse-strong);
 	--rvt-color-theme-background-light: var(--rvt-background-tint);

@@ -221,14 +221,6 @@
 	--rvt-component-tabs-container-height-large: var(--rvt-control-height-large); /* 48px */
 	--rvt-component-tabs-container-height-medium: var(--rvt-control-height-medium); /* 40px */
 	--rvt-component-tabs-segmented-height: var(--rvt-control-height-small); /* 32px */
-	--rvt-component-avatar-type-48: 20px;
-	--rvt-component-avatar-type-56: 24px;
-	--rvt-component-avatar-type-64: 28px;
-	--rvt-component-avatar-type-80: 36px;
-	--rvt-component-avatar-type-96: 48px;
-	--rvt-component-avatar-type-128: 56px;
-	--rvt-component-avatar-type-160: 72px;
-	--rvt-component-avatar-type-224: 108px;
 	--rvt-component-list-hub-indent: 44px; /* Check and X types: icon box + gap (32 + 12) */
 	--rvt-component-dropdown-header-padding-y: 10px; /* Header dropdown menu top/bottom. Optical: 16px from item text to menu edge with 32px items */
 }
@@ -287,8 +279,7 @@
 }
 
 :is(:root, .rvt-theme-light) {
-	--rvt-background-accent: var(--rvt-color-brand-dark);
-	--rvt-background-accent-subtle: var(--rvt-color-brand-light);
+	--rvt-background-accent-strong: var(--rvt-color-brand-dark);
 	--rvt-background-brand: var(--rvt-color-brand-main);
 	--rvt-background-brand-contrast: var(--rvt-color-brand-main);
 	--rvt-background-brand-container: var(--rvt-color-brand-light);
@@ -327,7 +318,6 @@
 	--rvt-text-info-fixed: var(--rvt-color-status-info-main);
 	--rvt-text-inverse: var(--rvt-color-base-ultra-light);
 	--rvt-text-inverse-strong: var(--rvt-color-base-ultra-dark);
-	--rvt-text-link: var(--rvt-color-brand-main);
 	--rvt-text-link-subtle: var(--rvt-color-base-body);
 	--rvt-text-link-strong: var(--rvt-color-base-main);
 	--rvt-text-on-brand: var(--rvt-color-base-ultra-light);
@@ -378,39 +368,29 @@
 	--rvt-focus-ring-color: var(--rvt-border-accent-strong);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
-	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
-	--rvt-component-badge-default-subtle-icon: var(--rvt-color-brand-main);
+	--rvt-component-badge-default-subtle-foreground: var(--rvt-color-brand-main);
 	--rvt-component-badge-default-strong-background: var(--rvt-color-base-main);
-	--rvt-component-badge-default-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-default-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-default-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-info-subtle-background: var(--rvt-color-status-info-background);
 	--rvt-component-badge-info-subtle-border: var(--rvt-color-status-info-border);
-	--rvt-component-badge-info-subtle-text: var(--rvt-color-status-info-main);
-	--rvt-component-badge-info-subtle-icon: var(--rvt-color-status-info-main);
+	--rvt-component-badge-info-subtle-foreground: var(--rvt-color-status-info-main);
 	--rvt-component-badge-info-strong-background: var(--rvt-color-status-info-main);
-	--rvt-component-badge-info-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-info-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-info-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-success-subtle-background: var(--rvt-color-status-success-background);
 	--rvt-component-badge-success-subtle-border: var(--rvt-color-status-success-border);
-	--rvt-component-badge-success-subtle-text: var(--rvt-color-status-success-main);
-	--rvt-component-badge-success-subtle-icon: var(--rvt-color-status-success-main);
+	--rvt-component-badge-success-subtle-foreground: var(--rvt-color-status-success-main);
 	--rvt-component-badge-success-strong-background: var(--rvt-color-status-success-main);
-	--rvt-component-badge-success-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-success-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-success-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-warning-subtle-background: var(--rvt-color-status-warning-background);
 	--rvt-component-badge-warning-subtle-border: var(--rvt-color-status-warning-border);
-	--rvt-component-badge-warning-subtle-text: var(--rvt-color-base-main);
-	--rvt-component-badge-warning-subtle-icon: var(--rvt-color-base-main);
+	--rvt-component-badge-warning-subtle-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-warning-strong-background: var(--rvt-color-status-warning-main);
-	--rvt-component-badge-warning-strong-text: var(--rvt-color-base-main);
-	--rvt-component-badge-warning-strong-icon: var(--rvt-color-base-main);
+	--rvt-component-badge-warning-strong-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-danger-subtle-background: var(--rvt-color-status-danger-background);
 	--rvt-component-badge-danger-subtle-border: var(--rvt-color-status-danger-border);
-	--rvt-component-badge-danger-subtle-text: var(--rvt-color-status-danger-main);
-	--rvt-component-badge-danger-subtle-icon: var(--rvt-color-status-danger-main);
+	--rvt-component-badge-danger-subtle-foreground: var(--rvt-color-status-danger-main);
 	--rvt-component-badge-danger-strong-background: var(--rvt-color-status-danger-main);
-	--rvt-component-badge-danger-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-danger-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-danger-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-button-form-background: var(--rvt-color-base-main);
 	--rvt-component-button-form-background-hover: var(--rvt-color-base-ultra-dark);
 	--rvt-component-button-form-border: var(--rvt-color-base-main);
@@ -463,8 +443,7 @@
 }
 
 .rvt-theme-dark {
-	--rvt-background-accent: var(--rvt-color-brand-light);
-	--rvt-background-accent-subtle: var(--rvt-color-base-ultra-dark);
+	--rvt-background-accent-strong: var(--rvt-color-brand-light);
 	--rvt-background-brand: var(--rvt-color-brand-extra-light);
 	--rvt-background-brand-contrast: var(--rvt-color-base-ultra-light);
 	--rvt-background-brand-container: var(--rvt-color-brand-light);
@@ -503,7 +482,6 @@
 	--rvt-text-info-fixed: var(--rvt-color-status-info-main);
 	--rvt-text-inverse: var(--rvt-color-base-main);
 	--rvt-text-inverse-strong: var(--rvt-color-base-ultra-light);
-	--rvt-text-link: var(--rvt-color-brand-extra-light);
 	--rvt-text-link-subtle: var(--rvt-color-brand-extra-light);
 	--rvt-text-link-strong: var(--rvt-color-brand-extra-light);
 	--rvt-text-on-brand: var(--rvt-color-brand-main);
@@ -554,39 +532,29 @@
 	--rvt-focus-ring-color: var(--rvt-border-accent-strong);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
-	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
-	--rvt-component-badge-default-subtle-icon: var(--rvt-color-brand-main);
+	--rvt-component-badge-default-subtle-foreground: var(--rvt-color-brand-main);
 	--rvt-component-badge-default-strong-background: var(--rvt-color-base-main);
-	--rvt-component-badge-default-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-default-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-default-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-info-subtle-background: var(--rvt-color-status-info-background);
 	--rvt-component-badge-info-subtle-border: var(--rvt-color-status-info-border);
-	--rvt-component-badge-info-subtle-text: var(--rvt-color-status-info-main);
-	--rvt-component-badge-info-subtle-icon: var(--rvt-color-status-info-main);
+	--rvt-component-badge-info-subtle-foreground: var(--rvt-color-status-info-main);
 	--rvt-component-badge-info-strong-background: var(--rvt-color-status-info-main);
-	--rvt-component-badge-info-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-info-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-info-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-success-subtle-background: var(--rvt-color-status-success-background);
 	--rvt-component-badge-success-subtle-border: var(--rvt-color-status-success-border);
-	--rvt-component-badge-success-subtle-text: var(--rvt-color-status-success-main);
-	--rvt-component-badge-success-subtle-icon: var(--rvt-color-status-success-main);
+	--rvt-component-badge-success-subtle-foreground: var(--rvt-color-status-success-main);
 	--rvt-component-badge-success-strong-background: var(--rvt-color-status-success-main);
-	--rvt-component-badge-success-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-success-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-success-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-warning-subtle-background: var(--rvt-color-status-warning-background);
 	--rvt-component-badge-warning-subtle-border: var(--rvt-color-status-warning-border);
-	--rvt-component-badge-warning-subtle-text: var(--rvt-color-base-main);
-	--rvt-component-badge-warning-subtle-icon: var(--rvt-color-base-main);
+	--rvt-component-badge-warning-subtle-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-warning-strong-background: var(--rvt-color-status-warning-main);
-	--rvt-component-badge-warning-strong-text: var(--rvt-color-base-main);
-	--rvt-component-badge-warning-strong-icon: var(--rvt-color-base-main);
+	--rvt-component-badge-warning-strong-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-danger-subtle-background: var(--rvt-color-status-danger-background);
 	--rvt-component-badge-danger-subtle-border: var(--rvt-color-status-danger-border);
-	--rvt-component-badge-danger-subtle-text: var(--rvt-color-status-danger-main);
-	--rvt-component-badge-danger-subtle-icon: var(--rvt-color-status-danger-main);
+	--rvt-component-badge-danger-subtle-foreground: var(--rvt-color-status-danger-main);
 	--rvt-component-badge-danger-strong-background: var(--rvt-color-status-danger-main);
-	--rvt-component-badge-danger-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-danger-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-danger-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-button-form-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-button-form-background-hover: var(--rvt-color-brand-light);
 	--rvt-component-button-form-border: var(--rvt-color-brand-extra-light);
@@ -639,8 +607,7 @@
 }
 
 .rvt-theme-crimson {
-	--rvt-background-accent: var(--rvt-color-brand-light);
-	--rvt-background-accent-subtle: var(--rvt-color-brand-extra-dark);
+	--rvt-background-accent-strong: var(--rvt-color-brand-light);
 	--rvt-background-brand: var(--rvt-color-brand-extra-light);
 	--rvt-background-brand-contrast: var(--rvt-color-base-ultra-light);
 	--rvt-background-brand-container: var(--rvt-color-brand-light);
@@ -679,7 +646,6 @@
 	--rvt-text-info-fixed: var(--rvt-color-status-info-main);
 	--rvt-text-inverse: var(--rvt-color-base-main);
 	--rvt-text-inverse-strong: var(--rvt-color-base-ultra-light);
-	--rvt-text-link: var(--rvt-color-brand-extra-light);
 	--rvt-text-link-subtle: var(--rvt-color-brand-extra-light);
 	--rvt-text-link-strong: var(--rvt-color-brand-extra-light);
 	--rvt-text-on-brand: var(--rvt-color-brand-main);
@@ -730,39 +696,29 @@
 	--rvt-focus-ring-color: var(--rvt-border-accent-strong);
 	--rvt-component-badge-default-subtle-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-default-subtle-border: var(--rvt-color-brand-light);
-	--rvt-component-badge-default-subtle-text: var(--rvt-color-brand-main);
-	--rvt-component-badge-default-subtle-icon: var(--rvt-color-brand-main);
+	--rvt-component-badge-default-subtle-foreground: var(--rvt-color-brand-main);
 	--rvt-component-badge-default-strong-background: var(--rvt-color-base-main);
-	--rvt-component-badge-default-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-default-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-default-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-info-subtle-background: var(--rvt-color-status-info-background);
 	--rvt-component-badge-info-subtle-border: var(--rvt-color-status-info-border);
-	--rvt-component-badge-info-subtle-text: var(--rvt-color-status-info-main);
-	--rvt-component-badge-info-subtle-icon: var(--rvt-color-status-info-main);
+	--rvt-component-badge-info-subtle-foreground: var(--rvt-color-status-info-main);
 	--rvt-component-badge-info-strong-background: var(--rvt-color-status-info-main);
-	--rvt-component-badge-info-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-info-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-info-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-success-subtle-background: var(--rvt-color-status-success-background);
 	--rvt-component-badge-success-subtle-border: var(--rvt-color-status-success-border);
-	--rvt-component-badge-success-subtle-text: var(--rvt-color-status-success-main);
-	--rvt-component-badge-success-subtle-icon: var(--rvt-color-status-success-main);
+	--rvt-component-badge-success-subtle-foreground: var(--rvt-color-status-success-main);
 	--rvt-component-badge-success-strong-background: var(--rvt-color-status-success-main);
-	--rvt-component-badge-success-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-success-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-success-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-badge-warning-subtle-background: var(--rvt-color-status-warning-background);
 	--rvt-component-badge-warning-subtle-border: var(--rvt-color-status-warning-border);
-	--rvt-component-badge-warning-subtle-text: var(--rvt-color-base-main);
-	--rvt-component-badge-warning-subtle-icon: var(--rvt-color-base-main);
+	--rvt-component-badge-warning-subtle-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-warning-strong-background: var(--rvt-color-status-warning-main);
-	--rvt-component-badge-warning-strong-text: var(--rvt-color-base-main);
-	--rvt-component-badge-warning-strong-icon: var(--rvt-color-base-main);
+	--rvt-component-badge-warning-strong-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-danger-subtle-background: var(--rvt-color-status-danger-background);
 	--rvt-component-badge-danger-subtle-border: var(--rvt-color-status-danger-border);
-	--rvt-component-badge-danger-subtle-text: var(--rvt-color-status-danger-main);
-	--rvt-component-badge-danger-subtle-icon: var(--rvt-color-status-danger-main);
+	--rvt-component-badge-danger-subtle-foreground: var(--rvt-color-status-danger-main);
 	--rvt-component-badge-danger-strong-background: var(--rvt-color-status-danger-main);
-	--rvt-component-badge-danger-strong-text: var(--rvt-color-base-ultra-light);
-	--rvt-component-badge-danger-strong-icon: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-danger-strong-foreground: var(--rvt-color-base-ultra-light);
 	--rvt-component-button-form-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-button-form-background-hover: var(--rvt-color-brand-light);
 	--rvt-component-button-form-border: var(--rvt-color-brand-extra-light);
@@ -888,14 +844,14 @@
 	--rvt-font-component-required-field: var(--rvt-font-weight-700) var(--rvt-type-size-14)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans);
 	--rvt-font-component-number-strong: var(--rvt-font-weight-825) var(--rvt-type-size-42)/var(--rvt-type-line-height-44) var(--rvt-font-family-sans);
 	--rvt-font-component-number-regular: var(--rvt-font-weight-350) var(--rvt-type-size-42)/var(--rvt-type-line-height-44) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-224: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-224)/var(--rvt-component-avatar-type-224) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-160: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-160)/var(--rvt-component-avatar-type-160) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-128: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-128)/var(--rvt-component-avatar-type-128) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-96: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-96)/var(--rvt-component-avatar-type-96) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-80: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-80)/var(--rvt-component-avatar-type-80) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-64: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-64)/var(--rvt-component-avatar-type-64) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-56: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-56)/var(--rvt-component-avatar-type-56) var(--rvt-font-family-sans);
-	--rvt-font-component-avatar-48: var(--rvt-font-weight-600) var(--rvt-component-avatar-type-48)/var(--rvt-component-avatar-type-48) var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-224: var(--rvt-font-weight-600) 108px/108px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-160: var(--rvt-font-weight-600) 72px/72px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-128: var(--rvt-font-weight-600) 56px/56px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-96: var(--rvt-font-weight-600) 48px/48px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-80: var(--rvt-font-weight-600) 36px/36px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-64: var(--rvt-font-weight-600) 28px/28px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-56: var(--rvt-font-weight-600) 24px/24px var(--rvt-font-family-sans);
+	--rvt-font-component-avatar-48: var(--rvt-font-weight-600) 20px/20px var(--rvt-font-family-sans);
 	--rvt-font-component-avatar-40: var(--rvt-font-weight-600) var(--rvt-type-size-16)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans);
 	--rvt-font-component-avatar-32: var(--rvt-font-weight-600) var(--rvt-type-size-14)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans);
 	/* Each --rvt-font-<style> shorthand sets weight, size/line-height and family only. Every Roboto Flex style also sets its width,

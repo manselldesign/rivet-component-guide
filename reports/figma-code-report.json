@@ -1,6 +1,6 @@
 {
  "title": "Rivet 3: Figma vs. code difference report",
- "generated": "2026-12-18 16:08 UTC",
+ "generated": "2026-12-18 16:08 UTC (token rows updated 2026-12-23: merges)",
  "sources": {
   "figma": "Rivet 3 Components (h8vuH2kAA3FkJlUEitXK9t), snapshot synced 2026-12-18T15:40Z",
   "core": "@rivet-iu/core 3.0.0-alpha.13",
@@ -19,8 +19,8 @@
  "summary": {
   "tokens": {
    "Match": 24,
-   "Same value, different name": 103,
-   "Missing in code": 212,
+   "Same value, different name": 101,
+   "Missing in code": 194,
    "Different name and value": 13,
    "Name clash": 1,
    "Value differs": 3
@@ -605,8 +605,8 @@
   },
   {
    "family": "Role (theme) colors",
-   "figma": "background/accent",
-   "figmaCss": "--rvt-background-accent",
+   "figma": "background/accent-strong",
+   "figmaCss": "--rvt-background-accent-strong",
    "figmaValue": {
     "light": "#6d0808",
     "dark": "#edddc4",
@@ -617,25 +617,6 @@
     "light": "#6d0808",
     "dark": "#edddc4",
     "crimson": "#edddc4"
-   },
-   "status": "Same value, different name",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Role (theme) colors",
-   "figma": "background/accent-subtle",
-   "figmaCss": "--rvt-background-accent-subtle",
-   "figmaValue": {
-    "light": "#edddc4",
-    "dark": "#000000",
-    "crimson": "#510606"
-   },
-   "codeName": "--rvt-color-theme-background-accent-strong",
-   "codeValue": {
-    "light": "#edddc4",
-    "dark": "#000",
-    "crimson": "#510606"
    },
    "status": "Same value, different name",
    "detail": null,
@@ -1274,25 +1255,6 @@
    "status": "Same value, different name",
    "detail": null,
    "note": null
-  },
-  {
-   "family": "Role (theme) colors",
-   "figma": "text/link",
-   "figmaCss": "--rvt-text-link",
-   "figmaValue": {
-    "light": "#990000",
-    "dark": "#faf6ef",
-    "crimson": "#faf6ef"
-   },
-   "codeName": "--rvt-color-theme-accent",
-   "codeValue": {
-    "light": "#900",
-    "dark": "#faf6ef",
-    "crimson": "#faf6ef"
-   },
-   "status": "Same value, different name",
-   "detail": null,
-   "note": "Dark and Crimson now use button cream (brand/extra-light) so every interactive element matches."
   },
   {
    "family": "Role (theme) colors",
@@ -2069,23 +2031,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/default-subtle-text",
-   "figmaCss": "--rvt-component-badge-default-subtle-text",
-   "figmaValue": {
-    "light": "#990000",
-    "dark": "#990000",
-    "crimson": "#990000"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/default-subtle-icon",
-   "figmaCss": "--rvt-component-badge-default-subtle-icon",
+   "figma": "component/badge/default-subtle-foreground",
+   "figmaCss": "--rvt-component-badge-default-subtle-foreground",
    "figmaValue": {
     "light": "#990000",
     "dark": "#990000",
@@ -2114,23 +2061,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/default-strong-text",
-   "figmaCss": "--rvt-component-badge-default-strong-text",
-   "figmaValue": {
-    "light": "#ffffff",
-    "dark": "#ffffff",
-    "crimson": "#ffffff"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/default-strong-icon",
-   "figmaCss": "--rvt-component-badge-default-strong-icon",
+   "figma": "component/badge/default-strong-foreground",
+   "figmaCss": "--rvt-component-badge-default-strong-foreground",
    "figmaValue": {
     "light": "#ffffff",
     "dark": "#ffffff",
@@ -2174,23 +2106,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/info-subtle-text",
-   "figmaCss": "--rvt-component-badge-info-subtle-text",
-   "figmaValue": {
-    "light": "#004f9e",
-    "dark": "#004f9e",
-    "crimson": "#004f9e"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/info-subtle-icon",
-   "figmaCss": "--rvt-component-badge-info-subtle-icon",
+   "figma": "component/badge/info-subtle-foreground",
+   "figmaCss": "--rvt-component-badge-info-subtle-foreground",
    "figmaValue": {
     "light": "#004f9e",
     "dark": "#004f9e",
@@ -2219,23 +2136,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/info-strong-text",
-   "figmaCss": "--rvt-component-badge-info-strong-text",
-   "figmaValue": {
-    "light": "#ffffff",
-    "dark": "#ffffff",
-    "crimson": "#ffffff"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/info-strong-icon",
-   "figmaCss": "--rvt-component-badge-info-strong-icon",
+   "figma": "component/badge/info-strong-foreground",
+   "figmaCss": "--rvt-component-badge-info-strong-foreground",
    "figmaValue": {
     "light": "#ffffff",
     "dark": "#ffffff",
@@ -2279,23 +2181,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/success-subtle-text",
-   "figmaCss": "--rvt-component-badge-success-subtle-text",
-   "figmaValue": {
-    "light": "#13650b",
-    "dark": "#13650b",
-    "crimson": "#13650b"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/success-subtle-icon",
-   "figmaCss": "--rvt-component-badge-success-subtle-icon",
+   "figma": "component/badge/success-subtle-foreground",
+   "figmaCss": "--rvt-component-badge-success-subtle-foreground",
    "figmaValue": {
     "light": "#13650b",
     "dark": "#13650b",
@@ -2324,23 +2211,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/success-strong-text",
-   "figmaCss": "--rvt-component-badge-success-strong-text",
-   "figmaValue": {
-    "light": "#ffffff",
-    "dark": "#ffffff",
-    "crimson": "#ffffff"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/success-strong-icon",
-   "figmaCss": "--rvt-component-badge-success-strong-icon",
+   "figma": "component/badge/success-strong-foreground",
+   "figmaCss": "--rvt-component-badge-success-strong-foreground",
    "figmaValue": {
     "light": "#ffffff",
     "dark": "#ffffff",
@@ -2384,23 +2256,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/warning-subtle-text",
-   "figmaCss": "--rvt-component-badge-warning-subtle-text",
-   "figmaValue": {
-    "light": "#1f2528",
-    "dark": "#1f2528",
-    "crimson": "#1f2528"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/warning-subtle-icon",
-   "figmaCss": "--rvt-component-badge-warning-subtle-icon",
+   "figma": "component/badge/warning-subtle-foreground",
+   "figmaCss": "--rvt-component-badge-warning-subtle-foreground",
    "figmaValue": {
     "light": "#1f2528",
     "dark": "#1f2528",
@@ -2429,23 +2286,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/warning-strong-text",
-   "figmaCss": "--rvt-component-badge-warning-strong-text",
-   "figmaValue": {
-    "light": "#1f2528",
-    "dark": "#1f2528",
-    "crimson": "#1f2528"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/warning-strong-icon",
-   "figmaCss": "--rvt-component-badge-warning-strong-icon",
+   "figma": "component/badge/warning-strong-foreground",
+   "figmaCss": "--rvt-component-badge-warning-strong-foreground",
    "figmaValue": {
     "light": "#1f2528",
     "dark": "#1f2528",
@@ -2489,23 +2331,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/danger-subtle-text",
-   "figmaCss": "--rvt-component-badge-danger-subtle-text",
-   "figmaValue": {
-    "light": "#cd210a",
-    "dark": "#cd210a",
-    "crimson": "#cd210a"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/danger-subtle-icon",
-   "figmaCss": "--rvt-component-badge-danger-subtle-icon",
+   "figma": "component/badge/danger-subtle-foreground",
+   "figmaCss": "--rvt-component-badge-danger-subtle-foreground",
    "figmaValue": {
     "light": "#cd210a",
     "dark": "#cd210a",
@@ -2534,23 +2361,8 @@
   },
   {
    "family": "Component colors",
-   "figma": "component/badge/danger-strong-text",
-   "figmaCss": "--rvt-component-badge-danger-strong-text",
-   "figmaValue": {
-    "light": "#ffffff",
-    "dark": "#ffffff",
-    "crimson": "#ffffff"
-   },
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Component colors",
-   "figma": "component/badge/danger-strong-icon",
-   "figmaCss": "--rvt-component-badge-danger-strong-icon",
+   "figma": "component/badge/danger-strong-foreground",
+   "figmaCss": "--rvt-component-badge-danger-strong-foreground",
    "figmaValue": {
     "light": "#ffffff",
     "dark": "#ffffff",
@@ -4718,94 +4530,6 @@
    "figma": "component/input/height-lg",
    "figmaCss": "--rvt-component-input-height-lg",
    "figmaValue": 48,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-48",
-   "figmaCss": "--rvt-component-avatar-type-48",
-   "figmaValue": 20,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-56",
-   "figmaCss": "--rvt-component-avatar-type-56",
-   "figmaValue": 24,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-64",
-   "figmaCss": "--rvt-component-avatar-type-64",
-   "figmaValue": 28,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-80",
-   "figmaCss": "--rvt-component-avatar-type-80",
-   "figmaValue": 36,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-96",
-   "figmaCss": "--rvt-component-avatar-type-96",
-   "figmaValue": 48,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-128",
-   "figmaCss": "--rvt-component-avatar-type-128",
-   "figmaValue": 56,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-160",
-   "figmaCss": "--rvt-component-avatar-type-160",
-   "figmaValue": 72,
-   "codeName": null,
-   "codeValue": null,
-   "status": "Missing in code",
-   "detail": null,
-   "note": null
-  },
-  {
-   "family": "Control sizes",
-   "figma": "component/avatar/type-224",
-   "figmaCss": "--rvt-component-avatar-type-224",
-   "figmaValue": 108,
    "codeName": null,
    "codeValue": null,
    "status": "Missing in code",

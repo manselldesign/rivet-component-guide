@@ -9,8 +9,8 @@ Generated 2026-12-18 16:08 UTC · Figma snapshot 2026-12-18T15:40Z · `@rivet-iu
 | Area | Result |
 | --- | --- |
 | Tokens: Match | 24 |
-| Tokens: Same value, different name | 103 |
-| Tokens: Missing in code | 212 |
+| Tokens: Same value, different name | 101 |
+| Tokens: Missing in code | 194 |
 | Tokens: Different name and value | 13 |
 | Tokens: Name clash | 1 |
 | Tokens: Value differs | 3 |
@@ -144,8 +144,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Palette colors | `color/status/danger/main` | #cd210a | `--rvt-color-danger-main` | #cd210a | Same value, different name |  |
 | Palette colors | `color/status/danger/deep` | #ab0723 | — |  | Missing in code |  |
 | Palette colors | `color/status/danger/hover` | #760518 | — |  | Missing in code |  |
-| Role (theme) colors | `background/accent` | light: #6d0808, dark: #edddc4, crimson: #edddc4 | `--rvt-color-theme-accent-strong` | light: #6d0808, dark: #edddc4, crimson: #edddc4 | Same value, different name |  |
-| Role (theme) colors | `background/accent-subtle` | light: #edddc4, dark: #000000, crimson: #510606 | `--rvt-color-theme-background-accent-strong` | light: #edddc4, dark: #000, crimson: #510606 | Same value, different name |  |
+| Role (theme) colors | `background/accent-strong` | light: #6d0808, dark: #edddc4, crimson: #edddc4 | `--rvt-color-theme-accent-strong` | light: #6d0808, dark: #edddc4, crimson: #edddc4 | Same value, different name |  |
 | Role (theme) colors | `background/brand` | light: #990000, dark: #faf6ef, crimson: #faf6ef | `--rvt-color-theme-accent` | light: #900, dark: #faf6ef, crimson: #faf6ef | Same value, different name |  |
 | Role (theme) colors | `background/brand-contrast` | light: #990000, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-text-accent` | light: #900, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `background/brand-container` | light: #edddc4, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
@@ -184,7 +183,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `text/info-fixed` | light: #004f9e, dark: #004f9e, crimson: #004f9e | — |  | Missing in code |  |
 | Role (theme) colors | `text/inverse` | light: #ffffff, dark: #1f2528, crimson: #1f2528 | `--rvt-color-theme-text-inverse` | light: #fff, dark: #1f2528, crimson: #1f2528 | Same value, different name |  |
 | Role (theme) colors | `text/inverse-strong` | light: #000000, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-background-inverse-strong` | light: #000, dark: #fff, crimson: #fff | Same value, different name |  |
-| Role (theme) colors | `text/link` | light: #990000, dark: #faf6ef, crimson: #faf6ef | `--rvt-color-theme-accent` | light: #900, dark: #faf6ef, crimson: #faf6ef | Same value, different name |  |
 | Role (theme) colors | `text/link-subtle` | light: #343c42, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Role (theme) colors | `text/link-strong` | light: #1f2528, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Role (theme) colors | `text/on-brand` | light: #ffffff, dark: #990000, crimson: #990000 | `--rvt-color-theme-text-accent-inverse` | light: #fff, dark: #900, crimson: #900 | Same value, different name |  |
@@ -232,39 +230,29 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `border/outline-fixed` (was `border/ring`) | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/badge/default-subtle-background` | light: #faf6ef, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Component colors | `component/badge/default-subtle-border` | light: #edddc4, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
-| Component colors | `component/badge/default-subtle-text` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
-| Component colors | `component/badge/default-subtle-icon` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
+| Component colors | `component/badge/default-subtle-foreground` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
 | Component colors | `component/badge/default-strong-background` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
-| Component colors | `component/badge/default-strong-text` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
-| Component colors | `component/badge/default-strong-icon` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Component colors | `component/badge/default-strong-foreground` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/badge/info-subtle-background` | light: #f5fcff, dark: #f5fcff, crimson: #f5fcff | — |  | Missing in code |  |
 | Component colors | `component/badge/info-subtle-border` | light: #9ed5fd, dark: #9ed5fd, crimson: #9ed5fd | — |  | Missing in code |  |
-| Component colors | `component/badge/info-subtle-text` | light: #004f9e, dark: #004f9e, crimson: #004f9e | — |  | Missing in code |  |
-| Component colors | `component/badge/info-subtle-icon` | light: #004f9e, dark: #004f9e, crimson: #004f9e | — |  | Missing in code |  |
+| Component colors | `component/badge/info-subtle-foreground` | light: #004f9e, dark: #004f9e, crimson: #004f9e | — |  | Missing in code |  |
 | Component colors | `component/badge/info-strong-background` | light: #004f9e, dark: #004f9e, crimson: #004f9e | — |  | Missing in code |  |
-| Component colors | `component/badge/info-strong-text` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
-| Component colors | `component/badge/info-strong-icon` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Component colors | `component/badge/info-strong-foreground` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/badge/success-subtle-background` | light: #f5fff6, dark: #f5fff6, crimson: #f5fff6 | — |  | Missing in code |  |
 | Component colors | `component/badge/success-subtle-border` | light: #acee8b, dark: #acee8b, crimson: #acee8b | — |  | Missing in code |  |
-| Component colors | `component/badge/success-subtle-text` | light: #13650b, dark: #13650b, crimson: #13650b | — |  | Missing in code |  |
-| Component colors | `component/badge/success-subtle-icon` | light: #13650b, dark: #13650b, crimson: #13650b | — |  | Missing in code |  |
+| Component colors | `component/badge/success-subtle-foreground` | light: #13650b, dark: #13650b, crimson: #13650b | — |  | Missing in code |  |
 | Component colors | `component/badge/success-strong-background` | light: #13650b, dark: #13650b, crimson: #13650b | — |  | Missing in code |  |
-| Component colors | `component/badge/success-strong-text` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
-| Component colors | `component/badge/success-strong-icon` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Component colors | `component/badge/success-strong-foreground` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/badge/warning-subtle-background` | light: #fffbf0, dark: #fffbf0, crimson: #fffbf0 | — |  | Missing in code |  |
 | Component colors | `component/badge/warning-subtle-border` | light: #ffd580, dark: #ffd580, crimson: #ffd580 | — |  | Missing in code |  |
-| Component colors | `component/badge/warning-subtle-text` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
-| Component colors | `component/badge/warning-subtle-icon` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
+| Component colors | `component/badge/warning-subtle-foreground` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
 | Component colors | `component/badge/warning-strong-background` | light: #ff9602, dark: #ff9602, crimson: #ff9602 | — |  | Missing in code |  |
-| Component colors | `component/badge/warning-strong-text` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
-| Component colors | `component/badge/warning-strong-icon` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
+| Component colors | `component/badge/warning-strong-foreground` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
 | Component colors | `component/badge/danger-subtle-background` | light: #fff6f5, dark: #fff6f5, crimson: #fff6f5 | — |  | Missing in code |  |
 | Component colors | `component/badge/danger-subtle-border` | light: #faa094, dark: #faa094, crimson: #faa094 | — |  | Missing in code |  |
-| Component colors | `component/badge/danger-subtle-text` | light: #cd210a, dark: #cd210a, crimson: #cd210a | — |  | Missing in code |  |
-| Component colors | `component/badge/danger-subtle-icon` | light: #cd210a, dark: #cd210a, crimson: #cd210a | — |  | Missing in code |  |
+| Component colors | `component/badge/danger-subtle-foreground` | light: #cd210a, dark: #cd210a, crimson: #cd210a | — |  | Missing in code |  |
 | Component colors | `component/badge/danger-strong-background` | light: #cd210a, dark: #cd210a, crimson: #cd210a | — |  | Missing in code |  |
-| Component colors | `component/badge/danger-strong-text` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
-| Component colors | `component/badge/danger-strong-icon` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Component colors | `component/badge/danger-strong-foreground` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/button/form-background` | light: #1f2528, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Component colors | `component/button/form-background-hover` | light: #000000, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
 | Component colors | `component/button/form-border` | light: #1f2528, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
@@ -428,14 +416,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Control sizes | `component/input/height-sm` | 32 | — |  | Missing in code |  |
 | Control sizes | `component/input/height-md` | 40 | — |  | Missing in code |  |
 | Control sizes | `component/input/height-lg` | 48 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-48` | 20 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-56` | 24 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-64` | 28 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-80` | 36 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-96` | 48 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-128` | 56 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-160` | 72 | — |  | Missing in code |  |
-| Control sizes | `component/avatar/type-224` | 108 | — |  | Missing in code |  |
 | Control sizes | `component/tabs/container-height-lg` | 48 | — |  | Missing in code |  |
 | Control sizes | `component/tabs/container-height-md` | 40 | — |  | Missing in code |  |
 | Control sizes | `component/tabs/segmented-height` | 32 | — |  | Missing in code |  |

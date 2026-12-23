@@ -72,16 +72,16 @@ Badges look the same in Light, Dark and Crimson. Every badge has a 1px white out
 
 | Status | Style | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
-| Default | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-text` / `-icon` |
-| Default | Subtle | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-text` / `-icon` |
-| Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-text` / `-icon` |
-| Info | Subtle | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-text` / `-icon` |
-| Success | Strong | `component/badge/success-strong-background` | none | `component/badge/success-strong-text` / `-icon` |
-| Success | Subtle | `component/badge/success-subtle-background` | `component/badge/success-subtle-border` | `component/badge/success-subtle-text` / `-icon` |
-| Warning | Strong | `component/badge/warning-strong-background` | none | `component/badge/warning-strong-text` / `-icon` |
-| Warning | Subtle | `component/badge/warning-subtle-background` | `component/badge/warning-subtle-border` | `component/badge/warning-subtle-text` / `-icon` |
-| Danger | Strong | `component/badge/danger-strong-background` | none | `component/badge/danger-strong-text` / `-icon` |
-| Danger | Subtle | `component/badge/danger-subtle-background` | `component/badge/danger-subtle-border` | `component/badge/danger-subtle-text` / `-icon` |
+| Default | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-foreground` |
+| Default | Subtle | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-foreground` |
+| Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-foreground` |
+| Info | Subtle | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-foreground` |
+| Success | Strong | `component/badge/success-strong-background` | none | `component/badge/success-strong-foreground` |
+| Success | Subtle | `component/badge/success-subtle-background` | `component/badge/success-subtle-border` | `component/badge/success-subtle-foreground` |
+| Warning | Strong | `component/badge/warning-strong-background` | none | `component/badge/warning-strong-foreground` |
+| Warning | Subtle | `component/badge/warning-subtle-background` | `component/badge/warning-subtle-border` | `component/badge/warning-subtle-foreground` |
+| Danger | Strong | `component/badge/danger-strong-background` | none | `component/badge/danger-strong-foreground` |
+| Danger | Subtle | `component/badge/danger-subtle-background` | `component/badge/danger-subtle-border` | `component/badge/danger-subtle-foreground` |
 
 Icon only uses the same colors as Default.
 
