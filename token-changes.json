@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -4589,9 +4589,9 @@
             "codeToday": "--rvt-font-42-extra-black",
             "action": "rename",
             "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-42)/var(--rvt-type-line-height-44) var(--rvt-font-family-sans)",
-            "note": "Figma sets width 150% on this style but has no font/width variable for it. Options: add font/width/extra-expanded (150) in Figma, or keep it as a raw value here.",
+            "note": "Width 150% comes from the Figma variable component/stat/number-width.",
             "alsoSet": {
-              "font-stretch": "150%"
+              "font-stretch": "var(--rvt-component-stat-number-width)"
             }
           },
           {
@@ -4610,9 +4610,9 @@
               "weight 825 vs Figma 350"
             ],
             "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-42)/var(--rvt-type-line-height-44) var(--rvt-font-family-sans)",
-            "note": "Figma sets width 150% on this style but has no font/width variable for it. Options: add font/width/extra-expanded (150) in Figma, or keep it as a raw value here.",
+            "note": "Width 150% comes from the Figma variable component/stat/number-width.",
             "alsoSet": {
-              "font-stretch": "150%"
+              "font-stretch": "var(--rvt-component-stat-number-width)"
             }
           },
           {
@@ -5212,6 +5212,36 @@
           "codeToday": "--rvt-font-width-expanded",
           "action": "value change",
           "cssValue": "115% (desktop) / 125% (mobile)"
+        },
+        {
+          "name": "component/stat/number-width",
+          "css": "--rvt-component-stat-number-width",
+          "value": 150,
+          "codeToday": null,
+          "action": "add",
+          "cssValue": "150%",
+          "note": "Font width for the Stat number (component/number text styles).",
+          "figmaChange": "2026-12-23 sync: found in Figma as a string variable; already in rivet-tokens.css."
+        },
+        {
+          "name": "component/lockup/unit-name-width",
+          "css": "--rvt-component-lockup-unit-name-width",
+          "value": 90,
+          "codeToday": null,
+          "action": "add",
+          "cssValue": "90%",
+          "note": "Font width for the lockup unit name.",
+          "figmaChange": "2026-12-23 sync: found in Figma as a string variable; already in rivet-tokens.css."
+        },
+        {
+          "name": "component/lockup/title-width",
+          "css": "--rvt-component-lockup-title-width",
+          "value": 40,
+          "codeToday": null,
+          "action": "add",
+          "cssValue": "40%",
+          "note": "Font width for lockup titles and campus name.",
+          "figmaChange": "2026-12-23 sync: found in Figma as a string variable; already in rivet-tokens.css."
         }
       ],
       "tracking": [
@@ -5882,7 +5912,9 @@
         "css": "--rvt-component-tabs-container-height-lg",
         "value": 48,
         "codeToday": null,
-        "action": "add"
+        "action": "add",
+        "aliasOf": "component/input/height-lg",
+        "cssValue": "var(--rvt-component-input-height-lg)"
       },
       {
         "name": "component/tabs/container-height-md",
@@ -5890,7 +5922,9 @@
         "value": 40,
         "codeToday": null,
         "action": "add",
-        "figmaChange": "2026-12-20: renamed from container-height-sm so Md means 40px everywhere; now points to component/input/height-md (Lg points to input/height-lg, segmented-height to input/height-sm)."
+        "figmaChange": "2026-12-20: renamed from container-height-sm so Md means 40px everywhere; now points to component/input/height-md (Lg points to input/height-lg, segmented-height to input/height-sm).",
+        "aliasOf": "component/input/height-md",
+        "cssValue": "var(--rvt-component-input-height-md)"
       },
       {
         "name": "component/tabs/segmented-height",
@@ -5898,7 +5932,9 @@
         "value": 32,
         "codeToday": null,
         "action": "add",
-        "figmaChange": "2026-10-30: 40 → 32 so the Segmented tab group is 40px tall in total (4px padding around 32px tabs). Large tabs keep their action/lg text."
+        "figmaChange": "2026-10-30: 40 → 32 so the Segmented tab group is 40px tall in total (4px padding around 32px tabs). Large tabs keep their action/lg text.",
+        "aliasOf": "component/input/height-sm",
+        "cssValue": "var(--rvt-component-input-height-sm)"
       },
       {
         "name": "layout/page-max",

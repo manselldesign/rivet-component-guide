@@ -3,7 +3,7 @@
     "file": "Rivet 3 Components (cleaning)",
     "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
   },
-  "syncedAt": "2026-12-18T15:40Z",
+  "syncedAt": "2026-12-23T13:58Z",
   "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
   "variables": {
     "Foundation": {
@@ -593,15 +593,15 @@
           "type": "FLOAT",
           "value": 99999
         },
-        "component/button/height-sm": {
+        "component/button/height-xs": {
           "type": "FLOAT",
           "value": 24
         },
-        "component/button/height-md": {
+        "component/button/height-sm": {
           "type": "FLOAT",
           "value": 32
         },
-        "component/button/height-lg": {
+        "component/button/height-md": {
           "type": "FLOAT",
           "value": 40
         },
@@ -665,15 +665,15 @@
         },
         "component/tabs/container-height-lg": {
           "type": "FLOAT",
-          "value": 48
+          "value": "@component/input/height-lg"
         },
         "component/tabs/container-height-md": {
           "type": "FLOAT",
-          "value": 40
+          "value": "@component/input/height-md"
         },
         "component/tabs/segmented-height": {
           "type": "FLOAT",
-          "value": 32
+          "value": "@component/input/height-sm"
         },
         "type/line-height/responsive/24-32": {
           "type": "FLOAT",
@@ -682,7 +682,7 @@
             "Mobile": 24
           }
         },
-        "component/button/height-xl": {
+        "component/button/height-lg": {
           "type": "FLOAT",
           "value": 48
         },
@@ -891,6 +891,52 @@
             "Desktop": 48,
             "Mobile": 32
           }
+        },
+        "layout/page-max": {
+          "type": "FLOAT",
+          "value": 1536
+        },
+        "layout/gutter": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": "@spacing/24",
+            "Mobile": "@spacing/16"
+          }
+        },
+        "layout/side-menu-width": {
+          "type": "FLOAT",
+          "value": 280
+        },
+        "layout/column-max": {
+          "type": "FLOAT",
+          "value": 1256
+        },
+        "layout/gutter-side-menu": {
+          "type": "FLOAT",
+          "value": {
+            "Desktop": "@spacing/40",
+            "Mobile": "@spacing/16"
+          }
+        },
+        "layout/text-width": {
+          "type": "FLOAT",
+          "value": 920
+        },
+        "breakpoint/2xl": {
+          "type": "FLOAT",
+          "value": 1536
+        },
+        "component/stat/number-width": {
+          "type": "STRING",
+          "value": "150"
+        },
+        "component/lockup/unit-name-width": {
+          "type": "STRING",
+          "value": "90"
+        },
+        "component/lockup/title-width": {
+          "type": "STRING",
+          "value": "40"
         }
       }
     },
@@ -2049,7 +2095,7 @@
         "lineHeight": "type/line-height/responsive/36-80",
         "fontWeight": "font/weight/825"
       },
-      "description": "Hero – Statement headline, 40 characters or fewer. 80/80 Desktop, 36/36 Mobile (type/size/responsive/36-80, type/line-height/responsive/36-80). Uppercase, slanted, extra-heavy. Longer headlines use display/2xl/caps."
+      "description": "Hero – Statement headline, 40 characters or fewer. 80/80 Desktop, 36/36 Mobile (type/size/responsive/36-80, type/line-height/responsive/36-80). Uppercase, slanted, extra-heavy. Longer headlines use display/2xl/caps.\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
     },
     "display/2xl/caps": {
       "fontFamily": "Roboto Flex",
@@ -2067,7 +2113,7 @@
         "lineHeight": "type/line-height/responsive/36-68",
         "fontWeight": "font/weight/825"
       },
-      "description": "Hero – Statement headline. 68/68 Desktop, 36/36 Mobile (type/size/responsive/36-68, type/line-height/responsive/36-68). Uppercase, slanted, extra-heavy."
+      "description": "Hero – Statement headline. 68/68 Desktop, 36/36 Mobile (type/size/responsive/36-68, type/line-height/responsive/36-68). Uppercase, slanted, extra-heavy.\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
     },
     "display/xl/caps": {
       "fontFamily": "Roboto Flex",
@@ -2085,7 +2131,7 @@
         "lineHeight": "type/line-height/responsive/36-56",
         "fontWeight": "font/weight/825"
       },
-      "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10"
+      "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
     },
     "display/xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2103,7 +2149,7 @@
         "lineHeight": "type/line-height/responsive/36-56",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 36–54px, line height 36–56px. Documented exception: 36/36 on Mobile so big headlines stay compact on small screens."
     },
     "display/lg/caps": {
       "fontFamily": "Roboto Flex",
@@ -2121,7 +2167,7 @@
         "lineHeight": "type/line-height/responsive/32-48",
         "fontWeight": "font/weight/825"
       },
-      "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10"
+      "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
     },
     "display/lg/strong": {
       "fontFamily": "Roboto Flex",
@@ -2139,7 +2185,7 @@
         "lineHeight": "type/line-height/responsive/32-52",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 29–48px, line height 32–52px. Documented exception: 29/32 on Mobile so big headlines stay compact on small screens."
     },
     "display/md/strong": {
       "fontFamily": "Roboto Flex",
@@ -2157,7 +2203,7 @@
         "lineHeight": "type/line-height/responsive/28-40",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 23–36px, line height 28–40px."
     },
     "display/sm/strong": {
       "fontFamily": "Roboto Flex",
@@ -2175,7 +2221,7 @@
         "lineHeight": "type/line-height/36",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 29px, line height 36px."
     },
     "display/xs/strong": {
       "fontFamily": "Roboto Flex",
@@ -2193,7 +2239,7 @@
         "lineHeight": "type/line-height/responsive/24-32",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 20–26px, line height 24–32px."
     },
     "display/2xs/strong": {
       "fontFamily": "Roboto Flex",
@@ -2211,7 +2257,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 20–23px, line height 24–28px."
     },
     "heading/3xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2229,7 +2275,7 @@
         "lineHeight": "type/line-height/responsive/28-40",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 23–36px, line height 28–40px."
     },
     "heading/2xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2247,7 +2293,7 @@
         "lineHeight": "type/line-height/responsive/32-36",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 23–29px, line height 32–36px. Documented exception: 23/32 on Mobile so section headings (H2) have room when they wrap on narrow screens."
     },
     "heading/xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2265,7 +2311,7 @@
         "lineHeight": "type/line-height/responsive/28-32",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 23–26px, line height 28–32px."
     },
     "heading/lg/strong": {
       "fontFamily": "Roboto Flex",
@@ -2283,7 +2329,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 20–23px, line height 24–28px."
     },
     "heading/md/strong": {
       "fontFamily": "Roboto Flex",
@@ -2301,7 +2347,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 20px, line height 24px."
     },
     "heading/sm/strong": {
       "fontFamily": "Roboto Flex",
@@ -2319,7 +2365,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 16px, line height 20px."
     },
     "heading/xs/strong": {
       "fontFamily": "Roboto Flex",
@@ -2337,7 +2383,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 14px, line height 20px."
     },
     "heading/2xs/strong": {
       "fontFamily": "Roboto Flex",
@@ -2355,7 +2401,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/700"
       },
-      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530"
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 12px, line height 16px."
     },
     "body/2xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2373,7 +2419,7 @@
         "lineHeight": "type/line-height/responsive/36-40",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 26–29px, line height 36–40px."
     },
     "body/2xl/regular": {
       "fontFamily": "Roboto Flex",
@@ -2391,7 +2437,7 @@
         "lineHeight": "type/line-height/responsive/36-40",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 26–29px, line height 36–40px."
     },
     "body/2xl/italic": {
       "fontFamily": "Roboto Flex",
@@ -2409,7 +2455,7 @@
         "lineHeight": "type/line-height/responsive/36-40",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 26–29px, line height 36–40px."
     },
     "body/xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2427,7 +2473,7 @@
         "lineHeight": "type/line-height/responsive/32-36",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 23–26px, line height 32–36px."
     },
     "body/xl/regular": {
       "fontFamily": "Roboto Flex",
@@ -2445,7 +2491,7 @@
         "lineHeight": "type/line-height/responsive/32-36",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 23–26px, line height 32–36px."
     },
     "body/xl/italic": {
       "fontFamily": "Roboto Flex",
@@ -2463,7 +2509,7 @@
         "lineHeight": "type/line-height/responsive/32-36",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 23–26px, line height 32–36px."
     },
     "body/lg/strong": {
       "fontFamily": "Roboto Flex",
@@ -2481,7 +2527,7 @@
         "lineHeight": "type/line-height/responsive/28-32",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 20–23px, line height 28–32px."
     },
     "body/lg/regular": {
       "fontFamily": "Roboto Flex",
@@ -2499,7 +2545,7 @@
         "lineHeight": "type/line-height/responsive/28-32",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 20–23px, line height 28–32px."
     },
     "body/lg/italic": {
       "fontFamily": "Roboto Flex",
@@ -2517,7 +2563,7 @@
         "lineHeight": "type/line-height/responsive/28-32",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 20–23px, line height 28–32px."
     },
     "body/md/strong": {
       "fontFamily": "Roboto Flex",
@@ -2535,7 +2581,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 18–20px, line height 24–28px. Documented exception: 18/24 on Mobile."
     },
     "body/md/regular": {
       "fontFamily": "Roboto Flex",
@@ -2553,7 +2599,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 18–20px, line height 24–28px. Documented exception: 18/24 on Mobile."
     },
     "body/md/italic": {
       "fontFamily": "Roboto Flex",
@@ -2571,7 +2617,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 18–20px, line height 24–28px. Documented exception: 18/24 on Mobile."
     },
     "body/base/strong": {
       "fontFamily": "Roboto Flex",
@@ -2589,7 +2635,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16–18px, line height 24–28px."
     },
     "body/base/regular": {
       "fontFamily": "Roboto Flex",
@@ -2607,7 +2653,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16–18px, line height 24–28px."
     },
     "body/base/italic": {
       "fontFamily": "Roboto Flex",
@@ -2625,7 +2671,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16–18px, line height 24–28px."
     },
     "body/sm/strong": {
       "fontFamily": "Roboto Flex",
@@ -2643,7 +2689,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "body/sm/regular": {
       "fontFamily": "Roboto Flex",
@@ -2661,7 +2707,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "body/sm/italic": {
       "fontFamily": "Roboto Flex",
@@ -2679,7 +2725,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "body/xs/strong": {
       "fontFamily": "Roboto Flex",
@@ -2697,7 +2743,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "body/xs/regular": {
       "fontFamily": "Roboto Flex",
@@ -2715,7 +2761,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "body/xs/italic": {
       "fontFamily": "Roboto Flex",
@@ -2733,7 +2779,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "body/2xs/strong": {
       "fontFamily": "Roboto Flex",
@@ -2751,7 +2797,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
     },
     "body/2xs/regular": {
       "fontFamily": "Roboto Flex",
@@ -2769,7 +2815,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
     },
     "body/2xs/italic": {
       "fontFamily": "Roboto Flex",
@@ -2787,7 +2833,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
     },
     "editorial/xl/strong": {
       "fontFamily": "Crimson Pro",
@@ -2805,7 +2851,7 @@
         "lineHeight": "type/line-height/responsive/36-56",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 36–54px, line height 36–56px. Documented exception: 36/36 on Mobile so big headlines stay compact on small screens."
     },
     "editorial/lg/strong": {
       "fontFamily": "Crimson Pro",
@@ -2823,7 +2869,7 @@
         "lineHeight": "type/line-height/responsive/32-56",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 29–48px, line height 32–56px. Documented exception: 48/56 on Desktop, 29/32 on Mobile (Desktop: the serif needs more room than display at 48/52; Mobile: big headlines stay compact)."
     },
     "editorial/md/strong": {
       "fontFamily": "Crimson Pro",
@@ -2841,7 +2887,7 @@
         "lineHeight": "type/line-height/36",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 29px, line height 36px."
     },
     "editorial/sm/strong": {
       "fontFamily": "Crimson Pro",
@@ -2859,7 +2905,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 20–23px, line height 24–28px."
     },
     "link/serif-xl/strong": {
       "fontFamily": "Crimson Pro",
@@ -2877,7 +2923,7 @@
         "lineHeight": "type/line-height/responsive/36-56",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** none (Crimson Pro is a static font)"
+      "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 36–54px, line height 36–56px."
     },
     "link/base/regular": {
       "fontFamily": "Roboto Flex",
@@ -2894,7 +2940,7 @@
         "lineHeight": "type/line-height/responsive/24-28",
         "fontWeight": "font/weight/350"
       },
-      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16–18px, line height 24–28px."
     },
     "link/sm/regular": {
       "fontFamily": "Roboto Flex",
@@ -2911,7 +2957,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/350"
       },
-      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "link/xs/regular": {
       "fontFamily": "Roboto Flex",
@@ -2928,7 +2974,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/350"
       },
-      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "Inline link\n**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "action/xl/strong": {
       "fontFamily": "Roboto Flex",
@@ -2945,7 +2991,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Heading track (headings, display, editorial: tighter). Size 18–20px, line height 24px."
     },
     "action/xl/strong-fixed": {
       "fontFamily": "Roboto Flex",
@@ -2963,7 +3009,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Heading track (headings, display, editorial: tighter). Size 20px, line height 24px."
     },
     "action/lg/strong": {
       "fontFamily": "Roboto Flex",
@@ -2981,7 +3027,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "action/lg/regular": {
       "fontFamily": "Roboto Flex",
@@ -2999,7 +3045,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "action/sm/strong": {
       "fontFamily": "Roboto Flex",
@@ -3016,7 +3062,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "action/sm/regular": {
       "fontFamily": "Roboto Flex",
@@ -3033,7 +3079,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 110%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "tag/lg/caps": {
       "fontFamily": "Roboto Mono",
@@ -3051,7 +3097,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)"
+      "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "tag/lg/strong": {
       "fontFamily": "Roboto Mono",
@@ -3069,7 +3115,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, tracking: normal (1px)"
+      "description": "**Variable adjustments:** wght: 600, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "tag/lg/regular": {
       "fontFamily": "Roboto Mono",
@@ -3087,7 +3133,7 @@
         "lineHeight": "type/line-height/24",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
+      "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
     },
     "tag/md/caps": {
       "fontFamily": "Roboto Mono",
@@ -3105,7 +3151,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)"
+      "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "tag/md/strong": {
       "fontFamily": "Roboto Mono",
@@ -3123,7 +3169,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, tracking: normal (1px)"
+      "description": "**Variable adjustments:** wght: 600, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "tag/md/regular": {
       "fontFamily": "Roboto Mono",
@@ -3141,7 +3187,7 @@
         "lineHeight": "type/line-height/20",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
+      "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
     },
     "tag/sm/caps": {
       "fontFamily": "Roboto Mono",
@@ -3159,7 +3205,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)"
+      "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
     },
     "tag/sm/strong": {
       "fontFamily": "Roboto Mono",
@@ -3177,7 +3223,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600, tracking: normal (1px)"
+      "description": "**Variable adjustments:** wght: 600, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
     },
     "tag/sm/regular": {
       "fontFamily": "Roboto Mono",
@@ -3195,7 +3241,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, tracking: normal (1px)"
+      "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
     },
     "component/required-field": {
       "fontFamily": "Roboto Flex",
@@ -3212,7 +3258,7 @@
         "lineHeight": "type/line-height/14",
         "fontWeight": "font/weight/700"
       },
-      "description": ""
+      "description": "**Variable adjustments:** wght: 700, wdth: 110%, slnt: -10\nLine height: single-line component text, line height equals the size."
     },
     "component/number/strong": {
       "fontFamily": "Roboto Flex",
@@ -3230,7 +3276,7 @@
         "lineHeight": "type/line-height/44",
         "fontWeight": "font/weight/825"
       },
-      "description": "**Variable adjustments:** wght: 825, wdth: 150%"
+      "description": "**Variable adjustments:** wght: 825, wdth: 150% (component/stat/number-width)\nLine height: 42/44, set for optical fit in this component (documented exception)."
     },
     "component/number/regular": {
       "fontFamily": "Roboto Flex",
@@ -3248,7 +3294,7 @@
         "lineHeight": "type/line-height/44",
         "fontWeight": "font/weight/350"
       },
-      "description": "**Variable adjustments:** wght: 350, wdth: 150%"
+      "description": "**Variable adjustments:** wght: 350, wdth: 150% (component/stat/number-width)\nLine height: 42/44, set for optical fit in this component (documented exception)."
     },
     "component/lockup/campus-title": {
       "fontFamily": "Roboto Flex",
@@ -3266,7 +3312,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/600"
       },
-      "description": ""
+      "description": "**Variable adjustments:** wght: 600, wdth: 40% (component/lockup/title-width), opsz: 16\nLine height: single-line component text, line height equals the size."
     },
     "component/lockup/unit-title": {
       "fontFamily": "Roboto Flex",
@@ -3284,7 +3330,7 @@
         "lineHeight": "type/line-height/11",
         "fontWeight": "font/weight/600"
       },
-      "description": "Lockup (Unit): INDIANA UNIVERSITY above the unit name. 11/11, caps, width 40%. Trimmed to cap height and baseline."
+      "description": "Lockup (Unit): INDIANA UNIVERSITY above the unit name. 11/11, caps, width 40% (component/lockup/title-width). Trimmed to cap height and baseline.\nLine height: single-line component text, line height equals the size."
     },
     "component/lockup/campus-name": {
       "fontFamily": "Roboto Flex",
@@ -3302,7 +3348,7 @@
         "lineHeight": "type/line-height/14",
         "fontWeight": "font/weight/350"
       },
-      "description": ""
+      "description": "**Variable adjustments:** wght: 350, wdth: 40% (component/lockup/title-width), opsz: 20\nLine height: single-line component text, line height equals the size."
     },
     "component/lockup/unit-name": {
       "fontFamily": "Roboto Flex",
@@ -3320,7 +3366,7 @@
         "lineHeight": "type/line-height/17",
         "fontWeight": "font/weight/700"
       },
-      "description": "Lockup (Unit / Unit long) name, Desktop: 15/17 bold, width 90%. In code it scales from 14/16 (375px) to 15/17 (1280px), and down to 12/14 at 320px. Trimmed to cap height and baseline."
+      "description": "Lockup (Unit / Unit long) name, Desktop: 15/17 bold, width 90% (component/lockup/unit-name-width). In code it scales from 14/16 (375px) to 15/17 (1280px), and down to 12/14 at 320px. Trimmed to cap height and baseline.\nLine height: 15/17, set for optical fit in this component (documented exception)."
     },
     "component/lockup/unit-name-mobile": {
       "fontFamily": "Roboto Flex",
@@ -3338,7 +3384,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/700"
       },
-      "description": "Lockup (Unit / Unit long) name, Mobile (375px): 14/16 bold, width 90%. Trimmed to cap height and baseline."
+      "description": "Lockup (Unit / Unit long) name, Mobile (375px): 14/16 bold, width 90% (component/lockup/unit-name-width). Trimmed to cap height and baseline.\nLine height: 14/16, set for optical fit in this component (documented exception)."
     },
     "component/avatar/224": {
       "fontFamily": "Roboto Flex",
@@ -3355,7 +3401,7 @@
         "lineHeight": "component/avatar/type-224",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/160": {
       "fontFamily": "Roboto Flex",
@@ -3372,7 +3418,7 @@
         "lineHeight": "component/avatar/type-160",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/128": {
       "fontFamily": "Roboto Flex",
@@ -3389,7 +3435,7 @@
         "lineHeight": "component/avatar/type-128",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/96": {
       "fontFamily": "Roboto Flex",
@@ -3406,7 +3452,7 @@
         "lineHeight": "component/avatar/type-96",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/80": {
       "fontFamily": "Roboto Flex",
@@ -3423,7 +3469,7 @@
         "lineHeight": "component/avatar/type-80",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/64": {
       "fontFamily": "Roboto Flex",
@@ -3440,7 +3486,7 @@
         "lineHeight": "component/avatar/type-64",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/48": {
       "fontFamily": "Roboto Flex",
@@ -3457,7 +3503,7 @@
         "lineHeight": "component/avatar/type-48",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/56": {
       "fontFamily": "Roboto Flex",
@@ -3474,7 +3520,7 @@
         "lineHeight": "component/avatar/type-56",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/40": {
       "fontFamily": "Roboto Flex",
@@ -3491,7 +3537,7 @@
         "lineHeight": "type/line-height/16",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     },
     "component/avatar/32": {
       "fontFamily": "Roboto Flex",
@@ -3508,7 +3554,7 @@
         "lineHeight": "type/line-height/14",
         "fontWeight": "font/weight/600"
       },
-      "description": "**Variable adjustments:** wght: 600"
+      "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
     }
   },
   "effectStyles": {
