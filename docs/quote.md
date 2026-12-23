@@ -69,7 +69,7 @@ Check these before the page goes live. Each one names who owns it.
 **Shared rules**
 
 - **Colors:** background `background/default`; quote, name and title `text/brand`
-- **Icon (Default):** `icon/brand`, 2px stroke that stays 2px at every size (`vector-effect: non-scaling-stroke`), `aria-hidden="true"`
+- **Icon (Default):** `icon-color/brand`, 2px stroke that stays 2px at every size (`vector-effect: non-scaling-stroke`), `aria-hidden="true"`
 - **Avatar layout:** `rvt-avatar` with `background/brand-container`. The photo has empty alt text because the name sits under it
 - **Layout:** one left-aligned column (`flex-direction: column; align-items: flex-start`), flush left with the page content. On a full-width band the background runs edge to edge
 - **Markup:** `<figure>`, quote in `<blockquote>`, name and title in `<figcaption>`

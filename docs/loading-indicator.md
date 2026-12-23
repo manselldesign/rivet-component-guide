@@ -56,7 +56,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Size | X-small 24px, Large 48px (default), X-large 64px | Same |
 | Circles | 8 circles, each 20% of the size (X-small 4.8px, Large 9.6px, X-large 12.8px), `border-radius/full`, `aria-hidden="true"` | Same circles, held at 80% scale |
 | Placement | Evenly spaced in a ring, every 45°, starting at the top. Each circle's center sits 40% of the size from the middle | Same |
-| Color | `icon/accent`, so it follows the theme | Same |
+| Color | `icon-color/accent`, so it follows the theme | Same |
 | Motion | Each circle grows from 60% to full size and fades from 50% to full opacity, then eases back and rests. One loop is 1.6s, `cubic-bezier(.45, 0, .55, 1)`: up over the first 25%, back down by 50%, resting for the rest. Circles start 0.2s apart, clockwise from the top | Opacity only: 35% to full and back. One loop is 2.4s: up over the first 30%, back down for the rest. Circles start 0.3s apart, clockwise |
 | Loops | Repeats until loading finishes | Same |
 | Announcement | Screen readers announce the label once when it appears | Same |
@@ -68,7 +68,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson circles in a ring (`icon/accent`), each 20% of the size: X-small 24px (4.8px circles), Large 48px (9.6px), X-large 64px (12.8px); with reduced motion the circles hold at 80% scale | Rebuild as the dotted loader |
+| **Shape** | Spinning ring (crimson border with a gap), sizes 16/20/28/32/44 | 8 crimson circles in a ring (`icon-color/accent`), each 20% of the size: X-small 24px (4.8px circles), Large 48px (9.6px), X-large 64px (12.8px); with reduced motion the circles hold at 80% scale | Rebuild as the dotted loader |
 | **Sizes** | xxs, xs, sm, md, lg | X-small, Large, X-large | Use the shared size words: `size="x-small"`, `"large"`, `"x-large"` (24 / 48 / 64px) |
 
 The loader is the only component allowed to animate, so it ships with motion.

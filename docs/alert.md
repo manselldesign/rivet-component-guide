@@ -78,13 +78,13 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Background | `background/{status}-subtle` | Same |
 | Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
 | Title row | Icon and title side by side, `spacing/8` (8px) gap, top-aligned | Same |
-| Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered, glyph `icon/on-status-strong` (`icon/on-warning-strong` on Warning) | Same |
+| Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered, glyph `icon-color/on-status-strong` (`icon-color/on-warning-strong` on Warning) | Same |
 | Title | `heading/md/strong` (20 / 24px), `text/{status}`, no top padding: its 24px line matches the 24px icon, so they center | Same |
 | Title colors | Normal `text/brand`, Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger` | Same |
-| Close button | 16px icon, `icon/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
+| Close button | 16px icon, `icon-color/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 | Description and list indent | 32px left: 24px icon + `spacing/8`, flush with the title text | Same |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, text max width `layout/reading-width` (800px) | Same |
-| List | `body/sm/regular` (16 / 24px), `text/default`, items `spacing/8` (8px) apart, each item 24px tall, bullet 6px `icon/default` centered in a 24px slot, `spacing/8` (8px) bullet to text, max width 920px | Same |
+| List | `body/sm/regular` (16 / 24px), `text/default`, items `spacing/8` (8px) apart, each item 24px tall, bullet 6px `icon-color/default` centered in a 24px slot, `spacing/8` (8px) bullet to text, max width 920px | Same |
 | Height with title, description and 3 list items | 212px (276px with buttons) | 244px (364px with buttons, stacked) at 327px wide |
 
 ### Buttons actions row
@@ -108,9 +108,9 @@ Shared rules: icon and title sit side by side on Desktop and Mobile. Description
 | Gap | `spacing/4` (4px) icon to text. Icon and text top-aligned | Same |
 | Background | `background/{status}-subtle` | Same |
 | Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
-| Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered (`icon/on-status-strong`; `icon/on-warning-strong` on Warning), in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
+| Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered (`icon-color/on-status-strong`; `icon-color/on-warning-strong` on Warning), in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
 | Message | `body/xs/regular` (14 / 20px), `text/default`, 2px top padding so the first line centers on the 24px icon, hugs its text, max width 500px | `body/xs/regular` (14 / 20px), fills the width and wraps. With a close button, max width 280px so the text clears the button |
-| Close button | 12px icon, `icon/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
+| Close button | 12px icon, `icon-color/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 
 ### Before and after: sandbox vs. design
 
@@ -124,11 +124,11 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title size** | Fluid 18 to 20px on 24 to 28px line height (`--rvt-font-18-fluid-bold`) | 20px on 24px line height at every screen size (`type/size/20`, `type/line-height/24`) | Drop the fluid font |
 | **Title weight** | 600 (`--rvt-font-weight-bold`) | 700 (not in Rivet core yet) | Add a 700 weight to Rivet tokens |
 | **Title width** | 125% (`--rvt-font-width-expanded`) | 110% (`font/width/semi-expanded`) | Swap the width token |
-| **Close icon color** | The status color | `icon/strong` | Change the color token |
+| **Close icon color** | The status color | `icon-color/strong` | Change the color token |
 | **Close icon hover** | `#14181a` (`--rvt-color-base-dark`) in every theme | Same as the button text hover, `component/button/form-text-hover` (follows the theme), with the button's 150ms fade (instant with reduced motion) | Reuse the button hover color for each theme |
 | **Close icon position** | About 25px from the top and right edges | 16px from the top and right edges | Move it in |
 | **Close button visibility** | On all five statuses | Info and Success only | Remove it from Normal, Warning and Danger |
-| **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `icon/default`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
+| **List bullets** | Built-in square markers, 16px left padding (`--rvt-spacing-sm`) | 6px square, `icon-color/default`, centered in a 24px slot, 8px to the text (`spacing/8`) | Replace the built-in markers with a custom bullet |
 | **List item gap** | 4px (`--rvt-spacing-xxs`) | 8px (`spacing/8`) | Change the gap token |
 | **Description max width** | None | 800px (`layout/reading-width`, not in Rivet core yet) | Add the max width; add a reading-width token to Rivet tokens |
 | **Buttons** | `rvt-button--medium`: 32px tall, 14 / 20px label (`--rvt-font-14-bold`) | 40px tall (`component/button/height-medium`), 16 / 24px label (`action/lg/strong`), 16px side padding | Rivet core has 48, 32 and 24px buttons; add a 40px size to Rivet tokens |
@@ -140,7 +140,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Inline icon glyph** | 16px | 12px (`size/icon/sm`), centered in the 24px circle | Shrink the glyph |
 | **Inline message top padding** | None | 2px, so the first line centers on the 24px icon | Add after the font change |
 | **Inline message max width** | None | Desktop 500px; Mobile fills the width, 280px with a close button | Add the max widths |
-| **Inline close button** | Not built | 12px close icon (`size/icon/sm`), `icon/strong`, 4px from top and right, Info and Success only, same hover as above | Add the close button |
+| **Inline close button** | Not built | 12px close icon (`size/icon/sm`), `icon-color/strong`, 4px from top and right, Info and Success only, same hover as above | Add the close button |
 | **Inline, Dark and Crimson** | Stays light | Same theming as the Default alert | Same fix as above |
 
 ## CMS suggestions

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-theme-cleanup">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-23-code-syntax">
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -23,13 +23,13 @@
   --text-strong:var(--rvt-text-strong);
   --text-brand:var(--rvt-text-brand);
   --text-accent:var(--rvt-text-accent);
-  --icon-brand:var(--rvt-icon-brand);
-  --icon-default:var(--rvt-icon-default);
-  --icon-accent:var(--rvt-icon-accent);
+  --icon-brand:var(--rvt-icon-color-brand);
+  --icon-default:var(--rvt-icon-color-default);
+  --icon-accent:var(--rvt-icon-color-accent);
   --text-link-subtle:var(--rvt-text-link-subtle);
-  --icon-link-subtle:var(--rvt-icon-link-subtle);
+  --icon-link-subtle:var(--rvt-icon-color-link-subtle);
   --text-brand-strong:var(--rvt-text-brand-strong);
-  --icon-accent-strong:var(--rvt-icon-accent-strong);
+  --icon-accent-strong:var(--rvt-icon-color-accent-strong);
   --border-accent-strong:var(--rvt-border-accent-strong);
   --text-muted:var(--rvt-text-default);
   --code-bg:var(--rvt-background-strong);
@@ -64,9 +64,9 @@
 :root[data-theme="crimson"]{
   --bg:var(--rvt-background-default);--surface:var(--rvt-background-strong);--border:var(--rvt-border-default);
   --text:var(--rvt-text-default);--text-strong:var(--rvt-text-strong);--text-brand:var(--rvt-text-accent);--text-accent:var(--rvt-text-accent);
-  --text-link-subtle:var(--rvt-text-accent);--icon-link-subtle:var(--rvt-icon-accent);
-  --text-brand-strong:var(--rvt-text-brand-strong);--icon-accent-strong:var(--rvt-icon-accent-strong);--border-accent-strong:var(--rvt-border-accent-strong);
-  --icon-brand:var(--rvt-icon-accent);--icon-default:var(--rvt-icon-default);--icon-accent:var(--rvt-icon-accent);
+  --text-link-subtle:var(--rvt-text-accent);--icon-link-subtle:var(--rvt-icon-color-accent);
+  --text-brand-strong:var(--rvt-text-brand-strong);--icon-accent-strong:var(--rvt-icon-color-accent-strong);--border-accent-strong:var(--rvt-border-accent-strong);
+  --icon-brand:var(--rvt-icon-color-accent);--icon-default:var(--rvt-icon-color-default);--icon-accent:var(--rvt-icon-color-accent);
   --text-muted:var(--rvt-color-brand-light);--code-bg:var(--rvt-background-tint);--th-bg:var(--rvt-background-strong);--th-fg:var(--rvt-text-default);
   --table-border:var(--rvt-border-default);--row-tint:var(--rvt-background-tint);
   --input-border:var(--rvt-border-strong);--input-text:var(--rvt-text-default);--input-focus:var(--rvt-border-accent);
@@ -190,7 +190,7 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 /* rvt-hero-callout Column(s)=2, Dark mode: rvt-card (Spacing=Compact, Layout=Plain, Style=Raised, Vertical) sits under the actions,
    spacing/responsive/2xl below them, 700px wide. Card: background/raised (#14181a on Dark), shadow/sm, spacing/16 padding, no radius; the whole card is the link.
    Tag: tag/sm/regular 12/16 text/brand, spacing/4 below, 2px left. Title row: action/lg/strong 16/24 text/strong + rvt-arrow-right-12 in a 12px slot, spacing/16 gap.
-   Body: body/xs/regular 14/20 text/default, spacing/8 above. Hover: title text/accent + underline, arrow icon/accent. */
+   Body: body/xs/regular 14/20 text/default, spacing/8 above. Hover: title text/accent + underline, arrow icon-color/accent. */
 .hero-compact{display:block;width:100%;max-width:700px;margin-top:var(--rvt-spacing-responsive-2xl);padding:var(--rvt-spacing-16);background:var(--rvt-color-base-dark);box-shadow:var(--rvt-shadow-sm);color:var(--rvt-color-base-ultra-light);text-decoration:none}
 .hero-compact-head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
 .hero-compact-title{flex:1 1 auto;min-width:0;margin:0;font-size:var(--rvt-type-size-16);line-height:var(--rvt-type-line-height-24);font-weight:var(--w-bold);color:var(--rvt-color-base-ultra-light)}
@@ -237,7 +237,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------
    Normal = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
 .badge{display:inline-flex;align-items:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);border-radius:var(--rvt-border-radius-full);
-  background:var(--rvt-component-badge-default-strong-background);color:var(--rvt-component-badge-default-strong-foreground);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:var(--w-bold);white-space:nowrap;
+  background:var(--rvt-component-badge-normal-strong-background);color:var(--rvt-component-badge-normal-strong-foreground);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:var(--w-bold);white-space:nowrap;
   /* border/outline-fixed (was component/badge/ring, then border/outline-fixed; renamed 2026-12-23): 1px white outline outside badges, the jump-to-top button and filled Steps circles, same in Light, Dark and Crimson */
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)}
 /* rvt-badge Strong colors are fixed across themes: component/badge/<status>-strong-background / -text / -icon */
@@ -268,10 +268,10 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 /* ---------- rvt-list-hub: Single List Hub, Spacing=Compact (List hub page, local _rvt-list-hub-item) ----------
    Item: 16px top/bottom, 0 sides, 1px border/default dividers.
    Tag: Tag/small/regular mono 12/16, text/brand, 24px indent, 4px below.
-   Title row: rvt-arrow-right-12 (12px, icon/strong) in a 16px slot, 8px down desktop / 6px mobile, 8px gap;
+   Title row: rvt-arrow-right-12 (12px, icon-color/strong) in a 16px slot, 8px down desktop / 6px mobile, 8px gap;
      title SemiBold 20/28 desktop, 18/24 mobile, text/strong.
    Description: Body/extra-small/regular 14/20, text/default, 8px above, 24px indent. Badge slot 16px above, 24px indent.
-   Hover: title text/accent + underline (as rvt-card), arrow icon/accent. */
+   Hover: title text/accent + underline (as rvt-card), arrow icon-color/accent. */
 .index{padding-block:var(--rvt-layout-section-gap) var(--rvt-spacing-responsive-2xl);display:grid;gap:var(--rvt-spacing-responsive-lg)} /* layout rule: first block (the review note, no heading) gets layout/section-gap (80 / 48) */
 :where(.index>*){max-width:920px;min-width:0} /* layout rule (2026-12-12): text, list and table sections under the hero cap at the 920px text width; only images, cards and stats use the full content width */
 .index{grid-template-columns:minmax(0,920px);justify-content:center} /* single-column rule (2026-12-12, matches .lp-narrow): Components and Layouts indexes have no side menu, so the 920px column centers in the page box; text inside stays left aligned */
@@ -302,10 +302,10 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 }
 
 /* ---------- rvt-breadcrumbs (Breadcrumbs / WIP page) ----------
-   Home: 12px rvt-home in icon/link-subtle; hover = icon/accent-strong with a border/accent-strong underline.
+   Home: 12px rvt-home in icon-color/link-subtle; hover = icon-color/accent-strong with a border/accent-strong underline.
    Visited: Action/small/regular 14/20 text/link-subtle; hover = text/brand-strong + underline (same hover logic as buttons).
    Current: Action/small/strong 14/20 SemiBold text/strong, no underline.
-   Separator: 12px rvt-chevron-right in icon/brand, never changes on hover. 4px gaps throughout. */
+   Separator: 12px rvt-chevron-right in icon-color/brand, never changes on hover. 4px gaps throughout. */
 .crumbs{padding-top:var(--rvt-spacing-24)}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-4);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20)}
 .crumbs li{display:flex;align-items:center;gap:var(--rvt-spacing-4)}
@@ -333,7 +333,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose h4{font-family:var(--font-mono);font-size:var(--rvt-type-size-12);line-height:var(--rvt-type-line-height-16);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;font-weight:var(--rvt-font-weight-400);color:var(--text-brand);margin:var(--rvt-spacing-24) 0 var(--rvt-spacing-8)}
 .prose p{margin:0 0 var(--rvt-spacing-16)}
 .prose strong{font-weight:var(--w-bold);color:var(--text-strong)}
-.prose mark{background:var(--rvt-color-status-warning-background);color:var(--rvt-color-base-main);box-shadow:inset 0 -2px 0 var(--rvt-color-status-warning-border);padding-inline:2px}
+.prose mark{background:var(--rvt-color-warning-background);color:var(--rvt-color-base-main);box-shadow:inset 0 -2px 0 var(--rvt-color-warning-border);padding-inline:2px}
 .prose hr{border:0;height:0;margin:0}
 .prose img{border:var(--rvt-border-width-thin) solid var(--border);display:block;margin-block:var(--rvt-spacing-16)}
 /* {{icon:arrow-right}} etc. in a doc renders the matching 16px Rivet icon inline, at text size and color, so arrows in prose match the buttons. */
@@ -344,7 +344,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) rgba(127,127,127,.5)}
 .prose blockquote{margin:0 0 var(--rvt-spacing-16);padding-left:var(--rvt-spacing-16);border-left:var(--rvt-border-width-thick) solid var(--border)}
 
-/* rvt-list: Unordered (6px square bullet, icon/brand) and Ordered */
+/* rvt-list: Unordered (6px square bullet, icon-color/brand) and Ordered */
 .prose ul,.prose ol{margin:0 0 var(--rvt-spacing-16);padding:0;display:grid;gap:var(--rvt-spacing-12)}
 .prose ul{list-style:none}
 .prose ul>li{position:relative;padding-left:38px}
@@ -404,7 +404,7 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .dd-card{border:var(--rvt-border-width-thin) solid var(--border);border-top:4px solid var(--rvt-border-success-fixed);padding:var(--rvt-spacing-24);min-width:0}
 .dd-card.dont{border-top-color:var(--rvt-border-danger-fixed)}
 .dd-card h3{margin:0 0 var(--rvt-spacing-12);font-size:var(--rvt-type-size-20);line-height:var(--rvt-type-line-height-24);display:flex;align-items:center;gap:var(--rvt-spacing-8)}
-.dd-card h3 .alert-ic{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--rvt-background-success-strong);color:var(--rvt-icon-on-status-strong)}
+.dd-card h3 .alert-ic{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--rvt-background-success-strong);color:var(--rvt-icon-color-on-status-strong)}
 .dd-card.dont h3 .alert-ic{background:var(--rvt-background-danger-strong)}
 .dd-card h3 .alert-ic svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
 .dd-card ul,.dd-card ol{margin:0}
@@ -503,7 +503,7 @@ body:not(.has-rail) #rail-shell{display:none}
 .rail-chev svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);display:block;fill:currentColor}
 .rail-item[aria-current="page"]{color:var(--rail-accent);font-weight:var(--rvt-font-weight-600)} /* the page you are on: crimson + underline + strong (v1.4 A6) */
 .rail-item[aria-current="page"] .rail-label{text-decoration:underline;text-underline-position:from-font;text-decoration-thickness:1px}
-.rail-item[aria-current="page"] .rail-chev{color:var(--rail-accent)} /* icon/accent: chevron stays, changes color with the label */
+.rail-item[aria-current="page"] .rail-chev{color:var(--rail-accent)} /* icon-color/accent: chevron stays, changes color with the label */
 .rail-item:active,.rail-item:focus-visible{color:var(--rail-strong);text-decoration:none}
 .rail-item:active .rail-label,.rail-item:focus-visible .rail-label{text-decoration:underline;text-decoration-thickness:1px}
 #rail-shell :focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rail-strong);outline-offset:var(--rvt-focus-ring-offset);isolation:isolate}
@@ -543,10 +543,10 @@ html{scroll-padding-top:var(--header-h)}
 @media (min-width:1024px){.site-header__bar{padding-bottom:var(--rvt-spacing-12)}}
 .rvt-lockup{display:inline-flex;align-items:center;gap:var(--rvt-spacing-6);color:var(--rvt-text-strong);text-decoration:none;min-width:0}
 .rvt-lockup__mark{display:block;flex:none;width:41px;height:48px}
-.rvt-lockup__tab{fill:var(--rvt-icon-on-brand-fixed)}
+.rvt-lockup__tab{fill:var(--rvt-icon-color-on-brand-fixed)}
 .rvt-lockup__trident{fill:var(--rvt-background-brand-strong)}
 .site-header.rvt-theme-light .rvt-lockup__tab{fill:var(--rvt-background-brand-strong)}
-.site-header.rvt-theme-light .rvt-lockup__trident{fill:var(--rvt-icon-on-brand-fixed)}
+.site-header.rvt-theme-light .rvt-lockup__trident{fill:var(--rvt-icon-color-on-brand-fixed)}
 .rvt-lockup__title{font:var(--rvt-font-component-lockup-campus-title);font-stretch:40%;font-variation-settings:"opsz" 16;
   letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;white-space:nowrap}
 /* ---------- Logo lockup: Campus and Unit (2026-12-12) ----------
@@ -644,7 +644,7 @@ body.is-frame .site-header__builder{display:none}
 }
 
 /* Series nav (rvt-series-nav): previous/next component at the bottom of each detail page.
-   Item: background/default, 1px border/default, hover background/tint. Label tag/md/strong + 12px icon/accent arrow, spacing/4 gap.
+   Item: background/default, 1px border/default, hover background/tint. Label tag/md/strong + 12px icon-color/accent arrow, spacing/4 gap.
    Title action/xl/strong-fixed, text/default, 3 lines max. Desktop padding spacing/24 x spacing/responsive/xs, label to title spacing/12; Mobile spacing/responsive/xs (24px) all sides, spacing/8. */
 /* Full content width so its outer edges line up with the spec tables. One shared 1px rule between the two items (no overlap). */
 .series-nav{margin-top:var(--rvt-spacing-responsive-lg);display:grid;grid-template-columns:1fr 1fr}
@@ -685,13 +685,13 @@ body.is-frame .site-header__builder{display:none}
 :root[data-page-theme] .hero-inner{--hero-rule:var(--rvt-border-default)}
 :root[data-page-theme] .hero .tag,:root[data-page-theme] .hero h1{color:var(--rvt-text-brand)}
 :root[data-page-theme] .hero .intro{color:var(--rvt-text-default)}
-/* Hero cards (rvt-card, Style=Raised): background/raised, title text/strong, body text/default; hover title text/accent, arrow icon/accent. */
+/* Hero cards (rvt-card, Style=Raised): background/raised, title text/strong, body text/default; hover title text/accent, arrow icon-color/accent. */
 :root[data-page-theme] .hero-compact,:root[data-page-theme] .hero-card{background:var(--rvt-background-raised);color:var(--rvt-text-default)}
 :root[data-page-theme] .hero-compact-title,:root[data-page-theme] .hero-card-title{color:var(--rvt-text-strong)}
-:root[data-page-theme] .hero-compact-arrow{color:var(--rvt-icon-strong)}
+:root[data-page-theme] .hero-compact-arrow{color:var(--rvt-icon-color-strong)}
 :root[data-page-theme] .hero-compact-desc,:root[data-page-theme] .hero-card-tag,:root[data-page-theme] .hero-card-desc,:root[data-page-theme] .hero-card-msg{color:var(--rvt-text-default)}
 :root[data-page-theme] .hero-compact:hover .hero-compact-title,:root[data-page-theme] .hero-card-link{color:var(--rvt-text-accent)}
-:root[data-page-theme] .hero-compact:hover .hero-compact-arrow{color:var(--rvt-icon-accent)}
+:root[data-page-theme] .hero-compact:hover .hero-compact-arrow{color:var(--rvt-icon-color-accent)}
 :root[data-page-theme] .hero-card-link:hover{color:var(--rvt-text-brand-strong)}
 :root[data-page-theme] .hero-compact:focus-visible{outline-color:var(--rvt-border-accent-strong)}
 :root[data-page-theme] .hero :focus-visible{outline-color:var(--rvt-border-accent-strong)}
@@ -768,14 +768,14 @@ body.is-frame .site-header__builder{display:none}
 .rvt-tabs__panel:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-tabs__title{margin:0;color:var(--rvt-text-strong);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-tabs__body{max-width:var(--rvt-layout-reading-width);margin:0;color:var(--rvt-text-default);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* rvt-list, Unordered: 6px square icon/brand bullet at spacing/24, spacing/8 to the text; nested items at spacing/responsive/md with a 1px outline bullet; spacing/24 between items. */
+/* rvt-list, Unordered: 6px square icon-color/brand bullet at spacing/24, spacing/8 to the text; nested items at spacing/responsive/md with a 1px outline bullet; spacing/24 between items. */
 .rvt-tabs__list-items,.rvt-tabs__list-items ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--rvt-spacing-24)}
 .rvt-tabs__list-items li{position:relative;padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8));color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-tabs__list-items li::before{content:"";position:absolute;left:var(--rvt-spacing-24);top:9px;width:6px;height:6px;background:var(--rvt-icon-brand)}
+.rvt-tabs__list-items li::before{content:"";position:absolute;left:var(--rvt-spacing-24);top:9px;width:6px;height:6px;background:var(--rvt-icon-color-brand)}
 .rvt-tabs__list-items ul{margin:var(--rvt-spacing-24) 0 0 calc(-1 * (var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8)))}
 .rvt-tabs__list-items ul li{padding-left:calc(var(--rvt-spacing-responsive-md) + 6px + var(--rvt-spacing-8))}
-.rvt-tabs__list-items ul li::before{left:var(--rvt-spacing-responsive-md);background:transparent;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-icon-brand)}
+.rvt-tabs__list-items ul li::before{left:var(--rvt-spacing-responsive-md);background:transparent;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-icon-color-brand)}
 @media (max-width:767px){
   .rvt-tabs--contained{padding:0 var(--rvt-spacing-24)}
   .rvt-tabs--contained .rvt-tabs__list{flex-direction:column}
@@ -792,7 +792,7 @@ body.is-frame .site-header__builder{display:none}
    runs past the page padding to the right edge of the screen (only the right end scales infinitely), drawn 100vw to the right and clipped at the page edge.
    The links scroll sideways when they don't fit, all the way to the screen edge (the scroller pulls out past the page's right padding).
    Link: spacing/48 tall, spacing/24 sides (Mobile: spacing/32 tall, spacing/16 sides), action/sm/regular text/strong, centered.
-   Optional icon: a 16px Rivet icon before the label, spacing/8 gap, icon/strong (icon/accent when selected or hovered). Icons on every link or none.
+   Optional icon: a 16px Rivet icon before the label, spacing/8 gap, icon-color/strong (icon-color/accent when selected or hovered). Icons on every link or none.
    Selected (aria-current="page"): 4px border/accent line at the bottom, inside the link's height; action/sm/strong text/accent.
    Hover (Desktop only, not on the selected link): no fill. The same 4px border/accent line grows up out of the row line (200ms ease-out, from the bottom edge)
    and the label (and icon) turn accent; it shrinks back the same way. Reduced motion: the line and color change instantly.
@@ -813,15 +813,15 @@ body.is-frame .site-header__builder{display:none}
   color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;text-align:center;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:color var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
-.rvt-subnav__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-strong);transition:fill var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-subnav__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
 .rvt-subnav__link[aria-current="page"]{color:var(--rvt-text-accent);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-subnav__link[aria-current="page"] .rvt-subnav__icon{fill:var(--rvt-icon-accent)}
+.rvt-subnav__link[aria-current="page"] .rvt-subnav__icon{fill:var(--rvt-icon-color-accent)}
 .rvt-subnav__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--rvt-spacing-4);background:var(--rvt-border-accent);z-index:2;pointer-events:none;
   transform:scaleY(0);transform-origin:bottom;transition:transform var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
 .rvt-subnav__link[aria-current="page"]::after{transform:none;transition:none}
 @media (hover:hover) and (min-width:768px){
   .rvt-subnav__link:not([aria-current="page"]):hover{color:var(--rvt-text-accent)}
-  .rvt-subnav__link:not([aria-current="page"]):hover .rvt-subnav__icon{fill:var(--rvt-icon-accent)}
+  .rvt-subnav__link:not([aria-current="page"]):hover .rvt-subnav__icon{fill:var(--rvt-icon-color-accent)}
   .rvt-subnav__link:not([aria-current="page"]):hover::after{transform:none}
 }
 .rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:calc(-1 * var(--rvt-focus-ring-width));z-index:3}
@@ -834,14 +834,14 @@ body.is-frame .site-header__builder{display:none}
 /* ---------- rvt-sidenav, drilldown (Sidenav – Drilldown page, Developer spec checklist) ----------
    Matches the guide's own side menu (2026-12-08). Menu: 280px wide, background/default, 1px border/default on the right edge inside the width,
    spacing/40 top, spacing/24 sides and bottom (2026-12-14, option C: was spacing/20 top).
-   Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon/default).
+   Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon-color/default).
      Hover/focus: label and arrow text/inverse-strong, no underline (prototype v1.4 A6).
    Section title: spacing/28 under the back link (title starts 92px down: 40 + 24 + 28, so in a layout it lines up with the hero breadcrumbs; 2026-12-14), body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
-   Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon/default), then a 1px border/default line,
+   Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon-color/default), then a 1px border/default line,
      drawn inside, so each one-line item takes 44px (4px grid). Title action/sm/regular text/strong (every state stays regular weight).
-     Hover: text/accent + underline, chevron icon/accent (instant, like every link).
+     Hover: text/accent + underline, chevron icon-color/accent (instant, like every link).
      Selected (aria-current="page"): action/sm/regular text/accent + underline, no chevron; hover keeps it.
-     Focus: text/accent + underline, chevron icon/accent, 2px border/accent ring spacing/2 outside the item (the ring uses the border/accent token, not the text color; 2026-12-14).
+     Focus: text/accent + underline, chevron icon-color/accent, 2px border/accent ring spacing/2 outside the item (the ring uses the border/accent token, not the text color; 2026-12-14).
      Chevron sits in a 20px line box so it centers on the label's first line; rows without one stop spacing/4 short of the edge.
    Underlines use the font's own position, 2px thick (site-wide underline rule). Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
 .rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
@@ -849,7 +849,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-sidenav__back{display:flex;box-sizing:border-box;max-width:100%;align-items:flex-start;gap:var(--rvt-spacing-8);min-height:24px;padding:var(--rvt-spacing-2) 0;text-align:left;border:0;background:none;cursor:pointer;
   color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
+.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-color-strong)}
 .rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-inverse-strong)}
 .rvt-sidenav__menu{padding-top:var(--rvt-spacing-28)}
@@ -863,12 +863,12 @@ body.is-frame .site-header__builder{display:none}
   color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__label{flex:1;min-width:0;text-underline-position:from-font;text-decoration-thickness:1px}
-.rvt-sidenav__chev{flex:none;width:12px;height:12px;margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
+.rvt-sidenav__chev{flex:none;width:12px;height:12px;margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-color-strong)}
 a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev{display:none}
 .rvt-sidenav__item[aria-current="page"]{color:var(--rvt-text-accent)}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__label,.rvt-sidenav__item:hover .rvt-sidenav__label,.rvt-sidenav__item:focus-visible .rvt-sidenav__label{text-decoration:underline}
-.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev,.rvt-sidenav__item:hover .rvt-sidenav__chev,.rvt-sidenav__item:focus-visible .rvt-sidenav__chev{fill:var(--rvt-icon-accent)}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev,.rvt-sidenav__item:hover .rvt-sidenav__chev,.rvt-sidenav__item:focus-visible .rvt-sidenav__chev{fill:var(--rvt-icon-color-accent)}
 .rvt-sidenav__item:hover{color:var(--rvt-text-accent)}
 .rvt-sidenav__item:focus-visible{color:var(--rvt-text-accent)}
 .rvt-sidenav__item:focus-visible,.rvt-sidenav__back:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:var(--rvt-spacing-2);z-index:1}
@@ -876,7 +876,7 @@ a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
 
 /* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
    Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
-   Trigger: spacing/24 all sides, spacing/16 gap, title action/xl/strong text/strong; icon 16px icon/strong, spacing/4 down to sit on the first line.
+   Trigger: spacing/24 all sides, spacing/16 gap, title action/xl/strong text/strong; icon 16px icon-color/strong, spacing/4 down to sit on the first line.
    Panel: spacing/24 left, right, bottom; body/base/regular text/default, max-width 811px.
    Width: every Roboto Flex style here is font/width/semi-expanded (wdth 110%), set as font-stretch AFTER the font shorthand (the shorthand resets it).
    Focus: 2px focus/ring-color outline, 2px offset, on the trigger. Open/close: height + opacity, 220ms ease-out; the icon swaps, it does not spin. */
@@ -893,7 +893,7 @@ a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
 .rvt-accordion__trigger[aria-expanded="true"]{padding-bottom:var(--rvt-spacing-16)}
 .rvt-accordion__trigger:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset);position:relative;z-index:1}
 .rvt-accordion__title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.rvt-accordion__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-strong)}
+.rvt-accordion__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-color-strong)}
 .rvt-accordion__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-accordion__icon svg path{transition:opacity var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-accordion__trigger[aria-expanded="true"] .rvt-accordion__icon .is-plus{opacity:0}
@@ -923,7 +923,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 
 /* ---------- rvt-disclosure (Disclosure page, Developer spec checklist) ----------
    Box: 1px border/default drawn inside (box-shadow inset, so closed = 56px and open = 112px, like the Figma symbols), no fill, no radius, spacing/16 all sides.
-   Toggle: real <button>, arrow 16px icon/accent, spacing/4 down to sit on the title line, spacing/8 gap; title action/lg/strong text/accent.
+   Toggle: real <button>, arrow 16px icon-color/accent, spacing/4 down to sit on the title line, spacing/8 gap; title action/lg/strong text/accent.
    Panel: spacing/8 below the title, 24px left indent (spacing/8 + spacing/16) to line up with the title, spacing/8 bottom; body/xs/regular text/default, max-width 800px.
    Width: every Roboto Flex style here is font/width/semi-expanded (110%), set AFTER the font shorthand (the shorthand resets it).
    Hover: the title underlines (text/accent, default thickness), 150ms ease-out. Focus: 2px focus/ring-color outline, 2px offset, on the toggle. Open/close: height + opacity, 220ms ease-out; the arrow swaps (right to down), it does not spin. */
@@ -934,7 +934,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   color:var(--rvt-text-accent);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvt-disclosure__toggle:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-disclosure__title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-disclosure__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-accent)}
+.rvt-disclosure__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-color-accent)}
 .rvt-disclosure__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-disclosure__toggle[aria-expanded="true"] .is-right,.rvt-disclosure__toggle[aria-expanded="false"] .is-down{display:none}
 .rvt-disclosure__panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard),opacity var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard),visibility 0s linear var(--rvt-motion-duration-base)}
@@ -965,7 +965,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-dropdown__link:hover{text-decoration:underline}
 .rvt-dropdown__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-dropdown__chevron{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:0;
-  background:transparent;color:var(--rvt-icon-strong);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+  background:transparent;color:var(--rvt-icon-color-strong);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-dropdown__chevron{position:relative}.rvt-dropdown__chevron::before{content:"";position:absolute;inset:calc(-1 * var(--rvt-spacing-4))}
 .rvt-dropdown__chevron:hover,.rvt-dropdown.is-open .rvt-dropdown__chevron{background:var(--rvt-background-tint)}
 .rvt-dropdown__chevron:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
@@ -991,7 +991,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-dropdown__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-4)}
 .rvt-dropdown__name,.rvt-dropdown__title{margin:0;color:var(--rvt-text-strong);font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-dropdown__subtitle{margin:0;overflow-wrap:anywhere;color:var(--rvt-text-strong);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* Action icon: always the same color as its label (icon/strong with text/strong, icon/accent with text/accent on hover), in every theme. */
+/* Action icon: always the same color as its label (icon-color/strong with text/strong, icon-color/accent with text/accent on hover), in every theme. */
 .rvt-dropdown__action svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-dropdown__title{display:flex;align-items:center;height:32px;padding:0 var(--rvt-spacing-16)}
 .rvt-dropdown__item,.rvt-dropdown__action{box-sizing:border-box;flex:1 1 auto;height:32px;margin:0;border:0;border-radius:0;background:transparent;color:var(--rvt-text-strong);cursor:pointer;
@@ -1040,7 +1040,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-badge-rows{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
 /* Badges in a row sit spacing/16 apart and wrap on narrow screens (rows stay spacing/24 apart). */
 .rvt-badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0}
-.rvt-badge{--badge-bg:var(--rvt-component-badge-default-strong-background);--badge-border:transparent;--badge-text:var(--rvt-component-badge-default-strong-foreground);--badge-icon:var(--rvt-component-badge-default-strong-foreground);
+.rvt-badge{--badge-bg:var(--rvt-component-badge-normal-strong-background);--badge-border:transparent;--badge-text:var(--rvt-component-badge-normal-strong-foreground);--badge-icon:var(--rvt-component-badge-normal-strong-foreground);
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);
   border-radius:var(--rvt-border-radius-full);background:var(--badge-bg);color:var(--badge-text);white-space:nowrap;
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--badge-border),0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);
@@ -1051,11 +1051,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-strong-background);--badge-text:var(--rvt-component-badge-success-strong-foreground);--badge-icon:var(--rvt-component-badge-success-strong-foreground)}
 .rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-strong-background);--badge-text:var(--rvt-component-badge-warning-strong-foreground);--badge-icon:var(--rvt-component-badge-warning-strong-foreground)}
 .rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-strong-background);--badge-text:var(--rvt-component-badge-danger-strong-foreground);--badge-icon:var(--rvt-component-badge-danger-strong-foreground)}
-.rvt-badge--subtle{--badge-bg:var(--rvt-component-badge-default-subtle-background);--badge-border:var(--rvt-component-badge-default-subtle-border);--badge-text:var(--rvt-component-badge-default-subtle-foreground);--badge-icon:var(--rvt-component-badge-default-subtle-foreground)}
-.rvt-badge--subtle.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-subtle-background);--badge-border:var(--rvt-component-badge-info-subtle-border);--badge-text:var(--rvt-component-badge-info-subtle-foreground);--badge-icon:var(--rvt-component-badge-info-subtle-foreground)}
-.rvt-badge--subtle.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-subtle-background);--badge-border:var(--rvt-component-badge-success-subtle-border);--badge-text:var(--rvt-component-badge-success-subtle-foreground);--badge-icon:var(--rvt-component-badge-success-subtle-foreground)}
-.rvt-badge--subtle.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-subtle-background);--badge-border:var(--rvt-component-badge-warning-subtle-border);--badge-text:var(--rvt-component-badge-warning-subtle-foreground);--badge-icon:var(--rvt-component-badge-warning-subtle-foreground)}
-.rvt-badge--subtle.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-subtle-background);--badge-border:var(--rvt-component-badge-danger-subtle-border);--badge-text:var(--rvt-component-badge-danger-subtle-foreground);--badge-icon:var(--rvt-component-badge-danger-subtle-foreground)}
+.rvt-badge--subtle{--badge-bg:var(--rvt-component-badge-normal-background);--badge-border:var(--rvt-component-badge-normal-border);--badge-text:var(--rvt-component-badge-normal-foreground);--badge-icon:var(--rvt-component-badge-normal-foreground)}
+.rvt-badge--subtle.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-background);--badge-border:var(--rvt-component-badge-info-border);--badge-text:var(--rvt-component-badge-info-foreground);--badge-icon:var(--rvt-component-badge-info-foreground)}
+.rvt-badge--subtle.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-background);--badge-border:var(--rvt-component-badge-success-border);--badge-text:var(--rvt-component-badge-success-foreground);--badge-icon:var(--rvt-component-badge-success-foreground)}
+.rvt-badge--subtle.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-background);--badge-border:var(--rvt-component-badge-warning-border);--badge-text:var(--rvt-component-badge-warning-foreground);--badge-icon:var(--rvt-component-badge-warning-foreground)}
+.rvt-badge--subtle.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-background);--badge-border:var(--rvt-component-badge-danger-border);--badge-text:var(--rvt-component-badge-danger-foreground);--badge-icon:var(--rvt-component-badge-danger-foreground)}
 
 /* ---------- rvt-avatar (Avatar page example, Developer spec checklist) ----------
    Layout: Image, No Image (IU trident) or Initials. Sizes 32, 40, 48, 56, 64, 80, 96, 128, 160, 224px, shown inline in one row, smallest first,
@@ -1142,7 +1142,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-link-social{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
 .rvt-link-social .rvt-link-item__label{contain:none}
 @media (max-width:767px){.rvt-link-social{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}}
-.rvt-link{--lnk-bg:transparent;--lnk-text:var(--rvt-text-accent);--lnk-icon:var(--rvt-icon-accent);--lnk-ring:transparent;
+.rvt-link{--lnk-bg:transparent;--lnk-text:var(--rvt-text-accent);--lnk-icon:var(--rvt-icon-color-accent);--lnk-ring:transparent;
   box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);
   height:var(--lnk-h);margin:0;padding:0 var(--lnk-px);border:0;border-radius:0;
   background:var(--lnk-bg);color:var(--lnk-text);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--lnk-ring);
@@ -1160,11 +1160,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-link--icon-only{width:var(--lnk-h);padding:0}
 .rvt-link--sm.rvt-link--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
 /* Style. Social uses the Normal colors at the Small size (24 x 24px, 12px platform icon). */
-.rvt-link--strong{--lnk-bg:var(--rvt-background-brand);--lnk-text:var(--rvt-text-knockout);--lnk-icon:var(--rvt-icon-knockout)}
+.rvt-link--strong{--lnk-bg:var(--rvt-background-brand);--lnk-text:var(--rvt-text-knockout);--lnk-icon:var(--rvt-icon-color-knockout)}
 .rvt-link--strong:hover:not([aria-disabled="true"]){--lnk-bg:var(--rvt-background-accent-strong)}
 .rvt-link--normal{--lnk-ring:var(--rvt-border-accent)}
-.rvt-link--normal:hover:not([aria-disabled="true"]){--lnk-ring:var(--rvt-border-accent-strong);--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-accent-strong)}
-.rvt-link--subtle:hover:not([aria-disabled="true"]){--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-accent-strong)}
+.rvt-link--normal:hover:not([aria-disabled="true"]){--lnk-ring:var(--rvt-border-accent-strong);--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-color-accent-strong)}
+.rvt-link--subtle:hover:not([aria-disabled="true"]){--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-color-accent-strong)}
 .rvt-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-link[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.rvt-link,.rvt-link svg{transition:none}}
@@ -1197,11 +1197,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/4 to the text (Dec 20 2026, was spacing/8), body/xs/regular 2px down to center on the badge.
    Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges. */
 .rvt-alert-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
-.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-on-status-strong);--alert-title:var(--rvt-text-info);
+.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-color-on-status-strong);--alert-title:var(--rvt-text-info);
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0;padding:var(--rvt-spacing-24);
   background:var(--alert-bg);border:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--alert-border);color:var(--rvt-text-default)}
 .rvt-alert--success{--alert-bg:var(--rvt-background-success-subtle);--alert-border:var(--rvt-border-success);--alert-badge:var(--rvt-background-success-strong);--alert-badge-border:var(--rvt-border-success-fixed);--alert-title:var(--rvt-text-success)}
-.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-icon-on-warning-strong);--alert-title:var(--rvt-text-warning)}
+.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-icon-color-on-warning-strong);--alert-title:var(--rvt-text-warning)}
 .rvt-alert--danger{--alert-bg:var(--rvt-background-danger-subtle);--alert-border:var(--rvt-border-danger);--alert-badge:var(--rvt-background-danger-strong);--alert-title:var(--rvt-text-danger)}
 .rvt-alert--default{--alert-bg:var(--rvt-background-brand-subtle);--alert-border:var(--rvt-border-brand);--alert-badge:var(--rvt-background-brand-strong);--alert-title:var(--rvt-text-brand)}
 .rvt-alert[hidden]{display:none}
@@ -1210,7 +1210,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .prose .rvt-alert--note p{margin:0}
 .prose .rvt-alert--note .rvt-alert__list{display:flex;margin:0;padding:0 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8));gap:var(--rvt-spacing-8)}
 .prose .rvt-alert--note .rvt-alert__list>li{padding-left:0}
-.prose .rvt-alert--note .rvt-alert__list>li::before{position:static;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-default)}
+.prose .rvt-alert--note .rvt-alert__list>li::before{position:static;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-color-default)}
 .prose .rvt-alert--note .rvt-alert__desc,.prose .rvt-alert--note .rvt-alert__list>li{color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-alert:focus{outline:none}
@@ -1226,8 +1226,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-alert__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:0 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8));list-style:none}
 .rvt-alert__list li{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);max-width:calc(6px + var(--rvt-spacing-8) + 920px);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* Bullet: 6px icon/default square, centered in a 24px-tall slot so it sits on the first line. */
-.rvt-alert__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-default)}
+/* Bullet: 6px icon-color/default square, centered in a 24px-tall slot so it sits on the first line. */
+.rvt-alert__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-color-default)}
 .rvt-alert__actions{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-8) 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8))}
 /* rvt-button, Form, Medium: component/button/height-medium (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Tone Strong, Secondary = Tone Normal. */
 .rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-medium);margin:0;padding:0 var(--rvt-spacing-16);
@@ -1239,8 +1239,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-alert__btn--secondary{background:transparent;color:var(--rvt-component-button-form-text)}
 .rvt-alert__btn--secondary:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
 .rvt-alert__btn:focus-visible,.rvt-alert__close:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
-/* Close: 16px from the top and right outer edges (no token), icon/strong; hover component/button/form-text-hover, same as buttons. The ::before widens the click target without moving the icon. */
-.rvt-alert__close{position:absolute;top:var(--rvt-spacing-16);right:var(--rvt-spacing-16);display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--rvt-icon-strong);cursor:pointer;-webkit-appearance:none;appearance:none}
+/* Close: 16px from the top and right outer edges (no token), icon-color/strong; hover component/button/form-text-hover, same as buttons. The ::before widens the click target without moving the icon. */
+.rvt-alert__close{position:absolute;top:var(--rvt-spacing-16);right:var(--rvt-spacing-16);display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--rvt-icon-color-strong);cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvt-alert__close::before{content:"";position:absolute;inset:-8px}
 .rvt-alert__close svg{display:block;width:100%;height:100%;fill:currentColor}
 .rvt-alert__close:hover{color:var(--rvt-component-button-form-text-hover)}
@@ -1313,18 +1313,18 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
 /* rvt-button, Link, Normal, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
-   Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px focus/ring-color, 2px offset. */
+   Hover: border/accent-strong, text/brand-strong, icon-color/accent-strong (150ms). Focus: 2px focus/ring-color, 2px offset. */
 .rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-billboard__button svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-billboard__button svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-billboard__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-billboard__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-billboard__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-billboard__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* rvt-list-hub, Compact, title only: one 1px border/default rule above the first item and between items (never doubled); the last item has no rule below it.
-   Item spacing/12 top and bottom, the last item spacing/12 top only; rvt-arrow-right-12 (icon/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
-   Hover: title text/accent + underline, arrow icon/accent (150ms). */
+   Item spacing/12 top and bottom, the last item spacing/12 top only; rvt-arrow-right-12 (icon-color/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
+   Hover: title text/accent + underline, arrow icon-color/accent (150ms). */
 .rvt-billboard__links{margin:0;padding:0;list-style:none;border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
 .rvt-billboard__links li{border-bottom:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
 .rvt-billboard__links li:last-child{border-bottom:0}
@@ -1333,11 +1333,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   text-underline-offset:3px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-billboard__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);height:1lh} /* 2026-12-11: the arrow slot matches the text's line height, so each row stays centered between the rules at every type size */
-.rvt-billboard__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-billboard__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-billboard__link-text{flex:1 1 auto;min-width:0}
 .rvt-billboard__link:hover{color:var(--rvt-text-accent)}
 .rvt-billboard__link:hover .rvt-billboard__link-text{text-decoration:underline}
-.rvt-billboard__link:hover svg{fill:var(--rvt-icon-accent)}
+.rvt-billboard__link:hover svg{fill:var(--rvt-icon-color-accent)}
 .rvt-billboard__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 @container bb (max-width:1099px){
   .rvt-billboard__media{align-self:start} /* 2026-12-11: picture top-aligned in the middle step; extra height falls below it */
@@ -1412,17 +1412,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
 /* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px focus/ring-color, 2px outside, square corners.
-   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
-   hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon-color/accent;
+   hover border/accent-strong, text/brand-strong, icon-color/accent-strong. 150ms ease-out. */
 .rvt-hero-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-hero-callout__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-callout__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-callout__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-hero-callout__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-callout__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-hero-callout__button--strong,.rvt-hero-callout__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
-.rvt-hero-callout__button--strong svg,.rvt-hero-callout__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
+.rvt-hero-callout__button--strong svg,.rvt-hero-callout__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
 .rvt-hero-callout__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-callout__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* The card is never wider than 440px, beside the text or on its own line, in Mobile mode too, so its arrow stays close to the title. With less room than that it fills the width. */
@@ -1487,17 +1487,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-feature__actions{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px focus/ring-color, 2px outside.
-   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
-   hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon-color/accent;
+   hover border/accent-strong, text/brand-strong, icon-color/accent-strong. 150ms ease-out. */
 .rvt-hero-feature__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-hero-feature__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-feature__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-feature__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-hero-feature__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-feature__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-hero-feature__button--strong,.rvt-hero-feature__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
-.rvt-hero-feature__button--strong svg,.rvt-hero-feature__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
+.rvt-hero-feature__button--strong svg,.rvt-hero-feature__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
 .rvt-hero-feature__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-feature__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-hero-feature__media{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
@@ -1508,8 +1508,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-feature__list{grid-column:1;grid-row:1;min-width:0;padding-right:var(--rvt-spacing-responsive-md)}
 /* rvt-list-hub, Single, Compact, title only. Section title tag/sm/caps text/brand, spacing/8 below.
    Items: 1px border/default rule above every item (one line, never doubled), no rule below the last item; spacing/12 top and bottom, the last item spacing/12 top only,
-   so its text ends on the bottom of the photo. rvt-arrow-right-12 (icon/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
-   Hover: title text/accent + underline, arrow icon/accent (150ms). Focus: 2px focus/ring-color, 2px outside. */
+   so its text ends on the bottom of the photo. rvt-arrow-right-12 (icon-color/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
+   Hover: title text/accent + underline, arrow icon-color/accent (150ms). Focus: 2px focus/ring-color, 2px outside. */
 .rvt-hero-feature__list-title{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-feature__links{margin:0;padding:0;list-style:none}
@@ -1519,11 +1519,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   text-underline-offset:3px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-feature__links li:last-child .rvt-hero-feature__link{padding-bottom:0}
 .rvt-hero-feature__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg)}
-.rvt-hero-feature__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-feature__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-feature__link-text{flex:1 1 auto;min-width:0}
 .rvt-hero-feature__link:hover{color:var(--rvt-text-accent)}
 .rvt-hero-feature__link:hover .rvt-hero-feature__link-text{text-decoration:underline}
-.rvt-hero-feature__link:hover svg{fill:var(--rvt-icon-accent)}
+.rvt-hero-feature__link:hover svg{fill:var(--rvt-icon-color-accent)}
 .rvt-hero-feature__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 @container (max-width:899px){
   /* Not enough room beside the photo: the list hub moves under it, full width, spacing/8 + spacing/responsive/xs above (as on Mobile). */
@@ -1610,16 +1610,16 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
 /* rvt-link, Large (the same as Hero – Callout): Strong background/brand + on-brand-alt, hover background/accent; Normal 1px border/accent drawn inside,
-   text/accent + icon/accent, hover border/accent-strong + text/brand-strong + icon/accent-strong. spacing/8 to the 16px arrow. 150ms ease-out. */
+   text/accent + icon-color/accent, hover border/accent-strong + text/brand-strong + icon-color/accent-strong. spacing/8 to the 16px arrow. 150ms ease-out. */
 .rvt-hero-profile__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-hero-profile__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-profile__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-hero-profile__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-profile__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-hero-profile__button--strong,.rvt-hero-profile__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
-.rvt-hero-profile__button--strong svg,.rvt-hero-profile__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
+.rvt-hero-profile__button--strong svg,.rvt-hero-profile__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
 .rvt-hero-profile__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-profile__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* Details grid (_rvt-factoid): two columns; one 1px border/default line around and between the cells, never doubled
@@ -1637,13 +1637,13 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__value a{color:var(--rvt-text-accent);text-decoration:underline;overflow-wrap:anywhere;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__value a:hover{color:var(--rvt-text-brand-strong)}
 .rvt-hero-profile__value a:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
-/* Social: 24px square icon links (component/button/height-x-small), 1px border/accent drawn inside, 12px icon/accent glyph, spacing/8 apart; hover border/accent-strong + icon/accent-strong. */
+/* Social: 24px square icon links (component/button/height-x-small), 1px border/accent drawn inside, 12px icon-color/accent glyph, spacing/8 apart; hover border/accent-strong + icon-color/accent-strong. */
 .rvt-hero-profile__social{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
 .rvt-hero-profile__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-hero-profile__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-profile__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-profile__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
-.rvt-hero-profile__social-link:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-profile__social-link:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-hero-profile__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
@@ -1700,17 +1700,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px focus/ring-color, 2px outside.
-   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
-   hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon-color/accent;
+   hover border/accent-strong, text/brand-strong, icon-color/accent-strong. 150ms ease-out. */
 .rvt-hero-split__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-hero-split__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-split__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-split__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-hero-split__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-split__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-hero-split__button--strong,.rvt-hero-split__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
-.rvt-hero-split__button--strong svg,.rvt-hero-split__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
+.rvt-hero-split__button--strong svg,.rvt-hero-split__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
 .rvt-hero-split__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-split__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-hero-split__media{grid-area:media;display:flex;align-items:flex-end;min-width:0;padding:var(--rvt-spacing-responsive-md) 0 var(--rvt-spacing-responsive-md) var(--rvt-spacing-responsive-2xl)}
@@ -1719,8 +1719,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-split__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--image-focus,50% 0%)}
 /* rvt-list-hub, Single, Compact, title only, under the text: spacing/responsive/2xl above, spacing/responsive/xs below. Section title tag/sm/caps text/brand, spacing/8 below.
    Items: 1px border/default rule above every item (one line, never doubled), no rule below the last item; spacing/12 top and bottom, the last item spacing/12 top only.
-   rvt-arrow-right-12 (icon/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
-   Hover: title text/accent + underline, arrow icon/accent (150ms). Focus: 2px focus/ring-color, 2px outside. */
+   rvt-arrow-right-12 (icon-color/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
+   Hover: title text/accent + underline, arrow icon-color/accent (150ms). Focus: 2px focus/ring-color, 2px outside. */
 .rvt-hero-split__list{grid-area:list;min-width:0;padding:var(--rvt-spacing-responsive-2xl) 0 var(--rvt-spacing-responsive-xs)}
 .rvt-hero-split__list-title{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
@@ -1731,11 +1731,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   text-underline-offset:3px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-split__links li:last-child .rvt-hero-split__link{padding-bottom:0}
 .rvt-hero-split__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg)}
-.rvt-hero-split__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-split__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-split__link-text{flex:1 1 auto;min-width:0}
 .rvt-hero-split__link:hover{color:var(--rvt-text-accent)}
 .rvt-hero-split__link:hover .rvt-hero-split__link-text{text-decoration:underline}
-.rvt-hero-split__link:hover svg{fill:var(--rvt-icon-accent)}
+.rvt-hero-split__link:hover svg{fill:var(--rvt-icon-color-accent)}
 .rvt-hero-split__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
@@ -1786,17 +1786,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
 /* rvt-link, Large (the same buttons as every hero): component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px focus/ring-color, 2px outside.
-   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
-   hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon-color/accent;
+   hover border/accent-strong, text/brand-strong, icon-color/accent-strong. 150ms ease-out. */
 .rvt-hero-statement__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-hero-statement__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-statement__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-hero-statement__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-hero-statement__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-statement__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-hero-statement__button--strong,.rvt-hero-statement__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
-.rvt-hero-statement__button--strong svg,.rvt-hero-statement__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
+.rvt-hero-statement__button--strong svg,.rvt-hero-statement__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
 .rvt-hero-statement__button--strong:hover{background:var(--rvt-background-accent-strong)}
 .rvt-hero-statement__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-hero-statement__media{position:relative}
@@ -1806,7 +1806,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-statement--single .rvt-hero-statement__photo img{aspect-ratio:2/1}
 /* Card: component/hero/background (re-themes: brand/main Light, base/dark Dark, brand/dark Crimson), shadow/sm, spacing/16 padding.
    48px megaphone sticker (Crimson, with container; the same in every theme) beside the text, spacing/8 apart; the text column starts spacing/4 down.
-   Tag tag/sm/regular text/on-brand-fixed, 2px optical inset, spacing/4 below. Title action/lg/strong text/on-brand-fixed, up to 3 lines; 12px arrow icon/on-brand-fixed, spacing/16 to its right.
+   Tag tag/sm/regular text/on-brand-fixed, 2px optical inset, spacing/4 below. Title action/lg/strong text/on-brand-fixed, up to 3 lines; 12px arrow icon-color/on-brand-fixed, spacing/16 to its right.
    The whole card is the link. Hover anywhere on the card: the title turns component/hero/text-hover and takes the browser's default underline, instantly.
    Focus: 2px focus/ring-color ring, 2px outside the card. */
 .rvt-hero-statement__card{position:absolute;right:0;bottom:0;z-index:1;box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);
@@ -1827,7 +1827,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-statement__card-link-text{position:relative;z-index:2}
 .rvt-hero-statement__card:hover .rvt-hero-statement__card-link-text{color:var(--rvt-component-hero-text-hover);text-decoration:underline}
 .rvt-hero-statement__card-arrow{flex:none;display:flex;align-items:center;justify-content:center;height:var(--rvt-size-icon-lg)}
-.rvt-hero-statement__card-arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-on-brand-fixed)}
+.rvt-hero-statement__card-arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-on-brand-fixed)}
 @container (max-width:767px){
   /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
      spacing/responsive/md top and bottom (32px). Text centered from the top; buttons side by side and centered when both fit on one line, otherwise they wrap and stack, each hugging its label, spacing/responsive/md above (32px).
@@ -1872,17 +1872,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 }
 /* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------
    Trail: one row that wraps, spacing/4 between items and between wrapped lines. Every item is 20px tall.
-   Separator: 12px rvt-chevron-right-12 in icon/brand, spacing/4 after every item except the current page; it never changes on hover.
-   Home: 12px rvt-home-12 in icon/link-subtle, spacing/4 above and below; hover icon/accent-strong plus a 1px border/accent-strong line under it, drawn inside so the item stays 20px.
+   Separator: 12px rvt-chevron-right-12 in icon-color/brand, spacing/4 after every item except the current page; it never changes on hover.
+   Home: 12px rvt-home-12 in icon-color/link-subtle, spacing/4 above and below; hover icon-color/accent-strong plus a 1px border/accent-strong line under it, drawn inside so the item stays 20px.
    Earlier pages: action sm regular (14/20, weight 350, width 110%) text/link-subtle, no underline; hover text/brand-strong, underlined.
    Current page: action sm strong (14/20, weight 600, width 110%) text/strong, not a link (aria-current="page").
    Focus: 2px focus/ring-color, 2px offset (same as the accordion). Colour changes ease over 150ms. */
 .rvt-breadcrumbs__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
 .rvt-breadcrumbs__item{display:flex;align-items:center;gap:var(--rvt-spacing-4);height:var(--rvt-type-line-height-20)}
-.rvt-breadcrumbs__sep{display:block;flex:none;width:12px;height:12px;fill:var(--rvt-icon-brand)}
-.rvt-breadcrumbs__home{display:flex;align-items:center;padding-block:var(--rvt-spacing-4);color:var(--rvt-icon-link-subtle);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-breadcrumbs__sep{display:block;flex:none;width:12px;height:12px;fill:var(--rvt-icon-color-brand)}
+.rvt-breadcrumbs__home{display:flex;align-items:center;padding-block:var(--rvt-spacing-4);color:var(--rvt-icon-color-link-subtle);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-breadcrumbs__home svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor}
-.rvt-breadcrumbs__home:hover{color:var(--rvt-icon-accent-strong);box-shadow:inset 0 -1px 0 var(--rvt-border-accent-strong)}
+.rvt-breadcrumbs__home:hover{color:var(--rvt-icon-color-accent-strong);box-shadow:inset 0 -1px 0 var(--rvt-border-accent-strong)}
 .rvt-breadcrumbs__link{font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-link-subtle);text-decoration:none;white-space:nowrap;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-breadcrumbs__link:hover{color:var(--rvt-text-brand-strong);text-decoration-line:underline;text-decoration-thickness:from-font;text-underline-position:from-font}
 .rvt-breadcrumbs__current{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-strong);white-space:nowrap}
@@ -1921,14 +1921,14 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-xs)}
 /* rvt-button, Link, Normal, Large (same as the billboard's single link): component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
-   Hover: border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus: 2px focus/ring-color, 2px offset. */
+   Hover: border/accent-strong, text/brand-strong, icon-color/accent-strong (150ms). Focus: 2px focus/ring-color, 2px offset. */
 .rvt-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-callout__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-callout__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-callout__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-callout__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-callout__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-callout__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 @container (max-width:799px){
   /* Stacked = the component's Mobile mode, whatever the screen size (like the billboard): the tokens with a Mobile value take it here,
@@ -1958,7 +1958,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Compact: spacing/16 padding; Image spacing/24 below; Sticker 48px spacing/8 below / to text; title action/lg/strong with the 12px arrow;
      description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
-   arrow icon/accent, instantly (no transition); the border stays.
+   arrow icon-color/accent, instantly (no transition); the border stays.
    Focus: 2px focus/ring-color ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 56px spacing/responsive/3xs (12px) below
    (Compact unchanged), and Horizontal cards stack like Vertical ones. Sticker colors are the Rivet sticker colors, the same in every theme. */
 .rvt-card-set{display:flex;align-items:flex-start;gap:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);margin:0;padding:0;list-style:none}
@@ -1998,17 +1998,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card__link:focus-visible{outline:none}
 /* Arrow box is one title line tall (24px, the title's line height at every width; was 24-28, which pushed the arrow 2px low and the description 4px down) with the arrow centered in it, so the arrow always sits on the middle of the first title line. */
-.rvt-card__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-strong)}
+.rvt-card__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-color-strong)}
 .rvt-card__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card:hover .rvt-card__link-text{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card:hover .rvt-card__arrow{color:var(--rvt-icon-accent)}
+.rvt-card:hover .rvt-card__arrow{color:var(--rvt-icon-color-accent)}
 .rvt-card__desc{margin:0;padding-top:var(--card-text-gap);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-/* rvt-list, Medium (Compact: Small): square icon/brand bullet, spacing/8 to the text, spacing/8 between items. */
+/* rvt-list, Medium (Compact: Small): square icon-color/brand bullet, spacing/8 to the text, spacing/8 between items. */
 .rvt-card__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:var(--card-text-gap) 0 0;list-style:none}
 .rvt-card__list li{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-card__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-brand)}
+.rvt-card__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-color-brand)}
 .rvt-card__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--card-foot-gap)}
 .rvt-card__meta{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
@@ -2041,9 +2041,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    spacing/responsive/xs below (Horizontal: the 128px tile alone, spacing/24 to the text). Plain: no media.
    Strong badge spacing/12 below; top metadata tag/sm/regular text/brand spacing/4 below; title action/xl/strong text/strong, cut off after three lines
    (Horizontal: up to 800px wide), with the 16px arrow spacing/16 to its right. Details: 24px above (spacing/12 + spacing/12), rows spacing/12 apart,
-   16px icon/default glyph centered on the first text line, spacing/8 to body/sm/regular text/default. Footer: spacing/24 above, "Tags:" label, subtle badges.
+   16px icon-color/default glyph centered on the first text line, spacing/8 to body/sm/regular text/default. Footer: spacing/24 above, "Tags:" label, subtle badges.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
-   arrow icon/accent, instantly (no transition); the border or shadow stays.
+   arrow icon-color/accent, instantly (no transition); the border or shadow stays.
    Focus: 2px focus/ring-color ring right outside the card. Mobile (under 768px): spacing/24 padding and media gap, and Horizontal cards stack like Vertical ones. */
 .rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-responsive-xs);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--ce-pad);
@@ -2069,15 +2069,15 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-event__link-text{position:relative;z-index:2}
 .rvt-card-event__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-event__link:focus-visible{outline:none}
-.rvt-card-event__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-strong)} /* one title line tall, arrow centered */
+.rvt-card-event__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-color-strong)} /* one title line tall, arrow centered */
 .rvt-card-event__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card-event:hover .rvt-card-event__link-text{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card-event:hover .rvt-card-event__arrow{color:var(--rvt-icon-accent)}
+.rvt-card-event:hover .rvt-card-event__arrow{color:var(--rvt-icon-color-accent)}
 .rvt-card-event__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-12);margin:0;padding:calc(var(--rvt-spacing-12) + var(--rvt-spacing-12)) 0 0;list-style:none}
 .rvt-card-event__detail{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-event__icon{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24)}
-.rvt-card-event__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-default)}
+.rvt-card-event__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-default)}
 .rvt-card-event__text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .rvt-card-event__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
 .rvt-card-event__label{margin:0;color:var(--rvt-text-default);
@@ -2102,10 +2102,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
    Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Sticker: 64px contained sticker, spacing/responsive/3xs below (Horizontal: spacing/responsive/3xs to the text; 16 Desktop, 12 Mobile) (was 80px and spacing/24, 2026-12-10).
    Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
-   20/24 on Mobile) text/strong (Horizontal: up to 750px wide), with the 16px arrow icon/strong spacing/16 to its right, centered on the first title line.
+   20/24 on Mobile) text/strong (Horizontal: up to 750px wide), with the 16px arrow icon-color/strong spacing/16 to its right, centered on the first title line.
    Bottom group: spacing/24 above, spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
-   arrow icon/accent, instantly (no transition); the border stays. Focus: 2px focus/ring-color ring right outside the card.
+   arrow icon-color/accent, instantly (no transition); the border stays. Focus: 2px focus/ring-color ring right outside the card.
    Mobile (under 768px): spacing/24 padding and image gap, 56px sticker 12px below, and Horizontal cards stack like Vertical ones. */
 .rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-responsive-xs);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-responsive-3xs); /* sticker to text: 16 Desktop, 12 Mobile */
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cn-pad);
@@ -2134,10 +2134,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-news__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-news__link:focus-visible{outline:none}
 /* Arrow centered on the first title line: 6px down on Desktop (28px line), 4px on Mobile (24px line). */
-.rvt-card-news__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-responsive-24-28) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-strong)}
+.rvt-card-news__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-responsive-24-28) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-color-strong)}
 .rvt-card-news__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card-news:hover .rvt-card-news__link-text{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card-news:hover .rvt-card-news__arrow{color:var(--rvt-icon-accent)}
+.rvt-card-news:hover .rvt-card-news__arrow{color:var(--rvt-icon-color-accent)}
 .rvt-card-news__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
 .rvt-card-news__meta{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
@@ -2161,12 +2161,12 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
    Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/responsive/3xs (16; 12 on Mobile) below (Vertical) or beside the text (Horizontal), like the default card's sticker.
    Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
-   (Horizontal: up to 800px wide) with the 16px arrow icon/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
-   Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
+   (Horizontal: up to 800px wide) with the 16px arrow icon-color/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
+   Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon-color/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
    Each detail link is its own link and sits above the card-wide link. Pronouns: 16px user glyph, label body/sm/strong spacing/8 from it, value body/sm/regular spacing/4 after.
    Bottom group: spacing/24 above, spacing/16 gap; "Area(s) of expertise:" tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
-   arrow icon/accent, instantly (no transition); the border stays. Focus: 2px focus/ring-color ring right outside the card.
+   arrow icon-color/accent, instantly (no transition); the border stays. Focus: 2px focus/ring-color ring right outside the card.
    Mobile (under 768px): spacing/24 padding, 64px avatar 12px below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
 .rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-responsive-3xs); /* avatar to text: 16 Desktop, 12 Mobile */--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
@@ -2188,16 +2188,16 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-profile__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-profile__link:focus-visible{outline:none}
 /* Arrow centered on the first name line: 6px down on Desktop (28px line), 4px on Mobile (24px line). */
-.rvt-card-profile__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-24) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-strong)}
+.rvt-card-profile__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-24) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-color-strong)}
 .rvt-card-profile__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-card-profile__link-text:hover{color:var(--rvt-text-accent);text-decoration:underline}
-.rvt-card-profile__head:has(.rvt-card-profile__link-text:hover) .rvt-card-profile__arrow{color:var(--rvt-icon-accent)}
+.rvt-card-profile__head:has(.rvt-card-profile__link-text:hover) .rvt-card-profile__arrow{color:var(--rvt-icon-color-accent)}
 .rvt-card-profile__role{margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-profile__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-12);margin:0;padding:calc(var(--cp-guard) + var(--rvt-spacing-12)) 0 0;list-style:none}
 .rvt-card-profile__detail{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-card-profile__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-default)}
+.rvt-card-profile__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-color-default)}
 .rvt-card-profile__detail-link{position:relative;z-index:2;min-width:0;overflow-wrap:anywhere;color:var(--rvt-text-accent);
   text-decoration:underline;text-underline-position:from-font}
 .rvt-card-profile__detail-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
@@ -2316,16 +2316,16 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    in every theme. Avatar = rvt-avatar Image. Vertical: picture spacing/responsive/3xs above the text. Horizontal: picture spacing/responsive/3xs beside the text.
    Text: tag tag/sm/regular text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
    Details: spacing/24 above (Vertical); Horizontal puts them in a right column with a 1px border/default divider and spacing/24 padding either side.
-   Rows spacing/12 apart: 16px icon (envelope, phone, device icon/strong; user icon/default), spacing/8 to the link (action/lg/regular text/accent, 1px underline 3px below;
+   Rows spacing/12 apart: 16px icon (envelope, phone, device icon-color/strong; user icon-color/default), spacing/8 to the link (action/lg/regular text/accent, 1px underline 3px below;
    hover text/brand-strong and the underline thickens to 2px). Pronouns: spacing/4 + spacing/4 to the heading/sm/strong text/strong label, body/sm/regular value.
-   Hours: a button (clock and chevron icon/accent, action/lg/strong text/accent, spacing/8 apart) that opens the week, spacing/8 below.
+   Hours: a button (clock and chevron icon-color/accent, action/lg/strong text/accent, spacing/8 apart) that opens the week, spacing/8 below.
      Closed shows chevron-down, open swaps it for chevron-up (a swap, no rotation). Rows: spacing/8 + spacing/16 in, spacing/4 top and bottom, day heading/xs/strong text/strong, times body/xs/regular.
      Holiday note body/xs/italic, slanted with the font's slnt axis (-10, font/slant/standard), with a body/xs/strong text/required asterisk. 289px wide in the Horizontal column, full width in Vertical.
    Social: spacing/24 above, "Social:" tag/sm/regular text/default, spacing/16 to the icons. rvt-link Social, Extra-small: 24px square, 1px border/accent drawn inside,
-     12px icon/accent glyph, spacing/8 apart. Hover border/accent-strong + icon/accent-strong. Focus 2px focus/ring-color, no offset.
+     12px icon-color/accent glyph, spacing/8 apart. Hover border/accent-strong + icon-color/accent-strong. Focus 2px focus/ring-color, no offset.
    Buttons: spacing/24 above, stacked spacing/8 apart, each hugging its label. rvt-link Normal, Medium: component/button/height-medium, spacing/16 sides,
      spacing/8 to the 16px arrow (Internal = arrow right, External = arrow up-right), 1px border/accent drawn inside, action/lg/strong text/accent.
-     Hover border/accent-strong, text/brand-strong, icon/accent-strong (150ms). Focus 2px focus/ring-color, no offset.
+     Hover border/accent-strong, text/brand-strong, icon-color/accent-strong (150ms). Focus 2px focus/ring-color, no offset.
    Under 768px Horizontal stacks exactly like Vertical. */
 .rvt-card-contact{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:var(--rvt-spacing-24);
   --cc-media:80px;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-sm);border-radius:0;color:var(--rvt-text-default)}
@@ -2346,7 +2346,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-contact__info{display:flex;flex-direction:column;gap:var(--rvt-spacing-12);margin:0;padding:0;list-style:none}
 .rvt-card-contact__row{display:flex;align-items:center;gap:var(--rvt-spacing-8);min-width:0}
-.rvt-card-contact__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-strong)}
+.rvt-card-contact__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-strong)}
 .rvt-card-contact__link{min-width:0;color:var(--rvt-text-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-position:from-font;text-underline-offset:3px;overflow-wrap:anywhere;
   font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__link:hover{color:var(--rvt-text-brand-strong);text-decoration-thickness:2px}
@@ -2360,7 +2360,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__hours{display:flex;flex-direction:column;width:100%;padding-top:var(--rvt-spacing-12)}
 .rvt-card-contact__hours-toggle{display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);align-self:flex-start;margin:0;padding:0;border:0;background:none;cursor:pointer;
   color:var(--rvt-text-accent);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-card-contact__hours-toggle svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent)}
+.rvt-card-contact__hours-toggle svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent)}
 .rvt-card-contact__hours-toggle .is-up,.rvt-card-contact__hours-toggle[aria-expanded="true"] .is-down{display:none}
 .rvt-card-contact__hours-toggle[aria-expanded="true"] .is-up{display:block}
 .rvt-card-contact__hours-toggle:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
@@ -2385,9 +2385,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-contact__social-list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
 .rvt-card-contact__social-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-card-contact__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-card-contact__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
-.rvt-card-contact__social-link:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-card-contact__social-link:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-card-contact__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-card-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
 /* Buttons never run past the card: they stop at the card's width and long labels wrap (2026-12-07). */
@@ -2395,9 +2395,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;overflow-wrap:break-word;
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-card-contact__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-card-contact__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-card-contact__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-card-contact__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-card-contact__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-card-contact__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* Horizontal (Desktop): picture beside the text, then two equal columns; the right one has the divider. */
 @media (min-width:768px){
@@ -2415,7 +2415,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Group: label, optional status message (the Inline rvt-alert), optional helper text, then the options. spacing/8 between the label, message and options block;
    helper text sits spacing/4 above the options; stacked options sit spacing/12 apart (wrapped Inline rows too); with a status message the options get spacing/4 more above them (12px from the message).
    Box 20px, no radius, nudged 1.5px down so it centers on the 24px label line (optical). Unchecked: 1px border/strong inside, no fill.
-   Checked: background/brand, 1px border/accent, 16px rvt-check in icon/knockout. Disabled: the box at 40% opacity; unchecked shows the 16px rvt-minus in icon/strong.
+   Checked: background/brand, 1px border/accent, 16px rvt-check in icon-color/knockout. Disabled: the box at 40% opacity; unchecked shows the 16px rvt-minus in icon-color/strong.
    Focus: 2px focus/ring-color ring right outside the box (24px), no offset. No hover state. No separate Mobile values. */
 /* Each status group sits 32px from the next on every screen (spacing/24 + spacing/8; spacing/responsive/xs drops to 24px on phones), so every type has room to breathe. */
 .rvt-checkbox-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
@@ -2436,7 +2436,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-checkbox__input{box-sizing:border-box;flex:none;position:relative;width:20px;height:20px;margin:var(--rvt-spacing-2) 0;border:var(--rvt-border-width-thin) solid var(--rvt-border-strong);border-radius:0;
   background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
-.rvt-checkbox__input::after{content:"";position:absolute;inset:1px;display:none;background:var(--rvt-icon-knockout);
+.rvt-checkbox__input::after{content:"";position:absolute;inset:1px;display:none;background:var(--rvt-icon-color-knockout);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14.9142 4L5.44353 13.4707L1.08997 8.39153L2.60848 7.08995L5.5565 10.5293L13.5 2.58578L14.9142 4Z'/%3E%3C/svg%3E") center/16px 16px no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14.9142 4L5.44353 13.4707L1.08997 8.39153L2.60848 7.08995L5.5565 10.5293L13.5 2.58578L14.9142 4Z'/%3E%3C/svg%3E") center/16px 16px no-repeat}
 .rvt-checkbox__input:checked{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent)}
@@ -2444,12 +2444,12 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-checkbox__input:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-checkbox__input:disabled{opacity:.4;cursor:not-allowed}
 /* Hover and Indeterminate (2026-12-12). Hover, instantly: an empty box fills with background/tint; a checked or indeterminate box turns background/accent (like the Strong button's hover).
-   Indeterminate ("some selected", set with input.indeterminate = true): background/brand fill, border/accent border, 16px minus in icon/knockout. */
+   Indeterminate ("some selected", set with input.indeterminate = true): background/brand fill, border/accent border, 16px minus in icon-color/knockout. */
 .rvt-checkbox__input:hover:not(:disabled){background:var(--rvt-background-tint)}
 .rvt-checkbox__input:checked:hover:not(:disabled),.rvt-checkbox__input:indeterminate:hover:not(:disabled){background:var(--rvt-background-accent-strong)}
 .rvt-checkbox__input:indeterminate{background:var(--rvt-background-brand);border-color:var(--rvt-border-accent)}
-.rvt-checkbox__input:indeterminate::after{display:block;background:var(--rvt-icon-knockout);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
-.rvt-checkbox__input:disabled:not(:checked)::after{display:block;background:var(--rvt-icon-strong);
+.rvt-checkbox__input:indeterminate::after{display:block;background:var(--rvt-icon-color-knockout);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
+.rvt-checkbox__input:disabled:not(:checked)::after{display:block;background:var(--rvt-icon-color-strong);
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
 .rvt-checkbox__option:has(.rvt-checkbox__input:disabled){cursor:not-allowed}
@@ -2465,7 +2465,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
 /* rvt-switch (Figma Switch page, rvt-switch set). A square track with a white knob that slides to the side it's set to.
    Track: Off text/strong, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
-   icon in icon/strong, On a check in the track color on component/switch/knob-on: white on Light, cream on Dark and Crimson (the Strong button cream). Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
+   icon in icon-color/strong, On a check in the track color on component/switch/knob-on: white on Light, cream on Dark and Crimson (the Strong button cream). Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
    spacing/4 from it. Large 80 x 40, spacing/4 padding, 32px knob, 16px icon. Medium 68 x 32 and Small 56 x 24 use 3px padding
    (optical, keeps the knob centered), 26px knob + 14px icon and 18px knob + 12px icon. Every switch has the Badge's 1px border/outline-fixed (white) outline outside it, so it stands out on dark and crimson. Disabled: 40% opacity.
    Hover (not disabled): track one step darker, component/switch/track-off-hover, -on-hover or -danger-hover; On check matches the track.
@@ -2479,7 +2479,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-switch-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-switch{--sw-w:80px;--sw-h:40px;--sw-pad:var(--rvt-spacing-4);--sw-knob:32px;--sw-icon:var(--rvt-size-icon-md);
-  --sw-track:var(--rvt-text-strong);--sw-mark:var(--rvt-icon-strong);--sw-text:var(--rvt-background-strong);
+  --sw-track:var(--rvt-text-strong);--sw-mark:var(--rvt-icon-color-strong);--sw-text:var(--rvt-background-strong);
   position:relative;box-sizing:border-box;flex:none;display:flex;align-items:center;width:var(--sw-w);height:var(--sw-h);
   margin:0;padding:var(--sw-pad);border:0;border-radius:0;background:var(--sw-track);cursor:pointer;
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);
@@ -2622,11 +2622,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;margin:0;padding:0;border:0;
   background:var(--rvt-background-raised);color:var(--rvt-text-default);box-shadow:var(--rvt-shadow-lg)}
 .rvt-dialog--success{--dlg-fill:var(--rvt-background-success-subtle);--dlg-rule:var(--rvt-border-success);--dlg-title:var(--rvt-text-success);
-  --dlg-sticker:var(--rvt-background-success-container);--dlg-sticker-art:var(--rvt-color-status-success-main)}
+  --dlg-sticker:var(--rvt-background-success-container);--dlg-sticker-art:var(--rvt-color-success-main)}
 .rvt-dialog--warning{--dlg-fill:var(--rvt-background-warning-subtle);--dlg-rule:var(--rvt-border-warning);--dlg-title:var(--rvt-text-warning);
   --dlg-sticker:var(--rvt-background-warning-container);--dlg-sticker-art:var(--rvt-color-base-main)}
 .rvt-dialog--danger{--dlg-fill:var(--rvt-background-danger-subtle);--dlg-rule:var(--rvt-border-danger);--dlg-title:var(--rvt-text-danger);
-  --dlg-sticker:var(--rvt-background-danger-container);--dlg-sticker-art:var(--rvt-color-status-danger-main)}
+  --dlg-sticker:var(--rvt-background-danger-container);--dlg-sticker-art:var(--rvt-color-danger-main)}
 .rvt-dialog__header{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-responsive-md);
   background:var(--dlg-fill);box-shadow:inset 0 -1px 0 var(--dlg-rule)}
 .rvt-dialog--confirm .rvt-dialog__header{flex-direction:column;justify-content:center;padding:var(--rvt-spacing-responsive-md);text-align:center}
@@ -2638,7 +2638,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-dialog--confirm .rvt-dialog__title{flex:none;align-self:stretch}
 .rvt-dialog__close{position:absolute;top:var(--rvt-spacing-16);right:var(--rvt-spacing-16);display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;
-  background:transparent;color:var(--rvt-icon-strong);cursor:pointer;-webkit-appearance:none;appearance:none;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+  background:transparent;color:var(--rvt-icon-color-strong);cursor:pointer;-webkit-appearance:none;appearance:none;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-dialog__close::before{content:"";position:absolute;inset:calc(-1 * var(--rvt-spacing-8))}
 .rvt-dialog__close svg{display:block;width:100%;height:100%;fill:currentColor}
 .rvt-dialog__close:hover{color:var(--rvt-component-button-form-text-hover)}
@@ -2792,12 +2792,12 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 /* ---------- rvt-loading-indicator (Loading indicator page example, Developer spec checklist) ----------
    Eight circles in a ring. One at a time, clockwise, each circle grows from 60% to full size and from 50% to full opacity, then eases back.
    Sizes: Sm 24px, Md 48px (default), Lg 64px. Each circle is 20% of the ring's size; circle centers sit 40% of the size from the middle.
-   Color icon/accent (crimson on Light, light brand tones on Dark and Crimson), so it follows the theme.
+   Color icon-color/accent (crimson on Light, light brand tones on Dark and Crimson), so it follows the theme.
    One loop is 1.6s with an even ease-in-out (cubic-bezier(.45,0,.55,1)); each circle starts 0.2s after the one before it.
    Reduced motion (prefers-reduced-motion: reduce): circles stay at 80% size and only fade, 35% to full opacity, in a slower 2.4s wave.
    Accessibility: the wrapper is role="status" with a visually hidden "Loading" label, so screen readers announce it once; the circles are aria-hidden.
    .rvt-loading-indicator--reduced is for the dochub example only (the "Motion" radio); the real component switches on the media query. */
-.rvt-loading-indicator{--loader-size:48px;--loader-dur:1.6s;position:relative;display:inline-block;flex:none;width:var(--loader-size);height:var(--loader-size);color:var(--rvt-icon-accent)}
+.rvt-loading-indicator{--loader-size:48px;--loader-dur:1.6s;position:relative;display:inline-block;flex:none;width:var(--loader-size);height:var(--loader-size);color:var(--rvt-icon-color-accent)}
 .rvt-loading-indicator--sm{--loader-size:24px}
 .rvt-loading-indicator--lg{--loader-size:64px}
 .rvt-loading-indicator__arm{position:absolute;inset:0;transform:rotate(calc(var(--i) * 45deg))}
@@ -2830,14 +2830,14 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Desktop (footer 880px wide and up; see the breakpoint note below: window 540 and 810): resource links spacing/responsive/xs top and bottom, contact column 348px then three link groups
    sharing the rest, spacing/responsive/2xl apart (the contact column gives up width first when space is tight); contact spacing/16 name to details,
    spacing/8 between lines; groups spacing/20 title to links, spacing/8 between links. Social row spacing/16 top and bottom, icons spacing/8 apart.
-   Bottom bar: no top padding, spacing/16 bottom; trident 22 x 28 icon/brand, then the legal links, spacing/24 apart; legal links spacing/16 apart.
+   Bottom bar: no top padding, spacing/16 bottom; trident 22 x 28 icon-color/brand, then the legal links, spacing/24 apart; legal links spacing/16 apart.
    Mobile (window narrower than 540px): contact full width, link groups two across, spacing/24 between the resource links and the bottom bar. Resource links spacing/responsive/md
    top, groups spacing/responsive/md apart; contact spacing/8 plus spacing/8 top on the details; groups spacing/16 title to links, spacing/12 between links.
    Bottom bar centered: spacing/16 top and bottom; social row spacing/8 top and bottom, icons spacing/12 apart; legal links stacked spacing/8 apart,
    spacing/8 below the social row; trident spacing/20 below.
    Group title heading/sm/strong (16 / 20px) text/strong; "Indiana University" is a link to the home page with the same hover as the other links. Links and contact text action/sm/regular (14 / 20px) text/link-subtle.
    Link hover: text/accent with the standard underline (1px, at the font's underline position), 150ms. Social links: the rvt-link Social component
-   (Size Sm, 24px square), 1px border/accent drawn inside, 12px icon/accent; hover border/accent-strong and icon/accent-strong;
+   (Size Sm, 24px square), 1px border/accent drawn inside, 12px icon-color/accent; hover border/accent-strong and icon-color/accent-strong;
    focus a 2px focus/ring-color ring 1px outside the border. Focus on text links: 2px focus/ring-color. */
 .rvt-footer{--footer-inline:0px;container:rvt-footer / inline-size;position:relative;box-sizing:border-box;display:flex;flex-direction:column;
   background:var(--rvt-background-default)}
@@ -2869,12 +2869,12 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-footer__social{display:flex;justify-content:center;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-8) 0}
 .rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-footer__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-footer__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-footer__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
-.rvt-footer__social-link:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-footer__social-link:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-footer__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-footer__legal{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);text-align:center}
-.rvt-footer__trident{display:block;flex:none;width:22px;height:28px;fill:var(--rvt-icon-brand)}
+.rvt-footer__trident{display:block;flex:none;width:22px;height:28px;fill:var(--rvt-icon-color-brand)}
 /* Breakpoints match the Rivet build's footer (2026-12-02), on the window width, so the footer only ever gets roomier as the window widens:
    - Narrow (window under 540px): contact full width, link groups two across, bottom bar centered (the Mobile spacing above).
    - Medium (540px and up): contact full width on top, the three link groups in a row below; Desktop spacing and bottom bar.
@@ -2916,7 +2916,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    Under 1024px: the navigation moves into the Menu button, which always shows after Search. Search and Menu line up with the top of the 44px tab (6px down).
    The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
    buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
-   Logo: Default lockup (background/brand-strong tab, icon/on-brand-fixed trident) on Light; Inverse lockup on Dark and Crimson. */
+   Logo: Default lockup (background/brand-strong tab, icon-color/on-brand-fixed trident) on Light; Inverse lockup on Dark and Crimson. */
 .rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:2}
 .rvt-header{box-sizing:border-box;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);
   box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default);padding:var(--rvt-spacing-16) var(--rvt-spacing-16) var(--rvt-spacing-12)}
@@ -2925,7 +2925,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-header__top>.rvt-lockup{grid-column:1;grid-row:1;padding-right:var(--rvt-spacing-16)}
 .rvt-header .rvt-lockup__mark{width:37px;height:44px}
 :root.rvt-theme-light .rvt-header .rvt-lockup__tab{fill:var(--rvt-background-brand-strong)}
-:root.rvt-theme-light .rvt-header .rvt-lockup__trident{fill:var(--rvt-icon-on-brand-fixed)}
+:root.rvt-theme-light .rvt-header .rvt-lockup__trident{fill:var(--rvt-icon-color-on-brand-fixed)}
 :root.rvt-theme-light .rvt-header .rvt-lockup__campus{color:var(--rvt-text-default)}
 .rvt-header__tools{display:contents}
 .rvt-header .rvt-header__search{grid-column:2;grid-row:1;align-self:start;margin-top:var(--rvt-spacing-6)}
@@ -2954,9 +2954,9 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-header__cta:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.rvt-header__cta:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-header__cta:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .rvt-header :is(.rvt-header__button,.rvt-header__cta):focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 @container rvt-header (max-width:374.98px){.rvt-header__top>.rvt-lockup{padding-right:var(--rvt-spacing-8)}}
 @container rvt-header (min-width:768px){.rvt-header{padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-12)}}
@@ -3018,9 +3018,9 @@ body.is-frame .site-header__tools{display:contents}
 .site-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-12);
   box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.site-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.site-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .site-header__cta:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
-.site-header__cta:hover svg{fill:var(--rvt-icon-accent-strong)}
+.site-header__cta:hover svg{fill:var(--rvt-icon-color-accent-strong)}
 .site-header__search{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:32px;height:32px;padding:0;margin:0;cursor:pointer;
   border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-component-button-form-text);
   -webkit-appearance:none;appearance:none;transition:border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
@@ -3171,18 +3171,18 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 /* rvt-list (Figma rvt-list). Every list is a column with spacing/8 between items. Size sets the type and the marker:
    Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/responsive/2xl.
    Medium (--md): body/sm (16 / 24px), 6px bullet, spacing/8 to the text, nested at spacing/responsive/md. Small (--sm): body/xs (14 / 20px), 5px bullet, spacing/8 to the text, nested at spacing/responsive/md.
-   Top-level items start at spacing/24. Bullets are squares: filled for top-level items, a 1px outline for nested ones, centered on the first line. Default bullets use icon/brand and numbers text/brand.
-   Alert (--alert, Medium only): items start at 0, nested items at spacing/24, bullets icon/default and numbers text/default (they match the alert text).
+   Top-level items start at spacing/24. Bullets are squares: filled for top-level items, a 1px outline for nested ones, centered on the first line. Default bullets use icon-color/brand and numbers text/brand.
+   Alert (--alert, Medium only): items start at 0, nested items at spacing/24, bullets icon-color/default and numbers text/default (they match the alert text).
    Nested lists sit inside their parent <li>, spacing/8 below it. Numbers right-align in a 12px column (wider numbers run into the start space), so every item's text lines up. */
 .rvt-list{--list-indent:var(--rvt-spacing-24);--list-nest:var(--rvt-spacing-responsive-2xl);--list-gap:var(--rvt-spacing-12);--list-bullet:6px;--list-lh:var(--rvt-type-line-height-responsive-24-28);
   --list-font:var(--rvt-font-body-base-regular);--list-strong:var(--rvt-font-body-base-strong);--list-term-gap:var(--rvt-spacing-8);
-  --list-marker:var(--rvt-icon-brand);--list-number:var(--rvt-text-brand);
+  --list-marker:var(--rvt-icon-color-brand);--list-number:var(--rvt-text-brand);
   display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none;counter-reset:rvt-list}
 .rvt-list--md{--list-nest:var(--rvt-spacing-responsive-md);--list-gap:var(--rvt-spacing-8);--list-lh:var(--rvt-type-line-height-24);
   --list-font:var(--rvt-font-body-sm-regular);--list-strong:var(--rvt-font-body-sm-strong);--list-term-gap:var(--rvt-spacing-4)}
 .rvt-list--sm{--list-nest:var(--rvt-spacing-responsive-md);--list-gap:var(--rvt-spacing-8);--list-bullet:5px;--list-lh:var(--rvt-type-line-height-20);
   --list-font:var(--rvt-font-body-xs-regular);--list-strong:var(--rvt-font-body-xs-strong);--list-term-gap:var(--rvt-spacing-4)}
-.rvt-list--alert{--list-indent:0px;--list-nest:var(--rvt-spacing-24);--list-marker:var(--rvt-icon-default);--list-number:var(--rvt-text-default)}
+.rvt-list--alert{--list-indent:0px;--list-nest:var(--rvt-spacing-24);--list-marker:var(--rvt-icon-color-default);--list-number:var(--rvt-text-default)}
 .rvt-list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--list-gap);align-items:start;margin:0;padding-left:var(--list-indent);
   color:var(--rvt-text-default);font:var(--list-font);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-list li::before{content:"";grid-column:1;grid-row:1;width:var(--list-bullet);height:var(--list-bullet);margin-top:calc((var(--list-lh) - var(--list-bullet)) / 2);background:var(--list-marker)}
@@ -3224,7 +3224,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Eyebrow tag/sm/caps text/brand, spacing/12 below (Compact and Mobile spacing/8). One 1px border/default line above every item; the last item has no line
    and no padding below it (not in TOC, whose items have no lines).
    Item, Default: spacing/20 top and bottom, spacing/16 sides (Mobile spacing/16, no sides). Optional tag tag/sm/regular text/brand, spacing/4 below.
-   16px arrow (icon/strong) in a 16 x 24 box, spacing/8 to the title; title action/xl/strong-fixed text/strong, up to 800px wide.
+   16px arrow (icon-color/strong) in a 16 x 24 box, spacing/8 to the title; title action/xl/strong-fixed text/strong, up to 800px wide.
    Description body/base/regular text/default, spacing/12 above (Mobile spacing/8), up to 750px including the indent. Metadata lines label body/sm/strong +
    value body/sm/regular, spacing/12 above, spacing/4 apart. Badges spacing/16 above, spacing/12 apart. Tag, description, metadata and badges are indented
    spacing/24 so they line up with the title.
@@ -3233,7 +3233,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    Checklist (no links): a component/list-hub/check-background circle (X: component/list-hub/x-background) with a component/list-hub/icon glyph instead
    of the arrow. Default Desktop: 32px circle, 16px glyph, spacing/12 to the title, which gets spacing/4 on top so line one centers on the circle (indent 44px);
    description and metadata spacing/8 above. Mobile and Compact: 24px circle, 12px glyph, spacing/8 to the title (indent 32px).
-   Hover (links only): the title turns text/accent and underlines, the arrow turns icon/accent, 150ms. The size never changes. */
+   Hover (links only): the title turns text/accent and underlines, the arrow turns icon-color/accent, 150ms. The size never changes. */
 .rvt-list-hub-wrap{container-type:inline-size}
 .rvt-list-hub{--lh-pad-y:var(--rvt-spacing-20);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-24);--lh-gap:var(--rvt-spacing-8);
   --lh-desc-gap:var(--rvt-spacing-12);--lh-meta-gap:var(--rvt-spacing-12);--lh-eyebrow-gap:var(--rvt-spacing-12)}
@@ -3250,12 +3250,12 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-list-hub__link{display:flex;width:fit-content;max-width:800px;align-items:flex-start;gap:var(--lh-gap,var(--rvt-spacing-8));color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);color:var(--rvt-icon-strong);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);color:var(--rvt-icon-color-strong);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-list-hub__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-list-hub__label{min-width:0}
 .rvt-list-hub__link:hover{color:var(--rvt-text-accent)}
 .rvt-list-hub__link:hover .rvt-list-hub__label{text-decoration:underline}
-.rvt-list-hub__link:hover .rvt-list-hub__arrow{color:var(--rvt-icon-accent)}
+.rvt-list-hub__link:hover .rvt-list-hub__arrow{color:var(--rvt-icon-color-accent)}
 .rvt-list-hub__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-list-hub__desc{box-sizing:border-box;max-width:calc(var(--rvt-layout-reading-width) + var(--lh-indent,var(--rvt-spacing-24)));margin:0;padding:var(--lh-desc-gap,var(--rvt-spacing-12)) 0 0 var(--lh-indent,var(--rvt-spacing-24));color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
@@ -3350,12 +3350,12 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    The icon or avatar sits closer to the quote than the quote sits to the name (2026-12-01): Impact 8px closer, Compact 4px closer.
    Compact (default): icon 64 x 48, avatar 80px; spacing/20 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
    Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/responsive/xs (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
-   Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
+   Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon-color/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
 /* 2026-12-04: no outside padding (matches the library). The page sets the space around it: a colour band, or the normal section gaps. */
 .rvt-quote{padding-block:0;background:var(--rvt-background-default);color:var(--rvt-text-brand)}
 .rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start}
 .rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-20)}
-.rvt-quote__icon{display:block;flex:none;width:64px;height:48px;fill:none;stroke:var(--rvt-icon-brand);stroke-width:2;overflow:visible}
+.rvt-quote__icon{display:block;flex:none;width:64px;height:48px;fill:none;stroke:var(--rvt-icon-color-brand);stroke-width:2;overflow:visible}
 .rvt-quote__icon path{vector-effect:non-scaling-stroke}
 .rvt-quote__avatar{--avatar-size:80px}
 .rvt-quote__text{margin:0 0 var(--rvt-spacing-24);max-width:985px;font:var(--rvt-font-editorial-md-strong);color:var(--rvt-text-brand)}
@@ -3400,7 +3400,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    header tag/sm/regular, first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
    App: cells centred vertically (Figma centres every cell). Checkbox column (20px box, no right padding: the next cell's padding is the gap);
    Desktop column widths follow Figma (Title 200, Owner 400, Subscribers 200, Status 250, Actions fills; shares of 1232px).
-   User: rvt-avatar 32px, spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon/strong, spacing/12 apart. */
+   User: rvt-avatar 32px, spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart. */
 .rvt-table tr>:first-child{padding-left:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
 .rvt-table tr>:last-child{padding-right:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
 .rvt-table--striped tbody tr:nth-child(even)>*{background:var(--rvt-background-tint)}
@@ -3416,7 +3416,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-table__person{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
 .rvt-table__person-text{display:flex;flex-direction:column;min-width:0}
 .rvt-table__actions{display:flex;align-items:center;gap:var(--rvt-spacing-12)}
-.rvt-table__action{display:block;flex:none;width:16px;height:16px;padding:0;border:0;background:none;color:var(--rvt-icon-strong);cursor:pointer}
+.rvt-table__action{display:block;flex:none;width:16px;height:16px;padding:0;border:0;background:none;color:var(--rvt-icon-color-strong);cursor:pointer}
 .rvt-table__action svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-table__action:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-table__num{font-variant-numeric:tabular-nums}
@@ -3769,9 +3769,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
   border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
-.rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-strong)}
+.rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-strong)}
 .rvt-pagination__icon--sm{display:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
-/* The Ellipsis is not a link: no fill and no border (2026-12-10), just the dots in icon/strong, so it reads as a gap, not a page. Round 3: it keeps its 32 x 32 box but has no gap on either side (margin-inline: -spacing/4 cancels the row gap), so it sits tight against its neighbors. */
+/* The Ellipsis is not a link: no fill and no border (2026-12-10), just the dots in icon-color/strong, so it reads as a gap, not a page. Round 3: it keeps its 32 x 32 box but has no gap on either side (margin-inline: -spacing/4 cancels the row gap), so it sits tight against its neighbors. */
 .rvt-pagination__item--gap{border:0;background:transparent;margin-inline:calc(var(--rvt-spacing-4) * -1)}
 a.rvt-pagination__item{transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
@@ -3865,7 +3865,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
    The two items share one 1px rule (the second item drops its touching side). Desktop: side by side, equal widths,
    spacing/24 top and bottom, spacing/responsive/xs sides (32px), label to title spacing/12. Mobile (below 768): stacked, Previous on top,
    spacing/responsive/xs all sides (24px), label to title spacing/8.
-   Label: tag/md/strong text/accent, 12px icon/accent arrow, spacing/8 gap (arrow before Previous, after Next).
+   Label: tag/md/strong text/accent, 12px icon-color/accent arrow, spacing/8 gap (arrow before Previous, after Next).
    Title: action/xl/strong-fixed text/default, three lines max then an ellipsis.
    Hover (Desktop and Mobile): fill background/tint only, no underline, matching pagination (2026-12-07); border stays. Focus: 2px focus/ring-color just outside the link. */
 .rvt-series-nav{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0}
@@ -3879,7 +3879,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rvt-series-nav__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset);z-index:1}
 .rvt-series-nav__label{display:flex;align-items:center;gap:var(--rvt-spacing-8);
   font:var(--rvt-font-tag-md-strong);letter-spacing:var(--rvt-font-tracking-sm);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent)}
-.rvt-series-nav__label svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);flex:none;fill:var(--rvt-icon-accent)}
+.rvt-series-nav__label svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);flex:none;fill:var(--rvt-icon-color-accent)}
 .rvt-series-nav__title{font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default);
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:767px){
@@ -3955,7 +3955,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
    Step: spacing/responsive/lg below each card. Centered: 1fr / 32px / 1fr columns, spacing/24 gaps; odd steps sit left of the center line, even steps right.
    Label bar: background/brand; spacing/16 top and bottom, spacing/responsive/md left; heading/xl/strong text/knockout.
    Body: spacing/responsive/md sides and bottom; title heading/md/strong spacing/responsive/md above; description body/sm/regular spacing/16 above;
-   bullet list spacing/16 above, spacing/8 between, 6px icon/brand squares; dates spacing/24 above (32px icon/accent calendar circle in background/strong,
+   bullet list spacing/16 above, spacing/8 between, 6px icon-color/brand squares; dates spacing/24 above (32px icon-color/accent calendar circle in background/strong,
    spacing/8 gap, body/sm/strong text/accent), lines 12px below (spacing/4 + spacing/8), spacing/8 apart; buttons rvt-link Extra-large Normal, spacing/responsive/xs above, spacing/16 apart.
    Mobile (under 768px, both types): marker sits above the card in a 48px row (16px line, 24px ring with a 12px dot, 8px line); 32px tail line below the last card;
    label bar spacing/16 top and bottom, spacing/24 sides; body spacing/24 sides and bottom; title spacing/24 above; buttons stack, left aligned.
@@ -3983,12 +3983,12 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .rvt-timeline__desc{margin:var(--rvt-spacing-12) 0 0}
 .rvt-timeline__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:var(--rvt-spacing-16) 0 0;padding:0;list-style:none}
 .rvt-timeline__list li{position:relative;margin:0;padding-left:calc(6px + var(--rvt-spacing-8))}
-.rvt-timeline__list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--rvt-icon-brand)}
+.rvt-timeline__list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--rvt-icon-color-brand)}
 .rvt-timeline__dates{margin-top:var(--rvt-spacing-24)}
 .rvt-timeline__dates-heading{display:flex;align-items:center;gap:var(--rvt-spacing-8);margin:0;color:var(--rvt-text-accent);
   font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-timeline__dates-icon{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-strong)}
-.rvt-timeline__dates-icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent)}
+.rvt-timeline__dates-icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent)}
 .rvt-timeline__date-list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:calc(var(--rvt-spacing-4) + var(--rvt-spacing-8)) 0 0;padding:0;list-style:none}
 .rvt-timeline__date-list li{margin:0}
 .rvt-timeline__date-list strong{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}

@@ -90,8 +90,8 @@ Shared rules: The status message is an `rvt-alert` (Type Inline, Breakpoint Desk
 | Background | `background/info-subtle` | `background/success-subtle` | `background/warning-subtle` | `background/danger-subtle` |
 | Border | 1px `border/info` | 1px `border/success` | 1px `border/warning` | 1px `border/danger` |
 | Icon badge | `background/info-strong` | `background/success-strong`, `border/success-fixed` outline | `background/warning-strong` | `background/danger-strong` |
-| Icon glyph | `icon/on-status-strong` | `icon/on-status-strong` | `icon/on-warning-strong` | `icon/on-status-strong` |
-| Close button | 12px, `icon/strong`, hover `component/button/form-text-hover` | 12px, `icon/strong`, hover `component/button/form-text-hover` | None | None |
+| Icon glyph | `icon-color/on-status-strong` | `icon-color/on-status-strong` | `icon-color/on-warning-strong` | `icon-color/on-status-strong` |
+| Close button | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | None | None |
 
 ### Before and after: sandbox vs. design
 

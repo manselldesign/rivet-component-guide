@@ -77,8 +77,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Photo, with list hub | Right side, flush with the content's right edge, 2:1 | Same as without |
 | List hub | Left of the photo, aligned to its bottom; `spacing/responsive/md` right (40px). The photo takes 986 of 1440 parts of the width, the list hub the rest. With less than 900px of room it moves under the photo, as on Mobile | Below the photo, `spacing/8` gap plus `spacing/responsive/xs` top padding (32px total) |
 | List hub title | `tag/sm/caps` (12 / 16px, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px) | Same |
-| List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
-| List hub hover | Title `text/accent` with an underline, arrow `icon/accent`, 150ms | Same |
+| List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon-color/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
+| List hub hover | Title `text/accent` with an underline, arrow `icon-color/accent`, 150ms | Same |
 
 ### Desktop and mobile
 - **Desktop:** Headline across the full width, intro below it with the buttons on the right, photo below

@@ -71,9 +71,9 @@ Shared rules: the timeline is an ordered list. Cards use a `background/default` 
 | Card body padding | `spacing/responsive/md` (40px) left, right and bottom | `spacing/24` (24px) left, right and bottom |
 | Title | `heading/md/strong` (20 / 24px, weight 700, width 110%, heading axes), `text/default`; `spacing/responsive/md` (40px) above | Same style; `spacing/24` (24px) above |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110%), `text/default`; `spacing/12` (12px) above | Same |
-| Bullet list | `spacing/16` (16px) above, `spacing/8` (8px) between items; 6px `icon/brand` squares, `spacing/8` to the text | Same |
+| Bullet list | `spacing/16` (16px) above, `spacing/8` (8px) between items; 6px `icon-color/brand` squares, `spacing/8` to the text | Same |
 | Dates section | `spacing/24` (24px) above | `spacing/responsive/xs` (24px) above |
-| Dates heading | 16px `rvt-calendar` icon in `icon/accent`, in a 32px `background/strong` circle; `spacing/8` (8px) gap; "Important dates:" in `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/accent` | Same |
+| Dates heading | 16px `rvt-calendar` icon in `icon-color/accent`, in a 32px `background/strong` circle; `spacing/8` (8px) gap; "Important dates:" in `body/sm/strong` (16 / 24px, weight 600, width 110%), `text/accent` | Same |
 | Date lines | 12px below the heading (`spacing/4` + `spacing/8`), `spacing/8` (8px) between lines; name in `body/sm/strong`, date in `body/sm/regular` (16 / 24px), both `text/default` | Same |
 | Buttons | `spacing/responsive/xs` (32px) above, `spacing/16` (16px) gap, side by side | `spacing/responsive/xs` (24px) above, `spacing/16` (16px) gap, stacked |
 | Centered type | Three columns: card, 32px marker, card, `spacing/24` (24px) apart, with the line in the center. Odd steps sit left of the line, even steps right. Each step has its own row. Each step also shows its label as a `tag/md/caps` tag (14 / 20px) | Not used (shows Default) |

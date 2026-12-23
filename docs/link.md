@@ -131,8 +131,8 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 | Border, hover | none | `border/accent-strong` | none |
 | Text | `text/knockout` | `text/accent` | `text/accent` |
 | Text, hover | `text/knockout` | `text/brand-strong` | `text/brand-strong` |
-| Arrow icon | `icon/knockout` | `icon/accent` | `icon/accent` |
-| Arrow icon, hover | `icon/knockout` | `icon/accent-strong` | `icon/accent-strong` |
+| Arrow icon | `icon-color/knockout` | `icon-color/accent` | `icon-color/accent` |
+| Arrow icon, hover | `icon-color/knockout` | `icon-color/accent-strong` | `icon-color/accent-strong` |
 | Arrow by link type | Internal `rvt-arrow-right`, In-page `rvt-arrow-down`, External `rvt-arrow-up-right` | same | same |
 | Disabled | Internal arrow, default colors at 40% opacity | same | same |
 
@@ -147,8 +147,8 @@ Social buttons use the Normal style's colors and states.
 | Background | none (all states) |
 | Border | `border/accent` (1px inside) |
 | Border, hover | `border/accent-strong` |
-| Icon | 12px platform icon, centered, `icon/accent` |
-| Icon, hover | `icon/accent-strong` |
+| Icon | 12px platform icon, centered, `icon-color/accent` |
+| Icon, hover | `icon-color/accent-strong` |
 | Focus | Same focus ring as every button: 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the box (`focus/ring-offset`), square corners |
 | States | Default, Hover, Focus |
 | Platforms | Email, Facebook, Instagram, LinkedIn, X, YouTube, Bluesky, Link |

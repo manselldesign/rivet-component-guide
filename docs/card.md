@@ -133,7 +133,7 @@ Check these before the page goes live. Each one names who owns it.
 | Corner radius | 0 | 0 |
 | Card, hover | No change | Shadow deepens one step to `shadow/md` while the pointer is anywhere on the card. Fades over 150ms; instant when the user has reduced motion on |
 | Title, hover | When the pointer is anywhere on the card: `text/accent` with the standard underline (2px, at the font's own underline position, no offset). Fades over 150ms ease-out | Same |
-| Arrow, hover | `icon/accent`, together with the title | Same |
+| Arrow, hover | `icon-color/accent`, together with the title | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 
 ### Before and after: sandbox vs. design
@@ -145,7 +145,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Title** | 20/28, 600, width 125%; mobile 18.2/24.4 (fluid, not whole pixels) | `action/xl/strong` 20/24 desktop, 18/24 mobile, 600, 110% | Line height 28->24, width 125%->110%, snap mobile to 18/24 |
 | **Title to arrow gap** | 8px | 16px (`spacing/16`) | Increase |
 | **List inside card** | 12px between items | rvt-list Small: 8px (`spacing/8`) | Reduce |
-| **Tags row** | Small square buttons (rvt-button size=small, 1px #1f2528 border) | Normal badges, Normal intent and tone (pill, `component/badge/default-subtle-background` fill, `component/badge/default-subtle-border` border) | Use badges, not buttons |
+| **Tags row** | Small square buttons (rvt-button size=small, 1px #1f2528 border) | Normal badges, Normal intent and tone (pill, `component/badge/normal-background` fill, `component/badge/normal-border` border) | Use badges, not buttons |
 | **Meta to tags** | 0px | 16px (`spacing/16`) | Add space |
 | **Eyebrow** | 12/16 mono, no letter spacing | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking |
 | **Sticker to text (horizontal)** | 24px | 16px desktop, 12px mobile (`spacing/responsive/3xs`, not in Rivet core yet) | Reduce; new token |

@@ -16,7 +16,7 @@
     "rule": "--rvt-<Figma name with / → ->",
     "examples": {
       "text/default": "--rvt-text-default",
-      "color/status/info/main": "--rvt-color-status-info-main",
+      "color/info/main": "--rvt-color-info-main",
       "spacing/16": "--rvt-spacing-16",
       "component/input/border": "--rvt-component-input-border",
       "text style body/sm/regular": "--rvt-font-body-sm-regular",
@@ -138,18 +138,18 @@
       }
     },
     {
-      "component": "Links and CTA buttons (anything using text/accent, icon/accent, border/accent, text/link)",
+      "component": "Links and CTA buttons (anything using text/accent, icon-color/accent, border/accent, text/link)",
       "change": "Dark and Crimson: interactive items use ultra-light cream (#fdfaf7) at rest instead of #faf6ef. Hover stays tan (#ebd8bc), same as before. Light looks the same.",
       "use": {
-        "at rest": "--rvt-text-accent / --rvt-icon-accent / --rvt-border-accent / --rvt-text-link (values updated in rivet-tokens.css)",
-        "hover": "--rvt-text-brand-strong / --rvt-icon-accent-strong / --rvt-border-accent-strong"
+        "at rest": "--rvt-text-accent / --rvt-icon-color-accent / --rvt-border-accent / --rvt-text-link (values updated in rivet-tokens.css)",
+        "hover": "--rvt-text-brand-strong / --rvt-icon-color-accent-strong / --rvt-border-accent-strong"
       }
     },
     {
       "component": "CTA button hover icon — button/button.css",
       "change": "No visual change. The hover icon now uses its own icon token instead of a background token.",
       "use": {
-        ".rvt-button--cta:hover icon": "--rvt-icon-accent-strong (was --rvt-background-accent)"
+        ".rvt-button--cta:hover icon": "--rvt-icon-color-accent-strong (was --rvt-background-accent)"
       }
     },
     {
@@ -158,9 +158,9 @@
       "use": {
         "link": "--rvt-text-link-subtle",
         "link:hover": "--rvt-text-brand-strong + underline",
-        "home icon": "--rvt-icon-link-subtle",
-        "home icon:hover": "--rvt-icon-accent-strong, 1px --rvt-border-accent-strong underline",
-        "separator (all states)": "--rvt-icon-brand",
+        "home icon": "--rvt-icon-color-link-subtle",
+        "home icon:hover": "--rvt-icon-color-accent-strong, 1px --rvt-border-accent-strong underline",
+        "separator (all states)": "--rvt-icon-color-brand",
         "current page": "--rvt-text-strong"
       }
     },
@@ -171,7 +171,7 @@
         "title text": "--rvt-text-strong",
         "campus or department line": "--rvt-text-default",
         "trident box": "--rvt-background-brand-strong",
-        "trident": "--rvt-icon-on-brand-fixed"
+        "trident": "--rvt-icon-color-on-brand-fixed"
       }
     },
     {
@@ -179,9 +179,9 @@
       "change": "On Dark and Crimson, nav items are cream like buttons. Hover and selected are underlined, crimson on Light and cream on Dark and Crimson.",
       "use": {
         "nav text": "--rvt-text-link-strong",
-        "chevron": "--rvt-icon-link-strong",
+        "chevron": "--rvt-icon-color-link-strong",
         "hover and selected text": "--rvt-text-accent",
-        "hover and selected chevron": "--rvt-icon-accent"
+        "hover and selected chevron": "--rvt-icon-color-accent"
       }
     },
     {
@@ -191,7 +191,7 @@
         "links": "--rvt-text-link-subtle",
         "hover": "--rvt-text-accent",
         "group title": "--rvt-text-strong",
-        "trident in the bottom bar": "--rvt-icon-brand (crimson on Light, white on Dark and Crimson)"
+        "trident in the bottom bar": "--rvt-icon-color-brand (crimson on Light, white on Dark and Crimson)"
       }
     },
     {
@@ -268,7 +268,7 @@
         "Danger label": "--rvt-component-switch-label-text-danger",
         "track (off)": "--rvt-text-strong",
         "knob": "--rvt-background-default",
-        "knob icon": "--rvt-icon-strong",
+        "knob icon": "--rvt-icon-color-strong",
         "Off label": "--rvt-background-strong",
         "outline": "box-shadow: 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)",
         "track (off) hover": "--rvt-component-switch-track-off-hover",
@@ -342,10 +342,10 @@
     },
     {
       "component": "Color primitives hidden (2026-12-23)",
-      "change": "The 38 color/* primitives are hidden from the Figma library and from every color picker; theme and component tokens still point to them, so nothing changes visually. Use theme or component tokens, never --rvt-color-* primitives, in component CSS. The last direct uses were moved to theme tokens: Feature and News card badge outlines → border/outline-fixed; Form header text → text/on-brand-fixed; status icon glyphs in Alert, Text input and Select input → new icon/on-status-strong and icon/on-warning-strong. Spec pages now name tokens only; hex codes stay in the Before (sandbox) columns.",
+      "change": "The 38 color/* primitives are hidden from the Figma library and from every color picker; theme and component tokens still point to them, so nothing changes visually. Use theme or component tokens, never --rvt-color-* primitives, in component CSS. The last direct uses were moved to theme tokens: Feature and News card badge outlines → border/outline-fixed; Form header text → text/on-brand-fixed; status icon glyphs in Alert, Text input and Select input → new icon-color/on-status-strong and icon-color/on-warning-strong. Spec pages now name tokens only; hex codes stay in the Before (sandbox) columns.",
       "use": {
-        "status glyph (Default, Info, Success, Danger)": "color: var(--rvt-icon-on-status-strong)",
-        "status glyph (Warning)": "color: var(--rvt-icon-on-warning-strong)",
+        "status glyph (Default, Info, Success, Danger)": "color: var(--rvt-icon-color-on-status-strong)",
+        "status glyph (Warning)": "color: var(--rvt-icon-color-on-warning-strong)",
         "badge outline": "var(--rvt-border-outline-fixed)"
       }
     },
@@ -364,19 +364,23 @@
       "use": {
         "component/table-header/text": "--rvt-component-table-header-text → --rvt-text-on-brand-fixed",
         "component/table-header/border": "--rvt-component-table-header-border → --rvt-border-outline-fixed",
-        "component/badge/default-subtle-border": "--rvt-component-badge-default-subtle-border → --rvt-border-brand",
-        "component/badge/info-subtle-border": "--rvt-component-badge-info-subtle-border → --rvt-border-info",
-        "component/badge/success-subtle-border": "--rvt-component-badge-success-subtle-border → --rvt-border-success",
-        "component/badge/warning-subtle-border": "--rvt-component-badge-warning-subtle-border → --rvt-border-warning",
-        "component/badge/danger-subtle-border": "--rvt-component-badge-danger-subtle-border → --rvt-border-danger",
-        "component/badge/info-subtle-foreground": "--rvt-component-badge-info-subtle-foreground → --rvt-text-info-fixed",
-        "component/badge/success-subtle-foreground": "--rvt-component-badge-success-subtle-foreground → --rvt-text-success-fixed",
-        "component/badge/danger-subtle-foreground": "--rvt-component-badge-danger-subtle-foreground → --rvt-text-danger-fixed",
+        "component/badge/default-subtle-border": "--rvt-component-badge-normal-border → --rvt-border-brand",
+        "component/badge/info-subtle-border": "--rvt-component-badge-info-border → --rvt-border-info",
+        "component/badge/success-subtle-border": "--rvt-component-badge-success-border → --rvt-border-success",
+        "component/badge/warning-subtle-border": "--rvt-component-badge-warning-border → --rvt-border-warning",
+        "component/badge/danger-subtle-border": "--rvt-component-badge-danger-border → --rvt-border-danger",
+        "component/badge/info-subtle-foreground": "--rvt-component-badge-info-foreground → --rvt-text-info-fixed",
+        "component/badge/success-subtle-foreground": "--rvt-component-badge-success-foreground → --rvt-text-success-fixed",
+        "component/badge/danger-subtle-foreground": "--rvt-component-badge-danger-foreground → --rvt-text-danger-fixed",
         "component/badge/info-strong-background": "--rvt-component-badge-info-strong-background → --rvt-background-info-strong",
         "component/badge/success-strong-background": "--rvt-component-badge-success-strong-background → --rvt-background-success-strong",
         "component/badge/warning-strong-background": "--rvt-component-badge-warning-strong-background → --rvt-background-warning-strong",
         "component/badge/danger-strong-background": "--rvt-component-badge-danger-strong-background → --rvt-background-danger-strong"
       }
+    },
+    {
+      "component": "Badge, Alert, every component with icons",
+      "change": "Token renames only (2026-12-23), no visual change: icon/* → icon-color/*, component/badge/{intent}-subtle-* → {intent}-*, default → normal, color/status/{intent}/* → color/{intent}/*. See figmaRenameHistory.codeSyntax20261223."
     }
   ],
   "tokens": {
@@ -499,155 +503,155 @@
           "action": "none"
         },
         {
-          "name": "color/status/info/background",
-          "css": "--rvt-color-status-info-background",
+          "name": "color/info/background",
+          "css": "--rvt-color-info-background",
           "value": "#f5fcff",
           "codeToday": "--rvt-color-info-background",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/info/container",
-          "css": "--rvt-color-status-info-container",
+          "name": "color/info/container",
+          "css": "--rvt-color-info-container",
           "value": "#d9eefc",
           "codeToday": "--rvt-color-info-container",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/info/border",
-          "css": "--rvt-color-status-info-border",
+          "name": "color/info/border",
+          "css": "--rvt-color-info-border",
           "value": "#9ed5fd",
           "codeToday": "--rvt-color-info-border",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/info/main",
-          "css": "--rvt-color-status-info-main",
+          "name": "color/info/main",
+          "css": "--rvt-color-info-main",
           "value": "#004f9e",
           "codeToday": "--rvt-color-info-main",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/info/hover",
-          "css": "--rvt-color-status-info-hover",
+          "name": "color/info/hover",
+          "css": "--rvt-color-info-hover",
           "value": "#031c4a",
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "color/status/success/background",
-          "css": "--rvt-color-status-success-background",
+          "name": "color/success/background",
+          "css": "--rvt-color-success-background",
           "value": "#f5fff6",
           "codeToday": "--rvt-color-success-background",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/success/container",
-          "css": "--rvt-color-status-success-container",
+          "name": "color/success/container",
+          "css": "--rvt-color-success-container",
           "value": "#dff9d2",
           "codeToday": "--rvt-color-success-container",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/success/border",
-          "css": "--rvt-color-status-success-border",
+          "name": "color/success/border",
+          "css": "--rvt-color-success-border",
           "value": "#acee8b",
           "codeToday": "--rvt-color-success-border",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/success/main",
-          "css": "--rvt-color-status-success-main",
+          "name": "color/success/main",
+          "css": "--rvt-color-success-main",
           "value": "#13650b",
           "codeToday": "--rvt-color-success-main",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/success/hover",
-          "css": "--rvt-color-status-success-hover",
+          "name": "color/success/hover",
+          "css": "--rvt-color-success-hover",
           "value": "#0d4a08",
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "color/status/warning/background",
-          "css": "--rvt-color-status-warning-background",
+          "name": "color/warning/background",
+          "css": "--rvt-color-warning-background",
           "value": "#fffbf0",
           "codeToday": "--rvt-color-warning-background",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/warning/container",
-          "css": "--rvt-color-status-warning-container",
+          "name": "color/warning/container",
+          "css": "--rvt-color-warning-container",
           "value": "#ffecc7",
           "codeToday": "--rvt-color-warning-container",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/warning/border",
-          "css": "--rvt-color-status-warning-border",
+          "name": "color/warning/border",
+          "css": "--rvt-color-warning-border",
           "value": "#ffd580",
           "codeToday": "--rvt-color-warning-border",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/warning/main",
-          "css": "--rvt-color-status-warning-main",
+          "name": "color/warning/main",
+          "css": "--rvt-color-warning-main",
           "value": "#ff9602",
           "codeToday": "--rvt-color-warning-main",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/warning/deep",
-          "css": "--rvt-color-status-warning-deep",
+          "name": "color/warning/deep",
+          "css": "--rvt-color-warning-deep",
           "value": "#422400",
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "color/status/warning/hover",
-          "css": "--rvt-color-status-warning-hover",
+          "name": "color/warning/hover",
+          "css": "--rvt-color-warning-hover",
           "value": "#241400",
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "color/status/danger/background",
-          "css": "--rvt-color-status-danger-background",
+          "name": "color/danger/background",
+          "css": "--rvt-color-danger-background",
           "value": "#fff6f5",
           "codeToday": "--rvt-color-danger-background",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/danger/container",
-          "css": "--rvt-color-status-danger-container",
+          "name": "color/danger/container",
+          "css": "--rvt-color-danger-container",
           "value": "#fdd4ce",
           "codeToday": "--rvt-color-danger-container",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/danger/border",
-          "css": "--rvt-color-status-danger-border",
+          "name": "color/danger/border",
+          "css": "--rvt-color-danger-border",
           "value": "#faa094",
           "codeToday": "--rvt-color-danger-border",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/danger/main",
-          "css": "--rvt-color-status-danger-main",
+          "name": "color/danger/main",
+          "css": "--rvt-color-danger-main",
           "value": "#cd210a",
           "codeToday": "--rvt-color-danger-main",
-          "action": "rename"
+          "action": "none (matches code)"
         },
         {
-          "name": "color/status/danger/deep",
-          "css": "--rvt-color-status-danger-deep",
+          "name": "color/danger/deep",
+          "css": "--rvt-color-danger-deep",
           "value": "#ab0723",
           "codeToday": null,
           "action": "add"
         },
         {
-          "name": "color/status/danger/hover",
-          "css": "--rvt-color-status-danger-hover",
+          "name": "color/danger/hover",
+          "css": "--rvt-color-danger-hover",
           "value": "#760518",
           "codeToday": null,
           "action": "add"
@@ -749,9 +753,9 @@
             "dark": "#fdd4ce",
             "crimson": "#fdd4ce",
             "cssValue": {
-              "light": "--rvt-color-status-danger-container",
-              "dark": "--rvt-color-status-danger-container",
-              "crimson": "--rvt-color-status-danger-container"
+              "light": "--rvt-color-danger-container",
+              "dark": "--rvt-color-danger-container",
+              "crimson": "--rvt-color-danger-container"
             },
             "replaces": null,
             "action": "add (new)"
@@ -763,9 +767,9 @@
             "dark": "#cd210a",
             "crimson": "#cd210a",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
-              "dark": "--rvt-color-status-danger-main",
-              "crimson": "--rvt-color-status-danger-main"
+              "light": "--rvt-color-danger-main",
+              "dark": "--rvt-color-danger-main",
+              "crimson": "--rvt-color-danger-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -777,7 +781,7 @@
             "dark": "#000000",
             "crimson": "#420505",
             "cssValue": {
-              "light": "--rvt-color-status-danger-background",
+              "light": "--rvt-color-danger-background",
               "dark": "--rvt-color-base-ultra-dark",
               "crimson": "--rvt-color-brand-ultra-dark"
             },
@@ -821,9 +825,9 @@
             "dark": "#d9eefc",
             "crimson": "#d9eefc",
             "cssValue": {
-              "light": "--rvt-color-status-info-container",
-              "dark": "--rvt-color-status-info-container",
-              "crimson": "--rvt-color-status-info-container"
+              "light": "--rvt-color-info-container",
+              "dark": "--rvt-color-info-container",
+              "crimson": "--rvt-color-info-container"
             },
             "replaces": null,
             "action": "add (new)"
@@ -835,9 +839,9 @@
             "dark": "#004f9e",
             "crimson": "#004f9e",
             "cssValue": {
-              "light": "--rvt-color-status-info-main",
-              "dark": "--rvt-color-status-info-main",
-              "crimson": "--rvt-color-status-info-main"
+              "light": "--rvt-color-info-main",
+              "dark": "--rvt-color-info-main",
+              "crimson": "--rvt-color-info-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -849,7 +853,7 @@
             "dark": "#000000",
             "crimson": "#420505",
             "cssValue": {
-              "light": "--rvt-color-status-info-background",
+              "light": "--rvt-color-info-background",
               "dark": "--rvt-color-base-ultra-dark",
               "crimson": "--rvt-color-brand-ultra-dark"
             },
@@ -962,9 +966,9 @@
             "dark": "#dff9d2",
             "crimson": "#dff9d2",
             "cssValue": {
-              "light": "--rvt-color-status-success-container",
-              "dark": "--rvt-color-status-success-container",
-              "crimson": "--rvt-color-status-success-container"
+              "light": "--rvt-color-success-container",
+              "dark": "--rvt-color-success-container",
+              "crimson": "--rvt-color-success-container"
             },
             "replaces": null,
             "action": "add (new)"
@@ -976,9 +980,9 @@
             "dark": "#13650b",
             "crimson": "#13650b",
             "cssValue": {
-              "light": "--rvt-color-status-success-main",
-              "dark": "--rvt-color-status-success-main",
-              "crimson": "--rvt-color-status-success-main"
+              "light": "--rvt-color-success-main",
+              "dark": "--rvt-color-success-main",
+              "crimson": "--rvt-color-success-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -990,7 +994,7 @@
             "dark": "#000000",
             "crimson": "#420505",
             "cssValue": {
-              "light": "--rvt-color-status-success-background",
+              "light": "--rvt-color-success-background",
               "dark": "--rvt-color-base-ultra-dark",
               "crimson": "--rvt-color-brand-ultra-dark"
             },
@@ -1019,9 +1023,9 @@
             "dark": "#ffecc7",
             "crimson": "#ffecc7",
             "cssValue": {
-              "light": "--rvt-color-status-warning-container",
-              "dark": "--rvt-color-status-warning-container",
-              "crimson": "--rvt-color-status-warning-container"
+              "light": "--rvt-color-warning-container",
+              "dark": "--rvt-color-warning-container",
+              "crimson": "--rvt-color-warning-container"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1033,9 +1037,9 @@
             "dark": "#ff9602",
             "crimson": "#ff9602",
             "cssValue": {
-              "light": "--rvt-color-status-warning-main",
-              "dark": "--rvt-color-status-warning-main",
-              "crimson": "--rvt-color-status-warning-main"
+              "light": "--rvt-color-warning-main",
+              "dark": "--rvt-color-warning-main",
+              "crimson": "--rvt-color-warning-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1047,7 +1051,7 @@
             "dark": "#000000",
             "crimson": "#420505",
             "cssValue": {
-              "light": "--rvt-color-status-warning-background",
+              "light": "--rvt-color-warning-background",
               "dark": "--rvt-color-base-ultra-dark",
               "crimson": "--rvt-color-brand-ultra-dark"
             },
@@ -1105,7 +1109,7 @@
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
+              "light": "--rvt-color-danger-main",
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
@@ -1119,9 +1123,9 @@
             "dark": "#cd210a",
             "crimson": "#cd210a",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
-              "dark": "--rvt-color-status-danger-main",
-              "crimson": "--rvt-color-status-danger-main"
+              "light": "--rvt-color-danger-main",
+              "dark": "--rvt-color-danger-main",
+              "crimson": "--rvt-color-danger-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1147,7 +1151,7 @@
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-color-status-info-main",
+              "light": "--rvt-color-info-main",
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
@@ -1161,9 +1165,9 @@
             "dark": "#004f9e",
             "crimson": "#004f9e",
             "cssValue": {
-              "light": "--rvt-color-status-info-main",
-              "dark": "--rvt-color-status-info-main",
-              "crimson": "--rvt-color-status-info-main"
+              "light": "--rvt-color-info-main",
+              "dark": "--rvt-color-info-main",
+              "crimson": "--rvt-color-info-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1253,7 +1257,7 @@
             },
             "codeToday": null,
             "action": "add",
-            "note": "Always white in every theme. For text on a fixed crimson background (pairs with icon/on-brand-fixed). Added in Figma 2026-11-09."
+            "note": "Always white in every theme. For text on a fixed crimson background (pairs with icon-color/on-brand-fixed). Added in Figma 2026-11-09."
           },
           {
             "name": "text/required",
@@ -1262,9 +1266,9 @@
             "dark": "#fdd4ce",
             "crimson": "#fdd4ce",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
-              "dark": "--rvt-color-status-danger-container",
-              "crimson": "--rvt-color-status-danger-container"
+              "light": "--rvt-color-danger-main",
+              "dark": "--rvt-color-danger-container",
+              "crimson": "--rvt-color-danger-container"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1290,7 +1294,7 @@
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-color-status-success-main",
+              "light": "--rvt-color-success-main",
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
@@ -1304,9 +1308,9 @@
             "dark": "#13650b",
             "crimson": "#13650b",
             "cssValue": {
-              "light": "--rvt-color-status-success-main",
-              "dark": "--rvt-color-status-success-main",
-              "crimson": "--rvt-color-status-success-main"
+              "light": "--rvt-color-success-main",
+              "dark": "--rvt-color-success-main",
+              "crimson": "--rvt-color-success-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1332,16 +1336,16 @@
             "dark": "#ff9602",
             "crimson": "#ff9602",
             "cssValue": {
-              "light": "--rvt-color-status-warning-main",
-              "dark": "--rvt-color-status-warning-main",
-              "crimson": "--rvt-color-status-warning-main"
+              "light": "--rvt-color-warning-main",
+              "dark": "--rvt-color-warning-main",
+              "crimson": "--rvt-color-warning-main"
             },
             "replaces": null,
             "action": "add (new)"
           },
           {
-            "name": "icon/accent",
-            "css": "--rvt-icon-accent",
+            "name": "icon-color/accent",
+            "css": "--rvt-icon-color-accent",
             "light": "#990000",
             "dark": "#faf6ef",
             "crimson": "#faf6ef",
@@ -1355,8 +1359,8 @@
             "figmaChange": "2026-10-21: Dark and Crimson changed back to color/brand/extra-light (#faf6ef); was color/brand/ultra-light (#fdfaf7)."
           },
           {
-            "name": "icon/accent-strong",
-            "css": "--rvt-icon-accent-strong",
+            "name": "icon-color/accent-strong",
+            "css": "--rvt-icon-color-accent-strong",
             "light": "#6d0808",
             "dark": "#edddc4",
             "crimson": "#edddc4",
@@ -1370,8 +1374,8 @@
             "note": "Hover icon color for interactive items (buttons, breadcrumbs). Same values as text/brand-strong and border/accent-strong."
           },
           {
-            "name": "icon/link-subtle",
-            "css": "--rvt-icon-link-subtle",
+            "name": "icon-color/link-subtle",
+            "css": "--rvt-icon-color-link-subtle",
             "light": "#343c42",
             "dark": "#faf6ef",
             "crimson": "#faf6ef",
@@ -1385,8 +1389,8 @@
             "note": "Dark and Crimson now use button cream (brand/extra-light) so every interactive element matches."
           },
           {
-            "name": "icon/link-strong",
-            "css": "--rvt-icon-link-strong",
+            "name": "icon-color/link-strong",
+            "css": "--rvt-icon-color-link-strong",
             "light": "#1f2528",
             "dark": "#faf6ef",
             "crimson": "#faf6ef",
@@ -1400,8 +1404,8 @@
             "note": "Interactive text or icons with no underline by default, like header nav items. Cream on Dark and Crimson, matching buttons."
           },
           {
-            "name": "icon/brand",
-            "css": "--rvt-icon-brand",
+            "name": "icon-color/brand",
+            "css": "--rvt-icon-color-brand",
             "light": "#990000",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1414,13 +1418,13 @@
             "action": "add (replaces --rvt-color-theme-text-accent)"
           },
           {
-            "name": "icon/danger",
-            "css": "--rvt-icon-danger",
+            "name": "icon-color/danger",
+            "css": "--rvt-icon-color-danger",
             "light": "#cd210a",
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
+              "light": "--rvt-color-danger-main",
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
@@ -1428,8 +1432,8 @@
             "action": "add (new)"
           },
           {
-            "name": "icon/default",
-            "css": "--rvt-icon-default",
+            "name": "icon-color/default",
+            "css": "--rvt-icon-color-default",
             "light": "#343c42",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1442,13 +1446,13 @@
             "action": "add (replaces --rvt-color-theme-text)"
           },
           {
-            "name": "icon/info",
-            "css": "--rvt-icon-info",
+            "name": "icon-color/info",
+            "css": "--rvt-icon-color-info",
             "light": "#004f9e",
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-color-status-info-main",
+              "light": "--rvt-color-info-main",
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
@@ -1456,8 +1460,8 @@
             "action": "add (new)"
           },
           {
-            "name": "icon/inverse",
-            "css": "--rvt-icon-inverse",
+            "name": "icon-color/inverse",
+            "css": "--rvt-icon-color-inverse",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#1f2528",
@@ -1470,8 +1474,8 @@
             "action": "add (replaces --rvt-color-theme-text-inverse)"
           },
           {
-            "name": "icon/knockout",
-            "css": "--rvt-icon-knockout",
+            "name": "icon-color/knockout",
+            "css": "--rvt-icon-color-knockout",
             "light": "#ffffff",
             "dark": "#1f2528",
             "crimson": "#990000",
@@ -1484,8 +1488,8 @@
             "action": "add (replaces --rvt-color-theme-background)"
           },
           {
-            "name": "icon/on-brand-fixed",
-            "css": "--rvt-icon-on-brand-fixed",
+            "name": "icon-color/on-brand-fixed",
+            "css": "--rvt-icon-color-on-brand-fixed",
             "light": "#ffffff",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1499,8 +1503,8 @@
             "note": "Always white in every theme. For icons and marks on a fixed crimson background, like the trident in the logo lockup."
           },
           {
-            "name": "icon/on-status-strong",
-            "css": "--rvt-icon-on-status-strong",
+            "name": "icon-color/on-status-strong",
+            "css": "--rvt-icon-color-on-status-strong",
             "light": "#ffffff",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1514,8 +1518,8 @@
             "note": "Always white. The glyph inside a strong status circle or fill (Default, Info, Success, Danger): Alert, Text input and Select input status messages. 2026-12-23: new; replaces glyphs that were tied straight to color/base/ultra-light."
           },
           {
-            "name": "icon/on-warning-strong",
-            "css": "--rvt-icon-on-warning-strong",
+            "name": "icon-color/on-warning-strong",
+            "css": "--rvt-icon-color-on-warning-strong",
             "light": "#1f2528",
             "dark": "#1f2528",
             "crimson": "#1f2528",
@@ -1529,22 +1533,22 @@
             "note": "Always dark, for contrast on the orange Warning fill. The glyph inside the strong Warning circle: Alert, Text input and Select input status messages. 2026-12-23: new; replaces glyphs that were tied straight to color/base/main."
           },
           {
-            "name": "icon/required",
-            "css": "--rvt-icon-required",
+            "name": "icon-color/required",
+            "css": "--rvt-icon-color-required",
             "light": "#cd210a",
             "dark": "#fdd4ce",
             "crimson": "#fdd4ce",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
-              "dark": "--rvt-color-status-danger-container",
-              "crimson": "--rvt-color-status-danger-container"
+              "light": "--rvt-color-danger-main",
+              "dark": "--rvt-color-danger-container",
+              "crimson": "--rvt-color-danger-container"
             },
             "replaces": null,
             "action": "add (new)"
           },
           {
-            "name": "icon/strong",
-            "css": "--rvt-icon-strong",
+            "name": "icon-color/strong",
+            "css": "--rvt-icon-color-strong",
             "light": "#1f2528",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1557,13 +1561,13 @@
             "action": "add (replaces --rvt-color-theme-text-strong)"
           },
           {
-            "name": "icon/success",
-            "css": "--rvt-icon-success",
+            "name": "icon-color/success",
+            "css": "--rvt-icon-color-success",
             "light": "#13650b",
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-color-status-success-main",
+              "light": "--rvt-color-success-main",
               "dark": "--rvt-color-base-ultra-light",
               "crimson": "--rvt-color-base-ultra-light"
             },
@@ -1571,8 +1575,8 @@
             "action": "add (new)"
           },
           {
-            "name": "icon/warning",
-            "css": "--rvt-icon-warning",
+            "name": "icon-color/warning",
+            "css": "--rvt-icon-color-warning",
             "light": "#1f2528",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1648,9 +1652,9 @@
             "dark": "#faa094",
             "crimson": "#faa094",
             "cssValue": {
-              "light": "--rvt-color-status-danger-border",
-              "dark": "--rvt-color-status-danger-border",
-              "crimson": "--rvt-color-status-danger-border"
+              "light": "--rvt-color-danger-border",
+              "dark": "--rvt-color-danger-border",
+              "crimson": "--rvt-color-danger-border"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1662,9 +1666,9 @@
             "dark": "#cd210a",
             "crimson": "#cd210a",
             "cssValue": {
-              "light": "--rvt-color-status-danger-main",
-              "dark": "--rvt-color-status-danger-main",
-              "crimson": "--rvt-color-status-danger-main"
+              "light": "--rvt-color-danger-main",
+              "dark": "--rvt-color-danger-main",
+              "crimson": "--rvt-color-danger-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1705,9 +1709,9 @@
             "dark": "#9ed5fd",
             "crimson": "#9ed5fd",
             "cssValue": {
-              "light": "--rvt-color-status-info-border",
-              "dark": "--rvt-color-status-info-border",
-              "crimson": "--rvt-color-status-info-border"
+              "light": "--rvt-color-info-border",
+              "dark": "--rvt-color-info-border",
+              "crimson": "--rvt-color-info-border"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1719,9 +1723,9 @@
             "dark": "#004f9e",
             "crimson": "#004f9e",
             "cssValue": {
-              "light": "--rvt-color-status-info-main",
-              "dark": "--rvt-color-status-info-main",
-              "crimson": "--rvt-color-status-info-main"
+              "light": "--rvt-color-info-main",
+              "dark": "--rvt-color-info-main",
+              "crimson": "--rvt-color-info-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1789,9 +1793,9 @@
             "dark": "#acee8b",
             "crimson": "#acee8b",
             "cssValue": {
-              "light": "--rvt-color-status-success-border",
-              "dark": "--rvt-color-status-success-border",
-              "crimson": "--rvt-color-status-success-border"
+              "light": "--rvt-color-success-border",
+              "dark": "--rvt-color-success-border",
+              "crimson": "--rvt-color-success-border"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1803,9 +1807,9 @@
             "dark": "#13650b",
             "crimson": "#13650b",
             "cssValue": {
-              "light": "--rvt-color-status-success-main",
-              "dark": "--rvt-color-status-success-main",
-              "crimson": "--rvt-color-status-success-main"
+              "light": "--rvt-color-success-main",
+              "dark": "--rvt-color-success-main",
+              "crimson": "--rvt-color-success-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1817,9 +1821,9 @@
             "dark": "#ffd580",
             "crimson": "#ffd580",
             "cssValue": {
-              "light": "--rvt-color-status-warning-border",
-              "dark": "--rvt-color-status-warning-border",
-              "crimson": "--rvt-color-status-warning-border"
+              "light": "--rvt-color-warning-border",
+              "dark": "--rvt-color-warning-border",
+              "crimson": "--rvt-color-warning-border"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1831,9 +1835,9 @@
             "dark": "#ff9602",
             "crimson": "#ff9602",
             "cssValue": {
-              "light": "--rvt-color-status-warning-main",
-              "dark": "--rvt-color-status-warning-main",
-              "crimson": "--rvt-color-status-warning-main"
+              "light": "--rvt-color-warning-main",
+              "dark": "--rvt-color-warning-main",
+              "crimson": "--rvt-color-warning-main"
             },
             "replaces": null,
             "action": "add (new)"
@@ -1854,8 +1858,8 @@
             "figmaChange": "2026-12-23: renamed from border/ring, which read like the focus ring. It is the fixed white 1px outline outside badges, switches, the jump-to-top button and filled Steps circles."
           },
           {
-            "name": "component/badge/default-subtle-background",
-            "css": "--rvt-component-badge-default-subtle-background",
+            "name": "component/badge/normal-background",
+            "css": "--rvt-component-badge-normal-background",
             "light": "#faf6ef",
             "dark": "#faf6ef",
             "crimson": "#faf6ef",
@@ -1868,8 +1872,8 @@
             "action": "add (new)"
           },
           {
-            "name": "component/badge/default-subtle-border",
-            "css": "--rvt-component-badge-default-subtle-border",
+            "name": "component/badge/normal-border",
+            "css": "--rvt-component-badge-normal-border",
             "light": "#edddc4",
             "dark": "#edddc4",
             "crimson": "#edddc4",
@@ -1883,8 +1887,8 @@
             "pointsTo": "border/brand"
           },
           {
-            "name": "component/badge/default-subtle-foreground",
-            "css": "--rvt-component-badge-default-subtle-foreground",
+            "name": "component/badge/normal-foreground",
+            "css": "--rvt-component-badge-normal-foreground",
             "light": "#990000",
             "dark": "#990000",
             "crimson": "#990000",
@@ -1898,8 +1902,8 @@
             "renamed": "2026-12-23: -text and -icon merged into -foreground (same values)"
           },
           {
-            "name": "component/badge/default-strong-background",
-            "css": "--rvt-component-badge-default-strong-background",
+            "name": "component/badge/normal-strong-background",
+            "css": "--rvt-component-badge-normal-strong-background",
             "light": "#1f2528",
             "dark": "#1f2528",
             "crimson": "#1f2528",
@@ -1912,8 +1916,8 @@
             "action": "add (new)"
           },
           {
-            "name": "component/badge/default-strong-foreground",
-            "css": "--rvt-component-badge-default-strong-foreground",
+            "name": "component/badge/normal-strong-foreground",
+            "css": "--rvt-component-badge-normal-strong-foreground",
             "light": "#ffffff",
             "dark": "#ffffff",
             "crimson": "#ffffff",
@@ -1927,22 +1931,22 @@
             "renamed": "2026-12-23: -text and -icon merged into -foreground (same values)"
           },
           {
-            "name": "component/badge/info-subtle-background",
-            "css": "--rvt-component-badge-info-subtle-background",
+            "name": "component/badge/info-background",
+            "css": "--rvt-component-badge-info-background",
             "light": "#f5fcff",
             "dark": "#f5fcff",
             "crimson": "#f5fcff",
             "cssValue": {
-              "light": "--rvt-color-status-info-background",
-              "dark": "--rvt-color-status-info-background",
-              "crimson": "--rvt-color-status-info-background"
+              "light": "--rvt-color-info-background",
+              "dark": "--rvt-color-info-background",
+              "crimson": "--rvt-color-info-background"
             },
             "replaces": null,
             "action": "add (new)"
           },
           {
-            "name": "component/badge/info-subtle-border",
-            "css": "--rvt-component-badge-info-subtle-border",
+            "name": "component/badge/info-border",
+            "css": "--rvt-component-badge-info-border",
             "light": "#9ed5fd",
             "dark": "#9ed5fd",
             "crimson": "#9ed5fd",
@@ -1956,8 +1960,8 @@
             "pointsTo": "border/info"
           },
           {
-            "name": "component/badge/info-subtle-foreground",
-            "css": "--rvt-component-badge-info-subtle-foreground",
+            "name": "component/badge/info-foreground",
+            "css": "--rvt-component-badge-info-foreground",
             "light": "#004f9e",
             "dark": "#004f9e",
             "crimson": "#004f9e",
@@ -2002,22 +2006,22 @@
             "renamed": "2026-12-23: -text and -icon merged into -foreground (same values)"
           },
           {
-            "name": "component/badge/success-subtle-background",
-            "css": "--rvt-component-badge-success-subtle-background",
+            "name": "component/badge/success-background",
+            "css": "--rvt-component-badge-success-background",
             "light": "#f5fff6",
             "dark": "#f5fff6",
             "crimson": "#f5fff6",
             "cssValue": {
-              "light": "--rvt-color-status-success-background",
-              "dark": "--rvt-color-status-success-background",
-              "crimson": "--rvt-color-status-success-background"
+              "light": "--rvt-color-success-background",
+              "dark": "--rvt-color-success-background",
+              "crimson": "--rvt-color-success-background"
             },
             "replaces": null,
             "action": "add (new)"
           },
           {
-            "name": "component/badge/success-subtle-border",
-            "css": "--rvt-component-badge-success-subtle-border",
+            "name": "component/badge/success-border",
+            "css": "--rvt-component-badge-success-border",
             "light": "#acee8b",
             "dark": "#acee8b",
             "crimson": "#acee8b",
@@ -2031,8 +2035,8 @@
             "pointsTo": "border/success"
           },
           {
-            "name": "component/badge/success-subtle-foreground",
-            "css": "--rvt-component-badge-success-subtle-foreground",
+            "name": "component/badge/success-foreground",
+            "css": "--rvt-component-badge-success-foreground",
             "light": "#13650b",
             "dark": "#13650b",
             "crimson": "#13650b",
@@ -2077,22 +2081,22 @@
             "renamed": "2026-12-23: -text and -icon merged into -foreground (same values)"
           },
           {
-            "name": "component/badge/warning-subtle-background",
-            "css": "--rvt-component-badge-warning-subtle-background",
+            "name": "component/badge/warning-background",
+            "css": "--rvt-component-badge-warning-background",
             "light": "#fffbf0",
             "dark": "#fffbf0",
             "crimson": "#fffbf0",
             "cssValue": {
-              "light": "--rvt-color-status-warning-background",
-              "dark": "--rvt-color-status-warning-background",
-              "crimson": "--rvt-color-status-warning-background"
+              "light": "--rvt-color-warning-background",
+              "dark": "--rvt-color-warning-background",
+              "crimson": "--rvt-color-warning-background"
             },
             "replaces": null,
             "action": "add (new)"
           },
           {
-            "name": "component/badge/warning-subtle-border",
-            "css": "--rvt-component-badge-warning-subtle-border",
+            "name": "component/badge/warning-border",
+            "css": "--rvt-component-badge-warning-border",
             "light": "#ffd580",
             "dark": "#ffd580",
             "crimson": "#ffd580",
@@ -2106,8 +2110,8 @@
             "pointsTo": "border/warning"
           },
           {
-            "name": "component/badge/warning-subtle-foreground",
-            "css": "--rvt-component-badge-warning-subtle-foreground",
+            "name": "component/badge/warning-foreground",
+            "css": "--rvt-component-badge-warning-foreground",
             "light": "#1f2528",
             "dark": "#1f2528",
             "crimson": "#1f2528",
@@ -2151,22 +2155,22 @@
             "renamed": "2026-12-23: -text and -icon merged into -foreground (same values)"
           },
           {
-            "name": "component/badge/danger-subtle-background",
-            "css": "--rvt-component-badge-danger-subtle-background",
+            "name": "component/badge/danger-background",
+            "css": "--rvt-component-badge-danger-background",
             "light": "#fff6f5",
             "dark": "#fff6f5",
             "crimson": "#fff6f5",
             "cssValue": {
-              "light": "--rvt-color-status-danger-background",
-              "dark": "--rvt-color-status-danger-background",
-              "crimson": "--rvt-color-status-danger-background"
+              "light": "--rvt-color-danger-background",
+              "dark": "--rvt-color-danger-background",
+              "crimson": "--rvt-color-danger-background"
             },
             "replaces": null,
             "action": "add (new)"
           },
           {
-            "name": "component/badge/danger-subtle-border",
-            "css": "--rvt-component-badge-danger-subtle-border",
+            "name": "component/badge/danger-border",
+            "css": "--rvt-component-badge-danger-border",
             "light": "#faa094",
             "dark": "#faa094",
             "crimson": "#faa094",
@@ -2180,8 +2184,8 @@
             "pointsTo": "border/danger"
           },
           {
-            "name": "component/badge/danger-subtle-foreground",
-            "css": "--rvt-component-badge-danger-subtle-foreground",
+            "name": "component/badge/danger-foreground",
+            "css": "--rvt-component-badge-danger-foreground",
             "light": "#cd210a",
             "dark": "#cd210a",
             "crimson": "#cd210a",
@@ -2715,9 +2719,9 @@
             "dark": "#ffffff",
             "crimson": "#ffffff",
             "cssValue": {
-              "light": "--rvt-icon-inverse",
-              "dark": "--rvt-icon-strong",
-              "crimson": "--rvt-icon-strong"
+              "light": "--rvt-icon-color-inverse",
+              "dark": "--rvt-icon-color-strong",
+              "crimson": "--rvt-icon-color-strong"
             },
             "replaces": null,
             "action": "add (new)",
@@ -2775,9 +2779,9 @@
             "dark": "#f5fff6",
             "crimson": "#f5fff6",
             "cssValue": {
-              "light": "--rvt-color-status-success-background",
-              "dark": "--rvt-color-status-success-background",
-              "crimson": "--rvt-color-status-success-background"
+              "light": "--rvt-color-success-background",
+              "dark": "--rvt-color-success-background",
+              "crimson": "--rvt-color-success-background"
             },
             "replaces": null,
             "action": "add (new)",
@@ -2820,9 +2824,9 @@
             "dark": "#0d4a08",
             "crimson": "#0d4a08",
             "cssValue": {
-              "light": "--rvt-color-status-success-hover",
-              "dark": "--rvt-color-status-success-hover",
-              "crimson": "--rvt-color-status-success-hover"
+              "light": "--rvt-color-success-hover",
+              "dark": "--rvt-color-success-hover",
+              "crimson": "--rvt-color-success-hover"
             },
             "replaces": null,
             "action": "add (new)",
@@ -2835,9 +2839,9 @@
             "dark": "#ab0723",
             "crimson": "#ab0723",
             "cssValue": {
-              "light": "--rvt-color-status-danger-deep",
-              "dark": "--rvt-color-status-danger-deep",
-              "crimson": "--rvt-color-status-danger-deep"
+              "light": "--rvt-color-danger-deep",
+              "dark": "--rvt-color-danger-deep",
+              "crimson": "--rvt-color-danger-deep"
             },
             "replaces": null,
             "action": "add (new)",
@@ -6125,7 +6129,7 @@
             "color (text)": [
               "--rvt-text-accent"
             ],
-            "icon fill / currentColor on icons": "--rvt-icon-accent",
+            "icon fill / currentColor on icons": "--rvt-icon-color-accent",
             "border-color / outline": "--rvt-border-accent"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
@@ -6144,7 +6148,7 @@
           "replaceWith": {
             "background-color / fills": "--rvt-background-default",
             "color (text)": "--rvt-text-knockout",
-            "icon fill / currentColor on icons": "--rvt-icon-knockout",
+            "icon fill / currentColor on icons": "--rvt-icon-color-knockout",
             "border-color / outline": "--rvt-border-knockout"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
@@ -6191,7 +6195,7 @@
           "replaceWith": {
             "background-color / fills": "--rvt-background-inverse-subtle",
             "color (text)": "--rvt-text-default",
-            "icon fill / currentColor on icons": "--rvt-icon-default",
+            "icon fill / currentColor on icons": "--rvt-icon-color-default",
             "border-color / outline": "--rvt-border-neutral"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
@@ -6201,7 +6205,7 @@
           "replaceWith": {
             "background-color / fills": "--rvt-background-brand-contrast",
             "color (text)": "--rvt-text-brand",
-            "icon fill / currentColor on icons": "--rvt-icon-brand",
+            "icon fill / currentColor on icons": "--rvt-icon-color-brand",
             "border-color / outline": "--rvt-border-brand-contrast"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
@@ -6217,7 +6221,7 @@
           "old": "--rvt-color-theme-text-inverse",
           "replaceWith": {
             "color (text)": "--rvt-text-inverse",
-            "icon fill / currentColor on icons": "--rvt-icon-inverse"
+            "icon fill / currentColor on icons": "--rvt-icon-color-inverse"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
         },
@@ -6226,7 +6230,7 @@
           "replaceWith": {
             "background-color / fills": "--rvt-background-inverse-contrast",
             "color (text)": "--rvt-text-strong",
-            "icon fill / currentColor on icons": "--rvt-icon-strong",
+            "icon fill / currentColor on icons": "--rvt-icon-color-strong",
             "border-color / outline": "--rvt-border-strong"
           },
           "note": "Pick the new name by what the CSS property does (text color, background, border, icon). Values are identical."
@@ -6460,67 +6464,67 @@
     "other": [
       {
         "old": "--rvt-color-info-background",
-        "new": "--rvt-color-status-info-background"
+        "new": "--rvt-color-info-background"
       },
       {
         "old": "--rvt-color-info-container",
-        "new": "--rvt-color-status-info-container"
+        "new": "--rvt-color-info-container"
       },
       {
         "old": "--rvt-color-info-border",
-        "new": "--rvt-color-status-info-border"
+        "new": "--rvt-color-info-border"
       },
       {
         "old": "--rvt-color-info-main",
-        "new": "--rvt-color-status-info-main"
+        "new": "--rvt-color-info-main"
       },
       {
         "old": "--rvt-color-success-background",
-        "new": "--rvt-color-status-success-background"
+        "new": "--rvt-color-success-background"
       },
       {
         "old": "--rvt-color-success-container",
-        "new": "--rvt-color-status-success-container"
+        "new": "--rvt-color-success-container"
       },
       {
         "old": "--rvt-color-success-border",
-        "new": "--rvt-color-status-success-border"
+        "new": "--rvt-color-success-border"
       },
       {
         "old": "--rvt-color-success-main",
-        "new": "--rvt-color-status-success-main"
+        "new": "--rvt-color-success-main"
       },
       {
         "old": "--rvt-color-warning-background",
-        "new": "--rvt-color-status-warning-background"
+        "new": "--rvt-color-warning-background"
       },
       {
         "old": "--rvt-color-warning-container",
-        "new": "--rvt-color-status-warning-container"
+        "new": "--rvt-color-warning-container"
       },
       {
         "old": "--rvt-color-warning-border",
-        "new": "--rvt-color-status-warning-border"
+        "new": "--rvt-color-warning-border"
       },
       {
         "old": "--rvt-color-warning-main",
-        "new": "--rvt-color-status-warning-main"
+        "new": "--rvt-color-warning-main"
       },
       {
         "old": "--rvt-color-danger-background",
-        "new": "--rvt-color-status-danger-background"
+        "new": "--rvt-color-danger-background"
       },
       {
         "old": "--rvt-color-danger-container",
-        "new": "--rvt-color-status-danger-container"
+        "new": "--rvt-color-danger-container"
       },
       {
         "old": "--rvt-color-danger-border",
-        "new": "--rvt-color-status-danger-border"
+        "new": "--rvt-color-danger-border"
       },
       {
         "old": "--rvt-color-danger-main",
-        "new": "--rvt-color-status-danger-main"
+        "new": "--rvt-color-danger-main"
       },
       {
         "old": "--rvt-spacing-xxs",
@@ -7123,7 +7127,7 @@
       },
       {
         "before": "icon/on-canvas",
-        "after": "icon/knockout",
+        "after": "icon-color/knockout",
         "change": "renamed"
       },
       {
@@ -7486,7 +7490,7 @@
         },
         {
           "before": "icon/on-brand-alt",
-          "after": "icon/knockout"
+          "after": "icon-color/knockout"
         },
         {
           "before": "border/on-brand-alt",
@@ -7630,15 +7634,15 @@
         },
         {
           "before": "component/badge/default-subtle-text",
-          "after": "component/badge/default-subtle-foreground"
+          "after": "component/badge/normal-foreground"
         },
         {
           "before": "component/badge/default-strong-text",
-          "after": "component/badge/default-strong-foreground"
+          "after": "component/badge/normal-strong-foreground"
         },
         {
           "before": "component/badge/info-subtle-text",
-          "after": "component/badge/info-subtle-foreground"
+          "after": "component/badge/info-foreground"
         },
         {
           "before": "component/badge/info-strong-text",
@@ -7646,7 +7650,7 @@
         },
         {
           "before": "component/badge/success-subtle-text",
-          "after": "component/badge/success-subtle-foreground"
+          "after": "component/badge/success-foreground"
         },
         {
           "before": "component/badge/success-strong-text",
@@ -7654,7 +7658,7 @@
         },
         {
           "before": "component/badge/warning-subtle-text",
-          "after": "component/badge/warning-subtle-foreground"
+          "after": "component/badge/warning-foreground"
         },
         {
           "before": "component/badge/warning-strong-text",
@@ -7662,7 +7666,7 @@
         },
         {
           "before": "component/badge/danger-subtle-text",
-          "after": "component/badge/danger-subtle-foreground"
+          "after": "component/badge/danger-foreground"
         },
         {
           "before": "component/badge/danger-strong-text",
@@ -7681,15 +7685,15 @@
         },
         {
           "before": "component/badge/default-subtle-icon",
-          "into": "component/badge/default-subtle-foreground"
+          "into": "component/badge/normal-foreground"
         },
         {
           "before": "component/badge/default-strong-icon",
-          "into": "component/badge/default-strong-foreground"
+          "into": "component/badge/normal-strong-foreground"
         },
         {
           "before": "component/badge/info-subtle-icon",
-          "into": "component/badge/info-subtle-foreground"
+          "into": "component/badge/info-foreground"
         },
         {
           "before": "component/badge/info-strong-icon",
@@ -7697,7 +7701,7 @@
         },
         {
           "before": "component/badge/success-subtle-icon",
-          "into": "component/badge/success-subtle-foreground"
+          "into": "component/badge/success-foreground"
         },
         {
           "before": "component/badge/success-strong-icon",
@@ -7705,7 +7709,7 @@
         },
         {
           "before": "component/badge/warning-subtle-icon",
-          "into": "component/badge/warning-subtle-foreground"
+          "into": "component/badge/warning-foreground"
         },
         {
           "before": "component/badge/warning-strong-icon",
@@ -7713,7 +7717,7 @@
         },
         {
           "before": "component/badge/danger-subtle-icon",
-          "into": "component/badge/danger-subtle-foreground"
+          "into": "component/badge/danger-foreground"
         },
         {
           "before": "component/badge/danger-strong-icon",
@@ -7756,35 +7760,35 @@
           "pointsTo": "border/outline-fixed"
         },
         {
-          "name": "component/badge/default-subtle-border",
+          "name": "component/badge/normal-border",
           "pointsTo": "border/brand"
         },
         {
-          "name": "component/badge/info-subtle-border",
+          "name": "component/badge/info-border",
           "pointsTo": "border/info"
         },
         {
-          "name": "component/badge/success-subtle-border",
+          "name": "component/badge/success-border",
           "pointsTo": "border/success"
         },
         {
-          "name": "component/badge/warning-subtle-border",
+          "name": "component/badge/warning-border",
           "pointsTo": "border/warning"
         },
         {
-          "name": "component/badge/danger-subtle-border",
+          "name": "component/badge/danger-border",
           "pointsTo": "border/danger"
         },
         {
-          "name": "component/badge/info-subtle-foreground",
+          "name": "component/badge/info-foreground",
           "pointsTo": "text/info-fixed"
         },
         {
-          "name": "component/badge/success-subtle-foreground",
+          "name": "component/badge/success-foreground",
           "pointsTo": "text/success-fixed"
         },
         {
-          "name": "component/badge/danger-subtle-foreground",
+          "name": "component/badge/danger-foreground",
           "pointsTo": "text/danger-fixed"
         },
         {
@@ -7805,10 +7809,286 @@
         }
       ],
       "keptSeparateOnPurpose": [
-        "text/inverse vs text/knockout and icon/inverse vs icon/knockout: differ on Crimson (dark on the cream inverse surface vs crimson on a cream button).",
-        "icon/on-status-strong vs icon/on-brand-fixed: both white today, different jobs (status fills vs brand fills).",
+        "text/inverse vs text/knockout and icon-color/inverse vs icon-color/knockout: differ on Crimson (dark on the cream inverse surface vs crimson on a cream button).",
+        "icon-color/on-status-strong vs icon-color/on-brand-fixed: both white today, different jobs (status fills vs brand fills).",
         "Component tokens that only match a shared token by coincidence (e.g. input border = link-strong text) stay on their own values."
       ]
+    },
+    "codeSyntax20261223": {
+      "note": "Variable code syntax (Phase 3). Every Figma variable's WEB code name = --rvt- + its Figma name. Names only, same values.",
+      "renamed": [
+        {
+          "before": "color/status/info/main",
+          "after": "color/info/main"
+        },
+        {
+          "before": "color/status/info/background",
+          "after": "color/info/background"
+        },
+        {
+          "before": "color/status/info/container",
+          "after": "color/info/container"
+        },
+        {
+          "before": "color/status/info/border",
+          "after": "color/info/border"
+        },
+        {
+          "before": "color/status/info/hover",
+          "after": "color/info/hover"
+        },
+        {
+          "before": "color/status/success/main",
+          "after": "color/success/main"
+        },
+        {
+          "before": "color/status/success/background",
+          "after": "color/success/background"
+        },
+        {
+          "before": "color/status/success/container",
+          "after": "color/success/container"
+        },
+        {
+          "before": "color/status/success/border",
+          "after": "color/success/border"
+        },
+        {
+          "before": "color/status/success/hover",
+          "after": "color/success/hover"
+        },
+        {
+          "before": "color/status/warning/main",
+          "after": "color/warning/main"
+        },
+        {
+          "before": "color/status/warning/background",
+          "after": "color/warning/background"
+        },
+        {
+          "before": "color/status/warning/container",
+          "after": "color/warning/container"
+        },
+        {
+          "before": "color/status/warning/border",
+          "after": "color/warning/border"
+        },
+        {
+          "before": "color/status/warning/hover",
+          "after": "color/warning/hover"
+        },
+        {
+          "before": "color/status/warning/deep",
+          "after": "color/warning/deep"
+        },
+        {
+          "before": "color/status/danger/main",
+          "after": "color/danger/main"
+        },
+        {
+          "before": "color/status/danger/background",
+          "after": "color/danger/background"
+        },
+        {
+          "before": "color/status/danger/container",
+          "after": "color/danger/container"
+        },
+        {
+          "before": "color/status/danger/border",
+          "after": "color/danger/border"
+        },
+        {
+          "before": "color/status/danger/hover",
+          "after": "color/danger/hover"
+        },
+        {
+          "before": "color/status/danger/deep",
+          "after": "color/danger/deep"
+        },
+        {
+          "before": "icon/default",
+          "after": "icon-color/default"
+        },
+        {
+          "before": "icon/brand",
+          "after": "icon-color/brand"
+        },
+        {
+          "before": "icon/inverse",
+          "after": "icon-color/inverse"
+        },
+        {
+          "before": "icon/info",
+          "after": "icon-color/info"
+        },
+        {
+          "before": "icon/success",
+          "after": "icon-color/success"
+        },
+        {
+          "before": "icon/warning",
+          "after": "icon-color/warning"
+        },
+        {
+          "before": "icon/danger",
+          "after": "icon-color/danger"
+        },
+        {
+          "before": "icon/required",
+          "after": "icon-color/required"
+        },
+        {
+          "before": "icon/knockout",
+          "after": "icon-color/knockout"
+        },
+        {
+          "before": "icon/accent",
+          "after": "icon-color/accent"
+        },
+        {
+          "before": "icon/strong",
+          "after": "icon-color/strong"
+        },
+        {
+          "before": "icon/link-subtle",
+          "after": "icon-color/link-subtle"
+        },
+        {
+          "before": "icon/accent-strong",
+          "after": "icon-color/accent-strong"
+        },
+        {
+          "before": "icon/on-brand-fixed",
+          "after": "icon-color/on-brand-fixed"
+        },
+        {
+          "before": "icon/link-strong",
+          "after": "icon-color/link-strong"
+        },
+        {
+          "before": "icon/on-status-strong",
+          "after": "icon-color/on-status-strong"
+        },
+        {
+          "before": "icon/on-warning-strong",
+          "after": "icon-color/on-warning-strong"
+        },
+        {
+          "before": "component/badge/default-subtle-background",
+          "after": "component/badge/normal-background"
+        },
+        {
+          "before": "component/badge/default-subtle-border",
+          "after": "component/badge/normal-border"
+        },
+        {
+          "before": "component/badge/default-subtle-foreground",
+          "after": "component/badge/normal-foreground"
+        },
+        {
+          "before": "component/badge/default-strong-background",
+          "after": "component/badge/normal-strong-background"
+        },
+        {
+          "before": "component/badge/default-strong-foreground",
+          "after": "component/badge/normal-strong-foreground"
+        },
+        {
+          "before": "component/badge/info-subtle-background",
+          "after": "component/badge/info-background"
+        },
+        {
+          "before": "component/badge/info-subtle-border",
+          "after": "component/badge/info-border"
+        },
+        {
+          "before": "component/badge/info-subtle-foreground",
+          "after": "component/badge/info-foreground"
+        },
+        {
+          "before": "component/badge/info-strong-background",
+          "after": "component/badge/info-strong-background"
+        },
+        {
+          "before": "component/badge/info-strong-foreground",
+          "after": "component/badge/info-strong-foreground"
+        },
+        {
+          "before": "component/badge/success-subtle-background",
+          "after": "component/badge/success-background"
+        },
+        {
+          "before": "component/badge/success-subtle-border",
+          "after": "component/badge/success-border"
+        },
+        {
+          "before": "component/badge/success-subtle-foreground",
+          "after": "component/badge/success-foreground"
+        },
+        {
+          "before": "component/badge/success-strong-background",
+          "after": "component/badge/success-strong-background"
+        },
+        {
+          "before": "component/badge/success-strong-foreground",
+          "after": "component/badge/success-strong-foreground"
+        },
+        {
+          "before": "component/badge/warning-subtle-background",
+          "after": "component/badge/warning-background"
+        },
+        {
+          "before": "component/badge/warning-subtle-border",
+          "after": "component/badge/warning-border"
+        },
+        {
+          "before": "component/badge/warning-subtle-foreground",
+          "after": "component/badge/warning-foreground"
+        },
+        {
+          "before": "component/badge/warning-strong-background",
+          "after": "component/badge/warning-strong-background"
+        },
+        {
+          "before": "component/badge/warning-strong-foreground",
+          "after": "component/badge/warning-strong-foreground"
+        },
+        {
+          "before": "component/badge/danger-subtle-background",
+          "after": "component/badge/danger-background"
+        },
+        {
+          "before": "component/badge/danger-subtle-border",
+          "after": "component/badge/danger-border"
+        },
+        {
+          "before": "component/badge/danger-subtle-foreground",
+          "after": "component/badge/danger-foreground"
+        },
+        {
+          "before": "component/badge/danger-strong-background",
+          "after": "component/badge/danger-strong-background"
+        },
+        {
+          "before": "component/badge/danger-strong-foreground",
+          "after": "component/badge/danger-strong-foreground"
+        }
+      ],
+      "why": {
+        "color/status/*": "Matches @rivet-iu/tokens (--rvt-color-info-main etc.). hover and deep follow the same pattern (proposed; not in code yet).",
+        "icon/*": "In @rivet-iu/core every --rvt-icon-* name is an icon picture (SVG). icon/info clashed with --rvt-icon-info; the whole group moved so no icon color can clash later.",
+        "component/badge/*": "Badge is now Intent (Normal, Info, Success, Warning, Danger) + Tone (Strong, Normal). Normal tone is the default, so it is left out of the name (his omitted = default rule)."
+      },
+      "filledCodeSyntax": [
+        "layout/page-max",
+        "layout/gutter",
+        "layout/side-menu-width",
+        "layout/column-max",
+        "layout/gutter-side-menu",
+        "layout/text-width",
+        "breakpoint/2xl"
+      ],
+      "notRenamed": "Deprecated badge *-icon tokens keep their names until the layout check after the library is published, then they are deleted."
     }
   }
 }

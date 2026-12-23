@@ -50,7 +50,7 @@ Shared rules: Focus puts a 2px `focus/ring-color` ring (`focus/ring-width`) 2px 
 | Element | Closed | Open |
 | --- | --- | --- |
 | Padding | `spacing/24` all sides (24px); `spacing/16` under 768px | Same |
-| Arrow | 16px `rvt-chevron-right`, `icon/accent`, `spacing/4` top offset, `spacing/8` gap to title | 16px `rvt-chevron-down` |
+| Arrow | 16px `rvt-chevron-right`, `icon-color/accent`, `spacing/4` top offset, `spacing/8` gap to title | 16px `rvt-chevron-down` |
 | Title | `action/lg/strong` (16 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/accent` | Same |
 | Body text | — | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, text max width `layout/reading-width-sm` (640px), `spacing/8` below the title, 24px left indent (`spacing/8` + `spacing/16`) to line up with the title, `spacing/8` below |
 | Hover | The whole box fills with `background/tint` (the same hover as Accordion), 150ms ease-out. The title keeps its color, with no underline | Same |

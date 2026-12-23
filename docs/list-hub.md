@@ -79,7 +79,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 **Shared rules**
 
 - **Dividers:** 1px `border/default` between items. The last item has no line and no padding below. TOC has no lines
-- **Hover (links only):** title turns `text/accent` and underlines, arrow turns `icon/accent`, 150ms. Size never changes. Checklist titles aren't links
+- **Hover (links only):** title turns `text/accent` and underlines, arrow turns `icon-color/accent`, 150ms. Size never changes. Checklist titles aren't links
 - **Focus (links only):** 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the whole item (`focus/ring-offset`)
 - **Tag and eyebrow:** `tag/sm/regular` and `tag/sm/caps` (12 / 16px), `text/brand`
 - **Text with links intro:** the shared intro block from Section intro – Default. A change to one changes both
@@ -111,7 +111,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Item padding | `spacing/20` (20px) top and bottom, 0 sides: items sit flush with their divider lines | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
 | Last item | No divider line below it and no padding below it (`padding-bottom: 0`) | Same | Same |
 | Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` (4px) below, indented like the description | Same | Same |
-| Arrow | `rvt-arrow-right` (16px), `icon/strong`, in a 16 × 24px box | `rvt-arrow-right` (16px), in a 16 × 24px box | `rvt-arrow-right-12` (12px), centered in the same 16 × 24px box |
+| Arrow | `rvt-arrow-right` (16px), `icon-color/strong`, in a 16 × 24px box | `rvt-arrow-right` (16px), in a 16 × 24px box | `rvt-arrow-right-12` (12px), centered in the same 16 × 24px box |
 | Checklist marker | 32px circle, `component/list-hub/check-background`, 16px `rvt-check` in `component/list-hub/icon` | 24px circle, same tokens, 12px check | 24px circle, same tokens, 12px check |
 | X marker | 32px circle, `component/list-hub/x-background`, 16px `rvt-close` in `component/list-hub/icon` | 24px circle, same tokens, 12px close | 24px circle, same tokens, 12px close |
 | Icon alignment (arrow, check, X) | Top-aligned to the first line of the title (`align-items: flex-start`), never centered on the whole title. The arrow sits in a 24px-tall box (the title's line height), centered. The 32px marker is taller than the 24px line, so the title gets `spacing/4` (4px) top padding to center line one on the marker | Top-aligned to the first line of the title. Arrow and 24px marker sit in a 24px-tall box (the title's line height), centered | Top-aligned to the first line of the title. Arrow and 24px marker sit in a 24px-tall box (the title's line height), centered |
@@ -119,7 +119,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Gap, marker to title | `spacing/12` (12px) | `spacing/8` (8px) | `spacing/8` (8px) |
 | Gap, metadata to title | `spacing/4` (4px), below | `spacing/4` (4px), below | `spacing/4` (4px), below |
 | Title | `action/xl/strong-fixed` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong`, up to 800px wide | `action/xl/strong-fixed` (20 / 24px), `text/strong` | `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` |
-| Hover (links only) | Title `text/accent` + underline, arrow `icon/accent`, 150ms; same size | Same | Same |
+| Hover (links only) | Title `text/accent` + underline, arrow `icon-color/accent`, 150ms; same size | Same | Same |
 | Arrow text indent | `spacing/24` (24px), left | `spacing/24` (24px), left | `spacing/20` (20px), left |
 | Checklist text indent | `component/list-hub/indent` (44px: 32px marker + 12px gap), left | `component/list-hub/indent` (32px: 24px marker + 8px gap), left | `spacing/32` (32px: 24px marker + 8px gap), left |
 | Gap, title to description | `spacing/12` (12px), above; Checklist `spacing/8` (8px) | `spacing/8` (8px), above | `spacing/4` (4px), above |

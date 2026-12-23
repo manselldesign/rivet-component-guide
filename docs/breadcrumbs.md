@@ -55,15 +55,15 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Layout | Horizontal. In a hero on Desktop: one row (`flex-wrap: nowrap`), scrolls sideways when it doesn't fit (`overflow-x: auto`, scrollbar hidden, links reachable with Tab). On Mobile: wraps to more lines |
 | Gap between items | `spacing/4` (4px), also between wrapped lines |
 | Placement | In Hero – Callout and Hero – Profile, in the eyebrow's spot, `spacing/8` (8px) above the headline. No separate breadcrumbs row under the hero |
-| Separator | `rvt-chevron-right` 12 × 12px, `icon/brand`, `spacing/4` (4px) after each item except the current page |
+| Separator | `rvt-chevron-right` 12 × 12px, `icon-color/brand`, `spacing/4` (4px) after each item except the current page |
 
 ### Items
 
 | Element | Default | Hover |
 | --- | --- | --- |
-| Home icon | `rvt-home` 12 × 12px, `icon/link-subtle`, `spacing/4` (4px) above and below | `icon/accent-strong`, 1px `border/accent-strong` line below |
+| Home icon | `rvt-home` 12 × 12px, `icon-color/link-subtle`, `spacing/4` (4px) above and below | `icon-color/accent-strong`, 1px `border/accent-strong` line below |
 | Earlier page link | `action/sm/regular` (14 / 20px), `text/link-subtle`, no underline | `text/brand-strong`, underlined |
-| Separators | `icon/brand` | No change |
+| Separators | `icon-color/brand` | No change |
 | Current page | `action/sm/strong` (14 / 20px), `text/strong`, not a link | No change |
 
 Focus (Home and earlier pages): 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the link (`focus/ring-offset`). The chevron stays outside the ring.
@@ -75,7 +75,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Home item** | 16px home icon + "Home" text (59px) | Home icon only, 12px (rvt-home-12), 28px item with chevron | Drop the visible "Home" label (keep it for screen readers) and use the 12px icon |
-| **Chevron color** | first chevron #990000, the rest #343c42 | Every chevron `icon/brand` (crimson); link text stays `text/link-subtle` | Make every chevron `icon/brand` |
+| **Chevron color** | first chevron #990000, the rest #343c42 | Every chevron `icon-color/brand` (crimson); link text stays `text/link-subtle` | Make every chevron `icon-color/brand` |
 | **Text width** | 112.5% | `action/sm` 110% | Change everywhere: affects every component |
 
 the design shows the breadcrumb item only, so the full row's width and wrapping weren't compared.

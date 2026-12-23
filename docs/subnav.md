@@ -54,12 +54,12 @@ Shared rules: a 1px `border/default` line runs under the whole row and stays vis
 | --- | --- | --- |
 | Link height | `spacing/48` (48px) | `spacing/32` (32px) |
 | Link padding | `spacing/24` (24px) left and right | `spacing/16` (16px) left and right |
-| Icon (optional) | 16px Rivet icon before the label, `spacing/8` (8px) gap, `icon/strong`; `icon/accent` when selected or hovered. On every link or none | Same |
+| Icon (optional) | 16px Rivet icon before the label, `spacing/8` (8px) gap, `icon-color/strong`; `icon-color/accent` when selected or hovered. On every link or none | Same |
 | Link text | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`, centered | Same |
 | Selected text | `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), `text/accent` | Same |
 | Selected line | 4px `border/accent` at the bottom of the link, inside its height | Same |
 | Row line | 1px `border/default` under the whole row, under the selected line; runs past the page padding to the right edge of the screen | Same |
-| Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon/accent`; no fill. With reduced motion it changes instantly | None |
+| Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon-color/accent`; no fill. With reduced motion it changes instantly | None |
 | Scroll fade | When the row scrolls and there's more to the right, the last 64px (`spacing/64`) of the links fade out to the page (a mask, no shadow color), easing in and out over 200ms; hidden when the links fit | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), drawn inside the link's edge (offset −2px: minus `focus/ring-width`), so it never covers the next link; on the selected link it sits over the selected line | Same |
 | Markup | `nav` with an `aria-label`, a `ul` of links, `aria-current="page"` on the current link; icons are decorative (`aria-hidden="true"`) | Same |

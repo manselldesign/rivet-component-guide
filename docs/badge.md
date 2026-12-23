@@ -72,16 +72,16 @@ Badges look the same in Light, Dark and Crimson. Every badge has a 1px white out
 
 | Intent | Tone | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
-| Normal | Strong | `component/badge/default-strong-background` | none | `component/badge/default-strong-foreground` |
-| Normal | Normal | `component/badge/default-subtle-background` | `component/badge/default-subtle-border` | `component/badge/default-subtle-foreground` |
+| Normal | Strong | `component/badge/normal-strong-background` | none | `component/badge/normal-strong-foreground` |
+| Normal | Normal | `component/badge/normal-background` | `component/badge/normal-border` | `component/badge/normal-foreground` |
 | Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-foreground` |
-| Info | Normal | `component/badge/info-subtle-background` | `component/badge/info-subtle-border` | `component/badge/info-subtle-foreground` |
+| Info | Normal | `component/badge/info-background` | `component/badge/info-border` | `component/badge/info-foreground` |
 | Success | Strong | `component/badge/success-strong-background` | none | `component/badge/success-strong-foreground` |
-| Success | Normal | `component/badge/success-subtle-background` | `component/badge/success-subtle-border` | `component/badge/success-subtle-foreground` |
+| Success | Normal | `component/badge/success-background` | `component/badge/success-border` | `component/badge/success-foreground` |
 | Warning | Strong | `component/badge/warning-strong-background` | none | `component/badge/warning-strong-foreground` |
-| Warning | Normal | `component/badge/warning-subtle-background` | `component/badge/warning-subtle-border` | `component/badge/warning-subtle-foreground` |
+| Warning | Normal | `component/badge/warning-background` | `component/badge/warning-border` | `component/badge/warning-foreground` |
 | Danger | Strong | `component/badge/danger-strong-background` | none | `component/badge/danger-strong-foreground` |
-| Danger | Normal | `component/badge/danger-subtle-background` | `component/badge/danger-subtle-border` | `component/badge/danger-subtle-foreground` |
+| Danger | Normal | `component/badge/danger-background` | `component/badge/danger-border` | `component/badge/danger-foreground` |
 
 Icon only uses the same colors as Default.
 

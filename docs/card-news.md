@@ -92,12 +92,12 @@ Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Rais
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, 2px in from the left, `spacing/4` below | Same |
 | Title | `editorial/sm/strong` (23 / 28px, weight 600, Crimson Pro, no width or axis settings), `text/strong` | `editorial/sm/strong` (20 / 24px) |
 | Title (Horizontal) | Up to 750px wide | Stacks like Vertical |
-| Arrow icon | 16px `rvt-arrow-right`, `icon/strong`, `spacing/16` gap from title, centered on the first title line (6px from top; 7px on Horizontal) | Same, 4px from top |
+| Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/16` gap from title, centered on the first title line (6px from top; 7px on Horizontal) | Same, 4px from top |
 | Bottom group | Own toggle. `spacing/24` above, `spacing/16` gap | Same |
 | Bottom metadata | `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags row | Own toggle. Normal-tone badges, `spacing/8` gap, wraps | Same |
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
-| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon/accent`. Fades over 150ms ease-out. The border stays | Same |
+| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon-color/accent`. Fades over 150ms ease-out. The border stays | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 
 ### Before and after: sandbox vs. design

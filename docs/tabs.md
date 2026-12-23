@@ -94,7 +94,7 @@ Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab
 | Panel heading | `heading/lg/strong` (23 / 28px), `text/strong` | `heading/lg/strong` (20 / 24px) |
 | Panel body | `body/base/regular` (18 / 28px), `text/default`, max width `layout/reading-width` (800px) | `body/base/regular` (16 / 24px) |
 | Panel gap, heading to body to list | `spacing/24` (24px) | `spacing/24` (24px) |
-| Panel list (optional) | `body/sm/regular` (16 / 24px), `text/default`; 6px square bullet `icon/brand` at `spacing/24`, `spacing/8` to the text; nested items at `spacing/responsive/md` (40px) with a 1px outline bullet; `spacing/24` between items | Same, nested items at `spacing/responsive/md` (32px) |
+| Panel list (optional) | `body/sm/regular` (16 / 24px), `text/default`; 6px square bullet `icon-color/brand` at `spacing/24`, `spacing/8` to the text; nested items at `spacing/responsive/md` (40px) with a 1px outline bullet; `spacing/24` between items | Same, nested items at `spacing/responsive/md` (32px) |
 | Segmented group height | 40px total (32px tabs + 4px padding top and bottom); the border is drawn inside and doesn't add to it | Same |
 | Segmented group padding | `spacing/4` all sides (4px) | Same |
 | Segmented group fill and border | `background/tint`, 1px `component/input/border`, drawn inside | Same |

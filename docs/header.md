@@ -80,7 +80,7 @@ Shared rules: Focus on every link and button in the header is a 2px `focus/ring-
 | Account button (App) | After search, `spacing/8` between: `rvt-button` Form, Small (32px), `spacing/12` sides, a 12px `rvt-user-12` icon, `spacing/8`, then the person's initials in `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`). Its accessible name is the person's name | Not shown |
 | Log out button (App, optional) | After the account button, `spacing/8` between: `rvt-button` Form, Small (32px), `spacing/12` sides, the label "Log out" in `action/sm/strong`, no icon. Signs the person out and returns them to the app's sign-in page | Inside the menu |
 | Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall. Links that don't fit wrap onto the next row, left-aligned, `spacing/24` between rows. No "More" button | Inside the menu |
-| Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent`, no underline. Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
+| Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon-color/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent`, no underline. Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
 | Navigation menu | The Dropdown, Header type: `spacing/16` between the text and every edge of the menu, `spacing/8` below the item, `shadow/md` (the Dropdown menu's shadow). **Left aligned:** the menu's links line up on the left with the main menu item above them (the menu sits 16px left of the item, the width of its padding) | Inside the menu |
 | Mobile menu head | — | Same padding as the header, so the trident and Close button sit exactly where the logo and menu button were |
 
@@ -91,7 +91,7 @@ Shared rules: Focus on every link and button in the header is a 2px `focus/ring-
 | Element | Spec |
 | --- | --- |
 | Which type | Campus is set in the CMS. For everything else, count the name's characters (spaces trimmed): 52 or fewer is Unit, more is Unit long |
-| Trident mark | 37 × 44px tab with a 25 × 32px trident centered. Default (Light): `background/brand-strong` tab, `icon/on-brand-fixed` trident. Inverse (Dark and Crimson): `icon/on-brand-fixed` tab, `background/brand-strong` trident |
+| Trident mark | 37 × 44px tab with a 25 × 32px trident centered. Default (Light): `background/brand-strong` tab, `icon-color/on-brand-fixed` trident. Inverse (Dark and Crimson): `icon-color/on-brand-fixed` tab, `background/brand-strong` trident |
 | Mark to text | `spacing/6` (6px) |
 | Unit | "Indiana University" above the name, 2px apart |
 | Unit long | The name only |

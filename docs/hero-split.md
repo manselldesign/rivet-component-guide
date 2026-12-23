@@ -76,8 +76,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Photo | 4:5. `spacing/responsive/md` top and bottom (40px), `spacing/responsive/2xl` left (64px). Sits at the bottom with list hub, centered without. The photo sets the hero's height | `spacing/responsive/xs` above (24px), full width, 4:5 |
 | List hub | Under the text, `spacing/responsive/2xl` above (64px), `spacing/responsive/xs` below (32px), full width of the text column | Below the photo, `spacing/8` gap plus `spacing/responsive/xs` top padding (32px total) |
 | List hub title | `tag/sm/caps` (12 / 16px, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px) | Same |
-| List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
-| List hub hover | Title `text/accent` with an underline, arrow `icon/accent`, 150ms | Same |
+| List hub items | 1px `border/default` rule above every item (one line, never doubled), no rule below the last item; `spacing/12` top and bottom (12px), the last item `spacing/12` top only (12px). `rvt-arrow-right-12` (12px, `icon-color/strong`) in a 16 x 24px slot, `spacing/4` to the title; title `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/strong` | Same |
+| List hub hover | Title `text/accent` with an underline, arrow `icon-color/accent`, 150ms | Same |
 
 ### Desktop and mobile
 - **Desktop:** Text on the left, photo on the right

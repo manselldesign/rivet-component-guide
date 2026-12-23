@@ -60,7 +60,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Header padding | `spacing/24` all sides (24px); when open, `spacing/16` below (16px from title to body) | Same |
 | Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Gap, title to icon | `spacing/16` (16px) | `spacing/16` (16px) |
-| Icon | `rvt-plus` (closed) / `rvt-minus` (open), 16px, `icon/strong`, `spacing/4` above (4px) to align with first line of title | Same |
+| Icon | `rvt-plus` (closed) / `rvt-minus` (open), 16px, `icon-color/strong`, `spacing/4` above (4px) to align with first line of title | Same |
 | Whole header is the click target | Yes, rendered as a `button` | Same |
 | Body padding (open only) | `spacing/24` left, right and bottom (24px); none on top | Same |
 | Body text | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, text max width `layout/reading-width` (800px) | Same (16 / 24px) |

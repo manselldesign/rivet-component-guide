@@ -187,7 +187,7 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | **Text color** | #343c42 (`--rvt-color-theme-text`) | `text/brand` | Set all body and list text to the brand color |
 | **Space between paragraphs** | 28px (one line) | 24px (`spacing/24`) | Use the token, not one line height |
 | **Space above list** | 28px (one line) | One column: 32px, 24px on Mobile (`spacing/responsive/xs`, not in Rivet core yet). Two columns: 24px (`spacing/24`) | Change the space |
-| **Bullet** | The browser's square bullet, which grows with the text | Drawn square: 8 × 8px in one column, 6 × 6px in two columns, in `icon/accent`, centered on the first line of a 16px column | Draw the bullet as a square instead of using the browser's bullet |
+| **Bullet** | The browser's square bullet, which grows with the text | Drawn square: 8 × 8px in one column, 6 × 6px in two columns, in `icon-color/accent`, centered on the first line of a 16px column | Draw the bullet as a square instead of using the browser's bullet |
 | **List text indent** | 16px (`--rvt-size-16`) | One column: 24px (16px bullet column + 8px gap, `spacing/8`). Two columns: 20px (16px + 4px gap, `spacing/4`) | Widen the indent |
 | **Space above second subheading** | 32px (one line) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`, not in Rivet core yet). Two columns: 40px, 32px on Mobile | Increase the space |
 | **Space above buttons** | 40px (`--rvt-spacing-xl`) | One column: 48px, 36px on Mobile (`spacing/responsive/lg`). Two columns: 32px, 24px on Mobile (`spacing/responsive/xs`). Neither is in Rivet core yet | Change the space and add the responsive tokens |
