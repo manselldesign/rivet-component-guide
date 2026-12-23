@@ -4063,14 +4063,6 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .c5-after .rvt-section-intro__meta,.c5-after .rvt-list-hub__kicker{padding-bottom:var(--rvt-spacing-8)}
 .c5-after .rvt-card-feature{--cf-eyebrow-gap:var(--rvt-spacing-8)}
 .c5-after .rvt-text-essay__eyebrow{margin-bottom:var(--rvt-spacing-8)}
-/* Pink gap marks (preview only) */
-.c5-gaps .c5-stage :is(.rvt-callout__eyebrow,.rvt-section-intro__meta,.rvt-list-hub__kicker,.rvt-card-feature__eyebrow,.rvt-billboard__eyebrow,.rvt-hero-feature__meta,.rvt-card__eyebrow,.rvt-list-hub__tag){box-shadow:inset 0 calc(-1 * var(--c5g)) 0 rgba(212,0,122,.4)}
-.c5-stage :is(.rvt-callout__eyebrow,.rvt-section-intro__meta,.rvt-list-hub__kicker,.rvt-card__eyebrow,.rvt-list-hub__tag){--c5g:var(--rvt-spacing-4)}
-.c5-stage :is(.rvt-billboard__eyebrow,.rvt-hero-feature__meta){--c5g:var(--rvt-spacing-8)}
-.c5-stage .rvt-card-feature__eyebrow{--c5g:var(--cf-eyebrow-gap)}
-.c5-after :is(.rvt-callout__eyebrow,.rvt-section-intro__meta,.rvt-list-hub__kicker){--c5g:var(--rvt-spacing-8)}
-.c5-gaps .c5-stage .rvt-text-essay__eyebrow{box-shadow:0 var(--rvt-spacing-12) 0 rgba(212,0,122,.4)}
-.c5-gaps .c5-after .rvt-text-essay__eyebrow{box-shadow:0 var(--rvt-spacing-8) 0 rgba(212,0,122,.4)}
 </style>
 </head>
 <body>
@@ -9164,22 +9156,17 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const c5Render = () => {
       setTheme(document.documentElement.dataset.c5Theme || 'light');
       app.innerHTML = `<div class="wrap c5-page">
-        <h1 class="c5-h1">Eyebrow-to-title gap: preview</h1>
-        <p class="c5-lede">8px above big display titles, 4px above small card and list titles. Each component shows <b>Now</b>, then <b>After</b>. Pink marks the gap. Narrow the window to check Mobile: the gap stays the same.</p>
+        <h1 class="c5-h1">Eyebrow-to-title gap: after</h1>
+        <p class="c5-lede">Every component as it would look after the change: 8px above big display titles, 4px above small card and list titles. Narrow the window to check Mobile: the gap stays the same.</p>
         <div class="c5-bar" role="group" aria-label="Preview options">
           ${THEMES.slice().reverse().map(t => `<button type="button" class="rvt-button rvt-button--normal rvt-button--sm" data-c5-theme="${t.id}">${t.label}</button>`).join('')}
-          <button type="button" class="rvt-button rvt-button--normal rvt-button--sm" id="c5-gaps" aria-pressed="true">Pink gap marks</button>
         </div>
         ${C5.map(([name, note, html, max]) => `<section class="c5-sec">
           <h2 class="c5-h2">${esc(name)}</h2><p class="c5-note">${esc(note)}</p>
-          <p class="c5-lbl">Now</p><div class="demo-stage c5-stage" style="--demo-max:${max}px">${html}</div>
-          <p class="c5-lbl c5-lbl--after">After</p><div class="demo-stage c5-stage c5-after" style="--demo-max:${max}px">${c5After(html)}</div>
+          <div class="demo-stage c5-stage c5-after" style="--demo-max:${max}px">${html}</div>
         </section>`).join('')}
       </div>`;
       app.querySelectorAll('[data-c5-theme]').forEach(b => b.addEventListener('click', () => { document.documentElement.dataset.c5Theme = b.dataset.c5Theme; setTheme(b.dataset.c5Theme); }));
-      const g = document.getElementById('c5-gaps');
-      g.addEventListener('click', () => { const on = g.getAttribute('aria-pressed') !== 'true'; g.setAttribute('aria-pressed', on); document.documentElement.classList.toggle('c5-gaps', on); });
-      document.documentElement.classList.add('c5-gaps');
     };
     const c5Route = () => (!location.hash || location.hash === '#c5') ? c5Render() : route();
     c5Route(); window.addEventListener('hashchange', c5Route);
