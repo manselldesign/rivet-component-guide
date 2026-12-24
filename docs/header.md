@@ -133,7 +133,7 @@ The name scales smoothly between its sizes and rounds to whole pixels.
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/header) ("Header with nav and search") differs from this spec, in the order of the component. Checked December 14, 2026, in Light, Dark and Crimson, at desktop and phone sizes. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name.
+Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/header) ("Header with nav and search") on December 14, 2026, in Light, Dark and Crimson, at desktop and phone widths. [How to read this table](#before-after)
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |

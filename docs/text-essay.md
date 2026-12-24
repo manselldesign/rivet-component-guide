@@ -160,7 +160,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ### Before and after: sandbox vs. design
 
-Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/text-essay) differs from this spec, in the order of the component. Checked December 15, 2026, on the Text Essay (one column) and Text Essay - Wide (two columns) examples, in Light, at desktop and Mobile widths. The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name.
+Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/text-essay) on December 15, 2026, on the Text Essay (one column) and Text Essay - Wide (two columns) examples, in Light, at desktop and mobile widths. [How to read this table](#before-after)
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |

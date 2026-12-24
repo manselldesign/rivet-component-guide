@@ -360,6 +360,21 @@ h2 {
 
 Load Roboto Flex with the `wght`, `wdth`, `slnt`, `YTAS` and `YTLC` axes, or the extra settings do nothing. Every style, with its desktop and mobile values and exactly what to set, is listed in the [token guide](#token-changes).
 
+## Before and after tables
+
+Each component page's developer specs end with a Before and after table. It lists every place the [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/) differs from the design spec, in the order of the component.
+
+| Column | What it shows |
+| --- | --- |
+| Element | The part being compared |
+| Before (sandbox build) | What the build does now, in Rivet core code names |
+| After (design spec) | What it should be, in design token names |
+| What to change | The fix, in Rivet core code names |
+
+- **Code names:** From `@rivet-iu/core@3.0.0-alpha.13` and `@rivet-iu/tokens@1.0.0-alpha.3`. Pages checked before December 18, 2026, used core alpha.12 and tokens alpha.2. Each page names its check date.
+- **Token names:** The [Figma vs. code report](#figma-code-report) maps each design token to its code name.
+- **Two differences on every component:** Bold text is 600 in code and 700 in the design. The semi-expanded font width renders at 112.5% in code and 110% in the design.
+
 ## Token details
 The tokens are built in three tiers. Each tier answers a different question, and a token's name tells you which tier it belongs to.
 

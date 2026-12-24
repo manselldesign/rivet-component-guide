@@ -124,7 +124,7 @@ Check each one in the build before marking the card grid done.
 
 ### Before and after: sandbox vs. design
 
-Where the current sandbox build differs from this spec. Checked December 20, 2026, at 375 to 1536px. The sandbox has two general grids and no card grid: [`rvt-grid`](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/grid) and `rvt-card-grid` (used on the sandbox Card grid layout pages). The Before and What to change columns use code names from Rivet core (`@rivet-iu/core@3.0.0-alpha.13`, `@rivet-iu/tokens@1.0.0-alpha.3`). The After column uses design token names; the [Figma vs. code report](#figma-code-report) maps each one to its code name.
+Checked against the sandbox build on December 20, 2026, at 375 to 1536px wide. The sandbox has no card grid, only two general grids: [`rvt-grid`](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/grid) and `rvt-card-grid` (used on its Card grid layout pages). [How to read this table](#before-after)
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |

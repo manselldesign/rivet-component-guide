@@ -8471,7 +8471,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
   /* ---------- Text styles and tokens (guides/text-styles.md) ---------- */
   let typeMd = null;
-  async function renderTextStyles(jumpToTokens = false) {
+  async function renderTextStyles(jumpTo = null) {
     document.title = 'Foundations · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Foundations', intro: 'The type scale, page containers and reading widths, theming, and how the tokens are organized.',
       actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a><a class="btn" href="#figma-code-report">Figma vs. code report${icon('arrowRight')}</a>`}) + `
@@ -8482,8 +8482,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       if (!FOUNDATION_SLUGS.includes(location.hash.slice(1))) return;
       prose.innerHTML = DOMPurify.sanitize(marked.parse(preprocess(typeMd), {gfm: true, breaks: false}));
       enhance(prose);
-      if (jumpToTokens) {
-        const h = [...prose.querySelectorAll('h2')].find(x => /^token/i.test(x.textContent));
+      if (jumpTo) {
+        const h = [...prose.querySelectorAll('h2')].find(x => jumpTo.test(x.textContent));
         if (h) { h.setAttribute('tabindex', '-1'); h.scrollIntoView({behavior: 'auto', block: 'start'}); h.focus({preventScroll: true}); }
       }
     } catch (e) { prose.innerHTML = '<p>This page could not be loaded. Try reloading the page.</p>'; }
@@ -8650,7 +8650,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   }
   function drawerHere(section, slug, landing) { drawerAt = {section, slug, landing}; if (drawerEl && drawerEl.classList.contains('is-open')) renderDrawer(); }
 
-  const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details'];
+  const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details', 'before-after'];
   let themePage = null; // the example page whose theme choice is current
   /* A page's hash is #slug, or #slug/section to land on a section of it (like #callout/cms) */
   function hashSlug() { return decodeURIComponent(location.hash.slice(1)).split('/')[0]; }
@@ -8680,7 +8680,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (slug === 'figma-code-report') renderReport(); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details'); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
+    if (slug === 'figma-code-report') renderReport(); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details' ? /^token/i : slug === 'before-after' ? /^before and after/i : null); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
     window.scrollTo(0, 0);
   }
 
