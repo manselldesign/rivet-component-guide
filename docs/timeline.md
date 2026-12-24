@@ -58,7 +58,14 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: the timeline is an ordered list. Cards use a `background/default` fill and `shadow/md`. The line is 1px `border/default` and never runs through a marker. Each step's marker is a ring (1px `border/default`, drawn inside) with a `background/brand` dot. Steps run in a single column on Mobile, for both types. Buttons are the Link style, Normal, Large size, and fit their text. They sit side by side on Desktop and stack on Mobile, left aligned.
+**Shared rules**
+
+- **Markup:** the timeline is an ordered list
+- **Cards:** `background/default` fill and `shadow/md`
+- **Line:** 1px `border/default`, never running through a marker
+- **Markers:** a ring (1px `border/default`, drawn inside) with a `background/brand` dot
+- **Buttons:** Link style, Normal, Large size, fitted to their text. Side by side on Desktop, stacked on Mobile, left aligned
+- **Mobile:** steps run in a single column, for both types
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

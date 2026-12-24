@@ -83,7 +83,11 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: a billboard has **either** one button **or** a list of links, never both. Pick one per billboard. The eyebrow is optional; the image, title, description and link are not. One image serves both layouts: the slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically.
+**Shared rules**
+
+- **Button or links:** **either** one button **or** a list of links, never both. Pick one per billboard
+- **Required parts:** the image, title, description and link. The eyebrow is optional
+- **Image:** one image serves both layouts. The slot changes shape (1:1 beside the text, 3:2 above it) and the photo is cropped to fit automatically
 
 Breakpoint: the billboard changes on its own width, not the screen's. It has three steps: wide at 1100px or wider, a middle step from 800 to 1099px (every page with a side menu, and tablets), and stacked under 800px.
 

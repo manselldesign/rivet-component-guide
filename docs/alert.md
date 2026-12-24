@@ -69,7 +69,11 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 ### Default and Buttons
 
-Shared rules: icon and title sit side by side on Desktop and Mobile. Description, list and buttons all start 32px in: the 24px icon (`size/icon/lg`) plus `spacing/8`, flush with the title text. All spacing is on a 4px grid.
+**Shared rules**
+
+- **Icon and title:** side by side on Desktop and Mobile
+- **Indent:** description, list and buttons all start 32px in: the 24px icon (`size/icon/lg`) plus `spacing/8`, flush with the title text
+- **Grid:** all spacing is on a 4px grid
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

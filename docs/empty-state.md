@@ -54,7 +54,11 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: `background/strong` fill, 2px dashed `border/default` border, no radius. Content centered. Main (Strong) button first on every breakpoint (left on Desktop, top on Mobile), so the DOM, keyboard and visual order match.
+**Shared rules**
+
+- **Box:** `background/strong` fill, 2px dashed `border/default` border, no radius
+- **Content:** centered
+- **Button order:** main (Strong) button first on every breakpoint (left on Desktop, top on Mobile), so the DOM, keyboard and visual order match
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

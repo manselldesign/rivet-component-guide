@@ -87,7 +87,13 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: the card takes the opposite surface of its section (see Color tokens below). No radius, no shadow, no border or stroke in any theme. The whole card is one link. Horizontal cards stack like Vertical on Mobile. Images and sticker blocks run edge to edge, outside the content padding.
+**Shared rules**
+
+- **Surface:** the opposite surface of its section (see Color tokens below)
+- **Box:** no radius, no shadow, no border or stroke in any theme
+- **Link:** the whole card is one link
+- **Images and sticker blocks:** run edge to edge, outside the content padding
+- **Mobile:** Horizontal cards stack like Vertical
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

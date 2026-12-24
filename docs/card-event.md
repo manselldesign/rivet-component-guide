@@ -86,7 +86,17 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Outlined = 1px `border/default` border, no radius. Raised = `shadow/sm`, no border. On hover anywhere on a Raised card the shadow deepens one step to `shadow/md` (150ms fade; instant with reduced motion). Both use `background/raised` fill. The whole card is one link. Title cuts off with an ellipsis after three lines. Horizontal cards stack like Vertical on Mobile.
+**Shared rules**
+
+- **Fill:** `background/raised` on both types
+- **Link:** the whole card is one link
+- **Title:** cuts off with an ellipsis after three lines
+- **Mobile:** Horizontal cards stack like Vertical
+
+| Type | Border | Shadow | Radius | Hover (anywhere on the card) |
+| --- | --- | --- | --- | --- |
+| **Outlined** | 1px `border/default` | None | None | No change |
+| **Raised** | None | `shadow/sm` | None | Shadow deepens to `shadow/md`, 150ms fade, instant with reduced motion |
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

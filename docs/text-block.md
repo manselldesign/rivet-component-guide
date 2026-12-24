@@ -41,7 +41,14 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: no background, border or shadow on the block or its rows. Rows are direct children, stacked in one column with no gap. All spacing is a top margin on the row; no row has a bottom margin. When a text block is the first thing in a page section, the page's section space replaces the first row's top margin (they are the same token, so the result is identical either way). Use the spacing tokens so Mobile values apply on their own. Nested components follow their own specs.
+**Shared rules**
+
+- **Block and rows:** no background, border or shadow
+- **Rows:** direct children, stacked in one column with no gap
+- **Spacing:** all spacing is a top margin on the row. No row has a bottom margin
+- **First in a section:** the page's section space replaces the first row's top margin. They are the same token, so the result is identical either way
+- **Mobile:** use the spacing tokens so Mobile values apply on their own
+- **Nested components:** follow their own specs
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

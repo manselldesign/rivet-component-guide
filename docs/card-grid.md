@@ -88,7 +88,12 @@ Build every option below. The CMS and the page template set them, so editors nev
 | **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right | Any | | | CMS: Show button? (under Show intro?) |
 | **Theme** | Light, Dark, Crimson | Any | | The section's theme class | CMS: section theme |
 
-Shared rules: no background, border or shadow on the grid itself. No outside margin. Cards keep their own specs. The CMS "Grid type" puts one modifier on the grid (`rvt-section-intro__grid`); the page template adds `--side-menu` on pages with a side menu. Columns follow the row's own width (CSS container queries), not the window.
+**Shared rules**
+
+- **Grid:** no background, border or shadow, and no outside margin
+- **Cards:** keep their own specs
+- **Modifiers:** the CMS "Grid type" puts one modifier on the grid (`rvt-section-intro__grid`). The page template adds `--side-menu` on pages with a side menu
+- **Columns:** follow the row's own width (CSS container queries), not the window
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

@@ -55,7 +55,12 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: `background/raised` fill, `shadow/lg` (one step above Dropdown menus, so a dialog always sits on top), no radius. Modal adds a full-screen `background/overlay` overlay at 85% behind the dialog, the same in every theme. Close button: 16px `rvt-close` in `icon-color/strong`, `spacing/16` from the top and right edges.
+**Shared rules**
+
+- **Box:** `background/raised` fill, no radius
+- **Shadow:** `shadow/lg`, one step above Dropdown menus, so a dialog always sits on top
+- **Modal overlay:** a full-screen `background/overlay` at 85% behind the dialog, the same in every theme
+- **Close button:** 16px `rvt-close` in `icon-color/strong`, `spacing/16` from the top and right edges
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

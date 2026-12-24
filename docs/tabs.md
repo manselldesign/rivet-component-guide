@@ -63,7 +63,16 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the selected look moves to the new tab instantly instead of sliding or fading, and hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
-Shared rules: one tab is always selected. Tabs use `role="tablist"` / `role="tab"` / `role="tabpanel"`, arrow keys move between tabs and Tab moves into the panel. Desktop uses Large tabs, Mobile uses Medium tabs. Size names mean the same height as buttons and fields: Large is 48px, Medium is 40px. Tab height is set by Type and Size, with the label centered vertically.
+**Shared rules**
+
+- **Selection:** one tab is always selected
+- **Roles and keys:** `role="tablist"` / `role="tab"` / `role="tabpanel"`. Arrow keys move between tabs; Tab moves into the panel
+- **Height:** set by Type and Size, with the label centered vertically. Size names mean the same height as buttons and fields
+
+| Breakpoint | Size | Height |
+| --- | --- | --- |
+| **Desktop** | Large | 48px |
+| **Mobile** | Medium | 40px |
 
 ### Tab item
 
