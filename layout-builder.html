@@ -300,7 +300,7 @@ const start = (CMS, LIB) => {
     hero: {theme: 'Crimson', heroType: {value: 'Statement', metadata: 'Hoosiers', title: 'Make your mark at IU',
       body: 'Join students from all 50 states and more than 160 countries on a campus known for its limestone buildings, wooded paths and unforgettable game days.',
       photos: {value: '1'}, showLinks: {value: true, links: L(['Apply now', 'Plan a visit'])},
-      showCard: {value: true, cardEyebrow: 'Deadline', cardTitle: 'Apply by November 1 for early action and full scholarship consideration'},
+      showCard: {value: true, cardEyebrow: 'Deadline', cardTitle: 'Apply by November 1 for early action and full scholarship consideration', cardTeaser: 'Early action applicants hear back by mid-January.'},
       showList: {value: true, listLinks: L(['Why IU', 'Academics', 'Campus life', 'Visit and apply', 'News'])}}},
     content: {sections: [
       {component: {value: 'Stat group', theme: 'Crimson', note: '*Statistics are current as of 2024', stats: [
@@ -332,9 +332,9 @@ const start = (CMS, LIB) => {
       {component: {value: 'Card grid', theme: 'Light', cardsPerRow: '3',
         showIntro: {value: true, introEyebrow: 'News', introTitle: 'What’s happening at IU', introTeaser: 'Catch up on campus stories, from commencement to career fair season.', showLinks: {value: true, links: L(['See all news'])}},
         source: {value: 'Pick cards', cardType: {value: 'News', cards: [
-          {date: 'December 1, 2026', title: 'Winter graduates celebrate at Assembly Hall on December 19'},
-          {date: 'November 12, 2026', title: 'Record number of first-year students join a living-learning community'},
-          {date: 'October 30, 2026', title: 'More than 200 employers come to campus for the fall career fair'}]}}}},
+          {date: 'December 1, 2026', title: 'Winter graduates celebrate at Assembly Hall on December 19', description: 'More than 2,000 Hoosiers cross the stage at winter commencement.'},
+          {date: 'November 12, 2026', title: 'Record number of first-year students join a living-learning community', description: 'Students live with classmates who share their interests, from music to global health.'},
+          {date: 'October 30, 2026', title: 'More than 200 employers come to campus for the fall career fair', description: 'Students lined up for interviews with companies from Indianapolis to Chicago.'}]}}}},
       {component: {value: 'Quote', theme: 'Crimson', quotation: 'I came for the campus and stayed for the people I met my first week.',
         source: 'Priya Shah', sourceTitle: 'Class of 2027, Kelley School of Business'}},
       {component: {value: 'Callout', eyebrow: 'Visit', title: 'See IU for yourself',
@@ -344,20 +344,116 @@ const start = (CMS, LIB) => {
     footerBlock: {theme: 'Light', showRelated: {value: false, related: [{tag: 'Admissions', title: 'How to apply'}, {tag: 'Paying for college', title: 'Scholarships and aid'}]},
       showContacts: {value: false, contacts: [{}]}, quickLinks: {value: 'Use the site\'s quick links'}}
   };
-  /* Sample content for a section added from "Add section". */
+  /* ---------- Starting examples (2026-12-24) ----------
+     Rule: nothing in the builder ever starts empty. Every new section, every added item (card, link, stat, list item) and every part that appears
+     (a box just checked, a new type, a new card type) starts filled with fake-real IU Bloomington copy from SAMPLES, so the preview never shows a
+     blank part or a stand-in like "Card title". Copy follows each component's Writing tips and the CMS help line (limits included).
+     NEW_SECTION holds only a new section's settings (theme, type, stickers); its words come from SAMPLES.
+     SAMPLES keys: "<scope>.<list>.<field id>" or "<scope>.<field id>". Scope = the component, the card type (inside cards), Hero, Header or Footer.
+     An array is picked by the item's place in its list, so added cards and links don't repeat. */
   const NEW_SECTION = {
-    'Stat group': {theme: 'Crimson', stats: [{number: '94%', label: 'Of graduates employed within six months'}, {number: '1,200', label: 'Students in the program'},
-      {number: '#3', label: 'Public program in the nation'}, {number: '18:1', label: 'Student-to-faculty ratio'}]},
-    'Card grid': {theme: 'Light', showIntro: {value: true, introTitle: 'Explore your options'}, source: {value: 'Pick cards', cardType: {value: 'Default', cards: [
-      {title: 'Visit campus', description: 'See where you’d live and learn.'}, {title: 'Cost and aid', description: 'Find out what IU really costs.'}, {title: 'Apply', description: 'Start your application today.'}]}}},
-    'Text essay': {theme: 'Light', title: 'A place to find your path', body: 'Somewhere on this campus is a class that will change your mind and a friend who will change your life.'},
-    'Image hub': {showTeaser: {value: true, theme: 'Light', teaser: 'Every spring, thousands of Hoosiers cross the stage at commencement.'}},
-    'List hub': {layout: {value: 'Text with links', theme: 'Crimson', title: 'Find your program', intro: 'Browse degrees by school and level.'},
-      items: ['Majors', 'Minors', 'Certificates'].map(title => ({title}))},
-    'Billboard': {theme: 'Crimson', title: 'Tuition and financial aid', description: 'Seven in ten first-year students get financial aid. See what you could receive.', linkType: {value: 'Single', buttonLabel: 'Estimate your cost'}},
-    'Quote': {theme: 'Crimson', quotation: 'IU felt like home from my first visit.', source: 'Sam Rivera', sourceTitle: 'Class of 2026'},
-    'Callout': {title: 'Questions? Talk to an advisor', description: 'Advisors can help you plan your next step.', showLinks: {value: true, links: L(['Book a meeting'])}}
+    'Stat group': {theme: 'Crimson', stats: [{sticker: 'briefcase'}, {sticker: 'group'}, {sticker: 'book'}, {sticker: 'building-sign-iu'}]},
+    'Card grid': {theme: 'Light', showIntro: {value: true, showLinks: {value: true}}, source: {value: 'Pick cards', cardType: {value: 'Default'}}},
+    'Text essay': {theme: 'Light', showLinks: {value: true}},
+    'Image hub': {showTeaser: {value: true, theme: 'Light'}, showCaption: {value: true}},
+    'List hub': {layout: {value: 'Text with links', theme: 'Crimson', showLinks: {value: true}}},
+    'Billboard': {theme: 'Crimson', linkType: {value: 'Single'}},
+    'Quote': {theme: 'Crimson'},
+    'Callout': {showLinks: {value: true}}
   };
+  const STAT_STICKERS = ['briefcase', 'group', 'book', 'building-sign-iu', 'trophy', 'globe'];
+  const SAMPLES = {
+    /* Header and hero */
+    'Header.headerCtaItems.label': ['Register', 'Give'],
+    'Hero.metadata': 'Hoosiers', 'Hero.title': 'Make your mark at IU',
+    'Hero.body': 'Join students from all 50 states and more than 160 countries on a campus known for its limestone buildings and game days.',
+    'Hero.cardEyebrow': 'Deadline', 'Hero.cardTitle': 'Apply by November 1 for early action and full scholarship consideration',
+    'Hero.cardTeaser': 'Early action applicants hear back by mid-January.',
+    'Hero.links.label': ['Apply now', 'Plan a visit'],
+    'Hero.listLinks.label': ['Why IU', 'Academics', 'Campus life', 'Visit and apply', 'News', 'Costs and aid'],
+    /* Stat group */
+    'Stat group.stats.number': ['92%', '40,000+', '550+', '1820', '300+', '160+'],
+    'Stat group.stats.label': ['Of recent graduates working or in grad school', 'Students on the Bloomington campus', 'Degree programs to explore',
+      'The year IU was founded', 'Study abroad programs to choose from', 'Countries our students come from'],
+    'Stat group.note': '*Statistics are current as of fall 2026',
+    /* Card grid intro */
+    'Card grid.introEyebrow': 'Campus life', 'Card grid.introTitle': 'Life beyond the classroom',
+    'Card grid.introTeaser': 'Join a club, catch a show or find a quiet bench in Dunn Woods.',
+    'Card grid.links.label': ['See all student groups'],
+    /* Cards, by card type (Compact uses Default) */
+    'Feature.cards.eyebrow': ['Arts', 'Outdoors', 'Research', 'Service', 'Study abroad', 'Athletics'],
+    'Feature.cards.title': ['Catch a show at IU Auditorium', 'Paddle Griffy Lake', 'Join a lab your first year', 'Volunteer with IU Corps', 'Spend a semester in Florence', 'Cheer at Assembly Hall'],
+    'Feature.cards.description': ['Broadway tours, concerts and comedy come to campus all year, many with student tickets.',
+      'Rent a kayak and hike the trails at a nature preserve 10 minutes from campus.', 'Work beside faculty on real questions, starting in your first semester.',
+      'Put in a few hours a week at Bloomington schools, food banks and parks.', 'Take IU classes and live in the heart of Italy for a semester.',
+      'Students get first pick of basketball tickets every season.'],
+    'Default.cards.eyebrow': ['Housing', 'Dining', 'Wellness', 'Getting around', 'Money', 'Safety'],
+    'Default.cards.title': ['Pick your residence hall', 'Eat well on campus', 'Stay healthy at IU', 'Ride the campus bus', 'Plan your budget', 'Get a safe ride home'],
+    'Default.cards.description': ['Compare halls by location, room type and the communities inside them.', 'Use your meal plan at more than 30 spots, from the IMU to Forest.',
+      'See a doctor, get a flu shot or talk to a counselor at the Health Center.', 'Campus Bus routes run every 10 minutes on weekdays and are free with your CrimsonCard.',
+      'Use the cost estimator to plan for tuition, housing and books.', 'Safety escorts walk or drive you home from campus at night.'],
+    'Default.cards.metadata': ['Applications open March 1', 'Open daily · 7 a.m.–10 p.m.', '600 N. Jordan Ave.', 'Weekdays · 7 a.m.–midnight', 'Updated each fall', 'Nightly · 8 p.m.–3 a.m.'],
+    'Default.listItems.item': ['Single and double rooms', 'Study lounge on every floor', 'Laundry included', 'Kitchens in every building'],
+    'Default.tags.tag': ['First year', 'Bloomington', 'Students', 'Free'],
+    'News.cards.date': ['January 8, 2027', 'December 15, 2026', 'December 2, 2026', 'November 18, 2026', 'November 4, 2026', 'October 21, 2026'],
+    'News.cards.title': ['New student wellness center opens on Tenth Street', 'Jacobs School of Music tops national rankings again',
+      'IU researchers win $12 million grant to study clean water', 'Hoosiers raise a record $5 million at the IU Dance Marathon',
+      'Wells Library adds 24-hour study spaces for finals', 'Fall enrollment sets a new record for first-year students'],
+    'News.cards.description': ['The new center puts counseling, fitness and health care in one building.', 'Faculty and students earn top marks for the 10th year in a row.',
+      'The five-year project brings together scientists from four schools.', 'Students danced for 36 hours to support Riley Hospital for Children.',
+      'Two floors stay open around the clock during finals week.', 'More than 9,000 students joined IU Bloomington this fall.'],
+    'Event.cards.date': ['February 6, 2027', 'February 11, 2027', 'February 18, 2027', 'February 25, 2027', 'March 3, 2027', 'March 10, 2027'],
+    'Event.cards.time': ['7:30 p.m.', 'Noon–1 p.m.', '6–7 p.m.', '2–4 p.m.', '10 a.m.–2 p.m.', '5:30 p.m.'],
+    'Event.cards.place': ['Musical Arts Center', 'Wells Library, Room E159', 'Online', 'Indiana Memorial Union', 'Alumni Hall', 'Simon Skjodt Assembly Hall'],
+    'Event.cards.title': ['Spring opera opening night', 'Study abroad info session', 'Virtual admissions chat', 'Internship and job fair', 'Spring open house', 'Women’s basketball vs. Purdue'],
+    'Event.cards.description': ['The Jacobs School opens its spring season with a full orchestra and cast.', 'Hear where IU students study and how to pay for it.',
+      'Ask an admissions counselor anything about applying.', 'Meet more than 150 employers hiring for summer and full-time roles.',
+      'Tour campus, meet faculty and see a residence hall.', 'Students get in free with a CrimsonCard.'],
+    'Profile.cards.title': ['Jordan Morgan', 'Riley Chen', 'Sam Patel', 'Avery Brooks', 'Maya Johnson', 'Luis Ortega'],
+    'Profile.cards.jobTitle': ['Admissions Counselor', 'Academic Advisor', 'Financial Aid Advisor', 'Career Coach', 'Housing Coordinator', 'Research Coordinator'],
+    'Profile.cards.email': ['jmorgan@iu.edu', 'rchen@iu.edu', 'spatel@iu.edu', 'abrooks@iu.edu', 'mjohnson@iu.edu', 'lortega@iu.edu'],
+    /* Text essay */
+    'Text essay.eyebrow': 'Our home', 'Text essay.title': 'Bloomington feels like home',
+    'Text essay.body': 'Walk out of class and you’re on Kirkwood Avenue, with coffee shops, bookstores and food from 20 countries. Spend Saturday at the farmers market and Sunday on the trails at Lake Monroe. Bloomington is big enough for live music most nights and small enough that you’ll run into friends on the way to class. Many Hoosiers came for four years and never left.',
+    'Text essay.links.label': ['Explore Bloomington'],
+    /* Image hub */
+    'Image hub.teaser': 'Tailgates, the Little 500 and commencement on a spring afternoon are traditions Hoosiers carry for life.',
+    'Image hub.caption': 'Photos: Indiana University. Fans on game day and a graduate at commencement.',
+    /* List hub */
+    'List hub.heading': 'Popular pages', 'List hub.title': 'Find your program', 'List hub.intro': 'Browse more than 550 degrees by school or level.',
+    'List hub.eyebrow': 'Admissions', 'List hub.links.label': ['See all programs'],
+    'List hub.items.title': ['First-year admission', 'Transfer students', 'International students', 'Costs and financial aid', 'Visit campus'],
+    'List hub.items.description': ['Deadlines and what to send', 'Bring your credits to IU', 'Visas, tests and support', 'What IU costs and how to pay', 'Tours run most weekdays'],
+    /* Billboard */
+    'Billboard.eyebrow': 'Financial aid', 'Billboard.title': 'Make IU affordable',
+    'Billboard.description': 'Seven in ten first-year students get financial aid. See what you could pay with the cost estimator.',
+    'Billboard.buttonLabel': 'Estimate your cost',
+    'Billboard.links.title': ['Scholarships', 'Grants', 'Work-study jobs', 'Student loans', 'Payment plans'],
+    /* Quote */
+    'Quote.quotation': 'The whole town shows up for the Little 500. It was the best day of my four years.',
+    'Quote.source': 'Marcus Reed', 'Quote.sourceTitle': 'Class of 2025, O’Neill School of Public and Environmental Affairs',
+    /* Callout */
+    'Callout.eyebrow': 'Advising', 'Callout.title': 'Questions? Talk to an advisor',
+    'Callout.description': 'Book a 30-minute meeting with an admissions counselor, in person or on Zoom.',
+    'Callout.links.label': ['Book a meeting'],
+    /* Footer block */
+    'Footer.related.tag': ['Admissions', 'Paying for college', 'Campus life'], 'Footer.related.title': ['How to apply', 'Scholarships and aid', 'Housing options'],
+    'Footer.quickLinkItems.title': ['Apply now', 'Request information', 'Plan a campus visit', 'Tuition and costs', 'Talk to an admissions counselor']
+  };
+  /* How many items a list starts with: list hubs and quick links 5, cards 3, stats 4; otherwise the CMS minimum (at least 1). Always within the CMS min and max. */
+  const START = {cards: 3, stats: 4, items: 5, listLinks: 5, quickLinkItems: 5, related: 2, headerCtaItems: 2, listItems: 3, tags: 2};
+  const startItems = f => Array.from({length: Math.min(f.max || 99, Math.max(f.min || 0, (f.defaults || []).length || START[f.id] || 1))}, () => ({}));
+  const TEXTY = new Set(['text', 'textarea', 'wysiwyg']);
+  const sampleFor = (f, p) => {
+    let li = -1; for (let k = p.length - 1; k >= 0; k--) if (typeof p[k] === 'number') { li = k; break; }
+    const i = li >= 0 ? p[li] : 0, list = li > 0 ? p[li - 1] : '';
+    const ci = p.lastIndexOf('component'), comp = ci >= 0 ? V(get(p.slice(0, ci + 1))) : '';
+    const ti = p.lastIndexOf('cardType'), card = ti >= 0 ? (V(get(p.slice(0, ti + 1))) || 'Feature') : '';
+    const scope = p[0] === 'hero' ? 'Hero' : p[0] === 'footerBlock' ? 'Footer' : p[0] === 'headerCtas' ? 'Header' : p.includes('cards') ? (card === 'Compact' ? 'Default' : card) : comp;
+    const v = SAMPLES[`${scope}.${list}.${f.id}`] ?? SAMPLES[`${scope}.${f.id}`];
+    return v == null ? '' : Array.isArray(v) ? v[i % v.length] : v;
+  };
+  let sampling = false; /* off while the suggested setup is first drawn, so it stays exactly like the guide's Index Page example */
 
   /* ---------- Fields ---------- */
   const top = CMS.fields;
@@ -367,8 +463,8 @@ const start = (CMS, LIB) => {
   const COMPONENT_FIELD = SECTIONS_FIELD.fields.find(f => f.id === 'component');
   const fresh = () => merge(initFields(FIELDS), clone(SEED));
   let state = fresh();
-  /* A new section's starting values: its fields' defaults, then sample content. */
-  const newSection = name => ({component: merge(merge({value: name}, initFields(revealsFor(COMPONENT_FIELD, name))), clone(NEW_SECTION[name] || {}))});
+  /* A new section's starting values: its settings from NEW_SECTION. Everything else fills in from the CMS defaults and SAMPLES as the form draws it. */
+  const newSection = name => ({component: merge({value: name}, clone(NEW_SECTION[name] || {}))});
 
   const form = document.getElementById('form');
   const open = new Set(['content']); /* which cards are open, by path */
@@ -383,8 +479,13 @@ const start = (CMS, LIB) => {
   const P = path => path.join('.');
   const summaryOf = (fields, item) => { const f = (fields || []).find(f => f.summary && visible(f)); return f ? String(V(item[f.id]) ?? '') : ''; };
 
-  /* A sticker picker shown for the first time: stats start with none (they're optional, all four or none); a callout, an essay or a sticker card starts on a sticker. */
-  const stkStart = (p, ctx) => ctx.stat ? '' : p.includes('picture') ? 'book' : ctx.essay ? 'lightbulb' : 'megaphone';
+  /* A sticker picker shown for the first time: a callout, an essay or a sticker card starts on a sticker. Stats are all four or none:
+     a stat added to a group that has stickers gets one too; otherwise it starts with none. */
+  const stkStart = (p, ctx) => {
+    if (!ctx.stat) return p.includes('picture') ? 'book' : ctx.essay ? 'lightbulb' : 'megaphone';
+    const i = p[p.length - 2], sibs = get(p.slice(0, -2)) || [];
+    return sampling && sibs.some((x, k) => k !== i && V(x && x.sticker)) ? STAT_STICKERS[i % STAT_STICKERS.length] : '';
+  };
   /* Cards per row (2026-12-15): the Dynamic feature grid makes its own rows, and side navigation caps every grid at 2 across, so say so. */
   const cardsPerRowNote = path => { const c = get(path) || {}, src = c.source || {}, ct = (src && src.cardType) || {};
     const dynamic = V(src) !== 'Automatic page feed' && (V(ct) || 'Feature') === 'Feature' && (V(ct.gridLayout) || 'Dynamic') === 'Dynamic';
@@ -395,11 +496,14 @@ const start = (CMS, LIB) => {
     if (f.type === 'heading') return `<h2 class="heading">${esc(f.text === 'Index Page' ? 'Page' : f.text)}</h2>`;
     if (!visible(f)) return '';
     const p = [...path, f.id], id = 'f-' + P(p).replace(/[^a-zA-Z0-9]/g, '-');
-    /* A control shown for the first time (a new type, a box just checked) starts on its CMS default. Cards carry over when the card type changes. */
+    /* A control shown for the first time (a new section, an added item, a new type, a box just checked) starts with a filled example:
+       text from SAMPLES, lists with their starting number of items, choices on their CMS default. Cards carry over when the card type changes,
+       and any fields the new card type adds fill in from SAMPLES. */
     if (get(p) === undefined && f.type !== 'heading') {
       const parent = get(path) || {};
       const carried = f.id === 'cards' ? (parent.cards || (parent.gridLayout || {}).cards || (get(path.slice(0, -1)) || {}).cards) : null; /* News cards moved under Grid type (2026-12-20) */
-      setAt(p, carried ? clone(carried) : f.id === 'cards' ? [1, 2, 3].map(n => ({title: 'Card ' + n})) : f.type === 'sticker' ? stkStart(p, ctx) : initField(f));
+      setAt(p, carried ? clone(carried) : f.type === 'sticker' ? stkStart(p, ctx)
+        : !sampling ? initField(f) : f.type === 'multiple' ? startItems(f) : TEXTY.has(f.type) ? (sampleFor(f, p) || initField(f)) : initField(f));
     }
     const val = V(get(p));
     const helpText = [f.help, f.id === 'cardsPerRow' && cardsPerRowNote(path) === 'sidenav' ? 'With side navigation on, cards show 2 per row at most.' : ''].filter(Boolean).join(' ');
@@ -476,14 +580,14 @@ const start = (CMS, LIB) => {
       const ip = [...p, i], key = P(ip);
       let title, inner, dot = '';
       if (isSec) {
+        inner = fieldHTML(COMPONENT_FIELD, ip, {...ctx, essay: V(it.component) === 'Text essay', stat: V(it.component) === 'Stat group'});
         const comp = it.component || {}, name = V(comp) || 'Section', theme = V(comp.theme) ?? V((comp.layout || {}).theme) ?? V((comp.showIntro || {}).theme) ?? V((comp.showTeaser || {}).theme);
         const sub = comp.title || (comp.showIntro || {}).introTitle || (comp.layout || {}).title || (comp.layout || {}).eyebrow || comp.quotation || '';
         title = `<span class="num">${i + 1}</span><span class="sum">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
         dot = theme ? `<span class="theme-dot${theme === 'Crimson' ? ' theme-dot--crimson' : ''}" title="${esc(theme)}"></span>` : '';
-        inner = fieldHTML(COMPONENT_FIELD, ip, {...ctx, essay: name === 'Text essay', stat: name === 'Stat group'});
       } else {
-        title = `<span class="sum">${esc(f.itemLabel || 'Item')} ${i + 1}${summaryOf(fields, it) ? `<small>${esc(summaryOf(fields, it))}</small>` : ''}</span>`;
         inner = fields.map(c => fieldHTML(c, ip, ctx)).join('');
+        title = `<span class="sum">${esc(f.itemLabel || 'Item')} ${i + 1}${summaryOf(fields, it) ? `<small>${esc(summaryOf(fields, it))}</small>` : ''}</span>`;
       }
       const tools = `<span class="tools">${iconBtn('up', 'Move up', i === 0)}${iconBtn('down', 'Move down', i === items.length - 1)}${iconBtn('copy', 'Copy', items.length >= max)}${iconBtn('del', 'Remove', items.length <= min)}</span>`;
       return `<details class="card card--item" data-path="${esc(key)}" data-list="${esc(P(p))}" data-i="${i}"${isSec ? ` data-focus="s${i}"` : ''}${open.has(key) ? ' open' : ''}>
@@ -608,9 +712,7 @@ const start = (CMS, LIB) => {
         openOnly(p, list.length - 1); changed(true); goTo('s' + (list.length - 1)); return;
       }
       const f = FIELD_AT[add.dataset.add.replace(/\.\d+/g, '.#')] || {};
-      const item = initFields(f.fields); const sf = (f.fields || []).find(x => x.summary && visible(x));
-      if (sf && !item[sf.id]) item[sf.id] = `${f.itemLabel || 'Item'} ${list.length + 1}`;
-      list.push(item); openOnly(p, list.length - 1); changed(true); return;
+      list.push({}); openOnly(p, list.length - 1); changed(true); return; /* fills in from SAMPLES as the form draws it */
     }
     const act = e.target.closest('[data-act]');
     if (act) {
@@ -693,7 +795,7 @@ const start = (CMS, LIB) => {
   };
   window.addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.lbReady) {
     frame.contentWindow.postMessage({lbCfg: clone(state)}, '*'); if (pendingFocus) focusFrame(pendingFocus); } });
-  document.getElementById('reset').addEventListener('click', () => { state = fresh(); open.clear(); open.add('content'); render(); send(); document.getElementById('status').textContent = 'Suggested setup'; });
+  document.getElementById('reset').addEventListener('click', () => { state = fresh(); open.clear(); open.add('content'); sampling = false; render(); sampling = true; send(); document.getElementById('status').textContent = 'Suggested setup'; });
   /* Side navigation is per page in the CMS; the checkbox in the form controls the frame. */
 
   /* Desktop: the page at 1536px wide, scaled to fit. Mobile: 390px wide, full size. */
@@ -720,7 +822,7 @@ const start = (CMS, LIB) => {
   split.addEventListener('keydown', e => { const w = document.querySelector('.panel').offsetWidth;
     if (e.key === 'ArrowLeft') setW(w - 24); if (e.key === 'ArrowRight') setW(w + 24); });
 
-  render(); send(); fit();
+  render(); sampling = true; send(); fit();
 };
 Promise.all([
   fetch('cms/layout-index-page.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
