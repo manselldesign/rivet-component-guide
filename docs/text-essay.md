@@ -1,4 +1,4 @@
-# Text Essay
+# Text essay
 
 ## What it is
 A mission, vision or editorial statement: a strong title, a few short sentences and up to two buttons. It gives an index page one clear message.

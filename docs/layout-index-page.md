@@ -74,7 +74,7 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
 | [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
-| [Text Essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Text essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Card grid](#card-grid/cms) | Feature, Left, Grid type Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
 | [List hub](#list-hub/cms) | Image with links, 5 links | Light | Nothing | <span class="rvt-badge">Yes</span> |
 | [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |

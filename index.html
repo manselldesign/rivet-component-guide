@@ -6320,9 +6320,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         </time><span class="rvt-calendar-tile-item__label" aria-hidden="true">${esc(t.tag)}</span></li>`).join('')}</ul>`
     },
     /* rvt-callout: Orientation and Layout share the type dropdown (Figma order: Horizontal Sticker, Horizontal Avatar, Vertical Sticker, Vertical Avatar); Tone (Strong, Normal) is the radio, like Style.
-       Each type is capped at its Breakpoint=Desktop frame width: Horizontal 1400px, Vertical 950px. Under 800px wide the callout switches to its Mobile (stacked) layout. */
+       Horizontal fills the full content width (1488px: the 1536 page box minus the spacing/24 gutters, like Figma since 2026-12-23); Vertical is capped at its 950px Breakpoint=Desktop frame. Under 800px wide the callout switches to its Mobile (stacked) layout. */
     callout: {
-      maxWidth: 1400, // Figma rvt-callout, Breakpoint=Desktop, Orientation=Horizontal frame width
+      maxWidth: 1488, // full content width: the 1536 page box minus the spacing/24 gutters (Figma rvt-callout Orientation=Horizontal, 2026-12-23)
       variants: [
         {id: 'left-sticker', label: 'Horizontal, Sticker'},
         {id: 'left-avatar', label: 'Horizontal, Avatar'},
@@ -7089,7 +7089,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     </div>`;
   /* Index Page layout: Centered, with sticker, eyebrow, title, paragraphs and two buttons (an optional subheading; the list is left out). */
   const lpTextEssay = t => textEssayEl('centered', {...t, body: [...(t.subheading ? [{h: t.subheading}] : []), ...t.body.map(p => ({p}))]});
-  /* Text Essay page example content: Office of Admissions (Centered) and student services (Two columns), every optional part on.
+  /* Text essay page example content: Office of Admissions (Centered) and student services (Two columns), every optional part on.
      Written as statements with heart, not notices: no deadlines or stats (2026-12-08). */
   const TEXT_ESSAY = {
     centered: {sticker: 'cap', eyebrow: 'Office of Admissions', title: 'Your story starts here', body: [
