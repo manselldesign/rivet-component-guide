@@ -54,7 +54,24 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: square track and knob, no radius, no border. Every switch has a 1px white outline outside it (`border/outline-fixed`, same as Badge), so it stands out on dark and crimson backgrounds. The knob sits on the Off side (left) or the On side (right), and the On/Off word is centered in the space beside it. Off: track `text/strong`, knob `background/default`, close icon `icon-color/strong`, word `background/strong`. On: track `background/success-strong`, knob `component/switch/knob-on` (white on Light, cream on Dark and Crimson, same cream as the Strong button), check icon `background/success-strong`, word `component/switch/label-text-on`. Danger on: track and check `background/danger-strong`, word `component/switch/label-text-danger`. Disabled: whole switch at 40% opacity. Focus: 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the track (`focus/ring-offset`). Hover (not disabled): the track turns one step darker. Off `component/switch/track-off-hover`, On `component/switch/track-on-hover`, Danger on `component/switch/track-danger-hover`; the On check matches the track. The knob slides 150ms ease-out; no motion with reduced motion. No separate Mobile values.
+**Shared rules**
+
+- **Shape:** square track and knob, no radius, no border
+- **Outline:** 1px white outline outside every switch (`border/outline-fixed`, same as Badge), so it stands out on dark and crimson backgrounds
+- **Knob and word:** the knob sits on the Off side (left) or the On side (right). The On/Off word is centered in the space beside it
+- **Motion:** the knob slides 150ms ease-out. No motion with reduced motion
+- **Mobile:** same values as Desktop
+
+| State | Track | Knob | Icon | On/Off word |
+| --- | --- | --- | --- | --- |
+| **Off** | `text/strong` | `background/default` | Close, `icon-color/strong` | `background/strong` |
+| **On** | `background/success-strong` | `component/switch/knob-on` (white on Light; cream on Dark and Crimson, same as the Strong button) | Check, `background/success-strong` | `component/switch/label-text-on` |
+| **Danger on** | `background/danger-strong` | Same as On | Check, `background/danger-strong` | `component/switch/label-text-danger` |
+| **Hover, Off** | `component/switch/track-off-hover` | Same as Off | Same as Off | Same as Off |
+| **Hover, On** | `component/switch/track-on-hover` | Same as On | Check matches the track | Same as On |
+| **Hover, Danger on** | `component/switch/track-danger-hover` | Same as On | Check matches the track | Same as Danger on |
+| **Focus** | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the track (`focus/ring-offset`) | No change | No change | No change |
+| **Disabled** | Whole switch at 40% opacity. No hover | Same | Same | Same |
 
 | Element | Medium | Small | X-small |
 | --- | --- | --- | --- |
