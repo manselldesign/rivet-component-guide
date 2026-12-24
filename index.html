@@ -115,12 +115,11 @@ body.is-frame:not(.has-rail) .wrap{margin-inline:auto}
 /* The header and footer still span the whole window (content edges at the spacing/24 gutter), so they grow past the centered page box. */
 body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 /* With side navigation (2026-12-03): the menu stays at the left edge and the 1256px content column centers in the space to its right
-   as the window grows past 1536px. The footer spans that whole space, like the header spans the window. The hero's bottom rule still
-   runs left to meet the menu's border (anything past the border is clipped by #app). */
+   as the window grows past 1536px. The footer spans that whole space, like the header spans the window. The hero's bottom rule starts
+   flush with the content (Jenn 12/24). */
 @media (min-width:1024px){
   body.is-frame.has-rail #app .lp .wrap{margin-inline:auto}
   body.is-frame.has-rail #app .lp-band--footer>.wrap{max-width:none}
-  body.is-frame.has-rail .rvt-hero-callout__inner::after,body.is-frame.has-rail .rvt-hero-profile--default .rvt-hero-profile__inner::after{left:-100vw}
 }
 /* Hero photos run edge to edge on phones: they pull out past the page gutters. 0 above 767px, so a narrow hero beside a side rail on a big screen never bleeds into the rail. */
 :root{--hero-bleed-l:0px;--hero-bleed-r:0px}
@@ -1395,10 +1394,10 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Inside the dochub content column that gutter is already there, so the example has no side padding of its own. */
 .rvt-hero-callout{box-sizing:border-box;padding:var(--rvt-spacing-responsive-4xl) 0 0;background:var(--rvt-background-default)}
 .rvt-hero-callout__inner{position:relative;display:flex;align-items:flex-end;gap:var(--rvt-spacing-responsive-2xl);padding-bottom:var(--rvt-spacing-responsive-4xl);border-bottom:var(--rvt-border-width-thin) solid transparent}
-/* The bottom rule runs edge to edge: past the side padding to both the left and right edges of the page at any width (2026-12-01; it used to start flush with the content on the left).
-   It is the 1px border/default line drawn in the border's own space (so the height matches Figma), stretched 100vw each way and clipped at the page edge.
-   Beside a side menu it stops at the menu's border instead (see the layout rules). */
-.rvt-hero-callout__inner::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
+/* The bottom rule starts flush with the content on the left and runs past the side padding to the right page edge (Jenn 12/24, matches the spec and Figma;
+   2026-12-01 it ran edge to edge). With a side menu it never reaches the menu. It is the 1px border/default line drawn in the border's own space
+   (so the height matches Figma), stretched 100vw to the right and clipped at the page edge. */
+.rvt-hero-callout__inner::after{content:"";position:absolute;left:0;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
 #app:has(.rvt-hero-callout){overflow-x:clip}
 .rvt-hero-callout--stacked .rvt-hero-callout__inner{flex-direction:column;align-items:flex-start}
 .rvt-hero-callout__text{flex:1 1 0;min-width:0;overflow-wrap:break-word}
@@ -1565,9 +1564,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile{box-sizing:border-box;padding:var(--rvt-spacing-responsive-4xl) 0 0;background:var(--rvt-background-default)}
 .rvt-hero-profile__inner{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-responsive-lg);padding-bottom:var(--rvt-spacing-responsive-2xl)}
 .rvt-hero-profile--default .rvt-hero-profile__inner{padding-bottom:var(--rvt-spacing-responsive-4xl);border-bottom:var(--rvt-border-width-thin) solid transparent}
-/* The bottom rule runs edge to edge, past the side padding on both sides (2026-12-01).
-   Drawn in the border's own space (so the height matches Figma), stretched 100vw each way and clipped at the page edge. Beside a side menu it stops at the menu's border. */
-.rvt-hero-profile--default .rvt-hero-profile__inner::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
+/* The bottom rule starts flush with the content on the left and runs past the side padding to the right page edge (Jenn 12/24, matches the spec;
+   2026-12-01 it ran edge to edge). With a side menu it never reaches the menu. Drawn in the border's own space (so the height matches Figma). */
+.rvt-hero-profile--default .rvt-hero-profile__inner::after{content:"";position:absolute;left:0;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
 #app:has(.rvt-hero-profile--default){overflow-x:clip}
 #app:has(.rvt-hero-statement){overflow-x:clip} /* full-bleed photos (2026-12-11) never add a sideways scroll */
 .rvt-hero-profile__media{flex:none;display:flex;align-items:flex-end}
@@ -3506,8 +3505,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 /* Footer lines run full width on both sides in layouts (2026-12-04): from the window's left edge (or the side menu's border) to the window's right edge. */
 .lp-band--footer .rvt-footer::before,.lp-band--footer .rvt-footer__bottom::before,.lp-band--footer .rvt-footer__resources::after{left:-100vw}
 @media (min-width:1024px){body.has-rail .lp-band--footer .rvt-footer::before,body.has-rail .lp-band--footer .rvt-footer__bottom::before,body.has-rail .lp-band--footer .rvt-footer__resources::after{left:calc(var(--gutter-l) * -1)}}
-/* Hero bottom rule beside a side menu (2026-12-01; layouts with side navigation and the dochub's own examples): runs left through the page gutter to meet the menu's border, like the footer's top border, and never crosses the menu. */
-@media (min-width:1024px){body.has-rail .rvt-hero-callout__inner::after,body.has-rail .rvt-hero-profile--default .rvt-hero-profile__inner::after{left:calc(var(--gutter-l) * -1)}}
+/* Hero bottom rule beside a side menu (Jenn 12/24): starts flush with the content, like everywhere else, so it reads as part of the main column and never meets the menu's border. (2026-12-01 to 12/24 it ran left to the menu.) */
 /* Image hub in a layout (2026-12-01): lines up with the content on the left and runs into the right margin, so photos sit a little wider than the text.
    Without the side menu it runs spacing/responsive/md into the margin (1320px wide on a 1440 page). Beside the side menu it runs spacing/16 (1092px on a 1440 page),
    so it stops 24px from the window edge, the same as the logo and side menu sit from the left edge. Ratios stay 2:1 and 1:1. Mobile is unchanged. Image Production Template frames match these sizes (export at 1x). */
