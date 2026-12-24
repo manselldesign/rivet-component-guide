@@ -87,9 +87,9 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Corner radius | 0 | 0 |
 | Selected label | `action/lg/strong` or `action/sm/strong`, `component/tabs/text-selected` | Same |
 | Selected fill | `background/brand` | Same |
-| Hover (unselected tab) | Fill `background/tint`, label stays `text/strong`, 1px `border/default` stays. The selected tab does not change on hover | Fill `component/tabs/background-hover`, label `component/tabs/text-hover` (crimson label in Light; label unchanged in Dark and Crimson). The selected tab does not change on hover |
+| Hover (unselected tab) | Fill `background/tint`, label stays `text/strong`, 1px `border/default` stays. The selected tab does not change on hover | Fill `background/tint` and a 2px label underline; label stays `text/strong`. Same in every theme, and the underline still shows in high-contrast mode. The selected tab does not change on hover |
 | Selection motion | Fill and label fade to the new tab, 150ms ease-out | The selected look (`background/brand` fill with the strong `component/tabs/text-selected` label) slides as one piece to the new tab with an even ease-in-out: 400ms, `cubic-bezier(0.45, 0, 0.2, 1)`. It starts gently, glides, and lands softly, with no overshoot or bounce, so the motion stays calm for people sensitive to movement. The fill matches the tab's exact edges, and the label color changes exactly where the fill passes. Build it as a copy of the labels in the selected style, laid over the tabs and cropped to the selected tab. Slide the crop by moving layers only (`transform`), not by redrawing them (avoid animating `clip-path`, `width` or `left`), so the motion stays smooth even while the page is swapping theme colors. Labels outside the fill always stay regular `text/strong`. Theme colors swap at once with the page. With reduced motion turned on, it moves straight to the new tab with no slide. |
-| Hover during a switch | Not applicable | The moment the selection changes, every tab drops its hover fill and the selected tab has no fill of its own, so only the indicator shows. Hover stays off until the slide ends and the pointer moves again. Hover only applies on devices with a mouse or trackpad, so it never sticks after a tap |
+| Hover during a switch | Not applicable | The moment the selection changes, every tab drops its hover fill and underline and the selected tab has no fill of its own, so only the indicator shows. Hover stays off until the slide ends and the pointer moves again. Hover only applies on devices with a mouse or trackpad, so it never sticks after a tap |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), drawn inside the tab's edge (offset −2px: minus `focus/ring-width`), so it never covers the tab next to it. Segmented tabs use the same inset ring | Same |
 
 ### Tabs
@@ -106,7 +106,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Panel list (optional) | `body/sm/regular` (16 / 24px), `text/default`; 6px square bullet `icon-color/brand` at `spacing/24`, `spacing/8` to the text; nested items at `spacing/responsive/md` (40px) with a 1px outline bullet; `spacing/24` between items | Same, nested items at `spacing/responsive/md` (32px) |
 | Segmented group height | 40px total (32px tabs + 4px padding top and bottom); the border is drawn inside and doesn't add to it | Same |
 | Segmented group padding | `spacing/4` all sides (4px) | Same |
-| Segmented group fill and border | `background/tint`, 1px `component/input/border`, drawn inside | Same |
+| Segmented group fill and border | No fill (sits on the page color, like a text input), 1px `component/input/border`, drawn inside | Same |
 | Segmented tabs | Hug their label, no gap | Same |
 | Segmented label (optional) | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `text/strong`, `spacing/8` (8px) above the tab group. Same as the text input label. Give it an `id` and point the tablist's `aria-labelledby` at it. With no visible label, use `aria-label` on the tablist instead | Same |
 
@@ -121,5 +121,5 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Panel padding** | 16px | 48px desktop (`spacing/responsive/lg`), 24px mobile (`spacing/responsive/xs`) | More padding |
 | **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |
 | **Panel body** | 16/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Larger text |
-| **Segmented tabs** | No example | Segmented type: 40px bar, 4px inset, `background/tint` fill, 1px `component/input/border` border, with a label above | Add the segmented type |
+| **Segmented tabs** | No example | Segmented type: 40px bar, 4px inset, no fill, 1px `component/input/border` border, with a label above | Add the segmented type |
 | **Mobile** | Tabs wrap 2 by 2 | Tabs stack in one column with 1px gaps | Stack on mobile |
