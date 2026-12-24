@@ -47,7 +47,21 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: items have square corners and a 1px `border/default` border. Items sit side by side in one row. Hover adds a `background/tint` fill. Focus adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`). The current page keeps its 1px border inside the item, (token `component/pagination/border-selected` = `border/brand-contrast`: crimson on Light, matching the fill; white on Dark and Crimson), so it is the same 32px size as the others; on Light it uses a `background/brand` fill and `text/inverse` text, on Dark and Crimson a `background/tint` fill and `text/strong` text (tokens `component/pagination/background-selected`, `text-selected` and `icon-selected` switch per theme). Arrows and the ellipsis use `icon-color/strong`. The ellipsis is not a link: no fill and no border, just the dots, and it shows only on a side where pages are skipped. On the first page, First and Back are left out, since there is nothing before it; on the last page, Forward and Last are left out. First and Last are icon-only, so their links carry the names "First page" and "Last page, page N" for screen readers.
+**Shared rules**
+
+- **Items:** square corners, 1px `border/default` border, side by side in one row
+- **Arrows and ellipsis:** `icon-color/strong`
+- **Ellipsis:** not a link: no fill, no border, just the dots. It shows only on a side where pages are skipped
+- **First and last page:** the first page leaves out First and Back, since there is nothing before it. The last page leaves out Forward and Last
+- **Screen readers:** First and Last are icon-only, so their links carry the names "First page" and "Last page, page N"
+- **Current page tokens:** `component/pagination/background-selected`, `text-selected` and `icon-selected` switch per theme. `component/pagination/border-selected` = `border/brand-contrast`, drawn inside, so the current page stays 32px like the others
+
+| State | Fill | Border | Text and icons |
+| --- | --- | --- | --- |
+| **Hover** | `background/tint` | No change | No change |
+| **Focus** | No change | Adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | No change |
+| **Current page, Light** | `background/brand` | 1px, crimson (matches the fill) | `text/inverse` |
+| **Current page, Dark and Crimson** | `background/tint` | 1px, white | `text/strong` |
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

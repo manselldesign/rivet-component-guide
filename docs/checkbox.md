@@ -67,7 +67,24 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. Each option hugs its text (the click target is the box or circle plus its label); Inline options sit side by side and wrap to the next line, `spacing/12` (12px) between lines.
 
-Shared rules: Box 20 × 20px, no radius, set `spacing/2` (2px) down so it centers on the first line of the label. Unchecked: 1px `border/strong` border drawn inside, no fill. Checked: `background/brand` fill, 1px `border/accent` border, 16px check icon in `icon-color/knockout`. Disabled: box at 40% opacity, checked or unchecked; a disabled unchecked box shows a 16px minus icon in `icon-color/strong`. Focus: 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the box (`focus/ring-offset`). Hover (150ms ease-out fade): an unchecked box fills with `background/tint`; a checked or indeterminate box turns `background/accent-strong`. No hover when disabled. Indeterminate (set in code with `input.indeterminate = true` on a "select all" box): `background/brand` fill, 1px `border/accent` border, 16px minus icon in `icon-color/knockout`; screen readers announce it as "mixed". Label, status message, helper text and spacing match every other form field. No separate Mobile values.
+**Shared rules**
+
+- **Box:** 20 × 20px, no radius, set `spacing/2` (2px) down so it centers on the first line of the label
+- **Indeterminate:** set in code with `input.indeterminate = true` on a "select all" box. Screen readers announce it as "mixed"
+- **Hover:** 150ms ease-out fade. No hover when disabled
+- **Field parts:** label, status message, helper text and spacing match every other form field
+- **Mobile:** same values as Desktop
+
+| State | Fill | Border | Icon |
+| --- | --- | --- | --- |
+| **Unchecked** | None | 1px `border/strong`, drawn inside | None |
+| **Checked** | `background/brand` | 1px `border/accent` | 16px check, `icon-color/knockout` |
+| **Indeterminate** | `background/brand` | 1px `border/accent` | 16px minus, `icon-color/knockout` |
+| **Hover, unchecked** | `background/tint` | Same as Unchecked | None |
+| **Hover, checked or indeterminate** | `background/accent-strong` | No change | No change |
+| **Focus** | No change | Adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the box (`focus/ring-offset`) | No change |
+| **Disabled, unchecked** | Box at 40% opacity | Box at 40% opacity | 16px minus, `icon-color/strong` |
+| **Disabled, checked** | Box at 40% opacity | Box at 40% opacity | Same as Checked |
 
 | Element | Default | Inline |
 | --- | --- | --- |

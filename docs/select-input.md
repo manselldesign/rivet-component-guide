@@ -70,7 +70,21 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
 
-Shared rules: No fill and no radius, with a 1px `component/input/border` border on all sides. Value text is `component/input/text`. Both icons are 16px and `component/input/icon`. Focus adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the field (`focus/ring-offset`). Hover fills the field with `background/tint`, with a 150ms ease-out fade. Disabled: the field (border, value and icons) at 40% opacity with `cursor: not-allowed`, no hover or focus; the label, helper text and status message stay at full strength. The label is `text/strong` with a `text/required` asterisk. Status messages use `rvt-alert` (Inline) and sit between the label and the helper text, `spacing/8` (8px) above and below. Helper text is `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the field. Sizes don't change on Mobile.
+**Shared rules**
+
+- **Field:** no fill, no radius, 1px `component/input/border` border on all sides
+- **Value:** `component/input/text`
+- **Icons:** both 16px, `component/input/icon`
+- **Label:** `text/strong`, with a `text/required` asterisk
+- **Status messages:** `rvt-alert` (Inline), between the label and the helper text, `spacing/8` (8px) above and below
+- **Helper text:** `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the field
+- **Mobile:** sizes don't change
+
+| State | Field |
+| --- | --- |
+| **Hover** | Fills with `background/tint`, 150ms ease-out fade |
+| **Focus** | Adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the field (`focus/ring-offset`) |
+| **Disabled** | Border, value and icons at 40% opacity, `cursor: not-allowed`, no hover or focus. Label, helper text and status message stay at full strength |
 
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
@@ -83,7 +97,15 @@ Shared rules: No fill and no radius, with a 1px `component/input/border` border 
 
 ### Status messages
 
-Shared rules: The status message is an `rvt-alert` (Type Inline, Breakpoint Desktop) for every intent except Normal. It spans the field's full width and is the same at every size. Padding is `spacing/4` (4px) on all sides and the 1px border is drawn inside, so a one-line message is 32px tall. There's a `spacing/4` gap (4px) between the icon and message. The message is `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`. Links are `link/xs/regular` (14 / 20px), underlined. The status icon is a 24px badge with a 12px glyph.
+**Shared rules**
+
+- **Component:** `rvt-alert` (Type Inline, Breakpoint Desktop) for every intent except Normal
+- **Width:** spans the field's full width, the same at every size
+- **Padding:** `spacing/4` (4px) on all sides. The 1px border is drawn inside, so a one-line message is 32px tall
+- **Icon to message:** `spacing/4` (4px) gap
+- **Message:** `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`
+- **Links:** `link/xs/regular` (14 / 20px), underlined
+- **Status icon:** 24px badge with a 12px glyph
 
 | Element | Info | Success | Warning | Danger |
 | --- | --- | --- | --- | --- |

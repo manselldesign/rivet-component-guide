@@ -56,7 +56,15 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. The button and file chips hug their text.
 
-Shared rules: Button is `rvt-button` (Type Form, Tone Strong, Size Medium: `component/button/height-medium`, 40px tall on Desktop and Mobile). Status is `rvt-badge` (Intent Warning, Tone Normal). Each file chip is `rvt-button` (Type Form, Tone Normal, Size X-small) with a close icon that removes the file. Helper text is on by default, the same as other form fields. Disabled: the button is disabled (`rvt-button` at 40% opacity, `cursor: not-allowed`); the label, helper text and status badge stay at full strength. No outer padding on any breakpoint: the field fills its container and the page provides the side margins. Label, helper text and spacing match every other form field.
+**Shared rules**
+
+- **Button:** `rvt-button` (Type Form, Tone Strong, Size Medium: `component/button/height-medium`, 40px tall on Desktop and Mobile)
+- **Status:** `rvt-badge` (Intent Warning, Tone Normal)
+- **File chips:** `rvt-button` (Type Form, Tone Normal, Size X-small), with a close icon that removes the file
+- **Helper text:** on by default, like other form fields
+- **Disabled:** the button is disabled (`rvt-button` at 40% opacity, `cursor: not-allowed`). The label, helper text and status badge stay at full strength
+- **Padding:** none on any breakpoint. The field fills its container and the page sets the side margins
+- **Field parts:** label, helper text and spacing match every other form field
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
