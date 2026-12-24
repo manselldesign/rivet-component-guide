@@ -8475,7 +8475,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   async function renderTextStyles(jumpTo = null) {
     document.title = 'Foundations · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Foundations', intro: 'The type scale, page containers and reading widths, theming, and how the tokens are organized.',
-      actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a><a class="btn" href="#figma-code-report">Figma vs. code report${icon('arrowRight')}</a>`}) + `
+      actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a><a class="btn" href="#figma-code-report">Figma vs. code report${icon('arrowRight')}</a><a class="btn" href="#naming-map">Naming map${icon('arrowRight')}</a>`}) + `
       <main class="wrap detail"><article class="doc"><div class="prose" id="prose"><p class="load">Loading…</p></div></article></main>`;
     const prose = document.getElementById('prose');
     try {
@@ -8504,6 +8504,26 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       if (hashSlug() !== 'figma-code-report') return;
       prose.innerHTML = DOMPurify.sanitize(marked.parse(reportMd.replace(/^# .*\n/, ''), {gfm: true, breaks: false}));
       enhance(prose);
+    } catch (e) { prose.innerHTML = '<p>This page could not be loaded. Try reloading the page.</p>'; }
+  }
+
+  /* ---------- Naming map (guides/naming-map.md): Figma property -> code attribute, per component (Phase 4, 2026-12-24) ---------- */
+  let namingMd = null;
+  async function renderNamingMap() {
+    document.title = 'Naming map · Rivet 3 Guide';
+    app.innerHTML = hero({crumbs: [{label: 'Foundations', href: '#foundations'}, {label: 'Naming map'}], title: 'Naming map', intro: 'How each Figma property becomes code: an attribute, native HTML or CSS. Figma sets the values; code sets the final names.',
+      actions: `<a class="btn" href="#figma-code-report">Figma vs. code report${icon('arrowRight')}</a>`}) + `
+      <main class="wrap detail"><article class="doc"><div class="prose" id="prose"><p class="load">Loading…</p></div></article></main>`;
+    const prose = document.getElementById('prose');
+    try {
+      if (!namingMd) { const r = await fetch('guides/naming-map.md', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); namingMd = await r.text(); }
+      if (hashSlug() !== 'naming-map') return;
+      prose.innerHTML = DOMPurify.sanitize(marked.parse(preprocess(namingMd), {gfm: true, breaks: false}));
+      enhance(prose);
+      /* #naming-map/<component slug> opens on that component's table */
+      const sub = hashSub();
+      if (sub) { const h = [...prose.querySelectorAll('h3')].find(x => x.nextElementSibling && x.nextElementSibling.querySelector(`a[href="#${CSS.escape(sub)}"]`));
+        if (h) requestAnimationFrame(() => { h.setAttribute('tabindex', '-1'); h.scrollIntoView({behavior: 'auto', block: 'start'}); h.focus({preventScroll: true}); }); }
     } catch (e) { prose.innerHTML = '<p>This page could not be loaded. Try reloading the page.</p>'; }
   }
 
@@ -8660,11 +8680,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   function route() {
     const slug = hashSlug();
     const c = slug && (list.find(x => x.slug === slug) || layouts.find(x => x.slug === slug));
-    const onDoc = slug !== 'token-changes' && slug !== 'figma-code-report' && !!c;
+    const onDoc = slug !== 'token-changes' && slug !== 'figma-code-report' && slug !== 'naming-map' && !!c;
     /* Header links and the side menu follow the section you are in. */
     const inLayouts = slug === 'layouts' || !!(c && c.layout);
     /* Foundations (#foundations; the old #text-styles and #token-details links still work) and the token guide it links to. */
-    const inFoundations = FOUNDATION_SLUGS.includes(slug) || slug === 'token-changes' || slug === 'figma-code-report';
+    const inFoundations = FOUNDATION_SLUGS.includes(slug) || slug === 'token-changes' || slug === 'figma-code-report' || slug === 'naming-map';
     /* aria-current="page" on the section's own page (Home for Components, the Layouts index for Layouts), "true" deeper inside it. */
     const isHome = slug === '' || (!c && !inLayouts && !inFoundations && slug !== 'components');
     const section = isHome ? null : inFoundations ? 'foundations' : inLayouts ? 'layouts' : 'components';
@@ -8682,7 +8702,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (slug === 'figma-code-report') renderReport(); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details' ? /^token/i : slug === 'before-after' ? /^before and after/i : null); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
+    if (slug === 'figma-code-report') renderReport(); else if (slug === 'naming-map') renderNamingMap(); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details' ? /^token/i : slug === 'before-after' ? /^before and after/i : null); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
     window.scrollTo(0, 0);
   }
 
