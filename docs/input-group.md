@@ -22,7 +22,7 @@ Joins a text field with a button or fixed label, like a search box with a "Searc
 - **Button:** The field ends or starts with an action button, like "Search" or "Subscribe"
 - **Label:** The field ends or starts with fixed text people don't type, like "@iu.edu"
 
-### Append
+### Position
 - **Append:** The button or label sits after the field. Use it in most cases
 - **Prepend:** The button or label sits before the field, like "https://"
 
