@@ -6319,15 +6319,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           ${t.year ? `<span class="rvt-calendar-tile__year" aria-hidden="true">${esc(t.year)}</span>` : ''}
         </time><span class="rvt-calendar-tile-item__label" aria-hidden="true">${esc(t.tag)}</span></li>`).join('')}</ul>`
     },
-    /* rvt-callout: Orientation and Layout share the type dropdown (Figma order: Left Sticker, Left Avatar, Top Sticker, Top Avatar); Tone (Strong, Normal) is the radio, like Style.
-       Each type is capped at its Breakpoint=Desktop frame width: Left 1400px, Top 950px. Under 800px wide the callout switches to its Mobile (stacked) layout. */
+    /* rvt-callout: Orientation and Layout share the type dropdown (Figma order: Horizontal Sticker, Horizontal Avatar, Vertical Sticker, Vertical Avatar); Tone (Strong, Normal) is the radio, like Style.
+       Each type is capped at its Breakpoint=Desktop frame width: Horizontal 1400px, Vertical 950px. Under 800px wide the callout switches to its Mobile (stacked) layout. */
     callout: {
-      maxWidth: 1400, // Figma rvt-callout, Breakpoint=Desktop, Orientation=Left frame width
+      maxWidth: 1400, // Figma rvt-callout, Breakpoint=Desktop, Orientation=Horizontal frame width
       variants: [
-        {id: 'left-sticker', label: 'Left, Sticker'},
-        {id: 'left-avatar', label: 'Left, Avatar'},
-        {id: 'top-sticker', label: 'Top, Sticker', maxWidth: 950}, // Figma rvt-callout, Breakpoint=Desktop, Orientation=Top frame width
-        {id: 'top-avatar', label: 'Top, Avatar', maxWidth: 950}
+        {id: 'left-sticker', label: 'Horizontal, Sticker'},
+        {id: 'left-avatar', label: 'Horizontal, Avatar'},
+        {id: 'top-sticker', label: 'Vertical, Sticker', maxWidth: 950}, // Figma rvt-callout, Breakpoint=Desktop, Orientation=Vertical frame width
+        {id: 'top-avatar', label: 'Vertical, Avatar', maxWidth: 950}
       ],
       option: {id: 'tone', label: 'Tone', choices: [
         {id: 'strong', label: 'Strong'},

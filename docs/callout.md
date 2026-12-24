@@ -29,8 +29,8 @@ A highlighted box for one thing on a page, like a deadline, a featured program o
 - **Avatar:** A person's photo. Use when the message is about someone, like "Meet your advisor"
 
 ### Orientation
-- **Left:** Picture beside the text. Use in wide areas of the page
-- **Top:** Picture above the text. Use in narrower columns
+- **Horizontal:** Picture beside the text. Use in wide areas of the page
+- **Vertical:** Picture above the text. Use in narrower columns
 
 ## Writing tips
 - **Title:** Under 40 characters
@@ -67,8 +67,8 @@ In a page layout: the callout has no outside space and is an open component. It 
 | Container padding | `spacing/responsive/3xl` (80px) all sides | `spacing/responsive/xs` (24px) top and sides, `spacing/responsive/md` (32px) bottom |
 | Sticker | 80px, Crimson, with container | 64px, Crimson, with container |
 | Avatar | `rvt-avatar` 80px, same size as the sticker | `rvt-avatar` 64px, same size as the sticker |
-| Media-to-text gap | Left: `spacing/responsive/xs` (32px). Top: `spacing/24` (24px) | `spacing/20` (20px) |
-| Text column offset (Left only) | `spacing/8` above | None |
+| Media-to-text gap | Horizontal: `spacing/responsive/xs` (32px). Vertical: `spacing/24` (24px) | `spacing/20` (20px) |
+| Text column offset (Horizontal only) | `spacing/8` above | None |
 | Eyebrow (tag) | `tag/sm/caps` (12 / 16px), `font/tracking/xl` (2px), `spacing/4` below | Same |
 | Title | `display/xs/strong` (26 / 32px, weight 700, width 100% `font/width/normal`) | `display/xs/strong` (20 / 24px) |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `spacing/12` (12px) above, max width `layout/reading-width` (800px) | Same |
@@ -93,9 +93,9 @@ Where the current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticap
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Inner padding** | 64px all sides; 24px on mobile | 80px desktop (`spacing/responsive/3xl`, not in Rivet core yet); mobile 24px top/sides, 32px bottom | Increase; add responsive token |
-| **Width** | Inner box max 75% of the row, centred, border on the full row | Top orientation: box 950px wide at most, text max 850px. Left orientation: fills the content width | Replace the 75% rule with the 950px box (Top) and full content width (Left) |
+| **Width** | Inner box max 75% of the row, centred, border on the full row | Vertical: box 950px wide at most, text max 850px. Horizontal: fills the content width | Replace the 75% rule with the 950px box (Vertical) and full content width (Horizontal) |
 | **Sticker size** | 64px | 80px desktop, 64px mobile | Larger sticker on desktop |
-| **Sticker to text** | 32px | Top: 24px (`spacing/24`), 20px mobile; Left: 32px (`spacing/responsive/xs`) | Use 24px when stacked |
+| **Sticker to text** | 32px | Vertical: 24px (`spacing/24`), 20px mobile; Horizontal: 32px (`spacing/responsive/xs`) | Use 24px when stacked |
 | **Eyebrow to title** | 8px | 4px (`spacing/4`) | Reduce |
 | **Title** | 29/32, weight 750 | `display/xs/strong` 26/32 desktop, 20/24 mobile, 700 | Smaller title, scales on mobile |
 | **Title to description** | 16px | 12px (`spacing/12`) | Reduce |

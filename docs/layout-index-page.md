@@ -173,6 +173,6 @@ Check these before the page goes live.
 | Billboards | Two, `spacing/responsive/2xl` apart: the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, 48px apart |
 | News cards | Section intro (Default card grid, Centered): meta, title and button, centered, `spacing/responsive/xs` above the cards. Three `rvt-card-news` (Image, Outlined), `spacing/16` apart, with the external link arrow and date, no tag badges. Under 900px: two across. Under 600px: stacked | Stacked, 24px apart |
 | Quote | Impact without side navigation; Compact beside it. Background edge to edge, content flush left. Crimson on a Light page; follows the page on Dark and Crimson | Impact |
-| Callout | Sticker, Strong, Left. Title is `h2` | Stacked |
+| Callout | Sticker, Strong, Horizontal. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, "Quick links" eyebrow, links only. Always last before the footer | Stacked |
 | Footer | Takes the footer block theme (Light here), picked on each page. With side navigation: from the menu border to the window edge, content at the page gutter. Without: spans the window, `spacing/24` gutter, flush left with the header lockup | Page gutter |
