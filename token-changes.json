@@ -2530,7 +2530,7 @@
             },
             "replaces": null,
             "action": "removed from Figma",
-            "figmaChange": "2026-10-30: added in Figma. Fill of an unselected tab item on hover. Light uses background/strong; Dark and Crimson use background/muted because background/strong is the same color as the tab group's background/tint there. 2026-12-24: removed from Figma. Segmented tab hover now uses background/tint plus a 2px label underline in every theme (label stays text/strong), and the tab group has no fill."
+            "figmaChange": "2026-10-30: added in Figma. Fill of an unselected tab item on hover. Light uses background/strong; Dark and Crimson use background/muted because background/strong is the same color as the tab group's background/tint there. 2026-12-24: removed from Figma. Segmented tab hover is now a 2px label underline with no fill in every theme (label stays text/strong), and the tab group has no fill."
           },
           {
             "name": "component/tabs/text-hover",
@@ -2545,7 +2545,7 @@
             },
             "replaces": null,
             "action": "removed from Figma",
-            "figmaChange": "2026-10-30: added in Figma. Label color of an unselected tab item on hover: crimson in Light, unchanged (text/strong) in Dark and Crimson. 2026-12-24: removed from Figma. Segmented tab hover now uses background/tint plus a 2px label underline in every theme (label stays text/strong), and the tab group has no fill."
+            "figmaChange": "2026-10-30: added in Figma. Label color of an unselected tab item on hover: crimson in Light, unchanged (text/strong) in Dark and Crimson. 2026-12-24: removed from Figma. Segmented tab hover is now a 2px label underline with no fill in every theme (label stays text/strong), and the tab group has no fill."
           },
           {
             "name": "component/avatar/foreground",

@@ -705,7 +705,7 @@ body.is-frame .site-header__builder{display:none}
    Group: 40px tall in total on every screen: spacing/4 padding around 32px tabs, no fill (sits on the page color), and a 1px component/input/border line drawn inside
    (inset shadow), so the border doesn't add to the height. Tabs hug their label, no gap, 0 radius.
    Label: spacing/16 sides, action/lg/regular text/strong; selected = action/lg/strong + component/tabs/text-selected on background/brand.
-   Hover (unselected tabs) = background/tint fill + 2px label underline, label stays text/strong (same in every theme; the underline also shows in high-contrast mode). */
+   Hover (unselected tabs) = 2px label underline, no fill, label stays text/strong (same in every theme; the underline also shows in high-contrast mode). */
 /* rvt-tabs, Segmented: optional field label, same as rvt-text-input: heading/sm/strong (16/20), text/strong, spacing/8 above the tab group */
 .rvt-tabs__label{display:block;margin:0 0 var(--rvt-spacing-8);font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-strong)}
 .rvt-tabs--segmented{position:relative;isolation:isolate;display:inline-flex;flex-wrap:wrap;padding:var(--rvt-spacing-4);gap:0;margin:0;background:transparent;border:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border)}
@@ -716,7 +716,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-tabs__tab::after{content:attr(data-label);display:block;height:0;overflow:hidden;visibility:hidden;font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);pointer-events:none}
 /* Hover applies to unselected tabs only; the selected tab keeps its brand fill and selected-text color. */
 /* Hover only on devices with a real pointer (no sticky hover after a tap), and never while the selection is switching. */
-@media (hover:hover){.rvt-tabs--segmented:not(.is-switching) .rvt-tabs__tab:not([aria-selected="true"]):hover{background:var(--rvt-background-tint);color:var(--rvt-text-strong);text-decoration-line:underline;text-decoration-thickness:2px;text-underline-position:from-font}}
+@media (hover:hover){.rvt-tabs--segmented:not(.is-switching) .rvt-tabs__tab:not([aria-selected="true"]):hover{color:var(--rvt-text-strong);text-decoration-line:underline;text-decoration-thickness:2px;text-underline-position:from-font}}
 .rvt-tabs__tab[aria-selected="true"]{background:var(--rvt-background-brand);color:var(--rvt-component-tabs-text-selected);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);}
 .rvt-tabs__tab:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:calc(-1 * var(--rvt-focus-ring-width));position:relative;z-index:2}
 /* Selection motion: the selected look (background/brand fill + action/strong component/tabs/text-selected label) is one layer that sits on
@@ -726,7 +726,7 @@ body.is-frame .site-header__builder{display:none}
    page is busy swapping theme colors. Switching slides that crop window to the new tab with an even ease-in-out
    (400ms, cubic-bezier(0.45,0,0.2,1): starts gently, glides, and lands softly with no overshoot or bounce). The labels underneath never change color, so the label color flips exactly at the moving edge and nothing
    fades out of step. The layer is sized to the tab's exact box, so it always lines up with the tab edge.
-   Hover: when the selection changes, every tab drops its hover fill at once and hover stays off until the slide ends and the pointer
+   Hover: when the selection changes, every tab drops its hover underline at once and hover stays off until the slide ends and the pointer
    moves again. Theme colors swap at once with the rest of the page (no fade).
    The layer is added by script; until then the selected tab carries its own fill. Reduced motion: the layer jumps. */
 .rvt-tabs__indicator{z-index:2;pointer-events:none;opacity:0}
