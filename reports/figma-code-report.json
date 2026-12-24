@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma vs. code difference report",
-  "generated": "2026-12-18 16:08 UTC (token rows updated 2026-12-23: merges, code syntax)",
+  "generated": "2026-12-18 16:08 UTC (token rows updated 2026-12-23: merges, code syntax; 2026-12-24: lockup tokens)",
   "sources": {
     "figma": "Rivet 3 Components (h8vuH2kAA3FkJlUEitXK9t), snapshot synced 2026-12-18T15:40Z",
     "core": "@rivet-iu/core 3.0.0-alpha.13",
@@ -19,7 +19,7 @@
   "summary": {
     "tokens": {
       "Match": 40,
-      "Missing in code": 195,
+      "Missing in code": 197,
       "Same value, different name": 83,
       "Different name and value": 13,
       "Value differs": 3
@@ -48,7 +48,7 @@
       "Different name and value": 2
     },
     "Component colors": {
-      "Missing in code": 68
+      "Missing in code": 70
     },
     "Type sizes": {
       "Missing in code": 6,
@@ -4707,6 +4707,36 @@
       "status": "Missing in code",
       "detail": null,
       "note": "Larger moves that start and settle smoothly."
+    },
+    {
+      "family": "Component colors",
+      "figma": "component/lockup/tab",
+      "figmaCss": "--rvt-component-lockup-tab",
+      "figmaValue": {
+        "light": "#990000",
+        "dark": "#ffffff",
+        "crimson": "#ffffff"
+      },
+      "codeName": null,
+      "codeValue": null,
+      "status": "Missing in code",
+      "detail": null,
+      "note": "Added 2026-12-24: logo lockup follows the theme."
+    },
+    {
+      "family": "Component colors",
+      "figma": "component/lockup/trident",
+      "figmaCss": "--rvt-component-lockup-trident",
+      "figmaValue": {
+        "light": "#ffffff",
+        "dark": "#990000",
+        "crimson": "#990000"
+      },
+      "codeName": null,
+      "codeValue": null,
+      "status": "Missing in code",
+      "detail": null,
+      "note": "Added 2026-12-24: logo lockup follows the theme."
     }
   ],
   "textStyles": [

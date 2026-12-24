@@ -10,7 +10,7 @@ Generated 2026-12-18 16:08 UTC · Figma snapshot 2026-12-18T15:40Z · `@rivet-iu
 | --- | --- |
 | Tokens: Match | 40 |
 | Tokens: Same value, different name | 83 |
-| Tokens: Missing in code | 195 |
+| Tokens: Missing in code | 197 |
 | Tokens: Different name and value | 13 |
 | Tokens: Value differs | 3 |
 | Text styles: Missing in code | 60 |
@@ -28,7 +28,7 @@ Families with the most differences, largest first. Each row in the tables below 
 | Family | Differences | Missing in code | Renamed or changed |
 | --- | --- | --- | --- |
 | Role (theme) colors | 82 of 82 | 50 | 32 |
-| Component colors | 78 of 78 | 78 | 0 |
+| Component colors | 80 of 80 | 80 | 0 |
 | Spacing | 34 of 34 | 9 | 25 |
 | Palette colors | 6 of 38 | 6 | 0 |
 | Type sizes | 22 of 22 | 6 | 16 |
@@ -97,7 +97,7 @@ Pages that spec a 150ms fade or transition on hover or focus (41): accordion, al
 | --- | --- | --- | --- | --- | --- | --- |
 | Palette colors | 32 |  |  |  | 6 |  |
 | Role (theme) colors |  | 30 |  | 2 | 50 |  |
-| Component colors |  |  |  |  | 78 |  |
+| Component colors |  |  |  |  | 80 |  |
 | Type sizes |  | 15 |  | 1 | 6 |  |
 | Line heights |  | 11 |  | 2 | 9 |  |
 | Font weight |  | 3 |  |  | 1 |  |
@@ -277,6 +277,8 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Component colors | `component/switch/track-on-hover` | light: #0d4a08, dark: #0d4a08, crimson: #0d4a08 | — |  | Missing in code |  |
 | Component colors | `component/switch/track-danger-hover` | light: #ab0723, dark: #ab0723, crimson: #ab0723 | — |  | Missing in code |  |
 | Component colors | `component/switch/knob-on` | light: #ffffff, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
+| Component colors | `component/lockup/tab` | light: #990000, dark: #ffffff, crimson: #ffffff | — |  | Missing in code | Added 2026-12-24: logo lockup tab, follows the theme. |
+| Component colors | `component/lockup/trident` | light: #ffffff, dark: #990000, crimson: #990000 | — |  | Missing in code | Added 2026-12-24: logo lockup trident, follows the theme. |
 | Type sizes | `type/size/11` | 11 | — |  | Missing in code |  |
 | Type sizes | `type/size/12` | 12 | `--rvt-size-12` | .75rem | Same value, different name |  |
 | Type sizes | `type/size/14` | 14 | `--rvt-size-14` | .875rem | Same value, different name |  |

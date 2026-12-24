@@ -35,7 +35,7 @@ These hold on every component, so the component tables below skip them.
 | State (Hover, Focus, Active, Disabled) | Native CSS states. No attribute | `:hover`, `:focus-visible`, `:active`, `disabled` |
 | Open, On, Selected | Native attributes. No attribute | `open`, `checked`, `aria-expanded`, `aria-current` |
 | Breakpoint (Desktop, Mobile) | CSS media or container queries. No attribute | — |
-| Color (Light, Crimson, Dark) | Theme class on the component or its section | `class="rvt-theme-crimson"` |
+| Theme mode (Light, Dark, Crimson), set on the frame. No component has a Color property | Theme class on the component or its section | `class="rvt-theme-crimson"` |
 
 **Values**
 
@@ -47,7 +47,7 @@ These hold on every component, so the component tables below skip them.
 
 ## Components
 
-Only properties that change how a component looks or works. Breakpoint, State, "Has …" toggles and text follow the shared rules.
+Only properties that change how a component looks or works. Breakpoint, theme, State, "Has …" toggles and text follow the shared rules.
 
 ### Alert
 
@@ -241,7 +241,6 @@ Code: `rvt-header` (v2, classes today). [Header page](#header)
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
 | Type | Default, App | `type="app"` | Proposed |
-| Color | Light, Crimson, Dark | Theme class: `rvt-theme-light`, `rvt-theme-crimson`, `rvt-theme-dark` | Proposed |
 
 ### Hero – Callout
 

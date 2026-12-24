@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -42,7 +42,7 @@
     "After that, Figma and code match 1:1. New tokens start in Figma; name suggestions go through 'namingSuggestions'."
   ],
   "summary": {
-    "themeColors": 164,
+    "themeColors": 166,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 83,
@@ -381,6 +381,15 @@
     {
       "component": "Badge, Alert, every component with icons",
       "change": "Token renames only (2026-12-23), no visual change: icon/* → icon-color/*, component/badge/{intent}-subtle-* → {intent}-*, default → normal, color/status/{intent}/* → color/{intent}/*. See figmaRenameHistory.codeSyntax20261223."
+    },
+    {
+      "component": "Header and logo lockup (2026-12-24)",
+      "change": "No change on Light. The header, its nav items and the logo lockup are one component each that follows the theme class (rvt-theme-light, rvt-theme-dark, rvt-theme-crimson); the Light/Crimson/Dark header and Default/Inverse lockup copies are gone. Two new tokens color the lockup so it flips by theme: crimson tab and white trident on Light, white tab and crimson trident on Dark and Crimson. Replace the theme-specific lockup rules with these two tokens.",
+      "use": {
+        "tab": "--rvt-component-lockup-tab",
+        "trident": "--rvt-component-lockup-trident",
+        "campus line": "--rvt-text-default"
+      }
     }
   ],
   "tokens": {
@@ -2861,6 +2870,36 @@
             "replaces": null,
             "action": "add (new)",
             "figmaChange": "2026-12-12: added in Figma. Knob behind the check when a switch is on: white on Light, cream on Dark and Crimson (same cream as the Strong button), so the check reads there."
+          },
+          {
+            "name": "component/lockup/tab",
+            "css": "--rvt-component-lockup-tab",
+            "light": "#990000",
+            "dark": "#ffffff",
+            "crimson": "#ffffff",
+            "cssValue": {
+              "light": "--rvt-background-brand-contrast",
+              "dark": "--rvt-background-brand-contrast",
+              "crimson": "--rvt-background-brand-contrast"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-24: added in Figma. The header's logo lockup is one component that follows the theme (the Default and Inverse lockups merged). Tab behind the trident: background/brand-contrast."
+          },
+          {
+            "name": "component/lockup/trident",
+            "css": "--rvt-component-lockup-trident",
+            "light": "#ffffff",
+            "dark": "#990000",
+            "crimson": "#990000",
+            "cssValue": {
+              "light": "--rvt-color-base-ultra-light",
+              "dark": "--rvt-color-brand-main",
+              "crimson": "--rvt-color-brand-main"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-24: added in Figma. The header's logo lockup is one component that follows the theme (the Default and Inverse lockups merged). Trident: white on Light, crimson on Dark and Crimson."
           }
         ]
       }

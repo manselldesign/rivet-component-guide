@@ -23,10 +23,10 @@ The bar at the top of every page with the IU logo, the site's name, the main lin
 - **Default:** Websites, like a school, department or program site
 - **App:** Web applications people sign in to. It adds a button with the person's initials for their account and a Log out button
 
-### Color
-- **Light:** On most sites. White background with dark links
-- **Crimson:** When the site should feel bold and official, like a campus home page
-- **Dark:** On sites or pages set to the Dark theme. Near-black background with light links
+### Theme
+- **Light:** Most sites. White background with dark links
+- **Crimson:** Sites that should feel bold and official, like a campus home page
+- **Dark:** Pages set to the Dark theme. Near-black background with light links
 
 ### Logo lockup
 - **Campus:** "Indiana University" with the campus name below, like "Bloomington"
@@ -70,13 +70,14 @@ Check these before the page goes live. Each one names who owns it.
 
 - **Width:** full width, with a 1px `border/default` line along the bottom
 - **Focus:** every link and button gets a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the link or button (`focus/ring-offset`)
-- **Colors:** links, buttons and borders take their colors from the header's theme
+- **Theme:** the theme class on the header or its page (`rvt-theme-light`, `rvt-theme-dark`, `rvt-theme-crimson`) sets every color: background, links, buttons, borders and logo
 - **Types:** Default and App use the same layout. App swaps the buttons for an account button and has no button row on phones
 
-| Theme | Background |
-| --- | --- |
-| **Light** | `background/default` |
-| **Crimson** | `background/brand-strong` |
+| Theme | Background (`background/default`) | Logo tab (`component/lockup/tab`) | Trident (`component/lockup/trident`) | Logo text (`text/strong`) |
+| --- | --- | --- | --- | --- |
+| **Light** | White | Crimson | White | Near-black |
+| **Dark** | Near-black | White | Crimson | White |
+| **Crimson** | Crimson | White | Crimson | White |
 
 ### Header
 
@@ -101,7 +102,7 @@ Check these before the page goes live. Each one names who owns it.
 | Element | Spec |
 | --- | --- |
 | Which type | Campus is set in the CMS. For everything else, count the name's characters (spaces trimmed): 52 or fewer is Unit, more is Unit long |
-| Trident mark | 37 × 44px tab with a 25 × 32px trident centered. Default (Light): `background/brand-strong` tab, `icon-color/on-brand-fixed` trident. Inverse (Dark and Crimson): `icon-color/on-brand-fixed` tab, `background/brand-strong` trident |
+| Trident mark | 37 × 44px tab (`component/lockup/tab`) with a 25 × 32px trident centered (`component/lockup/trident`). Light: crimson tab, white trident. Dark and Crimson: white tab, crimson trident |
 | Mark to text | `spacing/6` (6px) |
 | Unit | "Indiana University" above the name, 2px apart |
 | Unit long | The name only |
@@ -109,7 +110,7 @@ Check these before the page goes live. Each one names who owns it.
 | Alignment | The text centers on the 44px tab. When it's taller than the tab, its top lines up with the tab's top and it grows down: `align-items: flex-start` on the lockup, `align-self: center` on the text column |
 | Trim | The text column is trimmed to the cap height at the top and the baseline at the bottom (`text-box`), so "centered" is centered by eye and "flush" is truly flush. Browsers without `text-box` show normal line spacing, a few pixels lower |
 | Campus | Unchanged: "Indiana University" over the campus name, centered on the tab |
-| Text color | `text/strong` for the name and "Indiana University", `text/default` for the campus name. Inverse: `text/on-brand-fixed` |
+| Text color | `text/strong` for the name and "Indiana University", `text/default` for the campus name. Both turn white on Dark and Crimson |
 
 ### Lockup type settings
 

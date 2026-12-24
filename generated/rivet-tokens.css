@@ -430,6 +430,8 @@
 	--rvt-component-table-header-background: var(--rvt-color-brand-main);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);
+	--rvt-component-lockup-tab: var(--rvt-background-brand-contrast);
+	--rvt-component-lockup-trident: var(--rvt-color-base-ultra-light);
 	/* Shadow colors: Light = base main #1F2528, Dark = #000000, Crimson = #300404, each at the opacity shown. Kept as values (Figma color tokens can't alias at a different opacity). */
 	--rvt-shadow-color-xs: rgb(31 37 40 / 10%);
 	--rvt-shadow-color-sm: rgb(31 37 40 / 12%);
@@ -591,6 +593,8 @@
 	--rvt-component-table-header-background: var(--rvt-color-base-ultra-dark);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);
+	--rvt-component-lockup-tab: var(--rvt-background-brand-contrast);
+	--rvt-component-lockup-trident: var(--rvt-color-brand-main);
 	--rvt-shadow-color-xs: rgb(0 0 0 / 18%);
 	--rvt-shadow-color-sm: rgb(0 0 0 / 24%);
 	--rvt-shadow-color-md: rgb(0 0 0 / 34%);
@@ -751,6 +755,8 @@
 	--rvt-component-table-header-background: var(--rvt-color-brand-ultra-dark);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);
+	--rvt-component-lockup-tab: var(--rvt-background-brand-contrast);
+	--rvt-component-lockup-trident: var(--rvt-color-brand-main);
 	--rvt-shadow-color-xs: rgb(48 4 4 / 18%);
 	--rvt-shadow-color-sm: rgb(48 4 4 / 24%);
 	--rvt-shadow-color-md: rgb(48 4 4 / 34%);
