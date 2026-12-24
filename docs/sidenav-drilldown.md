@@ -51,7 +51,15 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: The menu is 280px wide with a `background/default` fill and a 1px `border/default` line on its right edge, drawn inside the 280px so it takes no space. It has `spacing/40` padding on top (40px) and `spacing/24` on the sides and bottom (24px), which leaves 232px for content. Every size sits on the 4px grid: lines are drawn inside, never added. Every text style here uses width 110% (`--rvt-font-width-semi-expanded`). Underlines are 2px, at the font's own position. Sizes don't change on Mobile.
+**Shared rules**
+
+- **Width:** 280px, with a `background/default` fill
+- **Right edge:** 1px `border/default` line, drawn inside the 280px so it takes no space
+- **Padding:** `spacing/40` (40px) on top, `spacing/24` (24px) on the sides and bottom, which leaves 232px for content
+- **Grid:** every size sits on the 4px grid. Lines are drawn inside, never added
+- **Type:** every text style uses width 110% (`--rvt-font-width-semi-expanded`)
+- **Underlines:** 2px, at the font's own position
+- **Mobile:** sizes don't change
 
 | Element | Spec |
 | --- | --- |

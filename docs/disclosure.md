@@ -45,7 +45,13 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Focus puts a 2px `focus/ring-color` ring (`focus/ring-width`) 2px outside the title row button (`focus/ring-offset`), not around the opened text. 1px `border/default` border drawn inside (it doesn't add to the size: closed 56px, open 112px), no fill, no radius. The title row is a real button with `aria-expanded` and `aria-controls`; clicking it, or pressing Enter or Space, opens and closes it. The text slides open and closed (height and fade, 220ms ease-out, off for reduced motion); the arrow swaps, it doesn't spin. Padding drops to `spacing/16` under 768px; everything else is the same on Desktop and Mobile.
+**Shared rules**
+
+- **Box:** 1px `border/default` border drawn inside, so it doesn't add to the size (closed 56px, open 112px). No fill, no radius
+- **Title row:** a real button with `aria-expanded` and `aria-controls`. Clicking it, or pressing Enter or Space, opens and closes it
+- **Focus:** a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the title row button (`focus/ring-offset`), not around the opened text
+- **Motion:** the text slides open and closed (height and fade, 220ms ease-out, off for reduced motion). The arrow swaps; it doesn't spin
+- **Mobile:** padding drops to `spacing/16` under 768px. Everything else is the same on Desktop and Mobile
 
 | Element | Closed | Open |
 | --- | --- | --- |

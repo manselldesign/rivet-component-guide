@@ -48,7 +48,11 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: a 1px `border/default` line runs under the whole row and stays visible on hover. It starts flush with the content on the left and runs past the page padding to the right edge of the screen (only the right end scales infinitely). Each link hugs its text, so its width comes from the label plus padding. When the links don't fit, the row scrolls sideways (no visible scrollbar) all the way to the screen edge, with the last links fading out at the right edge while there's more to see.
+**Shared rules**
+
+- **Bottom line:** 1px `border/default` under the whole row, still visible on hover. It starts flush with the content on the left and runs past the page padding to the right edge of the screen (only the right end scales infinitely)
+- **Links:** each hugs its text, so its width is the label plus padding
+- **Overflow:** when the links don't fit, the row scrolls sideways (no visible scrollbar) to the screen edge, with the last links fading out at the right edge while there's more to see
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

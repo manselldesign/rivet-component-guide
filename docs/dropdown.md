@@ -59,7 +59,16 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Menus use `background/raised` fill, no radius, and sit `spacing/8` below what opens them. Hover, in every menu: `action/sm/regular`, `text/accent` (crimson on Light), underline. Selected item: `action/sm/strong`, `text/accent`, underline, sized so the bold doesn't shift the item. The selected item is always bold, in every state (default, hover and focus); every other item stays regular. App dropdowns use the same values on Desktop and Mobile; the Header type is Desktop only.
+**Shared rules**
+
+- **Menu:** `background/raised` fill, no radius, `spacing/8` below what opens it
+- **Selected item:** always bold, in every state (default, hover and focus), and sized so the bold doesn't shift the item. Every other item stays regular
+- **Mobile:** App dropdowns use the same values on Desktop and Mobile. The Header type is Desktop only
+
+| State | Text style | Color | Underline |
+| --- | --- | --- | --- |
+| **Hover (every menu)** | `action/sm/regular` | `text/accent` (crimson on Light) | Yes |
+| **Selected** | `action/sm/strong` | `text/accent` | Yes |
 
 Motion: opening fades in and moves 6px down into place in 300ms on `cubic-bezier(0.32, 0.08, 0.24, 1)`; closing is instant. Keep the menu on its own layer (`will-change: opacity, transform`) so the text doesn't flicker when the motion starts and ends. With reduced motion the menu just appears. The arrow swaps between down and up, it doesn't spin.
 

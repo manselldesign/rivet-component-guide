@@ -67,7 +67,14 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: circles are full round. The current step uses the strong weight and `aria-current="step"`. In the Default row every step gets the same width, so the circles are evenly spaced, and every label reserves the width of its bold version, so moving the current step never shifts the row. Steps without a status show their number; Success, Warning and Danger always show their icon (`rvt-check`, `rvt-minus`, `rvt-exclamation-mark`), so status never relies on color alone. Sizes don't change on Mobile. When the Default row doesn't fit, it scrolls sideways like Subnav: no scrollbar, it runs to the screen edge on Mobile, the scroll fade shows while there's more, and the current step starts in view.
+**Shared rules**
+
+- **Circles:** full round
+- **Current step:** strong weight and `aria-current="step"`
+- **Spacing:** in the Default row every step gets the same width, so the circles are evenly spaced. Every label reserves the width of its bold version, so moving the current step never shifts the row
+- **Status:** steps without a status show their number. Success, Warning and Danger always show their icon (`rvt-check`, `rvt-minus`, `rvt-exclamation-mark`), so status never relies on color alone
+- **Overflow:** when the Default row doesn't fit, it scrolls sideways like Subnav: no scrollbar, it runs to the screen edge on Mobile, the scroll fade shows while there's more, and the current step starts in view
+- **Mobile:** sizes don't change
 
 | Element | Default (row) | Vertical |
 | --- | --- | --- |

@@ -58,7 +58,19 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: lists fill their container. Items stack with `spacing/8` (8px) between them. Bullets are squares, filled for top-level items and a 1px outline for nested items, centered on the first line of the item. Nested lists sit inside their parent item, `spacing/8` below it, and nested ordered items count with lowercase letters, starting again at a. (`list-style: lower-alpha` or `counter(…, lower-alpha)`), so the two levels never look alike. Definition lists have no start indent. Default bullets use `icon-color/brand` and numbers `text/brand`. Alert bullets use `icon-color/default` and numbers `text/default`. Item text uses `text/default`.
+**Shared rules**
+
+- **Width:** lists fill their container
+- **Item spacing:** `spacing/8` (8px) between items
+- **Bullets:** squares, centered on the first line of the item. Filled for top-level items, a 1px outline for nested items
+- **Nested lists:** sit inside their parent item, `spacing/8` below it. Nested ordered items count with lowercase letters, starting again at a (`list-style: lower-alpha` or `counter(…, lower-alpha)`), so the two levels never look alike
+- **Definition lists:** no start indent
+- **Item text:** `text/default`
+
+| Type | Bullets | Numbers |
+| --- | --- | --- |
+| **Default** | `icon-color/brand` | `text/brand` |
+| **Alert** | `icon-color/default` | `text/default` |
 
 | Element | X-small | Small | Medium |
 | --- | --- | --- | --- |

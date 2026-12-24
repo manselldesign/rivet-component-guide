@@ -66,7 +66,17 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Focus on every link and button in the header is a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside it (`focus/ring-offset`). The header is full width with a 1px `border/default` line along the bottom. Light uses `background/default`; Crimson uses `background/brand-strong`. The colors of the links, buttons and borders come from the header's theme. Default and App use the same layout; App swaps the buttons for an account button and has no button row on phones.
+**Shared rules**
+
+- **Width:** full width, with a 1px `border/default` line along the bottom
+- **Focus:** every link and button gets a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the link or button (`focus/ring-offset`)
+- **Colors:** links, buttons and borders take their colors from the header's theme
+- **Types:** Default and App use the same layout. App swaps the buttons for an account button and has no button row on phones
+
+| Theme | Background |
+| --- | --- |
+| **Light** | `background/default` |
+| **Crimson** | `background/brand-strong` |
 
 ### Header
 

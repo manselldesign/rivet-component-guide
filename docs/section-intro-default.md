@@ -63,7 +63,13 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: the section intro has no outside space. The page sets the space above and below it (see the layout spacing rules). The tag, title and body are the shared intro block, also used by List hub (Text with links), so a change to one changes both. The intro and its content are one unit, so a CMS editor can't separate them. The content area holds one `rvt-card-grid` (intro off), one `rvt-list-hub` or one `rvt-stat-group`, or nothing. The button is `rvt-link`, sized to its label on Desktop and Mobile.
+**Shared rules**
+
+- **Outside space:** none. The page sets the space above and below it (see the layout spacing rules)
+- **Intro block:** the tag, title and body are the shared intro block, also used by List hub (Text with links), so a change to one changes both
+- **One unit:** the intro and its content are one unit, so a CMS editor can't separate them
+- **Content area:** one `rvt-card-grid` (intro off), one `rvt-list-hub` or one `rvt-stat-group`, or nothing
+- **Button:** `rvt-link`, sized to its label on Desktop and Mobile
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

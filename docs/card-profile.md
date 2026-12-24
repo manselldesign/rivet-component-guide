@@ -74,7 +74,16 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Shared rules: Outlined = 1px `border/default` border, no shadow, no radius. Raised = `shadow/sm`, no border. On hover anywhere on a Raised card the shadow deepens one step to `shadow/md` (150ms fade; instant with reduced motion). Both use `background/raised` fill. Hover, only when the pointer is on the name text: name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset), with a 150ms ease-out fade. Horizontal cards stack like Vertical on Mobile.
+**Shared rules**
+
+- **Fill:** `background/raised` on both types
+- **Hover on name:** only when the pointer is on the name text, the name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset), 150ms ease-out fade
+- **Mobile:** Horizontal cards stack like Vertical
+
+| Type | Border | Shadow | Radius | Hover (anywhere on the card) |
+| --- | --- | --- | --- | --- |
+| **Outlined** | 1px `border/default` | None | None | No change |
+| **Raised** | None | `shadow/sm` | None | Shadow deepens to `shadow/md`, 150ms fade, instant with reduced motion |
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
