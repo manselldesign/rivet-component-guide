@@ -8484,7 +8484,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       enhance(prose);
       if (jumpTo) {
         const h = [...prose.querySelectorAll('h2')].find(x => jumpTo.test(x.textContent));
-        if (h) { h.setAttribute('tabindex', '-1'); h.scrollIntoView({behavior: 'auto', block: 'start'}); h.focus({preventScroll: true}); }
+        /* Wait a frame: route() scrolls to the top right after this runs when the page is already cached. */
+        if (h) requestAnimationFrame(() => { h.setAttribute('tabindex', '-1'); h.scrollIntoView({behavior: 'auto', block: 'start'}); h.focus({preventScroll: true}); });
       }
     } catch (e) { prose.innerHTML = '<p>This page could not be loaded. Try reloading the page.</p>'; }
   }
