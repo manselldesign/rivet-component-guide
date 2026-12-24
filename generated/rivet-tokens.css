@@ -427,8 +427,6 @@
 	--rvt-component-list-hub-x-background: var(--rvt-color-base-main);
 	--rvt-component-list-marker: var(--rvt-color-brand-main);
 	--rvt-component-tabs-text-selected: var(--rvt-color-base-ultra-light);
-	--rvt-component-tabs-background-hover: var(--rvt-background-strong);
-	--rvt-component-tabs-text-hover: var(--rvt-text-accent);
 	--rvt-component-table-header-background: var(--rvt-color-brand-main);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);
@@ -590,8 +588,6 @@
 	--rvt-component-list-hub-x-background: var(--rvt-color-base-ultra-dark);
 	--rvt-component-list-marker: var(--rvt-color-brand-light);
 	--rvt-component-tabs-text-selected: var(--rvt-color-base-main);
-	--rvt-component-tabs-background-hover: var(--rvt-background-muted);
-	--rvt-component-tabs-text-hover: var(--rvt-text-strong);
 	--rvt-component-table-header-background: var(--rvt-color-base-ultra-dark);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);
@@ -752,8 +748,6 @@
 	--rvt-component-list-hub-x-background: var(--rvt-color-brand-extra-dark);
 	--rvt-component-list-marker: var(--rvt-color-brand-light);
 	--rvt-component-tabs-text-selected: var(--rvt-color-brand-dark);
-	--rvt-component-tabs-background-hover: var(--rvt-background-muted);
-	--rvt-component-tabs-text-hover: var(--rvt-text-strong);
 	--rvt-component-table-header-background: var(--rvt-color-brand-ultra-dark);
 	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
 	--rvt-component-table-header-text: var(--rvt-text-on-brand-fixed);

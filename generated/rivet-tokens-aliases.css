@@ -105,8 +105,6 @@
 	--rvt-component-card-feature-hover: var(--rvt-component-card-feature-arrow-background-hover);
 	--rvt-component-switch-danger-label: var(--rvt-component-switch-label-text-danger);
 	--rvt-component-switch-on-label: var(--rvt-component-switch-label-text-on);
-	--rvt-component-tabs-hover-background: var(--rvt-component-tabs-background-hover);
-	--rvt-component-tabs-hover-text: var(--rvt-component-tabs-text-hover);
 	--rvt-component-tabs-selected-text: var(--rvt-component-tabs-text-selected);
 	--rvt-icon-on-brand-alt: var(--rvt-icon-color-knockout);
 	--rvt-text-on-brand-alt: var(--rvt-text-knockout);
