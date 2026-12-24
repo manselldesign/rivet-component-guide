@@ -1195,7 +1195,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Title row: 28px status badge (16px glyph) + heading/md/strong text/{status}, spacing/8 apart; the title sits 2px down so its line centers on the badge.
    Description, list and actions indent 36px (28px badge + spacing/8), flush with the title text on Desktop and Mobile.
    Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/4 to the text (Dec 20 2026, was spacing/8), body/xs/regular 2px down to center on the badge.
-   Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges. */
+   Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges.
+   Width: every type fills its container (width:100%), never hugs its text; the parent (text column or form field, up to 640px) sets the width. */
 .rvt-alert-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
 .rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-color-on-status-strong);--alert-title:var(--rvt-text-info);
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0;padding:var(--rvt-spacing-24);
