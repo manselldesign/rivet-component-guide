@@ -34,6 +34,7 @@
   },
   "toDo": [
     "1. Add generated/rivet-tokens.css (download from this guide) after the current token CSS. It defines every token with its Figma name: palette, all three themes, mobile values, text-style shorthands, shadows, layout and motion. If your code still uses old names, also load generated/rivet-tokens-aliases.css after it.",
+    "1b. Smooth scaling: also load generated/rivet-tokens-fluid.css after rivet-tokens.css. Sizes then glide between the Mobile value (375px) and the Desktop value (1024px) instead of switching at 768px. Inside heroes, Callout and Billboard they glide by the component's own width (the wrapper needs container-type: inline-size). Details: Foundations, Smooth scaling.",
     "2. Make the changes in 'componentChanges' (15 visual changes, plus badge token names and the CTA hover icon token, which don't change the look).",
     "3. Replace old names with new ones using 'migration' and 'figmaRenameHistory' (search and replace; old names keep working through rivet-tokens-aliases.css until you're done).",
     "4. Apply the value changes marked 'value change' (text styles, font weight 700, font width 110%, shadows, mobile spacing).",
@@ -389,6 +390,15 @@
         "tab": "--rvt-component-lockup-tab",
         "trident": "--rvt-component-lockup-trident",
         "campus line": "--rvt-text-default"
+      }
+    },
+    {
+      "component": "Smooth scaling (2026-12-24)",
+      "change": "Responsive tokens no longer jump at 768px. Each one glides from its Mobile value at 375px to its Desktop value at 1024px, always in whole pixels; the end values are unchanged. Heroes, Callout and Billboard measure their own width instead of the screen. Gutters, the list hub indent and font width still switch at 768px. Browsers without CSS round() keep the switch.",
+      "use": {
+        "file": "generated/rivet-tokens-fluid.css (load after rivet-tokens.css)",
+        "formula": "round(nearest, clamp(Mobile, Mobile + (var(--rvt-fluid-width) - 375px) * (Desktop - Mobile) / 649, Desktop), 1px)",
+        "width": "--rvt-fluid-width: 100vw on :root; 100cqi on .rvt-billboard, .rvt-callout and the five heroes"
       }
     }
   ],
@@ -6688,6 +6698,7 @@
   "generatedFiles": {
     "generated/rivet-tokens.css": "Every token with its current Figma name: palette, all three themes, mobile values, text-style shorthands, shadows, layout and motion. Current names only.",
     "generated/rivet-tokens-aliases.css": "Old names → current names. Load after rivet-tokens.css only while code still uses old names, then remove.",
+    "generated/rivet-tokens-fluid.css": "Smooth scaling: each responsive token glides from its Mobile value (375px) to its Desktop value (1024px) in whole pixels, instead of switching at 768px. Load after rivet-tokens.css. Generated from rivet-tokens.css; don't edit by hand.",
     "rename-suggestions.json": "Template for name suggestions."
   },
   "figmaRenameHistory": {

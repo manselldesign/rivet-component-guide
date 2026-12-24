@@ -65,7 +65,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Text:** name and credentials `text/brand`; job title `text/default`
 - **Buttons:** primary `rvt-link` Strong (`background/brand`); secondary has a 1px `border/accent` border
 - **Mobile:** one column. Buttons stack, size to their labels and align left
-- **Fluid type:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid
+- **Smooth scaling:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px of hero width to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid. Spacing with a Mobile value glides the same way
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |

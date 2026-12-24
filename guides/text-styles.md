@@ -26,7 +26,7 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 - Each text style's description in Figma names its track and any exception
 
 ## Mobile sizes
-Sizes 16px and under never change. Larger text shrinks so it fits a narrow screen, and the line height drops with it, staying on the 4px grid.
+Sizes 16px and under never change. Larger text shrinks so it fits a narrow screen, and the line height drops with it, staying on the 4px grid. Between a 375px and a 1024px screen, these sizes glide from one to the other (see **Smooth scaling** under Page containers).
 
 | Group | What happens on mobile | Example (desktop → mobile) |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ Every value is a token, so Mobile sizes apply on their own. Never add your own m
 
 ### Spacing tokens
 
-There are two sets. **Fixed** tokens are the same size on every screen, and the number in the name is the size. **Responsive** tokens tighten on Mobile (under 768px). When in doubt, use fixed.
+There are two sets. **Fixed** tokens are the same size on every screen, and the number in the name is the size. **Responsive** tokens tighten on Mobile, gliding from their Mobile size at 375px to their Desktop size at 1024px (see **Smooth scaling** under Page containers). When in doubt, use fixed.
 
 | Fixed | Size (every screen) |
 | --- | --- |
@@ -208,6 +208,24 @@ How every page is built, from the outside in: the window, the header and footer,
 | Tablet | 768px to 1023px | `breakpoint/md` (768) | 24px gutters. Still no side menu |
 | Desktop | 1024px to 1535px | `breakpoint/lg` (1024) | 24px gutters. Section links show in the header; pages that have one show the 280px side menu |
 | Wide | 1536px and up | `breakpoint/2xl` (1536) | The page box stops growing and centers in the window |
+
+### Smooth scaling
+
+Each responsive token has two values: Mobile and Desktop. On the site, sizes don't jump at 768px. They glide from the Mobile value to the Desktop value as the screen widens, always in whole pixels.
+
+| Screen width | Responsive tokens |
+| --- | --- |
+| 375px and under | Mobile value |
+| 376px to 1023px | In between, growing with the screen |
+| 1024px and up | Desktop value |
+
+- **What glides:** responsive spacing, responsive type sizes and line heights, page spacing (`layout/section-gap`, `layout/section-gap-heading`, `layout/section-edge`, `layout/page-top`) and paragraph spacing `md` and `lg`. Example: `layout/section-gap` is 44px at 375, 56px at 600, 66px at 767 and 80px from 1024
+- **What stays put:** fixed tokens, page gutters (16, 24, 40), the list hub indent (it follows its icon, which switches at 768px) and font width
+- **Heroes, Callout and Billboard:** they switch to their Mobile layout by their own width, so their sizes glide by their own width too. In a narrow column on a wide screen, they get the in-between sizes that fit the column
+- **Layout still switches:** columns, stacking, the Menu button and the side menu change at the breakpoints above. Only sizes glide
+- **End values:** the Mobile and Desktop values are the ones in Figma and in the spec tables. Smooth scaling only fills in the widths between them
+
+In code, load `generated/rivet-tokens-fluid.css` after `generated/rivet-tokens.css`. Each token becomes `round(nearest, clamp(Mobile, Mobile + (width − 375px) × (Desktop − Mobile) ÷ 649, Desktop), 1px)`. The width is the screen (`100vw`), or the component's own width (`100cqi`) inside heroes, Callout and Billboard, whose wrapper has `container-type: inline-size`. Browsers without CSS `round()` keep the switch at 768px. The file is generated from `rivet-tokens.css`, so never edit it by hand.
 
 ### Header and footer
 

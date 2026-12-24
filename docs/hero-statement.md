@@ -71,7 +71,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Buttons:** primary `rvt-link` Strong, Large, comes first (left on Desktop, top on Mobile); secondary is Normal with a `border/accent` border
 - **Photos:** keep their shape at any width, crop to fit, `spacing/8` apart
 - **Card:** `_rvt-hero-statement-card`: `component/hero/background`, `shadow/sm`. The whole card is the link
-- **Fluid type:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid
+- **Smooth scaling:** text with a smaller Mobile size scales smoothly from its Mobile size at 375px of hero width to its Desktop size at 1024px+. Whole pixels; line heights snap to the 4px grid. Spacing with a Mobile value glides the same way
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
