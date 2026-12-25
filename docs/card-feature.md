@@ -106,7 +106,7 @@ Check these before the page goes live. Each one names who owns it.
 | Text padding (Horizontal) | `spacing/48` above and below the text, `spacing/24` on the sides; text centered beside the picture | Same while side by side |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), 1px `border/outline-fixed` outside, `spacing/16` below | Same |
 | Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, uppercase, 2px tracking `font/tracking/xl`), `component/card-feature/title`, `spacing/4` below | Same |
-| Title | `display/2xs/strong` (weight 700, width 100% `font/width/normal`), `component/card-feature/title`. Fluid: sized by the width of its own text column (the body's content box, a container), not the window. 20 / 24px at 320px or less, 23 / 28px at 400px or more, whole pixels in between; line height snaps to the 4px grid | Same rule: most phone cards land on 20 / 24px |
+| Title | `display/2xs/strong` (weight 700, width 100% `font/width/normal`), tracking `font/tracking/tight` (−0.5px), `component/card-feature/title`. Fluid: sized by the width of its own text column (the body's content box, a container), not the window. 20 / 24px at 320px or less, 23 / 28px at 400px or more, whole pixels in between; line height snaps to the 4px grid | Same rule: most phone cards land on 20 / 24px |
 | Horizontal width rules | Decided by the card's own width (container query), not the window. 832px or wider: picture column 46.4286% (up to 650px), at least 650:467 tall. 520 to 831px: picture column 40%, at least square, 118px sticker. Under 520px: stacks like Vertical, picture on top at 3:2. The title size follows the fluid title rule | Same |
 | In a grid | Grid type (set on the card grid, not the card): **Dynamic** sets each card's orientation from the card count; **Even rows** keeps every card Vertical. See [Card grid](#card-grid) | One card per row |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `component/card-feature/text`, `spacing/12` (12px) above | Same as Desktop |
@@ -142,7 +142,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Text colors** | Eyebrow/title #990000, body #343c42 | Title/eyebrow `component/card-feature/title`, body `component/card-feature/text` (light on crimson) | Swap to card-feature tokens |
 | **Body padding** | 40px (32 mobile) | 24px (`spacing/24`) | Reduce |
 | **Eyebrow** | 12/16 mono, sandbox tracking | `tag/sm/caps` 12/16, 2px tracking, caps | Uppercase + 2px |
-| **Title** | 26/28, 750, 87.5%; mobile 20.6/24.4 | `display/2xs/strong` 23/28 desktop, 20/24 mobile, 700, width 100% (not in Rivet core yet) | 23/28, weight 700, width 100%; whole-pixel mobile size |
+| **Title** | 26/28, 750, 87.5%; mobile 20.6/24.4 | `display/2xs/strong` 23/28 desktop, 20/24 mobile, 700, width 100%, −0.5px tracking (not in Rivet core yet) | 23/28, weight 700, width 100%; whole-pixel mobile size |
 | **Title to description** | 20px | 12px (`spacing/12`), description has 24px right padding | Reduce |
 | **Arrow** | inline after title, 8px gap | 40x40 corner box, 8px padding, 1px left+top border (`component/card-feature/arrow-border`) | Move arrow to the corner box |
 | **Default orientation** | Horizontal 50/50 split | Vertical: 3:2 image on top, 444px card | Make vertical the default |

@@ -107,7 +107,7 @@ Rule: each list hub row stays centered between its lines at every type size (the
 | Image crop | `object-fit: cover`, anchored at `--image-focus` (default top centre). Authors never crop by hand; a page can move the focal point per image | Same | Same |
 | Content padding | `spacing/responsive/lg` (48px) top, outer side and bottom, content bottom-aligned. No fixed height: the billboard grows to fit whichever column is taller | `spacing/responsive/xs` (32px) top, outer side and bottom, content bottom-aligned | `spacing/responsive/xs` (24px) all sides |
 | Eyebrow | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/4` below. Optional | Same | Same |
-| Title | `display/xs/strong`, `text/brand`. Fluid by text column: 20 / 24 at 280px up to 26 / 32 at 480px | Same rule (about 21 to 24px) | Fluid by billboard width: 20 / 24 at 375px, about 22 / 28 at 799px |
+| Title | `display/sm/strong`, tracking `font/tracking/tight` (−0.5px), `text/brand`. Fluid by text column: 20 / 24 at 280px up to 29 / 36 at 480px | Same rule (about 22 to 26px) | Fluid by billboard width: 20 / 24 at 375px, about 24 / 28 at 799px |
 | Description | `body/sm/regular`, `text/default`, `spacing/16` above. Fluid by text column: 14 / 20 at 280px up to 16 / 24 at 480px | Same rule (14 or 15px) | 16 / 24 |
 | Single link | `rvt-link` Large, `component/button/height-large` (48px), `spacing/responsive/xs` above | Same | Hugs its label, left aligned, `spacing/responsive/xs` (24px) sides and below |
 | Multiple links | `rvt-list-hub` Compact, `spacing/responsive/xs` above, items `spacing/12` above and below; no line below the last item and no padding under it. Title fluid like the description | Items `spacing/8` above and below | Items `spacing/12`, full width, `spacing/responsive/xs` (24px) sides and below |
@@ -119,7 +119,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Outer layout** | 24px padding all round, 24px gap (image 756, 804 tall at 1440) | No outer padding; image panel padded 24px (`spacing/24`) top/bottom/outer side, 32px gap between image and text (`spacing/responsive/xs`, 32 / 24 mobile); image 800x800; text panel padded 48px bottom + inner side (`spacing/responsive/lg` 48/36, not in Rivet core yet) | Rework padding |
-| **Title size** | 29/32 at every width (700) | `display/xs/strong` 26/32 desktop, 20/24 mobile, 700 | Smaller title, scale on mobile |
+| **Title size** | 29/32 at every width (700) | `display/sm/strong` 29/36 desktop, 20/24 mobile, 700, −0.5px tracking | Line height 36, scale on mobile |
 | **Eyebrow tracking** | 1.44px (0.12em) | 2px (`tag/sm/caps`) | Add a 2px tracking token: affects every eyebrow missing |
 | **Space above description** | 24px | 16px (`spacing/16`) | Reduce |
 | **Space above links** | 32px + 12px list margin = 44px | 32px, 24 mobile (`spacing/responsive/xs`) | Remove 12px list margin |

@@ -32,7 +32,7 @@ Sizes 16px and under never change. Larger text shrinks so it fits a narrow scree
 | --- | --- | --- |
 | Body | Drops one step | 18 → 16, 20 → 18, 29 → 26 |
 | Heading | Settles at 20–23px | 36 → 23, 26 → 23, 23 → 20 |
-| Display and editorial | Shrinks the most; nothing is larger than 36px. `display/sm` and `editorial/md` (29px) stay 29 | 80 → 36, 68 → 36, 54 → 36, 48 → 29, 36 → 23, 26 → 20, 23 → 20 |
+| Display and editorial | Shrinks the most; nothing is larger than 36px. `editorial/md` (29px) stays 29 | 80 → 36, 68 → 36, 54 → 36, 48 → 29, 36 → 23, 29 → 23, 26 → 20, 23 → 20 |
 | Action, tag, small text | Stays the same, except `action/xl/strong` (20 → 18). `action/xl/strong-fixed` stays 20 | 16 → 16, 14 → 14 |
 
 ## Fonts
@@ -47,7 +47,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 
 | Group | Weight (`wght`) | Width (`wdth`) | Extra axes | Tracking | Case |
 | --- | --- | --- | --- | --- | --- |
-| Display, strong | 700 | 100% | `YTAS` 720, `YTLC` 530 | none | as written |
+| Display, strong | 700 | 100% | `YTAS` 720, `YTLC` 530 | −0.5px (`font/tracking/tight`) | as written |
 | Display, caps | 825 | 100% | `slnt` -10 | none | uppercase |
 | Heading | 700 | 110% | `YTAS` 720, `YTLC` 530 | none | as written |
 | Body | 350 regular, 600 strong | 110% | none | none | as written |
@@ -126,7 +126,7 @@ There are two sets. **Fixed** tokens are the same size on every screen, and the 
 - **Optical alignment only:** `optical/0-5`, `optical/1`, `optical/1-5` and `optical/2-5` are tiny nudges that line an icon or text up with the first line of text. They're hidden from the Figma library. In code, align with flexbox and line height instead of copying them.
 - **Use fixed** for small, tight space that should look the same everywhere: inside buttons, cards, tags and inputs, gaps between cards (`spacing/16`), and page gutters.
 - **Use responsive** for big padding that would waste room on a phone, like the inside of heroes and billboards.
-- **Headline to description:** the space under a headline follows the headline's size. Large headlines (about 29px and up) get 16px, small ones (about 26px and under) get 12px. The section intro headline is 36px on Desktop but 23px on Mobile, so it uses `spacing/responsive/3xs` (16 Desktop, 12 Mobile). Cards always have small headlines, so they keep `spacing/12`.
+- **Headline to description:** hero headlines (48px) get 16px. Section headings get `spacing/12` at every size: the Section intro, Card grid intro and List hub share one intro piece, and the Callout matches it. Cards also use `spacing/12`.
 - In code: `--rvt-spacing-32`, `--rvt-spacing-responsive-xs`.
 
 ### Page spacing (between sections)
@@ -352,7 +352,7 @@ The width and extra axes are separate properties, so set them next to the shorth
 
 | Group | After the `font` shorthand, also set |
 | --- | --- |
-| Display, strong | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-heading)` |
+| Display, strong | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-heading); letter-spacing: var(--rvt-font-tracking-tight)` |
 | Display, caps | `font-stretch: var(--rvt-font-width-normal); font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase` |
 | Heading | `font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)` |
 | Body, Action | `font-stretch: var(--rvt-font-width-semi-expanded)` |

@@ -129,6 +129,7 @@
 	--rvt-type-line-height-responsive-24-28: 28px;
 	--rvt-type-line-height-responsive-24-32: 32px;
 	--rvt-type-line-height-responsive-28-32: 32px;
+	--rvt-type-line-height-responsive-28-36: 36px;
 	--rvt-type-line-height-responsive-28-40: 40px;
 	--rvt-type-line-height-responsive-32-36: 36px;
 	--rvt-type-line-height-responsive-32-48: 48px;
@@ -139,6 +140,7 @@
 	--rvt-type-line-height-responsive-36-68: 68px;
 	--rvt-type-line-height-responsive-36-80: 80px;
 	--rvt-font-tracking-none: 0px;
+	--rvt-font-tracking-tight: -0.5px;
 	--rvt-font-tracking-2xs: 0.1px;
 	--rvt-font-tracking-xs: 0.25px;
 	--rvt-font-tracking-sm: 0.5px;
@@ -263,6 +265,7 @@
 		--rvt-type-line-height-responsive-24-28: 24px;
 		--rvt-type-line-height-responsive-24-32: 24px;
 		--rvt-type-line-height-responsive-28-32: 28px;
+		--rvt-type-line-height-responsive-28-36: 28px;
 		--rvt-type-line-height-responsive-28-40: 28px;
 		--rvt-type-line-height-responsive-32-36: 32px;
 		--rvt-type-line-height-responsive-32-48: 32px;
@@ -773,7 +776,7 @@
 	--rvt-font-display-lg-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-48) var(--rvt-font-family-sans-display);
 	--rvt-font-display-lg-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display);
 	--rvt-font-display-md-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-display);
-	--rvt-font-display-sm-strong: var(--rvt-font-weight-700) var(--rvt-type-size-29)/var(--rvt-type-line-height-36) var(--rvt-font-family-sans-display);
+	--rvt-font-display-sm-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-29)/var(--rvt-type-line-height-responsive-28-36) var(--rvt-font-family-sans-display);
 	--rvt-font-display-xs-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-26)/var(--rvt-type-line-height-responsive-24-32) var(--rvt-font-family-sans-display);
 	--rvt-font-display-2xs-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans-display);
 	--rvt-font-heading-3xl-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-heading);
@@ -851,7 +854,7 @@
 	--rvt-font-component-avatar-32: var(--rvt-font-weight-600) var(--rvt-type-size-14)/var(--rvt-type-line-height-14) var(--rvt-font-family-sans);
 	/* Each --rvt-font-<style> shorthand sets weight, size/line-height and family only. Every Roboto Flex style also sets its width,
 	   and some set extra axes. Declare these AFTER the font shorthand, which resets font-stretch:
-	   display strong        font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-heading)
+	   display strong        font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-heading); letter-spacing: var(--rvt-font-tracking-tight)
 	   display caps          font-stretch: var(--rvt-font-width-normal);        font-variation-settings: var(--rvt-font-axes-display-caps); text-transform: uppercase
 	   heading               font-stretch: var(--rvt-font-width-semi-expanded); font-variation-settings: var(--rvt-font-axes-heading)
 	   body, action          font-stretch: var(--rvt-font-width-semi-expanded)

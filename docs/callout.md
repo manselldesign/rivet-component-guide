@@ -70,7 +70,7 @@ In a page layout: the callout has no outside space and is an open component. It 
 | Media-to-text gap | Horizontal: `spacing/responsive/xs` (32px). Vertical: `spacing/24` (24px) | `spacing/20` (20px) |
 | Text column offset (Horizontal only) | `spacing/8` above | None |
 | Eyebrow (tag) | `tag/sm/caps` (12 / 16px), `font/tracking/xl` (2px), `spacing/4` below | Same |
-| Title | `display/xs/strong` (26 / 32px, weight 700, width 100% `font/width/normal`) | `display/xs/strong` (20 / 24px) |
+| Title | `display/sm/strong` (29 / 36px, weight 700, width 100% `font/width/normal`), tracking `font/tracking/tight` (−0.5px) | `display/sm/strong` (23 / 28px) |
 | Description | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `spacing/12` (12px) above, max width `layout/reading-width` (800px) | Same |
 | Button row | `spacing/responsive/xs` (32px) above | `spacing/responsive/xs` (24px on Mobile) above |
 | Buttons | `rvt-link` Normal, Large, side by side, `spacing/16` gap | Stacked, each button hugs its label, left aligned, `spacing/16` gap |
@@ -97,7 +97,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Sticker size** | 64px | 80px desktop, 64px mobile | Larger sticker on desktop |
 | **Sticker to text** | 32px | Vertical: 24px (`spacing/24`), 20px mobile; Horizontal: 32px (`spacing/responsive/xs`) | Use 24px when stacked |
 | **Eyebrow to title** | 8px | 4px (`spacing/4`) | Reduce |
-| **Title** | 29/32, weight 750 | `display/xs/strong` 26/32 desktop, 20/24 mobile, 700 | Smaller title, scales on mobile |
+| **Title** | 29/32, weight 750 | `display/sm/strong` 29/36 desktop, 23/28 mobile, 700, −0.5px tracking | Weight 700, line height 36, scales on mobile |
 | **Title to description** | 16px | 12px (`spacing/12`) | Reduce |
 | **Description to buttons** | 32px + 16px paragraph margin = 48px | 32px desktop, 24px mobile (`spacing/responsive/xs`) | Remove paragraph bottom margin |
 | **Buttons** | 40px tall action links | Large link, 48px tall, 16px sides | Use the 48px link |

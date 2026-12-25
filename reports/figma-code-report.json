@@ -19,7 +19,7 @@
   "summary": {
     "tokens": {
       "Match": 40,
-      "Missing in code": 197,
+      "Missing in code": 199,
       "Same value, different name": 83,
       "Different name and value": 13,
       "Value differs": 3
@@ -56,7 +56,7 @@
       "Different name and value": 1
     },
     "Line heights": {
-      "Missing in code": 9,
+      "Missing in code": 10,
       "Same value, different name": 11,
       "Different name and value": 2
     },
@@ -74,7 +74,7 @@
     },
     "Letter spacing": {
       "Same value, different name": 1,
-      "Missing in code": 7
+      "Missing in code": 8
     },
     "Font axes": {
       "Same value, different name": 2,
@@ -3363,6 +3363,20 @@
     },
     {
       "family": "Line heights",
+      "figma": "type/line-height/responsive/28-36",
+      "figmaCss": "--rvt-type-line-height-responsive-28-36",
+      "figmaValue": {
+        "desktop": 36,
+        "mobile": 28
+      },
+      "codeName": null,
+      "codeValue": null,
+      "status": "Missing in code",
+      "detail": null,
+      "note": "Added 2026-12-25 (display/sm/strong)"
+    },
+    {
+      "family": "Line heights",
       "figma": "type/line-height/responsive/28-40",
       "figmaCss": "--rvt-type-line-height-responsive-28-40",
       "figmaValue": {
@@ -3756,6 +3770,17 @@
       "status": "Missing in code",
       "detail": null,
       "note": null
+    },
+    {
+      "family": "Letter spacing",
+      "figma": "font/tracking/tight",
+      "figmaCss": "--rvt-font-tracking-tight",
+      "figmaValue": -0.5,
+      "codeName": null,
+      "codeValue": null,
+      "status": "Missing in code",
+      "detail": null,
+      "note": "Added 2026-12-25 (every display/*/strong style)"
     },
     {
       "family": "Font axes",

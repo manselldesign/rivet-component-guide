@@ -44,6 +44,7 @@
 		--rvt-type-line-height-responsive-24-28: round(nearest, clamp(24px, calc(24px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 28px), 1px); /* 24 Mobile → 28 Desktop */
 		--rvt-type-line-height-responsive-24-32: round(nearest, clamp(24px, calc(24px + (var(--rvt-fluid-width) - 375px) * 0.0123267), 32px), 1px); /* 24 Mobile → 32 Desktop */
 		--rvt-type-line-height-responsive-28-32: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 32px), 1px); /* 28 Mobile → 32 Desktop */
+		--rvt-type-line-height-responsive-28-36: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0123267), 36px), 1px); /* 28 Mobile → 36 Desktop */
 		--rvt-type-line-height-responsive-28-40: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0184900), 40px), 1px); /* 28 Mobile → 40 Desktop */
 		--rvt-type-line-height-responsive-32-36: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 36px), 1px); /* 32 Mobile → 36 Desktop */
 		--rvt-type-line-height-responsive-32-48: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0246533), 48px), 1px); /* 32 Mobile → 48 Desktop */

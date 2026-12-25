@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -400,6 +400,10 @@
         "formula": "round(nearest, clamp(Mobile, Mobile + (var(--rvt-fluid-width) - 375px) * (Desktop - Mobile) / 649, Desktop), 1px)",
         "width": "--rvt-fluid-width: 100vw on :root; 100cqi on .rvt-billboard, .rvt-callout and the five heroes"
       }
+    },
+    {
+      "component": "Bolder headings (2026-12-25)",
+      "change": "Every display/*/strong style gets tracking -0.5px (new font/tracking/tight): section intro, card grid intro and list hub titles, Text essay title and subheading, Billboard, Callout, Hero - Callout and Hero - Profile titles and credentials, Card - Feature title. Display caps styles are unchanged. display/sm/strong is now responsive (23/28 Mobile, 29/36 Desktop, new type/line-height/responsive/28-36); Billboard (Desktop) and Callout titles move to it from display/xs/strong, so they grow from 26 to 29 (Billboard Mobile stays 20/24 and still scales with its own width, now up to 29). Intro title to description is spacing/12 at every size (was spacing/responsive/3xs, 16 Desktop / 12 Mobile)."
     }
   ],
   "tokens": {
@@ -3032,8 +3036,10 @@
             "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
-            }
+              "font-variation-settings": "var(--rvt-font-axes-heading)",
+              "letter-spacing": "var(--rvt-font-tracking-tight)"
+            },
+            "figmaChange": "2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
           },
           {
             "name": "display/lg/caps",
@@ -3090,8 +3096,10 @@
             "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
-            }
+              "font-variation-settings": "var(--rvt-font-axes-heading)",
+              "letter-spacing": "var(--rvt-font-tracking-tight)"
+            },
+            "figmaChange": "2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
           },
           {
             "name": "display/md/strong",
@@ -3116,8 +3124,10 @@
             "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
-            }
+              "font-variation-settings": "var(--rvt-font-axes-heading)",
+              "letter-spacing": "var(--rvt-font-tracking-tight)"
+            },
+            "figmaChange": "2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
           },
           {
             "name": "display/sm/strong",
@@ -3126,8 +3136,14 @@
               "font": "Roboto Flex",
               "weight": 700,
               "width": 100,
-              "size": 29,
-              "lineHeight": 36,
+              "size": {
+                "desktop": 29,
+                "mobile": 23
+              },
+              "lineHeight": {
+                "desktop": 36,
+                "mobile": 28
+              },
               "ytas": 720,
               "ytlc": 530
             },
@@ -3136,12 +3152,13 @@
             "valueChanges": [
               "weight 750 vs Figma 700"
             ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-29)/var(--rvt-type-line-height-36) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-29)/var(--rvt-type-line-height-responsive-28-36) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
+              "font-variation-settings": "var(--rvt-font-axes-heading)",
+              "letter-spacing": "var(--rvt-font-tracking-tight)"
             },
-            "figmaChange": "2026-11-02: line height 32 → 36 (now bound to type/line-height/36)."
+            "figmaChange": "2026-11-02: line height 32 → 36 (now bound to type/line-height/36). 2026-12-25: tracking now font/tracking/tight (-0.5px, was none). Now responsive: 23/28 Mobile, 29/36 Desktop (was 29/36 everywhere). Used by Billboard and Callout titles."
           },
           {
             "name": "display/xs/strong",
@@ -3170,9 +3187,10 @@
             "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-26)/var(--rvt-type-line-height-responsive-24-32) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
+              "font-variation-settings": "var(--rvt-font-axes-heading)",
+              "letter-spacing": "var(--rvt-font-tracking-tight)"
             },
-            "figmaChange": "2026-11-02: line height now 32 on desktop, 24 on mobile (bound to the new type/line-height/responsive/24-32)."
+            "figmaChange": "2026-11-02: line height now 32 on desktop, 24 on mobile (bound to the new type/line-height/responsive/24-32). 2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
           },
           {
             "name": "display/2xs/strong",
@@ -3197,9 +3215,10 @@
             "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
+              "font-variation-settings": "var(--rvt-font-axes-heading)",
+              "letter-spacing": "var(--rvt-font-tracking-tight)"
             },
-            "figmaChange": "2026-11-11: new style, one step under display/xs/strong (bound to type/size/responsive/20-23 and type/line-height/responsive/24-28). Used for the feature card title."
+            "figmaChange": "2026-11-11: new style, one step under display/xs/strong (bound to type/size/responsive/20-23 and type/line-height/responsive/24-28). Used for the feature card title. 2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
           },
           {
             "name": "heading/3xl/strong",
@@ -4979,6 +4998,15 @@
           "action": "add"
         },
         {
+          "name": "type/line-height/responsive/28-36",
+          "css": "--rvt-type-line-height-responsive-28-36",
+          "desktop": 36,
+          "mobile": 28,
+          "codeToday": null,
+          "action": "add",
+          "figmaChange": "2026-12-25: new, for display/sm/strong."
+        },
+        {
           "name": "type/line-height/responsive/28-40",
           "css": "--rvt-type-line-height-responsive-28-40",
           "desktop": 40,
@@ -5281,6 +5309,16 @@
           "cssValue": "3px",
           "codeToday": null,
           "action": "add"
+        },
+        {
+          "name": "font/tracking/tight",
+          "css": "--rvt-font-tracking-tight",
+          "value": -0.5,
+          "cssValue": "-0.5px",
+          "codeToday": null,
+          "action": "add",
+          "note": "Every display/*/strong text style (bold display headings). Not for caps, tag or body text.",
+          "figmaChange": "2026-12-25: new (bolder headings)."
         }
       ],
       "other": [

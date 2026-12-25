@@ -91,8 +91,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Intro tag | `tag/sm/caps` (12 / 16px), `text/brand`, `spacing/4` (4px) below | Same |
-| Headline | `display/md/strong` (36 / 40px, weight 700, width 100% `font/width/normal`, `YTAS 720 / YTLC 530`), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
-| Gap, headline to intro text | `spacing/responsive/3xs` (16px), above | `spacing/responsive/3xs` (12px) |
+| Headline | `display/md/strong` (36 / 40px, weight 700, width 100% `font/width/normal`, `YTAS 720 / YTLC 530`), tracking `font/tracking/tight` (−0.5px), `text/brand` | `display/md/strong` (23 / 28px), `text/brand` |
+| Gap, headline to intro text | `spacing/12` (12px), above | Same |
 | Intro text | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`) | `body/base/regular` (16 / 24px), full width |
 | Gap, intro text to button | `spacing/responsive/xs` (32px) | `spacing/responsive/xs` (24px) |
 | Image | 3:2, fills its column | 3:2, full width |

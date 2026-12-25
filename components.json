@@ -37,7 +37,7 @@
       "name": "Billboard",
       "summary": "A large image paired with a short title, description and links that spotlights one important section of your site.",
       "status": "ready-for-dev",
-      "updated": "2026-12-18",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=2077-13019"
     },
     {
@@ -77,7 +77,7 @@
       "name": "Callout",
       "summary": "A highlighted box that draws attention to one thing on a page, with a short title, description, picture and up to two links.",
       "status": "ready-for-dev",
-      "updated": "2026-12-18",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-5"
     },
     {
@@ -94,7 +94,7 @@
       "sortAs": "Card",
       "summary": "A row of cards of one kind, with an optional intro.",
       "status": "ready-for-dev",
-      "updated": "2026-12-20",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=15232-22129"
     },
     {
@@ -118,7 +118,7 @@
       "name": "Card-feature",
       "summary": "A feature card is a large doorway to a topic, like \"Types of financial aid\" or \"Mental health support\".",
       "status": "ready-for-dev",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=2077-16743"
     },
     {
@@ -206,7 +206,7 @@
       "name": "Hero – Profile",
       "summary": "A profile hero opens a person's page with their photo, name, credentials and job title.",
       "status": "ready-for-dev",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1708-98577"
     },
     {
@@ -222,7 +222,7 @@
       "name": "Hero – Callout",
       "summary": "The callout hero is the default hero, the banner at the top of most pages.",
       "status": "ready-for-dev",
-      "updated": "2026-12-18",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=314-3617"
     },
     {
@@ -270,7 +270,7 @@
       "name": "List hub",
       "summary": "A section that gathers related links in one place, each with a title and optional details, so readers can scan and pick where to go next.",
       "status": "ready-for-dev",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1262-10587"
     },
     {
@@ -302,7 +302,7 @@
       "name": "Section intro – Default",
       "summary": "A heading block that opens a section of a page, with an optional tag, short introduction and button.",
       "status": "ready-for-dev",
-      "updated": "2026-12-20",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=3652-7126"
     },
     {
@@ -390,7 +390,7 @@
       "name": "Text essay",
       "summary": "A text essay presents a mission, vision or editorial statement: a strong title, a few short sentences of supporting text and up to two buttons.",
       "status": "ready-for-dev",
-      "updated": "2026-12-15",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=8437-1619"
     },
     {

@@ -97,7 +97,7 @@ Build every option below. The CMS and the page template set them, so editors nev
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Intro | Optional. Tag, `h2` title, description and link. Left or Centered. `spacing/responsive/xs` between the intro and the cards (32px) | `spacing/responsive/xs` (24px) |
+| Intro | Optional. Tag, `h2` title, description and link. Left or Centered. Same as the Section intro: title `display/md/strong`, tracking `font/tracking/tight` (−0.5px), `spacing/12` (12px) above the description. `spacing/responsive/xs` between the intro and the cards (32px) | `spacing/responsive/xs` (24px) |
 | Gap | `spacing/16` between cards, in both directions (16px). Feature cards `spacing/4` (4px) | Same |
 | 2 across | `--cols-2`. 2 cards across from 600px of row width. Cards: 2, 4 or 6 | One across |
 | 3 across | `--cols-3` (same as no modifier). 2 across from 600px of row width, 3 from 900px. Cards: 3, 6 or 9 | One across |

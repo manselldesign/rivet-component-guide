@@ -75,8 +75,8 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- | --- |
 | Section padding | None (`spacing/0`). The page sets the space around it | Same |
 | Meta | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `font/tracking/xl`, all caps), `text/brand`, `spacing/4` (4px) below | Same |
-| Title | `display/md/strong` (36 / 40px, weight 700, width 100% `font/width/normal`), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
-| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/responsive/3xs` (16px) above | `body/base/regular` (16 / 24px), `spacing/responsive/3xs` (12px) above, full width |
+| Title | `display/md/strong` (36 / 40px, weight 700, width 100% `font/width/normal`), tracking `font/tracking/tight` (−0.5px), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
+| Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/12` (12px) above | `body/base/regular` (16 / 24px), `spacing/12` (12px) above, full width |
 | Gap, text to button | Left: `spacing/responsive/2xl` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/responsive/xs` (32px), stacked | `spacing/responsive/xs` (24px), stacked |
 | Button | `rvt-link`, Normal, Large: 48px tall (`component/button/height-large`), `spacing/16` (16px) sides, `action/lg/strong` (16 / 24px, weight 600, width 110%), `text/accent`, 1px `border/accent` drawn inside, 16px arrow `spacing/8` (8px) after the label | Same |
 | Gap, intro to content | `spacing/responsive/xs` (32px) | `spacing/responsive/xs` (24px) |
@@ -98,7 +98,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Title** | 36/40, 750, 87.5%; mobile 27/29.2 (fluid, not whole pixels) | `display/md/strong` 36/40 desktop, 23/28 mobile, 700, width 100% | Weight 700, width 100%, snap mobile to 23/28 |
+| **Title** | 36/40, 750, 87.5%; mobile 27/29.2 (fluid, not whole pixels) | `display/md/strong` 36/40 desktop, 23/28 mobile, 700, width 100%, −0.5px tracking | Weight 700, width 100%, snap mobile to 23/28 |
 | **Eyebrow** | 1.44px tracking | `tag/sm/caps` 2px | Add a 2px tracking token: affects every eyebrow |
 | **Description, centred** | 18px | `body/sm/regular` 16/24 | Smaller in centred layout |
 | **Left layout** | Stacked, max 690px | Title column and description column side by side, 64px gap (`spacing/responsive/2xl`) | Two-column left layout |

@@ -10,7 +10,7 @@ Generated 2026-12-18 16:08 UTC · Figma snapshot 2026-12-18T15:40Z · `@rivet-iu
 | --- | --- |
 | Tokens: Match | 40 |
 | Tokens: Same value, different name | 83 |
-| Tokens: Missing in code | 197 |
+| Tokens: Missing in code | 199 |
 | Tokens: Different name and value | 13 |
 | Tokens: Value differs | 3 |
 | Text styles: Missing in code | 60 |
@@ -32,10 +32,10 @@ Families with the most differences, largest first. Each row in the tables below 
 | Spacing | 34 of 34 | 9 | 25 |
 | Palette colors | 6 of 38 | 6 | 0 |
 | Type sizes | 22 of 22 | 6 | 16 |
-| Line heights | 22 of 22 | 9 | 13 |
+| Line heights | 23 of 23 | 10 | 13 |
 | Control sizes | 20 of 20 | 20 | 0 |
 | Font axes | 10 of 10 | 8 | 2 |
-| Letter spacing | 8 of 8 | 7 | 1 |
+| Letter spacing | 9 of 9 | 8 | 1 |
 | Layout and sizes | 8 of 8 | 8 | 0 |
 | Shadows | 6 of 6 | 3 | 3 |
 | Motion | 6 of 6 | 6 | 0 |
@@ -99,11 +99,11 @@ Pages that spec a 150ms fade or transition on hover or focus (41): accordion, al
 | Role (theme) colors |  | 30 |  | 2 | 50 |  |
 | Component colors |  |  |  |  | 80 |  |
 | Type sizes |  | 15 |  | 1 | 6 |  |
-| Line heights |  | 11 |  | 2 | 9 |  |
+| Line heights |  | 11 |  | 2 | 10 |  |
 | Font weight |  | 3 |  |  | 1 |  |
 | Font families | 3 |  |  |  | 2 |  |
 | Font width | 1 |  | 2 |  |  |  |
-| Letter spacing |  | 1 |  |  | 7 |  |
+| Letter spacing |  | 1 |  |  | 8 |  |
 | Font axes |  | 2 |  |  | 8 |  |
 | Spacing |  | 20 |  | 5 | 9 |  |
 | Corner radius | 3 | 1 |  |  |  |  |
@@ -310,6 +310,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Line heights | `type/line-height/24` | 24 | `--rvt-size-24` | 1.5rem | Same value, different name |  |
 | Line heights | `type/line-height/responsive/24-28` | desktop: 28, mobile: 24 | `--rvt-size-24-28` | clamp(var(--rvt-size-24), 1.3529rem + .7353vw, var(--rvt-size-28)) | Same value, different name |  |
 | Line heights | `type/line-height/responsive/28-32` | desktop: 32, mobile: 28 | — |  | Missing in code |  |
+| Line heights | `type/line-height/responsive/28-36` | desktop: 36, mobile: 28 | — |  | Missing in code | Added 2026-12-25 (display/sm/strong) |
 | Line heights | `type/line-height/responsive/28-40` | desktop: 40, mobile: 28 | `--rvt-size-28-40` | clamp(var(--rvt-size-28), 1.3088rem + 2.2059vw, var(--rvt-size-40)) | Same value, different name |  |
 | Line heights | `type/line-height/responsive/24-32` | desktop: 32, mobile: 24 | — |  | Missing in code |  |
 | Line heights | `type/line-height/32` | 32 | `--rvt-size-32` | 2rem | Same value, different name |  |
@@ -339,6 +340,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Letter spacing | `font/tracking/lg` | 1 | — |  | Missing in code |  |
 | Letter spacing | `font/tracking/xl` | 2 | — |  | Missing in code |  |
 | Letter spacing | `font/tracking/2xl` | 3 | — |  | Missing in code |  |
+| Letter spacing | `font/tracking/tight` | -0.5 | — |  | Missing in code | Added 2026-12-25 (every display/*/strong style) |
 | Font axes | `font/slant/standard` | -10 | `--rvt-font-variation-slant` | "slnt" -10 | Same value, different name |  |
 | Font axes | `font/optical-size/standard` | 14 | — |  | Missing in code |  |
 | Font axes | `(code) font/axes/heading` | "YTAS" 720, "YTLC" 530 | — |  | Missing in code |  |

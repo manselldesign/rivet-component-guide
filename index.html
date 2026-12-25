@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-24-lockup">
-<link rel="stylesheet" href="generated/rivet-tokens-fluid.css?v=2026-12-24-smooth2"><!-- Smooth scaling: responsive tokens glide from Mobile (375px) to Desktop (1024px). Made by _setup/smooth-scaling.py from rivet-tokens.css. -->
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-25-headings">
+<link rel="stylesheet" href="generated/rivet-tokens-fluid.css?v=2026-12-25-headings"><!-- Smooth scaling: responsive tokens glide from Mobile (375px) to Desktop (1024px). Made by _setup/smooth-scaling.py from rivet-tokens.css. -->
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -1307,7 +1307,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-billboard__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-billboard__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-sm-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-billboard__desc{margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
@@ -1359,17 +1359,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
   .rvt-billboard__actions{padding:0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
 }
-/* Fluid title (2026-12-11): scales smoothly with the billboard's own width (not the screen), 20 / 24 at 375px wide up to 26 / 32 at 1400px,
-   always a whole pixel, line height snapped to the 4px grid. No jump at the stacked step. Browsers without round() keep display/xs/strong (26/32, 20/24 stacked). */
+/* Fluid title (2026-12-11; 29px max since 2026-12-25): scales smoothly with the billboard's own width (not the screen), 20 / 24 at 375px wide up to 29 / 36 at 1400px,
+   always a whole pixel, line height snapped to the 4px grid. No jump at the stacked step. Browsers without round() keep display/sm/strong (29/36, 20/24 stacked). */
 @supports (font-size:round(nearest,1px,1px)){
-  .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 375px) * 0.0058537),26px),1px);
+  .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 375px) * 0.0087805),29px),1px);
     font-size:var(--bb-title);line-height:round(nearest,calc(var(--bb-title) * 1.2),4px)}
 }
 /* Fluid body (2026-12-11): side by side, the text scales with the width of its own text column (280px to 480px), so a narrow column beside the picture gets smaller type.
-   Title 20/24 to 26/32, description and links 14/20 to 16/24; whole pixels, line heights on the 4px grid. Stacked keeps body text at 16/24. */
+   Title 20/24 to 29/36, description and links 14/20 to 16/24; whole pixels, line heights on the 4px grid. Stacked keeps body text at 16/24. */
 @supports (font-size:round(nearest,1px,1px)){
   @container bb (min-width:800px){
-    .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 280px) * 0.03),26px),1px)}
+    .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 280px) * 0.045),29px),1px)}
     .rvt-billboard__desc,.rvt-billboard__link{--bb-body:round(nearest,clamp(14px,calc(14px + (100cqi - 280px) * 0.01),16px),1px);
       font-size:var(--bb-body);line-height:round(nearest,calc(20px + (var(--bb-body) - 14px) * 2),4px)}
   }
@@ -1407,7 +1407,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-callout__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-callout__title{max-width:920px;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
@@ -1602,9 +1602,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-profile__name{max-width:920px;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-hero-profile__credentials{max-width:920px;margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-hero-profile__role{max-width:920px;margin:0;padding-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-profile__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
@@ -1914,7 +1914,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-callout__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-callout__title{margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-sm-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-callout__desc{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--callout-desc);
   font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-xs)}
@@ -1935,12 +1935,12 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
      Sticker and avatar 64px. Title 20/24. Description unchanged (16/24, spacing/20 above). Links stacked, each hugging its label, spacing/16 apart. */
   .rvt-callout{flex-direction:column;align-items:stretch;justify-content:flex-start;--callout-gap:var(--rvt-spacing-20);
     padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-md);--callout-media:64px}
-  @supports not (width:round(nearest,1px,1px)){.rvt-callout{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  @supports not (width:round(nearest,1px,1px)){.rvt-callout{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24);--rvt-type-size-responsive-23-29:var(--rvt-type-size-23);--rvt-type-line-height-responsive-28-36:28px;}} /* no smooth scaling: Mobile values */
   .rvt-callout--top{--callout-gap:var(--rvt-spacing-20)}
   .rvt-callout__media{align-self:flex-start}
   .rvt-callout__body,.rvt-callout--top .rvt-callout__body{flex:none;width:100%;padding-top:0}
   .rvt-callout__actions{flex-direction:column;align-items:flex-start}
-  .rvt-callout__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
+  .rvt-callout__title{font-size:var(--rvt-type-size-responsive-23-29);line-height:var(--rvt-type-line-height-responsive-28-36)} /* display/sm/strong: 23 / 28 Mobile, 29 / 36 Desktop (2026-12-25, was display/xs 20-26) */
 }
 @media (prefers-reduced-motion:reduce){.rvt-callout__button,.rvt-callout__button svg{transition:none}}
 
@@ -2254,7 +2254,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-component-card-feature-title);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-card-feature__title{margin:0;color:var(--rvt-component-card-feature-title);
-  font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-card-feature__link{color:inherit;text-decoration:none}
 /* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
 .rvt-card-feature__link-text{position:relative;z-index:2}
@@ -3543,9 +3543,9 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-section-intro__meta,.rvt-list-hub__kicker{margin:0;padding-bottom:var(--rvt-spacing-4);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-section-intro__title,.rvt-list-hub__headline{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
-  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
-/* Body: body/base (18px Desktop, 16px Mobile) (2026-12-03). Title to body: spacing/responsive/3xs (16px Desktop, 12px Mobile) (2026-12-10). */
-.rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-responsive-3xs);color:var(--rvt-text-default);
+  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+/* Body: body/base (18px Desktop, 16px Mobile) (2026-12-03). Title to body: spacing/12 at every size, the same as the Callout (2026-12-25; was spacing/responsive/3xs). */
+.rvt-section-intro__body,.rvt-list-hub__lede{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-12);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-section-intro__head>.rvt-link{flex:none}
 .rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:center;gap:var(--rvt-spacing-responsive-xs);text-align:center}
@@ -3596,7 +3596,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__eyebrow{margin:0 0 var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-text-essay__body{margin-top:var(--te-body-top)}
 /* Centered type (2026-12-04, matches Figma): ONE container holds everything (sticker, eyebrow, title, body, buttons), centered and capped at 640px (layout/reading-width-sm,
    the Red Antler About intro line length; Figma uses 920). Nothing inside has its own cap; every part fills the container. Body text is centered; all text (body and list too) is text/brand. */
@@ -3608,7 +3608,7 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-text-essay__subheading{color:var(--rvt-text-brand);text-align:center;break-after:avoid;
   font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay--two-col .rvt-text-essay__subheading{text-align:left;
-  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-text-essay__body p,.rvt-text-essay__list li{color:var(--rvt-text-brand);orphans:2;widows:2;
   font:var(--rvt-font-body-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-text-essay--two-col .rvt-text-essay__body p,.rvt-text-essay--two-col .rvt-text-essay__list li{
