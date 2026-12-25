@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PREVIEW: card hover swap · Rivet 3 Guide</title>
+<title>PREVIEW: card hover lift · Rivet 3 Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
@@ -9222,42 +9222,43 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .lb-stack{display:grid;gap:var(--rvt-spacing-24)}
 </style>
 <style id="swap-preview">
-/* PREVIEW (2026-12-25): card style swap on hover. Replaces the calm-hover photo zoom.
-   Outlined cards rise to the Raised look (border fades out, shadow/sm fades in); Raised cards settle to the Outlined look.
+/* PREVIEW v2 (2026-12-25): every card lifts on hover. Replaces the calm-hover photo zoom.
+   Outlined cards rise to the Raised look (border fades out, shadow/sm fades in). Raised cards lift further (shadow/sm to shadow/md).
    Card, Card – Event, Card – Profile. Card – News: no hover animation. Card – Feature: no zoom, its arrow hover stays.
-   Trigger: hover (devices that can hover) or keyboard focus on the card link. motion/duration/base (200ms), standard easing. Reduced motion: instant swap. */
+   Trigger: hover (devices that can hover) or keyboard focus on the card link. motion/duration/base (200ms), standard easing. Reduced motion: instant change. */
 
 /* 1. No photo zoom on any card */
 html body :is(.rvt-card__image,.rvt-card-event__image,.rvt-card-news__image,.rvt-card-feature__image){transform:none!important;transition:none!important}
 
 /* 2. Rest states, written as two matching shadows (border + drop) so the browser can fade between them */
 html body :is(.rvt-card,.rvt-card-event,.rvt-card-profile){
-  --swap-border:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);
-  --swap-border-off:inset 0 0 0 var(--rvt-border-width-thin) transparent;
-  --swap-shadow:0 2px 8px 0 var(--rvt-shadow-color-sm); /* = shadow/sm */
-  --swap-shadow-off:0 2px 8px 0 transparent;
-  box-shadow:var(--swap-border),var(--swap-shadow-off)}
-html body :is(.rvt-card--raised,.rvt-card-event--raised,.rvt-card-profile--raised){box-shadow:var(--swap-border-off),var(--swap-shadow)}
+  --lift-border:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);
+  --lift-border-off:inset 0 0 0 var(--rvt-border-width-thin) transparent;
+  --lift-none:0 2px 8px 0 transparent;
+  --lift-sm:0 2px 8px 0 var(--rvt-shadow-color-sm);  /* = shadow/sm */
+  --lift-md:0 4px 12px 0 var(--rvt-shadow-color-md); /* = shadow/md */
+  box-shadow:var(--lift-border),var(--lift-none)}
+html body :is(.rvt-card--raised,.rvt-card-event--raised,.rvt-card-profile--raised){box-shadow:var(--lift-border-off),var(--lift-sm)}
 @media (prefers-reduced-motion:no-preference){
   html body :is(.rvt-card,.rvt-card-event,.rvt-card-profile){transition:box-shadow var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
 }
 
-/* 3. Swap: keyboard focus */
+/* 3. Lift: keyboard focus */
 html body .rvt-card:has(.rvt-card__link:focus-visible):not(.rvt-card--raised),
 html body .rvt-card-event:has(.rvt-card-event__link:focus-visible):not(.rvt-card-event--raised),
-html body .rvt-card-profile:has(.rvt-card-profile__link:focus-visible):not(.rvt-card-profile--raised){box-shadow:var(--swap-border-off),var(--swap-shadow)}
+html body .rvt-card-profile:has(.rvt-card-profile__link:focus-visible):not(.rvt-card-profile--raised){box-shadow:var(--lift-border-off),var(--lift-sm)}
 html body .rvt-card--raised:has(.rvt-card__link:focus-visible),
 html body .rvt-card-event--raised:has(.rvt-card-event__link:focus-visible),
-html body .rvt-card-profile--raised:has(.rvt-card-profile__link:focus-visible){box-shadow:var(--swap-border),var(--swap-shadow-off)}
+html body .rvt-card-profile--raised:has(.rvt-card-profile__link:focus-visible){box-shadow:var(--lift-border-off),var(--lift-md)}
 
-/* 4. Swap: hover (whole card; Profile only on its name link, since it has other links inside) */
+/* 4. Lift: hover (whole card; Profile only on its name link, since it has other links inside) */
 @media (hover:hover){
   html body .rvt-card:has(.rvt-card__link):hover:not(.rvt-card--raised),
   html body .rvt-card-event:has(.rvt-card-event__link):hover:not(.rvt-card-event--raised),
-  html body .rvt-card-profile:has(.rvt-card-profile__link:hover):not(.rvt-card-profile--raised){box-shadow:var(--swap-border-off),var(--swap-shadow)}
+  html body .rvt-card-profile:has(.rvt-card-profile__link:hover):not(.rvt-card-profile--raised){box-shadow:var(--lift-border-off),var(--lift-sm)}
   html body .rvt-card--raised:has(.rvt-card__link):hover,
   html body .rvt-card-event--raised:has(.rvt-card-event__link):hover,
-  html body .rvt-card-profile--raised:has(.rvt-card-profile__link:hover){box-shadow:var(--swap-border),var(--swap-shadow-off)}
+  html body .rvt-card-profile--raised:has(.rvt-card-profile__link:hover){box-shadow:var(--lift-border-off),var(--lift-md)}
 }
 
 </style>
