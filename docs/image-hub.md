@@ -53,12 +53,14 @@ The component fades in once, the first time it reaches the screen. Text only fad
 
 | Part | Behavior |
 | --- | --- |
-| Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
-| Text | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
-| Photos | Over 1.6s with `cubic-bezier(.22, 1, .36, 1)`: opacity 0 to 1, rise from 20px below (`translateY(20px)` to `0`) and open from the bottom up (`clip-path: inset(10% 0 0 0)` to `inset(0)`). Each photo moves on its own; the grid and spacing never change |
-| Order | The intro text, then each photo in reading order, then the caption, 0.12s apart. |
-| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays. Photos don't rise or open |
-| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
+| Trigger | Each part starts fading when it is 10% of a screen from scrolling into view (`IntersectionObserver`, `rootMargin: 0px 0px 10% 0px`). It plays once and never replays on scroll |
+| Text | Opacity 0 to 1, 0.6s, `cubic-bezier(.25, .6, .3, 1)` |
+| Photos | Over 0.6s with `cubic-bezier(.22, 1, .36, 1)`: opacity 0 to 1, rise from 20px below (`translateY(20px)` to `0`) and open from the bottom up (`clip-path: inset(10% 0 0 0)` to `inset(0)`). Each photo moves on its own; the grid and spacing never change |
+| Order | The intro text, then each photo in reading order, then the caption, 0.12s apart (at most 3 steps) |
+| Already on screen | Anything on screen when the page opens just shows, with no motion |
+| Jumps and keyboard | After a jump (a link to a section, or find-in-page) and on keyboard focus, parts show at once with no motion |
+| Reduced motion | With `prefers-reduced-motion: reduce`: nothing is hidden, and photos don't fade, rise or open |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once |
 | Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
 
 ## Accessibility checklist

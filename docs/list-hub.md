@@ -61,6 +61,27 @@ A section that gathers related links, each with a title and optional details, so
 - **Order:** Most-used links first
 - **"On this page":** Match the page's section headings
 
+## Animation
+
+> [!warning] Developer review needed
+> Can this be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
+> 
+> **Why animate?** A little motion brings key parts of the page to life in a simple way. It also gets ahead of stakeholder requests to "make it move" by giving them one approved pattern.
+
+The list hub rises into place once, as it scrolls into view. Proposed until the IU accessibility review.
+
+| Part | Behavior |
+| --- | --- |
+| Trigger | Starts when it is 10% of a screen from scrolling into view (`IntersectionObserver`, `rootMargin: 0px 0px 10% 0px`). Plays once and never replays on scroll |
+| What moves | The whole list hub (intro, photo and list) rises as one block. A tall list starts when its top edge nears the screen |
+| Motion | Rises from 24px below and fades in, from `translateY(24px)` and opacity 0 to its resting place, 0.6s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around it shifts |
+| Order | Blocks that come into view together follow in reading order, 0.12s apart, at most 3 steps (0.36s) |
+| Already on screen | Anything on screen when the page opens just shows, with no motion |
+| Jumps and keyboard | After a jump (a link to a section, or find-in-page) and on keyboard focus, it shows at once with no motion |
+| Reduced motion | With `prefers-reduced-motion: reduce`: nothing is hidden, and nothing moves or fades |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once |
+| Screen readers | Content is in the page from the start, so screen readers read it whether or not it has come in |
+
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
 

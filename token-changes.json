@@ -416,6 +416,14 @@
         "duration": "--rvt-motion-duration-slower",
         "easing": "--rvt-motion-easing-emphasized"
       }
+    },
+    {
+      "component": "Gentle reveal (2026-12-25)",
+      "change": "Proposed, pending the IU accessibility review. Section intro heads, card grid cards, billboards, callouts and list hubs rise 24px and fade in once (translateY(24px) + opacity, 600ms, cubic-bezier(.22, 1, .36, 1)), 120ms apart, at most 3 steps. Same rules now for the existing stat group, quote, text essay and image hub reveals (all 600ms; were 900ms to 1.6s). Rules: hidden and moving only inside @media (prefers-reduced-motion: no-preference), so reduced motion shows everything with no fade; parts on screen when drawn just show; IntersectionObserver rootMargin 0px 0px 10% 0px; a jump (link or find-in-page) or keyboard focus shows parts at once with no motion or count-up; nothing hidden without JS; print shows everything. No new tokens.",
+      "use": {
+        "rise": "translateY(24px), 600ms, cubic-bezier(.22, 1, .36, 1)",
+        "stagger": "120ms, max 3 steps"
+      }
     }
   ],
   "tokens": {

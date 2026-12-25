@@ -56,12 +56,14 @@ Each stat's number and description rise into place once, the first time the grou
 
 | Part | Behavior |
 | --- | --- |
-| Trigger | Starts when the stats enter the viewport (`IntersectionObserver`). Plays once and never replays on scroll |
-| What moves | The number and description, as one block. They rise 24px and fade in, from `translateY(24px)` and opacity 0 to their resting place, 0.9s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around them shifts |
+| Trigger | Starts when the stats are 10% of a screen from scrolling into view (`IntersectionObserver`, `rootMargin: 0px 0px 10% 0px`). Plays once and never replays on scroll |
+| What moves | The number and description, as one block. They rise 24px and fade in, from `translateY(24px)` and opacity 0 to their resting place, 0.6s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around them shifts |
 | What stays still | Lines, cells, the sticker and the note bar with its text. They show from the start |
 | Count up | Only the digits count, from 0 to the final value over 1.2s, easing out. Symbols, letters and commas stay in place (`$1B+`, `Top 10`, `806,000+`). Digits use tabular figures so the line doesn't jiggle |
-| Order | Stats follow left to right, 0.12s apart (0.06s on Mobile, with a 0.7s rise). The note bar and its text never animate: they are in place from the start |
-| Reduced motion | With `prefers-reduced-motion: reduce`: no rise and no counting. Everything fades in together with no delays |
+| Order | Stats follow left to right, 0.12s apart (0.06s on Mobile), at most 3 steps. The note bar and its text never animate: they are in place from the start |
+| Already on screen | Stats on screen when the page opens just show, with the final numbers and no motion |
+| Jumps and keyboard | After a jump (a link to a section, or find-in-page) and on keyboard focus, the stats show at once with the final numbers and no motion |
+| Reduced motion | With `prefers-reduced-motion: reduce`: nothing is hidden, nothing rises or fades, and the numbers don't count |
 | Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once with the final numbers |
 | Screen readers | Each number is in the page twice: the real value, visually hidden, which screen readers read; and the counting copy, which is `aria-hidden`. Screen readers never hear the counting |
 

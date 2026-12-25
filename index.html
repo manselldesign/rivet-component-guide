@@ -9182,22 +9182,22 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 </script>
 
 <style id="rv-fade">
-/* Fade reveal (2026-12-08): stat group, quote, image hub and text essay fade in once as they reach the screen. Once per page view: redraws don't replay it (2026-12-15).
-   Stat group (2026-12-10, option D "Rise + count up"): in each stat only the number and description move, as one block: they rise 24px and fade in while the number counts up.
-   The lines, cells, sticker and the note bar (with its text) stay still.
-   Text: opacity only. Image hub photos: rise 20px and open upward from their bottom edge while fading in. Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible.
-   Pending developer review (see each component's Animation section). */
-:root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-img-ease:cubic-bezier(.22,1,.36,1);--rv-text:1000ms;--rv-img:1600ms;--rv-step:120ms}
-.rv-on [data-rv]{opacity:0}
-.rv-on [data-rv].is-in{opacity:1;transition:opacity var(--rv-text) var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
-.rv-on [data-rv=img]{clip-path:inset(10% 0 0 0);transform:translateY(20px)}
-.rv-on [data-rv=img].is-in{clip-path:inset(0 0 0 0);transform:none;transition:opacity var(--rv-img) var(--rv-img-ease),clip-path var(--rv-img) var(--rv-img-ease),transform var(--rv-img) var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
-@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv].is-in{clip-path:none;transform:none}.rv-on [data-rv].is-in{transition:opacity var(--rvt-motion-duration-slow) var(--rvt-motion-easing-standard);transition-delay:0ms}}
-.rv-on [data-rv=rise]{transform:translateY(24px)}
-.rv-on [data-rv=rise].is-in{transform:none;transition:opacity 900ms var(--rv-img-ease),transform 900ms var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
-@media (prefers-reduced-motion:reduce){.rv-on [data-rv=rise],.rv-on [data-rv=rise].is-in{transform:none}.rv-on [data-rv=rise].is-in{transition:opacity var(--rvt-motion-duration-slow) var(--rvt-motion-easing-standard);transition-delay:0ms}}
-/* Mobile (2026-12-09): stats come in a little faster, 700ms fade with shorter gaps. */
-@media (max-width:767px) and (prefers-reduced-motion:no-preference){.rv-on .rvt-stat>[data-rv].is-in{transition-duration:700ms}}
+/* Reveal (2026-12-08; motion rules 2026-12-25, Phase 5b item 5 "gentle reveal"). Parts fade or rise in once as they reach the screen. Proposed until the IU accessibility review.
+   Gentle reveal (2026-12-25): section intro heads, card grid cards, billboards, callouts and list hubs rise 24px and fade in.
+   Stat group: in each stat only the number and description rise, as one block, while the number counts up. Quote, text essay, image hub text: opacity only.
+   Image hub photos: rise 20px and open upward from their bottom edge while fading in.
+   Most accessible version (Jenn 12/25): everything 600ms; nothing is hidden or fades with reduced motion; parts already on screen when the page opens just show;
+   a part starts a little before it scrolls into view; a jump (link or find-in-page) or keyboard focus shows parts at once with no motion; print shows everything.
+   Only runs when JS and IntersectionObserver work (.rv-on); otherwise everything is simply visible. */
+:root{--rv-ease:cubic-bezier(.25,.6,.3,1);--rv-img-ease:cubic-bezier(.22,1,.36,1);--rv-dur:600ms}
+@media (prefers-reduced-motion:no-preference){
+  .rv-on [data-rv]{opacity:0}
+  .rv-on [data-rv].is-in{opacity:1;transition:opacity var(--rv-dur) var(--rv-ease);transition-delay:var(--rv-delay,0ms)}
+  .rv-on [data-rv=img]{clip-path:inset(10% 0 0 0);transform:translateY(20px)}
+  .rv-on [data-rv=img].is-in{clip-path:inset(0 0 0 0);transform:none;transition:opacity var(--rv-dur) var(--rv-img-ease),clip-path var(--rv-dur) var(--rv-img-ease),transform var(--rv-dur) var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
+  .rv-on [data-rv=rise]{transform:translateY(24px)}
+  .rv-on [data-rv=rise].is-in{transform:none;transition:opacity var(--rv-dur) var(--rv-img-ease),transform var(--rv-dur) var(--rv-img-ease);transition-delay:var(--rv-delay,0ms)}
+}
 .rv-on [data-rv].rv-done{transition:none!important}
 @media print{.rv-on [data-rv]{opacity:1!important;clip-path:none!important;transform:none!important}}
 </style>
@@ -9213,7 +9213,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ['.rvt-stat__body', 'rise'], /* the note bar and its text never animate (2026-12-11) */
       ['.rvt-quote__icon', 'text'], ['.rvt-quote__text', 'text'], ['.rvt-quote__by', 'text'],
       ['.rvt-text-essay__head > *', 'text'], ['.rvt-text-essay__body > *', 'text'], ['.rvt-text-essay__actions', 'text'],
-      ['.rvt-image-hub__intro', 'text'], ['.rvt-image-hub__img', 'img'], ['.rvt-image-hub__caption', 'text']
+      ['.rvt-image-hub__intro', 'text'], ['.rvt-image-hub__img', 'img'], ['.rvt-image-hub__caption', 'text'],
+      /* Gentle reveal (2026-12-25): whole blocks rise. Listed last, and skipped when a block holds or sits inside a part that has its own reveal, so nothing moves twice. */
+      ['.rvt-section-intro__head', 'rise', 1], ['.rvt-section-intro__grid > li', 'rise', 1], ['.rvt-card-grid > li', 'rise', 1], ['.lp-row > *', 'rise', 1],
+      ['.rvt-billboard', 'rise', 1], ['.rvt-callout', 'rise', 1], ['.rvt-list-hub', 'rise', 1]
     ];
     const SCOPE = '.demo-stage, main.lp';
     /* Stat group: the number and description rise as one block (the sticker stays still); stats follow left to right; the note comes last. */
@@ -9221,7 +9224,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       const stat = el.closest('.rvt-stat');
       if (!stat) return el.matches('.rvt-stat-group__note') ? (small.matches ? 300 : 600) : null;
       const step = small.matches ? 60 : 120; /* mobile: shorter gaps so stats come in faster */
-      return [...stat.parentElement.children].indexOf(stat) * step;
+      return Math.min([...stat.parentElement.children].indexOf(stat), 3) * step; /* gaps capped at 3 steps (2026-12-25) */
     };
     /* Once only (2026-12-15): each part plays one time per page view. When an example or builder section is redrawn (theme switch, builder edit),
        its parts are new elements: a part that already played shows straight away with no motion; one still mid-motion picks up where it was. */
@@ -9229,6 +9232,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const keyOf = (el, mi) => { const base = el.closest('[data-lb]') || el.closest(SCOPE) || document.body;
       const bk = base.dataset.lb ?? [...document.querySelectorAll(SCOPE)].indexOf(base);
       return bk + '|' + mi + '|' + [...base.querySelectorAll(MAP[mi][0])].indexOf(el); };
+    /* Shown at once, no motion and no count-up: keyboard focus, after a jump, or already on screen when drawn (2026-12-25). */
+    const showNow = el => { io.unobserve(el); if (el.dataset.rvKey) seen.set(el.dataset.rvKey, {t: -1e9, delay: 0}); el.classList.add('is-in', 'rv-done'); };
     const reveal = (el, delay) => {
       if (el.classList.contains('is-in')) return;
       io.unobserve(el);
@@ -9261,22 +9266,30 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       };
       requestAnimationFrame(tick);
     };
-    /* Parts that reach the screen together fade in 120ms apart, in reading order. */
+    /* A jump (link to a section, find-in-page: most of a screen scrolled at once) shows what it lands on with no motion. */
+    let lastY = scrollY, jumpUntil = 0;
+    addEventListener('scroll', () => { if (Math.abs(scrollY - lastY) > innerHeight * 0.8) jumpUntil = performance.now() + 150; lastY = scrollY; }, {passive: true});
+    addEventListener('hashchange', () => { jumpUntil = performance.now() + 300; });
+    /* Parts that reach the screen together come in 120ms apart, in reading order, gaps capped at 3 steps. They start 10% of a screen before they scroll into view. */
     const io = new IntersectionObserver(entries => {
+      const jump = performance.now() < jumpUntil;
       entries.filter(e => e.isIntersecting).map(e => e.target)
         .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
-        .forEach((el, i) => reveal(el, statDelay(el) ?? Math.min(i, 6) * 120));
-    }, {rootMargin: '0px', threshold: 0});
+        .forEach((el, i) => jump ? showNow(el) : reveal(el, statDelay(el) ?? Math.min(i, 3) * 120));
+    }, {rootMargin: '0px 0px 10% 0px', threshold: 0});
     const mark = () => document.querySelectorAll(SCOPE).forEach(scope =>
-      MAP.forEach(([sel, type], mi) => scope.querySelectorAll(sel).forEach(el => { if (el.dataset.rv) return;
+      MAP.forEach(([sel, type, block], mi) => scope.querySelectorAll(sel).forEach(el => { if (el.dataset.rv) return;
+        if (block && (el.querySelector('[data-rv]') || el.parentElement.closest('[data-rv]'))) return;
         el.dataset.rv = type; const k = el.dataset.rvKey = keyOf(el, mi), rec = seen.get(k);
-        if (rec) replay(el, rec); else io.observe(el); })));
+        if (rec) replay(el, rec);
+        else if (el.getBoundingClientRect().top < innerHeight) showNow(el); /* on screen (or above it) when drawn: just show */
+        else io.observe(el); })));
     mark();
     /* Examples are rebuilt when the type or theme changes: mark the new parts right away, before they paint. A new page (hash change) starts fresh. */
     new MutationObserver(mark).observe(document.body, {childList: true, subtree: true});
     window.addEventListener('hashchange', () => { if (!/^#lb=/.test(location.hash)) seen.clear(); });
     /* Never hide something a keyboard user lands on. */
-    document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-rv]:not(.is-in)'); if (el) reveal(el, 0); });
+    document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-rv]:not(.is-in)'); if (el) showNow(el); });
   }
 }
 </script>

@@ -113,11 +113,13 @@ The component fades in once, the first time it reaches the screen. Nothing moves
 
 | Part | Behavior |
 | --- | --- |
-| Trigger | Each part starts fading when it enters the viewport (`IntersectionObserver`). It plays once and never replays on scroll |
-| Fade | Opacity 0 to 1, 1s, `cubic-bezier(.25, .6, .3, 1)` |
-| Order | The sticker, eyebrow and title, then each paragraph and the buttons, 0.12s apart. Longer essays fade in piece by piece as each part reaches the screen. |
-| Reduced motion | With `prefers-reduced-motion: reduce`, a 0.3s fade with no delays |
-| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once. Anything that gets keyboard focus shows immediately |
+| Trigger | Each part starts fading when it is 10% of a screen from scrolling into view (`IntersectionObserver`, `rootMargin: 0px 0px 10% 0px`). It plays once and never replays on scroll |
+| Fade | Opacity 0 to 1, 0.6s, `cubic-bezier(.25, .6, .3, 1)` |
+| Order | The sticker, eyebrow and title, then each paragraph and the buttons, 0.12s apart (at most 3 steps). Longer essays fade in piece by piece as each part reaches the screen |
+| Already on screen | Anything on screen when the page opens just shows, with no fade |
+| Jumps and keyboard | After a jump (a link to a section, or find-in-page) and on keyboard focus, parts show at once with no fade |
+| Reduced motion | With `prefers-reduced-motion: reduce`: nothing is hidden and nothing fades |
+| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once |
 | Screen readers | Content is in the page from the start, so screen readers read it whether or not it has faded in |
 
 ## Accessibility checklist
