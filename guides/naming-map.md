@@ -177,10 +177,10 @@ The intro is a [Section intro](#section-intro-default) inside the grid. Its Alig
 
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
-| Grid type | 2 across, 3 across, 4 across, Dynamic, Lead + list | `type`. Classes today: `rvt-card-grid__list--cols-2`, `--cols-3`, `--cols-4`, `--dynamic`, `--lead-list` | To decide |
+| Grid type | 2 across, 3 across, 4 across, Dynamic (Feature cards only), Lead + list (News cards only) | `type`. Classes today: `rvt-card-grid__list--cols-2`, `--cols-3`, `--cols-4`, `--dynamic`, `--lead-list` | To decide |
 | Card | Feature, Default, Compact, News, Profile, Event | Which card is inside | No attribute |
 | Cards | 2, 3, 4, 6, 8, 9, 12 | How many `li` are in the list | No attribute |
-| Side menu | False, True | `rvt-card-grid__list--side-menu` (class today), added by the page template | To decide |
+| Has side menu | False, True | `rvt-card-grid__list--side-menu` (class today), added by the page template | To decide |
 
 ### Checkbox
 

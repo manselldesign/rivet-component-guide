@@ -83,7 +83,13 @@ Both JSON files use the same words.
 
 ## component-api.json
 
-One entry per component: its tag, each Figma property and the attribute it becomes, the options and their code values, its parts (`data-rvt-part`), the states the browser handles (hover, focus, disabled, open), and a status for each row.
+- 52 components, one entry each: its tag, the dochub page, the Figma component, and what code ships today (a v3 custom element or v2 classes). For v3 elements, `code.coreAttributes` lists the attributes and values in your `.metadata.js` files.
+- `attributes`: each Figma property that becomes an attribute, every option with its code value, and a status. A code value of `null` means leave the attribute off (the default). On To decide rows the names are design's suggestion only.
+- `noAttribute`: Figma properties that HTML, CSS or the content handle instead.
+- `states`: each Figma State option and the native CSS state it becomes (`:hover`, `:focus-visible`, `:active`, `disabled`).
+- `toggles`, `content`, `swapsAndSlots`: the Figma "Has …" options, text and swaps, so you can see what each component holds.
+- `parts`: only where code defines `data-rvt-part` names today (Calendar tile; Series nav's `title` is planned in your alignment notes). Design doesn't invent part names.
+- Built from the dochub Naming map and checked against live Figma: every property and option on all 52 components is in the file.
 
 ## Also on the dochub
 

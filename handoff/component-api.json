@@ -1,0 +1,3492 @@
+{
+  "$description": "Rivet 3 component API for handoff: how each Figma property becomes code. Figma sets values; code sets names. Read handoff/README.md first.",
+  "figmaFile": "Rivet 3 Components, https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
+  "figmaReadOn": "2026-12-25",
+  "codeComparedWith": "@rivet-iu/core 3.0.0-alpha.13 (.metadata.js files and components.md)",
+  "builtFrom": "Dochub Foundations > Naming map (guides/naming-map.md), checked against live Figma properties on 2026-12-25",
+  "statusKey": {
+    "Matches": "Same attribute and options in Figma and code",
+    "Values differ": "Same attribute; the options do not line up yet (see code.coreAttributes)",
+    "Proposed": "Code has not moved this component to v3 yet. Use this name unless you pick another",
+    "To decide": "No shared attribute fits. Yours to name; listed in open-questions.md",
+    "No attribute": "What is inside, native HTML or CSS handles it",
+    "Code only": "Code has it; Figma does not"
+  },
+  "fields": {
+    "attributes[].values[].code": "null = leave the attribute off (the code default)",
+    "attributes[].attribute": "null = no name yet; candidates lists suggestions when there are some. On To decide rows, attribute and values are design's suggestion only",
+    "states": "Figma State options and the native CSS state each one is",
+    "toggles": "Figma \"Has ...\" options: the part is in the HTML or left out. No attribute",
+    "content": "Figma text properties: the text itself; data-rvt-part only where no HTML element fits",
+    "swapsAndSlots": "Figma instance swaps and slots: what goes inside (icon name, sticker, child items)",
+    "parts": "data-rvt-part names that code defines. Only listed where code has them",
+    "code.coreAttributes": "Attributes and allowed values in the alpha.13 metadata (v3 elements only)",
+    "code.inCore": "true = in @rivet-iu/core alpha.13, as a custom element (v3) or as classes (v2)"
+  },
+  "sharedRules": {
+    "properties": [
+      {
+        "figma": "Intent",
+        "code": "intent",
+        "example": "<rvt-badge intent=\"danger\">"
+      },
+      {
+        "figma": "Tone",
+        "code": "tone",
+        "example": "<rvt-button tone=\"strong\">"
+      },
+      {
+        "figma": "Size (Large, Medium, Small, X-small)",
+        "code": "size",
+        "example": "<rvt-button size=\"small\">"
+      },
+      {
+        "figma": "Spacing (Normal, Compact)",
+        "code": "spacing",
+        "example": "<rvt-table spacing=\"compact\">"
+      },
+      {
+        "figma": "Type (one at a time)",
+        "code": "type",
+        "example": "<rvt-link type=\"social\">"
+      },
+      {
+        "figma": "On/off options that can combine",
+        "code": "trait (words split by spaces)",
+        "example": "<rvt-table trait=\"cells striped\">"
+      },
+      {
+        "figma": "Icon, sticker or platform pick",
+        "code": "name",
+        "example": "<rvt-icon name=\"chevron-left\">"
+      },
+      {
+        "figma": "\"Has ...\" toggles",
+        "code": "the part is in the HTML or left out; no attribute"
+      },
+      {
+        "figma": "Text (Title, Body, Label)",
+        "code": "the text itself; data-rvt-part only where no HTML element fits",
+        "example": "<span data-rvt-part=\"month\">Nov</span>"
+      },
+      {
+        "figma": "State (Hover, Focus, Active, Disabled)",
+        "code": "native CSS states; no attribute",
+        "example": ":hover, :focus-visible, :active, disabled"
+      },
+      {
+        "figma": "Open, On, Selected",
+        "code": "native attributes; no attribute",
+        "example": "open, checked, aria-expanded, aria-current"
+      },
+      {
+        "figma": "Breakpoint (Desktop, Mobile)",
+        "code": "CSS media or container queries; no attribute"
+      },
+      {
+        "figma": "Theme mode (Light, Dark, Crimson), set on the frame",
+        "code": "theme class on the component or its section",
+        "example": "class=\"rvt-theme-crimson\""
+      }
+    ],
+    "values": [
+      "Lowercase with dashes: X-small becomes x-small",
+      "Normal and Default are the code default: leave the attribute off",
+      "True/False: a trait word when True, nothing when False"
+    ],
+    "codeOnlyPieces": [
+      "<rvt-eyebrow>",
+      "<rvt-icon>",
+      "<rvt-sr-only>"
+    ]
+  },
+  "counts": {
+    "No attribute": 30,
+    "Code only": 4,
+    "Proposed": 27,
+    "To decide": 26,
+    "Matches": 6,
+    "Values differ": 4
+  },
+  "components": [
+    {
+      "name": "Accordion",
+      "slug": "accordion",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#accordion",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-accordion",
+        "nodeId": "2060:3550",
+        "variants": 2
+      },
+      "code": {
+        "element": "rvt-accordion",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "notes": [
+        "Items are `<details>`"
+      ],
+      "attributes": [],
+      "noAttribute": [],
+      "swapsAndSlots": [
+        "Items"
+      ]
+    },
+    {
+      "name": "Alert",
+      "slug": "alert",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#alert",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-alert",
+        "nodeId": "1915:434",
+        "variants": 30
+      },
+      "code": {
+        "element": "rvt-alert",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Buttons",
+              "code": "buttons"
+            },
+            {
+              "figma": "Inline",
+              "code": "inline"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type: buttons, inline"
+        },
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Info",
+          "status": "Proposed",
+          "note": "intent"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has close",
+        "Has body",
+        "Has secondary button",
+        "Has buttons",
+        "Has list"
+      ],
+      "content": [
+        "Body",
+        "Title",
+        "Body-inline"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "slug": "avatar",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#avatar",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-avatar",
+        "nodeId": "733:28399",
+        "variants": 30
+      },
+      "code": {
+        "element": "rvt-avatar",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "32px",
+              "code": "32px"
+            },
+            {
+              "figma": "40px",
+              "code": "40px"
+            },
+            {
+              "figma": "48px",
+              "code": "48px"
+            },
+            {
+              "figma": "64px",
+              "code": "64px"
+            },
+            {
+              "figma": "80px",
+              "code": "80px"
+            },
+            {
+              "figma": "96px",
+              "code": "96px"
+            },
+            {
+              "figma": "128px",
+              "code": "128px"
+            },
+            {
+              "figma": "160px",
+              "code": "160px"
+            },
+            {
+              "figma": "224px",
+              "code": "224px"
+            },
+            {
+              "figma": "56px",
+              "code": "56px"
+            }
+          ],
+          "figmaDefault": "32px",
+          "status": "To decide",
+          "note": "size. The size words (small, large) don't stretch to 10 sizes"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Image",
+            "No image",
+            "Initials"
+          ],
+          "handledBy": "What's inside: a photo, initials or neither"
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "slug": "badge",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#badge",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-badge",
+        "nodeId": "7071:61917",
+        "variants": 20
+      },
+      "code": {
+        "element": "rvt-badge",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true,
+        "coreAttributes": {
+          "intent": [
+            "normal",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "tone": [
+            "normal",
+            "strong"
+          ]
+        }
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Matches",
+          "note": "intent"
+        },
+        {
+          "figmaProperty": "Tone",
+          "attribute": "tone",
+          "values": [
+            {
+              "figma": "Strong",
+              "code": "strong"
+            },
+            {
+              "figma": "Normal",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Strong",
+          "status": "Matches",
+          "note": "tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Default",
+            "Icon only"
+          ],
+          "handledBy": "Icon only: an <rvt-icon> plus an <rvt-sr-only> label"
+        }
+      ],
+      "toggles": [
+        "Has icon"
+      ],
+      "content": [
+        "Label"
+      ],
+      "swapsAndSlots": [
+        "Icon"
+      ]
+    },
+    {
+      "name": "Billboard",
+      "slug": "billboard",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#billboard",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-billboard",
+        "nodeId": "3657:18548",
+        "variants": 8
+      },
+      "code": {
+        "element": "rvt-billboard",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Reversed",
+          "attribute": "trait",
+          "values": [
+            {
+              "figma": "False",
+              "code": null
+            },
+            {
+              "figma": "True",
+              "code": "reversed"
+            }
+          ],
+          "figmaDefault": "False",
+          "status": "Proposed",
+          "note": "trait=\"reversed\""
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Links",
+          "options": [
+            "Single",
+            "Multiple"
+          ],
+          "handledBy": "One link or a list of links"
+        }
+      ],
+      "toggles": [
+        "Has links",
+        "Has eyebrow"
+      ],
+      "content": [
+        "Title",
+        "Description",
+        "Eyebrow"
+      ]
+    },
+    {
+      "name": "Breadcrumbs",
+      "slug": "breadcrumbs",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#breadcrumbs",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-breadcrumbs",
+        "nodeId": "1629:23547",
+        "variants": 1
+      },
+      "code": {
+        "element": "rvt-breadcrumbs",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true
+      },
+      "notes": [
+        "Native `aria-current=\"page\"` on the last item"
+      ],
+      "attributes": [],
+      "noAttribute": []
+    },
+    {
+      "name": "Button",
+      "slug": "button",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#button",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-button",
+        "nodeId": "7184:2029",
+        "variants": 120
+      },
+      "code": {
+        "element": "rvt-button",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true,
+        "coreAttributes": {
+          "size": [
+            "large",
+            "small",
+            "medium",
+            "extra-large"
+          ],
+          "tone": [
+            "normal",
+            "strong",
+            "subtle"
+          ],
+          "trait": [
+            "stretch"
+          ]
+        }
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Tone",
+          "attribute": "tone",
+          "values": [
+            {
+              "figma": "Strong",
+              "code": "strong"
+            },
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Subtle",
+              "code": "subtle"
+            }
+          ],
+          "figmaDefault": "Strong",
+          "status": "Matches",
+          "note": "tone"
+        },
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "Large",
+              "code": "large"
+            },
+            {
+              "figma": "Medium",
+              "code": "medium"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            },
+            {
+              "figma": "X-small",
+              "code": "x-small"
+            }
+          ],
+          "figmaDefault": "Large",
+          "status": "Values differ",
+          "note": "size. Code has extra-large, large, medium, small; no x-small"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Default",
+            "Icon only"
+          ],
+          "handledBy": "Icon only: an <rvt-icon> plus an <rvt-sr-only> label"
+        }
+      ],
+      "codeOnly": [
+        {
+          "code": "trait=\"stretch\"",
+          "what": "Full width"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        },
+        {
+          "figma": "Active",
+          "code": ":active"
+        }
+      ],
+      "toggles": [
+        "Has leading icon",
+        "Has label",
+        "Has trailing icon"
+      ],
+      "content": [
+        "Label"
+      ],
+      "swapsAndSlots": [
+        "Leading icon",
+        "Leading icon (small)",
+        "Trailing icon",
+        "Trailing icon (small)"
+      ]
+    },
+    {
+      "name": "Calendar tile",
+      "slug": "calendar-tile",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#calendar-tile",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-calendar-tile",
+        "nodeId": "1987:9709",
+        "variants": 1
+      },
+      "code": {
+        "element": "rvt-cal",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "notes": [
+        "Parts: `month`, `day`, `year`"
+      ],
+      "attributes": [],
+      "noAttribute": [],
+      "parts": {
+        "parts": [
+          "month",
+          "day",
+          "year"
+        ],
+        "source": "components.md (alpha.13)"
+      },
+      "toggles": [
+        "Has year"
+      ],
+      "content": [
+        "Month",
+        "Day",
+        "Year"
+      ]
+    },
+    {
+      "name": "Callout",
+      "slug": "callout",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#callout",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-callout",
+        "nodeId": "1447:4798",
+        "variants": 16
+      },
+      "code": {
+        "element": "rvt-callout",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Tone",
+          "attribute": "tone",
+          "values": [
+            {
+              "figma": "Strong",
+              "code": "strong"
+            },
+            {
+              "figma": "Normal",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Strong",
+          "status": "Proposed",
+          "note": "tone"
+        },
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Horizontal",
+          "status": "Proposed",
+          "note": "type=\"horizontal\""
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Sticker",
+            "Avatar"
+          ],
+          "handledBy": "A sticker or an avatar inside"
+        }
+      ],
+      "toggles": [
+        "Has secondary button",
+        "Has description",
+        "Has buttons",
+        "Has eyebrow"
+      ],
+      "content": [
+        "Title",
+        "Description",
+        "Eyebrow"
+      ],
+      "swapsAndSlots": [
+        "Sticker"
+      ]
+    },
+    {
+      "name": "Card",
+      "slug": "card",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card",
+        "nodeId": "3406:22921",
+        "variants": 144
+      },
+      "code": {
+        "element": "rvt-card",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "notes": [
+        "Every card is one `rvt-card` in code. Naming the card kind (Event, News, Profile) is also to decide."
+      ],
+      "attributes": [
+        {
+          "figmaProperty": "Spacing",
+          "attribute": "spacing",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Compact",
+              "code": "compact"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "spacing"
+        },
+        {
+          "figmaProperty": "Style",
+          "attribute": null,
+          "candidates": [
+            "tone",
+            "type"
+          ],
+          "values": [
+            {
+              "figma": "Outlined",
+              "code": "outlined"
+            },
+            {
+              "figma": "Raised",
+              "code": "raised"
+            }
+          ],
+          "figmaDefault": "Outlined",
+          "status": "To decide",
+          "note": "tone or type"
+        },
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Vertical",
+          "status": "To decide",
+          "note": "type=\"horizontal\", if Style becomes tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Image",
+            "Sticker",
+            "Plain"
+          ],
+          "handledBy": "An image, a sticker or neither inside"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "toggles": [
+        "Has metadata (top)",
+        "Has icon",
+        "Has body",
+        "Has list",
+        "Has tags (bottom)",
+        "Has bottom row",
+        "Has badge (top)",
+        "Has metadata (bottom)"
+      ],
+      "content": [
+        "Metadata (top)",
+        "Title",
+        "Body",
+        "Metadata (bottom)"
+      ],
+      "swapsAndSlots": [
+        "Icon",
+        "Sticker",
+        "Icon (compact)"
+      ]
+    },
+    {
+      "name": "Card grid",
+      "slug": "card-grid",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-grid",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card-grid",
+        "nodeId": "15232:22129",
+        "variants": 177
+      },
+      "code": {
+        "element": "rvt-card-grid",
+        "version": null,
+        "shipsAs": "dochub classes today; not in @rivet-iu/core yet",
+        "inCore": false
+      },
+      "notes": [
+        "The intro is a [Section intro](#section-intro-default) inside the grid. Its Alignment and link follow that component. Has intro adds or leaves out the whole intro block."
+      ],
+      "attributes": [
+        {
+          "figmaProperty": "Grid type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "2 across",
+              "code": "2-across"
+            },
+            {
+              "figma": "3 across",
+              "code": "3-across"
+            },
+            {
+              "figma": "4 across",
+              "code": "4-across"
+            },
+            {
+              "figma": "Dynamic (Feature cards only)",
+              "code": "dynamic"
+            },
+            {
+              "figma": "Lead + list (News cards only)",
+              "code": "lead-list"
+            }
+          ],
+          "figmaDefault": "2 across",
+          "status": "To decide",
+          "note": "type. Classes today: rvt-card-grid__list--cols-2, --cols-3, --cols-4, --dynamic, --lead-list"
+        },
+        {
+          "figmaProperty": "Has side menu",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "False",
+              "code": null
+            },
+            {
+              "figma": "True",
+              "code": null
+            }
+          ],
+          "figmaDefault": "False",
+          "status": "To decide",
+          "note": "rvt-card-grid__list--side-menu (class today), added by the page template"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Card",
+          "options": [
+            "Feature",
+            "Default",
+            "Compact",
+            "News",
+            "Profile",
+            "Event"
+          ],
+          "handledBy": "Which card is inside"
+        },
+        {
+          "figmaProperty": "Cards",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "12"
+          ],
+          "handledBy": "How many li are in the list"
+        }
+      ],
+      "toggles": [
+        "Has intro"
+      ]
+    },
+    {
+      "name": "Card-contact",
+      "slug": "card-contact",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-contact",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card-contact",
+        "nodeId": "1640:65755",
+        "variants": 8
+      },
+      "code": {
+        "element": "rvt-card",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Vertical",
+          "status": "To decide",
+          "note": "type=\"horizontal\", if Style becomes tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Default",
+            "Avatar"
+          ],
+          "handledBy": "An avatar inside or not"
+        }
+      ],
+      "toggles": [
+        "Has metadata (top)",
+        "Has address",
+        "Has phone",
+        "Has email",
+        "Has website",
+        "Has contact info",
+        "Has hours (nested)",
+        "Has pronouns",
+        "Has social links",
+        "Has buttons"
+      ],
+      "content": [
+        "Metadata (top)",
+        "Title",
+        "Address",
+        "Pronouns"
+      ]
+    },
+    {
+      "name": "Card-event",
+      "slug": "card-event",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-event",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card-event",
+        "nodeId": "1651:77558",
+        "variants": 72
+      },
+      "code": {
+        "element": "rvt-card",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Style",
+          "attribute": null,
+          "candidates": [
+            "tone",
+            "type"
+          ],
+          "values": [
+            {
+              "figma": "Outlined",
+              "code": "outlined"
+            },
+            {
+              "figma": "Raised",
+              "code": "raised"
+            }
+          ],
+          "figmaDefault": "Outlined",
+          "status": "To decide",
+          "note": "tone or type"
+        },
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Vertical",
+          "status": "To decide",
+          "note": "type=\"horizontal\", if Style becomes tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Image",
+            "Date",
+            "Plain"
+          ],
+          "handledBy": "An image, a calendar tile or neither inside"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "toggles": [
+        "Has metadata (top)",
+        "Has icon",
+        "Has metadata (bottom)",
+        "Has date",
+        "Has time",
+        "Has location",
+        "Has details",
+        "Has badge (top)"
+      ],
+      "content": [
+        "Metadata (top)",
+        "Title",
+        "Metadata (bottom)",
+        "Date",
+        "Time",
+        "Location"
+      ],
+      "swapsAndSlots": [
+        "Icon"
+      ]
+    },
+    {
+      "name": "Card-feature",
+      "slug": "card-feature",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-feature",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card-feature",
+        "nodeId": "2077:16788",
+        "variants": 36
+      },
+      "code": {
+        "element": "rvt-card",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Vertical",
+          "status": "To decide",
+          "note": "type=\"horizontal\", if Style becomes tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Image",
+            "Sticker",
+            "Plain"
+          ],
+          "handledBy": "An image, a sticker or neither inside"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "toggles": [
+        "Has description",
+        "Has eyebrow",
+        "Has badge (top)",
+        "Has arrow"
+      ],
+      "content": [
+        "Title",
+        "Description",
+        "Eyebrow"
+      ],
+      "swapsAndSlots": [
+        "Sticker",
+        "Icon"
+      ]
+    },
+    {
+      "name": "Card-news",
+      "slug": "card-news",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-news",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card-news",
+        "nodeId": "3714:103181",
+        "variants": 36
+      },
+      "code": {
+        "element": "rvt-card",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "notes": [
+        "No Style choice since 12/25/26: News cards have one open style (no box), so code needs no style attribute or modifier for them."
+      ],
+      "attributes": [
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Vertical",
+          "status": "To decide",
+          "note": "type=\"horizontal\", if Style becomes tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Image",
+            "Sticker",
+            "Plain"
+          ],
+          "handledBy": "An image, a sticker or neither inside"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "toggles": [
+        "Has metadata (top)",
+        "Has icon",
+        "Has tags (bottom)",
+        "Has metadata (bottom)",
+        "Has badge (top)"
+      ],
+      "content": [
+        "Metadata (top)",
+        "Title",
+        "Metadata (bottom)"
+      ],
+      "swapsAndSlots": [
+        "Icon",
+        "Sticker"
+      ]
+    },
+    {
+      "name": "Card-profile",
+      "slug": "card-profile",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-profile",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-card-profile",
+        "nodeId": "3740:67110",
+        "variants": 72
+      },
+      "code": {
+        "element": "rvt-card",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Style",
+          "attribute": null,
+          "candidates": [
+            "tone",
+            "type"
+          ],
+          "values": [
+            {
+              "figma": "Outlined",
+              "code": "outlined"
+            },
+            {
+              "figma": "Raised",
+              "code": "raised"
+            }
+          ],
+          "figmaDefault": "Outlined",
+          "status": "To decide",
+          "note": "tone or type"
+        },
+        {
+          "figmaProperty": "Orientation",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Vertical",
+              "code": null
+            },
+            {
+              "figma": "Horizontal",
+              "code": "horizontal"
+            }
+          ],
+          "figmaDefault": "Vertical",
+          "status": "To decide",
+          "note": "type=\"horizontal\", if Style becomes tone"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Image",
+            "No image",
+            "Plain"
+          ],
+          "handledBy": "A photo, an empty avatar or neither inside"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "toggles": [
+        "Has metadata (top)",
+        "Has icon",
+        "Has metadata (bottom)",
+        "Has phone",
+        "Has email",
+        "Has website",
+        "Has details",
+        "Has pronouns"
+      ],
+      "content": [
+        "Metadata (top)",
+        "Name",
+        "Metadata (bottom)",
+        "Phone",
+        "Email",
+        "Website"
+      ],
+      "swapsAndSlots": [
+        "Icon"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "slug": "checkbox",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#checkbox",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-checkbox",
+        "nodeId": "1781:5534",
+        "variants": 10
+      },
+      "code": {
+        "element": "rvt-checkbox",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Inline",
+              "code": "inline"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type=\"inline\""
+        },
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "intent"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has label",
+        "Has helper text"
+      ],
+      "content": [
+        "Label",
+        "Helper text"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "slug": "dialog",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#dialog",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-dialog",
+        "nodeId": "6483:20621",
+        "variants": 20
+      },
+      "code": {
+        "element": "rvt-dialog",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Purpose",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Form",
+              "code": null
+            },
+            {
+              "figma": "Success confirmation",
+              "code": "success"
+            },
+            {
+              "figma": "Warning confirmation",
+              "code": "warning"
+            },
+            {
+              "figma": "Destructive confirmation",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "To decide",
+          "note": "intent: success, warning, danger. Form: a form inside"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Type",
+          "options": [
+            "Default",
+            "Modal"
+          ],
+          "handledBy": "Native: open the <dialog> with show() or showModal()"
+        }
+      ],
+      "toggles": [
+        "Has close"
+      ],
+      "content": [
+        "Title",
+        "Body"
+      ]
+    },
+    {
+      "name": "Disclosure",
+      "slug": "disclosure",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#disclosure",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-disclosure",
+        "nodeId": "3868:118916",
+        "variants": 6
+      },
+      "code": {
+        "element": "rvt-disclosure",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Open",
+          "options": [
+            "False",
+            "True"
+          ],
+          "handledBy": "Native: open on <details>"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "content": [
+        "Title",
+        "Body"
+      ]
+    },
+    {
+      "name": "Dropdown",
+      "slug": "dropdown",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#dropdown",
+      "dochubStatus": "working",
+      "figma": {
+        "component": "rvt-dropdown",
+        "nodeId": "3870:119280",
+        "variants": 10
+      },
+      "code": {
+        "element": "rvt-dropdown",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Header",
+              "code": "header"
+            },
+            {
+              "figma": "App",
+              "code": "app"
+            }
+          ],
+          "figmaDefault": "App",
+          "status": "Proposed",
+          "note": "type"
+        },
+        {
+          "figmaProperty": "Alignment",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "Left",
+              "code": null
+            },
+            {
+              "figma": "Right",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Left",
+          "status": "To decide",
+          "note": "Which edge the menu lines up with"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Open",
+          "options": [
+            "True",
+            "False"
+          ],
+          "handledBy": "Native: aria-expanded on the button"
+        }
+      ],
+      "toggles": [
+        "Has profile",
+        "Has link groups",
+        "Has actions",
+        "Has dropdown button"
+      ]
+    },
+    {
+      "name": "Empty state",
+      "slug": "empty-state",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#empty-state",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-empty-state",
+        "nodeId": "3871:36322",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-empty-state",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Files added",
+          "options": [
+            "False",
+            "True"
+          ],
+          "handledBy": "The file list is in the HTML or not"
+        }
+      ],
+      "toggles": [
+        "Has sticker",
+        "Has buttons",
+        "Has body",
+        "Has secondary button"
+      ],
+      "content": [
+        "Body",
+        "Title",
+        "Title (files added)",
+        "Body (files added)"
+      ]
+    },
+    {
+      "name": "File input",
+      "slug": "file-input",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#file-input",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-file-input",
+        "nodeId": "3874:8499",
+        "variants": 10
+      },
+      "code": {
+        "element": "rvt-file",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Uploaded",
+          "options": [
+            "False",
+            "True"
+          ],
+          "handledBy": "The file list is in the HTML or not"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        }
+      ],
+      "toggles": [
+        "Has label",
+        "Has helper text"
+      ],
+      "content": [
+        "Label",
+        "Helper text"
+      ]
+    },
+    {
+      "name": "Footer",
+      "slug": "footer",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#footer",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-footer",
+        "nodeId": "3783:26873",
+        "variants": 2
+      },
+      "code": {
+        "element": "rvt-footer",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [],
+      "toggles": [
+        "Has resource links",
+        "Has social badges"
+      ]
+    },
+    {
+      "name": "Header",
+      "slug": "header",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#header",
+      "dochubStatus": "working",
+      "figma": {
+        "component": "rvt-header",
+        "nodeId": "2052:3263",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-header",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "App",
+              "code": "app"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type=\"app\""
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has primary nav",
+        "Has search",
+        "Has buttons",
+        "Has log out"
+      ]
+    },
+    {
+      "name": "Hero – Callout",
+      "slug": "hero-callout",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#hero-callout",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-hero-callout",
+        "nodeId": "1630:26014",
+        "variants": 3
+      },
+      "code": {
+        "element": "rvt-hero",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "notes": [
+        "Every hero is one `rvt-hero` in code. Naming the hero kind (Callout, Split, Statement) is also to decide."
+      ],
+      "attributes": [
+        {
+          "figmaProperty": "Columns",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "1",
+              "code": null
+            },
+            {
+              "figma": "2",
+              "code": null
+            }
+          ],
+          "figmaDefault": "1",
+          "status": "To decide",
+          "note": "Follows the hero card: 2 columns when there is one"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has body",
+        "Has buttons",
+        "Has secondary button",
+        "Has hero card",
+        "Has breadcrumbs"
+      ],
+      "content": [
+        "Title",
+        "Body"
+      ]
+    },
+    {
+      "name": "Hero – Feature",
+      "slug": "hero-feature",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#hero-feature",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-hero-feature",
+        "nodeId": "3841:7263",
+        "variants": 2
+      },
+      "code": {
+        "element": "rvt-hero",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [],
+      "toggles": [
+        "Has metadata",
+        "Has body",
+        "Has buttons",
+        "Has secondary button",
+        "Has list hub"
+      ],
+      "content": [
+        "Title",
+        "Body",
+        "Metadata"
+      ]
+    },
+    {
+      "name": "Hero – Profile",
+      "slug": "hero-profile",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#hero-profile",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-hero-profile",
+        "nodeId": "3459:3028",
+        "variants": 6
+      },
+      "code": {
+        "element": "rvt-hero",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Columns",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "1",
+              "code": null
+            },
+            {
+              "figma": "2",
+              "code": null
+            }
+          ],
+          "figmaDefault": "1",
+          "status": "To decide",
+          "note": "Same as Hero – Callout"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Default",
+            "Contact"
+          ],
+          "handledBy": "Contact info inside or not"
+        }
+      ],
+      "toggles": [
+        "Has person's title",
+        "Has buttons",
+        "Has secondary button",
+        "Has credentials",
+        "Has download icon",
+        "Has avatar",
+        "Has breadcrumbs"
+      ],
+      "content": [
+        "Title",
+        "Person's title",
+        "Credentials"
+      ]
+    },
+    {
+      "name": "Hero – Split",
+      "slug": "hero-split",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#hero-split",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-hero-split",
+        "nodeId": "7714:22670",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-hero",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Has list hub",
+          "options": [
+            "True",
+            "False"
+          ],
+          "handledBy": "The list hub is in the HTML or not. CSS sets the text alignment"
+        }
+      ],
+      "toggles": [
+        "Has metadata",
+        "Has body",
+        "Has buttons",
+        "Has secondary button",
+        "Has list hub"
+      ],
+      "content": [
+        "Title",
+        "Body",
+        "Metadata"
+      ]
+    },
+    {
+      "name": "Hero – Statement",
+      "slug": "hero-statement",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#hero-statement",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-hero-statement",
+        "nodeId": "3551:18498",
+        "variants": 12
+      },
+      "code": {
+        "element": "rvt-hero",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Triple image",
+            "Double image",
+            "Single image"
+          ],
+          "handledBy": "How many images are inside"
+        },
+        {
+          "figmaProperty": "Headline length",
+          "options": [
+            "Short",
+            "Long"
+          ],
+          "handledBy": "The headline's character count, checked in code"
+        }
+      ],
+      "toggles": [
+        "Has metadata",
+        "Has body",
+        "Has buttons",
+        "Has secondary button",
+        "Has card"
+      ],
+      "content": [
+        "Title",
+        "Body",
+        "Metadata"
+      ]
+    },
+    {
+      "name": "Image hub",
+      "slug": "image-hub",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#image-hub",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-image-hub",
+        "nodeId": "2053:3327",
+        "variants": 10
+      },
+      "code": {
+        "element": "rvt-image-hub",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Layout",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Portrait",
+              "code": "portrait"
+            },
+            {
+              "figma": "Landscape",
+              "code": "landscape"
+            },
+            {
+              "figma": "Single",
+              "code": "single"
+            }
+          ],
+          "figmaDefault": "Landscape",
+          "status": "To decide",
+          "note": "type"
+        },
+        {
+          "figmaProperty": "Position",
+          "attribute": "trait",
+          "values": [
+            {
+              "figma": "End",
+              "code": null
+            },
+            {
+              "figma": "Start",
+              "code": "reversed"
+            }
+          ],
+          "figmaDefault": "Start",
+          "status": "To decide",
+          "note": "trait=\"reversed\", like Billboard"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has caption",
+        "Has teaser"
+      ],
+      "content": [
+        "Caption",
+        "Teaser"
+      ]
+    },
+    {
+      "name": "Input group",
+      "slug": "input-group",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#input-group",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-input-group",
+        "nodeId": "3475:18711",
+        "variants": 48
+      },
+      "code": {
+        "element": "rvt-input-group",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "Large",
+              "code": "large"
+            },
+            {
+              "figma": "Medium",
+              "code": "medium"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            }
+          ],
+          "figmaDefault": "Large",
+          "status": "Proposed",
+          "note": "size"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Type",
+          "options": [
+            "Button",
+            "Label"
+          ],
+          "handledBy": "A button or a label inside"
+        },
+        {
+          "figmaProperty": "Position",
+          "options": [
+            "Append",
+            "Prepend"
+          ],
+          "handledBy": "Order in the HTML: after or before the input"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        }
+      ],
+      "toggles": [
+        "Has leading icon",
+        "Has label",
+        "Has helper text"
+      ],
+      "content": [
+        "Label",
+        "Value",
+        "Helper text"
+      ],
+      "swapsAndSlots": [
+        "Leading icon"
+      ]
+    },
+    {
+      "name": "Link",
+      "slug": "link",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#link",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-link",
+        "nodeId": "14428:2959",
+        "variants": 312
+      },
+      "code": {
+        "element": "rvt-link",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true,
+        "coreAttributes": {
+          "size": [
+            "small",
+            "medium",
+            "large",
+            "x-large"
+          ],
+          "tone": [
+            "normal",
+            "strong",
+            "subtle"
+          ],
+          "trait": [
+            "stretch"
+          ],
+          "type": [
+            "action",
+            "skip",
+            "social"
+          ]
+        }
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Social",
+              "code": "social"
+            },
+            {
+              "figma": "Link",
+              "code": "action"
+            }
+          ],
+          "figmaDefault": "Link",
+          "status": "Values differ",
+          "note": "type: Link is action, Social is social. Code also has skip"
+        },
+        {
+          "figmaProperty": "Tone",
+          "attribute": "tone",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Subtle",
+              "code": "subtle"
+            },
+            {
+              "figma": "Strong",
+              "code": "strong"
+            }
+          ],
+          "figmaDefault": "Strong",
+          "status": "Matches",
+          "note": "tone. Code allows it only with type=\"action\""
+        },
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "Large",
+              "code": "large"
+            },
+            {
+              "figma": "Medium",
+              "code": "medium"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            },
+            {
+              "figma": "X-small",
+              "code": "x-small"
+            }
+          ],
+          "figmaDefault": "Large",
+          "status": "Values differ",
+          "note": "size. Code has x-large, large, medium, small; no x-small"
+        },
+        {
+          "figmaProperty": "Link type",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "Internal",
+              "code": null
+            },
+            {
+              "figma": "In-page",
+              "code": null
+            },
+            {
+              "figma": "External",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Internal",
+          "status": "To decide",
+          "note": "The href sets the arrow: #id is in-page, another site is external"
+        },
+        {
+          "figmaProperty": "Platform",
+          "attribute": "name",
+          "values": [
+            {
+              "figma": "Email",
+              "code": "email"
+            },
+            {
+              "figma": "Link",
+              "code": "link"
+            },
+            {
+              "figma": "Bluesky",
+              "code": "bluesky"
+            },
+            {
+              "figma": "YouTube",
+              "code": "youtube"
+            },
+            {
+              "figma": "X",
+              "code": "x"
+            },
+            {
+              "figma": "LinkedIn",
+              "code": "linkedin"
+            },
+            {
+              "figma": "Instagram",
+              "code": "instagram"
+            },
+            {
+              "figma": "Facebook",
+              "code": "facebook"
+            },
+            {
+              "figma": "None",
+              "code": null
+            }
+          ],
+          "figmaDefault": "None",
+          "status": "Proposed",
+          "note": "name on the icon: <rvt-icon name=\"bluesky\">"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Icon only",
+            "Default"
+          ],
+          "handledBy": "Icon only: an <rvt-icon> plus an <rvt-sr-only> label"
+        }
+      ],
+      "codeOnly": [
+        {
+          "code": "trait=\"stretch\"",
+          "what": "Full width"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        }
+      ],
+      "toggles": [
+        "Has label"
+      ],
+      "content": [
+        "Label"
+      ]
+    },
+    {
+      "name": "List",
+      "slug": "list",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#list",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-list",
+        "nodeId": "1768:12901",
+        "variants": 36
+      },
+      "code": {
+        "element": "rvt-list",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Alert",
+              "code": "alert"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type=\"alert\""
+        },
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "X-small",
+              "code": "x-small"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            },
+            {
+              "figma": "Medium",
+              "code": "medium"
+            }
+          ],
+          "figmaDefault": "X-small",
+          "status": "Proposed",
+          "note": "size"
+        },
+        {
+          "figmaProperty": "List type",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "Unordered",
+              "code": null
+            },
+            {
+              "figma": "Ordered",
+              "code": null
+            },
+            {
+              "figma": "Inline",
+              "code": null
+            },
+            {
+              "figma": "Definition",
+              "code": null
+            },
+            {
+              "figma": "Plain",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Unordered",
+          "status": "To decide",
+          "note": "Native <ul>, <ol>, <dl>. Inline and Plain need a name"
+        }
+      ],
+      "noAttribute": []
+    },
+    {
+      "name": "List hub",
+      "slug": "list-hub",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#list-hub",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-list-hub",
+        "nodeId": "6411:139258",
+        "variants": 28
+      },
+      "code": {
+        "element": "rvt-list-hub",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Layout",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "TOC",
+              "code": "toc"
+            },
+            {
+              "figma": "Single list hub",
+              "code": "single-list-hub"
+            },
+            {
+              "figma": "Text with links",
+              "code": "text-with-links"
+            },
+            {
+              "figma": "Image with links",
+              "code": "image-with-links"
+            }
+          ],
+          "figmaDefault": "Single list hub",
+          "status": "To decide",
+          "note": "type"
+        },
+        {
+          "figmaProperty": "Type",
+          "attribute": null,
+          "candidates": [
+            "type"
+          ],
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Checklist",
+              "code": "checklist"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "To decide",
+          "note": "Clashes with Layout for type"
+        },
+        {
+          "figmaProperty": "Spacing",
+          "attribute": "spacing",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Compact",
+              "code": "compact"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "spacing"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has eyebrow"
+      ],
+      "content": [
+        "Eyebrow"
+      ],
+      "swapsAndSlots": [
+        "Items"
+      ]
+    },
+    {
+      "name": "Loading indicator",
+      "slug": "loading-indicator",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#loading-indicator",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-loading-indicator",
+        "nodeId": "15087:581",
+        "variants": 6
+      },
+      "code": {
+        "element": "rvt-loader",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true,
+        "coreAttributes": {
+          "size": [
+            "xxs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl"
+          ]
+        }
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "X-small",
+              "code": "x-small"
+            },
+            {
+              "figma": "Large",
+              "code": "large"
+            },
+            {
+              "figma": "X-large",
+              "code": "x-large"
+            }
+          ],
+          "figmaDefault": "Large",
+          "status": "Values differ",
+          "note": "size. Code has 7 short keys, xxs to xxl"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Motion",
+          "options": [
+            "Default",
+            "Reduced"
+          ],
+          "handledBy": "CSS: prefers-reduced-motion"
+        }
+      ]
+    },
+    {
+      "name": "Pagination",
+      "slug": "pagination",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#pagination",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-pagination",
+        "nodeId": "3959:23427",
+        "variants": 2
+      },
+      "code": {
+        "element": "rvt-pagination",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true
+      },
+      "notes": [
+        "Native `aria-current=\"page\"` and `rel`: `first`, `prev`, `next`, `last`"
+      ],
+      "attributes": [],
+      "noAttribute": []
+    },
+    {
+      "name": "Quote",
+      "slug": "quote",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#quote",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-quote",
+        "nodeId": "1683:93596",
+        "variants": 8
+      },
+      "code": {
+        "element": "rvt-quote",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Size",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "Impact",
+              "code": null
+            },
+            {
+              "figma": "Compact",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Impact",
+          "status": "To decide",
+          "note": "Not size words, so size doesn't fit"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "Layout",
+          "options": [
+            "Default",
+            "Avatar"
+          ],
+          "handledBy": "An avatar inside or not"
+        }
+      ],
+      "content": [
+        "Quote",
+        "Name",
+        "Title or school"
+      ]
+    },
+    {
+      "name": "Radio",
+      "slug": "radio",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#radio",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-radio",
+        "nodeId": "3475:17817",
+        "variants": 10
+      },
+      "code": {
+        "element": "rvt-radio",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Inline",
+              "code": "inline"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type=\"inline\""
+        },
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "intent"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has label",
+        "Has helper text"
+      ],
+      "content": [
+        "Label",
+        "Helper text"
+      ]
+    },
+    {
+      "name": "Section intro – Default",
+      "slug": "section-intro-default",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#section-intro-default",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-section-intro",
+        "nodeId": "3652:7163",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-section-intro",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Alignment",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "Left",
+              "code": null
+            },
+            {
+              "figma": "Centered",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Left",
+          "status": "To decide",
+          "note": "v2 uses a --centered class today"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has buttons"
+      ]
+    },
+    {
+      "name": "Select input",
+      "slug": "select-input",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#select-input",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-select-input",
+        "nodeId": "7469:37172",
+        "variants": 48
+      },
+      "code": {
+        "element": "rvt-select",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "intent"
+        },
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "Large",
+              "code": "large"
+            },
+            {
+              "figma": "Medium",
+              "code": "medium"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            }
+          ],
+          "figmaDefault": "Large",
+          "status": "Proposed",
+          "note": "size"
+        }
+      ],
+      "noAttribute": [],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        }
+      ],
+      "toggles": [
+        "Has trailing icon",
+        "Has helper text",
+        "Has label",
+        "Has leading icon"
+      ],
+      "content": [
+        "Label",
+        "Value",
+        "Helper text",
+        "Label (small)"
+      ],
+      "swapsAndSlots": [
+        "Leading icon",
+        "Trailing icon"
+      ]
+    },
+    {
+      "name": "Series nav",
+      "slug": "series-nav",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#series-nav",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-series-nav",
+        "nodeId": "3778:1716",
+        "variants": 2
+      },
+      "code": {
+        "element": "rvt-series-nav",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true
+      },
+      "notes": [
+        "Native `rel`: `prev`, `next`"
+      ],
+      "attributes": [],
+      "noAttribute": [],
+      "parts": {
+        "parts": [
+          "title"
+        ],
+        "source": "planned in v3-alignment.md (alpha.13): the link title, replacing the bare <span>"
+      },
+      "toggles": [
+        "Has previous",
+        "Has next"
+      ]
+    },
+    {
+      "name": "Sidenav – Drilldown",
+      "slug": "sidenav-drilldown",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#sidenav-drilldown",
+      "dochubStatus": "working",
+      "figma": {
+        "component": "rvt-sidenav-drilldown",
+        "nodeId": "11690:256",
+        "variants": 1
+      },
+      "code": {
+        "element": "rvt-drilldown",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": []
+    },
+    {
+      "name": "Stat group",
+      "slug": "stat-group",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#stat-group",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-stat-group",
+        "nodeId": "1667:92128",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-stat-group",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Type",
+          "options": [
+            "Full width",
+            "Side nav"
+          ],
+          "handledBy": "CSS: the space it sits in sets the layout"
+        }
+      ],
+      "toggles": [
+        "Has note"
+      ],
+      "content": [
+        "Note"
+      ]
+    },
+    {
+      "name": "Steps",
+      "slug": "steps",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#steps",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-steps",
+        "nodeId": "4016:8240",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-steps",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Vertical",
+              "code": "vertical"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type=\"vertical\""
+        }
+      ],
+      "noAttribute": []
+    },
+    {
+      "name": "Subnav",
+      "slug": "subnav",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#subnav",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-subnav",
+        "nodeId": "4013:15721",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-subnav",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [],
+      "noAttribute": [
+        {
+          "figmaProperty": "Has icons",
+          "options": [
+            "False",
+            "True"
+          ],
+          "handledBy": "Each item has an icon in the HTML or not"
+        }
+      ],
+      "toggles": [
+        "Has icons"
+      ]
+    },
+    {
+      "name": "Switch",
+      "slug": "switch",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#switch",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-switch",
+        "nodeId": "6483:52123",
+        "variants": 48
+      },
+      "code": {
+        "element": "rvt-switch",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "Medium",
+              "code": "medium"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            },
+            {
+              "figma": "X-small",
+              "code": "x-small"
+            }
+          ],
+          "figmaDefault": "Medium",
+          "status": "Proposed",
+          "note": "size"
+        },
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "intent"
+        }
+      ],
+      "noAttribute": [
+        {
+          "figmaProperty": "On",
+          "options": [
+            "True",
+            "False"
+          ],
+          "handledBy": "Native: aria-checked or checked"
+        }
+      ],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        }
+      ]
+    },
+    {
+      "name": "Table",
+      "slug": "table",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#table",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-table",
+        "nodeId": "3967:13701",
+        "variants": 16
+      },
+      "code": {
+        "element": "rvt-table",
+        "version": "v3",
+        "shipsAs": "custom element",
+        "inCore": true,
+        "coreAttributes": {
+          "spacing": [
+            "normal",
+            "compact"
+          ],
+          "tone": [
+            "normal",
+            "strong",
+            "subtle"
+          ],
+          "trait": [
+            "cells",
+            "striped"
+          ]
+        }
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "App",
+              "code": null
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "To decide",
+          "note": "Code has no type. It has tone and trait=\"cells\""
+        },
+        {
+          "figmaProperty": "Striped",
+          "attribute": "trait",
+          "values": [
+            {
+              "figma": "False",
+              "code": null
+            },
+            {
+              "figma": "True",
+              "code": "striped"
+            }
+          ],
+          "figmaDefault": "False",
+          "status": "Matches",
+          "note": "trait=\"striped\""
+        },
+        {
+          "figmaProperty": "Spacing",
+          "attribute": "spacing",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Compact",
+              "code": "compact"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Matches",
+          "note": "spacing"
+        }
+      ],
+      "noAttribute": [],
+      "codeOnly": [
+        {
+          "code": "tone",
+          "what": "Normal, Strong, Subtle"
+        },
+        {
+          "code": "trait=\"cells\"",
+          "what": "Cell borders"
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "slug": "tabs",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#tabs",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-tabs",
+        "nodeId": "2058:5602",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-tabs",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Contained",
+              "code": "contained"
+            },
+            {
+              "figma": "Segmented",
+              "code": "segmented"
+            }
+          ],
+          "figmaDefault": "Contained",
+          "status": "Proposed",
+          "note": "type"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has list",
+        "Has label"
+      ],
+      "content": [
+        "Body",
+        "Title",
+        "Label"
+      ]
+    },
+    {
+      "name": "Text essay",
+      "slug": "text-essay",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#text-essay",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-text-essay",
+        "nodeId": "8437:1704",
+        "variants": 4
+      },
+      "code": {
+        "element": "rvt-text-essay",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Columns",
+          "attribute": null,
+          "values": [
+            {
+              "figma": "1",
+              "code": null
+            },
+            {
+              "figma": "2",
+              "code": null
+            }
+          ],
+          "figmaDefault": "1",
+          "status": "To decide",
+          "note": "A column count, not a look"
+        }
+      ],
+      "noAttribute": [],
+      "toggles": [
+        "Has buttons"
+      ]
+    },
+    {
+      "name": "Text input",
+      "slug": "text-input",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#text-input",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-text-input",
+        "nodeId": "1790:6914",
+        "variants": 48
+      },
+      "code": {
+        "element": "rvt-text-input",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "intent"
+        },
+        {
+          "figmaProperty": "Size",
+          "attribute": "size",
+          "values": [
+            {
+              "figma": "Large",
+              "code": "large"
+            },
+            {
+              "figma": "Medium",
+              "code": "medium"
+            },
+            {
+              "figma": "Small",
+              "code": "small"
+            }
+          ],
+          "figmaDefault": "Large",
+          "status": "Proposed",
+          "note": "size"
+        }
+      ],
+      "noAttribute": [],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        }
+      ],
+      "toggles": [
+        "Has leading icon",
+        "Has trailing icon",
+        "Has value",
+        "Has helper text",
+        "Has label"
+      ],
+      "content": [
+        "Label",
+        "Value",
+        "Helper text"
+      ],
+      "swapsAndSlots": [
+        "Leading icon",
+        "Trailing icon"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "slug": "textarea",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#textarea",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-textarea",
+        "nodeId": "1927:13602",
+        "variants": 16
+      },
+      "code": {
+        "element": "rvt-textarea",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Intent",
+          "attribute": "intent",
+          "values": [
+            {
+              "figma": "Danger",
+              "code": "danger"
+            },
+            {
+              "figma": "Normal",
+              "code": null
+            },
+            {
+              "figma": "Info",
+              "code": "info"
+            },
+            {
+              "figma": "Success",
+              "code": "success"
+            },
+            {
+              "figma": "Warning",
+              "code": "warning"
+            }
+          ],
+          "figmaDefault": "Normal",
+          "status": "Proposed",
+          "note": "intent"
+        }
+      ],
+      "noAttribute": [],
+      "states": [
+        {
+          "figma": "Hover",
+          "code": ":hover"
+        },
+        {
+          "figma": "Focus",
+          "code": ":focus-visible"
+        },
+        {
+          "figma": "Disabled",
+          "code": "disabled attribute (:disabled)"
+        }
+      ],
+      "toggles": [
+        "Has label",
+        "Has helper text",
+        "Has value"
+      ],
+      "content": [
+        "Label",
+        "Value",
+        "Helper text"
+      ]
+    },
+    {
+      "name": "Timeline",
+      "slug": "timeline",
+      "dochub": "https://manselldesign.github.io/rivet-component-guide/#timeline",
+      "dochubStatus": "ready-for-dev",
+      "figma": {
+        "component": "rvt-timeline",
+        "nodeId": "1888:15483",
+        "variants": 3
+      },
+      "code": {
+        "element": "rvt-timeline",
+        "version": "v2",
+        "shipsAs": "classes today",
+        "inCore": true
+      },
+      "attributes": [
+        {
+          "figmaProperty": "Type",
+          "attribute": "type",
+          "values": [
+            {
+              "figma": "Default",
+              "code": null
+            },
+            {
+              "figma": "Centered",
+              "code": "centered"
+            }
+          ],
+          "figmaDefault": "Default",
+          "status": "Proposed",
+          "note": "type=\"centered\""
+        }
+      ],
+      "noAttribute": [],
+      "swapsAndSlots": [
+        "Steps"
+      ]
+    }
+  ]
+}
