@@ -11,7 +11,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 
 ## What it holds
 
-- **Intro, optional:** an eyebrow, a title, a short description and a link, above the cards. Left or Centered. It's the same intro as the Section intro, so section headings match across the page
+- **Intro, optional:** an eyebrow, a title, a short description and a link, above the cards. It's the [Section intro](#section-intro-default) placed inside the grid, so section headings match across the page. The intro sets its own alignment (Left or Centered) and link; the grid only turns it on or off
 - **Grid type:** how the cards are arranged. 2 across, 3 across, 4 across, Dynamic (Feature cards only) or Lead + list (News cards only)
 - **Cards:** how many cards the grid shows. The choices follow the grid type
 - **In the CMS:** Grid type is Even rows, Dynamic (Feature cards) or Lead + list (News cards). With Even rows, Cards per row picks 2, 3 or 4 across
@@ -105,8 +105,8 @@ Build every option below. The CMS and the page template set them, so editors nev
 | **Card source** | Pick cards / Automatic page feed | Any | Feed: 1, 2 or 3 full rows | | CMS: Card source, Number of rows |
 | **Side menu** | On / Off | Any | | `--side-menu` | The page template |
 | **Intro** | On / Off | Any | | | CMS: Show intro? |
-| **Intro alignment** | Left / Centered | Any | | On the intro: `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
-| **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right | Any | | | CMS: Show button? (under Show intro?) |
+| **Intro alignment** | Left / Centered. An option of the intro, not the grid | Any | | On the intro: `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
+| **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right. An option of the intro, not the grid | Any | | | CMS: Show button? (under Show intro?) |
 | **Theme** | Light, Dark, Crimson | Any | | The section's theme class | CMS: section theme |
 
 **Shared rules**

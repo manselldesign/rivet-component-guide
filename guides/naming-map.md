@@ -171,17 +171,16 @@ Code: `rvt-card` (v2, classes today). [Card-profile page](#card-profile)
 
 ### Card grid
 
-Code: `rvt-grid` (not built yet). [Card grid page](#card-grid)
+Code: `rvt-card-grid` (dochub classes today; not in `@rivet-iu/core` yet). [Card grid page](#card-grid). Checked 12/25/26.
 
-The card grid is being reworked. This section gets updated after.
+The intro is a [Section intro](#section-intro-default) inside the grid. Its Alignment and link follow that component. Has intro adds or leaves out the whole intro block.
 
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
-| Side menu | False, True | CSS: the row's own width sets the columns | No attribute |
+| Grid type | 2 across, 3 across, 4 across, Dynamic, Lead + list | `type`. Classes today: `rvt-card-grid__list--cols-2`, `--cols-3`, `--cols-4`, `--dynamic`, `--lead-list` | To decide |
 | Card | Feature, Default, Compact, News, Profile, Event | Which card is inside | No attribute |
-| Grid type | 2 across, 3 across, 4 across, Dynamic, Lead + list | `type` | To decide |
-| Cards | 2, 3, 4, 6, 8, 9, 12 | How many cards are inside | No attribute |
-| Alignment | Left, Centered | Same as Section intro | To decide |
+| Cards | 2, 3, 4, 6, 8, 9, 12 | How many `li` are in the list | No attribute |
+| Side menu | False, True | `rvt-card-grid__list--side-menu` (class today), added by the page template | To decide |
 
 ### Checkbox
 
