@@ -1,0 +1,175 @@
+# Rivet 3 open questions
+
+Decisions that are yours to make. Each one lists what Figma has, what code has (`@rivet-iu/core` 3.0.0-alpha.13), and design's suggestion where there is one. Read `README.md` first.
+
+- **How to answer:** reply with the question number (OQ-01, OQ-02 …) and your choice. Design records it here and, after you hand back, renames Figma to match.
+- **Until you decide:** build Figma's values. Names are yours either way.
+- Figma read 12/25/26. Questions about things the design doesn't show yet (disabled and read-only states, long text, empty and loading lists, layering) are being checked page by page and will be added in a section at the end.
+
+## Sizes and units
+
+### OQ-01 Control size names
+The four heights are the same in both; the names are shifted by one step.
+
+| Height | Figma | Code: button |
+|---|---|---|
+| 48 | Large | `extra-large` |
+| 40 | Medium (the default) | no attribute (the default); `large` has no rule of its own |
+| 32 | Small | `medium` |
+| 24 | X-small | `small` |
+
+Link: code has `small`, `medium`, `large` and `x-large`, and no `x-small`. Loading indicator: Figma has X-small 24, Large 48, X-large 64; code has seven keys, `xxs` to `xxl`.
+
+**Design suggests:** Figma's names, so every control (button, link, inputs, switch, tabs) shares one scale and `medium` is always the default 40. Tokens: `control/height/large|medium|small|x-small`.
+
+### OQ-02 Type sizes in rem or px
+Figma works in px. Code already uses rem. Rem follows the reader's browser text-size setting and looks the same at default settings. If you choose rem, it covers every type size and line height, and `generated/rivet-tokens.css` and the daily token sync would switch to rem for type. Figma stays in px either way.
+
+**Design suggests:** your call. Design has no preference.
+
+### OQ-03 Smooth scaling
+Figma has a Desktop and a Mobile value for each responsive size. The dochub offers `generated/rivet-tokens-fluid.css`: 43 sizes glide from the Mobile value at 375px to the Desktop value at 1024px instead of switching at 768px. Your code already glides some type sizes the same way (for example `--rvt-size-40-56`).
+
+**Design suggests:** adopt `rivet-tokens-fluid.css` (it's live on the dochub), or keep the 768px switch.
+
+### OQ-04 Later: a simpler smooth-scaling formula
+CSS `progress()` (Baseline since September 2026) can replace the `clamp()` math: same result, easier to read. Keep the `clamp()` version as the fallback for older browsers.
+
+**Design suggests:** optional, whenever it suits you.
+
+### OQ-05 Breakpoints
+| | Figma | Code |
+|---|---|---|
+| Mobile to tablet | `breakpoint/md` 768 | `--rvt-breakpoint-md` 50rem (800) |
+| Desktop | `breakpoint/lg` 1024 | `--rvt-breakpoint-lg` 64rem (1024) |
+| Page max | `breakpoint/2xl` 1536 | `--rvt-breakpoint-xxl` 90rem (1440) |
+
+Code also has `sm` 480 and `xl` 1280, which Figma doesn't use.
+
+**Design suggests:** 768 and 1536, to match the layouts. The 1536 page width is settled design (the container standard).
+
+### OQ-06 Spacing names: numbers or t-shirt sizes
+Figma names fixed spacing by its size (`spacing/16` = 16px on every screen) and uses t-shirt names only for responsive spacing that tightens on Mobile (`spacing/responsive/md`). Code uses t-shirt names for fixed spacing (`--rvt-spacing-sm` = 16px, `md` = 24px).
+
+**Design suggests:** numbers for fixed spacing, so a t-shirt name always means "changes by screen size".
+
+## Tokens
+
+### OQ-07 Bold weight: 700 or 600
+Figma has 350, 600, 700 and 825. Display headings use 700. Code has `normal` 350, `bold` 600, `black` 750 and `extra-black` 825, and no 700.
+
+**Design suggests:** add 700 and retire 750, which no Figma style uses.
+
+### OQ-08 Font width: 110% or 112.5%
+Figma `font/width/semi-expanded` is 110%. Code uses the keyword `semi-expanded`, which is 112.5%. Figma `font/width/expanded` is 115% Desktop and 125% Mobile; the code keyword `expanded` is 125%.
+
+**Design suggests:** Figma's percentages as numbers, not keywords.
+
+### OQ-09 Six shadows or four
+Figma has six: `shadow/xs`, `sm`, `md`, `lg`, `xl`, `2xl`, each with a color per theme. Code has four: `subtle`, `base`, `standard` and `heavy` (`base` and `standard` are the same).
+
+**Design suggests:** Figma's six. They were widened so white cards show on white.
+
+### OQ-10 Status colors code doesn't have yet
+Figma has a `hover` color for info, success, warning and danger, plus a `deep` color for warning and danger: six in all. Code has main, border, container and background only.
+
+**Design suggests:** add the six, named like the rest (`--rvt-color-danger-hover`).
+
+### OQ-11 New token groups
+Figma has groups code doesn't have yet: `layout/*` (page width, gutters, side menu width, section gaps), `focus/*` (ring width, offset, color), `control/height/*`, `size/icon/*` and `motion/*` (durations, easing). They're marked Proposed in `tokens.json`.
+
+**Design suggests:** add them under the proposed names, or tell design your names.
+
+### OQ-12 One code name for several design roles
+24 code names each cover two or more Figma tokens that happen to share a value today: 80 Figma tokens in all. For example, `--rvt-color-theme-background` stands for `background/default`, `text/knockout`, `icon-color/knockout` and `border/knockout`. `tokens.json` lists each Figma token with its code name.
+
+**Design suggests:** keep the roles separate, so changing one (a border, say) doesn't change the others.
+
+### OQ-13 Names that exist only in code
+244 code names have no Figma token: the older color ramps (black, blue, crimson, gold, green, orange, purple), `--rvt-letter-spacing-wide`, the `--rvt-size-*` scale, z-index, widths and line lengths, plus icons, stickers and graphics. They're listed in `tokens.json` under `codeOnly`.
+
+**Design suggests:** keep icons, stickers and graphics (they come from the Icons and Stickers Figma libraries). The rest is your call.
+
+### OQ-14 Smooth type sizes that start from a different Mobile size
+Three of your gliding sizes start from a different Mobile value than Figma:
+
+| Figma token | Figma | Code |
+|---|---|---|
+| `type/size/responsive/23-36` | 23 → 36 | `--rvt-size-26-36`: 26 → 36 |
+| `type/line-height/responsive/32-56` | 32 → 56 | `--rvt-size-36-56`: 36 → 56 |
+| `type/line-height/responsive/36-56` | 36 → 56 | `--rvt-size-40-56`: 40 → 56 |
+
+**Design suggests:** Figma's values (build Figma's values until you decide).
+
+### OQ-15 A spacing token used as a height
+The dropdown item's height is bound to `spacing/responsive/2xs` (28 Desktop, 24 Mobile): a spacing token used for a height.
+
+**Design suggests:** a height token of its own when you build Dropdown, or keep it.
+
+## Motion
+
+### OQ-16 Animation
+The dochub has three kinds of motion, all marked Proposed:
+- 150ms color and underline fades on hover
+- card photos that zoom to 1.04 on hover and keyboard focus (400ms)
+- a gentle reveal as sections scroll into view: rise 24px and fade, 600ms
+
+All three follow strict rules: nothing moves with reduced motion turned on, hover motion only on devices that can hover, keyboard users see what mouse users see, nothing loops. Your code has almost no animation today.
+
+**Design suggests:** wait for the IU accessibility team. Build without motion until then, or with the 150ms fades only.
+
+## Components
+
+### OQ-17 One element for every card, one for every hero
+Code has one `rvt-card` and one `rvt-hero`. Figma has six card kinds (Default, Contact, Event, Feature, News, Profile) and five hero kinds (Callout, Feature, Profile, Split, Statement). How should code tell them apart: a `type`, separate elements, or only by what's inside?
+
+**Design suggests:** your call. The kind decides which parts a card or hero can hold (see `toggles` in `component-api.json`).
+
+### OQ-18 Card grid in core
+`rvt-card-grid` exists only on the dochub today (classes, not in `@rivet-iu/core`). Will it go into core, and as a custom element? Its intro is a Section intro placed inside the grid.
+
+### OQ-19 Icons: the `name` attribute
+Figma icon, sticker and social platform picks map to `name` on `<rvt-icon>` (`<rvt-icon name="bluesky">`). Confirm `name` is the attribute you want.
+
+### OQ-20 Small notes for when you build
+- **Hero – Split** stays a variant, not an on/off toggle: without a list hub its text is centered; with one, it's bottom-aligned. A toggle can't change alignment.
+- **Subnav** "Has icons" is one Figma setting, but in code each item has its own icon or not.
+- **Sidenav – Drilldown** focus rings use `border/accent` in Figma (it's a prototype), not the `focus/*` tokens.
+- **Image hub** intro links: the spec and Figma disagree on the focus ring offset. Figma wins until the spec is fixed.
+
+### Naming questions from the Naming map
+
+26 Figma properties where no shared attribute fits yet. The suggestions are design's; the names are yours. Same rows as the To decide entries in `component-api.json` and on the dochub Naming map page.
+
+| # | Component | Figma property (options) | Design suggests | Note |
+|---|---|---|---|---|
+| OQ-21 | Avatar | Size (32px, 40px, 48px, 64px, 80px, 96px, 128px, 160px, 224px, 56px) | `size`: `32px`, `40px`, `48px`, `64px`, `80px`, `96px`, `128px`, `160px`, `224px`, `56px` | The size words (small, large) don't stretch to 10 sizes |
+| OQ-22 | Card | Style (Outlined, Raised) | `tone` or `type`: `outlined`, `raised` | — |
+| OQ-23 | Card | Orientation (Vertical, Horizontal) | `type`: `horizontal` | `type="horizontal"`, if Style becomes tone |
+| OQ-24 | Card grid | Grid type (2 across, 3 across, 4 across, Dynamic (Feature cards only), Lead + list (News cards only)) | `type`: `2-across`, `3-across`, `4-across`, `dynamic`, `lead-list` | Classes today: `rvt-card-grid__list--cols-2`, `--cols-3`, `--cols-4`, `--dynamic`, `--lead-list` |
+| OQ-25 | Card grid | Has side menu (False, True) | No name yet | `rvt-card-grid__list--side-menu` (class today), added by the page template |
+| OQ-26 | Card-contact | Orientation (Vertical, Horizontal) | `type`: `horizontal` | `type="horizontal"`, if Style becomes tone |
+| OQ-27 | Card-event | Style (Outlined, Raised) | `tone` or `type`: `outlined`, `raised` | — |
+| OQ-28 | Card-event | Orientation (Vertical, Horizontal) | `type`: `horizontal` | `type="horizontal"`, if Style becomes tone |
+| OQ-29 | Card-feature | Orientation (Vertical, Horizontal) | `type`: `horizontal` | `type="horizontal"`, if Style becomes tone |
+| OQ-30 | Card-news | Orientation (Vertical, Horizontal) | `type`: `horizontal` | `type="horizontal"`, if Style becomes tone |
+| OQ-31 | Card-profile | Style (Outlined, Raised) | `tone` or `type`: `outlined`, `raised` | — |
+| OQ-32 | Card-profile | Orientation (Vertical, Horizontal) | `type`: `horizontal` | `type="horizontal"`, if Style becomes tone |
+| OQ-33 | Dialog | Purpose (Default, Form, Success confirmation, Warning confirmation, Destructive confirmation) | `intent`: `success`, `warning`, `danger` | Form: a form inside |
+| OQ-34 | Dropdown | Alignment (Left, Right) | No name yet | Which edge the menu lines up with |
+| OQ-35 | Hero – Callout | Columns (1, 2) | No name yet | Follows the hero card: 2 columns when there is one |
+| OQ-36 | Hero – Profile | Columns (1, 2) | No name yet | Same as Hero – Callout |
+| OQ-37 | Image hub | Layout (Portrait, Landscape, Single) | `type`: `portrait`, `landscape`, `single` | — |
+| OQ-38 | Image hub | Position (End, Start) | `trait`: `reversed` | `trait="reversed"`, like Billboard |
+| OQ-39 | Link | Link type (Internal, In-page, External) | No name yet | The href sets the arrow: `#id` is in-page, another site is external |
+| OQ-40 | List | List type (Unordered, Ordered, Inline, Definition, Plain) | No name yet | Native `<ul>`, `<ol>`, `<dl>`. Inline and Plain need a name |
+| OQ-41 | List hub | Layout (TOC, Single list hub, Text with links, Image with links) | `type`: `toc`, `single-list-hub`, `text-with-links`, `image-with-links` | — |
+| OQ-42 | List hub | Type (Default, Checklist) | `type`: `checklist` | Clashes with Layout for type |
+| OQ-43 | Quote | Size (Impact, Compact) | No name yet | Not size words, so size doesn't fit |
+| OQ-44 | Section intro – Default | Alignment (Left, Centered) | No name yet | v2 uses a `--centered` class today |
+| OQ-45 | Table | Type (Default, App) | No name yet | Code has no type. It has tone and `trait="cells"` |
+| OQ-46 | Text essay | Columns (1, 2) | No name yet | A column count, not a look |
+
+## Not in the design yet
+
+Being checked page by page (disabled and read-only states, long text, empty and loading lists, layering). Each gap found is added here as its own question.
