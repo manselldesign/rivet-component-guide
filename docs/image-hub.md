@@ -108,7 +108,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Intro max width** | 45ch (`--rvt-line-length-short`), about 1361px at 54px, so it never limits the width | 1160px (not in Rivet core yet) | Cap the intro at 1160px; add a line-length token to Rivet tokens |
 | **Intro links, hover underline** | Stays 4px (`0.075em`) | Thickens to 6px on Desktop, 4px on Mobile (11% of the text size, whole pixels) | Add the hover thickness |
 | **Intro links, hover motion** | None (`transition: all` at 0s) | 150ms ease-out, no motion when reduced motion is on | Animate the color and underline |
-| **Intro links, focus ring** | 2px offset (`--rvt-size-2`, from the shared `:focus-visible` rule) | No offset | Set the offset to 0 on intro links. The 2px width and color already match |
+| **Intro links, focus ring** | 2px offset (`--rvt-size-2`, from the shared `:focus-visible` rule) | 2px outside (`focus/ring-offset`), the same as every other link | No change: offset, width and color already match |
 | **Gap, intro to images** | 64px (`--rvt-spacing-xxl`) | 48px Desktop, 36px Mobile (`spacing/responsive/lg`, not in Rivet core yet) | Add the responsive spacing token to Rivet tokens |
 | **Caption type** | 12 / 16px (`--rvt-font-12-mono`, from the shared `figcaption` rule) | 14 / 20px, weight 350 (`tag/md/regular`, not in Rivet core yet) | `--rvt-font-14-mono` is 14 / 16px; use it with a 20px line height or add the token |
 | **Caption letter spacing** | Normal | 0.5px (`font/tracking/sm`, not in Rivet core yet) | Add the tracking token to Rivet tokens |
