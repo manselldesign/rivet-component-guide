@@ -2096,21 +2096,19 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   .rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-24)}
 }
 /* ---------- rvt-card-news (Card-news page example, Developer spec checklist) ----------
-   Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). Style radio: Outlined (1px border/default, drawn inside)
-   or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
-   Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Sticker: 64px contained sticker, spacing/responsive/3xs below (Horizontal: spacing/responsive/3xs to the text; 16 Desktop, 12 Mobile) (was 80px and spacing/24, 2026-12-10).
+   Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). One style, open (2026-12-25, Phase 5b item 3; Outlined and Raised retired):
+   no border, shadow, fill or inner padding: the photo and text sit on the page. No radius.
+   Image: 3:2, spacing/24 below (spacing/16 on Mobile); Horizontal 180 x 180, spacing/24 to the text. Sticker: 64px contained sticker, spacing/responsive/3xs below (Horizontal: spacing/responsive/3xs to the text; 16 Desktop, 12 Mobile).
    Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
-   20/24 on Mobile) text/strong (Horizontal: up to 750px wide), with the 16px arrow icon-color/strong spacing/16 to its right, centered on the first title line.
-   Bottom group: spacing/24 above, spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
-   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
-   arrow icon-color/accent, instantly (no transition); the border stays. Focus: 2px focus/ring-color ring right outside the card.
-   Mobile (under 768px): spacing/24 padding and image gap, 56px sticker 12px below, and Horizontal cards stack like Vertical ones. */
-.rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-responsive-xs);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-responsive-3xs); /* sticker to text: 16 Desktop, 12 Mobile */
-  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cn-pad);
-  background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
-.rvt-card-news--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
-.rvt-card-news--raised:hover{box-shadow:var(--rvt-shadow-md)}
-@media (prefers-reduced-motion:reduce){.rvt-card-news--raised{transition:none}}
+   20/24 on Mobile) text/strong (Horizontal: up to 750px wide), wrapping "pretty" (fills its lines, no lone last word). The title sizes to the card's text column:
+   20px at 290px wide up to 23px from 350px, never above editorial/sm; line height 1.2em on the 4px grid.
+   Arrow: 16px icon-color/strong at the end of the title, spacing/8 after the last word. The last two words and the arrow sit in a no-wrap span (__keep), so the arrow never sits alone on a line.
+   Bottom group: spacing/16 above (the date sits right under its own title), spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the standard underline,
+   arrow icon-color/accent, 150ms fade. Focus: 2px focus/ring-color ring, 2px outside the card.
+   Mobile (under 768px): image gap spacing/16, 56px sticker 12px below, and Horizontal cards stack like Vertical ones. */
+.rvt-card-news{--cn-media-gap:var(--rvt-spacing-24);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-responsive-3xs); /* sticker to text: 16 Desktop, 12 Mobile */
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:0;background:none;border-radius:0}
 .rvt-card-news:has(.rvt-card-news__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-card-news__media{flex:none;margin:0 0 var(--cn-media-gap)}
 .rvt-card-news--sticker .rvt-card-news__media{margin-bottom:var(--cn-sticker-gap)}
@@ -2119,24 +2117,30 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-news__sticker svg{display:block;width:100%;height:100%}
 .rvt-card-news__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
 .rvt-card-news__sticker .art{fill:currentColor}
-.rvt-card-news__body{display:flex;flex-direction:column;min-width:0}
+/* The text column is a size container, so the title can size to the card's own width. */
+.rvt-card-news__body{display:flex;flex-direction:column;min-width:0;container:cn / inline-size}
 .rvt-card-news__featured{align-self:flex-start;margin:0 0 var(--rvt-spacing-12)}
 .rvt-card-news__tag{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
-.rvt-card-news__head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
 /* Editorial (Crimson Pro): no width or axis settings, no tracking. */
-.rvt-card-news__title{flex:1 1 auto;min-width:0;margin:0;color:var(--rvt-text-strong);
-  font:var(--rvt-font-editorial-sm-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-news__title{min-width:0;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-editorial-sm-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);text-wrap:pretty}
+@supports (font-size:round(nearest,1px,1px)){
+  @container cn (min-width:1px){
+    .rvt-card-news__title{font-size:min(var(--rvt-type-size-responsive-20-23),round(nearest,clamp(20px,calc(20px + (100cqi - 290px) * 0.05),23px),1px));line-height:round(nearest,calc(1em * 1.2),4px)}
+  }
+}
 .rvt-card-news__link{color:inherit;text-decoration:none}
 .rvt-card-news__link-text{position:relative;z-index:2}
 .rvt-card-news__link::after{content:"";position:absolute;inset:0;z-index:1}
 .rvt-card-news__link:focus-visible{outline:none}
-/* Arrow centered on the first title line: 6px down on Desktop (28px line), 4px on Mobile (24px line). */
-.rvt-card-news__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-responsive-24-28) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-color-strong)}
-.rvt-card-news__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+/* Arrow at the end of the title: the last two words and the arrow never break apart. */
+.rvt-card-news__keep{white-space:nowrap}
+.rvt-card-news__arrow{display:inline-block;margin-left:var(--rvt-spacing-8);color:var(--rvt-icon-color-strong)}
+.rvt-card-news__arrow svg{display:inline-block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor;vertical-align:-1px}
 .rvt-card-news:hover .rvt-card-news__link-text{color:var(--rvt-text-accent);text-decoration:underline}
 .rvt-card-news:hover .rvt-card-news__arrow{color:var(--rvt-icon-color-accent)}
-.rvt-card-news__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
+.rvt-card-news__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-16)}
 .rvt-card-news__meta{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-card-news__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
@@ -2149,10 +2153,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   .rvt-card-news--horizontal .rvt-card-news__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
   .rvt-card-news--horizontal .rvt-card-news__title{padding-top:1px}
   .rvt-card-news--horizontal .rvt-card-news__link{display:block;max-width:750px}
-  .rvt-card-news--horizontal .rvt-card-news__arrow{padding-top:calc((var(--rvt-type-line-height-responsive-24-28) - var(--rvt-spacing-16)) / 2 + 1px)}
 }
 @media (max-width:767px){
-  .rvt-card-news{--cn-pad:var(--rvt-spacing-24);--cn-media-gap:var(--rvt-spacing-24);--cn-sticker:56px}
+  .rvt-card-news{--cn-media-gap:var(--rvt-spacing-16);--cn-sticker:56px}
 }
 /* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
@@ -3800,20 +3803,23 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .lp.lp--card-grid .lp-sec--pagination .rvt-pagination__list{justify-content:center}
 /* Card grids (every layout, 2026-12-06): cards in a row are the same height, and each card's bottom group (meta, tags) is pushed to the card's bottom,
    so it starts on the same line across the row no matter how long the text above it is. */
-:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-news__body,.rvt-card-profile__body){flex:1 1 auto}
-:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-news__foot,.rvt-card-profile__foot){margin-top:auto}
+:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-profile__body){flex:1 1 auto}
+:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-profile__foot){margin-top:auto}
 /* Card text sits in two parts: __main (eyebrow, title, description, details) and __foot (meta and tags). */
 :is(.rvt-card,.rvt-card-event,.rvt-card-news,.rvt-card-profile) :is(.rvt-card__main,.rvt-card-event__main,.rvt-card-news__main,.rvt-card-profile__main){display:flex;flex-direction:column;min-width:0}
 /* Meta lines up across a row (2026-12-10): in a grid, Vertical cards share three rows with their neighbors (CSS subgrid): picture, main text, foot.
    Every foot starts at the same height, so the first meta line (date, "Area(s) of expertise:") lines up; tags flow below it and the cards still stretch to the row's height.
    Browsers without subgrid keep the old behavior (foot pinned to the bottom). */
 @supports (grid-template-rows:subgrid){
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li:has(>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-news--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact)){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-news--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>* > :is(.rvt-card__media,.rvt-card-event__media,.rvt-card-news__media,.rvt-card-profile__media){grid-row:1}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>* > :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-news__body,.rvt-card-profile__body){grid-row:2 / span 2;display:grid;grid-template-rows:subgrid;row-gap:0}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-news__foot,.rvt-card-profile__foot){grid-row:2;margin-top:0}
+  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li:has(>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact)){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>* > :is(.rvt-card__media,.rvt-card-event__media,.rvt-card-profile__media){grid-row:1}
+  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>* > :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-profile__body){grid-row:2 / span 2;display:grid;grid-template-rows:subgrid;row-gap:0}
+  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-profile__foot){grid-row:2;margin-top:0}
 }
+/* Open news cards in a grid (2026-12-25): no box, so each date sits right under its own title (no row alignment), and rows sit spacing/48 apart
+   (date to the next photo; on Mobile between every card). Lead + list keeps its own spacing/16 list. */
+:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row):not(.rvt-section-intro__grid--lead-list):has(>li>.rvt-card-news,>.rvt-card-news){row-gap:var(--rvt-spacing-48)}
 /* Related content: two cards side by side (one per row under 600px of row width). */
 @container (min-width:600px){.rvt-section-intro__grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.rvt-section-intro__grid--two{grid-template-columns:1fr}}
@@ -3835,11 +3841,15 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @container (min-width:600px){
   .rvt-section-intro__grid.rvt-section-intro__grid--side-menu:not(.rvt-section-intro__grid--dynamic):not(.rvt-section-intro__grid--lead-list){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* News cards beside a side menu (2026-12-25): open cards follow the normal column rule, 3 across from 900px of row width (3 and 4 across), instead of the 2-across cap. */
+@container (min-width:900px){
+  .rvt-section-intro__grid.rvt-section-intro__grid--side-menu:not(.rvt-section-intro__grid--dynamic):not(.rvt-section-intro__grid--lead-list):not(.rvt-section-intro__grid--cols-2):has(>li>.rvt-card-news),
+  body.is-frame.has-rail :is(.rvt-card-grid,.rvt-section-intro__grid:not(.rvt-section-intro__grid--dynamic):not(.rvt-section-intro__grid--lead-list):not(.rvt-section-intro__grid--cols-2)):has(>li>.rvt-card-news){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .rvt-section-intro__grid.rvt-section-intro__grid--lead-list{grid-template-columns:minmax(0,1fr)}
 .rvt-section-intro__grid.rvt-section-intro__grid--lead-list>li.rvt-section-intro__lead{display:flex;grid-template-rows:none}
 .rvt-section-intro__grid--lead-list>li.rvt-section-intro__lead>.rvt-card-news.rvt-card-news--vertical{display:flex;grid-row:auto;grid-template-rows:none}
 .rvt-section-intro__grid--lead-list>li>.rvt-card-news>.rvt-card-news__body{display:flex}
-.rvt-section-intro__grid--lead-list .rvt-card-news__foot{margin-top:auto}
 @container (min-width:900px){
   /* An empty last row (1fr) takes any extra height, so the list cards stay spacing/16 apart when card 1 is taller. Card 1 hugs its content (align-self: start) rather than stretching. */
   .rvt-section-intro__grid.rvt-section-intro__grid--lead-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;row-gap:0}
@@ -4027,7 +4037,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @media (max-width:767px){.rvt-disclosure{padding:var(--rvt-spacing-16)}}
 /* High-contrast mode (Windows forced colors) removes box-shadows, so every 1px edge drawn as a shadow, and every fill that marks a state, gets a real outline there. */
 @media (forced-colors:active){
-  :is(.rvt-button,.rvt-link--normal,.rvt-link--strong,.rvt-alert__btn,.rvt-text-input__field,.rvt-textarea__input,.rvt-input-group__field,.rvt-tabs--segmented,.rvt-tabs__panel,.rvt-alert,.rvt-disclosure,.rvt-switch,.rvt-switch__knob,.rvt-badge,.rvt-dropdown__chevron,.rvt-dropdown__menu,.rvt-dialog,.rvt-card,.rvt-card-event,.rvt-card-news,.rvt-card-profile,.rvt-card-contact,.rvt-card-feature){outline:var(--rvt-border-width-thin) solid CanvasText;outline-offset:calc(-1 * var(--rvt-border-width-thin))}
+  :is(.rvt-button,.rvt-link--normal,.rvt-link--strong,.rvt-alert__btn,.rvt-text-input__field,.rvt-textarea__input,.rvt-input-group__field,.rvt-tabs--segmented,.rvt-tabs__panel,.rvt-alert,.rvt-disclosure,.rvt-switch,.rvt-switch__knob,.rvt-badge,.rvt-dropdown__chevron,.rvt-dropdown__menu,.rvt-dialog,.rvt-card,.rvt-card-event,.rvt-card-profile,.rvt-card-contact,.rvt-card-feature){outline:var(--rvt-border-width-thin) solid CanvasText;outline-offset:calc(-1 * var(--rvt-border-width-thin))}
   .rvt-button--subtle{outline-color:transparent}
   :is(.rvt-tabs__tab,.rvt-tabs__item)[aria-selected="true"],.rvt-tabs__indicator-fill{forced-color-adjust:none;background:Highlight;color:HighlightText}
   .rvt-tabs__indicator-label{forced-color-adjust:none;color:HighlightText}
@@ -4843,22 +4853,23 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     plain: {tag: 'Financial aid', title: 'New scholarship helps first-generation students cover housing costs',
       iso: '2026-11-05', date: 'Nov 5, 2026', tags: ['Financial aid', 'Scholarships', 'First-gen']}
   };
-  const cardNewsEl = (orientation, layout, style) => {
+  /* One open style (2026-12-25): the last two words of the title and the arrow sit in a no-wrap span, so the arrow ends the title and never sits alone. */
+  const cardNewsEl = (orientation, layout) => {
     const n = NEWS[layout];
+    const words = n.title.trim().split(/\s+/), last = words.splice(-2).join(' '), lead = words.length ? words.join(' ') + ' ' : '';
     const media = layout === 'image'
       ? `<div class="rvt-card-news__media"><img class="rvt-card-news__image" src="img/billboard-example.jpg" width="900" height="900" alt=""></div>`
       : layout === 'sticker'
         ? `<div class="rvt-card-news__media"><span class="rvt-card-news__sticker"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path class="fill" d="${BIKE.fill}"/><path class="art" d="${BIKE.art}"/></svg></span></div>`
         : '';
-    return `<article class="rvt-card-news rvt-card-news--${orientation} rvt-card-news--${layout} rvt-card-news--${style}">
+    return `<article class="rvt-card-news rvt-card-news--${orientation} rvt-card-news--${layout}">
       ${media}
       <div class="rvt-card-news__body">
         <div class="rvt-card-news__main">
         <span class="rvt-badge rvt-card-news__featured">Featured</span>
         <p class="rvt-card-news__tag">${esc(n.tag)}</p>
         <div class="rvt-card-news__head">
-          <h3 class="rvt-card-news__title"><a class="rvt-card-news__link" href="#card-news"><span class="rvt-card-news__link-text">${esc(n.title)}</span></a></h3>
-          <span class="rvt-card-news__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P.arrowRight}"/></svg></span>
+          <h3 class="rvt-card-news__title"><a class="rvt-card-news__link" href="#card-news"><span class="rvt-card-news__link-text">${esc(lead)}<span class="rvt-card-news__keep">${esc(last)}<span class="rvt-card-news__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P.arrowRight}"/></svg></span></span></span></a></h3>
         </div>
         </div>
         <div class="rvt-card-news__foot">
@@ -5935,7 +5946,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     return n <= 2 ? Array(n).fill(H) : n === 3 ? [H, V, V] : [H, V, V, H];
   };
   const featureGridClass = layout => layout === 'dynamic' ? 'featured rvt-section-intro__grid--dynamic' : 'featured';
-  const siNews = n => noBadge(lpWith(NEWS, 'image', n[0], () => cardNewsEl('vertical', 'image', 'outlined'))
+  const siNews = n => noBadge(lpWith(NEWS, 'image', n[0], () => cardNewsEl('vertical', 'image'))
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${n[1]}" alt="${esc(n[2])}"`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, ''), 'rvt-card-news__featured');
   const siEvent = () => noBadge(cardEventEl('horizontal', 'date', 'outlined'), 'rvt-card-event__featured')
@@ -6404,7 +6415,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       /* Sample link stays on the page. */
       wire: stage => stage.querySelectorAll('.rvt-card-event__link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
-    /* rvt-card-news: Orientation and Layout share the type dropdown (Figma order: Image, Sticker, Plain for Vertical, then for Horizontal); Style is the radio.
+    /* rvt-card-news: Orientation and Layout share the type dropdown (Figma order: Image, Sticker, Plain for Vertical, then for Horizontal). One open style, so no Style radio (2026-12-25).
        Each type is capped at its Breakpoint=Desktop frame width: Vertical 440px, Horizontal 1200px. Under 768px Horizontal stacks like Vertical. */
     'card-news': {
       maxWidth: 440, // Figma rvt-card-news, Breakpoint=Desktop, Orientation=Vertical frame width
@@ -6416,13 +6427,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'horizontal-sticker', label: 'Horizontal, Sticker', maxWidth: 1200},
         {id: 'horizontal-plain', label: 'Horizontal, Plain', maxWidth: 1200}
       ],
-      option: {id: 'style', label: 'Style', choices: [
-        {id: 'outlined', label: 'Outlined'},
-        {id: 'raised', label: 'Raised'}
-      ]},
-      html: (v, style) => {
+      html: v => {
         const [orientation, layout] = (v || 'vertical-image').split('-');
-        return cardNewsEl(orientation, layout, style || 'outlined');
+        return cardNewsEl(orientation, layout);
       },
       /* Sample link stays on the page. */
       wire: stage => stage.querySelectorAll('.rvt-card-news__link').forEach(a => a.addEventListener('click', e => e.preventDefault()))
@@ -6988,12 +6995,12 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* Swap a builder's sample data for one call, so the layout can reuse the guide's own card builders with its own content. */
   const lpWith = (store, key, data, fn) => { const old = store[key]; store[key] = data; try { return fn(); } finally { store[key] = old; } };
   /* News cards in a layout link out to the news site: the arrow is rvt-arrow-up-right, and there are no tag badges under the date. */
-  const lpNews = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('vertical', 'image', 'outlined'))
+  const lpNews = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('vertical', 'image'))
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${img}" alt="${esc(alt)}"`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
     .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`);
   /* Horizontal News card for the Lead + list grid type (2026-12-20): same treatment as lpNews. */
-  const lpNewsH = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('horizontal', 'image', 'outlined'))
+  const lpNewsH = (data, img, alt) => lpWith(NEWS, 'image', data, () => cardNewsEl('horizontal', 'image'))
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${img}" alt="${esc(alt)}"`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
     .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`);
@@ -7901,7 +7908,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   const CG_LINK = {default: 'All student services', compact: 'All student services', feature: 'Browse all majors', news: 'All IU Bloomington news', event: 'Full events calendar', profile: 'Find your counselor'};
   /* Lead + list: the list cards are Horizontal News cards with no Featured badge and no tags. */
-  const cgNewsList = (n, i) => noBadge(lpWith(NEWS, 'image', n, () => cardNewsEl('horizontal', 'image', 'outlined'))
+  const cgNewsList = (n, i) => noBadge(lpWith(NEWS, 'image', n, () => cardNewsEl('horizontal', 'image'))
     .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${cgPhotos[i % cgPhotos.length]}" alt=""`)
     .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, '')
     .replace(`<path d="${P.arrowRight}"/></svg></span>`, `<path d="${P.arrowUpRight}"/></svg></span>`), 'rvt-card-news__featured');

@@ -171,7 +171,7 @@ Check these before the page goes live.
 | Image hub | Landscape, Start, with intro and caption. Full content width, ending at the header buttons | Full content width |
 | List hub, image with links | Photo on the left, eyebrow and 5 links on the right (degree levels in the example). Links only. A list hub holds up to 5 links | Stacked |
 | Billboards | Two, `spacing/responsive/2xl` apart: the first with a list of links, the second reversed with one button. Titles are `h2` | Stacked, 48px apart |
-| News cards | Section intro (Default card grid, Centered): meta, title and button, centered, `spacing/responsive/xs` above the cards. Three `rvt-card-news` (Image, Outlined), `spacing/16` apart, with the external link arrow and date, no tag badges. Under 900px: two across. Under 600px: stacked | Stacked, 24px apart |
+| News cards | Section intro (Default card grid, Centered): meta, title and button, centered, `spacing/responsive/xs` above the cards. Three open `rvt-card-news` (Image; no box), `spacing/16` apart, with the external link arrow at the end of the title and the date right under it, no tag badges. Under 900px: two across, rows `spacing/48` apart. Under 600px: stacked | Stacked, 48px apart |
 | Quote | Impact without side navigation; Compact beside it. Background edge to edge, content flush left. Crimson on a Light page; follows the page on Dark and Crimson | Impact |
 | Callout | Sticker, Strong, Horizontal. Title is `h2` | Stacked |
 | Quick links | List hub, image with links, "Quick links" eyebrow, links only. Always last before the footer | Stacked |

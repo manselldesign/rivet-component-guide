@@ -404,6 +404,10 @@
     {
       "component": "Bolder headings (2026-12-25)",
       "change": "Every display/*/strong style gets tracking -0.5px (new font/tracking/tight): section intro, card grid intro and list hub titles, Text essay title and subheading, Billboard, Callout, Hero - Callout and Hero - Profile titles and credentials, Card - Feature title. Display caps styles are unchanged. display/sm/strong is now responsive (23/28 Mobile, 29/36 Desktop, new type/line-height/responsive/28-36); Billboard (Desktop) and Callout titles move to it from display/xs/strong, so they grow from 26 to 29 (Billboard Mobile stays 20/24 and still scales with its own width, now up to 29). Intro title to description is spacing/12 at every size (was spacing/responsive/3xs, 16 Desktop / 12 Mobile)."
+    },
+    {
+      "component": "Open news cards (2026-12-25)",
+      "change": "Card - News has one open style (Outlined and Raised retired): no border, shadow, fill or inner padding. Photo to text spacing/24 Desktop, spacing/16 Mobile (was spacing/responsive/xs / spacing/24). Date spacing/16 under its title (was spacing/24), and it no longer lines up across a grid row. Title wraps pretty and sizes to the text column (20px at 290px to 23px from 350px, never above editorial/sm). Arrow spacing/8 after the last word, kept with the last two words in a no-wrap span. Grids of News cards: rows spacing/48 apart (Lead + list keeps spacing/16); beside a side menu, 3 across from 900px of row width. No new tokens."
     }
   ],
   "tokens": {

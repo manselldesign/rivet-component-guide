@@ -26,9 +26,7 @@ Previews one story, like a research discovery, a faculty award or a campus updat
 - **Plain:** Text only. Use it in long feeds or sidebars
 
 ### Style
-- Outlined is the main style. Save Raised for cards that need to stand out
-- **Outlined:** A thin border. Use it for most cards, in grids and lists
-- **Raised:** A soft shadow. Use it for a featured item, or to lift a card off a colored or busy background
+One style, open: no box. The photo and text sit right on the page, and the date sits right under its headline. To feature a top story, use the Lead + list grid type instead.
 
 ### Orientation
 - **Vertical:** In grids of two to four cards across
@@ -60,7 +58,7 @@ A research section might use every card:
 A school news page works the same way. It lists News cards, newest first.
 
 ## Writing tips
-- **Headline:** Short, about three lines
+- **Headline:** Short, about three lines. The arrow follows the last word
 - **Say the news:** "Biology team maps a new gene", not "Research update"
 - **Category:** One per card, like "Research" or "Awards"
 - **Dates:** The same format on every card
@@ -80,33 +78,29 @@ Check these before the page goes live. Each one names who owns it.
 
 **Shared rules**
 
-- **Fill:** `background/raised` on both types
+- **Open card:** no border, shadow, fill, radius or inner padding. The photo and text sit on the page
 - **Hover on title:** when the pointer is anywhere on the card, the title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset), 150ms ease-out fade
 - **Mobile:** Horizontal cards stack like Vertical
 
-| Type | Border | Shadow | Radius | Hover (anywhere on the card) |
-| --- | --- | --- | --- | --- |
-| **Outlined** | 1px `border/default` | None | None | No change |
-| **Raised** | None | `shadow/sm` | None | Shadow deepens to `shadow/md`, 150ms fade, instant with reduced motion |
-
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
-| Image (Vertical) | Full width, 3:2, `spacing/responsive/xs` below | Full width, 3:2, `spacing/24` below |
-| Image (Horizontal) | 180 × 180px, `spacing/responsive/xs` gap to text column | Stacks like Vertical |
+| Card padding | None (open card) | None |
+| Image (Vertical) | Full width, 3:2, `spacing/24` below (24px) | Full width, 3:2, `spacing/16` below (16px) |
+| Image (Horizontal) | 180 × 180px, `spacing/24` gap to text column (24px) | Stacks like Vertical |
 | Sticker (Vertical) | 64px sticker, `spacing/responsive/3xs` below (16px) | 56px sticker, `spacing/responsive/3xs` below (12px) |
 | Sticker (Horizontal) | 64px sticker, `spacing/responsive/3xs` gap to text column (16px) | Stacks like Vertical |
 | Text column (Horizontal) | `spacing/4` top | — |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, 2px in from the left, `spacing/4` below | Same |
-| Title | `editorial/sm/strong` (23 / 28px, weight 600, Crimson Pro, no width or axis settings), `text/strong` | `editorial/sm/strong` (20 / 24px) |
+| Title | `editorial/sm/strong` (23 / 28px, weight 600, Crimson Pro, no width or axis settings), `text/strong`. Wraps "pretty" (CSS `text-wrap: pretty`): lines run full, no lone last word | `editorial/sm/strong` (20 / 24px) |
+| Title size | Sizes to the card's text column: 20px at 290px wide up to 23px from 350px (whole pixels), never above `editorial/sm`; line height 1.2em on the 4px grid. Text column is a size container (`container: cn / inline-size`) | Same, capped at 20 / 24px |
 | Title (Horizontal) | Up to 750px wide | Stacks like Vertical |
-| Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/16` gap from title, centered on the first title line (6px from top; 7px on Horizontal) | Same, 4px from top |
-| Bottom group | Own toggle. `spacing/24` above, `spacing/16` gap | Same |
+| Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/8` after the last word of the title, inline (`vertical-align: -1px`). The last two words and the arrow sit in one no-wrap span, so the arrow never sits alone on a line | Same |
+| Bottom group | Own toggle. `spacing/16` above (16px), `spacing/16` gap. The date sits right under its own title | Same |
 | Bottom metadata | `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags row | Own toggle. Normal-tone badges, `spacing/8` gap, wraps | Same |
-| In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
-| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon-color/accent`. Fades over 150ms ease-out. The border stays | Same |
+| In a grid | Each date hugs its own title; dates don't line up across the row (open cards only; boxed cards keep the row rule). Rows `spacing/48` apart (48px, date to the next photo). Beside a side menu, 3 across from 900px of row width (3 and 4 across). Lead + list keeps its `spacing/16` list | Every card `spacing/48` apart |
+| Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon-color/accent`. Fades over 150ms ease-out | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 
 ### Before and after: sandbox vs. design
@@ -118,3 +112,5 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Title weight** | 350 (Crimson Pro) | `editorial/sm/strong` 600 | Make the serif title semibold |
 | **Title mobile** | 23/28 at every width | 20/24 on mobile | Scale on mobile |
 | **Tags** | Small square buttons | Normal-tone badges | Same as Card |
+| **Card box** | Raised: white fill, shadow, 24px padding around the text and photo | Open: no fill, border, shadow or padding; the photo and text sit on the page | Drop the box on News cards (Outlined and Raised retired, 12/25/26) |
+| **Arrow** | At the card's right edge, beside the title | `spacing/8` after the title's last word, kept with the last two words | Move the arrow into the title's no-wrap end span |

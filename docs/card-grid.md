@@ -45,7 +45,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 - **Every card in a row is as tall as the tallest one.** Each card's meta (date, details) starts on the same line, so a longer title never leaves a gap at the bottom of one card
 - **The whole card is the link,** unless the card has other links inside it. Default and Compact cards can also have no link, to highlight facts like program benefits. Keep every card in a grid linked, or none
 - **The grid wraps on its own:** columns follow the row's own width, not the screen
-- **Beside a side menu, 2 across at most.** A leftover card sits on its own row, left-aligned, the same width as the others
+- **Beside a side menu, 2 across at most.** A leftover card sits on its own row, left-aligned, the same width as the others. News cards are the exception: 3 across when there's room
 - **Themeable:** the grid picks its theme (Light, Dark or Crimson). The cards inside follow it
 - **Related content** in the footer block is always a grid of two Default cards that show only the tag and the title
 
@@ -98,14 +98,14 @@ Build every option below. The CMS and the page template set them, so editors nev
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Intro | Optional. Tag, `h2` title, description and link. Left or Centered. Same as the Section intro: title `display/md/strong`, tracking `font/tracking/tight` (−0.5px), `spacing/12` (12px) above the description. `spacing/responsive/xs` between the intro and the cards (32px) | `spacing/responsive/xs` (24px) |
-| Gap | `spacing/16` between cards, in both directions (16px). Feature cards `spacing/4` (4px) | Same |
+| Gap | `spacing/16` between cards, in both directions (16px). Feature cards `spacing/4` (4px). News cards: rows `spacing/48` apart (48px, date to the next photo); columns stay `spacing/16`. Lead + list keeps `spacing/16` | Same; News cards `spacing/48` apart |
 | 2 across | `--cols-2`. 2 cards across from 600px of row width. Cards: 2, 4 or 6 | One across |
 | 3 across | `--cols-3` (same as no modifier). 2 across from 600px of row width, 3 from 900px. Cards: 3, 6 or 9 | One across |
 | 4 across | `--cols-4`. 2 across from 600px of row width, 3 from 900px, 4 from 1280px. Cards: 4, 8 or 12 | One across |
 | Dynamic | `--dynamic`. Feature cards only; the template sets each card's orientation from the count. 2 cards: two wide. 3: one wide, two tall below. 4: one wide, three tall below (beside a side menu: wide, two tall, wide). From 600px of row width | One card per row |
 | Lead + list | `--lead-list`. News cards only, 3 or 4 cards. From 900px of row width: two equal columns, `spacing/16` apart. Card 1 is Vertical (`li.rvt-section-intro__lead`) in the left column. The other cards are Horizontal (180px square photo), stacked at the top of the right column `spacing/16` apart, with no Featured badge or tags. Every card keeps its own height: card 1 doesn't stretch to match the list, and the list doesn't stretch to match card 1. Under 900px every card stacks, card 1 first | Every card stacks, card 1 first |
-| Side menu | `--side-menu`. 2 across at most (2, 3 and 4 across). A leftover card sits on its own row, left-aligned, the same width as the others. Dynamic and Lead + list keep their own rules | Not used |
-| Equal heights | Every card in a row stretches to the tallest one. Vertical cards share three rows with their neighbors (CSS subgrid): picture, main text, foot. Every foot starts at the same height, so the first meta line lines up; tags flow below it. Without subgrid, the foot is pinned to the card's bottom | One card per row |
+| Side menu | `--side-menu`. 2 across at most (2, 3 and 4 across). A leftover card sits on its own row, left-aligned, the same width as the others. News cards (open, no box): the normal column rule instead, 3 across from 900px of row width (3 and 4 across). Dynamic and Lead + list keep their own rules | Not used |
+| Equal heights | Every card in a row stretches to the tallest one. Vertical cards share three rows with their neighbors (CSS subgrid): picture, main text, foot. Every foot starts at the same height, so the first meta line lines up; tags flow below it. Without subgrid, the foot is pinned to the card's bottom. News cards are open (no box), so each date sits right under its own title instead | One card per row |
 | Card limit | Up to 12 cards in one grid | Same |
 | Theme | Section theme: Light, Dark or Crimson. Cards inherit it | Same |
 | Related content | Two Default cards, two across, tag and title only, intro with the title "Related content" only | Stacked |
@@ -118,7 +118,8 @@ Check each one in the build before marking the card grid done.
 - [ ] Columns change with the grid's own width, not the window: 2 across from 600px, 3 from 900px, 4 from 1280px
 - [ ] Dynamic with 2, 3 and 4 Feature cards, with and without a side menu
 - [ ] Lead + list with 3 and 4 News cards; stacks below 900px of row width
-- [ ] Side menu: 2 across at most; a leftover card sits alone on the left at the same width
+- [ ] Side menu: 2 across at most; a leftover card sits alone on the left at the same width. News: 3 across from 900px of row width
+- [ ] News rows `spacing/48` apart; each date right under its title
 - [ ] Every card type: Default, Compact, Feature, News, Event, Profile
 - [ ] Equal heights: cards in a row match the tallest, and the first meta line lines up across the row
 - [ ] Gap 16px, Feature cards 4px
@@ -141,7 +142,8 @@ Checked against the sandbox build on December 20, 2026, at 375 to 1536px wide. T
 | **Number of cards** | Any number | Full rows only (2, 4, 6 / 3, 6, 9 / 4, 8, 12); up to 12 | Limit the counts in the template |
 | **Dynamic (Feature cards)** | Not built | `--dynamic`: 2 cards = two wide; 3 = one wide, two tall; 4 = one wide, three tall (beside a side menu: wide, two tall, wide). From 600px of grid width | Build the Dynamic type |
 | **Lead + list (News cards)** | Not built. The sandbox News page lists News cards in even rows | `--lead-list`: 3 or 4 News cards. From 900px: two equal columns, card 1 Vertical on the left, the rest Horizontal (180px photo) stacked on the right, `spacing/16` apart | Build the Lead + list type |
-| **Side menu** | Not built | `--side-menu`: 2 across at most; a leftover card sits alone on the left at the same width | Add the side menu modifier |
+| **Side menu** | Not built | `--side-menu`: 2 across at most; a leftover card sits alone on the left at the same width. News cards: 3 across from 900px of row width | Add the side menu modifier |
+| **News rows** | `rvt-card-grid`: 40px (`--rvt-spacing-xl`) between rows | `spacing/48` between rows of News cards (date to the next photo); columns `spacing/16` | Give News grids their own row gap |
 | **Equal heights** | Each card fills the row height (`height: 100%`), but text rows inside cards don't line up | Cards share three rows (picture, main text, foot) with CSS subgrid, so every first meta line starts at the same height | Add the subgrid rows |
 | **Extra grid types** | `--sidebar` (1/3 + 2/3) and `--collapse` (no gap) | Not part of the card grid | Keep them on `rvt-grid` for page layout; don't use them for cards |
 

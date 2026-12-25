@@ -443,7 +443,7 @@
           "Lead + list",
           "Even rows"
          ],
-         "help": "Dynamic mixes wide and tall cards, up to 4 (suggested on Index pages). Even rows lines up same-size cards, up to 12; Cards per row sets how many across (suggested on Card Grid pages).",
+         "help": "Lead + list puts one top story beside a short list, 3 or 4 (suggested for top news on Index pages). Even rows lines up same-size cards, up to 12; Cards per row sets how many across (suggested on Card Grid pages). News cards have no box: each date sits right under its headline.",
          "reveals": {
           "Lead + list": [
            {

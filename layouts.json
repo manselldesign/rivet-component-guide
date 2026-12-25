@@ -13,7 +13,7 @@
       "name": "Index Page",
       "summary": "Introduce a section of a site and point readers to the pages inside it.",
       "status": "working",
-      "updated": "2026-12-04",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/aa3wJu68nA3YBh9YIIWf8E/01-Index-Page?node-id=10254-24206"
     },
     {
@@ -21,7 +21,7 @@
       "name": "Card Grid Page",
       "summary": "Let readers browse many items of one kind, like programs, events, news or people.",
       "status": "working",
-      "updated": "2026-12-05",
+      "updated": "2026-12-25",
       "figma": "https://www.figma.com/design/XGqM4xZ21b2232Z2YDEDRI/02-Card-Grid-Page-Type?node-id=12131-81"
     },
     {

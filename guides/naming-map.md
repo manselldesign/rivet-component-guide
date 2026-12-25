@@ -155,8 +155,9 @@ Code: `rvt-card` (v2, classes today). [Card-news page](#card-news)
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
 | Layout | Image, Sticker, Plain | An image, a sticker or neither inside | No attribute |
-| Style | Outlined, Raised | Same as Card | To decide |
 | Orientation | Vertical, Horizontal | Same as Card | To decide |
+
+No Style choice since 12/25/26: News cards have one open style (no box), so code needs no style attribute or modifier for them.
 
 ### Card-profile
 
