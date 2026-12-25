@@ -105,7 +105,7 @@ Build every option below. The CMS and the page template set them, so editors nev
 | **Card source** | Pick cards / Automatic page feed | Any | Feed: 1, 2 or 3 full rows | | CMS: Card source, Number of rows |
 | **Side menu** | On / Off | Any | | `--side-menu` | The page template |
 | **Intro** | On / Off | Any | | | CMS: Show intro? |
-| **Intro alignment** | Left / Centered | Any | | `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
+| **Intro alignment** | Left / Centered | Any | | On the intro: `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
 | **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right | Any | | | CMS: Show button? (under Show intro?) |
 | **Theme** | Light, Dark, Crimson | Any | | The section's theme class | CMS: section theme |
 
@@ -113,7 +113,8 @@ Build every option below. The CMS and the page template set them, so editors nev
 
 - **Grid:** no background, border or shadow, and no outside margin
 - **Cards:** keep their own specs
-- **Modifiers:** the CMS "Grid type" puts one modifier on the grid (`rvt-section-intro__grid`). The page template adds `--side-menu` on pages with a side menu
+- **Structure:** `rvt-card-grid` holds the optional intro (the shared `rvt-section-intro` block, the same markup as a Section intro) and then the cards list, `ul.rvt-card-grid__list` with one `li` per card
+- **Modifiers:** the CMS "Grid type" puts one modifier on the list (`rvt-card-grid__list--cols-3`, `--dynamic`, `--lead-list`). The page template adds `--side-menu` on pages with a side menu
 - **Columns:** follow the row's own width (CSS container queries), not the window
 
 | Element | Desktop | Mobile |
@@ -124,7 +125,7 @@ Build every option below. The CMS and the page template set them, so editors nev
 | 3 across | `--cols-3` (same as no modifier). 2 across from 600px of row width, 3 from 900px. Cards: 3, 6 or 9 | One across |
 | 4 across | `--cols-4`. 2 across from 600px of row width, 3 from 900px, 4 from 1280px. Cards: 4, 8 or 12 | One across |
 | Dynamic | `--dynamic`. Feature cards only; the template sets each card's orientation from the count. 2 cards: two wide. 3: one wide, two tall below. 4: one wide, three tall below (beside a side menu: wide, two tall, wide). From 600px of row width | One card per row |
-| Lead + list | `--lead-list`. News cards only, 3 or 4 cards. From 900px of row width: two equal columns, `spacing/16` apart. Card 1 is Vertical (`li.rvt-section-intro__lead`) in the left column. The other cards are Horizontal (180px square photo), stacked at the top of the right column `spacing/16` apart, with no Featured badge or tags. Every card keeps its own height: card 1 doesn't stretch to match the list, and the list doesn't stretch to match card 1. Under 900px every card stacks, card 1 first | Every card stacks, card 1 first |
+| Lead + list | `--lead-list`. News cards only, 3 or 4 cards. From 900px of row width: two equal columns, `spacing/16` apart. Card 1 is Vertical (`li.rvt-card-grid__lead`) in the left column. The other cards are Horizontal (180px square photo), stacked at the top of the right column `spacing/16` apart, with no Featured badge or tags. Every card keeps its own height: card 1 doesn't stretch to match the list, and the list doesn't stretch to match card 1. Under 900px every card stacks, card 1 first | Every card stacks, card 1 first |
 | Side menu | `--side-menu`. 2 across at most (2, 3 and 4 across). A leftover card sits on its own row, left-aligned, the same width as the others. News cards (open, no box): the normal column rule instead, 3 across from 900px of row width (3 and 4 across). Dynamic and Lead + list keep their own rules | Not used |
 | Equal heights | Every card in a row stretches to the tallest one. Vertical cards share three rows with their neighbors (CSS subgrid): picture, main text, foot. Every foot starts at the same height, so the first meta line lines up; tags flow below it. Without subgrid, the foot is pinned to the card's bottom. News cards are open (no box), so each date sits right under its own title instead | One card per row |
 | Card limit | Up to 12 cards in one grid | Same |

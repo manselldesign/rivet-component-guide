@@ -2276,7 +2276,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    The arrow box sits inside the title link (above its card-wide area) so it can be hovered and is still part of the one card link. */
 .rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-component-card-feature-arrow-background-hover)}
 /* Grids of feature cards: spacing/4 between cards, rows and columns (other card grids keep spacing/16). */
-:is(.rvt-card-grid,.rvt-section-intro__grid):has(>li>.rvt-card-feature){gap:var(--rvt-spacing-4)}
+:is(.rvt-card-grid__list):has(>li>.rvt-card-feature){gap:var(--rvt-spacing-4)}
 /* Horizontal (2026-12-10): side by side whenever the card is 520px or wider (container query "cf" on the card's own width), stacked only on phones.
    The picture always fills its column edge to edge (object-fit: cover, focal point --image-focus). Its column is at least 650:467 tall;
    when the text runs longer, the card grows and the picture crops taller to match, so it never gets oversized or framed.
@@ -3180,12 +3180,7 @@ html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;
 @media (max-width:767px){.rvt-text-block__h1+p,.rvt-text-block__heading+p{margin-top:var(--rvt-spacing-16)}} /* Mobile: section heading to its first paragraph spacing/16 (2026-12-12) */
 .rvt-text-block>.rvt-list-hub,.rvt-text-block>.rvt-table-wrap,.rvt-text-block>.rvt-image-hub,.rvt-text-block>.rvt-quote,.rvt-text-block>.rvt-alert,
 .rvt-text-block>.rvt-accordion,.rvt-text-block>.rvt-stat-group,.rvt-text-block>.rvt-card-grid{margin-top:var(--rvt-spacing-responsive-xs)}
-/* Card grid row (2026-12-01): compact plain cards, 3 across on Desktop (1024px and up), stacked below that; spacing/16 apart at every size.
-   Cards in a row share the tallest card's height. Use up to 12 cards in one grid; more than that belongs in a card grid layout. */
-.rvt-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
-.rvt-card-grid>li{display:flex;margin:0;padding:0}
-.rvt-card-grid>li>.rvt-card{flex:1 1 auto;min-width:0}
-@media (min-width:1024px){.rvt-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Text block card rows use the card grid (rvt-card-grid > rvt-card-grid__list), same rules as everywhere else (2026-12-25). */
 .rvt-text-block>.lp-row{margin-top:var(--rvt-spacing-24)}
 /* rvt-list (Figma rvt-list). Every list is a column with spacing/8 between items. Size sets the type and the marker:
    Large (the default): body/base/regular items (18 / 28px Desktop, 16 / 24px Mobile through the type tokens), body/base/strong numbers, 6px square bullet, spacing/12 to the text, nested items at spacing/responsive/2xl.
@@ -3576,32 +3571,26 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 .rvt-section-intro--centered .rvt-section-intro__title{max-width:920px;margin-inline:auto}
 /* Intro to component: spacing/responsive/xs (2026-12-03; was spacing/responsive/md). Image layout: an rvt-image-hub (Landscape, Start, no intro or caption) spacing/responsive/xs below the intro (spacing/responsive/xs = 24px on Mobile).
    Default card grid: one horizontal rvt-card-event (Date) across the full width, then three rvt-card-news, spacing/responsive/md apart (24px on Mobile). */
-.rvt-section-intro__media{margin-top:var(--rvt-spacing-responsive-xs)}
-.rvt-section-intro__event{margin-top:var(--rvt-spacing-responsive-xs)}
-.rvt-section-intro__event>*{width:100%}
 .rvt-section-intro--centered .rvt-section-intro__body{margin-inline:auto}
 .rvt-section-intro{container-type:inline-size}
-.rvt-section-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-24);margin:var(--rvt-spacing-responsive-xs) 0 0;padding:0;list-style:none;align-items:stretch}
-.rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-responsive-md)}
-.rvt-section-intro__grid>li{display:flex;min-width:0}
-.rvt-section-intro__grid>li>*{flex:1 1 auto;min-width:0}
+.rvt-card-grid__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none;align-items:stretch}
+.rvt-card-grid__list>li{display:flex;min-width:0}
+.rvt-card-grid__list>li>*{flex:1 1 auto;min-width:0}
 /* Tablet and narrow columns (2026-12-02): under 960px of row width the cards go two across (a third card wraps below, flush left, the same width as the first);
    under 600px they stack one per row. */
 @container (max-width:959px){
-  .rvt-section-intro__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-card-grid__list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container (max-width:599px){
-  .rvt-section-intro__grid{grid-template-columns:1fr}
-  .rvt-section-intro__grid--default{gap:var(--rvt-spacing-24)}
-  .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
+  .rvt-card-grid__list{grid-template-columns:1fr}
+  .rvt-card-grid__list--default{gap:var(--rvt-spacing-24)}
+  .rvt-card-grid__list--featured{gap:var(--rvt-spacing-16)}
 }
 @media (max-width:767px){
-  .rvt-section-intro__media,.rvt-section-intro__event{margin-top:var(--rvt-spacing-responsive-xs)}
   .rvt-section-intro__head,.rvt-section-intro--centered .rvt-section-intro__head{flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs)}
   .rvt-section-intro--centered .rvt-section-intro__head{align-items:center}
-  .rvt-section-intro__grid{grid-template-columns:1fr;gap:var(--rvt-spacing-24);margin-top:var(--rvt-spacing-responsive-xs)}
-  .rvt-section-intro__event+.rvt-section-intro__grid{margin-top:var(--rvt-spacing-responsive-xs)}
-  .rvt-section-intro__grid--featured{gap:var(--rvt-spacing-16)}
+  .rvt-card-grid__list{grid-template-columns:1fr;gap:var(--rvt-spacing-24)}
+  .rvt-card-grid__list--featured{gap:var(--rvt-spacing-16)}
 }
 /* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
    page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
@@ -3731,21 +3720,21 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
    1 column under 600px of row width, 2 from 600, 3 from 900 (with side navigation: 2 at most, rule 2026-12-10) (so 920px text-width rows get 3), 4 from 1280 (4-column grids only). Sidebar split (1/3 + 2/3) from 900.
    A leftover card wraps below, flush left, the same width as the others. Intro to cards: spacing/responsive/xs (24 below 1024).
    Same numbers as the developer's rvt-grid; only the measuring stick changes (row width instead of window width). */
-:has(> .rvt-grid),:has(> .rvt-card-grid),:has(> .lp-row){container-type:inline-size}
-.rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);align-items:stretch}
+:has(> .rvt-grid),:has(> .rvt-card-grid__list),:has(> .lp-row){container-type:inline-size}
+.rvt-grid,.rvt-card-grid__list,.lp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rvt-spacing-16);align-items:stretch}
 .rvt-grid{margin:0;padding:0;list-style:none}
 .rvt-grid>li{display:flex;min-width:0}
 .rvt-grid>li>*{flex:1 1 auto;min-width:0}
-.rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-24)}
+.rvt-section-intro+.rvt-card-grid__list,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-24)}
 @media (min-width:1024px){
-  .rvt-grid,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{gap:var(--rvt-spacing-16)} /* card grid gap is spacing/16 at every width (was 24, 2026-12-05) */
-  .rvt-section-intro__grid,.rvt-section-intro__event+.rvt-section-intro__grid,.rvt-section-intro__media,.rvt-section-intro__event,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-responsive-xs)}
+  .rvt-grid,.rvt-card-grid__list,.lp-row{gap:var(--rvt-spacing-16)} /* card grid gap is spacing/16 at every width (was 24, 2026-12-05) */
+  .rvt-section-intro+.rvt-card-grid__list,.rvt-section-intro+.rvt-grid{margin-top:var(--rvt-spacing-responsive-xs)}
 }
 @container (min-width:600px){
-  .rvt-grid--2,.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid,.lp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-grid--2,.rvt-grid--3,.rvt-grid--4,.rvt-card-grid__list,.lp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container (min-width:900px){
-  .rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rvt-grid--3,.rvt-grid--4,.rvt-card-grid__list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rvt-grid--sidebar{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 }
 @container (min-width:1280px){
@@ -3753,29 +3742,29 @@ body:not(.has-rail) .lp-narrow{margin-inline:auto}
 }
 /* 2-up beside the side menu (rule 2026-12-10): with side navigation, card grids top out at two cards per row (was three). Without it, the rules above still apply. */
 @container (min-width:600px){
-  body.is-frame.has-rail :is(.rvt-grid--3,.rvt-grid--4,.rvt-card-grid,.rvt-section-intro__grid:not(.rvt-section-intro__grid--dynamic)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.is-frame.has-rail :is(.rvt-grid--3,.rvt-grid--4,.rvt-card-grid__list:not(.rvt-card-grid__list--dynamic)){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* Four cards never sit 3 + 1 (2026-12-20): a text-block card grid with exactly 4 cards stays 2 across (2 x 2), matching the Details Page layout in Figma. */
+/* Four cards never sit 3 + 1 (2026-12-20): a 3-across card grid with exactly 4 cards (text block rows) stays 2 across (2 x 2), matching the Details Page layout in Figma. */
 @container (min-width:900px){
-  .rvt-card-grid:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-card-grid__list--cols-3:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Feature card grid type (CMS control "Grid type", 2026-12-11; renamed from Grid layout 2026-12-20). Two options; names don't depend on the page type.
    Even rows (default, no modifier; suggested for Card Grid pages): every card Vertical, the normal card row rules.
-   Dynamic (rvt-section-intro__grid--dynamic; suggested for Index pages): 1 to 4 cards. The template sets each card's Orientation from the card count:
+   Dynamic (rvt-card-grid__list--dynamic; suggested for Index pages): 1 to 4 cards. The template sets each card's Orientation from the card count:
      1 or 2 cards: Horizontal, one per row.
      3 cards: Horizontal, Vertical, Vertical. From 600px of row width: card 1 across the top, cards 2 and 3 side by side below.
      4 cards: Horizontal, Vertical, Vertical, Horizontal. From 600px: card 1 across the top, 2 and 3 side by side, card 4 across the bottom.
        Page without side navigation, 900px+ of row width: card 1 across the top, 2, 3 and 4 three across below (card 4 is under 520px there, so it stacks like 2 and 3).
    Phones (under 768px) and rows under 600px: one card per row. Gap spacing/4, like every feature card grid. */
-.rvt-section-intro__grid.rvt-section-intro__grid--dynamic{grid-template-columns:minmax(0,1fr)}
+.rvt-card-grid__list.rvt-card-grid__list--dynamic{grid-template-columns:minmax(0,1fr)}
 @media (min-width:768px){
 @container (min-width:600px){
-  .rvt-section-intro__grid.rvt-section-intro__grid--dynamic:has(>li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rvt-section-intro__grid--dynamic>li:first-child:nth-last-child(n+3),.rvt-section-intro__grid--dynamic>li:nth-child(4){grid-column:1 / -1}
+  .rvt-card-grid__list.rvt-card-grid__list--dynamic:has(>li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-card-grid__list--dynamic>li:first-child:nth-last-child(n+3),.rvt-card-grid__list--dynamic>li:nth-child(4){grid-column:1 / -1}
 }
 @container (min-width:900px){
-  body:not(.is-frame.has-rail) .rvt-section-intro__grid.rvt-section-intro__grid--dynamic:not(.rvt-section-intro__grid--side-menu):has(>li:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr))}
-  body:not(.is-frame.has-rail) .rvt-section-intro__grid--dynamic:not(.rvt-section-intro__grid--side-menu)>li:nth-child(4){grid-column:auto}
+  body:not(.is-frame.has-rail) .rvt-card-grid__list.rvt-card-grid__list--dynamic:not(.rvt-card-grid__list--side-menu):has(>li:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:not(.is-frame.has-rail) .rvt-card-grid__list--dynamic:not(.rvt-card-grid__list--side-menu)>li:nth-child(4){grid-column:auto}
 }
 }
 
@@ -3823,26 +3812,26 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 .lp.lp--card-grid .lp-sec--pagination .rvt-pagination__list{justify-content:center}
 /* Card grids (every layout, 2026-12-06): cards in a row are the same height, and each card's bottom group (meta, tags) is pushed to the card's bottom,
    so it starts on the same line across the row no matter how long the text above it is. */
-:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-profile__body){flex:1 1 auto}
-:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-profile__foot){margin-top:auto}
+:is(.rvt-card-grid__list,.lp-row) :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-profile__body){flex:1 1 auto}
+:is(.rvt-card-grid__list,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-profile__foot){margin-top:auto}
 /* Card text sits in two parts: __main (eyebrow, title, description, details) and __foot (meta and tags). */
 :is(.rvt-card,.rvt-card-event,.rvt-card-news,.rvt-card-profile) :is(.rvt-card__main,.rvt-card-event__main,.rvt-card-news__main,.rvt-card-profile__main){display:flex;flex-direction:column;min-width:0}
 /* Meta lines up across a row (2026-12-10): in a grid, Vertical cards share three rows with their neighbors (CSS subgrid): picture, main text, foot.
    Every foot starts at the same height, so the first meta line (date, "Area(s) of expertise:") lines up; tags flow below it and the cards still stretch to the row's height.
    Browsers without subgrid keep the old behavior (foot pinned to the bottom). */
 @supports (grid-template-rows:subgrid){
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li:has(>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact)){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>* > :is(.rvt-card__media,.rvt-card-event__media,.rvt-card-profile__media){grid-row:1}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row)>li>* > :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-profile__body){grid-row:2 / span 2;display:grid;grid-template-rows:subgrid;row-gap:0}
-  :is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-profile__foot){grid-row:2;margin-top:0}
+  :is(.rvt-card-grid__list,.lp-row)>li:has(>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact)){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  :is(.rvt-card-grid__list,.lp-row)>li>:is(.rvt-card--vertical,.rvt-card-event--vertical,.rvt-card-profile--vertical):not(.rvt-card--compact){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  :is(.rvt-card-grid__list,.lp-row)>li>* > :is(.rvt-card__media,.rvt-card-event__media,.rvt-card-profile__media){grid-row:1}
+  :is(.rvt-card-grid__list,.lp-row)>li>* > :is(.rvt-card__body,.rvt-card-event__body,.rvt-card-profile__body){grid-row:2 / span 2;display:grid;grid-template-rows:subgrid;row-gap:0}
+  :is(.rvt-card-grid__list,.lp-row) :is(.rvt-card__foot,.rvt-card-event__foot,.rvt-card-profile__foot){grid-row:2;margin-top:0}
 }
 /* Open news cards in a grid (2026-12-25): no box, so each date sits right under its own title (no row alignment), and rows sit spacing/48 apart
    (date to the next photo; on Mobile between every card). Lead + list keeps its own spacing/16 list. */
-:is(.rvt-section-intro__grid,.rvt-card-grid,.lp-row):not(.rvt-section-intro__grid--lead-list):has(>li>.rvt-card-news,>.rvt-card-news){row-gap:var(--rvt-spacing-48)}
+:is(.rvt-card-grid__list,.lp-row):not(.rvt-card-grid__list--lead-list):has(>li>.rvt-card-news,>.rvt-card-news){row-gap:var(--rvt-spacing-48)}
 /* Related content: two cards side by side (one per row under 600px of row width). */
-@container (min-width:600px){.rvt-section-intro__grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:767px){.rvt-section-intro__grid--two{grid-template-columns:1fr}}
+@container (min-width:600px){.rvt-card-grid__list--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.rvt-card-grid__list--two{grid-template-columns:1fr}}
 /* Card grid: Grid type, Cards and Side menu (2026-12-14). The CMS "Grid type" puts one modifier on the grid; the page template adds --side-menu on pages with a side menu.
    Columns follow the row's own width (the container rules above):
      2 across (--cols-2): 2 from 600px of row width.
@@ -3850,33 +3839,33 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
      4 across (--cols-4): 2 from 600, 3 from 900, 4 from 1280.
      Side menu (--side-menu): 2 across at most. A leftover card sits on its own row, flush left, the same width as the others.
      Dynamic (--dynamic): see "Feature card grid layout" above. Beside a side menu, 4 cards go wide, two tall, wide.
-     Lead + list (--lead-list, News cards): from 900px of row width, card 1 (Vertical, li.rvt-section-intro__lead) fills the left half and the other 2 or 3 cards
+     Lead + list (--lead-list, News cards): from 900px of row width, card 1 (Vertical, li.rvt-card-grid__lead) fills the left half and the other 2 or 3 cards
        (Horizontal, no badge or tags) stack in the right half, spacing/16 apart. Every card keeps its own height (card 1 doesn't stretch). Under 900 every card stacks, card 1 first. */
 @container (min-width:900px){
-  .rvt-section-intro__grid.rvt-section-intro__grid--cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-card-grid__list.rvt-card-grid__list--cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container (min-width:1280px){
-  .rvt-section-intro__grid.rvt-section-intro__grid--cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rvt-card-grid__list.rvt-card-grid__list--cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @container (min-width:600px){
-  .rvt-section-intro__grid.rvt-section-intro__grid--side-menu:not(.rvt-section-intro__grid--dynamic):not(.rvt-section-intro__grid--lead-list){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-card-grid__list.rvt-card-grid__list--side-menu:not(.rvt-card-grid__list--dynamic):not(.rvt-card-grid__list--lead-list){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* News cards beside a side menu (2026-12-25): open cards follow the normal column rule, 3 across from 900px of row width (3 and 4 across), instead of the 2-across cap. */
 @container (min-width:900px){
-  .rvt-section-intro__grid.rvt-section-intro__grid--side-menu:not(.rvt-section-intro__grid--dynamic):not(.rvt-section-intro__grid--lead-list):not(.rvt-section-intro__grid--cols-2):has(>li>.rvt-card-news),
-  body.is-frame.has-rail :is(.rvt-card-grid,.rvt-section-intro__grid:not(.rvt-section-intro__grid--dynamic):not(.rvt-section-intro__grid--lead-list):not(.rvt-section-intro__grid--cols-2)):has(>li>.rvt-card-news){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rvt-card-grid__list.rvt-card-grid__list--side-menu:not(.rvt-card-grid__list--dynamic):not(.rvt-card-grid__list--lead-list):not(.rvt-card-grid__list--cols-2):has(>li>.rvt-card-news),
+  body.is-frame.has-rail :is(.rvt-card-grid__list:not(.rvt-card-grid__list--dynamic):not(.rvt-card-grid__list--lead-list):not(.rvt-card-grid__list--cols-2)):has(>li>.rvt-card-news){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.rvt-section-intro__grid.rvt-section-intro__grid--lead-list{grid-template-columns:minmax(0,1fr)}
-.rvt-section-intro__grid.rvt-section-intro__grid--lead-list>li.rvt-section-intro__lead{display:flex;grid-template-rows:none}
-.rvt-section-intro__grid--lead-list>li.rvt-section-intro__lead>.rvt-card-news.rvt-card-news--vertical{display:flex;grid-row:auto;grid-template-rows:none}
-.rvt-section-intro__grid--lead-list>li>.rvt-card-news>.rvt-card-news__body{display:flex}
+.rvt-card-grid__list.rvt-card-grid__list--lead-list{grid-template-columns:minmax(0,1fr)}
+.rvt-card-grid__list.rvt-card-grid__list--lead-list>li.rvt-card-grid__lead{display:flex;grid-template-rows:none}
+.rvt-card-grid__list--lead-list>li.rvt-card-grid__lead>.rvt-card-news.rvt-card-news--vertical{display:flex;grid-row:auto;grid-template-rows:none}
+.rvt-card-grid__list--lead-list>li>.rvt-card-news>.rvt-card-news__body{display:flex}
 @container (min-width:900px){
   /* An empty last row (1fr) takes any extra height, so the list cards stay spacing/16 apart when card 1 is taller. Card 1 hugs its content (align-self: start) rather than stretching. */
-  .rvt-section-intro__grid.rvt-section-intro__grid--lead-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;row-gap:0}
-  .rvt-section-intro__grid.rvt-section-intro__grid--lead-list:has(>li:nth-child(4)){grid-template-rows:auto auto auto 1fr}
-  .rvt-section-intro__grid.rvt-section-intro__grid--lead-list>li{grid-column:2}
-  .rvt-section-intro__grid.rvt-section-intro__grid--lead-list>li:nth-child(n+3){margin-top:var(--rvt-spacing-16)}
-  .rvt-section-intro__grid.rvt-section-intro__grid--lead-list>li.rvt-section-intro__lead{grid-column:1;grid-row:1 / -1;align-self:start}
+  .rvt-card-grid__list.rvt-card-grid__list--lead-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;row-gap:0}
+  .rvt-card-grid__list.rvt-card-grid__list--lead-list:has(>li:nth-child(4)){grid-template-rows:auto auto auto 1fr}
+  .rvt-card-grid__list.rvt-card-grid__list--lead-list>li{grid-column:2}
+  .rvt-card-grid__list.rvt-card-grid__list--lead-list>li:nth-child(n+3){margin-top:var(--rvt-spacing-16)}
+  .rvt-card-grid__list.rvt-card-grid__list--lead-list>li.rvt-card-grid__lead{grid-column:1;grid-row:1 / -1;align-self:start}
 }
 /* Card grid example only: the grid is drawn at its Figma Desktop width (--cg-w: 1488, or 1176 beside a side menu) so the row-width rules pick the same columns as on a page,
    then scaled to fit the guide's column (wireCardGridDemo). Under 768px it fills the stage (Mobile). */
@@ -5942,7 +5931,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     if (layout !== 'dynamic') return Array(n).fill(V);
     return n <= 2 ? Array(n).fill(H) : n === 3 ? [H, V, V] : [H, V, V, H];
   };
-  const featureGridClass = layout => layout === 'dynamic' ? 'featured rvt-section-intro__grid--dynamic' : 'featured';
+  const featureGridClass = layout => layout === 'dynamic' ? 'featured rvt-card-grid__list--dynamic' : 'featured';
   /* rvt-loading-indicator markup: role="status" + a visually hidden "Loading" label; the eight circles are decoration (aria-hidden). */
   const loaderEl = (size = 'md', reduced = false, label = 'Loading') =>
     `<span class="rvt-loading-indicator${size === 'md' ? '' : ' rvt-loading-indicator--' + size}${reduced ? ' rvt-loading-indicator--reduced' : ''}" role="status">` +
@@ -6968,7 +6957,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     .replace(/\s*<p class="rvt-card__eyebrow">[\s\S]*?<\/p>/, '')
     .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
     .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
-  const lpCardGrid = cards => `<ul class="rvt-card-grid">${cards.map(c => `<li>${c.sticker ? lpCardSticker(c) : lpCardCompact(c)}</li>`).join('')}</ul>`;
+  const lpCardGrid = cards => `<div class="rvt-card-grid"><ul class="rvt-card-grid__list rvt-card-grid__list--cols-3" role="list">${cards.map(c => `<li>${c.sticker ? lpCardSticker(c) : lpCardCompact(c)}</li>`).join('')}</ul></div>`;
   /* Accordion in a layout: the Accordion example's markup with the layout's own questions. */
   const lpAccordion = items => { const old = ACCORDION_ITEMS.slice(); ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...items);
     try { return demos.accordion.html(); } finally { ACCORDION_ITEMS.splice(0, ACCORDION_ITEMS.length, ...old); } };
@@ -7007,7 +6996,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const lpArrow = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.arrowRight}"/></svg>`;
   /* rvt-section-intro, Default type, built from its Developer spec checklist. grid: 'featured' (rvt-card-feature) or 'default' (rvt-card-news), or none (Plain).
      s.media: an image hub below the intro (Image layout). s.event: the full-width event card above the news cards (Default card grid). */
-  const lpSectionIntro = (s, cards, grid) => `<div class="rvt-section-intro rvt-section-intro--${s.align || 'left'}">
+  /* Shared intro head (eyebrow, title, body, link): Section intro on its own, or the optional intro inside a card grid. */
+  const lpIntroHead = s => `<div class="rvt-section-intro rvt-section-intro--${s.align || 'left'}">
       <div class="rvt-section-intro__head">
         <div class="rvt-section-intro__text">
           ${s.meta ? `<p class="rvt-section-intro__meta">${esc(s.meta)}</p>` : ''}
@@ -7016,10 +7006,12 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         </div>
         ${s.link ? `<a class="rvt-link rvt-link--normal rvt-link--lg" href="#">${esc(s.link)}${lpArrow}</a>` : ''}
       </div>
-      ${s.media ? `<div class="rvt-section-intro__media">${s.media}</div>` : ''}
-      ${s.event ? `<div class="rvt-section-intro__event">${s.event}</div>` : ''}
-      ${grid ? `<ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${cards.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
     </div>`;
+  /* With cards: a card grid (rvt-card-grid) with its optional intro, then the list of cards (2026-12-25). Without: a Section intro on its own. */
+  const lpSectionIntro = (s, cards, grid) => grid ? `<div class="rvt-card-grid">
+      ${s && s.title ? lpIntroHead(s) : ''}
+      <ul class="rvt-card-grid__list rvt-card-grid__list--${grid}" role="list">${cards.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>` : lpIntroHead(s);
   /* rvt-text-essay, built from its Developer spec checklist. type: 'centered' (Columns=1) or 'two-col' (Columns=2). Every part but the title is
      optional. body is one stream of blocks: {h} subheading, {p} paragraph, {ul: [...]} bulleted list. The author picks the heading levels. */
   const textEssayEl = (type, t) => `<div class="rvt-text-essay rvt-text-essay--${type === 'two-col' ? 'two-col' : 'centered'}">
@@ -7873,9 +7865,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       profile: (c, i) => cgProfile(c).replace(/layout-card-grid-profile-\d+\.webp/, `layout-card-grid-profile-${String(i % 9 + 1).padStart(2, '0')}.webp`)
     }[kind];
     const mods = ['cards', type === 'dynamic' ? 'dynamic' : type === 'lead-list' ? 'lead-list' : 'cols-' + type, side === 'yes' ? 'side-menu' : '']
-      .filter(Boolean).join(' rvt-section-intro__grid--');
+      .filter(Boolean).join(' rvt-card-grid__list--');
     const grid = lpSectionIntro({meta: src.grid1.meta, title: src.grid1.title, body: src.grid1.body, link: CG_LINK[kind]}, data.map(build), mods)
-      .replace(/(rvt-section-intro__grid--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-section-intro__lead">');
+      .replace(/(rvt-card-grid__list--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-card-grid__lead">');
     /* The grid is drawn at its real width (1488px, or 1176px beside a side menu) so its columns follow the same row-width rules as on a page,
        then scaled down to fit the guide's content column. Under 768px it fills the stage at its real (Mobile) width. */
     return `<div class="cg-demo"><div class="cg-demo__canvas" style="--cg-w:${side === 'yes' ? 1176 : 1488}px">${grid}</div></div>`;
@@ -8094,7 +8086,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         </div>
       </div></div></div>
       <section class="wrap home-sections" aria-label="Guide sections">
-      <ul class="rvt-card-grid home-cards">${HOME_CARDS.map(c => `<li><article class="rvt-card-feature rvt-card-feature--vertical rvt-card-feature--sticker">
+      <ul class="rvt-card-grid__list home-cards">${HOME_CARDS.map(c => `<li><article class="rvt-card-feature rvt-card-feature--vertical rvt-card-feature--sticker">
         <div class="rvt-card-feature__media rvt-card-feature__sticker" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false">${HOME_STICKERS[c.id]}</svg></div>
         <div class="rvt-card-feature__body">
           <p class="rvt-card-feature__eyebrow">${esc(c.eyebrow)}</p>
@@ -8887,12 +8879,12 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       const side = frameQuery.get('sidenav') !== '0';
       const orient = dynamic ? featureGridOrient('dynamic', cards.length) : leadList ? cards.map((_, i) => i ? 'horizontal' : 'vertical') : [];
       const html = cards.map((c, i) => lbCard(type, c, i, orient[i] || 'vertical', key));
-      const grid = (dynamic ? featureGridClass('dynamic') : leadList ? 'cards rvt-section-intro__grid--lead-list' : `${type === 'Feature' ? 'featured' : 'cards'} rvt-section-intro__grid--cols-${lbV(s.cardsPerRow) || '3'}`) + (side ? ' rvt-section-intro__grid--side-menu' : '');
+      const grid = (dynamic ? featureGridClass('dynamic') : leadList ? 'cards rvt-card-grid__list--lead-list' : `${type === 'Feature' ? 'featured' : 'cards'} rvt-card-grid__list--cols-${lbV(s.cardsPerRow) || '3'}`) + (side ? ' rvt-card-grid__list--side-menu' : '');
       const intro = lbOn(s.showIntro), it = lbO(s.showIntro);
       const inner = intro
         ? lpSectionIntro({align: lbV(it.introAlignment) === 'Centered' ? 'centered' : 'left', meta: lbT(it.introEyebrow), title: lbT(it.introTitle) || 'Section title', body: lbT(it.introTeaser), link: lbOn(it.showLinks) ? lbLabels(lbO(it.showLinks).links)[0] : ''}, html, grid)
-        : `<div class="rvt-section-intro rvt-section-intro--left"><ul class="rvt-section-intro__grid rvt-section-intro__grid--${grid}" role="list">${html.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
-      const body = inner.replace(/(rvt-section-intro__grid--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-section-intro__lead">');
+        : `<div class="rvt-card-grid"><ul class="rvt-card-grid__list rvt-card-grid__list--${grid}" role="list">${html.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
+      const body = inner.replace(/(rvt-card-grid__list--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-card-grid__lead">');
       return lbBand(s.theme, `<section class="wrap lp-sec${intro ? ' lp-sec--head' : ''}">${body}</section>`, intro);
     };
     const lbEssay = s => {
@@ -9142,7 +9134,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ['.rvt-text-essay__head > *', 'text'], ['.rvt-text-essay__body > *', 'text'], ['.rvt-text-essay__actions', 'text'],
       ['.rvt-image-hub__intro', 'text'], ['.rvt-image-hub__img', 'img'], ['.rvt-image-hub__caption', 'text'],
       /* Gentle reveal (2026-12-25): whole blocks rise. Listed last, and skipped when a block holds or sits inside a part that has its own reveal, so nothing moves twice. */
-      ['.rvt-section-intro__head', 'rise', 1], ['.rvt-section-intro__grid > li', 'rise', 1], ['.rvt-card-grid > li', 'rise', 1], ['.lp-row > *', 'rise', 1],
+      ['.rvt-section-intro__head', 'rise', 1], ['.rvt-card-grid__list > li', 'rise', 1], ['.lp-row > *', 'rise', 1],
       ['.rvt-billboard', 'rise', 1], ['.rvt-callout', 'rise', 1], ['.rvt-list-hub', 'rise', 1]
     ];
     const SCOPE = '.demo-stage, main.lp';
