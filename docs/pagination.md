@@ -71,6 +71,7 @@ Check these before the page goes live. Each one names who owns it.
 | Icons | 16px (`rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis`, `rvt-chevron-right`, `rvt-chevrons-right`) | 12px (the `-12` versions) |
 | Page number text | `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), `text/default` | Same |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
+| Reduced motion | When the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover fill changes instantly, with no 150ms fade. | Same |
 | Current page | 1px border inside the item (`component/pagination/border-selected` = `border/brand-contrast`: crimson on Light, white on Dark and Crimson), so it is 32 x 32 like every other item, `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | Same |
 | Ellipsis | No fill, no border; dots in `icon-color/strong`, in a 32 x 32 box with no gap on either side (it sits right against its neighbors). Shows only on a side where pages are skipped (none on page 1 of 3). Not a link, so it has no hover, focus or current-page state; screen readers hear "More pages" | Same |

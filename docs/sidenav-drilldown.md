@@ -83,29 +83,29 @@ In a page layout, the title starts 92px from the top of the menu (40px padding, 
 
 ### Converting the sandbox build to the drilldown
 
-The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/sidenav) opens nested pages in place, so it's a different pattern from this design and a straight before-and-after doesn't fit. These steps turn it into the drilldown. Checked December 15, 2026, in Light, Dark and Crimson. Token names are from Rivet core (`@rivet-iu/core@3.0.0-alpha.12`, `@rivet-iu/tokens@1.0.0-alpha.2`).
+The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net/components/sidenav) opens nested pages in place, so it's a different pattern from this design and a straight before-and-after doesn't fit. These steps turn it into the drilldown. Checked December 15, 2026, in Light, Dark and Crimson. The Now column uses the sandbox's Rivet core names (`@rivet-iu/core@3.0.0-alpha.12`). Change to uses design token names. Code name gives today's code name (`@rivet-iu/core@3.0.0-alpha.13`), or a suggested `--rvt-` + design name where code has none yet.
 
 **Change the structure**
 - **One level at a time:** Show only the current section's pages. Drop the nested lists that open in place and their 16px indent
 - **Back link and title:** Replace the "Section pages" eyebrow (`--rvt-font-12-mono`, uppercase) with the back link and section title in the spec above
-- **Items that open more pages:** Make the whole item a `button` with the 12px right arrow inside it (`--rvt-icon-chevron-right`, sized with `--rvt-size-12`). Remove the separate toggle button and its down arrow
+- **Items that open more pages:** Make the whole item a `button` with the 12px `rvt-chevron-right` arrow inside it. Remove the separate toggle button and its down arrow
 - **Focus:** After drilling in or going back, move focus to the new section title
 - **Remove:** The bold style on an open parent item
 
 **Fix what carries over**
 
-| Element | Now | Change to |
-| --- | --- | --- |
-| **Menu** | No set width, no fill or edge line, 32px top margin (`--rvt-spacing-lg`) | 280px wide, `--rvt-color-theme-background` fill, 1px line on the right, padding 40px top (`--rvt-spacing-xl`) and 24px sides and bottom (`--rvt-spacing-md`) |
-| **Item line** | On top of each item (`--rvt-border`) | Under every item, including the last |
-| **Item line in Dark and Crimson** | Stays `#efdfc8` in every theme, because `--rvt-border` is set once at the page root | Follows the theme: Dark `#000` (`--rvt-color-theme-ui`), Crimson `#510606` (`--rvt-color-brand-extra-dark`; Crimson's `--rvt-color-theme-ui` is `#000`, so this needs its own value) |
-| **Item padding** | 16px all sides (`--rvt-spacing-sm`), 56px tall | 12px top and bottom, 0 left, 4px right with no arrow (`--rvt-spacing-xxs`), 44px tall. 12px isn't in the spacing scale yet, so use `--rvt-size-12` for now |
-| **Item text** | 16 / 24px (`--rvt-font-16`) | 14 / 20px (`--rvt-font-14`) |
-| **Font width** | Shows at 112.5%: Rivet core sets `--rvt-font-width-semi-expanded` to the keyword `semi-expanded` | 110%: set `--rvt-font-width-semi-expanded: 110%` |
-| **Hover** | Tinted background (`--rvt-color-theme-background-strong`), and text drops to `--rvt-color-theme-text` | No background. Text `--rvt-color-theme-text-accent` with a 2px underline; arrow turns accent too |
-| **Selected** | Tinted background, weight 600, no underline | No background, weight 350, `--rvt-color-theme-text-accent`, 2px underline, no arrow |
-| **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `--rvt-color-theme-accent` (`#990000` in Light), 2px outside the item, no background. Dark and Crimson: `border/accent` (#FAF6EF, `color/brand/extra-light`) |
-| **Title gaps** | No title yet | 28px under the back link and 12px above the title line aren't in the spacing scale yet; use `--rvt-size-28` and `--rvt-size-12` for now |
+| Element | Now | Change to | Code name |
+| --- | --- | --- | --- |
+| **Menu** | No set width, no fill or edge line, 32px top margin (`--rvt-spacing-lg`) | 280px wide, `background/default` fill, 1px `border/default` line on the right (inside), padding `spacing/40` (40px) top and `spacing/24` (24px) sides and bottom | `--rvt-color-theme-background`, `--rvt-color-theme-ui`, `--rvt-spacing-40` (suggested), `--rvt-spacing-md` |
+| **Item line** | On top of each item (`--rvt-border`) | 1px `border/default` under every item, including the last | `--rvt-color-theme-ui` |
+| **Item line in Dark and Crimson** | Stays `#efdfc8` in every theme, because `--rvt-border` is set once at the page root | Follows the theme through `border/default`: Dark #000000, Crimson #510606 | `--rvt-color-theme-ui` (code's Crimson value is #000, so Crimson needs #510606) |
+| **Item padding** | 16px all sides (`--rvt-spacing-sm`), 56px tall | `spacing/12` (12px) top and bottom, 0 left, `spacing/4` (4px) right with no arrow; 44px tall | `--rvt-spacing-12` (suggested), `--rvt-spacing-xxs` |
+| **Item text** | 16 / 24px (`--rvt-font-16`) | `action/sm/regular` (14 / 20px) | `--rvt-font-14` |
+| **Font width** | Shows at 112.5%: Rivet core sets `--rvt-font-width-semi-expanded` to the keyword `semi-expanded` | 110% (`font/width/semi-expanded`) | `--rvt-font-width-semi-expanded: 110%` |
+| **Hover** | Tinted background (`--rvt-color-theme-background-strong`), and text drops to `--rvt-color-theme-text` | No background. Text `text/accent` with a 2px underline; arrow `icon-color/accent` | `--rvt-color-theme-accent` |
+| **Selected** | Tinted background, weight 600, no underline | No background, `action/sm/regular` (weight 350), `text/accent`, 2px underline, no arrow | `--rvt-font-14`, `--rvt-color-theme-accent` |
+| **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `border/accent`, `spacing/2` (2px) outside the item, no background (Light #990000, Dark and Crimson #FAF6EF) | `--rvt-color-theme-accent`, `--rvt-spacing-2` (suggested) |
+| **Title gaps** | No title yet | `spacing/28` (28px) under the back link, `spacing/12` (12px) above the title line | `--rvt-spacing-28`, `--rvt-spacing-12` (both suggested) |
 
 ### Before and after: sandbox vs. design
 

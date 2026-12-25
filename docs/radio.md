@@ -95,6 +95,7 @@ Check these before the page goes live. Each one names who owns it.
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
 | Hover | 150ms ease-out fade. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent-strong`. None when disabled | Same |
+| Reduced motion | When the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover change happens instantly, with no 150ms fade. | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the circle (`focus/ring-offset`) | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |

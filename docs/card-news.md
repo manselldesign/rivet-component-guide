@@ -93,7 +93,7 @@ Check these before the page goes live. Each one names who owns it.
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
 | Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, 2px in from the left, `spacing/4` below | Same |
 | Title | `editorial/sm/strong` (23 / 28px, weight 600, Crimson Pro, no width or axis settings), `text/strong`. Wraps "pretty" (CSS `text-wrap: pretty`): lines run full, no lone last word | `editorial/sm/strong` (20 / 24px) |
-| Title size | Sizes to the card's text column: 20px at 290px wide up to 23px from 350px (whole pixels), never above `editorial/sm`; line height 1.2em on the 4px grid. Text column is a size container (`container: cn / inline-size`) | Same, capped at 20 / 24px |
+| Title size | Sizes to the card's text column: 20px at 290px wide up to 23px from 350px (whole pixels), never above `editorial/sm/strong`; line height 1.2em on the 4px grid. Text column is a size container (`container: cn / inline-size`) | Same, capped at 20 / 24px |
 | Title (Horizontal) | Up to 750px wide | Stacks like Vertical |
 | Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/8` after the last word of the title, inline (`vertical-align: -1px`). The last two words and the arrow sit in one no-wrap span, so the arrow never sits alone on a line | Same |
 | Bottom group | Own toggle. `spacing/16` above (16px), `spacing/16` gap. The date sits right under its own title | Same |

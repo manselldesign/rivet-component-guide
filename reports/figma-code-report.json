@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma vs. code difference report",
-  "generated": "2026-12-18 16:08 UTC (token rows updated 2026-12-23: merges, code syntax; 2026-12-24: lockup tokens)",
+  "generated": "2026-12-18 16:08 UTC (token rows updated 2026-12-23: merges, code syntax; 2026-12-24: lockup tokens; component properties re-read from Figma 2026-12-25)",
   "sources": {
     "figma": "Rivet 3 Components (h8vuH2kAA3FkJlUEitXK9t), snapshot synced 2026-12-18T15:40Z",
     "core": "@rivet-iu/core 3.0.0-alpha.13",
@@ -6547,7 +6547,7 @@
       "figma": "rvt-switch",
       "figmaPage": "Switch",
       "variants": 48,
-      "figmaProps": "Size=[Lg,Md,Sm] | Status=[Default,Danger] | State=[Default,Disabled,Focus,Hover] | On=[True,False]",
+      "figmaProps": "Size=[Medium,Small,X-small] | Intent=[Normal,Danger] | State=[Default,Hover,Focus,Disabled] | On=[True,False]",
       "codeElement": "rvt-switch",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#switch",
@@ -6614,7 +6614,7 @@
       "figma": "rvt-table",
       "figmaPage": "Table",
       "variants": 16,
-      "figmaProps": "Breakpoint=[Desktop,Mobile] | Type=[Default,App] | Striped=[False,True] | Size=[Default,Compact]",
+      "figmaProps": "Breakpoint=[Desktop,Mobile] | Type=[Default,App] | Striped=[False,True] | Spacing=[Normal,Compact]",
       "codeElement": "rvt-table",
       "codeStatus": "v3 (has an attribute API)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#table",
@@ -6634,6 +6634,7 @@
             "Mobile"
           ],
           "code": null,
+          "codeValues": [],
           "status": "Figma only (designer helper)"
         },
         {
@@ -6642,12 +6643,9 @@
             "Default",
             "App"
           ],
-          "code": "type",
-          "suggestedFigma": [
-            "default",
-            "app"
-          ],
-          "status": "No `type` attribute in code"
+          "code": null,
+          "codeValues": [],
+          "status": "No `type` attribute in code (it has `tone` and `trait=\"cells\"`)"
         },
         {
           "figma": "Striped",
@@ -6657,20 +6655,14 @@
           ],
           "code": "trait",
           "codeValues": [
-            "cells",
             "striped"
           ],
-          "suggestedFigma": [
-            "striped"
-          ],
-          "inFigmaNotCode": [],
-          "inCodeNotFigma": [],
-          "status": "Rename values only"
+          "status": "Match"
         },
         {
-          "figma": "Size",
+          "figma": "Spacing",
           "values": [
-            "Default",
+            "Normal",
             "Compact"
           ],
           "code": "spacing",
@@ -6678,16 +6670,11 @@
             "normal",
             "compact"
           ],
-          "suggestedFigma": [
-            "normal",
-            "compact"
-          ],
-          "inFigmaNotCode": [],
-          "inCodeNotFigma": [],
-          "status": "Rename values only"
+          "status": "Match"
         },
         {
           "figma": null,
+          "values": [],
           "code": "tone",
           "codeValues": [
             "normal",
@@ -6695,6 +6682,15 @@
             "subtle"
           ],
           "status": "In code, not in Figma"
+        },
+        {
+          "figma": null,
+          "values": [],
+          "code": "trait",
+          "codeValues": [
+            "cells"
+          ],
+          "status": "In code, not in Figma (cell borders)"
         }
       ]
     },
@@ -6785,7 +6781,7 @@
       "figma": "rvt-text-input",
       "figmaPage": "Text input",
       "variants": 48,
-      "figmaProps": "Label:T | Value:T | Has leading icon:B | Has trailing icon:B | Leading icon:I | Trailing icon:I | Has value:B | Has helper text:B | Helper text:T | Has label:B | Status=[Default,Info,Success,Warning,Danger] | Size=[Lg,Md,Sm] | State=[Default,Focus,Hover,Disabled]",
+      "figmaProps": "Label:T | Value:T | Has leading icon:B | Has trailing icon:B | Leading icon:I | Trailing icon:I | Has value:B | Has helper text:B | Helper text:T | Has label:B | Intent=[Normal,Info,Success,Warning,Danger] | Size=[Large,Medium,Small] | State=[Default,Hover,Focus,Disabled]",
       "codeElement": "rvt-text-input",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#text-input",
@@ -6848,7 +6844,7 @@
       "figma": "rvt-textarea",
       "figmaPage": "Textarea",
       "variants": 16,
-      "figmaProps": "Label:T | Value:T | Has label:B | Has helper text:B | Helper text:T | Has value:B | Status=[Danger,Default,Info,Success,Warning] | State=[Default,Focus,Hover,Disabled]",
+      "figmaProps": "Label:T | Value:T | Has label:B | Has helper text:B | Helper text:T | Has value:B | Intent=[Danger,Normal,Info,Success,Warning] | State=[Default,Hover,Focus,Disabled]",
       "codeElement": "rvt-textarea",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#textarea",
@@ -7075,7 +7071,7 @@
       "figma": "rvt-input-group",
       "figmaPage": "Input group",
       "variants": 48,
-      "figmaProps": "Label:T | Value:T | Has leading icon:B | Leading icon:I | Has label:B | Has helper text:B | Helper text:T | Type=[Button,Label] | Append=[True,False] | Size=[Lg,Md,Sm] | State=[Default,Focus,Hover,Disabled]",
+      "figmaProps": "Label:T | Value:T | Has leading icon:B | Leading icon:I | Has label:B | Has helper text:B | Helper text:T | Type=[Button,Label] | Position=[Append,Prepend] | Size=[Large,Medium,Small] | State=[Default,Hover,Focus,Disabled]",
       "codeElement": "rvt-input-group",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#input-group",
@@ -7142,7 +7138,7 @@
       "figma": "rvt-link",
       "figmaPage": "Link",
       "variants": 312,
-      "figmaProps": "Has label:B | Label:T | Type=[Social,Link] | Style=[Normal,Subtle,Strong] | Layout=[Icon only,Default] | Link type=[—,Internal,In-page,External] | Platform=[Email,Link,Bluesky,YouTube,X,LinkedIn,Instagram,Facebook,—] | Size=[Xl,Lg,Md,Sm] | State=[Default,Hover,Disabled,Focus]",
+      "figmaProps": "Has label:B | Label:T | Type=[Social,Link] | Tone=[Normal,Subtle,Strong] | Layout=[Icon only,Default] | Link type=[Internal,In-page,External] | Platform=[Email,Link,Bluesky,YouTube,X,LinkedIn,Instagram,Facebook,None] | Size=[Large,Medium,Small,X-small] | State=[Default,Hover,Disabled,Focus]",
       "codeElement": "rvt-link",
       "codeStatus": "v3 (has an attribute API)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#link",
@@ -7167,21 +7163,10 @@
             "skip",
             "social"
           ],
-          "suggestedFigma": [
-            "social",
-            "link"
-          ],
-          "inFigmaNotCode": [
-            "link"
-          ],
-          "inCodeNotFigma": [
-            "action",
-            "skip"
-          ],
-          "status": "Values differ"
+          "status": "Values differ (Link = `action`; code also has `skip`)"
         },
         {
-          "figma": "Style",
+          "figma": "Tone",
           "values": [
             "Normal",
             "Subtle",
@@ -7193,14 +7178,7 @@
             "strong",
             "subtle"
           ],
-          "suggestedFigma": [
-            "normal",
-            "subtle",
-            "strong"
-          ],
-          "inFigmaNotCode": [],
-          "inCodeNotFigma": [],
-          "status": "Match"
+          "status": "Match (code allows it only with `type=\"action\"`)"
         },
         {
           "figma": "Layout",
@@ -7209,20 +7187,19 @@
             "Default"
           ],
           "code": null,
-          "suggestedFigma": null,
-          "status": "No matching code attribute"
+          "codeValues": [],
+          "status": "No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label)"
         },
         {
           "figma": "Link type",
           "values": [
-            "—",
             "Internal",
             "In-page",
             "External"
           ],
           "code": null,
-          "suggestedFigma": null,
-          "status": "No matching code attribute"
+          "codeValues": [],
+          "status": "No matching code attribute (the link address sets the arrow)"
         },
         {
           "figma": "Platform",
@@ -7235,28 +7212,19 @@
             "LinkedIn",
             "Instagram",
             "Facebook",
-            "—"
+            "None"
           ],
-          "code": "name",
-          "suggestedFigma": [
-            "email",
-            "link",
-            "bluesky",
-            "youtube",
-            "x",
-            "linkedin",
-            "instagram",
-            "facebook"
-          ],
-          "status": "No `name` attribute in code"
+          "code": null,
+          "codeValues": [],
+          "status": "No `name` attribute in code (proposed on the icon: `<rvt-icon name=\"bluesky\">`)"
         },
         {
           "figma": "Size",
           "values": [
-            "Xl",
-            "Lg",
-            "Md",
-            "Sm"
+            "Large",
+            "Medium",
+            "Small",
+            "X-small"
           ],
           "code": "size",
           "codeValues": [
@@ -7265,15 +7233,7 @@
             "large",
             "x-large"
           ],
-          "suggestedFigma": [
-            "x-large",
-            "large",
-            "medium",
-            "small"
-          ],
-          "inFigmaNotCode": [],
-          "inCodeNotFigma": [],
-          "status": "Rename values only"
+          "status": "Values differ (code has x-large; no x-small)"
         },
         {
           "figma": "State",
@@ -7284,15 +7244,17 @@
             "Focus"
           ],
           "code": null,
-          "status": "Figma only (designer helper)"
+          "codeValues": [],
+          "status": "Figma only (designer helper): `:hover`, `:focus-visible`, `disabled`"
         },
         {
           "figma": null,
+          "values": [],
           "code": "trait",
           "codeValues": [
             "stretch"
           ],
-          "status": "In code, not in Figma"
+          "status": "In code, not in Figma (full width)"
         }
       ]
     },
@@ -7300,7 +7262,7 @@
       "figma": "rvt-list",
       "figmaPage": "List",
       "variants": 36,
-      "figmaProps": "Breakpoint=[Desktop,Mobile] | Type=[Default,Alert] | Size=[Md,Lg,Sm] | List type=[Unordered,Ordered,Inline,Definition,Plain]",
+      "figmaProps": "Breakpoint=[Desktop,Mobile] | Type=[Default,Alert] | Size=[X-small,Small,Medium] | List type=[Unordered,Ordered,Inline,Definition,Plain]",
       "codeElement": "rvt-list",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#list",
@@ -7366,7 +7328,7 @@
       "figma": "rvt-list-hub",
       "figmaPage": "List hub",
       "variants": 28,
-      "figmaProps": "Has eyebrow:B | Eyebrow:T | Items:S | Breakpoint=[Desktop,Mobile] | Layout=[TOC,Single list hub,Text with links,Image with links] | Type=[Default,Checklist] | Size=[Default,Compact]",
+      "figmaProps": "Has eyebrow:B | Eyebrow:T | Items:S | Breakpoint=[Desktop,Mobile] | Layout=[TOC,Single list hub,Text with links,Image with links] | Type=[Default,Checklist] | Spacing=[Normal,Compact]",
       "codeElement": "rvt-list-hub",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#list-hub",
@@ -7432,7 +7394,7 @@
       "figma": "rvt-loading-indicator",
       "figmaPage": "Loading indicator",
       "variants": 6,
-      "figmaProps": "Size=[Sm,Md,Lg] | Motion=[Default,Reduced]",
+      "figmaProps": "Size=[X-small,Large,X-large] | Motion=[Default,Reduced]",
       "codeElement": "rvt-loader",
       "codeStatus": "v3 (has an attribute API)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#loading-indicator",
@@ -7448,31 +7410,12 @@
         {
           "figma": "Size",
           "values": [
-            "Sm",
-            "Md",
-            "Lg"
+            "X-small",
+            "Large",
+            "X-large"
           ],
           "code": "size",
           "codeValues": [
-            "xxs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "xxl"
-          ],
-          "suggestedFigma": [
-            "small",
-            "medium",
-            "large"
-          ],
-          "inFigmaNotCode": [
-            "small",
-            "medium",
-            "large"
-          ],
-          "inCodeNotFigma": [
             "xxs",
             "xs",
             "sm",
@@ -7490,8 +7433,8 @@
             "Reduced"
           ],
           "code": null,
-          "suggestedFigma": null,
-          "status": "No matching code attribute"
+          "codeValues": [],
+          "status": "No matching code attribute (CSS `prefers-reduced-motion`)"
         }
       ]
     },
@@ -7519,6 +7462,7 @@
             "Mobile"
           ],
           "code": null,
+          "codeValues": [],
           "status": "Figma only (designer helper)"
         }
       ]
@@ -7579,7 +7523,7 @@
       "figma": "rvt-radio",
       "figmaPage": "Radio",
       "variants": 10,
-      "figmaProps": "Label:T | Has label:B | Has helper text:B | Helper text:T | Type=[Default,Inline] | Status=[Default,Danger,Info,Success,Warning]",
+      "figmaProps": "Label:T | Has label:B | Has helper text:B | Helper text:T | Type=[Default,Inline] | Intent=[Normal,Danger,Info,Success,Warning]",
       "codeElement": "rvt-radio",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#radio",
@@ -7627,7 +7571,7 @@
       "figma": "rvt-section-intro",
       "figmaPage": "Section intro / Default",
       "variants": 4,
-      "figmaProps": "Has buttons:B | Has intro:B | Content:S | Has content:B | Breakpoint=[Desktop,Mobile] | Alignment=[Left,Centered]",
+      "figmaProps": "Has buttons:B | Breakpoint=[Desktop,Mobile] | Alignment=[Left,Centered]",
       "codeElement": "rvt-section-intro",
       "codeStatus": "v2 (old classes)",
       "dochub": null,
@@ -7662,7 +7606,7 @@
       "figma": "rvt-select-input",
       "figmaPage": "Select input",
       "variants": 48,
-      "figmaProps": "Label:T | Value:T | Has trailing icon:B | Leading icon:I | Trailing icon:I | Has helper text:B | Helper text:T | Has label:B | Has leading icon:B | Label (small):T | Status=[Default,Info,Success,Warning,Danger] | Size=[Lg,Md,Sm] | State=[Default,Focus,Hover,Disabled]",
+      "figmaProps": "Label:T | Value:T | Has trailing icon:B | Leading icon:I | Trailing icon:I | Has helper text:B | Helper text:T | Has label:B | Has leading icon:B | Label (small):T | Intent=[Normal,Info,Success,Warning,Danger] | Size=[Large,Medium,Small] | State=[Default,Hover,Focus,Disabled]",
       "codeElement": "rvt-select",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#select-input",
@@ -7745,6 +7689,7 @@
             "Mobile"
           ],
           "code": null,
+          "codeValues": [],
           "status": "Figma only (designer helper)"
         }
       ]
@@ -7783,7 +7728,7 @@
       "figma": "rvt-alert",
       "figmaPage": "Alert 🤘",
       "variants": 30,
-      "figmaProps": "Has close:B | Body:T | Title:T | Has body:B | Has secondary button:B | Has buttons:B | Has list:B | Body-inline:T | Breakpoint=[Desktop,Mobile] | Type=[Default,Buttons,Inline] | Status=[Default,Info,Success,Warning,Danger]",
+      "figmaProps": "Has close:B | Body:T | Title:T | Has body:B | Has secondary button:B | Has buttons:B | Has list:B | Body-inline:T | Breakpoint=[Desktop,Mobile] | Type=[Default,Buttons,Inline] | Intent=[Normal,Info,Success,Warning,Danger]",
       "codeElement": "rvt-alert",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#alert",
@@ -7845,7 +7790,7 @@
       "figma": "rvt-avatar",
       "figmaPage": "Avatar 🤘",
       "variants": 30,
-      "figmaProps": "Layout=[Image,No image,Initials] | Size=[32px,40px,48px,64px,80px,96px,128px,160px,224px,56px] | Style=[Crimson,No image]",
+      "figmaProps": "Layout=[Image,No image,Initials] | Size=[32px,40px,48px,64px,80px,96px,128px,160px,224px,56px]",
       "codeElement": "rvt-avatar",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#avatar",
@@ -7914,7 +7859,7 @@
       "figma": "rvt-badge",
       "figmaPage": "Badge",
       "variants": 20,
-      "figmaProps": "Label:T | Has icon:B | Icon:I | Status=[Default,Info,Success,Warning,Danger] | Style=[Strong,Subtle] | Layout=[Default,Icon only]",
+      "figmaProps": "Label:T | Has icon:B | Icon:I | Intent=[Normal,Info,Success,Warning,Danger] | Tone=[Strong,Normal] | Layout=[Default,Icon only]",
       "codeElement": "rvt-badge",
       "codeStatus": "v3 (has an attribute API)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#badge",
@@ -7925,9 +7870,9 @@
       "motionWords": [],
       "props": [
         {
-          "figma": "Status",
+          "figma": "Intent",
           "values": [
-            "Default",
+            "Normal",
             "Info",
             "Success",
             "Warning",
@@ -7941,39 +7886,20 @@
             "warning",
             "danger"
           ],
-          "suggestedFigma": [
-            "normal",
-            "info",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "inFigmaNotCode": [],
-          "inCodeNotFigma": [],
-          "status": "Rename values only"
+          "status": "Match"
         },
         {
-          "figma": "Style",
+          "figma": "Tone",
           "values": [
             "Strong",
-            "Subtle"
+            "Normal"
           ],
           "code": "tone",
           "codeValues": [
             "normal",
             "strong"
           ],
-          "suggestedFigma": [
-            "strong",
-            "subtle"
-          ],
-          "inFigmaNotCode": [
-            "subtle"
-          ],
-          "inCodeNotFigma": [
-            "normal"
-          ],
-          "status": "Values differ"
+          "status": "Match"
         },
         {
           "figma": "Layout",
@@ -7982,8 +7908,8 @@
             "Icon only"
           ],
           "code": null,
-          "suggestedFigma": null,
-          "status": "No matching code attribute"
+          "codeValues": [],
+          "status": "No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label)"
         }
       ]
     },
@@ -8059,7 +7985,7 @@
       "figma": "rvt-button",
       "figmaPage": "Button",
       "variants": 120,
-      "figmaProps": "Leading icon:I | Has leading icon:B | Has label:B | Label:T | Leading icon (12):I | Has trailing icon:B | Trailing icon:I | Trailing icon (12):I | Style=[Strong,Normal,Subtle] | Layout=[Default,Icon only] | Size=[Xl,Lg,Md,Sm] | State=[Default,Hover,Active,Disabled,Focus]",
+      "figmaProps": "Leading icon:I | Has leading icon:B | Has label:B | Label:T | Leading icon (small):I | Has trailing icon:B | Trailing icon:I | Trailing icon (small):I | Tone=[Strong,Normal,Subtle] | Layout=[Default,Icon only] | Size=[Large,Medium,Small,X-small] | State=[Default,Hover,Focus,Disabled,Active]",
       "codeElement": "rvt-button",
       "codeStatus": "v3 (has an attribute API)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#button",
@@ -8073,7 +7999,7 @@
       ],
       "props": [
         {
-          "figma": "Style",
+          "figma": "Tone",
           "values": [
             "Strong",
             "Normal",
@@ -8085,13 +8011,6 @@
             "strong",
             "subtle"
           ],
-          "suggestedFigma": [
-            "strong",
-            "normal",
-            "subtle"
-          ],
-          "inFigmaNotCode": [],
-          "inCodeNotFigma": [],
           "status": "Match"
         },
         {
@@ -8101,16 +8020,16 @@
             "Icon only"
           ],
           "code": null,
-          "suggestedFigma": null,
-          "status": "No matching code attribute"
+          "codeValues": [],
+          "status": "No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label)"
         },
         {
           "figma": "Size",
           "values": [
-            "Xl",
-            "Lg",
-            "Md",
-            "Sm"
+            "Large",
+            "Medium",
+            "Small",
+            "X-small"
           ],
           "code": "size",
           "codeValues": [
@@ -8119,39 +8038,29 @@
             "medium",
             "extra-large"
           ],
-          "suggestedFigma": [
-            "x-large",
-            "large",
-            "medium",
-            "small"
-          ],
-          "inFigmaNotCode": [
-            "x-large"
-          ],
-          "inCodeNotFigma": [
-            "extra-large"
-          ],
-          "status": "Values differ"
+          "status": "Values differ (code has extra-large; no x-small)"
         },
         {
           "figma": "State",
           "values": [
             "Default",
             "Hover",
-            "Active",
+            "Focus",
             "Disabled",
-            "Focus"
+            "Active"
           ],
           "code": null,
-          "status": "Figma only (designer helper)"
+          "codeValues": [],
+          "status": "Figma only (designer helper): `:hover`, `:focus-visible`, `disabled`, `:active`"
         },
         {
           "figma": null,
+          "values": [],
           "code": "trait",
           "codeValues": [
             "stretch"
           ],
-          "status": "In code, not in Figma"
+          "status": "In code, not in Figma (full width)"
         }
       ]
     },
@@ -8174,7 +8083,7 @@
       "figma": "rvt-callout",
       "figmaPage": "Callout",
       "variants": 16,
-      "figmaProps": "Has secondary button:B | Title:T | Has description:B | Description:T | Has buttons:B | Has eyebrow:B | Eyebrow:T | Sticker:I | Breakpoint=[Desktop,Mobile] | Tone=[Strong,Normal] | Orientation=[Top,Left] | Layout=[Sticker,Avatar]",
+      "figmaProps": "Has secondary button:B | Title:T | Has description:B | Description:T | Has buttons:B | Has eyebrow:B | Eyebrow:T | Sticker:I | Breakpoint=[Desktop,Mobile] | Tone=[Strong,Normal] | Orientation=[Vertical,Horizontal] | Layout=[Sticker,Avatar]",
       "codeElement": "rvt-callout",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#callout",
@@ -8235,7 +8144,7 @@
       "figma": "rvt-card",
       "figmaPage": "Card",
       "variants": 144,
-      "figmaProps": "Has metadata (top):B | Metadata (top):T | Title:T | Has icon:B | Icon:I | Has body:B | Body:T | Has list:B | Metadata (bottom):T | Has tags (bottom):B | Has bottom row:B | Sticker (C):I | Has badge (top):B | Has metadata (bottom):B | Icon (compact):I | Breakpoint=[Desktop,Mobile] | Size=[Default,Compact] | Layout=[Image,Sticker,Plain] | Style=[Outlined,Raised] | Orientation=[Vertical,Horizontal] | State=[Default,Hover,Focus]",
+      "figmaProps": "Has metadata (top):B | Metadata (top):T | Title:T | Has icon:B | Icon:I | Has body:B | Body:T | Has list:B | Metadata (bottom):T | Has tags (bottom):B | Has bottom row:B | Sticker:I | Has badge (top):B | Has metadata (bottom):B | Icon (compact):I | Breakpoint=[Desktop,Mobile] | Spacing=[Normal,Compact] | Layout=[Image,Sticker,Plain] | Style=[Outlined,Raised] | Orientation=[Vertical,Horizontal] | State=[Default,Hover,Focus]",
       "codeElement": "rvt-card",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#card",
@@ -8442,7 +8351,7 @@
       "figma": "rvt-card-feature",
       "figmaPage": "Card / Feature",
       "variants": 36,
-      "figmaProps": "Title:T | Has description:B | Description:T | Has eyebrow:B | Eyebrow:T | Sticker (crimson):I | Has badge (top):B | Has arrow:B | Icon:I | Breakpoint=[Desktop,Mobile] | Layout=[Image,Sticker,Plain] | Orientation=[Vertical,Horizontal] | State=[Default,Hover,Focus]",
+      "figmaProps": "Title:T | Has description:B | Description:T | Has eyebrow:B | Eyebrow:T | Sticker:I | Has badge (top):B | Has arrow:B | Icon:I | Breakpoint=[Desktop,Mobile] | Layout=[Image,Sticker,Plain] | Orientation=[Vertical,Horizontal] | State=[Default,Hover,Focus]",
       "codeElement": "rvt-card",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-feature",
@@ -8499,8 +8408,8 @@
     {
       "figma": "rvt-card-news",
       "figmaPage": "Card / News",
-      "variants": 72,
-      "figmaProps": "Has metadata (top):B | Metadata (top):T | Title:T | Has icon:B | Icon:I | Metadata (bottom):T | Has tags (bottom):B | Has metadata (bottom):B | Sticker (C):I | Has badge (top):B | Breakpoint=[Desktop,Mobile] | Layout=[Image,Sticker,Plain] | Style=[Outlined,Raised] | Orientation=[Vertical,Horizontal] | State=[Default,Hover,Focus]",
+      "variants": 36,
+      "figmaProps": "Has metadata (top):B | Metadata (top):T | Title:T | Has icon:B | Icon:I | Metadata (bottom):T | Has tags (bottom):B | Has metadata (bottom):B | Sticker:I | Has badge (top):B | Breakpoint=[Desktop,Mobile] | Layout=[Image,Sticker,Plain] | Orientation=[Vertical,Horizontal] | State=[Default,Hover,Focus]",
       "codeElement": "rvt-card",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-news",
@@ -8645,8 +8554,8 @@
     {
       "figma": "rvt-card-grid",
       "figmaPage": "Card Grid",
-      "variants": 354,
-      "figmaProps": "Has intro:B | Has buttons:B | Breakpoint=[Desktop,Mobile] | Side menu=[Yes,No] | Card=[Feature,Default,Compact,News,Profile,Event] | Grid type=[2 across,3 across,4 across,Dynamic (Feature cards only),Lead + list (News cards only)] | Cards=[2,3,4,6,9,8,12] | Alignment=[Left,Centered]",
+      "variants": 177,
+      "figmaProps": "Has intro:B | Breakpoint=[Desktop,Mobile] | Has side menu=[False,True] | Grid type=[2 across,3 across,4 across,Dynamic (Feature cards only),Lead + list (News cards only)] | Card=[Feature,Default,Compact,News,Profile,Event] | Cards=[2,3,4,6,8,9,12]",
       "codeElement": "rvt-grid",
       "codeStatus": "Not built (sandbox has rvt-grid and rvt-card-grid only)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#card-grid",
@@ -8733,7 +8642,7 @@
       "figma": "rvt-checkbox",
       "figmaPage": "Checkbox",
       "variants": 10,
-      "figmaProps": "Label:T | Has label:B | Has helper text:B | Helper text:T | Type=[Default,Inline] | Status=[Default,Danger,Info,Success,Warning]",
+      "figmaProps": "Label:T | Has label:B | Has helper text:B | Helper text:T | Type=[Default,Inline] | Intent=[Normal,Info,Success,Warning,Danger]",
       "codeElement": "rvt-checkbox",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#checkbox",
@@ -8834,8 +8743,8 @@
     {
       "figma": "rvt-disclosure",
       "figmaPage": "Disclosure",
-      "variants": 4,
-      "figmaProps": "Title:T | Body:T | Open=[False,True] | State=[Default,Focus]",
+      "variants": 6,
+      "figmaProps": "Title:T | Body:T | Open=[False,True] | State=[Default,Hover,Focus]",
       "codeElement": "rvt-disclosure",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#disclosure",
@@ -8873,8 +8782,8 @@
     {
       "figma": "rvt-dropdown",
       "figmaPage": "Dropdown",
-      "variants": 6,
-      "figmaProps": "Has profile:B | Has link groups:B | Has actions:B | Has dropdown button:B | Type=[Header,App] | Alignment=[Left,Right] | Open=[True,False]",
+      "variants": 10,
+      "figmaProps": "Has profile:B | Has link groups:B | Has actions:B | Has dropdown button:B | Breakpoint=[Desktop,Mobile] | Type=[Header,App] | Alignment=[Left,Right] | Open=[True,False]",
       "codeElement": "rvt-dropdown",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#dropdown",
@@ -8922,7 +8831,7 @@
       "figma": "rvt-empty-state",
       "figmaPage": "Empty state",
       "variants": 4,
-      "figmaProps": "Has sticker:B | Body:T | Has buttons:B | Has body:B | Title:T | Title (A):T | Body (A):T | Has secondary button:B | Breakpoint=[Desktop,Mobile] | Files added=[False,True]",
+      "figmaProps": "Has sticker:B | Body:T | Has buttons:B | Has body:B | Title:T | Title (files added):T | Body (files added):T | Has secondary button:B | Breakpoint=[Desktop,Mobile] | Files added=[False,True]",
       "codeElement": "rvt-empty-state",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#empty-state",
@@ -8956,8 +8865,8 @@
     {
       "figma": "rvt-file-input",
       "figmaPage": "File input",
-      "variants": 6,
-      "figmaProps": "Label:T | Has label:B | Has helper text:B | Helper text:T | Breakpoint=[Desktop,Mobile] | Uploaded=[False,True] | State=[Default,Disabled]",
+      "variants": 10,
+      "figmaProps": "Label:T | Has label:B | Has helper text:B | Helper text:T | Breakpoint=[Desktop,Mobile] | Uploaded=[False,True] | State=[Default,Hover,Focus,Disabled]",
       "codeElement": "rvt-file",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#file-input",
@@ -9028,8 +8937,8 @@
     {
       "figma": "rvt-header",
       "figmaPage": "Header | WIP 🤘",
-      "variants": 12,
-      "figmaProps": "Has primary nav:B | Has search:B | Has CTAs:B | Has log out:B | Breakpoint=[Desktop,Mobile] | Type=[Default,App] | Color=[Light,Crimson,Dark]",
+      "variants": 4,
+      "figmaProps": "Has primary nav:B | Has search:B | Has buttons:B | Has log out:B | Breakpoint=[Desktop,Mobile] | Type=[Default,App]",
       "codeElement": "rvt-header",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#header",
@@ -9115,8 +9024,8 @@
     {
       "figma": "rvt-hero-feature",
       "figmaPage": "Hero / Feature",
-      "variants": 4,
-      "figmaProps": "Title:T | Has metadata:B | Has body:B | Body:T | Has buttons:B | Has secondary button:B | Metadata:T | Breakpoint=[Desktop,Mobile] | Has list hub=[True,False]",
+      "variants": 2,
+      "figmaProps": "Title:T | Has metadata:B | Has body:B | Body:T | Has buttons:B | Has secondary button:B | Metadata:T | Has list hub:B | Breakpoint=[Desktop,Mobile]",
       "codeElement": "rvt-hero",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#hero-feature",

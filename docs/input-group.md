@@ -76,6 +76,7 @@ Check these before the page goes live. Each one names who owns it.
 | State | Field |
 | --- | --- |
 | **Hover** | Fills with `background/tint`, 150ms ease-out fade. The button keeps its own `rvt-button` hover, and a label keeps its fill |
+| **Reduced motion** | When the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover fill changes instantly, with no 150ms fade. |
 | **Focus** | Adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the field (`focus/ring-offset`) |
 | **Disabled** | The whole field, button or label included, at 40% opacity, `cursor: not-allowed`, no hover or focus. The label above and helper text stay at full strength |
 

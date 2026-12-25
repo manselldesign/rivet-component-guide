@@ -72,6 +72,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Box:** 20 × 20px, no radius, set `spacing/2` (2px) down so it centers on the first line of the label
 - **Indeterminate:** set in code with `input.indeterminate = true` on a "select all" box. Screen readers announce it as "mixed"
 - **Hover:** 150ms ease-out fade. No hover when disabled
+- **Reduced motion:** when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover change happens instantly, with no 150ms fade.
 - **Field parts:** label, status message, helper text and spacing match every other form field
 - **Mobile:** same values as Desktop
 

@@ -145,7 +145,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Space above description** | 24px | 16px (`spacing/16`) | Reduce |
 | **Space above links** | 32px + 12px list margin = 44px | 32px, 24 mobile (`spacing/responsive/xs`) | Remove 12px list margin |
 | **List-hub row** | 16px padding all sides, 57px tall | 12px top/bottom (`spacing/12`), 0 sides, 48px tall | Tighten rows |
-| **List-hub link text** | 600, 125% width, 8px icon gap, icon 16? | `action/lg/strong` 16/24 600, 110%; 12px arrow in 16px column + 4px gap (`spacing/4`); `text/strong` | Width 125%->110%, gap 8->4 |
+| **List-hub link text** | 600, 125% width, 16px arrow, 8px gap | `action/lg/strong` 16/24 600, 110%; 12px arrow in 16px column + 4px gap (`spacing/4`); `text/strong` | Width 125%->110%, gap 8->4 |
 | **Single link (button)** | 40px tall, 7/13px padding (action) | Large link: 48px tall, 0 16px padding, 8px gap | Use the Large (48px) link |
 | **Mobile image** | Image inset 24px top and sides; text 24px padding | image inset 20px top/sides (`spacing/20`), text 24px padding | Inset the image 20px (`spacing/20`), not 24px |
 

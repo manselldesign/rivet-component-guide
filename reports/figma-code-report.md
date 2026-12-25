@@ -1,6 +1,6 @@
 # Rivet 3: Figma vs. code difference report
 
-Generated 2026-12-18 16:08 UTC · Figma snapshot 2026-12-18T15:40Z · `@rivet-iu/core` 3.0.0-alpha.13 · `@rivet-iu/tokens` 1.0.0-alpha.3
+Generated 2026-12-18 16:08 UTC · token rows updated through 2026-12-24 · component properties re-read from Figma 2026-12-25 · `@rivet-iu/core` 3.0.0-alpha.13 · `@rivet-iu/tokens` 1.0.0-alpha.3
 
 **Direction:** Figma is the reference for values today. Code picks the final names and syntax; Figma is then rebuilt from the code.
 
@@ -568,37 +568,38 @@ Every Figma token that isn't a full match. Figma value is the target.
 
 ## Component properties (v3 components)
 
-Components whose code already has an attribute API. Figma property → code attribute.
+Components whose code already has an attribute API. Figma property → code attribute. Figma properties re-read from Figma on 2026-12-25.
 
 ### `rvt-table` → `<rvt-table>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
 | Breakpoint | Desktop, Mobile | — |  | Figma only (designer helper) |
-| Type | Default, App | type |  | No `type` attribute in code |
-| Striped | False, True | trait | cells, striped | Rename values only |
-| Size | Default, Compact | spacing | normal, compact | Rename values only |
+| Type | Default, App | — |  | No `type` attribute in code (it has `tone` and `trait="cells"`) |
+| Striped | False, True | trait | striped | Match |
+| Spacing | Normal, Compact | spacing | normal, compact | Match |
 | — |  | tone | normal, strong, subtle | In code, not in Figma |
+| — |  | trait | cells | In code, not in Figma (cell borders) |
 
 ### `rvt-link` → `<rvt-link>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Type | Social, Link | type | action, skip, social | Values differ |
-| Style | Normal, Subtle, Strong | tone | normal, strong, subtle | Match |
-| Layout | Icon only, Default | — |  | No matching code attribute |
-| Link type | —, Internal, In-page, External | — |  | No matching code attribute |
-| Platform | Email, Link, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook, — | name |  | No `name` attribute in code |
-| Size | Xl, Lg, Md, Sm | size | small, medium, large, x-large | Rename values only |
-| State | Default, Hover, Disabled, Focus | — |  | Figma only (designer helper) |
-| — |  | trait | stretch | In code, not in Figma |
+| Type | Social, Link | type | action, skip, social | Values differ (Link = `action`; code also has `skip`) |
+| Tone | Normal, Subtle, Strong | tone | normal, strong, subtle | Match (code allows it only with `type="action"`) |
+| Layout | Icon only, Default | — |  | No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label) |
+| Link type | Internal, In-page, External | — |  | No matching code attribute (the link address sets the arrow) |
+| Platform | Email, Link, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook, None | — |  | No `name` attribute in code (proposed on the icon: `<rvt-icon name="bluesky">`) |
+| Size | Large, Medium, Small, X-small | size | small, medium, large, x-large | Values differ (code has x-large; no x-small) |
+| State | Default, Hover, Disabled, Focus | — |  | Figma only (designer helper): `:hover`, `:focus-visible`, `disabled` |
+| — |  | trait | stretch | In code, not in Figma (full width) |
 
 ### `rvt-loading-indicator` → `<rvt-loader>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Size | Sm, Md, Lg | size | xxs, xs, sm, md, lg, xl, xxl | Values differ |
-| Motion | Default, Reduced | — |  | No matching code attribute |
+| Size | X-small, Large, X-large | size | xxs, xs, sm, md, lg, xl, xxl | Values differ |
+| Motion | Default, Reduced | — |  | No matching code attribute (CSS `prefers-reduced-motion`) |
 
 ### `rvt-pagination` → `<rvt-pagination>`
 
@@ -616,24 +617,23 @@ Components whose code already has an attribute API. Figma property → code attr
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Status | Default, Info, Success, Warning, Danger | intent | normal, info, success, warning, danger | Rename values only |
-| Style | Strong, Subtle | tone | normal, strong | Values differ |
-| Layout | Default, Icon only | — |  | No matching code attribute |
+| Intent | Normal, Info, Success, Warning, Danger | intent | normal, info, success, warning, danger | Match |
+| Tone | Strong, Normal | tone | normal, strong | Match |
+| Layout | Default, Icon only | — |  | No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label) |
 
 ### `rvt-breadcrumbs` → `<rvt-breadcrumbs>`
 
-| Figma property | Figma values | Code attribute | Code values | Status |
-| --- | --- | --- | --- | --- |
+No Figma properties. The last item uses `aria-current="page"`.
 
 ### `rvt-button` → `<rvt-button>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Style | Strong, Normal, Subtle | tone | normal, strong, subtle | Match |
-| Layout | Default, Icon only | — |  | No matching code attribute |
-| Size | Xl, Lg, Md, Sm | size | large, small, medium, extra-large | Values differ |
-| State | Default, Hover, Active, Disabled, Focus | — |  | Figma only (designer helper) |
-| — |  | trait | stretch | In code, not in Figma |
+| Tone | Strong, Normal, Subtle | tone | normal, strong, subtle | Match |
+| Layout | Default, Icon only | — |  | No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label) |
+| Size | Large, Medium, Small, X-small | size | large, small, medium, extra-large | Values differ (code has extra-large; no x-small) |
+| State | Default, Hover, Focus, Disabled, Active | — |  | Figma only (designer helper): `:hover`, `:focus-visible`, `disabled`, `:active` |
+| — |  | trait | stretch | In code, not in Figma (full width) |
 
 ## Not in both
 
