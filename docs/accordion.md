@@ -93,10 +93,10 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
-| Items, 2 or more | Repeatable group | <span class="rvt-badge">Required</span> | Order them by what readers need most |
-| Title | Text (one line) | <span class="rvt-badge">Required</span> | A short, specific question, like "How do I request a transcript?" |
-| Body | WYSIWYG rich text (bold, italic, link, lists) | <span class="rvt-badge">Required</span> | A few short paragraphs at most. Longer content needs its own page |
+| **Themeable?** | No | | Follows the page theme |
+| Items, 2 or more | Repeatable group | Required | Order them by what readers need most |
+| Title | Text (one line) | Required | A short, specific question, like "How do I request a transcript?" |
+| Body | WYSIWYG rich text (bold, italic, link, lists) | Required | A few short paragraphs at most. Longer content needs its own page |
 
 ### On layouts
 

@@ -34,14 +34,14 @@ The callouts and the timeline are one piece, with no gaps: the timeline's line r
 
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
-| Hero – Callout, with breadcrumbs | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Callout | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Timeline | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Callout | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Related content, two cards | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Contact cards, up to 3 | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Quick links | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Hero – Callout, with breadcrumbs | Full width | No | No |
+| Callout | Text width | Yes | Yes |
+| Timeline | Text width | Yes | No |
+| Callout | Text width | Yes | Yes |
+| Related content, two cards | Text width | No | Yes |
+| Contact cards, up to 3 | Text width | No | Yes |
+| Quick links | Text width | No | Yes |
+| Footer | Full width | No | No |
 
 ## CMS suggestions
 
@@ -53,7 +53,7 @@ Always first. Can't be moved or removed.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Hero](#hero-callout/cms) | Callout, breadcrumbs in the eyebrow's spot | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Hero](#hero-callout/cms) | Callout, breadcrumbs in the eyebrow's spot | Light | Nothing | Yes |
 
 ### Main page content
 
@@ -61,9 +61,9 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Timeline](#timeline/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | No |
+| [Timeline](#timeline/cms) | Default | Light | Nothing | No |
+| [Callout](#callout/cms) | Normal, sticker on the left | Light | Nothing | No |
 
 Centered timelines fit wide pages with short steps. Phones always show Default.
 
@@ -81,10 +81,10 @@ Same on every layout. Always last, in this order. Only the footer is required.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
-| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | No, always Light |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | No, always Light |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | Yes with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | Yes with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page

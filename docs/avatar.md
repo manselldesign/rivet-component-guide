@@ -100,11 +100,11 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Looks the same on every theme |
-| Layout | Dropdown: Image, Initials, No image | <span class="rvt-badge">Required</span> | Photo first. Initials when there's no photo |
-| ↳ Image | File chooser | <span class="rvt-badge">Required</span> | A clear, square headshot, 450 × 450px |
+| **Themeable?** | No | | Looks the same on every theme |
+| Layout | Dropdown: Image, Initials, No image | Required | Photo first. Initials when there's no photo |
+| ↳ Image | File chooser | Required | A clear, square headshot, 450 × 450px |
 | ↳ Alt text | Text (one line) | | Under 60 characters, like "Photo of Jenn Mansell". Leave blank when the name is beside it |
-| ↳ Initials | Text (one line) | <span class="rvt-badge">Required</span> | 2 characters at most. First and last name, like "JM" |
+| ↳ Initials | Text (one line) | Required | 2 characters at most. First and last name, like "JM" |
 
 **Layout dropdown.**
 

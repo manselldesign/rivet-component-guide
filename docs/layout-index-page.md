@@ -40,18 +40,18 @@ One column, top to bottom. The hero always starts the page and the footer block 
 
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
-| Hero (Statement, Feature or Split) | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| Stat group | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Text essay | Centered, 640px | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Featured cards with intro, Dynamic grid | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| List hub, image with links | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Billboards | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| News cards with intro, three across | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Quote | Full width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Callout | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Quick links | Content width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Hero (Statement, Feature or Split) | Full width | No | No |
+| Stat group | Content width | Yes | Yes |
+| Text essay | Centered, 640px | Yes | Yes |
+| Featured cards with intro, Dynamic grid | Content width | Yes | Yes |
+| List hub, image with links | Content width | Yes | Yes |
+| Image hub | Content width | Yes | Yes |
+| Billboards | Content width | Yes | Yes |
+| News cards with intro, three across | Content width | Yes | Yes |
+| Quote | Full width | Yes | Yes |
+| Callout | Content width | Yes | Yes |
+| Quick links | Content width | No | Yes |
+| Footer | Full width | No | No |
 
 ## CMS suggestions
 
@@ -63,7 +63,7 @@ Always first. Pick one hero type.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Hero](#hero-statement/cms) | Statement, one image | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+| [Hero](#hero-statement/cms) | Statement, one image | Crimson | Nothing | Yes |
 
 Other hero types: [Hero – Feature](#hero-feature/cms), [Hero – Split](#hero-split/cms).
 
@@ -73,15 +73,15 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
-| [Text essay](#text-essay/cms) | One column | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Feature, Left, Grid type Dynamic (up to 4 cards), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
-| [List hub](#list-hub/cms) | Image with links, 5 links | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Image hub](#image-hub/cms) | With an intro | Light | Nothing | <span class="rvt-badge">Yes</span> only with an intro |
-| [Billboard](#billboard/cms) | Stacked | Light | Nothing | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | News, Centered, Grid type Even rows, three across (or Lead + list for one top story), with intro and button | Light | Badge | <span class="rvt-badge">Yes</span> |
-| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
-| [Callout](#callout/cms) | Default | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Stat group](#stat-group/cms) | Four across; two by two beside the side navigation | Crimson | Nothing | Yes |
+| [Text essay](#text-essay/cms) | One column | Light | Nothing | Yes |
+| [Card grid](#card-grid/cms) | Feature, Left, Grid type Dynamic (up to 4 cards), with intro and button | Light | Badge | Yes |
+| [List hub](#list-hub/cms) | Image with links, 5 links | Light | Nothing | Yes |
+| [Image hub](#image-hub/cms) | With an intro | Light | Nothing | Yes only with an intro |
+| [Billboard](#billboard/cms) | Stacked | Light | Nothing | Yes |
+| [Card grid](#card-grid/cms) | News, Centered, Grid type Even rows, three across (or Lead + list for one top story), with intro and button | Light | Badge | Yes |
+| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | Yes |
+| [Callout](#callout/cms) | Default | Light | Nothing | No |
 
 Up to 12 cards per card grid.
 
@@ -103,10 +103,10 @@ Same on every layout. Always last, in this order. Only the footer is required.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
-| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | No, always Light |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | No, always Light |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | Yes with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | Yes with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page

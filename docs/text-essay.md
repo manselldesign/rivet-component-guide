@@ -62,16 +62,16 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in Theme below |
-| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Section background. Suggested: Light |
-| Type | Radio: Centered, Two columns | <span class="rvt-badge">Required</span> | Centered for a short statement, Two columns for longer text. Suggested: Centered |
+| **Themeable?** | Yes | | Pick its theme in Theme below |
+| Theme | Dropdown: Light, Crimson | Required | Section background. Suggested: Light |
+| Type | Radio: Centered, Two columns | Required | Centered for a short statement, Two columns for longer text. Suggested: Centered |
 | Eyebrow | Text (one line) | | 1–2 words. A topic or department name |
-| Title | Text (one line) | <span class="rvt-badge">Required</span> | Under 40 characters. The main idea |
+| Title | Text (one line) | Required | Under 40 characters. The main idea |
 | Show sticker? | Checkbox | | Only when it backs up the message |
-| ↳ Sticker | Sticker chooser | <span class="rvt-badge">Required</span> | |
-| Body | Rich text: subheadings, bold, italics, lists, links | <span class="rvt-badge">Required</span> | About 150 words. Why this place matters, not deadlines or numbers. Subheadings only for more than one idea |
+| ↳ Sticker | Sticker chooser | Required | |
+| Body | Rich text: subheadings, bold, italics, lists, links | Required | About 150 words. Why this place matters, not deadlines or numbers. Subheadings only for more than one idea |
 | Show buttons? | Checkbox | | A next step after reading |
-| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Labels start with a verb, like "Apply now". A second only for a real second action |
+| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | Required | Labels start with a verb, like "Apply now". A second only for a real second action |
 
 ### On layouts
 

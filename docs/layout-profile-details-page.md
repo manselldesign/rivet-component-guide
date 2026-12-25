@@ -33,17 +33,17 @@ One column, top to bottom. The hero always starts the page and the footer block 
 
 | Section | Width | Can reorder? | Optional? |
 | --- | --- | --- | --- |
-| Hero – Profile, Contact type, with breadcrumbs | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| On this page (Desktop, without side navigation) | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Text block | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Quote | Full width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Image hub | Content width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| News cards, two across | Text width | <span class="rvt-badge">Yes</span> | <span class="rvt-badge">Yes</span> |
-| Series nav | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Related content, two cards | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Contact cards, up to 3 | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Quick links | Text width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge">Yes</span> |
-| Footer | Full width | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| Hero – Profile, Contact type, with breadcrumbs | Full width | No | No |
+| On this page (Desktop, without side navigation) | Text width | No | Yes |
+| Text block | Text width | Yes | Yes |
+| Quote | Full width | Yes | Yes |
+| Image hub | Content width | Yes | Yes |
+| News cards, two across | Text width | Yes | Yes |
+| Series nav | Text width | No | Yes |
+| Related content, two cards | Text width | No | Yes |
+| Contact cards, up to 3 | Text width | No | Yes |
+| Quick links | Text width | No | Yes |
+| Footer | Full width | No | No |
 
 ## CMS suggestions
 
@@ -55,7 +55,7 @@ Always first. Can't be moved or removed.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Hero](#hero-profile/cms) | Profile: Contact, breadcrumbs in the eyebrow's spot | Light | Nothing | <span class="rvt-badge">Yes</span> |
+| [Hero](#hero-profile/cms) | Profile: Contact, breadcrumbs in the eyebrow's spot | Light | Nothing | Yes |
 
 Use Profile: Default when the person has no public contact details.
 
@@ -65,12 +65,12 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [List hub](#list-hub/cms) | On this page: Single list hub, Compact, "On this page" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Text block](#text-block/cms) | Text width | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | <span class="rvt-badge">Yes</span> |
-| [Image hub](#image-hub/cms) | Single, photo only | Light | Intro | <span class="rvt-badge">Yes</span> only with an intro |
-| [Card grid](#card-grid/cms) | News, two across, no intro | Light | Badge | <span class="rvt-badge">Yes</span> |
-| [Series nav](#series-nav/cms) | Previous and Next | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [List hub](#list-hub/cms) | On this page: Single list hub, Compact, "On this page" eyebrow | Light | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | No |
+| [Text block](#text-block/cms) | Text width | Light | Nothing | No |
+| [Quote](#quote/cms) | Impact; Compact beside the side navigation | Crimson | Photo | Yes |
+| [Image hub](#image-hub/cms) | Single, photo only | Light | Intro | Yes only with an intro |
+| [Card grid](#card-grid/cms) | News, two across, no intro | Light | Badge | Yes |
+| [Series nav](#series-nav/cms) | Previous and Next | Light | Nothing | No |
 
 Up to 12 cards per card grid.
 
@@ -87,10 +87,10 @@ Same on every layout. Always last, in this order. Only the footer is required.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
-| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | No, always Light |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | No, always Light |
+| [List hub](#list-hub/cms) | Quick links: Single list hub, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | Yes with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | Yes with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page

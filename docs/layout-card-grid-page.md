@@ -68,7 +68,7 @@ Always first. Can't be moved or removed.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Hero](#hero-callout/cms) | Callout, breadcrumbs in the eyebrow's spot | Crimson | Nothing | <span class="rvt-badge">Yes</span> |
+| [Hero](#hero-callout/cms) | Callout, breadcrumbs in the eyebrow's spot | Crimson | Nothing | Yes |
 
 ### Main page content
 
@@ -76,10 +76,10 @@ Editors can add, move, repeat and remove these. Shown in the example's order.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card](#card-feature/cms) | Featured card: Feature, Horizontal, Image, with the Featured badge | Light | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
-| [Card grid](#card-grid/cms) | One card type for the page, three across, intro with no button | Light | Badge | <span class="rvt-badge">Yes</span> |
-| [Card grid](#card-grid/cms) | Same card type, three across | Light | Badge | <span class="rvt-badge">Yes</span> |
-| [Pagination](#pagination/cms) | Default | Light, from the card grid above it | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> |
+| [Card](#card-feature/cms) | Featured card: Feature, Horizontal, Image, with the Featured badge | Light | Nothing | No |
+| [Card grid](#card-grid/cms) | One card type for the page, three across, intro with no button | Light | Badge | Yes |
+| [Card grid](#card-grid/cms) | Same card type, three across | Light | Badge | Yes |
+| [Pagination](#pagination/cms) | Default | Light, from the card grid above it | Nothing | No |
 
 Up to 12 cards per card grid. Cards follow their grid's theme.
 
@@ -101,10 +101,10 @@ Same on every layout. Always last, in this order. Only the footer is required.
 
 | Component | Type | Theme | Hide | Themeable? |
 | --- | --- | --- | --- | --- |
-| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span>, always Light |
-| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | <span class="rvt-badge">Yes</span> with the block |
-| [Footer](#footer/cms) | Default | Follows the block | Nothing | <span class="rvt-badge">Yes</span> with the block |
+| [Card grid](#card-grid/cms) | Related content: Default cards, two across, "Related content" title | Light, always | <ul><li>Image</li><li>Description</li><li>Bottom row</li><li>Badge</li></ul> | No, always Light |
+| [Contact card](#card-contact/cms) | 1 contact: Horizontal. 2–3: Vertical, side by side | Light, always | Nothing | No, always Light |
+| [List hub](#list-hub/cms) | Quick links: Image with links, "Quick links" eyebrow | Follows the block | <ul><li>Description</li><li>Metadata</li><li>Badge</li></ul> | Yes with the block |
+| [Footer](#footer/cms) | Default | Follows the block | Nothing | Yes with the block |
 
 - **Contact cards:** Up to 3
 - **Quick links:** One site-wide list, or set per page

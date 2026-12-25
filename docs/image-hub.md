@@ -120,18 +120,18 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge">Yes</span> | | Only with a teaser. Without one, it follows the page theme |
+| **Themeable?** | Yes | | Only with a teaser. Without one, it follows the page theme |
 | Show teaser? | Checkbox | | A statement with a link above the photos, for landing-like pages |
-| ↳ Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Section background. Suggested: Light |
-| ↳ Teaser | Rich text: bold, italic, link | <span class="rvt-badge">Required</span> | About 45 words: one or two sentences ending with a link, like "Explore student life" |
-| Layout | Dropdown: Landscape, Portrait, Single | <span class="rvt-badge">Required</span> | Pick the one that fits the main photo. Suggested: Landscape |
-| ↳ Position | Radio: Start, End | <span class="rvt-badge">Required</span> | Landscape and Portrait. Where the main photo sits. End varies the rhythm |
-| ↳ Photos, exactly 3 | Repeatable group: Image (file chooser), Alt text | <span class="rvt-badge">Required</span> | Landscape and Portrait. Main photo first. Sizes below |
-| ↳ Shape | Dropdown: Square, 3:2, 2:1, 4:5 | <span class="rvt-badge">Required</span> | Single only. Pick the shape that fits the photo. Suggested: 3:2 |
-| ↳ Image | File chooser | <span class="rvt-badge">Required</span> | Single only. JPG or WEBP, 1700px wide |
-| ↳ Alt text | Text | <span class="rvt-badge">Required</span> | Single only. What the photo shows |
+| ↳ Theme | Dropdown: Light, Crimson | Required | Section background. Suggested: Light |
+| ↳ Teaser | Rich text: bold, italic, link | Required | About 45 words: one or two sentences ending with a link, like "Explore student life" |
+| Layout | Dropdown: Landscape, Portrait, Single | Required | Pick the one that fits the main photo. Suggested: Landscape |
+| ↳ Position | Radio: Start, End | Required | Landscape and Portrait. Where the main photo sits. End varies the rhythm |
+| ↳ Photos, exactly 3 | Repeatable group: Image (file chooser), Alt text | Required | Landscape and Portrait. Main photo first. Sizes below |
+| ↳ Shape | Dropdown: Square, 3:2, 2:1, 4:5 | Required | Single only. Pick the shape that fits the photo. Suggested: 3:2 |
+| ↳ Image | File chooser | Required | Single only. JPG or WEBP, 1700px wide |
+| ↳ Alt text | Text | Required | Single only. What the photo shows |
 | Show caption? | Checkbox | | A photo credit or a short note on the photos as a group |
-| ↳ Caption | Text | <span class="rvt-badge">Required</span> | Under 120 characters. Don't repeat the alt text |
+| ↳ Caption | Text | Required | Under 120 characters. Don't repeat the alt text |
 
 **Layout dropdown.**
 

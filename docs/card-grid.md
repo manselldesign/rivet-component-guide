@@ -196,23 +196,23 @@ Suggestions for how the card grid's fields could work in the WCMS (Cascade CMS),
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge">Yes</span> | | Pick its theme in the Theme field below |
-| Theme | Dropdown: Light, Crimson | <span class="rvt-badge">Required</span> | Light for most sections. Crimson for the one or two that matter most |
+| **Themeable?** | Yes | | Pick its theme in the Theme field below |
+| Theme | Dropdown: Light, Crimson | Required | Light for most sections. Crimson for the one or two that matter most |
 | Show intro? | Checkbox | | A heading and a sentence or two above the cards |
 | ↳ Alignment | Radio: Left, Centered | | Left for most sections. Centered for short, high-level ones |
 | ↳ Eyebrow | Text | | 1–2 words |
-| ↳ Title | Text | <span class="rvt-badge">Required</span> | Under 40 characters. Says what the cards are |
+| ↳ Title | Text | Required | Under 40 characters. Says what the cards are |
 | ↳ Teaser | Rich text: bold, italic, link | | About 40 words at most |
 | ↳ Show button? | Checkbox | | One link to see more, like "All news" |
-| ↳ Label, Link | Text, Link chooser | <span class="rvt-badge">Required</span> | Start the label with a verb |
+| ↳ Label, Link | Text, Link chooser | Required | Start the label with a verb |
 | Cards per row | Radio: 2, 3, 4 | | Even rows only. Full rows: 2, 4 or 6 / 3, 6 or 9 / 4, 8 or 12 |
 | Card source | Radio: Pick cards, Automatic page feed | | A feed lists pages from a folder, newest first |
-| ↳ Card type | Dropdown | <span class="rvt-badge">Required</span> | One type for every card in the grid |
+| ↳ Card type | Dropdown | Required | One type for every card in the grid |
 | ↳ Grid type (Feature cards) | Radio: Dynamic, Even rows | | Dynamic mixes wide and tall cards, 2 to 4 |
 | ↳ Grid type (News cards) | Radio: Lead + list, Even rows | | Lead + list puts one top story beside a short list, 3 or 4 |
-| ↳ Cards | Repeatable group | <span class="rvt-badge">Required</span> | Dynamic 2 to 4, Lead + list 3 or 4, Even rows full rows up to 12 |
-| ↳ Folder | Link chooser | <span class="rvt-badge">Required</span> | Feed only. Pages in this folder become cards |
-| ↳ Number of rows | Dropdown: 1, 2, 3 | <span class="rvt-badge">Required</span> | Feed only. Cards = rows × cards per row |
+| ↳ Cards | Repeatable group | Required | Dynamic 2 to 4, Lead + list 3 or 4, Even rows full rows up to 12 |
+| ↳ Folder | Link chooser | Required | Feed only. Pages in this folder become cards |
+| ↳ Number of rows | Dropdown: 1, 2, 3 | Required | Feed only. Cards = rows × cards per row |
 
 **Card type dropdown.**
 

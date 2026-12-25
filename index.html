@@ -77,7 +77,7 @@
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:var(--w-normal);
   font-size:var(--rvt-type-size-18);line-height:28px;-webkit-font-smoothing:antialiased}
-/* ---------- Rivet type standards for the guide's own text (guides/text-styles.md: Variable font settings) ----------
+/* ---------- Rivet type standards for the guide's own text (guides/foundations.md: Variable font settings) ----------
    Roboto Flex: display (except caps), heading, body, action and link text at width 110% (updated 2026-12-08). Headings and strong display (weight 700) add YTAS 720 / YTLC 530. Caps display stays at 100%.
    Roboto Mono (tags, labels, code) has no width axis: 0.5px tracking, 2px for uppercase. Line heights sit on the 4px grid: 12/16, 14/20, 16/24, 18/28. */
 body{font-stretch:110%}
@@ -8176,6 +8176,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       });
       t.replaceWith(w); w.appendChild(t);
     });
+    // Yes / No / Required in the CMS and layout tables: the Markdown has plain words, the page adds the rvt-badge look (Yes and Required Normal, No Danger Subtle).
+    // Only in the Can reorder?, Optional?, Required and Themeable? columns, and the Type cell of a "Themeable?" row, so plain Yes/No elsewhere stays plain.
+    root.querySelectorAll('table').forEach(t => {
+      const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      t.querySelectorAll('tbody tr').forEach(tr => {
+        const themeRow = tr.firstElementChild && tr.firstElementChild.textContent.trim() === 'Themeable?';
+        [...tr.children].forEach((cell, j) => {
+          if (j === 0 || !(['Can reorder?', 'Optional?', 'Required', 'Themeable?'].includes(heads[j]) || (themeRow && j === 1))) return;
+          cell.innerHTML = cell.innerHTML.replace(/^(Yes|No|Required)(?=$|[\s,.;:])/, (m, w) => `<span class="rvt-badge${w === 'No' ? ' rvt-badge--subtle rvt-badge--danger' : ''}">${w}</span>`);
+        });
+      });
+    });
     root.querySelectorAll('tbody code').forEach(c => { if (c.children.length === 0 && c.textContent.includes('/')) c.innerHTML = esc(c.textContent).replace(/\//g, '/<wbr>'); });
     root.querySelectorAll('code').forEach(c => {
       if (c.closest('pre')) return;
@@ -8415,7 +8427,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     });
   }
 
-  /* ---------- Text styles and tokens (guides/text-styles.md) ---------- */
+  /* ---------- Foundations (guides/foundations.md) ---------- */
   let typeMd = null;
   async function renderTextStyles(jumpTo = null) {
     document.title = 'Foundations · Rivet 3 Guide';
@@ -8424,7 +8436,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <main class="wrap detail"><article class="doc"><div class="prose" id="prose"><p class="load">Loading…</p></div></article></main>`;
     const prose = document.getElementById('prose');
     try {
-      if (!typeMd) { const r = await fetch('guides/text-styles.md', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); typeMd = await r.text(); }
+      if (!typeMd) { const r = await fetch('guides/foundations.md', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); typeMd = await r.text(); }
       if (!FOUNDATION_SLUGS.includes(location.hash.slice(1))) return;
       prose.innerHTML = DOMPurify.sanitize(marked.parse(preprocess(typeMd), {gfm: true, breaks: false}));
       enhance(prose);

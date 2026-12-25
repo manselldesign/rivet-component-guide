@@ -179,20 +179,20 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Always Light in the CMS. The Crimson and Dark themes stay in the component, but editors can't pick them |
-| Header type | Dropdown: Default, App | <span class="rvt-badge">Required</span> | Suggested: Default |
+| **Themeable?** | No | | Always Light in the CMS. The Crimson and Dark themes stay in the component, but editors can't pick them |
+| Header type | Dropdown: Default, App | Required | Suggested: Default |
 | ↳ Show buttons? | Checkbox, on | | Default only. The site's main next steps, like "Visit" and "Apply" |
-| ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | 1–2 words each. Every page shows them unless it sets its own |
+| ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | Required | 1–2 words each. Every page shows them unless it sets its own |
 | ↳ ↳ Header buttons (on each page) | Radio: Use the site's buttons, Set for this page, None | | Default header only. Suggested: Use the site's buttons. Change them only for a better next step, like "Register" |
-| ↳ ↳ ↳ Buttons for this page, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | Set for this page only. Replaces the site's buttons on this page |
+| ↳ ↳ ↳ Buttons for this page, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | Required | Set for this page only. Replaces the site's buttons on this page |
 | ↳ Show Log out button? | Checkbox, on | | App only. Lets people sign out from any page |
-| Logo | Dropdown: Campus, Unit | <span class="rvt-badge">Required</span> | Campus for a campus home site, Unit for a school, department or office |
-| ↳ Campus | Dropdown: Bloomington, Indianapolis, Columbus, East, Fort Wayne, Kokomo, Northwest, South Bend, Southeast | <span class="rvt-badge">Required</span> | Campus only. Shows under "Indiana University" |
-| ↳ Unit name | Text (one line) | <span class="rvt-badge">Required</span> | Unit only. Under 52 characters keeps "Indiana University" above it. The name people know, like "Kelley School of Business" |
+| Logo | Dropdown: Campus, Unit | Required | Campus for a campus home site, Unit for a school, department or office |
+| ↳ Campus | Dropdown: Bloomington, Indianapolis, Columbus, East, Fort Wayne, Kokomo, Northwest, South Bend, Southeast | Required | Campus only. Shows under "Indiana University" |
+| ↳ Unit name | Text (one line) | Required | Unit only. Under 52 characters keeps "Indiana University" above it. The name people know, like "Kelley School of Business" |
 | Show search? | Checkbox, on | | Keep it unless the site is very small |
 | Show main navigation? | Checkbox, on | | Hide it only on simple one- or two-page sites |
-| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | <span class="rvt-badge">Required</span> | 7 at most suggested, so the links fit on one row; more wrap onto a second row. Labels of 1–2 words, most visited first |
-| ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | <span class="rvt-badge">Required</span> | When Show menu? is on. Adds the arrow and its menu |
+| ↳ Main navigation, 1 or more | Repeatable group: Label (text), Link (link chooser), Show menu? (checkbox) | Required | 7 at most suggested, so the links fit on one row; more wrap onto a second row. Labels of 1–2 words, most visited first |
+| ↳ ↳ Menu links, 2 to 8 | Repeatable group: Title (text), Link (link chooser) | Required | When Show menu? is on. Adds the arrow and its menu |
 
 **Header type dropdown.**
 

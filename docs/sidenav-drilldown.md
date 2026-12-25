@@ -126,8 +126,8 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
-| Display Name | Text (one line) | <span class="rvt-badge">Required</span> | Short, ideally one line, like "Visit IU". Shows in the menu and in back links |
+| **Themeable?** | No | | Follows the page theme |
+| Display Name | Text (one line) | Required | Short, ideally one line, like "Visit IU". Shows in the menu and in back links |
 | Show in navigation? | Checkbox | | On by default. Uncheck to leave this page out of the menu |
 
 ### On layouts

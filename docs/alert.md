@@ -155,12 +155,12 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Follows the page theme |
-| Intent | Dropdown: Normal, Info, Success, Warning, Danger | <span class="rvt-badge">Required</span> | Sets the color and icon |
-| Title | Text (one line) | <span class="rvt-badge">Required</span> | Under 60 characters. The key point, like "Fall career fair is September 17" |
+| **Themeable?** | No | | Follows the page theme |
+| Intent | Dropdown: Normal, Info, Success, Warning, Danger | Required | Sets the color and icon |
+| Title | Text (one line) | Required | Under 60 characters. The key point, like "Fall career fair is September 17" |
 | Body | WYSIWYG rich text (bold, italic, link) | | One or two short sentences: what happened and what to do next |
 | Show list? | Checkbox | | A few short, related points, like documents to bring |
-| ↳ List items, 1 to 5 | Repeatable group: Item (text, one line) | <span class="rvt-badge">Required</span> | One short line each |
+| ↳ List items, 1 to 5 | Repeatable group: Item (text, one line) | Required | One short line each |
 
 **Intent dropdown.**
 
