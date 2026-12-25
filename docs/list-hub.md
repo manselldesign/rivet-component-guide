@@ -103,7 +103,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 - **Hover (links only):** title turns `text/accent` and underlines, arrow turns `icon-color/accent`, 150ms. Size never changes. Checklist titles aren't links
 - **Focus (links only):** 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the whole item (`focus/ring-offset`)
 - **Tag and eyebrow:** `tag/sm/regular` and `tag/sm/caps` (12 / 16px), `text/brand`
-- **Text with links intro:** the shared intro block from Section intro – Default. A change to one changes both
+- **Text with links intro:** the shared intro block, also used by Section intro – Default and the Card grid intro. A change to one changes all three
 - **Two columns:** Image with links and Text with links use two equal columns. Under 768px wide they stack, intro or image first
 - **Parts:** badges `rvt-badge` (Normal intent, Strong tone); main button `rvt-link` (Normal, Large); images 3:2, `object-fit: cover`
 

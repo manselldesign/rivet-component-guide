@@ -5929,34 +5929,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     const tagName = checklist ? 'section' : 'nav';
     return `<div class="rvt-list-hub-wrap"><${tagName} class="${cls}" aria-labelledby="lh-eyebrow">${lead}${list}</${tagName}></div>`;
   };
-  /* rvt-section-intro, Default type example (2026-12-02). Sample copy per Layout; the cards drop the Featured badge and tags, as in Figma
-     (event card: no date row in the details, time and place only; news cards: date only). */
+  /* rvt-section-intro example copy. It stands alone (2026-12-25): intro only, no content inside. */
   const SECTION_INTRO = {
     plain: {meta: 'Campus visits', title: 'See IU Bloomington for yourself',
-      body: 'Take a guided tour with a current student and see where you’d live, learn and eat. Tours run Monday through Saturday.', link: 'Plan your visit'},
-    image: {meta: 'Student life', title: 'Commencement starts here',
-      body: 'Every spring, thousands of Hoosiers cross the stage at Memorial Stadium. Here’s how to get ready for your big day.', link: 'Commencement details'},
-    featured: {meta: 'Explore IU', title: 'There’s a place for you here',
-      body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'},
-    default: {meta: 'News and events', title: 'What’s happening at IU',
-      body: 'Catch up on campus news and save the date for admitted student day.', link: 'All news'}
+      body: 'Take a guided tour with a current student and see where you’d live, learn and eat. Tours run Monday through Saturday.', link: 'Plan your visit'}
   };
-  const SI_FEATURES = [
-    {eyebrow: 'Academics', title: 'Choose from 200+ majors', desc: 'Study what you love, from nursing to music to business, with faculty who know your name.', img: 'img/layout-career-classroom.jpg', focus: '30% 30%'},
-    {eyebrow: 'Campus life', title: 'Find your people', desc: 'Play a club sport, start a band or lead a cause in more than 750 student groups.', img: 'img/layout-details-nursing-study.jpg', focus: '60% 30%'},
-    {eyebrow: 'Paying for college', title: 'Make IU affordable', desc: 'Seven in ten first-year students get financial aid. See what you could receive.', img: 'img/layout-details-diploma.jpg', focus: '50% 30%'},
-    {eyebrow: 'Careers', title: 'Graduate ready for what’s next', desc: 'Career coaches in every school help you land internships and plan your first job.', img: 'img/layout-details-career-fair.webp', focus: '50% 30%'}
-  ];
-  const SI_NEWS = [
-    [{tag: 'Commencement', title: 'Winter graduates celebrate at Assembly Hall on December 19', iso: '2026-12-01', date: 'Dec 1, 2026', tags: []},
-      'img/layout-career-graduates.jpg', 'A graduate photographs two classmates in caps and gowns.'],
-    [{tag: 'Campus life', title: 'Record number of first-year students join a living-learning community', iso: '2026-11-12', date: 'Nov 12, 2026', tags: []},
-      'img/layout-details-nursing-study.webp', 'Four IU students in crimson scrubs study together at a table by a large window.'],
-    [{tag: 'Careers', title: 'More than 200 employers come to campus for the fall career fair', iso: '2026-10-30', date: 'Oct 30, 2026', tags: []},
-      'img/layout-details-career-fair.webp', 'Students lean over a table to sign in at a campus career fair.']
-  ];
-  const SI_NEWS_LEAD = SI_NEWS.concat([[{tag: 'Campus life', title: 'Welcome Week brings thousands of new Hoosiers to campus', iso: '2026-08-20', date: 'Aug 20, 2026', tags: []},
-    'img/index-card-news-02.webp', 'Two students in crimson shirts sit on the floor of their residence hall room, looking at a notebook together.']]);
   const noBadge = (html, cls) => html.replace(new RegExp(`\\s*<span class="rvt-badge ${cls}">[\\s\\S]*?<\/span>`), '');
   const siFeature = (f, o = 'vertical') => noBadge(lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: f.desc}}, () => cardFeatureEl(o === 'horizontal' ? 'horizontal' : 'vertical', 'image')), f.img, '', f.focus), 'rvt-card-feature__badge');
   /* Feature card Grid layout (CMS radio, 2026-12-11): 'dynamic' or 'vertical' (Even rows). Returns each card's Orientation, in CMS order. */
@@ -5966,44 +5943,6 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     return n <= 2 ? Array(n).fill(H) : n === 3 ? [H, V, V] : [H, V, V, H];
   };
   const featureGridClass = layout => layout === 'dynamic' ? 'featured rvt-section-intro__grid--dynamic' : 'featured';
-  const siNews = n => noBadge(lpWith(NEWS, 'image', n[0], () => cardNewsEl('vertical', 'image'))
-    .replace('src="img/billboard-example.jpg" width="900" height="900" alt=""', `src="${n[1]}" alt="${esc(n[2])}"`)
-    .replace(/<ul class="rvt-card-news__tags"[\s\S]*?<\/ul>/, ''), 'rvt-card-news__featured');
-  const siEvent = () => noBadge(cardEventEl('horizontal', 'date', 'outlined'), 'rvt-card-event__featured')
-    .replace(/\s*<li class="rvt-card-event__detail">[^\n]*?Date: [\s\S]*?<\/li>/, '')
-    .replace(/\s*<div class="rvt-card-event__foot">[\s\S]*?<\/div>/, '');
-  const sectionIntroEl = (layout, align) => {
-    const s = {...SECTION_INTRO[layout], align};
-    if (layout === 'image') return lpSectionIntro({...s, media: imageHubEl('landscape', 'start')
-      .replace(/\s*<p class="rvt-image-hub__intro">[\s\S]*?<\/p>/, '').replace(/\s*<figcaption[\s\S]*?<\/figcaption>/, '')});
-    if (layout === 'featured') return lpSectionIntro(s, SI_FEATURES.slice(0, 3).map(f => siFeature(f)), 'featured');
-    if (layout === 'default') return lpSectionIntro({...s, event: siEvent()}, SI_NEWS.map(siNews), 'default');
-    return lpSectionIntro(s);
-  };
-  /* rvt-section-intro with its Content slot (2026-12-04): one card row (Feature, News or Default cards, every card the same kind), a list hub, a stat group, or nothing. */
-  const SI_DEFAULTS = [
-    {eyebrow: 'Advising', title: 'Meet with your academic advisor', desc: 'Plan your classes, add a minor or check your progress toward graduation.', img: 'img/layout-career-classroom.jpg'},
-    {eyebrow: 'Housing', title: 'Find a place to live on campus', desc: 'Compare residence halls, meal plans and living-learning communities.', img: 'img/layout-details-nursing-study.jpg'},
-    {eyebrow: 'Health', title: 'Get care at the Student Health Center', desc: 'See a doctor, get a flu shot or talk to a counselor, all on campus.', img: 'img/layout-details-diploma.jpg'}
-  ];
-  const siDefault = d => lpImg(lpWith(CARDS, 'image', {eyebrow: d.eyebrow, title: d.title, desc: d.desc, list: [], meta: '', tags: []}, () => cardEl('vertical', 'image', 'default', 'outlined')), d.img, '')
-    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
-    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
-    .replace(/\s*<div class="rvt-card__foot">[\s\S]*?<\/div>/, '');
-  const sectionIntroSlotEl = (content, align) => {
-    const copy = /^feature/.test(content) ? 'featured' : /^news/.test(content) ? 'default' : {news: 'default', default: 'plain', list: 'plain', stats: 'image', intro: 'plain'}[content];
-    const s = {...SECTION_INTRO[copy], align};
-    const fm = /^feature-(dynamic|vertical)-([1-4])$/.exec(content); /* Feature cards: Grid layout + card count */
-    if (fm) { const n = +fm[2], o = featureGridOrient(fm[1], n); return lpSectionIntro(s, SI_FEATURES.slice(0, n).map((f, i) => siFeature(f, o[i])), featureGridClass(fm[1])); }
-    const lm = /^news-lead-([34])$/.exec(content); /* News cards: Lead + list, 3 or 4 cards (2026-12-20) */
-    if (lm) return lpSectionIntro(s, SI_NEWS_LEAD.slice(0, +lm[1]).map((n, i) => noBadge((i ? lpNewsH : lpNews)(n[0], n[1], n[2]), 'rvt-card-news__featured')), 'cards rvt-section-intro__grid--lead-list')
-      .replace(/(rvt-section-intro__grid--lead-list[^"]*" role="list">)<li>/, '$1<li class="rvt-section-intro__lead">');
-    if (content === 'news') return lpSectionIntro(s, SI_NEWS.map(siNews), 'default');
-    if (content === 'default') return lpSectionIntro({...s, meta: 'Student services', title: 'Help when you need it', body: 'From advising to housing to health care, these offices are here for you.', link: 'All student services'}, SI_DEFAULTS.map(siDefault), 'cards');
-    if (content === 'list') return lpSectionIntro({...s, meta: 'Academics', title: 'Find your major', body: 'Explore a few of the more than 200 majors at IU Bloomington.', link: 'All degrees', media: listHubEl('single', false, false)});
-    if (content === 'stats') return lpSectionIntro({...s, meta: 'Why IU', title: 'IU by the numbers', body: 'A big campus with the support to make it feel small.', link: 'About IU', media: statGroupEl('default', STAT_DEMO, '*Statistics are current as of 2024')});
-    return lpSectionIntro(s);
-  };
   /* rvt-loading-indicator markup: role="status" + a visually hidden "Loading" label; the eight circles are decoration (aria-hidden). */
   const loaderEl = (size = 'md', reduced = false, label = 'Loading') =>
     `<span class="rvt-loading-indicator${size === 'md' ? '' : ' rvt-loading-indicator--' + size}${reduced ? ' rvt-loading-indicator--reduced' : ''}" role="status">` +
@@ -6057,25 +5996,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
        padding is left to the page, as in the Index Page layout. */
     'section-intro-default': {
       maxWidth: 1488, // full content width: the 1536 page box minus the spacing/24 gutters (2026-12-20)
-      variantLabel: 'Select content', // the dropdown picks what sits in the Content area (2026-12-04)
-      variants: [
-        {id: 'intro', label: 'Intro only'}, // starts on Intro only (2026-12-08)
-        {id: 'feature-dynamic-4', label: 'Feature cards, Dynamic, 4 cards'}, // Grid layout: Dynamic (2026-12-11)
-        {id: 'feature-dynamic-3', label: 'Feature cards, Dynamic, 3 cards'},
-        {id: 'feature-dynamic-2', label: 'Feature cards, Dynamic, 2 cards'},
-        {id: 'feature-vertical-3', label: 'Feature cards, 3 across'},
-        {id: 'news-lead-4', label: 'News cards, Lead + list, 4 cards'},
-        {id: 'news-lead-3', label: 'News cards, Lead + list, 3 cards'},
-        {id: 'news', label: 'News cards, 3 across'},
-        {id: 'default', label: 'Default cards, 3 across'},
-        {id: 'list', label: 'List hub'},
-        {id: 'stats', label: 'Stat group'}
-      ],
       option: {id: 'alignment', label: 'Alignment', choices: [
         {id: 'left', label: 'Left'},
         {id: 'centered', label: 'Centered'}
       ]},
-      html: (v, align) => sectionIntroSlotEl(v || 'intro', align || 'left'),
+      html: (v, align) => lpSectionIntro({...SECTION_INTRO.plain, align: align || 'left'}), // stands alone: intro only (2026-12-25)
       wire: stage => stage.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()))
     },
     /* rvt-image-hub: Layout is the dropdown, with Position folded in (Landscape and Portrait have Start and End; Single has one image, so no position). */

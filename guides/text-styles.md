@@ -274,7 +274,7 @@ Wide things fill the content width. Text stops at a cap so it stays easy to read
 
 | What | `max-width` | Use it on |
 | --- | --- | --- |
-| Full width | none (`width: 100%`) | Heroes, image hubs, card rows and grids, stat groups, the quote band, section intros with cards |
+| Full width | none (`width: 100%`) | Heroes, image hubs, card rows and grids, stat groups, the quote band, card grids, section intros |
 | Text column | `920px` (`layout/text-width`) | Text blocks, tables, list hubs, the contact card, and cards that sit with text |
 | Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in `body/base` (18px) and `body/sm` (16px) |
 | Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in `body/xs` (14px), and the form column |
@@ -326,7 +326,7 @@ Every component works in all three themes: Light, Dark and Crimson. That doesn't
 
 | Group | Theme setting for editors | Components |
 | --- | --- | --- |
-| Section-level | Yes: Light, Dark or Crimson | Heroes, stat group, quote, text essay, image hub, billboard, list hub, section intro (with its card row) |
+| Section-level | Yes: Light, Dark or Crimson | Heroes, stat group, quote, text essay, image hub, billboard, list hub, card grid, section intro |
 | Inside a section | No: follows its section | Cards, callouts, buttons, links, badges, form fields, alerts, tables, accordion, tabs, steps, timeline, breadcrumbs, pagination, contact card, empty state |
 | Page frame | No: fixed rule | Header bar and side menu: Light, unless the whole page is set to Dark. Footer: follows the page |
 

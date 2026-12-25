@@ -11,7 +11,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 
 ## What it holds
 
-- **Intro, optional:** a tag, a title, a short description and a link, above the cards. Left or Centered
+- **Intro, optional:** an eyebrow, a title, a short description and a link, above the cards. Left or Centered. It's the same intro as the Section intro, so section headings match across the page
 - **Grid type:** how the cards are arranged. 2 across, 3 across, 4 across, Dynamic (Feature cards only) or Lead + list (News cards only)
 - **Cards:** how many cards the grid shows. The choices follow the grid type
 - **In the CMS:** Grid type is Even rows, Dynamic (Feature cards) or Lead + list (News cards). With Even rows, Cards per row picks 2, 3 or 4 across
@@ -51,7 +51,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 
 ## On a page
 
-- **In a section intro:** turn the grid's own intro off. The [Section intro](#section-intro-default) gives the heading
+- **Heading:** use the grid's own intro, not a separate [Section intro](#section-intro-default) above it. The heading has to travel with the cards, since CMS editors can't group two components
 - **Width:** card rows that sit with text (Details pages, related content) stop at 920px. Card rows on Index and Card Grid pages use the full content width
 - **Space above:** the page sets it. `layout/section-gap-heading` when the grid opens with its intro title, `layout/section-gap` when it doesn't. The grid has no outside space of its own
 - **Headings go in order:** the intro title is an `h2` on a page, and card titles follow under it
@@ -104,7 +104,7 @@ Build every option below. The CMS and the page template set them, so editors nev
 | **Card** | Default, Compact, Feature, News, Event, Profile | One type per grid | | The card's own class | CMS: Card type |
 | **Card source** | Pick cards / Automatic page feed | Any | Feed: 1, 2 or 3 full rows | | CMS: Card source, Number of rows |
 | **Side menu** | On / Off | Any | | `--side-menu` | The page template |
-| **Intro** | On / Off | Any | | | CMS: Show intro? (off inside a Section intro) |
+| **Intro** | On / Off | Any | | | CMS: Show intro? |
 | **Intro alignment** | Left / Centered | Any | | `rvt-section-intro--left` / `--centered` | CMS: Alignment (under Show intro?) |
 | **Intro link** | On / Off. One Normal, Large link beside the intro, aligned right | Any | | | CMS: Show button? (under Show intro?) |
 | **Theme** | Light, Dark, Crimson | Any | | The section's theme class | CMS: section theme |
@@ -118,7 +118,7 @@ Build every option below. The CMS and the page template set them, so editors nev
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Intro | Optional. Tag, `h2` title, description and link. Left or Centered. Same as the Section intro: title `display/md/strong`, tracking `font/tracking/tight` (−0.5px), `spacing/12` (12px) above the description. `spacing/responsive/xs` between the intro and the cards (32px) | `spacing/responsive/xs` (24px) |
+| Intro | Optional. Eyebrow, `h2` title, description and link. Left or Centered. The shared intro block, the same as the Section intro: title `display/md/strong`, tracking `font/tracking/tight` (−0.5px), `spacing/12` (12px) above the description. `spacing/responsive/xs` between the intro and the cards (32px) | `spacing/responsive/xs` (24px) |
 | Gap | `spacing/16` between cards, in both directions (16px). Feature cards `spacing/4` (4px). News cards: rows `spacing/48` apart (48px, date to the next photo); columns stay `spacing/16`. Lead + list keeps `spacing/16` | Same; News cards `spacing/48` apart |
 | 2 across | `--cols-2`. 2 cards across from 600px of row width. Cards: 2, 4 or 6 | One across |
 | 3 across | `--cols-3` (same as no modifier). 2 across from 600px of row width, 3 from 900px. Cards: 3, 6 or 9 | One across |
@@ -144,7 +144,7 @@ Check each one in the build before marking the card grid done.
 - [ ] Every card type: Default, Compact, Feature, News, Event, Profile
 - [ ] Equal heights: cards in a row match the tallest, and the first meta line lines up across the row
 - [ ] Gap 16px, Feature cards 4px
-- [ ] Intro on and off, Left and Centered, link on and off; inside a Section intro the grid's own intro is off
+- [ ] Intro on and off, Left and Centered, link on and off
 - [ ] Mobile: one card across (Dynamic and Lead + list stack in order, card 1 first)
 - [ ] Up to 12 cards; Light, Dark and Crimson
 - [ ] Reading order matches the visual order; the grid is a `ul`
@@ -156,7 +156,7 @@ Checked against the sandbox build on December 20, 2026, at 375 to 1536px wide. T
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Component** | Two general grids: `rvt-grid` (`--2`, `--3`, `--4`, `--sidebar`, `--collapse`) and `rvt-card-grid` (auto-fit columns) | One card grid with the options above | Build one card grid component; keep `rvt-grid` for page layout only |
-| **Intro** | Not part of either grid. Section intro has no card slot | Optional intro in the grid (tag, `h2` title, description, link; Left or Centered), `spacing/responsive/xs` above the cards (32px, 24px on Mobile) | Add the optional intro |
+| **Intro** | Not part of either grid. Section intro has no card slot | Optional intro in the grid (eyebrow, `h2` title, description, link; Left or Centered), `spacing/responsive/xs` above the cards (32px, 24px on Mobile) | Add the optional intro |
 | **Gap** | `rvt-grid`: 24px (`--rvt-spacing-md`), 32px from 1024px (`--rvt-spacing-lg`). `rvt-card-grid`: 40px (`--rvt-spacing-xl`), Feature cards 16px (`--rvt-spacing-sm`) | 16px (`spacing/16`) both ways; Feature cards 4px (`spacing/4`) | Use `--rvt-spacing-sm`; Feature cards `--rvt-spacing-xxs` |
 | **What the columns follow** | The window (`rvt-grid` media queries at 800, 1024 and 1280px, `--rvt-breakpoint-md/lg/xl`), or auto-fit with a 22rem (352px) minimum card (`rvt-card-grid`) | The grid's own width: 2 across from 600px, 3 from 900px, 4 from 1280px | Use container queries on the grid |
 | **2, 3 and 4 across** | `--2`: 2 from 800px. `--3`: 2 from 800, 3 from 1024. `--4`: 2 from 800, 3 from 1024, 4 from 1280 (window widths) | `--cols-2`, `--cols-3`, `--cols-4` with the grid-width steps above | Rename the modifiers and switch to grid-width steps |
