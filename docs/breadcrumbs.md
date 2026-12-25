@@ -46,7 +46,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors and underlines) happen instantly, with no 150ms fade.
 
 ### Trail
 
@@ -61,7 +61,7 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 | Element | Default | Hover |
 | --- | --- | --- |
-| Home icon | `rvt-home` 12 × 12px, `icon-color/link-subtle`, `spacing/4` (4px) above and below | `icon-color/accent-strong`, 1px `border/accent-strong` line below |
+| Home icon | `rvt-home` 12 × 12px, `icon-color/link-subtle`, `spacing/4` (4px) above and below | `icon-color/accent-strong`, 2px underline (`border/width/thick`) in the same color, `optical/1` (1px) up from the link's bottom edge, so it sits just under the icon and lines up with the text links' underline |
 | Earlier page link | `action/sm/regular` (14 / 20px), `text/link-subtle`, no underline | `text/brand-strong`, underlined |
 | Separators | `icon-color/brand` | No change |
 | Current page | `action/sm/strong` (14 / 20px), `text/strong`, not a link | No change |

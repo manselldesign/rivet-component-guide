@@ -1878,9 +1878,11 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-breadcrumbs__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
 .rvt-breadcrumbs__item{display:flex;align-items:center;gap:var(--rvt-spacing-4);height:var(--rvt-type-line-height-20)}
 .rvt-breadcrumbs__sep{display:block;flex:none;width:12px;height:12px;fill:var(--rvt-icon-color-brand)}
-.rvt-breadcrumbs__home{display:flex;align-items:center;padding-block:var(--rvt-spacing-4);color:var(--rvt-icon-color-link-subtle);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-breadcrumbs__home{position:relative;display:flex;align-items:center;padding-block:var(--rvt-spacing-4);color:var(--rvt-icon-color-link-subtle);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-breadcrumbs__home svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor}
-.rvt-breadcrumbs__home:hover{color:var(--rvt-icon-color-accent-strong);box-shadow:inset 0 -1px 0 var(--rvt-border-accent-strong)}
+.rvt-breadcrumbs__home:hover{color:var(--rvt-icon-color-accent-strong)}
+/* Home hover underline (2026-12-25, Jenn): matches the text links' underline: 2px, same color, the same small gap under the icon (optical/1 up from the link's bottom edge). */
+.rvt-breadcrumbs__home:hover::after{content:"";position:absolute;left:0;right:0;bottom:var(--rvt-optical-1);height:var(--rvt-border-width-thick);background:currentColor}
 .rvt-breadcrumbs__link{font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-link-subtle);text-decoration:none;white-space:nowrap;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-breadcrumbs__link:hover{color:var(--rvt-text-brand-strong);text-decoration-line:underline;text-decoration-thickness:from-font;text-underline-position:from-font}
 .rvt-breadcrumbs__current{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-strong);white-space:nowrap}
