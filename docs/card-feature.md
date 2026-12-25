@@ -114,7 +114,7 @@ Check these before the page goes live. Each one names who owns it.
 | Arrow box | `spacing/responsive/md` (40 × 40px) in the bottom-right corner, outside the text flow, 1px `component/card-feature/arrow-border` on top and left, 16px `rvt-arrow-right` in `component/card-feature/title` centered. Decorative | 32 × 32px |
 | Arrow box clearance | The last text block (description, or the title if there is none) stops `spacing/8` before the arrow box: `spacing/24` (24px) in from the right padding edge. Long words wrap | Same |
 | Hover | When the pointer is anywhere on the card: the title keeps its color and gets the standard underline (2px, at the font's own underline position, no offset), and the arrow box fills with `component/card-feature/arrow-background-hover`. Fades over 150ms ease-out. The arrow color and the lines stay as they are | Same |
-| Animation (proposed) | Photos only, not stickers: the photo grows to 1.04 inside its frame (the frame clips it) on hover, on devices that can hover, and on keyboard focus (the same trigger as the focus ring). `motion/duration/slower` (400ms), `motion/easing/emphasized`. Transform only, so nothing around it shifts. With reduced motion: no motion. The arrow, text and card box never move. Pending the IU accessibility review | Same |
+| Animation | None. The photo stays still and the card doesn't lift; only the title underline and arrow box change | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 | In a card grid | `spacing/4` (4px) between cards, rows and columns. Other card types keep `spacing/16` | Same |
 

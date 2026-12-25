@@ -101,7 +101,7 @@ Check these before the page goes live. Each one names who owns it.
 | Tags row | Own toggle. Normal-tone badges, `spacing/8` gap, wraps | Same |
 | In a grid | Each date hugs its own title; dates don't line up across the row (open cards only; boxed cards keep the row rule). Rows `spacing/48` apart (48px, date to the next photo). Beside a side menu, 3 across from 900px of row width (3 and 4 across). Lead + list keeps its `spacing/16` list | Every card `spacing/48` apart |
 | Hover | When the pointer is anywhere on the card: title turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon-color/accent`. Fades over 150ms ease-out | Same |
-| Animation (proposed) | Photos only, not stickers: the photo grows to 1.04 inside its frame (the frame clips it) on hover, on devices that can hover, and on keyboard focus (the same trigger as the focus ring). `motion/duration/slower` (400ms), `motion/easing/emphasized`. Transform only, so nothing around it shifts. With reduced motion: no motion. The arrow, text and card box never move. Pending the IU accessibility review | Same |
+| Animation | None. The photo stays still and the card doesn't lift; only the title and arrow change | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 
 ### Before and after: sandbox vs. design

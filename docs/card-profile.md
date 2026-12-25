@@ -80,10 +80,10 @@ Check these before the page goes live. Each one names who owns it.
 - **Hover on name:** only when the pointer is on the name text, the name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset), 150ms ease-out fade
 - **Mobile:** Horizontal cards stack like Vertical
 
-| Type | Border | Shadow | Radius | Hover (anywhere on the card) |
+| Type | Border | Shadow | Radius | Hover (on the name) |
 | --- | --- | --- | --- | --- |
-| **Outlined** | 1px `border/default` | None | None | No change |
-| **Raised** | None | `shadow/sm` | None | Shadow deepens to `shadow/md`, 150ms fade, instant with reduced motion |
+| **Outlined** | 1px `border/default` | None | None | Lifts to the Raised look: border fades out, `shadow/sm` fades in |
+| **Raised** | None | `shadow/sm` | None | Lifts one more step: `shadow/sm` to `shadow/md` |
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ Check these before the page goes live. Each one names who owns it.
 | Bottom label | "Area(s) of expertise:" `tag/sm/regular` (12 / 16px), `text/default` | Same |
 | Tags row | Normal-tone badges, `spacing/8` gap, wraps | Same |
 | In a grid | Vertical cards in the same row line up: the bottom group starts at the same height in every card (CSS `grid-template-rows: subgrid`). The card's main text sits in a `__main` wrapper before the bottom group; tags flow below and the cards still stretch to the row's height | Same |
-| Hover | Only when the pointer is on the name text: name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon-color/accent`. Fades over 150ms ease-out. The border stays | Same |
+| Hover | Only when the pointer is on the name text: name turns `text/accent` with the standard underline (2px, at the font's own underline position, no offset) and the arrow turns `icon-color/accent`. Fades over 150ms ease-out. The card lifts at the same time (see the type table), only from the name, since the card has other links inside. Lift: on hover (devices that can hover) and on keyboard focus (on the name link). Fades over `motion/duration/base` (200ms), `motion/easing/standard`; instant with reduced motion on | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`). Detail links get the same ring on their own | Same |
 
 ### Before and after: sandbox vs. design

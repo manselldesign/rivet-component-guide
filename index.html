@@ -1958,7 +1958,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Compact: spacing/16 padding; Image spacing/24 below; Sticker 48px spacing/8 below / to text; title action/lg/strong with the 12px arrow;
      description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
-   arrow icon-color/accent, instantly (no transition); the border stays.
+   arrow icon-color/accent, instantly (no transition); the card lifts (see "Card lift").
    Focus: 2px focus/ring-color ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 56px spacing/responsive/3xs (12px) below
    (Compact unchanged), and Horizontal cards stack like Vertical ones. Sticker colors are the Rivet sticker colors, the same in every theme. */
 .rvt-card-set{display:flex;align-items:flex-start;gap:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);margin:0;padding:0;list-style:none}
@@ -1972,9 +1972,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   --card-text-gap:var(--rvt-spacing-16);--card-foot-gap:var(--rvt-spacing-24);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--card-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
-.rvt-card--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
-.rvt-card--raised:hover{box-shadow:var(--rvt-shadow-md)}
-@media (prefers-reduced-motion:reduce){.rvt-card--raised{transition:none}}
+.rvt-card--raised{box-shadow:var(--rvt-shadow-sm)} /* hover: see "Card lift" */
 .rvt-card--compact{--card-pad:var(--rvt-spacing-16);--card-media-gap:var(--rvt-spacing-24);--card-sticker:48px;--card-sticker-gap:var(--rvt-spacing-8);
   --card-text-gap:var(--rvt-spacing-8);--card-foot-gap:var(--rvt-spacing-16)}
 .rvt-card:has(.rvt-card__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
@@ -2048,9 +2046,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-responsive-xs);
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--ce-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
-.rvt-card-event--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
-.rvt-card-event--raised:hover{box-shadow:var(--rvt-shadow-md)}
-@media (prefers-reduced-motion:reduce){.rvt-card-event--raised{transition:none}}
+.rvt-card-event--raised{box-shadow:var(--rvt-shadow-sm)} /* hover: see "Card lift" */
 .rvt-card-event:has(.rvt-card-event__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-card-event__media{flex:none;margin:0 0 var(--ce-media-gap)}
 .rvt-card-event__image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
@@ -2161,7 +2157,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 }
 /* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
-   or Raised (shadow/sm, no border; deepens to shadow/md on hover anywhere on the card, 150ms). background/raised fill, no radius, spacing/responsive/xs padding.
+   or Raised (shadow/sm, no border; hover lift: see "Card lift"). background/raised fill, no radius, spacing/responsive/xs padding.
    Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/responsive/3xs (16; 12 on Mobile) below (Vertical) or beside the text (Horizontal), like the default card's sticker.
    Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
    (Horizontal: up to 800px wide) with the 16px arrow icon-color/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
@@ -2169,14 +2165,12 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    Each detail link is its own link and sits above the card-wide link. Pronouns: 16px user glyph, label body/sm/strong spacing/8 from it, value body/sm/regular spacing/4 after.
    Bottom group: spacing/24 above, spacing/16 gap; "Area(s) of expertise:" tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
    The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
-   arrow icon-color/accent, instantly (no transition); the border stays. Focus: 2px focus/ring-color ring right outside the card.
+   arrow icon-color/accent, instantly (no transition); the card lifts (see "Card lift"). Focus: 2px focus/ring-color ring right outside the card.
    Mobile (under 768px): spacing/24 padding, 64px avatar 12px below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
 .rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-responsive-3xs); /* avatar to text: 16 Desktop, 12 Mobile */--cp-guard:12px;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
   background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
-.rvt-card-profile--raised{box-shadow:var(--rvt-shadow-sm);transition:box-shadow var(--rvt-motion-duration-fast) ease}
-.rvt-card-profile--raised:hover{box-shadow:var(--rvt-shadow-md)}
-@media (prefers-reduced-motion:reduce){.rvt-card-profile--raised{transition:none}}
+.rvt-card-profile--raised{box-shadow:var(--rvt-shadow-sm)} /* hover: see "Card lift" */
 .rvt-card-profile:has(.rvt-card-profile__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-card-profile__media{flex:none;display:flex;margin:0 0 var(--cp-media-gap)}
 .rvt-card-profile .rvt-avatar{--avatar-size:var(--cp-avatar)}
@@ -2414,23 +2408,36 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   .rvt-card-contact{--cc-media:64px}
 }
 @media (prefers-reduced-motion:reduce){.rvt-card-contact__hours-panel,.rvt-card-contact__link,.rvt-card-contact__social-link,.rvt-card-contact__social-link svg,.rvt-card-contact__button,.rvt-card-contact__button svg{transition:none}}
-/* ---------- Calm hover (Phase 5b item 4, 2026-12-25; Proposed until the IU accessibility review) ----------
-   Photos in clickable cards (Card, Card – Event, Card – News, Card – Feature) grow to 1.04 inside their frame:
-   on hover, only on devices that can hover, and on keyboard focus (same trigger as the card's focus ring, so a tap never leaves a photo zoomed).
-   motion/duration/slower (400ms), emphasized easing. Reduced motion: nothing moves. Arrows, stickers, text and the card box never move. */
-:is(.rvt-card__media,.rvt-card-event__media,.rvt-card-news__media,.rvt-card-feature__media):has(>img){overflow:hidden}
+/* ---------- Card lift (2026-12-25; replaces the calm-hover photo zoom) ----------
+   Card, Card – Event, Card – Profile lift on hover: Outlined takes the Raised look (border fades out, shadow/sm fades in);
+   Raised lifts one more step (shadow/sm to shadow/md). Trigger: hover anywhere on the card (Profile: only its name link, since it has other links inside),
+   only on devices that can hover, plus keyboard focus on the card link (the same trigger as the focus ring). motion/duration/base (200ms), standard easing.
+   Reduced motion: the change is instant. Card – News: no hover animation. Card – Feature: no lift (its arrow hover stays). No photo zoom on any card.
+   Each state is written as two shadows (border + drop) so the browser can fade between them; --lift-sm and --lift-md are shadow/sm and shadow/md. */
+:is(.rvt-card,.rvt-card-event,.rvt-card-profile){
+  --lift-border:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);
+  --lift-border-off:inset 0 0 0 var(--rvt-border-width-thin) transparent;
+  --lift-none:0 2px 8px 0 transparent;
+  --lift-sm:0 2px 8px 0 var(--rvt-shadow-color-sm);
+  --lift-md:0 4px 12px 0 var(--rvt-shadow-color-md);
+  box-shadow:var(--lift-border),var(--lift-none)}
+:is(.rvt-card--raised,.rvt-card-event--raised,.rvt-card-profile--raised){box-shadow:var(--lift-border-off),var(--lift-sm)}
 @media (prefers-reduced-motion:no-preference){
-  :is(.rvt-card__image,.rvt-card-event__image,.rvt-card-news__image,.rvt-card-feature__image){transition:transform var(--rvt-motion-duration-slower) var(--rvt-motion-easing-emphasized)}
-  .rvt-card:has(.rvt-card__link:focus-visible) .rvt-card__image,
-  .rvt-card-event:has(.rvt-card-event__link:focus-visible) .rvt-card-event__image,
-  .rvt-card-news:has(.rvt-card-news__link:focus-visible) .rvt-card-news__image,
-  .rvt-card-feature:has(.rvt-card-feature__link:focus-visible) .rvt-card-feature__image{transform:scale(1.04)}
+  :is(.rvt-card,.rvt-card-event,.rvt-card-profile){transition:box-shadow var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
 }
-@media (prefers-reduced-motion:no-preference) and (hover:hover){
-  .rvt-card:has(.rvt-card__link):hover .rvt-card__image,
-  .rvt-card-event:has(.rvt-card-event__link):hover .rvt-card-event__image,
-  .rvt-card-news:has(.rvt-card-news__link):hover .rvt-card-news__image,
-  .rvt-card-feature:has(.rvt-card-feature__link):hover .rvt-card-feature__image{transform:scale(1.04)}
+.rvt-card:has(.rvt-card__link:focus-visible):not(.rvt-card--raised),
+.rvt-card-event:has(.rvt-card-event__link:focus-visible):not(.rvt-card-event--raised),
+.rvt-card-profile:has(.rvt-card-profile__link:focus-visible):not(.rvt-card-profile--raised){box-shadow:var(--lift-border-off),var(--lift-sm)}
+.rvt-card--raised:has(.rvt-card__link:focus-visible),
+.rvt-card-event--raised:has(.rvt-card-event__link:focus-visible),
+.rvt-card-profile--raised:has(.rvt-card-profile__link:focus-visible){box-shadow:var(--lift-border-off),var(--lift-md)}
+@media (hover:hover){
+  .rvt-card:has(.rvt-card__link):hover:not(.rvt-card--raised),
+  .rvt-card-event:has(.rvt-card-event__link):hover:not(.rvt-card-event--raised),
+  .rvt-card-profile:has(.rvt-card-profile__link:hover):not(.rvt-card-profile--raised){box-shadow:var(--lift-border-off),var(--lift-sm)}
+  .rvt-card--raised:has(.rvt-card__link):hover,
+  .rvt-card-event--raised:has(.rvt-card-event__link):hover,
+  .rvt-card-profile--raised:has(.rvt-card-profile__link:hover){box-shadow:var(--lift-border-off),var(--lift-md)}
 }
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------
    Group: label, optional status message (the Inline rvt-alert), optional helper text, then the options. spacing/8 between the label, message and options block;

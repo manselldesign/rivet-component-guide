@@ -65,7 +65,7 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 ### Style
 - Outlined is the main style. Save Raised for cards that need to stand out
 - **Outlined:** A thin border. Use it for most cards, in grids and lists
-- **Raised:** A soft shadow that deepens slightly on hover. Use it for a featured item, or to lift a card off a colored or busy background
+- **Raised:** A soft shadow. Use it for a featured item, or to lift a card off a colored or busy background
 
 ### Orientation
 - **Vertical:** Picture above the text. Use in grids of two to four cards
@@ -131,10 +131,9 @@ Check these before the page goes live. Each one names who owns it.
 | Border | `border/default` (1px) | None |
 | Shadow | None | `shadow/sm` |
 | Corner radius | 0 | 0 |
-| Card, hover | No change | Shadow deepens one step to `shadow/md` while the pointer is anywhere on the card. Fades over 150ms; instant when the user has reduced motion on |
+| Card, hover | Lifts to the Raised look: the border fades out and `shadow/sm` fades in, while the pointer is anywhere on the card. On hover (devices that can hover) and on keyboard focus (the same trigger as the focus ring). Fades over `motion/duration/base` (200ms), `motion/easing/standard`; instant with reduced motion on | Lifts one more step: `shadow/sm` to `shadow/md`, same trigger and timing |
 | Title, hover | When the pointer is anywhere on the card: `text/accent` with the standard underline (2px, at the font's own underline position, no offset). Fades over 150ms ease-out | Same |
 | Arrow, hover | `icon-color/accent`, together with the title | Same |
-| Animation (proposed) | Photos only, not stickers: the photo grows to 1.04 inside its frame (the frame clips it) on hover, on devices that can hover, and on keyboard focus (the same trigger as the focus ring). `motion/duration/slower` (400ms), `motion/easing/emphasized`. Transform only, so nothing around it shifts. With reduced motion: no motion. The arrow, text and card box never move. Pending the IU accessibility review | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the card (`focus/ring-offset`) | Same |
 
 ### Before and after: sandbox vs. design

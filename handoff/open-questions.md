@@ -111,7 +111,7 @@ The dropdown item's height is bound to `spacing/responsive/2xs` (28 Desktop, 24 
 ### OQ-16 Animation
 The dochub has three kinds of motion, all marked Proposed:
 - 150ms color and underline fades on hover
-- card photos that zoom to 1.04 on hover and keyboard focus (400ms)
+- cards that lift on hover and keyboard focus: Outlined takes the Raised shadow, Raised deepens to `shadow/md` (200ms)
 - a gentle reveal as sections scroll into view: rise 24px and fade, 600ms
 
 All three follow strict rules: nothing moves with reduced motion turned on, hover motion only on devices that can hover, keyboard users see what mouse users see, nothing loops. Your code has almost no animation today.
