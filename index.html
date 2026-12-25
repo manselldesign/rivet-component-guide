@@ -2956,7 +2956,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-header__link{color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;
   font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
-.rvt-header .rvt-dropdown__link:hover,.rvt-header__link:hover{color:var(--rvt-text-accent);text-decoration:none}
+.rvt-header .rvt-dropdown__link:hover,.rvt-header__link:hover{color:var(--rvt-text-accent);text-decoration:underline;text-underline-position:from-font} /* 2026-12-25: same hover as the Sidenav item, text/accent + 2px underline */
 .rvt-header__link[aria-current]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-header__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 /* Header buttons: rvt-button Form, Small (component/button/height-small, 32px), 1px component/button/form-border, component/button/form-text. */
@@ -3059,7 +3059,7 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
 /* Layout example headers follow the rvt-header component (2026-12-14): Desktop spacing/16 under the lockup row and under the nav row (120px in all),
-   nav items with a 20px menu box, hover text/accent with no underline, the current section weight 600. The guide's own header keeps its 12px rows. */
+   nav items with a 20px menu box, hover text/accent + 2px underline (same as the Sidenav, 2026-12-25), the current section weight 600. The guide's own header keeps its 12px rows. */
 @media (min-width:1024px){
   body.is-frame{--header-h:120px}
   body.is-frame .site-header__bar,body.is-frame .site-nav{padding-bottom:var(--rvt-spacing-16)}
@@ -3067,7 +3067,7 @@ body.is-frame .site-header__tools{display:contents}
 body.is-frame .site-nav{align-items:center}
 body.is-frame .site-nav>.rvt-dropdown{height:var(--rvt-spacing-24)}
 body.is-frame .site-nav__link{padding:0}
-body.is-frame .site-nav__link:hover{color:var(--rvt-text-accent);text-decoration:none}
+body.is-frame .site-nav__link:hover{color:var(--rvt-text-accent);text-decoration:underline;text-underline-position:from-font}
 body.is-frame .site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-600)}
 @media (max-width:1023.98px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
 /* Header on tablet and mobile (2026-12-12): the space above the lockup and icons matches the side padding (spacing/16 Mobile, spacing/24 tablet),
