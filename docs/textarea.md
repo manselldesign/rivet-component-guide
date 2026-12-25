@@ -61,7 +61,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
+**Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations.
 
 **Shared rules**
 
@@ -69,7 +69,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Value:** `body/sm/regular` (16 / 24px), `component/input/text`
 - **Resize handle:** readers drag the corner to make the field taller (`resize: vertical`, never shorter than 160px; the width always fills the container). The grip is `rvt-resize-12` (12px), `component/input/icon`, 2px in from the right and bottom, drawn over the browser's own grip
 - **Hover:** the field fills with `background/tint`, with a 150ms ease-out fade
-- **Reduced motion:** when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover fill changes instantly, with no 150ms fade.
+- **Reduced motion:** hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 - **Focus:** 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the field (`focus/ring-offset`)
 - **Disabled:** the field (border, value and grip) at 40% opacity, `cursor: not-allowed`, no hover, focus or resizing. Label, helper text and status message stay at full strength
 - **Label:** `heading/sm/strong` (16 / 20px, weight 700, width 110%), `text/strong`, `text/required` asterisk

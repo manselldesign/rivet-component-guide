@@ -56,7 +56,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
 **Shared rules**
 

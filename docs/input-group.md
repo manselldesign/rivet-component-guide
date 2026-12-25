@@ -62,7 +62,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
+**Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations.
 
 **Shared rules**
 
@@ -76,7 +76,7 @@ Check these before the page goes live. Each one names who owns it.
 | State | Field |
 | --- | --- |
 | **Hover** | Fills with `background/tint`, 150ms ease-out fade. The button keeps its own `rvt-button` hover, and a label keeps its fill |
-| **Reduced motion** | When the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover fill changes instantly, with no 150ms fade. |
+| **Reduced motion** | Hover and focus changes happen instantly. See [Motion](#motion) in Foundations. |
 | **Focus** | Adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the field (`focus/ring-offset`) |
 | **Disabled** | The whole field, button or label included, at 40% opacity, `cursor: not-allowed`, no hover or focus. The label above and helper text stay at full strength |
 

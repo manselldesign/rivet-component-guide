@@ -51,15 +51,8 @@ The intro rises into place once, as it scrolls into view. Proposed until the IU 
 
 | Part | Behavior |
 | --- | --- |
-| Trigger | Starts when it is 10% of a screen from scrolling into view (`IntersectionObserver`, `rootMargin: 0px 0px 10% 0px`). Plays once and never replays on scroll |
 | What moves | The whole intro (eyebrow, title, description and button) rises as one block |
-| Motion | Rises from 24px below and fades in, from `translateY(24px)` and opacity 0 to its resting place, 0.6s, `cubic-bezier(.22, 1, .36, 1)`. Transform and opacity only, so nothing around it shifts |
-| Order | Blocks that come into view together follow in reading order, 0.12s apart, at most 3 steps (0.36s) |
-| Already on screen | Anything on screen when the page opens just shows, with no motion |
-| Jumps and keyboard | After a jump (a link to a section, or find-in-page) and on keyboard focus, it shows at once with no motion |
-| Reduced motion | With `prefers-reduced-motion: reduce`: nothing is hidden, and nothing moves or fades |
-| Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once |
-| Screen readers | Content is in the page from the start, so screen readers read it whether or not it has come in |
+| Everything else | The shared scroll reveal: trigger, motion, order, reduced motion, fallbacks and screen readers. See [Motion](#motion) in Foundations |
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.

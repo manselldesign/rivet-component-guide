@@ -8419,7 +8419,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   let typeMd = null;
   async function renderTextStyles(jumpTo = null) {
     document.title = 'Foundations · Rivet 3 Guide';
-    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Foundations', intro: 'The type scale, page containers and reading widths, theming, and how the tokens are organized.',
+    app.innerHTML = hero({tag: 'Rivet Design System', title: 'Foundations', intro: 'The type scale, page containers and reading widths, theming, motion, form fields, and how the tokens are organized.',
       actions: `<a class="btn" href="#token-changes">Updated token guide${icon('arrowRight')}</a><a class="btn" href="#figma-code-report">Figma vs. code report${icon('arrowRight')}</a><a class="btn" href="#naming-map">Naming map${icon('arrowRight')}</a>`}) + `
       <main class="wrap detail"><article class="doc"><div class="prose" id="prose"><p class="load">Loading…</p></div></article></main>`;
     const prose = document.getElementById('prose');
@@ -8617,7 +8617,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   }
   function drawerHere(section, slug, landing) { drawerAt = {section, slug, landing}; if (drawerEl && drawerEl.classList.contains('is-open')) renderDrawer(); }
 
-  const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details', 'before-after'];
+  const FOUNDATION_SLUGS = ['foundations', 'text-styles', 'token-details', 'before-after', 'motion', 'form-fields'];
   let themePage = null; // the example page whose theme choice is current
   /* A page's hash is #slug, or #slug/section to land on a section of it (like #callout/cms) */
   function hashSlug() { return decodeURIComponent(location.hash.slice(1)).split('/')[0]; }
@@ -8647,7 +8647,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.body.classList.toggle('has-rail', onDoc);
     setRailOpen(false);
     markRail(onDoc ? c.slug : null);
-    if (slug === 'figma-code-report') renderReport(); else if (slug === 'naming-map') renderNamingMap(); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details' ? /^token/i : slug === 'before-after' ? /^before and after/i : null); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
+    if (slug === 'figma-code-report') renderReport(); else if (slug === 'naming-map') renderNamingMap(); else if (slug === 'token-changes') renderTokens(); else if (FOUNDATION_SLUGS.includes(slug)) renderTextStyles(slug === 'token-details' ? /^token/i : slug === 'before-after' ? /^before and after/i : slug === 'motion' ? /^motion$/i : slug === 'form-fields' ? /^form fields$/i : null); else if (slug === 'layouts') renderLayoutsIndex(); else if (slug === 'components') renderIndex(); else if (c) renderDoc(c); else renderHome();
     window.scrollTo(0, 0);
   }
 

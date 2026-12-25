@@ -54,7 +54,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. The button and file chips hug their text.
+**Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations. The button and file chips hug their text.
 
 **Shared rules**
 

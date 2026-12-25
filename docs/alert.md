@@ -67,7 +67,7 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** every alert type fills its container (`width: 100%`); it never shrinks to fit its text. The section it sits in sets the width: the page's text column for Default and Buttons, and the form field (up to 640px) for Inline status messages. The box stays full width while the text inside keeps its own max width (800px description, 500px Inline message), so the close button always sits in the same top-right spot.
 
-Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
+Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
 ### Default and Buttons
 

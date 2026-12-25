@@ -74,7 +74,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-**Width:** the whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges. Each option hugs its text (the click target is the box or circle plus its label); Inline options sit side by side and wrap to the next line, `spacing/12` (12px) between lines.
+**Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations. Each option hugs its text (the click target is the box or circle plus its label); Inline options sit side by side and wrap to the next line, `spacing/12` (12px) between lines.
 
 **Shared rules**
 
@@ -95,7 +95,7 @@ Check these before the page goes live. Each one names who owns it.
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
 | Hover | 150ms ease-out fade. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent-strong`. None when disabled | Same |
-| Reduced motion | When the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the hover change happens instantly, with no 150ms fade. | Same |
+| Reduced motion | Hover and focus changes happen instantly. See [Motion](#motion) in Foundations. | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the circle (`focus/ring-offset`) | Same |
 | Disabled | Circle at 40% opacity, checked or not; text stays at full opacity | Same |
 | Gap, circle to option text | `spacing/8` (8px) | Same |
