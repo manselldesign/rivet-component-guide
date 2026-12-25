@@ -2412,6 +2412,24 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   .rvt-card-contact{--cc-media:64px}
 }
 @media (prefers-reduced-motion:reduce){.rvt-card-contact__hours-panel,.rvt-card-contact__link,.rvt-card-contact__social-link,.rvt-card-contact__social-link svg,.rvt-card-contact__button,.rvt-card-contact__button svg{transition:none}}
+/* ---------- Calm hover (Phase 5b item 4, 2026-12-25; Proposed until the IU accessibility review) ----------
+   Photos in clickable cards (Card, Card – Event, Card – News, Card – Feature) grow to 1.04 inside their frame:
+   on hover, only on devices that can hover, and on keyboard focus (same trigger as the card's focus ring, so a tap never leaves a photo zoomed).
+   motion/duration/slower (400ms), emphasized easing. Reduced motion: nothing moves. Arrows, stickers, text and the card box never move. */
+:is(.rvt-card__media,.rvt-card-event__media,.rvt-card-news__media,.rvt-card-feature__media):has(>img){overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  :is(.rvt-card__image,.rvt-card-event__image,.rvt-card-news__image,.rvt-card-feature__image){transition:transform var(--rvt-motion-duration-slower) var(--rvt-motion-easing-emphasized)}
+  .rvt-card:has(.rvt-card__link:focus-visible) .rvt-card__image,
+  .rvt-card-event:has(.rvt-card-event__link:focus-visible) .rvt-card-event__image,
+  .rvt-card-news:has(.rvt-card-news__link:focus-visible) .rvt-card-news__image,
+  .rvt-card-feature:has(.rvt-card-feature__link:focus-visible) .rvt-card-feature__image{transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .rvt-card:has(.rvt-card__link):hover .rvt-card__image,
+  .rvt-card-event:has(.rvt-card-event__link):hover .rvt-card-event__image,
+  .rvt-card-news:has(.rvt-card-news__link):hover .rvt-card-news__image,
+  .rvt-card-feature:has(.rvt-card-feature__link):hover .rvt-card-feature__image{transform:scale(1.04)}
+}
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------
    Group: label, optional status message (the Inline rvt-alert), optional helper text, then the options. spacing/8 between the label, message and options block;
    helper text sits spacing/4 above the options; stacked options sit spacing/12 apart (wrapped Inline rows too); with a status message the options get spacing/4 more above them (12px from the message).

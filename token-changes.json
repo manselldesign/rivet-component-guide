@@ -408,6 +408,14 @@
     {
       "component": "Open news cards (2026-12-25)",
       "change": "Card - News has one open style (Outlined and Raised retired): no border, shadow, fill or inner padding. Photo to text spacing/24 Desktop, spacing/16 Mobile (was spacing/responsive/xs / spacing/24). Date spacing/16 under its title (was spacing/24), and it no longer lines up across a grid row. Title wraps pretty and sizes to the text column (20px at 290px to 23px from 350px, never above editorial/sm). Arrow spacing/8 after the last word, kept with the last two words in a no-wrap span. Grids of News cards: rows spacing/48 apart (Lead + list keeps spacing/16); beside a side menu, 3 across from 900px of row width. No new tokens."
+    },
+    {
+      "component": "Calm hover (2026-12-25)",
+      "change": "Proposed, pending the IU accessibility review. Card, Card - Event, Card - News and Card - Feature: the photo (not stickers) scales to 1.04 inside its frame on hover (only with @media (hover:hover)) and on keyboard focus (card:has(link:focus-visible)). The photo frame gets overflow:hidden. Transition transform var(--rvt-motion-duration-slower) (400ms) var(--rvt-motion-easing-emphasized), only inside @media (prefers-reduced-motion: no-preference). Arrows, text and the card box never move; the 150ms color and underline fades are unchanged. No new tokens.",
+      "use": {
+        "duration": "--rvt-motion-duration-slower",
+        "easing": "--rvt-motion-easing-emphasized"
+      }
     }
   ],
   "tokens": {
