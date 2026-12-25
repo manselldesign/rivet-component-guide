@@ -179,7 +179,7 @@ Suggestions for how the header's fields could work in the WCMS (Cascade CMS), to
 
 | Field | Type | Required | Note for editors |
 | --- | --- | --- | --- |
-| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Always Light, on every page |
+| **Themeable?** | <span class="rvt-badge rvt-badge--subtle rvt-badge--danger">No</span> | | Always Light in the CMS. The Crimson and Dark themes stay in the component, but editors can't pick them |
 | Header type | Dropdown: Default, App | <span class="rvt-badge">Required</span> | Suggested: Default |
 | ↳ Show buttons? | Checkbox, on | | Default only. The site's main next steps, like "Visit" and "Apply" |
 | ↳ ↳ Buttons, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | <span class="rvt-badge">Required</span> | 1–2 words each. Every page shows them unless it sets its own |
