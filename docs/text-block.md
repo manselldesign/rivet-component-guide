@@ -1,6 +1,25 @@
 # Text block
 
+## What it is
+
 Stacks headings, text and other rows in a section with one simple spacing rule, so layouts and the CMS stay consistent.
+
+- The main text of a Details page or Profile Details page
+- A short process with one or two steps, like how to request a transcript
+- A section that mixes paragraphs with a quote, table or list hub
+- Three compact cards inside a section of text
+
+## When to use it
+
+- Body content on Details and Profile Details pages, inside the 920px text width
+- One section that mixes headings, text and lists with other components, like a table or a quote
+- When editors need to add, remove or reorder rows without choosing any spacing
+
+## When not to use it
+
+- Rows of cards that use the full page width, or more than 12 cards. Use a [Card grid](#card-grid) instead
+- A process with more than two steps. Use the Timeline page
+- A heading over a row of cards. Use the card grid's own intro, so the heading travels with the cards
 
 ## How the spacing works
 
@@ -11,7 +30,9 @@ Stacks headings, text and other rows in a section with one simple spacing rule, 
 - **Mobile is automatic.** The same spacing tokens scale down on small screens
 - **Components keep their own specs.** A table, list hub or quote inside a text block only gets its space above from here
 
-## Row types
+## Types
+
+Each row is one type. Mix them in any order.
 
 - **Section heading:** Opens a section. Can show an optional tag above the title, like a department or topic name
 - **H2:** A main heading inside a section, like "How to apply"
@@ -21,6 +42,14 @@ Stacks headings, text and other rows in a section with one simple spacing rule, 
 - **CTA group:** One or two buttons for the next step
 - **Component rows:** Image hub, quote, note, list hub, table, accordion, stats and cards
 - **Cards:** Three compact cards side by side. Add more rows for up to 12 cards in one grid; more belongs in a card grid layout
+
+## Writing tips
+
+- **Section heading:** Names the topic of the section. Add the optional tag only when a department or topic name helps, like "Financial aid"
+- **H2 and H3:** Short and specific, like "How to apply" and "Transfer students". Use them in order, never to make text bigger
+- **Paragraphs:** Keep them short. Lines stop at 800px so they stay easy to read
+- **Links:** Link text says where it goes
+- **CTA group:** One or two buttons, for the next step only
 
 ## On a page
 

@@ -20,6 +20,10 @@ A stacked list of titles that open to show more, so readers read only what they 
 - To move between separate views of the same content. Use tabs instead
 - Content readers compare side by side. Show it all at once
 
+## Types
+
+One type. Desktop and Mobile work the same way; only the title is smaller on Mobile (18px instead of 20px).
+
 ## States
 
 - **Closed:** Shows the title and a plus icon

@@ -1,7 +1,5 @@
 # Card grid
 
-A row of cards of one kind, with an optional intro. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
-
 > [!note] New grid types for Feature and News cards
 > Two new grid types break up pages that would otherwise be rows of same-size cards. Each works with one card type only:
 > - **Dynamic:** Feature cards only
@@ -9,7 +7,29 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 >
 > Every other card type uses 2, 3 or 4 across.
 
-## What it holds
+## What it is
+
+A row of cards of one kind, with an optional intro. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
+
+- Majors in an area of study, three across
+- Upcoming events or news on a Card Grid page
+- Academics, Campus life and Admissions near the top of the home page
+- Related content at the bottom of a Details page
+
+## When to use it
+
+- A set of equal choices people compare, like student services or admissions counselors
+- A page that's mostly cards, like a Card Grid page of events
+- A few big highlights or one top story with recent ones, using Dynamic or Lead + list
+
+## When not to use it
+
+- More than 12 cards. Add a second grid with its own heading, or use a Card Grid page
+- Cards of different kinds. Each grid holds one card type
+- A contact card. It has its own spot in the footer block
+- A heading with no cards. Use a [Section intro](#section-intro-default)
+
+### What it holds
 
 - **Intro, optional:** an eyebrow, a title, a short description and a link, above the cards. It's the [Section intro](#section-intro-default) placed inside the grid, so section headings match across the page. The intro sets its own alignment (Left or Centered) and link; the grid only turns it on or off
 - **Grid type:** how the cards are arranged. 2 across, 3 across, 4 across, Dynamic (Feature cards only) or Lead + list (News cards only)
@@ -48,6 +68,14 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 - **Beside a side menu, 2 across at most.** A leftover card sits on its own row, left-aligned, the same width as the others. News cards are the exception: 3 across when there's room
 - **Themeable:** the grid picks its theme (Light, Dark or Crimson). The cards inside follow it
 - **Related content** in the footer block is always a grid of two Default cards that show only the tag and the title
+
+## Writing tips
+
+- **Intro title:** Says what the cards are, like "Upcoming events" or "Related content". Under 40 characters
+- **Intro description:** Two short sentences at most
+- **Intro button:** Says where it goes, like "See all events"
+- **Links:** Link every card in a grid, or none. Default and Compact cards with no link work for facts, like program benefits
+- **Cards:** Follow the writing tips on each card's own page
 
 ## On a page
 
