@@ -424,6 +424,15 @@
       "status": "ready-for-dev",
       "updated": "2026-12-20",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=4331-11889"
+    },
+    {
+      "slug": "form",
+      "name": "Form",
+      "summary": "A panel that gathers the details an office needs, like a parking permit request, in titled sections with a button to send them.",
+      "status": "ready-for-dev",
+      "note": "Internal use only",
+      "updated": "2026-12-26",
+      "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=11795-14096"
     }
   ]
 }
