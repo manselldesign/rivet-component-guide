@@ -3419,17 +3419,17 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    One left-aligned column; all text text/brand. The side padding in Figma is the layout gutter: in a layout the background runs edge to edge
    and the content sits in the page container (.wrap); on its own the quote sits flush left with the main content.
    The icon or avatar sits closer to the quote than the quote sits to the name (2026-12-01): Impact 8px closer, Compact 4px closer.
-   Compact (default): icon 64 x 48, avatar 80px; spacing/20 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
+   Compact (default, 2026-12-26): icon 53 x 40, avatar 64px; spacing/16 from icon or avatar to quote (spacing/20 from the icon on Mobile), spacing/20 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
    Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/responsive/xs (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 29 / 32 on Mobile), up to 1160px wide.
    Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon-color/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
 /* 2026-12-04: no outside padding (matches the library). The page sets the space around it: a colour band, or the normal section gaps. */
 .rvt-quote{padding-block:0;background:var(--rvt-background-default);color:var(--rvt-text-brand)}
 .rvt-quote__inner{display:flex;flex-direction:column;align-items:flex-start}
-.rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-20)}
-.rvt-quote__icon{display:block;flex:none;width:64px;height:48px;fill:none;stroke:var(--rvt-icon-color-brand);stroke-width:2;overflow:visible}
+.rvt-quote__inner>.rvt-quote__icon,.rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
+.rvt-quote__icon{display:block;flex:none;width:53px;height:40px;fill:none;stroke:var(--rvt-icon-color-brand);stroke-width:2;overflow:visible}
 .rvt-quote__icon path{vector-effect:non-scaling-stroke}
-.rvt-quote__avatar{--avatar-size:80px}
-.rvt-quote__text{margin:0 0 var(--rvt-spacing-24);max-width:985px;font:var(--rvt-font-editorial-md-strong);color:var(--rvt-text-brand)}
+.rvt-quote__avatar{--avatar-size:64px}
+.rvt-quote__text{margin:0 0 var(--rvt-spacing-20);max-width:985px;font:var(--rvt-font-editorial-md-strong);color:var(--rvt-text-brand)}
 .rvt-quote__by{margin:0}
 .rvt-quote__name{display:block;font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
 .rvt-quote__title{display:block;font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded)}
@@ -3525,6 +3525,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-quote__icon,.rvt-quote--impact .rvt-quote__icon{width:53px;height:40px}
   .rvt-quote__avatar,.rvt-quote--impact .rvt-quote__avatar{--avatar-size:64px}
   .rvt-quote--impact .rvt-quote__inner>.rvt-quote__icon,.rvt-quote--impact .rvt-quote__inner>.rvt-quote__avatar{margin-bottom:var(--rvt-spacing-16)}
+  .rvt-quote:not(.rvt-quote--impact):not(.rvt-quote--lp-rail) .rvt-quote__inner>.rvt-quote__icon{margin-bottom:var(--rvt-spacing-20)} /* Compact, Mobile: the icon sits 20 from the quote (Figma) */
   .rvt-table tbody th,.rvt-table tbody td{padding-block:var(--rvt-spacing-20)}
   .rvt-table tbody th{font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);position:sticky;left:0;z-index:1;width:140px;min-width:140px;box-sizing:border-box;border-right:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
   .rvt-table thead th:first-child{position:sticky;left:0;z-index:2;width:140px;min-width:140px;box-sizing:border-box}
