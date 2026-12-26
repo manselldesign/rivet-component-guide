@@ -4,7 +4,7 @@ Decisions that are yours to make. Each one lists what Figma has, what code has (
 
 - **How to answer:** reply with the question number (OQ-01, OQ-02 …) and your choice. Design records it here and, after you hand back, renames Figma to match.
 - **Until you decide:** build Figma's values. Names are yours either way.
-- Figma read 12/25/26. Questions about things the design doesn't show yet (disabled and read-only states, long text, empty and loading lists, layering) are being checked page by page and will be added in a section at the end.
+- Figma read 12/25/26. Things the design didn't show (disabled and read-only states, long text, empty and loading lists, layering, motion) are in the last section, "Not in the design yet" (OQ-47 on).
 
 ## Sizes and units
 
@@ -172,4 +172,9 @@ Figma icon, sticker and social platform picks map to `name` on `<rvt-icon>` (`<r
 
 ## Not in the design yet
 
-Being checked page by page (disabled and read-only states, long text, empty and loading lists, layering). Each gap found is added here as its own question.
+Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering, motion). Design decided each one on 12/26/26 (**Design decided**). Build these unless you see a problem; reply with the number if you do. Figma and the dochub spec pages pick them up next.
+
+### OQ-47 Disabled: only where Figma has it
+Figma has a Disabled look on Button, Link, Text input, Select input, Textarea, Input group, File input, Switch, Checkbox and Radio. Nothing else has one.
+
+**Design decided:** no disabled state anywhere else. Tabs, Accordion, Disclosure, Dropdown menu items, Subnav, Pagination, cards, heroes and every other content part leave out anything that can't be used, instead of greying it out (Pagination already hides First and Back on page 1). A Button inside another component (Dialog, Alert, the Dropdown button) keeps Button's Disabled look.
