@@ -140,7 +140,7 @@ Code has one `rvt-card` and one `rvt-hero`. Figma has six card kinds (Default, C
 Figma icon, sticker and social platform picks map to `name` on `<rvt-icon>` (`<rvt-icon name="bluesky">`). Confirm `name` is the attribute you want.
 
 ### OQ-20 Small notes for when you build
-- **Hero – Split** stays a variant, not an on/off toggle: without a list hub its text is centered; with one, it's bottom-aligned. A toggle can't change alignment.
+- **Hero – Split** stays a variant, not an on/off toggle (design decided 12/26/26): without a list hub its text is centered; with one, it's bottom-aligned. A toggle can't change alignment. Figma shows the True/False variant to designers as a switch anyway; in code it's just whether the list hub is in the HTML.
 - **Subnav** "Has icons" is one Figma setting, but in code each item has its own icon or not.
 - **Sidenav – Drilldown** focus rings use `border/accent` in Figma (it's a prototype), not the `focus/*` tokens.
 - **Image hub** intro links: the spec and Figma disagree on the focus ring offset. Figma wins until the spec is fixed.
@@ -180,7 +180,7 @@ Figma icon, sticker and social platform picks map to `name` on `<rvt-icon>` (`<r
 
 ## Not in the design yet
 
-Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering, motion). Design decided each one on 12/26/26 (**Design decided**). Build these unless you see a problem; reply with the number if you do. Figma and the dochub spec pages pick them up next.
+Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering). Design decided each one on 12/26/26 (**Design decided**). Motion is in OQ-16. Build these unless you see a problem; reply with the number if you do. Figma and the dochub spec pages pick them up next.
 
 ### OQ-47 Disabled: only where Figma has it
 Figma has a Disabled look on Button, Link, Text input, Select input, Textarea, Input group, File input, Switch, Checkbox and Radio. Nothing else has one.

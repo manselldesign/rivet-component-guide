@@ -2445,6 +2445,57 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   .rvt-card-event--raised:has(.rvt-card-event__link):hover,
   .rvt-card-profile--raised:has(.rvt-card-profile__link:hover){box-shadow:var(--lift-border-off),var(--lift-md)}
 }
+/* ---------- rvt-form (Form page example, Developer spec checklist) ----------
+   A panel: header (sticker, title, description), then the body: optional alert, the sections, the buttons.
+   Surface background/raised + shadow/lg, no radius. Header Plain: 1px border/default line below, drawn inside so it adds no height.
+   Header Filled: component/hero/background band, title and description text/on-brand-fixed.
+   Spacing is top-only, like the build: each part carries the space above it, so sections and fields can be added, removed or reordered.
+   Desktop: header spacing/responsive/2xl top and sides, spacing/responsive/lg bottom; body spacing/responsive/2xl all sides.
+   Mobile (under 768px): sides drop to spacing/24; the responsive tokens shrink on their own. */
+.rvt-form{display:block;min-width:0;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-lg);color:var(--rvt-text-default)}
+.rvt-form__header{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);
+  padding:var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-responsive-lg);
+  box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default)}
+.rvt-form--filled .rvt-form__header{background:var(--rvt-component-hero-background);box-shadow:none}
+/* Sticker: Crimson art with its white fill, on the round brand container. 80px, 64px on Mobile. */
+.rvt-form__sticker{display:block;flex:none;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
+.rvt-form__sticker svg{display:block;width:100%;height:100%}
+.rvt-form__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-form__sticker .art{fill:currentColor}
+.rvt-form__titles{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-form__title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-form__desc{margin:0;max-width:var(--rvt-layout-reading-width);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form--filled .rvt-form__title,.rvt-form--filled .rvt-form__desc{color:var(--rvt-text-on-brand-fixed)}
+/* Body: alert, sections and buttons spacing/responsive/lg apart (48px, 36px on Mobile). */
+.rvt-form__body{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-lg);padding:var(--rvt-spacing-responsive-2xl)}
+.rvt-form__body>.rvt-alert{margin:0}
+.rvt-form__sections{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-2xl)}
+/* Section: a fieldset whose legend holds the section title. Note spacing/16 below the title, required-field note spacing/8 below the note,
+   subsection spacing/24 below the header; subsection title to the first field spacing/16; fields spacing/responsive/xs apart. */
+.rvt-form__section{min-width:0;margin:0;padding:0;border:0}
+.rvt-form__legend{display:block;width:100%;margin:0;padding:0}
+.rvt-form__section-title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form__note{margin:var(--rvt-spacing-16) 0 0;max-width:var(--rvt-layout-reading-width);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form__required-note{margin:var(--rvt-spacing-8) 0 0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-component-required-field);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  /* The real Roboto Flex slant (slnt -10), not the browser's italic */
+  font-style:oblique 10deg;font-variation-settings:"slnt" var(--rvt-font-slant-standard)}
+.rvt-form__required-mark{color:var(--rvt-text-required);font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-style:normal;font-variation-settings:normal}
+.rvt-form__subsection{margin:var(--rvt-spacing-24) 0 0}
+.rvt-form__subsection-title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form__fields{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-xs);margin:var(--rvt-spacing-16) 0 0}
+/* Buttons: Large, primary then secondary, spacing/16 apart. Each hugs its label; on a narrow form they wrap to a new line, spacing/16 apart. */
+.rvt-form__actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-16)}
+@media (max-width:767px){
+  .rvt-form__header{padding-left:var(--rvt-spacing-24);padding-right:var(--rvt-spacing-24)}
+  .rvt-form__body{padding-left:var(--rvt-spacing-24);padding-right:var(--rvt-spacing-24)}
+  .rvt-form__sticker{width:64px;height:64px}
+}
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------
    Group: label, optional status message (the Inline rvt-alert), optional helper text, then the options. spacing/8 between the label, message and options block;
    helper text sits spacing/4 above the options; stacked options sit spacing/12 apart (wrapped Inline rows too); with a status message the options get spacing/4 more above them (12px from the message).
@@ -5243,6 +5294,69 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     'label-append': {kind: 'label', side: 'append', label: 'IU email address:', value: 'jdoe', type: 'text', fixed: '@iu.edu', auto: 'username'},
     'label-prepend': {kind: 'label', side: 'prepend', label: 'Website:', value: 'admissions.indiana.edu', type: 'text', fixed: 'https://', auto: 'url'}
   };
+  /* rvt-form example: a parking permit request, built from the dochub's own field builders (text input, select, radio, checkbox, textarea),
+     the Default alert and Large buttons. Header type is the dropdown (Plain, Filled). Each field gets its own id; the sticker is the
+     Rivet parking-pass-iu sticker (★Rivet 3 Stickers, stickers/rivet-stickers.json). */
+  const FORM_STICKER = `<g transform="matrix(3.168 0 0 3.168 -10647.9871 -666.0001)"><path d="M3368.72 215.28H3378.82V218.436H3374.88L3374.78 218.31C3374.55 218.003 3374.18 217.805 3373.77 217.805C3373.07 217.805 3372.51 218.37 3372.51 219.068C3372.51 219.765 3373.07 220.33 3373.77 220.33C3374.18 220.33 3374.55 220.133 3374.78 219.825L3374.88 219.699H3378.82V230.432H3368.72V215.28Z" class="fill"/><path d="M3373.45 226.328V222.224H3374.09V226.328H3375.35V223.171H3375.98V226.644L3375.66 226.959H3374.09V228.222H3373.45V226.959H3371.88L3371.56 226.644V223.171H3372.19V226.328H3373.45Z" class="art"/><path d="M3368.72 215.28H3378.82V218.436H3374.88L3374.78 218.31C3374.55 218.003 3374.18 217.805 3373.77 217.805C3373.07 217.805 3372.51 218.37 3372.51 219.068C3372.51 219.765 3373.07 220.33 3373.77 220.33C3374.18 220.33 3374.55 220.133 3374.78 219.825L3374.88 219.699H3378.82V230.432H3368.72V215.28ZM3378.19 215.911V217.805H3375.18C3374.84 217.418 3374.33 217.174 3373.77 217.174C3372.72 217.174 3371.88 218.022 3371.88 219.068C3371.88 220.114 3372.72 220.962 3373.77 220.962C3374.33 220.962 3374.84 220.717 3375.18 220.33H3378.19V229.8H3369.35V215.911H3378.19Z" fill-rule="evenodd" clip-rule="evenodd" class="art"/></g>`;
+  const FORM = {
+    title: 'Request a student parking permit',
+    desc: 'For IU Bloomington students who park on campus. Have your license plate and vehicle registration ready.',
+    alert: {status: 'warning', word: 'Warning', glyph: 'minus', title: 'Fall permits go on sale August 4',
+      desc: 'Requests sent before then are for summer parking only.',
+      list: ['Summer permits end August 15', 'Fall permits start August 16', 'Refunds take 7 to 10 business days']},
+    sections: [
+      {title: 'Your details', note: 'We only use these details to issue your permit and contact you about it.', required: true,
+        subtitle: 'Contact information', fields: [
+          f => uniqField(textInput({status: 'default', required: true, label: 'University ID', value: '', inputmode: 'numeric', helper: '10 digits, no spaces.'}, 'lg'), 'ti-lg-default', f),
+          f => uniqField(textInput({status: 'default', required: true, type: 'email', label: 'IU email address', value: '', autocomplete: 'email', helper: 'We send your permit receipt here.'}, 'lg'), 'ti-lg-default', f),
+          f => uniqField(selectInput({status: 'default', required: true, label: 'Where do you live?', helper: 'This sets which permits you can buy.',
+            options: ['Select one', 'Residence hall', 'Off-campus housing', 'At home, commuting']}, 'lg'), 'si-lg-default', f)
+        ]},
+      {title: 'Your vehicle', subtitle: 'Vehicle details', fields: [
+          f => uniqField(textInput({status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'License plate', value: 'ABC 123',
+            message: 'Enter your plate without spaces, like ABC123.', helper: 'Letters and numbers only.'}, 'lg'), 'ti-lg-danger', f),
+          f => uniqField(selectInput({status: 'warning', word: 'Warning', glyph: 'minus', required: true, label: 'State on your plate',
+            message: 'Out-of-state plates need a copy of your registration.', helper: 'Pick the state your car is registered in.',
+            options: ['Illinois', 'Indiana', 'Kentucky', 'Michigan', 'Ohio']}, 'lg'), 'si-lg-warning', f),
+          f => uniqField(textInput({status: 'default', label: 'Make and model', value: '', helper: 'Like Honda Civic.'}, 'lg'), 'ti-lg-default', f)
+        ]},
+      {title: 'Your permit', subtitle: 'Permit choice', fields: [
+          f => uniqField(radioGroup({status: 'default', required: true, label: 'Which permit do you need?', helper: 'You can switch permits once each term.',
+            stacked: [['Commuter', {checked: true, desc: 'Park in any commuter lot on campus.'}], ['Residence hall', {desc: 'Park in the lot assigned to your hall.'}], ['Motorcycle']]}, 'default'), 'rd-default-default', f),
+          f => uniqField(textareaEl({status: 'default', label: 'Anything we should know?', value: '', maxlength: 300,
+            helper: 'Like an accessible parking need. 300 characters max.'}), 'ta-default', f),
+          f => uniqField(checkboxGroup({status: 'default', required: true, label: 'Parking rules',
+            stacked: [['I have read the IU Bloomington parking rules']]}, 'default'), 'cb-default-default', f)
+        ]}
+    ],
+    primary: 'Submit request', secondary: 'Save draft'
+  };
+  /* The builders name ids after their status; give every field its own so labels, messages and helper text stay paired. */
+  const uniqField = (html, prefix, id) => html.split(prefix).join(id);
+  const formEl = header => `<form class="rvt-form${header === 'filled' ? ' rvt-form--filled' : ''}" aria-labelledby="form-title" novalidate>
+      <div class="rvt-form__header">
+        <span class="rvt-form__sticker" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false">${FORM_STICKER}</svg></span>
+        <div class="rvt-form__titles">
+          <h3 class="rvt-form__title" id="form-title">${esc(FORM.title)}</h3>
+          <p class="rvt-form__desc">${esc(FORM.desc)}</p>
+        </div>
+      </div>
+      <div class="rvt-form__body">
+        ${alertBlock(FORM.alert, false)}
+        <div class="rvt-form__sections">${FORM.sections.map((sec, i) => `
+          <fieldset class="rvt-form__section">
+            <legend class="rvt-form__legend"><h4 class="rvt-form__section-title">${esc(sec.title)}</h4></legend>
+            ${sec.note ? `<p class="rvt-form__note">${esc(sec.note)}</p>` : ''}
+            ${sec.required ? '<p class="rvt-form__required-note"><span class="rvt-form__required-mark" aria-hidden="true">*</span> Indicates a required field.</p>' : ''}
+            <div class="rvt-form__subsection">
+              ${sec.subtitle ? `<h5 class="rvt-form__subsection-title">${esc(sec.subtitle)}</h5>` : ''}
+              <div class="rvt-form__fields">${sec.fields.map((fn, j) => fn(`form-s${i + 1}-f${j + 1}`)).join('')}</div>
+            </div>
+          </fieldset>`).join('')}
+        </div>
+        <div class="rvt-form__actions">${buttonEl('strong', 'lg', {label: FORM.primary})}${buttonEl('normal', 'lg', {label: FORM.secondary})}</div>
+      </div>
+    </form>`;
   const inputGroupEl = (typeId, size, i) => {
     const t = IG[typeId] || IG['button-append'];
     const id = `ig-${typeId}-${size.id}`;
@@ -6565,6 +6679,17 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           ${DIALOGS.map(d => dialogEl(d, 'modal')).join('')}`
         : `<div class="rvt-dialog-stack">${DIALOGS.map(d => dialogEl(d, 'default')).join('')}</div>`,
       wire: wireDialogs
+    },
+    /* rvt-form: Header type is the dropdown (Plain, Filled), in Figma order. The fields are real controls; the form never sends. */
+    form: {
+      maxWidth: 768, // Figma _rvt-form, Breakpoint=Desktop frame width (fields fill its 640px column)
+      variantLabel: 'Select type', // the dropdown picks the Header type
+      variants: [
+        {id: 'plain', label: 'Plain'},
+        {id: 'filled', label: 'Filled'}
+      ],
+      html: header => formEl(header === 'filled' ? 'filled' : 'plain'),
+      wire: stage => stage.querySelectorAll('form.rvt-form').forEach(f => f.addEventListener('submit', e => e.preventDefault()))
     },
     /* rvt-file-input: Type is the dropdown (No file yet, File picked). Choose file opens the real file picker; remove a chip to drop a file.
        Like every form control it fills its container, capped at the 640px form column (Figma Breakpoint=Desktop frames are 640 wide, 2026-12-01); the button and file chips hug their text. */
