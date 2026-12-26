@@ -36,24 +36,22 @@
 		--rvt-type-size-responsive-23-26: round(nearest, clamp(23px, calc(23px + (var(--rvt-fluid-width) - 375px) * 0.0046225), 26px), 1px); /* 23 Mobile → 26 Desktop */
 		--rvt-type-size-responsive-23-29: round(nearest, clamp(23px, calc(23px + (var(--rvt-fluid-width) - 375px) * 0.0092450), 29px), 1px); /* 23 Mobile → 29 Desktop */
 		--rvt-type-size-responsive-23-36: round(nearest, clamp(23px, calc(23px + (var(--rvt-fluid-width) - 375px) * 0.0200308), 36px), 1px); /* 23 Mobile → 36 Desktop */
+		--rvt-type-size-responsive-23-42: round(nearest, clamp(23px, calc(23px + (var(--rvt-fluid-width) - 375px) * 0.0292758), 42px), 1px); /* 23 Mobile → 42 Desktop */
 		--rvt-type-size-responsive-26-29: round(nearest, clamp(26px, calc(26px + (var(--rvt-fluid-width) - 375px) * 0.0046225), 29px), 1px); /* 26 Mobile → 29 Desktop */
 		--rvt-type-size-responsive-29-48: round(nearest, clamp(29px, calc(29px + (var(--rvt-fluid-width) - 375px) * 0.0292758), 48px), 1px); /* 29 Mobile → 48 Desktop */
-		--rvt-type-size-responsive-36-54: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0277350), 54px), 1px); /* 36 Mobile → 54 Desktop */
+		--rvt-type-size-responsive-29-54: round(nearest, clamp(29px, calc(29px + (var(--rvt-fluid-width) - 375px) * 0.0385208), 54px), 1px); /* 29 Mobile → 54 Desktop */
 		--rvt-type-size-responsive-36-68: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0493066), 68px), 1px); /* 36 Mobile → 68 Desktop */
-		--rvt-type-size-responsive-36-80: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0677966), 80px), 1px); /* 36 Mobile → 80 Desktop */
 		--rvt-type-line-height-responsive-24-28: round(nearest, clamp(24px, calc(24px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 28px), 1px); /* 24 Mobile → 28 Desktop */
 		--rvt-type-line-height-responsive-24-32: round(nearest, clamp(24px, calc(24px + (var(--rvt-fluid-width) - 375px) * 0.0123267), 32px), 1px); /* 24 Mobile → 32 Desktop */
 		--rvt-type-line-height-responsive-28-32: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 32px), 1px); /* 28 Mobile → 32 Desktop */
 		--rvt-type-line-height-responsive-28-36: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0123267), 36px), 1px); /* 28 Mobile → 36 Desktop */
 		--rvt-type-line-height-responsive-28-40: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0184900), 40px), 1px); /* 28 Mobile → 40 Desktop */
+		--rvt-type-line-height-responsive-28-48: round(nearest, clamp(28px, calc(28px + (var(--rvt-fluid-width) - 375px) * 0.0308166), 48px), 1px); /* 28 Mobile → 48 Desktop */
 		--rvt-type-line-height-responsive-32-36: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 36px), 1px); /* 32 Mobile → 36 Desktop */
-		--rvt-type-line-height-responsive-32-48: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0246533), 48px), 1px); /* 32 Mobile → 48 Desktop */
 		--rvt-type-line-height-responsive-32-52: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0308166), 52px), 1px); /* 32 Mobile → 52 Desktop */
 		--rvt-type-line-height-responsive-32-56: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0369800), 56px), 1px); /* 32 Mobile → 56 Desktop */
 		--rvt-type-line-height-responsive-36-40: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0061633), 40px), 1px); /* 36 Mobile → 40 Desktop */
-		--rvt-type-line-height-responsive-36-56: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0308166), 56px), 1px); /* 36 Mobile → 56 Desktop */
 		--rvt-type-line-height-responsive-36-68: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0493066), 68px), 1px); /* 36 Mobile → 68 Desktop */
-		--rvt-type-line-height-responsive-36-80: round(nearest, clamp(36px, calc(36px + (var(--rvt-fluid-width) - 375px) * 0.0677966), 80px), 1px); /* 36 Mobile → 80 Desktop */
 		--rvt-type-paragraph-spacing-md: round(nearest, clamp(24px, calc(24px + (var(--rvt-fluid-width) - 375px) * 0.0123267), 32px), 1px); /* 24 Mobile → 32 Desktop */
 		--rvt-type-paragraph-spacing-lg: round(nearest, clamp(32px, calc(32px + (var(--rvt-fluid-width) - 375px) * 0.0123267), 40px), 1px); /* 32 Mobile → 40 Desktop */
 	}

@@ -90,8 +90,8 @@ Disabled: none. Leave out any link with no page behind it; never show it faded.
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Intro text | `editorial/xl/strong` (54 / 56px, weight 600), `text/brand` | `editorial/xl/strong` (36 / 36px, weight 600), `text/brand` |
-| Intro links | `link/serif-xl/strong` (54 / 56px, weight 600), `text/accent`, 4px underline (7.5% of the text size, whole pixels). Same size, line height and weight as the intro text | `link/serif-xl/strong` (36 / 36px, weight 600), `text/accent`, 3px underline. Same as the intro text |
+| Intro text | `editorial/xl/strong` (54 / 56px, weight 600), `text/brand` | `editorial/xl/strong` (29 / 32px, weight 600), `text/brand` |
+| Intro links | `link/serif-xl/strong` (54 / 56px, weight 600), `text/accent`, 4px underline (7.5% of the text size, whole pixels). Same size, line height and weight as the intro text | `link/serif-xl/strong` (29 / 32px, weight 600), `text/accent`, 3px underline. Same as the intro text |
 | Intro links, hover | `text/brand-strong`, underline thickens to 6px (11% of the text size, whole pixels), 150ms ease-out (no motion when reduced motion is on) | Same, 4px |
 | Intro links, focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) | Same |
 | Gap, intro to images | `spacing/responsive/lg` (48px), below intro | `spacing/responsive/lg` (36px), below intro |
@@ -106,7 +106,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Intro text weight** | 350 (`--rvt-font-36-fluid-serif` uses `--rvt-font-weight-normal`) | 600 (`font/weight/600`) for the whole intro | Set the weight to bold after the `font` shorthand, not just on the link |
-| **Intro line height, Mobile** | 40px at the smallest (`--rvt-size-40-56`), 41.6px at 375px | 36px on Mobile, 56px on Desktop (`type/line-height/responsive/36-56`, not in Rivet core yet) | Add a fluid 36 to 56px line height to Rivet tokens |
+| **Intro line height, Mobile** | 40px at the smallest (`--rvt-size-40-56`), 41.6px at 375px | 32px on Mobile, 56px on Desktop (`type/line-height/responsive/32-56`, not in Rivet core yet) | Add a fluid 32 to 56px line height to Rivet tokens |
 | **Intro max width** | 45ch (`--rvt-line-length-short`), about 1361px at 54px, so it never limits the width | 1160px (not in Rivet core yet) | Cap the intro at 1160px; add a line-length token to Rivet tokens |
 | **Intro links, hover underline** | Stays 4px (`0.075em`) | Thickens to 6px on Desktop, 4px on Mobile (11% of the text size, whole pixels) | Add the hover thickness |
 | **Intro links, hover motion** | None (`transition: all` at 0s) | 150ms ease-out, no motion when reduced motion is on | Animate the color and underline |

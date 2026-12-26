@@ -30,7 +30,7 @@ The large banner at the top of a landing page, with the headline and intro on on
 - **Second button:** Add it only when there's a real second action
 
 ## Writing tips
-- **Headline:** Under 40 characters
+- **Headline:** 50 characters or fewer. The CMS stops at 50, because long all-caps text is hard to read
 - **Intro:** One short paragraph
 - **List hub:** No more than 5 links
 - **List hub links:** A few words each, like "Tuition and aid"
@@ -72,7 +72,7 @@ Disabled: none. If a button or link has no page to go to yet, leave it out; neve
 | Text column, with list hub | Text sits at the bottom of the column, `spacing/responsive/4xl` top (96px); the list hub follows | Stacked |
 | Text column, without list hub | Text is centered in the column, `spacing/responsive/lg` top and bottom (48px) | Stacked |
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
-| Headline | `display/lg/caps` (48 / 48px, weight 825, width 100% `font/width/normal`, `(code) font/axes/display-caps`, uppercase), `text/brand`. Fluid: 29px at 375px of hero width to 48px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (29 / 32, 38 / 40, 48 / 48px) | `display/lg/caps` (29 / 32px) at 375px |
+| Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `font/width/normal`, `(code) font/axes/display-caps`, uppercase), `text/brand`. Fluid: 29px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height equals the size, rounded up to the 4px grid (29 / 32, 42 / 44, 54 / 56px) | `display/xl/caps` (29 / 32px) at 375px |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/24` above (24px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
 | Buttons | Side by side, `spacing/responsive/lg` above (48px), `spacing/16` gap (16px), wrapping when the column is narrow; `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked, each button hugs its label, left aligned, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
 | Photo | 4:5. `spacing/responsive/md` top and bottom (40px), `spacing/responsive/2xl` left (64px). Sits at the bottom with list hub, centered without. The photo sets the hero's height | `spacing/responsive/xs` above (24px), full width, 4:5 |
@@ -95,7 +95,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
 | **Buttons** | 40px action links | Large link, 48px | Use 48px links in every hero |
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
-| **Headline** | 54/56 caps | `display/lg/caps` 48/48 (29/32 mobile) | Smaller headline: Split is smaller than Feature and Statement |
+| **Headline** | 54/56 caps | `display/xl/caps` 54/56 (29/32 mobile) | Same desktop size as the sandbox and Hero – Feature; 29/32 on mobile |
 | **Title to intro** | 20px | 24px | Increase |
 | **Space above buttons** | 40px | 48px desktop, 36px mobile (`spacing/responsive/lg`) | Increase |
 | **Image column** | 614x768, no padding | 4:5 photo, 681x851 at the 1536px container: 745px photo column with 64px left padding (`spacing/responsive/2xl`), no outer padding | Larger 4:5 photo with 64px left padding |

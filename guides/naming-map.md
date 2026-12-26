@@ -276,7 +276,6 @@ Code: `rvt-hero` (v2, classes today). [Hero – Statement page](#hero-statement)
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
 | Layout | Triple image, Double image, Single image | How many images are inside | No attribute |
-| Headline length | Short, Long | The headline's character count, checked in code | No attribute |
 
 ### Image hub
 

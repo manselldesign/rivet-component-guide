@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -54,10 +54,9 @@
     },
     {
       "component": "Hero – Statement",
-      "change": "Headline size and full-bleed photos (2026-12-11). Headlines of 40 characters or fewer use the new display/3xl/caps (80/80 desktop, 36/36 mobile); longer ones keep display/2xl/caps. The component counts the characters and adds rvt-hero-statement--title-lg. Photos run past the page gutter to the window edge (or the side menu's edge), up to 2560px wide and 720px tall.",
+      "change": "One headline size (2026-12-26, replaces the 2026-12-11 length rule): display/2xl/caps (68/68 desktop, 36/36 mobile) at any length; the CMS stops all-caps hero headlines at 50 characters. Full-bleed photos (2026-12-11).",
       "use": {
-        "headline (40 characters or fewer)": "--rvt-font-display-3xl-caps",
-        "headline (41 or more)": "--rvt-font-display-2xl-caps"
+        "headline": "--rvt-font-display-2xl-caps"
       }
     },
     {
@@ -418,6 +417,28 @@
       "use": {
         "rise": "translateY(24px), 600ms, cubic-bezier(.22, 1, .36, 1)",
         "stagger": "120ms, max 3 steps"
+      }
+    },
+    {
+      "component": "Hero – Callout, Hero – Profile, Hero – Split, Hero – Feature",
+      "change": "Page hero titles one size on every page (2026-12-26): Callout title and Profile name use display/xl/strong, Split and Feature use display/xl/caps, all 54/56 desktop and 29/32 mobile. display/lg/caps and display/3xl/caps are retired.",
+      "use": {
+        "Callout title, Profile name": "--rvt-font-display-xl-strong",
+        "Split and Feature headline": "--rvt-font-display-xl-caps"
+      }
+    },
+    {
+      "component": "Section intro, List hub, Card grid intro, Form title",
+      "change": "Section headings one step bigger on desktop (2026-12-26): display/md/strong is now 42/48 desktop, 23/28 mobile (was 36/40).",
+      "use": {
+        "title": "--rvt-font-display-md-strong"
+      }
+    },
+    {
+      "component": "Image hub intro, Quote (Impact)",
+      "change": "Large serif text matches the other xl styles on mobile (2026-12-26): editorial/xl/strong and link/serif-xl/strong are 29/32 mobile (was 36/36); desktop stays 54/56. editorial/lg/strong is retired.",
+      "use": {
+        "intro, quote": "--rvt-font-editorial-xl-strong"
       }
     }
   ],
@@ -2938,34 +2959,6 @@
         "note": "Each Figma text style becomes one --rvt-font-* shorthand (font: weight size/line-height family). The shorthand never carries width or extra axes: 'spec' lists every axis the style uses in Figma (width, ytas, ytlc, slant) and 'alsoSet' is exactly what to declare after the shorthand (font-stretch, font-variation-settings, letter-spacing, text-transform, text-decoration). Declare font-stretch after the shorthand, which resets it. 'rename' = same values as today's code token; 'rename + value change' = closest code token, valueChanges lists what moves to Figma's spec; 'add' = no code token yet.",
         "styles": [
           {
-            "name": "display/3xl/caps",
-            "css": "--rvt-font-display-3xl-caps",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 825,
-              "width": 100,
-              "size": {
-                "desktop": 80,
-                "mobile": 36
-              },
-              "lineHeight": {
-                "desktop": 80,
-                "mobile": 36
-              },
-              "textTransform": "uppercase",
-              "slant": -10
-            },
-            "codeToday": null,
-            "action": "add",
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-80)/var(--rvt-type-line-height-responsive-36-80) var(--rvt-font-family-sans-display)",
-            "alsoSet": {
-              "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-display-caps)",
-              "text-transform": "uppercase"
-            },
-            "usedBy": "Hero – Statement headline when it is 40 characters or fewer (2026-12-11). Longer headlines keep display/2xl/caps"
-          },
-          {
             "name": "display/2xl/caps",
             "css": "--rvt-font-display-2xl-caps",
             "spec": {
@@ -3002,11 +2995,11 @@
               "width": 100,
               "size": {
                 "desktop": 54,
-                "mobile": 36
+                "mobile": 29
               },
               "lineHeight": {
                 "desktop": 56,
-                "mobile": 36
+                "mobile": 32
               },
               "textTransform": "uppercase",
               "slant": -10
@@ -3014,9 +3007,10 @@
             "codeToday": "--rvt-font-36-fluid-extra-black",
             "action": "rename + value change",
             "valueChanges": [
-              "line-height 56/40 vs Figma 56/36"
+              "line-height 56/40 vs Figma 56/36",
+              "2026-12-26 type cleanup: Mobile 29/32 (was 36/36)"
             ],
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-display-caps)",
@@ -3032,11 +3026,11 @@
               "width": 100,
               "size": {
                 "desktop": 54,
-                "mobile": 36
+                "mobile": 29
               },
               "lineHeight": {
                 "desktop": 56,
-                "mobile": 36
+                "mobile": 32
               },
               "ytas": 720,
               "ytlc": 530
@@ -3046,43 +3040,16 @@
             "valueChanges": [
               "line-height 56/40 vs Figma 56/36",
               "weight 750 vs Figma 700",
-              "width 'semi-condensed' vs Figma 100"
+              "width 'semi-condensed' vs Figma 100",
+              "2026-12-26 type cleanup: Mobile 29/32 (was 36/36)"
             ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)",
               "letter-spacing": "var(--rvt-font-tracking-tight)"
             },
             "figmaChange": "2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
-          },
-          {
-            "name": "display/lg/caps",
-            "css": "--rvt-font-display-lg-caps",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 825,
-              "width": 100,
-              "size": {
-                "desktop": 48,
-                "mobile": 29
-              },
-              "lineHeight": {
-                "desktop": 48,
-                "mobile": 32
-              },
-              "textTransform": "uppercase",
-              "slant": -10
-            },
-            "codeToday": null,
-            "action": "add",
-            "cssValue": "var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-48) var(--rvt-font-family-sans-display)",
-            "alsoSet": {
-              "font-stretch": "var(--rvt-font-width-normal)",
-              "font-variation-settings": "var(--rvt-font-axes-display-caps)",
-              "text-transform": "uppercase"
-            },
-            "figmaChange": "2026-12-03: new style in Figma, the caps version of display/lg/strong (bound to type/size/responsive/29-48, type/line-height/responsive/32-52, font/weight/825, type/paragraph-spacing/md; slant -10). Already cited as the headline style on the Hero split page. 2026-12-14: line height now type/line-height/responsive/32-48 (48 Desktop, 32 Mobile, was 32-52): caps headlines use line height = size, rounded up to the 4px grid, like Hero – Statement."
           },
           {
             "name": "display/lg/strong",
@@ -3124,11 +3091,11 @@
               "weight": 700,
               "width": 100,
               "size": {
-                "desktop": 36,
+                "desktop": 42,
                 "mobile": 23
               },
               "lineHeight": {
-                "desktop": 40,
+                "desktop": 48,
                 "mobile": 28
               },
               "ytas": 720,
@@ -3136,13 +3103,16 @@
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-display)",
+            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-42)/var(--rvt-type-line-height-responsive-28-48) var(--rvt-font-family-sans-display)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-normal)",
               "font-variation-settings": "var(--rvt-font-axes-heading)",
               "letter-spacing": "var(--rvt-font-tracking-tight)"
             },
-            "figmaChange": "2026-12-25: tracking now font/tracking/tight (-0.5px, was none)."
+            "figmaChange": "2026-12-25: tracking now font/tracking/tight (-0.5px, was none).",
+            "valueChanges": [
+              "2026-12-26 type cleanup: Desktop 42/48 (was 36/40)"
+            ]
           },
           {
             "name": "display/sm/strong",
@@ -4289,30 +4259,6 @@
               "weight": 600,
               "size": {
                 "desktop": 54,
-                "mobile": 36
-              },
-              "lineHeight": {
-                "desktop": 56,
-                "mobile": 36
-              }
-            },
-            "codeToday": "--rvt-font-36-fluid-serif",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 56/40 vs Figma 56/36",
-              "weight: code today is lighter; Figma is now 600 (SemiBold)"
-            ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-serif)",
-            "figmaChange": "2026-11-12: renamed from editorial/xl/regular; weight 350 (Regular) → 600 (SemiBold)"
-          },
-          {
-            "name": "editorial/lg/strong",
-            "css": "--rvt-font-editorial-lg-strong",
-            "spec": {
-              "font": "Crimson Pro",
-              "weight": 600,
-              "size": {
-                "desktop": 48,
                 "mobile": 29
               },
               "lineHeight": {
@@ -4320,14 +4266,15 @@
                 "mobile": 32
               }
             },
-            "codeToday": "--rvt-font-29-fluid-serif",
+            "codeToday": "--rvt-font-36-fluid-serif",
             "action": "rename + value change",
             "valueChanges": [
-              "line-height 56/36 vs Figma 56/32",
-              "weight: code today is lighter; Figma is now 600 (SemiBold)"
+              "line-height 56/40 vs Figma 56/36",
+              "weight: code today is lighter; Figma is now 600 (SemiBold)",
+              "2026-12-26 type cleanup: Mobile 29/32 (was 36/36)"
             ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif)",
-            "figmaChange": "2026-11-12: renamed from editorial/lg/regular; weight 350 (Regular) → 600 (SemiBold)"
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif)",
+            "figmaChange": "2026-11-12: renamed from editorial/xl/regular; weight 350 (Regular) → 600 (SemiBold)"
           },
           {
             "name": "editorial/md/strong",
@@ -4375,21 +4322,24 @@
               "width": 100,
               "size": {
                 "desktop": 54,
-                "mobile": 36
+                "mobile": 29
               },
               "lineHeight": {
                 "desktop": 56,
-                "mobile": 36
+                "mobile": 32
               },
               "textDecoration": "underline"
             },
             "codeToday": null,
             "action": "add",
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-serif)",
+            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif)",
             "alsoSet": {
               "text-decoration": "underline"
             },
-            "figmaChange": "2026-11-30: size and line height now match editorial/xl/strong (54 / 56px Desktop, 36 / 36px Mobile; was 52 / 56 and 32 / 32), so a link never changes size inside its sentence. 2026-10-29: text style is now underlined in Figma (text-decoration: underline)"
+            "figmaChange": "2026-11-30: size and line height now match editorial/xl/strong (54 / 56px Desktop, 36 / 36px Mobile; was 52 / 56 and 32 / 32), so a link never changes size inside its sentence. 2026-10-29: text style is now underlined in Figma (text-decoration: underline)",
+            "valueChanges": [
+              "2026-12-26 type cleanup: Mobile 29/32 (was 36/36)"
+            ]
           },
           {
             "name": "link/base/regular",
@@ -4913,12 +4863,13 @@
           "action": "rename"
         },
         {
-          "name": "type/size/responsive/36-54",
-          "css": "--rvt-type-size-responsive-36-54",
+          "name": "type/size/responsive/29-54",
+          "css": "--rvt-type-size-responsive-29-54",
           "desktop": 54,
-          "mobile": 36,
+          "mobile": 29,
           "codeToday": "--rvt-size-36-54",
-          "action": "rename"
+          "action": "rename + value change",
+          "note": "2026-12-26 type cleanup: was 36-54"
         },
         {
           "name": "type/size/responsive/36-68",
@@ -4929,19 +4880,20 @@
           "action": "add"
         },
         {
-          "name": "type/size/responsive/36-80",
-          "css": "--rvt-type-size-responsive-36-80",
-          "desktop": 80,
-          "mobile": 36,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
           "name": "type/size/42",
           "css": "--rvt-type-size-42",
           "value": 42,
           "codeToday": "--rvt-size-42",
           "action": "rename"
+        },
+        {
+          "name": "type/size/responsive/23-42",
+          "css": "--rvt-type-size-responsive-23-42",
+          "desktop": 42,
+          "mobile": 23,
+          "codeToday": null,
+          "action": "add",
+          "note": "2026-12-26 type cleanup"
         }
       ],
       "lineHeights": [
@@ -5053,14 +5005,6 @@
           "action": "add"
         },
         {
-          "name": "type/line-height/responsive/32-48",
-          "css": "--rvt-type-line-height-responsive-32-48",
-          "desktop": 48,
-          "mobile": 32,
-          "codeToday": null,
-          "action": "add"
-        },
-        {
           "name": "type/line-height/responsive/32-52",
           "css": "--rvt-type-line-height-responsive-32-52",
           "desktop": 52,
@@ -5101,28 +5045,20 @@
           "figmaChange": "2026-12-09: 70 → 68 so it sits on the 4px grid; renamed from type/line-height/36-70."
         },
         {
-          "name": "type/line-height/responsive/36-80",
-          "css": "--rvt-type-line-height-responsive-36-80",
-          "desktop": 80,
-          "mobile": 36,
-          "codeToday": null,
-          "action": "add",
-          "figmaChange": "2026-12-09: 70 → 68 so it sits on the 4px grid; renamed from type/line-height/36-70."
-        },
-        {
-          "name": "type/line-height/responsive/36-56",
-          "css": "--rvt-type-line-height-responsive-36-56",
-          "desktop": 56,
-          "mobile": 36,
-          "codeToday": "--rvt-size-40-56",
-          "action": "rename"
-        },
-        {
           "name": "type/line-height/44",
           "css": "--rvt-type-line-height-44",
           "value": 44,
           "codeToday": "--rvt-size-44",
           "action": "rename"
+        },
+        {
+          "name": "type/line-height/responsive/28-48",
+          "css": "--rvt-type-line-height-responsive-28-48",
+          "desktop": 48,
+          "mobile": 28,
+          "codeToday": null,
+          "action": "add",
+          "note": "2026-12-26 type cleanup"
         }
       ],
       "weights": [

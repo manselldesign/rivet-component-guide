@@ -1960,14 +1960,6 @@
             "Single image"
           ],
           "handledBy": "How many images are inside"
-        },
-        {
-          "figmaProperty": "Headline length",
-          "options": [
-            "Short",
-            "Long"
-          ],
-          "handledBy": "The headline's character count, checked in code"
         }
       ],
       "toggles": [

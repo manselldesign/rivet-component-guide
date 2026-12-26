@@ -111,11 +111,11 @@
 	--rvt-type-size-responsive-23-26: 26px;
 	--rvt-type-size-responsive-23-29: 29px;
 	--rvt-type-size-responsive-23-36: 36px;
+	--rvt-type-size-responsive-23-42: 42px;
 	--rvt-type-size-responsive-26-29: 29px;
 	--rvt-type-size-responsive-29-48: 48px;
-	--rvt-type-size-responsive-36-54: 54px;
+	--rvt-type-size-responsive-29-54: 54px;
 	--rvt-type-size-responsive-36-68: 68px;
-	--rvt-type-size-responsive-36-80: 80px;
 	--rvt-type-line-height-11: 11px; /* lockup (2026-12-12) */
 	--rvt-type-line-height-12: 12px;
 	--rvt-type-line-height-14: 14px;
@@ -131,14 +131,12 @@
 	--rvt-type-line-height-responsive-28-32: 32px;
 	--rvt-type-line-height-responsive-28-36: 36px;
 	--rvt-type-line-height-responsive-28-40: 40px;
+	--rvt-type-line-height-responsive-28-48: 48px;
 	--rvt-type-line-height-responsive-32-36: 36px;
-	--rvt-type-line-height-responsive-32-48: 48px;
 	--rvt-type-line-height-responsive-32-52: 52px;
 	--rvt-type-line-height-responsive-32-56: 56px;
 	--rvt-type-line-height-responsive-36-40: 40px;
-	--rvt-type-line-height-responsive-36-56: 56px;
 	--rvt-type-line-height-responsive-36-68: 68px;
-	--rvt-type-line-height-responsive-36-80: 80px;
 	--rvt-font-tracking-none: 0px;
 	--rvt-font-tracking-tight: -0.5px;
 	--rvt-font-tracking-2xs: 0.1px;
@@ -257,24 +255,22 @@
 		--rvt-type-size-responsive-23-26: 23px;
 		--rvt-type-size-responsive-23-29: 23px;
 		--rvt-type-size-responsive-23-36: 23px;
+		--rvt-type-size-responsive-23-42: 23px;
 		--rvt-type-size-responsive-26-29: 26px;
 		--rvt-type-size-responsive-29-48: 29px;
-		--rvt-type-size-responsive-36-54: 36px;
+		--rvt-type-size-responsive-29-54: 29px;
 		--rvt-type-size-responsive-36-68: 36px;
-		--rvt-type-size-responsive-36-80: 36px;
 		--rvt-type-line-height-responsive-24-28: 24px;
 		--rvt-type-line-height-responsive-24-32: 24px;
 		--rvt-type-line-height-responsive-28-32: 28px;
 		--rvt-type-line-height-responsive-28-36: 28px;
 		--rvt-type-line-height-responsive-28-40: 28px;
+		--rvt-type-line-height-responsive-28-48: 28px;
 		--rvt-type-line-height-responsive-32-36: 32px;
-		--rvt-type-line-height-responsive-32-48: 32px;
 		--rvt-type-line-height-responsive-32-52: 32px;
 		--rvt-type-line-height-responsive-32-56: 32px;
 		--rvt-type-line-height-responsive-36-40: 36px;
-		--rvt-type-line-height-responsive-36-56: 36px;
 		--rvt-type-line-height-responsive-36-68: 36px;
-		--rvt-type-line-height-responsive-36-80: 36px;
 		--rvt-font-width-expanded: 125%;
 		--rvt-type-paragraph-spacing-md: 24px;
 		--rvt-type-paragraph-spacing-lg: 32px;
@@ -769,13 +765,11 @@
 }
 
 :root {
-	--rvt-font-display-3xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-80)/var(--rvt-type-line-height-responsive-36-80) var(--rvt-font-family-sans-display);
 	--rvt-font-display-2xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-68)/var(--rvt-type-line-height-responsive-36-68) var(--rvt-font-family-sans-display);
-	--rvt-font-display-xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display);
-	--rvt-font-display-xl-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-sans-display);
-	--rvt-font-display-lg-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-48) var(--rvt-font-family-sans-display);
+	--rvt-font-display-xl-caps: var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-sans-display);
+	--rvt-font-display-xl-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-sans-display);
 	--rvt-font-display-lg-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-52) var(--rvt-font-family-sans-display);
-	--rvt-font-display-md-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-36)/var(--rvt-type-line-height-responsive-28-40) var(--rvt-font-family-sans-display);
+	--rvt-font-display-md-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-42)/var(--rvt-type-line-height-responsive-28-48) var(--rvt-font-family-sans-display);
 	--rvt-font-display-sm-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-23-29)/var(--rvt-type-line-height-responsive-28-36) var(--rvt-font-family-sans-display);
 	--rvt-font-display-xs-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-26)/var(--rvt-type-line-height-responsive-24-32) var(--rvt-font-family-sans-display);
 	--rvt-font-display-2xs-strong: var(--rvt-font-weight-700) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans-display);
@@ -826,11 +820,10 @@
 	--rvt-font-tag-sm-caps: var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono);
 	--rvt-font-tag-sm-strong: var(--rvt-font-weight-600) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono);
 	--rvt-font-tag-sm-regular: var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono);
-	--rvt-font-editorial-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-serif);
-	--rvt-font-editorial-lg-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif);
+	--rvt-font-editorial-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif);
 	--rvt-font-editorial-md-strong: var(--rvt-font-weight-600) var(--rvt-type-size-29)/var(--rvt-type-line-height-36) var(--rvt-font-family-serif);
 	--rvt-font-editorial-sm-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-20-23)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-serif);
-	--rvt-font-link-serif-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-36-54)/var(--rvt-type-line-height-responsive-36-56) var(--rvt-font-family-serif); /* 2026-11-30: same size and line height as editorial/xl/strong, so a link never changes size inside its sentence (was 32-52 / 36-56) */
+	--rvt-font-link-serif-xl-strong: var(--rvt-font-weight-600) var(--rvt-type-size-responsive-29-54)/var(--rvt-type-line-height-responsive-32-56) var(--rvt-font-family-serif); /* 2026-11-30: same size and line height as editorial/xl/strong, so a link never changes size inside its sentence (was 32-52 / 36-56) */
 	--rvt-font-link-base-regular: var(--rvt-font-weight-350) var(--rvt-type-size-responsive-16-18)/var(--rvt-type-line-height-responsive-24-28) var(--rvt-font-family-sans);
 	--rvt-font-link-sm-regular: var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-sans);
 	--rvt-font-link-xs-regular: var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-sans);

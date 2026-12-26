@@ -7,19 +7,19 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 | --- | --- | --- |
 | Small | 12, 14, 16 | 2px steps. Small text needs even, predictable steps |
 | Reading | **18**, 20, 23, 26, 29 | About **1.125×** each step (a "major second"), rounded to whole pixels. Close steps keep long pages calm and even |
-| Display | 36, 48, 54, 68, 80 | Bigger jumps, so display text stands clearly apart from headings. 80 and 68 are used only by the Hero – Statement headline: `display/3xl/caps` (80) for 40 characters or fewer, `display/2xl/caps` (68) for longer ones |
+| Display | 42, 48, 54, 68 | Bigger jumps, so display text stands clearly apart from headings. 42, 48 and 54 are 6px apart; 68 is only for the homepage hero (Hero – Statement) |
+
+**Hero titles** come in two levels: the homepage hero, `display/2xl/caps` (68 / 36), and every other page hero, `display/xl/*` (54 / 29). Each hero keeps one title size on every page, whatever the title's length. All-caps hero headlines stop at 50 characters in the CMS. Section headings, `display/md/strong` (42 / 23), sit one step below.
 
 ## Line height
 - Every line height sits on a **4px grid**, so text lines up with the spacing tokens
 - **Body, action, tag and link text share one line height per size:** 12px is 16, 14px is 20, 16px is 24, 18px is 28. Headings at the same size are tighter (16/20, 20/24, 23/28), and single-line component text can match its size
 - **Body text** gets room to breathe: about 1.35–1.55× its size (18/28, 16/24, 14/20, 29/40)
 - **Headings** are tighter: about 1.1–1.25× (36/40, 29/36, 20/24)
-- **Large display text** (36–80px) is tightest: about 1.0–1.1× (80/80, 68/68, 54/56, 48/52, 36/40), so big lines read as one block. Smaller display sizes (23–29px) use heading line heights
+- **Large display text** (42–68px) is tightest: about 1.0–1.15× (68/68, 54/56, 48/52, 42/48), so big lines read as one block. Smaller display sizes (23–29px) use heading line heights
 - **Single-line component text** (avatar initials, lockups, required marker) mostly uses a line height equal to its size, so it centers exactly in its container
 - **Documented exceptions.** These differ from the tracks on purpose; build them exactly as listed:
-    - `display/lg/strong` and `editorial/lg/strong` are 29/32 on mobile, so big headlines stay compact on small screens
-    - `display/xl/strong`, `editorial/xl/strong` and `link/serif-xl/strong` are 36/36 on mobile, for the same reason
-    - `editorial/lg/strong` is 48/56 on desktop: the serif needs more room than `display/lg/strong` (48/52)
+    - Every display size that drops to 29px is 29/32 on mobile (`display/xl/caps`, `display/xl/strong`, `display/lg/strong`, `editorial/xl/strong`, `link/serif-xl/strong`), so big headlines stay compact on small screens
     - `heading/2xl/strong` (the page H2) is 23/32 on mobile, so section headings have room when they wrap on narrow screens
     - `body/md/*` is 18/24 on mobile
     - The logo lockup name is 15/17 (14/16 on mobile) and stat numbers are 42/44, set for optical fit
@@ -32,7 +32,7 @@ Sizes 16px and under never change. Larger text shrinks so it fits a narrow scree
 | --- | --- | --- |
 | Body | Drops one step | 18 → 16, 20 → 18, 29 → 26 |
 | Heading | Settles at 20–23px | 36 → 23, 26 → 23, 23 → 20 |
-| Display and editorial | Shrinks the most; nothing is larger than 36px. `editorial/md` (29px) stays 29 | 80 → 36, 68 → 36, 54 → 36, 48 → 29, 36 → 23, 29 → 23, 26 → 20, 23 → 20 |
+| Display and editorial | Shrinks the most, to about 55% of the desktop size; nothing is larger than 36px. `editorial/md` (29px) stays 29 | 68 → 36, 54 → 29, 48 → 29, 42 → 23, 29 → 23, 26 → 20, 23 → 20 |
 | Action, tag, small text | Stays the same, except `action/xl/strong` (20 → 18). `action/xl/strong-fixed` stays 20 | 16 → 16, 14 → 14 |
 
 ## Fonts
@@ -77,7 +77,7 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 ## Style groups
 | Group | Sizes | Rationale |
 | --- | --- | --- |
-| Display | 23–80 | For hero and marketing moments. Sizes run `3xl` (80 / 80px) and `2xl` (68 / 68px), both Hero – Statement headline only, then `xl`, `lg`, `md`, `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
+| Display | 23–68 | For hero and marketing moments. Sizes run `2xl` (68 / 68px, Hero – Statement only), `xl` (54 / 56px, every other page hero), `lg` (48 / 52px), `md` (42 / 48px, section headings), `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
 | Heading | 12–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
 | Body | 12–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
 | Action | 14–20 | For buttons and controls. Semibold signals "you can click this." `strong-fixed` has tighter leading for compact controls |

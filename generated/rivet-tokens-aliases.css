@@ -75,7 +75,7 @@
 	--rvt-type-line-height-36-40: var(--rvt-type-line-height-responsive-36-40);
 	--rvt-type-line-height-36-56: var(--rvt-type-line-height-responsive-32-56);
 	--rvt-type-line-height-36-70: var(--rvt-type-line-height-responsive-36-68);
-	--rvt-type-line-height-40-56: var(--rvt-type-line-height-responsive-36-56);
+	--rvt-type-line-height-40-56: var(--rvt-type-line-height-responsive-32-56); /* 2026-12-26: xl styles now 32/56 */
 	--rvt-type-paragraph-spacing-step-01: var(--rvt-type-paragraph-spacing-xs);
 	--rvt-type-paragraph-spacing-step-02: var(--rvt-type-paragraph-spacing-sm);
 	--rvt-type-paragraph-spacing-step-03: var(--rvt-type-paragraph-spacing-md);
@@ -92,7 +92,7 @@
 	--rvt-type-size-26-29: var(--rvt-type-size-responsive-26-29);
 	--rvt-type-size-26-36: var(--rvt-type-size-responsive-23-36);
 	--rvt-type-size-29-48: var(--rvt-type-size-responsive-29-48);
-	--rvt-type-size-36-54: var(--rvt-type-size-responsive-36-54);
+	--rvt-type-size-36-54: var(--rvt-type-size-responsive-29-54); /* 2026-12-26: xl styles now 29/54 */
 	--rvt-type-size-36-68: var(--rvt-type-size-responsive-36-68);
 	--rvt-font-component-required-required-field: var(--rvt-font-component-required-field);
 }
@@ -154,7 +154,6 @@
 	--rvt-font-component-lockup-title-3line: var(--rvt-font-component-lockup-unit-name-mobile); /* renamed in Figma 2026-12-12 to component/lockup/unit-name-mobile (14/16) */
 	--rvt-font-component-lockup-title-4line: var(--rvt-font-component-lockup-unit-name-mobile); /* removed from Figma 2026-12-12 (4-line lockup retired); closest is unit-name-mobile */
 	--rvt-font-editorial-xl-regular: var(--rvt-font-editorial-xl-strong); /* renamed in Figma 2026-11-12 to editorial/xl/strong (weight now 600 SemiBold, was 350) */
-	--rvt-font-editorial-lg-regular: var(--rvt-font-editorial-lg-strong); /* renamed in Figma 2026-11-12 to editorial/lg/strong (weight now 600 SemiBold, was 350) */
 	--rvt-font-editorial-md-regular: var(--rvt-font-editorial-md-strong); /* renamed in Figma 2026-11-12 to editorial/md/strong (weight now 600 SemiBold, was 350) */
 	--rvt-font-editorial-sm-regular: var(--rvt-font-editorial-sm-strong); /* renamed in Figma 2026-11-12 to editorial/sm/strong (weight now 600 SemiBold, was 350) */
 }

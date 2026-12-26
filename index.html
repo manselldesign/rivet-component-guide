@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-25-headings">
-<link rel="stylesheet" href="generated/rivet-tokens-fluid.css?v=2026-12-25-headings"><!-- Smooth scaling: responsive tokens glide from Mobile (375px) to Desktop (1024px). Made by _setup/smooth-scaling.py from rivet-tokens.css. -->
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-26-type">
+<link rel="stylesheet" href="generated/rivet-tokens-fluid.css?v=2026-12-26-type"><!-- Smooth scaling: responsive tokens glide from Mobile (375px) to Desktop (1024px). Made by _setup/smooth-scaling.py from rivet-tokens.css. -->
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
    Index = rvt-text-input + rvt-list-hub (Single List Hub, Compact). Detail = rvt-breadcrumbs + prose built from
@@ -144,12 +144,12 @@ body.is-frame:not(.has-rail) .lp-band--footer>.wrap{max-width:none}
 .hero .hero-crumbs{padding-top:0;margin:0 0 var(--rvt-spacing-8)}
 .hero .tag a:hover{text-decoration:underline}
 /* Tag: tag/md/caps 14/20 at every size. The all-caps tag does not scale down; 14px is its smallest size. */
-/* display/lg/strong: 48/52 desktop, 29/32 mobile. Fluid in between (below): 29px on a 375px screen up to 48px at 1200px,
+/* Page title: the size of display/xl/strong (Hero – Callout), 54/56 desktop, 29/32 mobile, in the guide's heavier weight. Fluid in between (below): 29px on a 375px screen up to 54px at 1200px,
    always a whole pixel, line height snapped to the 4px grid. Browsers without round() keep the two fixed sizes. */
-.hero h1{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-52);font-weight:var(--w-black);margin:0;color:var(--rvt-color-base-ultra-light);text-wrap:balance}
+.hero h1{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56);font-weight:var(--w-black);margin:0;color:var(--rvt-color-base-ultra-light);text-wrap:balance}
 @supports (font-size:round(nearest,1px,1px)){
-  .hero h1{--hero-title:round(nearest,clamp(29px,calc(29px + (100vw - 375px) * 0.0230303),48px),1px);
-    font-size:var(--hero-title);line-height:round(nearest,calc(var(--hero-title) * 1.1),4px)}
+  .hero h1{--hero-title:round(nearest,clamp(29px,calc(29px + (100vw - 375px) * 0.0303030),54px),1px);
+    font-size:var(--hero-title);line-height:round(nearest,calc(var(--hero-title) * 1.04),4px)}
 }
 /* Intro: body/base/regular, 18/28 desktop, 16/24 mobile, spacing/16 above. Fluid like the headline (16, 17, 18px; line height on the 4px grid). */
 .hero .intro{font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28);margin:var(--rvt-spacing-16) 0 0;max-width:var(--rvt-layout-reading-width);color:var(--rvt-color-base-ultra-light)}
@@ -1411,7 +1411,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-callout__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-callout__title{max-width:920px;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+  font:var(--rvt-font-display-xl-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
@@ -1441,17 +1441,17 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
      Padding spacing/responsive/md top (32px), spacing/24 sides; spacing/responsive/lg (36px) below the content and above the card.
      Buttons stacked, each hugging its label, spacing/16 apart. Card up to 440px wide. */
   .rvt-hero-callout,.rvt-hero-callout--stacked{padding:var(--rvt-spacing-responsive-md) 0 0}
-  @supports not (width:round(nearest,1px,1px)){.rvt-hero-callout,.rvt-hero-callout--stacked{--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-type-size-responsive-29-48:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-52:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-callout,.rvt-hero-callout--stacked{--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-type-size-responsive-29-54:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-56:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
   .rvt-hero-callout__inner{gap:var(--rvt-spacing-responsive-lg);padding-bottom:var(--rvt-spacing-responsive-lg)}
-  .rvt-hero-callout__title{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-52)}
+  .rvt-hero-callout__title{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56)}
   .rvt-hero-callout__body{font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-callout__actions{flex-direction:column;align-items:flex-start}
 }
-/* Headline, fluid: 29px when the hero has 375px of room up to 48px at 1024px or more, in a straight line between, always a whole pixel.
-   Line height snaps to the 4px grid (29/32 ... 48/52). It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. */
+/* Headline display/xl/strong, fluid: 29px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
+   Line height is 1.04 times the size, snapped to the 4px grid (29/32 ... 54/56). It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. */
 @supports (font-size:round(nearest,1px,1px)){
-  .rvt-hero-callout__title{--hc-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0292758),48px),1px);
-    font-size:var(--hc-title);line-height:round(nearest,calc(var(--hc-title) * 1.1),4px)}
+  .rvt-hero-callout__title{--hc-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0385208),54px),1px);
+    font-size:var(--hc-title);line-height:round(nearest,calc(var(--hc-title) * 1.04),4px)}
   /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28). */
   .rvt-hero-callout__body{--hc-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
     font-size:var(--hc-body);line-height:round(nearest,calc(var(--hc-body) * 1.5),4px)}
@@ -1539,18 +1539,18 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   /* Mobile mode, whatever the screen size. Its responsive tokens glide by the component's own width (generated/rivet-tokens-fluid.css); browsers without CSS round() get the Mobile values.
      spacing/responsive/md top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/responsive/md above), photo at 3:2 (spacing/responsive/xs above), list hub. */
   .rvt-hero-feature{padding:var(--rvt-spacing-responsive-md) 0}
-  @supports not (width:round(nearest,1px,1px)){.rvt-hero-feature{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);--rvt-type-size-responsive-36-54:36px;--rvt-type-line-height-responsive-36-56:var(--rvt-type-line-height-36);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-feature{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);--rvt-type-size-responsive-29-54:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-56:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
   .rvt-hero-feature__head{display:block;padding-bottom:0}
-  .rvt-hero-feature__title{font-size:var(--rvt-type-size-responsive-36-54);line-height:var(--rvt-type-line-height-responsive-36-56)}
+  .rvt-hero-feature__title{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56)}
   .rvt-hero-feature__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-feature__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-feature__media{padding-top:var(--rvt-spacing-responsive-xs)}
   .rvt-hero-feature__photo img{aspect-ratio:3/2}
 }
-/* Headline, fluid: 36px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
-   Line height is 1.04 times the size, snapped to the 4px grid (36/36 ... 54/56). It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. */
+/* Headline display/xl/caps, fluid: 29px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel
+   (2026-12-26, was 36px on Mobile). Line height is 1.04 times the size, snapped to the 4px grid (29/32 ... 54/56). It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. */
 @supports (font-size:round(nearest,1px,1px)){
-  .rvt-hero-feature__title{--hf-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0277350),54px),1px);
+  .rvt-hero-feature__title{--hf-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0385208),54px),1px);
     font-size:var(--hf-title);line-height:round(nearest,calc(var(--hf-title) * 1.04),4px)}
   /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28), the same as every hero. */
   .rvt-hero-feature__body{--hf-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
@@ -1606,7 +1606,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-profile__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-profile__name{max-width:920px;margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+  font:var(--rvt-font-display-xl-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-hero-profile__credentials{max-width:920px;margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-brand);
   font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
 .rvt-hero-profile__role{max-width:920px;margin:0;padding-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
@@ -1653,13 +1653,13 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
      spacing/responsive/md top (32px). Photo (128px) on top, spacing/24 below it, then the text; buttons stacked, each hugging its label.
      Default: spacing/responsive/lg (36px) below the content, then the rule. Contact: spacing/responsive/lg (36px), then the details grid in one column, spacing/16 top and bottom in each item. */
   .rvt-hero-profile{padding:var(--rvt-spacing-responsive-md) 0 0}
-  @supports not (width:round(nearest,1px,1px)){.rvt-hero-profile{--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-type-size-responsive-29-48:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-52:var(--rvt-type-line-height-32);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-profile{--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-type-size-responsive-29-54:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-56:var(--rvt-type-line-height-32);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
   .rvt-hero-profile__inner,.rvt-hero-profile--default .rvt-hero-profile__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"crumbs" "media" "text";gap:var(--rvt-spacing-24);padding-bottom:var(--rvt-spacing-responsive-lg)}
   .rvt-hero-profile__inner>.rvt-hero-crumbs{padding-bottom:0}
   .rvt-hero-profile__media{gap:var(--rvt-spacing-4);flex-direction:row-reverse;justify-content:flex-end}
   .rvt-hero-profile__media .rvt-avatar{--avatar-size:128px} /* Mobile photo 128 (2026-12-12, was 96) */
   .rvt-hero-profile__text{flex:none;width:100%}
-  .rvt-hero-profile__name{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-52)}
+  .rvt-hero-profile__name{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56)}
   .rvt-hero-profile__credentials{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
   .rvt-hero-profile__role{font-size:var(--rvt-type-size-responsive-18-20);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-profile__actions{flex-direction:column;align-items:flex-start}
@@ -1669,9 +1669,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 /* Fluid type, the same rule as every hero: Mobile size at 375px of hero width up to the Desktop size at 1024px or more, in a straight line, always a whole pixel,
    line height snapped to the 4px grid. Browsers without round() keep the two fixed sizes. The tag stays 14 / 20px at every width. */
 @supports (font-size:round(nearest,1px,1px)){
-  /* Name 29px up to 48px (29/32 ... 48/52). */
-  .rvt-hero-profile__name{--hp-name:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0292758),48px),1px);
-    font-size:var(--hp-name);line-height:round(nearest,calc(var(--hp-name) * 1.1),4px)}
+  /* Name display/xl/strong, 29px up to 54px (29/32 ... 54/56). */
+  .rvt-hero-profile__name{--hp-name:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0385208),54px),1px);
+    font-size:var(--hp-name);line-height:round(nearest,calc(var(--hp-name) * 1.04),4px)}
   /* Credentials 20px up to 26px (20/24 ... 26/32). */
   .rvt-hero-profile__credentials{--hp-cred:round(nearest,clamp(20px,calc(20px + (100cqi - 375px) * 0.0092450),26px),1px);
     font-size:var(--hp-cred);line-height:round(nearest,calc(var(--hp-cred) * 1.2),4px)}
@@ -1698,7 +1698,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-hero-split__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-split__title{margin:0;color:var(--rvt-text-brand);
-  font:var(--rvt-font-weight-825) var(--rvt-type-size-responsive-29-48)/var(--rvt-type-line-height-responsive-32-48) var(--rvt-font-family-sans-display);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+  font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
 .rvt-hero-split__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-split__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
@@ -1745,20 +1745,20 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
      spacing/responsive/md top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/responsive/md above), photo (spacing/responsive/xs above), then the list hub
      (spacing/8 + spacing/responsive/xs above, 32px). Photo 4:5, the same as Desktop. */
   .rvt-hero-split{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "media" "list";padding:var(--rvt-spacing-responsive-md) 0}
-  @supports not (width:round(nearest,1px,1px)){.rvt-hero-split{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-spacing-responsive-4xl:72px;--rvt-type-size-responsive-29-48:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-48:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-split{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-spacing-responsive-4xl:72px;--rvt-type-size-responsive-29-54:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-56:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
   .rvt-hero-split--none{grid-template-areas:"text" "media"}
   .rvt-hero-split__text,.rvt-hero-split--none .rvt-hero-split__text{align-self:start;padding:0}
-  .rvt-hero-split__title{font-size:var(--rvt-type-size-responsive-29-48);line-height:var(--rvt-type-line-height-responsive-32-48)}
+  .rvt-hero-split__title{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56)}
   .rvt-hero-split__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-split__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-split__media{padding:var(--rvt-spacing-responsive-xs) 0 0}
   .rvt-hero-split__list{padding:calc(var(--rvt-spacing-8) + var(--rvt-spacing-responsive-xs)) 0 0}
 }
-/* Headline display/lg/caps, fluid: 29px when the hero has 375px of room up to 48px at 1024px or more, in a straight line between, always a whole pixel.
-   Line height equals the size, rounded up to the 4px grid (29/32, 38/40, 48/48), the same rule as Hero – Statement (2026-12-14, was 1.08 times: 48/52). It follows the hero's own width, not the screen.
+/* Headline display/xl/caps (2026-12-26, was display/lg/caps 48), fluid: 29px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
+   Line height equals the size, rounded up to the 4px grid (29/32, 42/44, 54/56), the same rule as Hero – Statement. It follows the hero's own width, not the screen.
    Browsers without round() keep the two fixed sizes. */
 @supports (font-size:round(nearest,1px,1px)){
-  .rvt-hero-split__title{--hs-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0292758),48px),1px);
+  .rvt-hero-split__title{--hs-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0385208),54px),1px);
     font-size:var(--hs-title);line-height:round(up,var(--hs-title),4px)}
   /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28), the same as every hero. */
   .rvt-hero-split__body{--hs-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
@@ -1781,9 +1781,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
   font:var(--rvt-font-display-2xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;text-wrap:balance}
-/* Headline length (2026-12-11): the component counts the headline's characters. 40 or fewer adds rvt-hero-statement--title-lg, which uses display/3xl/caps (80 / 80px);
-   41 or more keeps display/2xl/caps (68 / 68px). Mobile is 36 / 36px either way. Nobody picks it: long headlines can't break the hero. */
-.rvt-hero-statement--title-lg .rvt-hero-statement__title{font:var(--rvt-font-display-3xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps)}
+/* Headline: one size on every page (2026-12-26): display/2xl/caps, 68 / 68px, 36 / 36px on Mobile, whatever its length. The CMS caps it at 50 characters. */
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
@@ -1836,10 +1834,9 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
      Photos spacing/responsive/xs above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
      Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
   .rvt-hero-statement{padding:var(--rvt-spacing-responsive-md) 0}
-  @supports not (width:round(nearest,1px,1px)){.rvt-hero-statement{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);--rvt-type-size-responsive-36-68:36px;--rvt-type-line-height-responsive-36-68:var(--rvt-type-line-height-36);--rvt-type-size-responsive-36-80:36px;--rvt-type-line-height-responsive-36-80:var(--rvt-type-line-height-36);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-statement{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);--rvt-type-size-responsive-36-68:36px;--rvt-type-line-height-responsive-36-68:var(--rvt-type-line-height-36);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
   .rvt-hero-statement__text{padding:0}
   .rvt-hero-statement__title{font-size:var(--rvt-type-size-responsive-36-68);line-height:var(--rvt-type-line-height-responsive-36-68)}
-  .rvt-hero-statement--title-lg .rvt-hero-statement__title{font-size:var(--rvt-type-size-responsive-36-80);line-height:var(--rvt-type-line-height-responsive-36-80)}
   .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-18-20);line-height:var(--rvt-type-line-height-responsive-24-28)}
   .rvt-hero-statement__actions{padding-top:var(--rvt-spacing-responsive-md)}
   .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-responsive-xs)}
@@ -1855,8 +1852,6 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
   /* Headline display/2xl/caps, 36px up to 68px; line height equals the size, rounded up to the 4px grid (36/36, 50/52, 68/68). */
   .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0493066),68px),1px);
     font-size:var(--hst-title);line-height:round(up,var(--hst-title),4px)}
-  /* 40 characters or fewer: 36px up to 80px over the same range (36/36, 58/60, 80/80). */
-  .rvt-hero-statement--title-lg .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0677966),80px),1px)}
   /* Body body/md/regular, 18px up to 20px (18/24, 19/28, 20/28). */
   .rvt-hero-statement__body{--hst-body:round(nearest,clamp(18px,calc(18px + (100cqi - 375px) * 0.0030817),20px),1px);
     font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.4),4px)}
@@ -3197,7 +3192,7 @@ body.drawer-open{overflow:hidden}
    rvt-image-hub: a figure. Images spacing/8 apart; caption tag/md/regular text/default, spacing/16 above. Single: one full-width image.
    Landscape: a 2:1 main image across both columns, two square images under it (above it for Position End). */
 .rvt-image-hub{margin:0}
-/* Intro: editorial xl strong (54 / 56px, 36 / 36px on Mobile) text/brand, spacing/responsive/lg below (36px on Mobile). Its links: link serif xl strong, the same size, line height and weight as the text around them, text/accent, underlined. */
+/* Intro: editorial xl strong (54 / 56px, 29 / 32px on Mobile) text/brand, spacing/responsive/lg below (36px on Mobile). Its links: link serif xl strong, the same size, line height and weight as the text around them, text/accent, underlined. */
 .rvt-image-hub__intro{margin:0 0 var(--rvt-spacing-responsive-lg);max-width:1160px;font:var(--rvt-font-editorial-xl-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
 .rvt-image-hub__intro a{font:var(--rvt-font-link-serif-xl-strong);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent);text-decoration:underline}
 /* Hover: text/brand-strong (a shade darker) and the underline thickens over 150ms (sizes below). This is the one place that overrides the site-wide 1px inline-link underline. */
@@ -3425,7 +3420,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    and the content sits in the page container (.wrap); on its own the quote sits flush left with the main content.
    The icon or avatar sits closer to the quote than the quote sits to the name (2026-12-01): Impact 8px closer, Compact 4px closer.
    Compact (default): icon 64 x 48, avatar 80px; spacing/20 from icon or avatar to quote, spacing/24 from quote to name; quote editorial/md/strong (29 / 36), up to 985px wide.
-   Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/responsive/xs (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 36 / 36 on Mobile), up to 1160px wide.
+   Impact: icon 85 x 64, avatar 128px; spacing/24 (spacing/16 on Mobile) to the quote, spacing/responsive/xs (24px on Mobile) to the name; quote editorial/xl/strong (54 / 56, 29 / 32 on Mobile), up to 1160px wide.
    Mobile, both sizes: icon 53 x 40, avatar 64px. Icon: 2px icon-color/brand outline that stays 2px at every size. Name body/sm/strong; title body/base/regular. */
 /* 2026-12-04: no outside padding (matches the library). The page sets the space around it: a colour band, or the normal section gaps. */
 .rvt-quote{padding-block:0;background:var(--rvt-background-default);color:var(--rvt-text-brand)}
@@ -5801,8 +5796,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   const heroStatementEl = layout => {
     const h = HERO_STATEMENT, c = h.card, n = {single: 1, double: 2, triple: 3}[layout] || 1;
-    const titleLg = [...String(h.title).trim()].length <= 40 ? ' rvt-hero-statement--title-lg' : '';
-    return `<div class="rvt-hero-statement-wrap"><div class="rvt-hero-statement rvt-hero-statement--${layout}${titleLg}">
+    return `<div class="rvt-hero-statement-wrap"><div class="rvt-hero-statement rvt-hero-statement--${layout}">
       <div class="rvt-hero-statement__text">
         <p class="rvt-hero-statement__meta">${esc(h.meta)}</p>
         <h3 class="rvt-hero-statement__title">${esc(h.title)}</h3>

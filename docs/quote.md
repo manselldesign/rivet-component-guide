@@ -86,7 +86,7 @@ Disabled: none. Nothing in it can be clicked.
 | Avatar | 128px | 80px | 64px | 64px |
 | Gap from icon or avatar to quote | `spacing/24` (24px) | `spacing/20` (20px) | `spacing/16` (16px) | `spacing/20` (20px) |
 | Gap from quote to name | `spacing/responsive/xs` (32px) | `spacing/24` (24px) | `spacing/responsive/xs` (24px) | `spacing/24` (24px) |
-| Quote | `editorial/xl/strong` (54 / 56px, weight 600), up to 1160px wide | `editorial/md/strong` (29 / 36px, weight 600), up to 985px wide | `editorial/xl/strong` (36 / 36px, weight 600) | `editorial/md/strong` (29 / 36px, weight 600) |
+| Quote | `editorial/xl/strong` (54 / 56px, weight 600), up to 1160px wide | `editorial/md/strong` (29 / 36px, weight 600), up to 985px wide | `editorial/xl/strong` (29 / 32px, weight 600) | `editorial/md/strong` (29 / 36px, weight 600) |
 | Name | `body/sm/strong` (16 / 24px, weight 600, width 110% `font/width/semi-expanded`) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) |
 | Title or school | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (18 / 28px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) | `body/base/regular` (16 / 24px, weight 350, width 110%) |
 
@@ -103,4 +103,4 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Quote to citation** | 16px (Compact) / 32px (Impact) | 24px (`spacing/24`); Impact 32/24 (`spacing/responsive/xs`) | Compact 16->24 |
 | **Citation name** | 18/24 (Compact) or 20/28 (Impact), 600 | `body/sm/strong` 16/24, 700 | Smaller name |
 | **Citation title** | 18/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Line height 24->28 |
-| **Impact mobile size** | 37.8/41.6 (fluid, not whole pixels) | `editorial/xl/strong` 36/36 on mobile | Snap to 36/36 |
+| **Impact mobile size** | 37.8/41.6 (fluid, not whole pixels) | `editorial/xl/strong` 29/32 on mobile | Snap to 29/32 |

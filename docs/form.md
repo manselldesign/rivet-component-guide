@@ -100,7 +100,7 @@ Check these before the page goes live. Each one names who owns it.
 | --- | --- | --- |
 | Header padding | `spacing/responsive/2xl` top and sides (64px), `spacing/responsive/lg` bottom (48px) | `spacing/responsive/2xl` top (48px), `spacing/24` sides (24px), `spacing/responsive/lg` bottom (36px) |
 | Sticker | 80px, `spacing/16` below (16px) | 64px |
-| Form title | `display/md/strong` (36 / 40px) | (23 / 28px) |
+| Form title | `display/md/strong` (42 / 48px) | (23 / 28px) |
 | Title to description | `spacing/24` (24px) | Same |
 | Form description | `body/base/regular` (18 / 28px) | (16 / 24px) |
 | Body padding | `spacing/responsive/2xl` all sides (64px) | `spacing/responsive/2xl` top and bottom (48px), `spacing/24` sides (24px) |

@@ -32,7 +32,7 @@ The large banner at the top of a major page, with a wide headline and intro abov
 - **Second button:** Add it only when there's a real second action
 
 ## Writing tips
-- **Headline:** Under 40 characters
+- **Headline:** 50 characters or fewer. The CMS stops at 50, because long all-caps text is hard to read
 - **Intro:** One short paragraph
 - **List hub:** No more than 5 links
 - **Buttons:** Start with a verb, like "Plan a visit" or "Apply now"
@@ -72,7 +72,7 @@ Disabled: none. If a button or link has no page to go to yet, leave it out; neve
 | Text row padding | `spacing/responsive/5xl` top (128px), `spacing/responsive/3xl` left and right (80px), `spacing/responsive/lg` bottom (48px) | `spacing/24` left and right on each block (24px) |
 | Text row layout | Two rows. Metadata and headline span the full width (headline up to 950px), so short headlines stay on one line and long ones break evenly. Below them, the body sits on the left and the buttons on the right, aligned to the bottom of the body, at least `spacing/responsive/2xl` (64px) apart. Under 920px of room, the buttons move under the body, left aligned. With no body, the buttons sit under the headline, left aligned, `spacing/24` above (24px) | Stacked |
 | Metadata | `tag/md/caps` (14 / 20px, weight 350, Roboto Mono, `font/tracking/xl`), `text/brand`; `spacing/8` below (8px), the same on every hero. Stays 14px at every width: the all-caps tag does not scale down | Same |
-| Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `font/width/normal`, `(code) font/axes/display-caps`, uppercase), `text/brand`. Fluid: 36px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (36 / 36, 45 / 48, 54 / 56px) | `display/xl/caps` (36 / 36px) at 375px |
+| Headline | `display/xl/caps` (54 / 56px, weight 825, width 100% `font/width/normal`, `(code) font/axes/display-caps`, uppercase), `text/brand`. Fluid: 29px at 375px of hero width to 54px at 1024px or wider, always a whole pixel; line height is 1.04 times the size, snapped to the 4px grid (29 / 32, 42 / 44, 54 / 56px) | `display/xl/caps` (29 / 32px) at 375px |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/24` above (24px). Fluid with the headline: 16px at 375px of hero width to 18px at 1024px or wider, always a whole pixel (16 / 24, 17 / 24, 18 / 28px) | `body/base/regular` (16 / 24px) at 375px; `spacing/20` above (20px) |
 | Buttons | Side by side. Beside the body they line up with its bottom edge (no extra space above); under the body (narrow screens), `spacing/responsive/lg` above (48px); with no body, `spacing/24` below the headline (24px); `spacing/16` gap (16px); `action/lg/strong` (16 / 24px, weight 600, width 110%), `spacing/16` left and right padding, `spacing/8` to the 16px arrow | Stacked, each button hugs its label, left aligned, `spacing/responsive/md` above (32px), `spacing/16` gap (16px) |
 | Photo, without list hub | Full content width, no side padding, 2:1 | `spacing/responsive/xs` above (24px), full width, 3:2 |
@@ -96,6 +96,6 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Mobile type** | Fluid sizes that land on fractions (e.g. title 30.9/34.0, intro 16.2/24.4) | Whole-pixel mobile sizes from each text style (e.g. 29/32, 16/24) | Snap fluid type to whole pixels / the design's mobile sizes |
 | **Buttons** | 40px action links | Large link, 48px | Use 48px links in every hero |
 | **Title to intro** | 20px | 24px (`spacing/24`); Callout 16px (`spacing/16`) | Change per hero |
-| **Headline mobile** | 37.8/41.6 | `display/xl/caps` 36/36 | Snap to 36/36 |
+| **Headline mobile** | 37.8/41.6 | `display/xl/caps` 29/32 | Snap to 29/32, the same as every page hero |
 | **Buttons placement** | Beside the intro, 32px gap | Beside the intro, 64px gap (`spacing/responsive/2xl`), 24px above | Gap 32->64 |
 | **Image** | 841x420 block | 2:1 photo, full content width, no side padding. With list hub: 986 of 1440 parts of the width, on the right | Make the photo fill the content width at 2:1 |
