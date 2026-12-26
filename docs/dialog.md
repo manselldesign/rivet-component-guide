@@ -55,6 +55,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none for the dialog itself. Buttons, fields and checkboxes inside keep their own Disabled look (see [Button](#button), [Select input](#select-input), [Textarea](#textarea), [Checkbox](#checkbox)).
+
 **Shared rules**
 
 - **Box:** `background/raised` fill, no radius

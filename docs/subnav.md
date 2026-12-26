@@ -48,6 +48,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Leave out any link with no page behind it; never show it faded.
+
 **Shared rules**
 
 - **Bottom line:** 1px `border/default` under the whole row, still visible on hover. It starts flush with the content on the left and runs past the page padding to the right edge of the screen (only the right end scales infinitely)

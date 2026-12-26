@@ -1,4 +1,4 @@
-# Form
+# Form (internal use only)
 
 ## What it is
 A panel that gathers the details an office needs, like a parking permit request, in titled sections with a button to send them.

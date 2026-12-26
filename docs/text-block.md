@@ -1,4 +1,4 @@
-# Text block
+# Text block (internal use only)
 
 ## What it is
 

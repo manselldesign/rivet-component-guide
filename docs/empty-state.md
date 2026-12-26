@@ -54,6 +54,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none of its own. Its buttons and file chips keep the [Button](#button) Disabled look.
+
 **Shared rules**
 
 - **Box:** `background/strong` fill, 2px dashed `border/default` border, no radius

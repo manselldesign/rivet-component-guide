@@ -76,6 +76,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Leave out any link with no page behind it; never show it faded.
+
 **Shared rules**
 
 - **Markup:** a `figure`: intro paragraph, then the images in the order they appear, then a `figcaption`

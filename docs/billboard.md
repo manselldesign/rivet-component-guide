@@ -97,6 +97,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
+
 **Shared rules**
 
 - **Button or links:** **either** one button **or** a list of links, never both. Pick one per billboard

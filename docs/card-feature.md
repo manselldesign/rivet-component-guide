@@ -87,6 +87,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. The whole card is one link. If it has nowhere to go, leave the card out; never show it faded.
+
 **Shared rules**
 
 - **Surface:** the opposite surface of its section (see Color tokens below)

@@ -45,6 +45,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. If there's nothing to show, leave the disclosure out.
+
 **Shared rules**
 
 - **Box:** 1px `border/default` border drawn inside, so it doesn't add to the size (closed 56px, open 112px). No fill, no radius

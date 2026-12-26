@@ -50,6 +50,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the circles stay at 80% size and only fade, in a slower 2.4s wave. Don't turn the animation off completely, or it looks frozen.
 
+Disabled: none. Nothing in it can be clicked.
+
 | Element | Default | Reduced motion |
 | --- | --- | --- |
 | Wrapper | `role="status"` with a visually hidden label ("Loading" or what's loading). Square, no padding, no fill | Same |

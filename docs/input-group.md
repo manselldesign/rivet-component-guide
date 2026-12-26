@@ -64,6 +64,8 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations.
 
+Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
+
 **Shared rules**
 
 - **Field:** 1px `component/input/border` border on all sides, no radius

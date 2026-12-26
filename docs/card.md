@@ -97,6 +97,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. A linked card is one link; if that page isn't ready, leave the card out. A card without a link is a plain highlight with no hover or focus, never a faded card.
+
 ### Desktop and mobile
 - **Desktop:** Use on larger screens
 - **Mobile:** Use on phones. Horizontal cards stack like vertical ones

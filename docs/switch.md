@@ -54,6 +54,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
+
 **Shared rules**
 
 - **Shape:** square track and knob, no radius, no border

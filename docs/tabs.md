@@ -63,6 +63,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the selected look moves to the new tab instantly instead of sliding or fading, and hover and focus changes (colors, underlines and shadows) happen instantly, with no 150ms fade.
 
+Disabled: none. Every tab can be selected. If a tab has nothing to show, leave it out.
+
 **Shared rules**
 
 - **Selection:** one tab is always selected

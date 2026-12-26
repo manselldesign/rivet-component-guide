@@ -379,6 +379,19 @@ The whole field fills its container (`width: 100%`), and the page layout's form 
 
 Applies to text input, textarea, select input, input group, checkbox, radio and file input. Each page adds anything of its own, like options that hug their text.
 
+### Read-only values
+
+Rivet has no read-only field. When someone can see a value but not change it, show it as text, not inside a field.
+
+- **Label:** `heading/sm/strong`, the same as a field label
+- **Value:** below the label, `body/sm/regular`, `text/strong`, `spacing/8` below the label (the same gap as label to helper text)
+- **Choices:** a checkbox, radio or switch answer shows as words, like "Email updates: Yes"
+- **Can it change somewhere else?** Give the section one Edit button that opens the fields. Not one per value
+- **Disabled is different:** use it only when a field can't be used right now, and say why nearby
+- **Code:** don't use the `readonly` attribute on Rivet fields. It still looks and reads like a field people can change
+
+Applies to text input, textarea, select input, input group, file input, checkbox, radio and switch.
+
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
 

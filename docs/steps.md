@@ -67,6 +67,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Steps not reached yet keep the unselected look; they're never faded.
+
 **Shared rules**
 
 - **Circles:** full round

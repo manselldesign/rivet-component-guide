@@ -79,6 +79,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Nothing in it can be clicked.
+
 **Shared rules**
 
 - **Fill:** `background/default`. Content flush left with the page content: no side padding, none before the first stat in a row

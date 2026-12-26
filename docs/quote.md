@@ -68,6 +68,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Nothing in it can be clicked.
+
 **Shared rules**
 
 - **Colors:** background `background/default`; quote, name and title `text/brand`

@@ -90,6 +90,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none. Leave out any item or button with no page behind it; never show it faded.
+
 **Shared rules**
 
 - **Dividers:** 1px `border/default` between items. The last item has no line and no padding below. TOC has no lines

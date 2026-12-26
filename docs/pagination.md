@@ -47,6 +47,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Leave out what can't be used: page 1 has no First or Back, the last page has no Forward or Last.
+
 **Shared rules**
 
 - **Items:** square corners, 1px `border/default` border, side by side in one row

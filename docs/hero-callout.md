@@ -53,6 +53,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
+
 **Shared rules**
 
 - **Background:** `background/default`, with a 1px `border/default` bottom line that starts flush with the content and runs to the right page edge

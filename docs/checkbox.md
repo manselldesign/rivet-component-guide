@@ -67,6 +67,8 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations. Each option hugs its text (the click target is the box or circle plus its label); Inline options sit side by side and wrap to the next line, `spacing/12` (12px) between lines.
 
+Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
+
 **Shared rules**
 
 - **Box:** 20 × 20px, no radius, set `spacing/2` (2px) down so it centers on the first line of the label

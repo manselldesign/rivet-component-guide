@@ -48,6 +48,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none. Every crumb is a working link. The current page is bold text, not a faded link.
+
 ### Trail
 
 | Element | Spec |

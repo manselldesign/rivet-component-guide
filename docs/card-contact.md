@@ -80,6 +80,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Leave out any link with no page behind it, like a scheduling page that isn't ready; never show it faded.
+
 ### Layout and spacing
 
 | Element | Desktop | Mobile |

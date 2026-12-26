@@ -51,6 +51,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Leave out pages that aren't ready. The current page shows as selected, never faded.
+
 **Shared rules**
 
 - **Width:** 280px, with a `background/default` fill

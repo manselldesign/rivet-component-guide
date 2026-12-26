@@ -69,6 +69,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none of its own. Its buttons keep the [Button](#button) Disabled look.
+
 ### Default and Buttons
 
 **Shared rules**
@@ -97,7 +99,7 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Actions row | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, no left indent, buttons stacked, `spacing/16` (16px) apart |
+| Actions row | `spacing/8` (8px) top padding, `spacing/32` (32px) left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, no left indent, buttons stacked, `spacing/16` (16px) apart |
 | Buttons | `rvt-button` Form, Medium, no style overrides. Primary = Tone Strong, Secondary = Tone Normal. The primary button is always shown with the row; the secondary button is optional | Same |
 | Row hidden | When the alert has no buttons, the whole row is removed, including its top padding, so nothing is left below the text | Same |
 | Button height | `component/button/height-medium` (40px) | Same |

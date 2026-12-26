@@ -66,6 +66,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll fade at the right edge appears and disappears instantly, with no transition.
 
+Disabled: none for rows, cells and action icons: leave out an action the person can't take. If a row can't be selected, leave its checkbox out.
+
 **Shared rules**
 
 - **Colors:** all theme tokens, following the section's theme (no color choice). Header row `component/table-header/background` with `component/table-header/text`. Body `background/default`; striped rows alternate with `background/tint`

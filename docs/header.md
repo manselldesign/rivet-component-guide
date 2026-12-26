@@ -66,6 +66,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Leave out any nav link with no page behind it. The search, account and log out buttons keep the [Button](#button) Disabled look.
+
 **Shared rules**
 
 - **Width:** full width, with a 1px `border/default` line along the bottom

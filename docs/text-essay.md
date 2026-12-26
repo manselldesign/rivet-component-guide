@@ -134,6 +134,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
+
 **Shared rules**
 
 - **Colors:** background `background/default`; all text `text/brand`

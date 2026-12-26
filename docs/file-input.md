@@ -56,6 +56,8 @@ Check these before the page goes live. Each one names who owns it.
 
 **Width:** the field fills the form column, up to 640px. See [Form fields](#form-fields) in Foundations. The button and file chips hug their text.
 
+Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
+
 **Shared rules**
 
 - **Button:** `rvt-button` (Type Form, Tone Strong, Size Medium: `component/button/height-medium`, 40px tall on Desktop and Mobile)

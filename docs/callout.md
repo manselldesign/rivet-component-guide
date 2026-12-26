@@ -68,6 +68,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
+
 In a page layout: the callout has no outside space and is an open component. It has no theme setting of its own: it follows the page theme. On a Crimson page the box keeps its own darker fill inside the crimson.
 
 ### Desktop and mobile

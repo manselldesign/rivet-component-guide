@@ -46,6 +46,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Disabled: none. Show only links that work: no Previous on the first page of a series, no Next on the last.
+
 **Shared rules**
 
 - **Links (`rvt-series-nav__item`):** `background/default`, 1px `border/default` drawn inside, no radius. The two links share one line. If one is hidden, the other fills the width

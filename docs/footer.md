@@ -56,6 +56,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Disabled: none. Leave out any link with no page behind it; never show it faded.
+
 **Shared rules**
 
 - **Content position:** full-width page: `spacing/24` from the left and right edges on Desktop, flush with the header lockup, no max width. With side navigation: in the main content column, flush left with the content
