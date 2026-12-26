@@ -109,14 +109,22 @@ The dropdown item's height is bound to `spacing/responsive/2xs` (28 Desktop, 24 
 ## Motion
 
 ### OQ-16 Animation
-The dochub has three kinds of motion, all marked Proposed:
+The dochub has three kinds of motion:
 - 150ms color and underline fades on hover
 - cards that lift on hover and keyboard focus: Outlined takes the Raised shadow, Raised deepens to `shadow/md` (200ms)
 - a gentle reveal as sections scroll into view: rise 24px and fade, 600ms
 
 All three follow strict rules: nothing moves with reduced motion turned on, hover motion only on devices that can hover, keyboard users see what mouse users see, nothing loops. Your code has almost no animation today.
 
-**Design suggests:** wait for the IU accessibility team. Build without motion until then, or with the 150ms fades only.
+Why each one is there:
+
+| Motion | Why | Risk |
+|---|---|---|
+| Hover and focus fades | Feedback: shows the pointer or keyboard is on something clickable, without a harsh color snap | Lowest: color only, nothing moves |
+| Card lift | Shows the whole card is clickable, not just its title | Low: the shadow changes, the card stays put |
+| Gentle reveal | Gives long pages a calm, finished feel and leads the eye down the page. It is also a built-in, accessible answer when a unit asks for "something that moves", so sites don't add heavier effects of their own (parallax, slide-ins, auto-play) | Highest: decorative, and scroll-triggered |
+
+**Design decided (12/26/26):** the motion spec is final from design's side, reduced-motion versions included. Before anyone builds it, design and development talk to the IU accessibility team first. Until then, build every component without motion: everything works and looks finished without it. Build the gentle reveal so one site-wide setting turns it off (everything then just shows), so it can be dropped without rework.
 
 ## Components
 
