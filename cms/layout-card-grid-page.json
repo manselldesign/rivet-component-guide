@@ -1092,7 +1092,7 @@
           "type": "link",
           "label": "Folder",
           "required": true,
-          "help": "Pages in this folder become cards."
+          "help": "Pages in this folder become cards. If the folder is empty, the whole section is hidden, intro included."
          },
          {
           "id": "cardType",

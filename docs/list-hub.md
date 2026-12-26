@@ -92,6 +92,8 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 
 Disabled: none. Leave out any item or button with no page behind it; never show it faded.
 
+Empty and loading: no loading state, since the CMS publishes finished pages. With zero items, hide the whole list hub, intro included; never leave a heading with nothing under it.
+
 **Shared rules**
 
 - **Dividers:** 1px `border/default` between items. The last item has no line and no padding below. TOC has no lines

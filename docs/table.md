@@ -68,6 +68,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 Disabled: none for rows, cells and action icons: leave out an action the person can't take. If a row can't be selected, leave its checkbox out.
 
+Empty and loading, for tables filled by data: the header row always stays. Zero rows: an [Empty state](#empty-state) under the header, across all columns, with a next step like "Clear filters". Loading: a Large [Loading indicator](#loading-indicator) (48px), centered where the rows go.
+
 **Shared rules**
 
 - **Colors:** all theme tokens, following the section's theme (no color choice). Header row `component/table-header/background` with `component/table-header/text`. Body `background/default`; striped rows alternate with `background/tint`

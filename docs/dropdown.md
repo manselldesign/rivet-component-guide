@@ -61,6 +61,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none on menu items: leave out any action the person can't take. The App type's button keeps the [Button](#button) Disabled look.
 
+Empty and loading: no loading state; the items are known when the page opens. No items: leave out the Dropdown button.
+
 **Shared rules**
 
 - **Menu:** `background/raised` fill, no radius, `spacing/8` below what opens it

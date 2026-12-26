@@ -72,6 +72,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
 
+Empty and loading: options come with the page. If they wait on another answer, show the field Disabled with helper text like "Loading programs…" until they arrive. No options: leave the field out.
+
 **Shared rules**
 
 - **Field:** no fill, no radius, 1px `component/input/border` border on all sides

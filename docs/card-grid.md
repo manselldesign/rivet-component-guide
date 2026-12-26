@@ -111,6 +111,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Empty and loading: no loading state, since the CMS publishes finished pages. With zero cards, hide the whole card grid, intro included; never leave a heading with nothing under it.
+
 ### Options at a glance
 
 Build every option below. The CMS and the page template set them, so editors never pick classes.
@@ -211,7 +213,7 @@ Suggestions for how the card grid's fields could work in the WCMS (Cascade CMS),
 | ↳ Grid type (Feature cards) | Radio: Dynamic, Even rows | | Dynamic mixes wide and tall cards, 2 to 4 |
 | ↳ Grid type (News cards) | Radio: Lead + list, Even rows | | Lead + list puts one top story beside a short list, 3 or 4 |
 | ↳ Cards | Repeatable group | Required | Dynamic 2 to 4, Lead + list 3 or 4, Even rows full rows up to 12 |
-| ↳ Folder | Link chooser | Required | Feed only. Pages in this folder become cards |
+| ↳ Folder | Link chooser | Required | Feed only. Pages in this folder become cards. An empty folder hides the whole section, intro included |
 | ↳ Number of rows | Dropdown: 1, 2, 3 | Required | Feed only. Cards = rows × cards per row |
 
 **Card type dropdown.**
