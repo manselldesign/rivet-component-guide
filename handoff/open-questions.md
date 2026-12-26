@@ -178,3 +178,45 @@ Things Figma didn't show (disabled and read-only states, long text, empty and lo
 Figma has a Disabled look on Button, Link, Text input, Select input, Textarea, Input group, File input, Switch, Checkbox and Radio. Nothing else has one.
 
 **Design decided:** no disabled state anywhere else. Tabs, Accordion, Disclosure, Dropdown menu items, Subnav, Pagination, cards, heroes and every other content part leave out anything that can't be used, instead of greying it out (Pagination already hides First and Back on page 1). A Button inside another component (Dialog, Alert, the Dropdown button) keeps Button's Disabled look.
+
+### OQ-48 Long text
+Figma shows most text wrapping onto more lines. Where it showed one line that just keeps getting wider, nothing said what happens when space runs out.
+
+**Design decided:**
+- **Wraps, never cut off (as Figma shows):** Accordion, Disclosure, Dialog (it already scrolls inside when taller than the screen), Quote, Stat group, Timeline, Empty state, Dropdown menu items (the menu stays 300px wide), every field label and helper text, and the Contact card's name, office, address and pronouns.
+- **Button, stand-alone Link, Badge:** one line that grows wider. Only when it reaches the edge of its space does the text wrap onto a second line. Never cut off. A Link's arrow stays with its last word (same as news card titles). Suggested limits: Button and Link 30 characters, Badge 20. The CMS shows each limit in the help text with a live counter that turns red past it; editors can still save.
+- **Select input, closed field:** the chosen option stays on one line and is cut off with "…" at the field's edge. The open list shows the full text.
+- **Text fields:** typed text stays on one line and scrolls inside the field (browser default).
+- **Contact card email and website:** wrap anywhere in the address (`overflow-wrap: anywhere`), since they have no spaces.
+- **Switch:** gets a visible label above it, like Text input (same label style, optional helper text). Long labels wrap. New in Figma.
+- **No long text possible:** Calendar tile, Switch On and Off, Contact card hours.
+- **Already set:** Card – Event and Series nav titles stop at 3 lines, then "…".
+
+### OQ-49 Read-only form fields
+Figma has no read-only look on Text input, Textarea, Select input, Input group, File input, Checkbox, Radio or Switch.
+
+**Design decided:** Rivet has no read-only field. A value someone can see but not change is shown as plain text: its label (`heading/sm/strong`) with the value below it (`body/sm/regular`, `text/strong`), not inside a field. If the value can change elsewhere, the section gets one Edit button. Use Disabled only for a field that can't be used right now, and say why nearby. Don't use the `readonly` attribute on Rivet fields. (This follows the NSW, Queensland, VA and Cloudscape guidance: read-only fields look editable and confuse people.)
+
+### OQ-50 Empty and loading
+Figma shows every list full. Nothing says what happens with zero items or while data loads.
+
+**Design decided:**
+- **Card grid and List hub (Site Builder):** the CMS publishes finished pages, so there is no loading state. With zero items (for example an "Automatic page feed" whose folder is empty), the whole component is hidden, intro included: never an empty heading on a public page. The CMS help tells editors an empty feed hides the section.
+- **Table (app data):** the header row always stays. Zero rows: an Empty state sits under the header across all columns, with a next step like "Clear filters". Loading: a Large Loading indicator, centered where the rows go.
+- **Dropdown menu:** items are known when the page opens, so there is no loading state. No items: don't show the Dropdown button.
+- **Select input:** options come with the page. If they must load after another answer, the field shows as Disabled with helper text like "Loading programs…" until they arrive (Disabled only with the reason nearby, see OQ-49). No options: don't show the field.
+
+### OQ-51 Layering (what sits on top of what)
+Only the Table page said how things stack. The dochub builds use 2 (header), 5 (dropdown menu), 40 (back to top) and the browser's top layer (dialog).
+
+**Design decided:** this order, bottom to top. The numbers are suggestions, spaced to leave room. Name and set them as you like.
+
+| # | Layer | What's in it | Suggested |
+|---|---|---|---|
+| 1 | Page content | Everything, by default | 0 |
+| 2 | Inside a component | Table frozen cells, card click area, focus rings. Each component keeps these inside itself (`isolation: isolate`), so they never cover the header or a menu | 1–3 |
+| 3 | Header | Its menus sit over the page below | 10 |
+| 4 | Dropdown menu | Over the header and the page | 20 |
+| 5 | Back to top button | Pinned bottom right | 30 |
+| 6 | Mobile full-screen menu | Covers the page, back to top included | 40 |
+| 7 | Dialog + overlay | Native `<dialog>` with `showModal()`: the browser's top layer, always above everything | top layer |

@@ -74,7 +74,7 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 **Shared rules**
 
 - **Icon and title:** side by side on Desktop and Mobile
-- **Indent:** description, list and buttons all start 32px in: the 24px icon (`size/icon/lg`) plus `spacing/8`, flush with the title text
+- **Indent:** on Desktop, the description, list and buttons start 32px in: the 24px icon (`size/icon/lg`) plus `spacing/8`, flush with the title text. On Mobile they run full width under the icon and title, so narrow screens get more room for the text
 - **Grid:** all spacing is on a 4px grid
 
 | Element | Desktop | Mobile |
@@ -88,16 +88,16 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 | Title | `heading/md/strong` (20 / 24px), `text/{status}`, no top padding: its 24px line matches the 24px icon, so they center | Same |
 | Title colors | Normal `text/brand`, Info `text/info`, Success `text/success`, Warning `text/warning`, Danger `text/danger` | Same |
 | Close button | 16px icon, `icon-color/strong`, 16px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
-| Description and list indent | 32px left: 24px icon + `spacing/8`, flush with the title text | Same |
+| Description and list indent | 32px left: 24px icon + `spacing/8`, flush with the title text | None: full width under the icon and title |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/8` (8px) below title row, text max width `layout/reading-width` (800px) | Same |
 | List | `body/sm/regular` (16 / 24px), `text/default`, items `spacing/8` (8px) apart, each item 24px tall, bullet 6px `icon-color/default` centered in a 24px slot, `spacing/8` (8px) bullet to text, max width 920px | Same |
-| Height with title, description and 3 list items | 212px (276px with buttons) | 244px (364px with buttons, stacked) at 327px wide |
+| Height with title, description and 3 list items | 212px (276px with buttons) | 216px (336px with buttons, stacked) at 327px wide |
 
 ### Buttons actions row
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Actions row | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent, buttons stacked, `spacing/16` (16px) apart |
+| Actions row | `spacing/8` (8px) top padding, `spacing/36` (36px) left indent (flush with the title text), `spacing/16` (16px) between buttons | `spacing/8` (8px) top padding, no left indent, buttons stacked, `spacing/16` (16px) apart |
 | Buttons | `rvt-button` Form, Medium, no style overrides. Primary = Tone Strong, Secondary = Tone Normal. The primary button is always shown with the row; the secondary button is optional | Same |
 | Row hidden | When the alert has no buttons, the whole row is removed, including its top padding, so nothing is left below the text | Same |
 | Button height | `component/button/height-medium` (40px) | Same |

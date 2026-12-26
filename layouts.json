@@ -3,6 +3,8 @@
     {
       "slug": "layout-details-page",
       "name": "Details Page",
+      "group": "site-builder",
+      "description": "A long-form page that explains one topic in depth.",
       "summary": "Present long-form, detailed information about a single topic.",
       "status": "working",
       "updated": "2026-12-04",
@@ -11,6 +13,8 @@
     {
       "slug": "layout-index-page",
       "name": "Index Page",
+      "group": "site-builder",
+      "description": "The front door of a site or section, pointing readers to the pages inside.",
       "summary": "Introduce a section of a site and point readers to the pages inside it.",
       "status": "working",
       "updated": "2026-12-25",
@@ -19,6 +23,8 @@
     {
       "slug": "layout-card-grid-page",
       "name": "Card Grid Page",
+      "group": "site-builder",
+      "description": "A page of cards for browsing many items of one kind, like events or news.",
       "summary": "Let readers browse many items of one kind, like programs, events, news or people.",
       "status": "working",
       "updated": "2026-12-25",
@@ -27,6 +33,8 @@
     {
       "slug": "layout-timeline-page",
       "name": "Timeline Page",
+      "group": "site-builder",
+      "description": "A page that walks readers through steps or events in order.",
       "summary": "Walk readers through the steps of a process or events in order.",
       "status": "working",
       "updated": "2026-12-09",
@@ -35,6 +43,8 @@
     {
       "slug": "layout-profile-details-page",
       "name": "Profile Details Page",
+      "group": "site-builder",
+      "description": "A page about one person: who they are, what they do and how to reach them.",
       "summary": "Introduce one person, like a faculty member, counselor or staff member, and how to reach them.",
       "status": "working",
       "updated": "2026-12-12",

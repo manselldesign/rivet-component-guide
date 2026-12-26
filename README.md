@@ -20,5 +20,5 @@ Run `./publish.sh` from this folder. It commits any changes and pushes them. The
 - `token-changes.json`, `generated/rivet-tokens.css`: token guide files (old rename history is archived outside the site)
 - `generated/rivet-tokens-fluid.css`: smooth scaling, made from `generated/rivet-tokens.css` by `python3 _setup/smooth-scaling.py` (run it again after any token change; the daily sync does)
 - `img/`: images used in the docs
-- `layouts.json`: the page layouts list (name, summary, status, last updated, Figma link); layout pages live in `docs/layout-<name>.md`
+- `layouts.json`: the page layouts list (name, group, description, summary, status, last updated, Figma link); `group` is `site-builder` or `app-starter` and sets which section of the Layouts page the layout shows in; `description` is the one-line "what it is" on its Layouts page card (the `summary` stays the intro on the layout's own page); layout pages live in `docs/layout-<name>.md`
 - `index.html`: the site itself

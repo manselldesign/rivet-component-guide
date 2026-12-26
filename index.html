@@ -398,6 +398,8 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 }
 
 .index-note{margin:0}
+.layouts-index{padding-bottom:var(--rvt-spacing-responsive-2xl)} /* Layouts index as a Card Grid Page (2026-12-26): same space above the footer as the Components index */
+.layouts-index .index-note{max-width:920px} /* narrow content sits flush left at the 920px text width, like the Card Grid Page's contact card */
 
 /* Do / Don't */
 .dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--rvt-spacing-16);margin:var(--rvt-spacing-16) 0 var(--rvt-spacing-24)}
@@ -1255,6 +1257,8 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 @media (max-width:767px){
   .rvt-alert{padding:var(--rvt-spacing-16)}
   .rvt-alert__desc{max-width:none}
+  /* Mobile Default and Buttons: description, list and buttons drop the 32px indent and run full width under the icon and title (Dec 26 2026). */
+  .rvt-alert__desc,.rvt-alert__list,.rvt-alert__actions,.prose .rvt-alert--note .rvt-alert__list{padding-left:0}
   /* Inline keeps its spacing/4 padding on Mobile (Dec 20 2026; the line above was overriding it). */
   .rvt-alert--inline{padding:var(--rvt-spacing-4)}
   /* Mobile buttons stack, spacing/16 apart, each hugging its label. */
@@ -8030,37 +8034,32 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           </div>
         </div>`;
 
-  /* ---------- Layouts index: the same page as the component index, listing the page layouts ---------- */
+  /* ---------- Layouts index: a Card Grid Page (2026-12-26). The guide hero, the review note, then one card grid per group, built like the
+     Card Grid Page layout's grids (section intro title + body, three-across card grid at the full content width). Each layout is a Plain,
+     Outlined rvt-card: title, a one-line description of what the page is ("description" in layouts.json; falls back to its summary) and the last-updated date in the metadata line; the whole card is the link.
+     A layout's group comes from "group" in layouts.json: "site-builder" or "app-starter" (site-builder when left out).
+     A group with no layouts yet shows its heading and body only. ---------- */
+  const LAYOUT_GROUPS = [
+    {id: 'site-builder', title: 'Site Builder Layouts', body: 'Page types for IU websites, built from Rivet 3 components.'},
+    {id: 'app-starter', title: 'App Starter Layouts', body: 'Starting points for web apps. Coming soon.'}
+  ];
+  const layoutCard = c => lpWith(CARDS, 'plain', {eyebrow: '', title: c.name, desc: c.description || c.summary || '', list: [], meta: c.updated ? 'Updated ' + fmtDate(c.updated) : '', tags: []},
+      () => cardEl('vertical', 'plain', 'default', 'outlined'))
+    .replace('href="#card"', `href="#${esc(c.slug)}"`)
+    .replace(/\s*<span class="rvt-badge rvt-card__featured">[\s\S]*?<\/span>/, '')
+    .replace(/\s*<p class="rvt-card__eyebrow">[\s\S]*?<\/p>/, '')
+    .replace(/\s*<ul class="rvt-card__list">[\s\S]*?<\/ul>/, '')
+    .replace(/\s*<ul class="rvt-card__tags"[\s\S]*?<\/ul>/, '');
   function renderLayoutsIndex() {
     document.title = 'Layouts · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Layouts', intro: 'How Rivet 3 components come together into full pages.'}) + `
-      <main class="wrap index">
-        ${reviewNote('layouts')}
-        <div class="field">
-          <label class="field-label" for="filter">Filter layouts</label>
-          <input id="filter" type="search" autocomplete="off">
-        </div>
-        <section aria-labelledby="hub-title">
-          <h2 class="hub-title" id="hub-title"></h2>
-          <ul class="hub" id="list"></ul>
-        </section>
+      <main class="layouts-index">
+        <div class="wrap lp-sec">${reviewNote('layouts')}</div>
+        ${LAYOUT_GROUPS.map(g => {
+          const rows = layouts.filter(c => (c.group || 'site-builder') === g.id);
+          return `<section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: g.title, body: g.body}, rows.map(layoutCard), rows.length ? 'cards' : null)}</section>`;
+        }).join('')}
       </main>`;
-    const ul = document.getElementById('list');
-    const title = document.getElementById('hub-title');
-    const input = document.getElementById('filter');
-    const draw = () => {
-      const q = input.value.trim().toLowerCase();
-      const rows = layouts.filter(c => !q || c.name.toLowerCase().includes(q) || (c.summary || '').toLowerCase().includes(q));
-      title.textContent = q ? `${rows.length} of ${layouts.length} layouts` : `${layouts.length} layout${layouts.length === 1 ? '' : 's'}`;
-      ul.innerHTML = rows.length ? rows.map(c => `
-        <li class="hub-item">
-          <p class="hub-tag">${c.updated ? 'Updated ' + fmtDate(c.updated) : '&nbsp;'}</p>
-          <div class="hub-head"><span class="hub-arrow"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z"/></svg></span><a class="hub-link" href="#${esc(c.slug)}">${esc(c.name)}</a></div>
-          <div class="hub-meta">${badge(c.status)}</div>
-        </li>`).join('') : `<li class="empty">${layouts.length ? 'No layouts match that filter.' : 'No layouts published yet.'}</li>`;
-    };
-    input.addEventListener('input', draw);
-    draw();
   }
 
 
