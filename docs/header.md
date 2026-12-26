@@ -68,6 +68,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none. Leave out any nav link with no page behind it. The search, account and log out buttons keep the [Button](#button) Disabled look.
 
+Layering: the header sits at 10, over the page; its mobile full-screen menu sits at 40, over everything but a dialog. See [Layering](#layering) in Foundations.
+
 **Shared rules**
 
 - **Width:** full width, with a 1px `border/default` line along the bottom

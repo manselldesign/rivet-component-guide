@@ -371,6 +371,22 @@ Section intros, card grids, billboards, callouts and list hubs rise into place o
 | Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once |
 | Screen readers | Content is in the page from the start, so screen readers read it whether or not it has come in |
 
+## Layering
+
+What sits on top of what, bottom to top. The numbers are suggestions, spaced to leave room; set and name them in code.
+
+| Order | Layer | What's in it | Suggested `z-index` |
+| --- | --- | --- | --- |
+| 1 | Page content | Everything, by default | 0 |
+| 2 | Inside a component | Table frozen cells, the card click area, focus rings. Each component keeps these to itself (`isolation: isolate`), so they never cover the header or a menu | 1–3 |
+| 3 | Header | Its menus open over the page below | 10 |
+| 4 | Dropdown menu | Over the header and the page | 20 |
+| 5 | Back to top button | Pinned bottom right | 30 |
+| 6 | Mobile full-screen menu | Covers the page, back to top included | 40 |
+| 7 | Dialog and its overlay | A native `<dialog>` opened with `showModal()` sits in the browser's top layer, above everything. No `z-index` | Top layer |
+
+The dochub examples still use older numbers (header 2, dropdown menu 5, back to top 40). The order is the same; use the numbers above.
+
 ## Form fields
 
 ### Width

@@ -94,6 +94,12 @@
       "Normal and Default are the code default: leave the attribute off",
       "True/False: a trait word when True, nothing when False"
     ],
+    "states": [
+      "Disabled: only Button, Link, Text input, Select input, Textarea, Input group, File input, Switch, Checkbox and Radio have it (see their states). No other component has a disabled state: leave out what can't be used. A button inside another component keeps Button's Disabled look. Each spec page says what to do (OQ-47)",
+      "Read-only: no Rivet field has one. Show the label and the value as text, not in a field, and don't use the readonly attribute. Foundations: Form fields, Read-only values (OQ-49)",
+      "Empty and loading: Card grid and List hub hide completely when empty and have no loading state. Table keeps its header: an Empty state for zero rows, a Large Loading indicator while loading. Dropdown and Select input are left out when they have no options; a Select whose options wait on another answer shows Disabled with helper text like \"Loading programs…\" (OQ-50)",
+      "Layering: stacking order and suggested z-index values in Foundations, Layering (#layering) (OQ-51)"
+    ],
     "codeOnlyPieces": [
       "<rvt-eyebrow>",
       "<rvt-icon>",

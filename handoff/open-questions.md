@@ -180,12 +180,14 @@ Figma icon, sticker and social platform picks map to `name` on `<rvt-icon>` (`<r
 
 ## Not in the design yet
 
-Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering). Design decided each one on 12/26/26 (**Design decided**). Motion is in OQ-16. Build these unless you see a problem; reply with the number if you do. Figma and the dochub spec pages pick them up next.
+Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering). Design decided each one on 12/26/26 (**Design decided**). Motion is in OQ-16. Build these unless you see a problem; reply with the number if you do. OQ-47 and OQ-49–51 are on the dochub spec pages now (built 12/26/26). OQ-48 (long text) and the Switch label come next.
 
 ### OQ-47 Disabled: only where Figma has it
 Figma has a Disabled look on Button, Link, Text input, Select input, Textarea, Input group, File input, Switch, Checkbox and Radio. Nothing else has one.
 
 **Design decided:** no disabled state anywhere else. Tabs, Accordion, Disclosure, Dropdown menu items, Subnav, Pagination, cards, heroes and every other content part leave out anything that can't be used, instead of greying it out (Pagination already hides First and Back on page 1). A Button inside another component (Dialog, Alert, the Dropdown button) keeps Button's Disabled look.
+
+**Built 12/26/26:** every spec page without its own Disabled look now has a "Disabled:" line saying what to leave out.
 
 ### OQ-48 Long text
 Figma shows most text wrapping onto more lines. Where it showed one line that just keeps getting wider, nothing said what happens when space runs out.
@@ -205,6 +207,8 @@ Figma has no read-only look on Text input, Textarea, Select input, Input group, 
 
 **Design decided:** Rivet has no read-only field. A value someone can see but not change is shown as plain text: its label (`heading/sm/strong`) with the value below it (`body/sm/regular`, `text/strong`), not inside a field. If the value can change elsewhere, the section gets one Edit button. Use Disabled only for a field that can't be used right now, and say why nearby. Don't use the `readonly` attribute on Rivet fields. (This follows the NSW, Queensland, VA and Cloudscape guidance: read-only fields look editable and confuse people.)
 
+**Built 12/26/26:** Foundations › Form fields › Read-only values has the full rule; the 8 form pages point to it.
+
 ### OQ-50 Empty and loading
 Figma shows every list full. Nothing says what happens with zero items or while data loads.
 
@@ -213,6 +217,8 @@ Figma shows every list full. Nothing says what happens with zero items or while 
 - **Table (app data):** the header row always stays. Zero rows: an Empty state sits under the header across all columns, with a next step like "Clear filters". Loading: a Large Loading indicator, centered where the rows go.
 - **Dropdown menu:** items are known when the page opens, so there is no loading state. No items: don't show the Dropdown button.
 - **Select input:** options come with the page. If they must load after another answer, the field shows as Disabled with helper text like "Loading programs…" until they arrive (Disabled only with the reason nearby, see OQ-49). No options: don't show the field.
+
+**Built 12/26/26:** an "Empty and loading" line on Card grid, List hub, Table, Dropdown and Select input; the Card grid Folder help in the CMS warns that an empty folder hides the section.
 
 ### OQ-51 Layering (what sits on top of what)
 Only the Table page said how things stack. The dochub builds use 2 (header), 5 (dropdown menu), 40 (back to top) and the browser's top layer (dialog).
@@ -228,3 +234,5 @@ Only the Table page said how things stack. The dochub builds use 2 (header), 5 (
 | 5 | Back to top button | Pinned bottom right | 30 |
 | 6 | Mobile full-screen menu | Covers the page, back to top included | 40 |
 | 7 | Dialog + overlay | Native `<dialog>` with `showModal()`: the browser's top layer, always above everything | top layer |
+
+**Built 12/26/26:** Foundations › Layering (`#layering`) has this table; Header, Dropdown, Dialog and Table point to it. The dochub example code still uses the older numbers.

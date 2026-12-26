@@ -98,7 +98,7 @@ Mobile scrolling and the sticky first column:
 | Header fill | `component/table-header/background` fills every header cell edge to edge, including the sticky one, at every scroll position. Use separate cell borders (`border-collapse: separate; border-spacing: 0`) with row lines on the cells, not collapsed borders, so the sticky column has no gaps or flicker |
 | Header row | Scrolls with the table; only the first column is sticky |
 | App type | The checkbox column (`left: 0`) and the first column (`left` = checkbox column width: 48px Normal, 40px Compact) both stay in place; the first column carries the divider |
-| Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells |
+| Layering | Sticky body cells (`z-index: 1`) above scrolling cells; sticky header cells (`2`) above body cells; header cells of the sticky columns (`3`) above all cells. The table keeps these to itself (`isolation: isolate`), so they never cover the header or a menu. See [Layering](#layering) in Foundations. |
 | Scroll only when needed | `overflow-x: auto` on the table's wrapper, which also needs to be keyboard-focusable and named for screen readers |
 | Scroll fade | While there's more to the right, the last 64px (`spacing/64`) of the wrapper fades out to the page: a `mask-image` gradient on the wrapper, so there is no shadow color and it looks the same in every theme. Eases in and out over 0.2s, goes away at the end of the scroll and never shows when the table fits. No transition for readers who turn off motion |
 

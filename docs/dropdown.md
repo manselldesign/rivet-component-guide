@@ -63,6 +63,8 @@ Disabled: none on menu items: leave out any action the person can't take. The Ap
 
 Empty and loading: no loading state; the items are known when the page opens. No items: leave out the Dropdown button.
 
+Layering: the open menu sits at 20, over the header and the page. See [Layering](#layering) in Foundations.
+
 **Shared rules**
 
 - **Menu:** `background/raised` fill, no radius, `spacing/8` below what opens it
