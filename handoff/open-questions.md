@@ -239,4 +239,4 @@ Only the Table page said how things stack. The dochub builds use 2 (header), 5 (
 | 6 | Mobile full-screen menu | Covers the page, back to top included | 40 |
 | 7 | Dialog + overlay | Native `<dialog>` with `showModal()`: the browser's top layer, always above everything | top layer |
 
-**Built 12/26/26:** Foundations › Layering (`#layering`) has this table; Header, Dropdown, Dialog and Table point to it. The dochub example code still uses the older numbers.
+**Built 12/26/26:** Foundations › Layering (`#layering`) has this table; Header, Dropdown, Dialog and Table point to it. The dochub example code uses these numbers (12/27/26).

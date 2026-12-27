@@ -971,7 +971,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-dropdown__chevron:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-dropdown__chevron svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor}
 .rvt-dropdown__chevron[aria-expanded="true"] .is-down,.rvt-dropdown__chevron[aria-expanded="false"] .is-up{display:none}
-.rvt-dropdown__menu{position:absolute;top:calc(100% + var(--rvt-spacing-8));left:0;z-index:5;box-sizing:border-box;display:flex;flex-direction:column;margin:0;list-style:none;
+.rvt-dropdown__menu{position:absolute;top:calc(100% + var(--rvt-spacing-8));left:0;z-index:20;box-sizing:border-box;display:flex;flex-direction:column;margin:0;list-style:none;
   background:var(--rvt-background-raised);border-radius:0;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(calc(-1 * var(--rvt-spacing-8)));transition:none;
   will-change:opacity,transform;backface-visibility:hidden}
 .rvt-dropdown.is-open .rvt-dropdown__menu{visibility:visible;pointer-events:auto;opacity:1;transform:translateY(0)}
@@ -3005,7 +3005,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
    buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
    Logo: tab component/lockup/tab, trident component/lockup/trident, campus line text/default; all follow the theme (2026-12-24). */
-.rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:2}
+.rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:10} /* z-index from Foundations > Layering (2026-12-27; was 2) */
 .rvt-header{box-sizing:border-box;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);
   box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default);padding:var(--rvt-spacing-16) var(--rvt-spacing-16) var(--rvt-spacing-12)}
 /* Under 1024px the top row is a grid: lockup, Search, Menu; Visit and Apply on a second row. The lockup keeps spacing/16 + the spacing/8 column gap (24px) from Search. */
@@ -3160,7 +3160,7 @@ body.is-frame .site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-60
 /* 2026-12-12: the top padding now matches the side padding: 16 + 44 + 16 = 76 on Mobile, 24 + 44 + 16 = 84 on tablet. */
 @media (max-width:767.98px){:root{--header-h:76px}}
 @media (min-width:768px) and (max-width:1023.98px){:root{--header-h:84px}}
-.site-drawer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);visibility:hidden;pointer-events:none}
+.site-drawer{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);visibility:hidden;pointer-events:none}
 .site-drawer.is-open{visibility:visible;pointer-events:auto}
 @media (min-width:1024px){.site-drawer{display:none}}
 body.drawer-open{overflow:hidden}
@@ -3507,6 +3507,15 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-table-example{margin:0}
 .rvt-table-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+/* Empty and loading (decision OQ-50, 2026-12-26; example 2026-12-27). The header row stays. One body row with one cell across every column (colspan).
+   The cell has no padding; what's inside is the width of the visible table and stays put when the table scrolls sideways (Mobile).
+   No rows: rvt-empty-state (bell sticker) with one next step, Strong. Loading: a Large Loading indicator (48px), centered, spacing/responsive/2xl above and below;
+   the table carries aria-busy="true" and the indicator says what is loading. */
+.rvt-table-wrap:has(.rvt-table__state){container-type:inline-size}
+.rvt-table tbody td.rvt-table__state:first-child:last-child{padding:0}
+.rvt-table__state-inner{position:sticky;left:0;box-sizing:border-box;width:100cqi}
+.rvt-table__state .rvt-empty-state{outline-offset:-2px}
+.rvt-table__loading{display:flex;justify-content:center;padding:var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-24)}
 
 /* Bands: a section whose background runs edge to edge. The quote band is Crimson on a Light page, as in the layout; the footer follows the page (Light footer);
    on Dark and Crimson pages they follow the page. */
@@ -4092,7 +4101,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
    Always has the 1px white border/outline-fixed, so it stands out on Crimson and Dark. Focus: the white ring grows to 2px with a 2px base-main ring outside it,
    so the focus shows on Light, Dark and Crimson. Hidden until the reader has scrolled one screen; then it fades and rises 8px into place.
    Reduced motion: no movement and no smooth scroll; it simply appears. */
-.rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:40;box-sizing:border-box;width:48px;height:48px;
+.rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:30;box-sizing:border-box;width:48px;height:48px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--rvt-border-radius-full);
   background:var(--rvt-background-brand-strong);color:var(--rvt-text-on-brand-fixed);text-decoration:none;
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);font:var(--rvt-font-action-sm-strong);letter-spacing:var(--rvt-font-tracking-none);
@@ -4527,19 +4536,42 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       : `<span class="rvt-avatar rvt-avatar--${av}" aria-hidden="true"><span class="rvt-avatar__initials">${esc(r.initials)}</span></span>`}
       <span class="rvt-table__person-text"><span>${esc(r.name)}</span><span>${esc(r.email)}</span></span></span>`; };
   let tableUid = 0;
-  const tableEl = (type, size, striped) => {
+  /* Empty and loading (2026-12-27): rows = 'empty' or 'loading' swaps the body rows for one row whose cell spans every column. */
+  const TABLE_STATE = {
+    default: {what: 'programs', title: 'No programs match these filters', body: 'Try different filters, or clear them to see every program.'},
+    app: {what: 'newsletters', title: 'No newsletters match these filters', body: 'Try different filters, or clear them to see every newsletter.'}
+  };
+  const tableStateRow = (type, rows, cols) => {
+    const t = TABLE_STATE[type === 'app' ? 'app' : 'default'];
+    const inner = rows === 'loading'
+      ? `<div class="rvt-table__loading">${loaderEl('md', false, 'Loading ' + t.what)}</div>`
+      : `<div class="rvt-empty-state">
+          ${esSticker('bell')}
+          <div class="rvt-empty-state__content">
+            <div class="rvt-empty-state__text">
+              <h3 class="rvt-empty-state__title">${esc(t.title)}</h3>
+              <p class="rvt-empty-state__body">${esc(t.body)}</p>
+            </div>
+            <div class="rvt-empty-state__actions"><button class="rvt-button rvt-button--md rvt-button--strong" type="button" data-table-clear>Clear filters</button></div>
+          </div>
+        </div>`;
+    return `<tr><td class="rvt-table__state" colspan="${cols}"><div class="rvt-table__state-inner">${inner}</div></td></tr>`;
+  };
+  const tableEl = (type, size, striped, rows) => {
     const cls = `rvt-table${type === 'app' ? ' rvt-table--app' : ''}${size === 'compact' ? ' rvt-table--compact' : ''}${striped ? ' rvt-table--striped' : ''}`;
     const id = 'rvt-table-' + (++tableUid);
+    const state = rows === 'empty' || rows === 'loading';
+    const busy = rows === 'loading' ? ' aria-busy="true"' : '';
     if (type !== 'app') {
       const t = TABLE_DEFAULT;
-      return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}">
+      return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}"${busy}>
         <caption class="sr-only" id="${id}-cap">${esc(t.caption)}${striped ? ', striped' : ''}</caption>
         <thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${i === 2 ? ' class="rvt-table__num"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${state ? tableStateRow(type, rows, t.head.length) : t.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${i === 2 ? ' class="rvt-table__num"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>`;
     }
     const t = TABLE_APP;
-    return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}">
+    return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}"${busy}>
       <caption class="sr-only" id="${id}-cap">${esc(t.caption)}${striped ? ', striped' : ''}</caption>
       <thead><tr>
         <th scope="col" class="rvt-table__select"><span class="sr-only">Select</span></th>
@@ -4549,7 +4581,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         <th scope="col" class="rvt-table__col-status">Status</th>
         <th scope="col">Actions</th>
       </tr></thead>
-      <tbody>${t.rows.map(r => `<tr>
+      <tbody>${state ? tableStateRow(type, rows, 6) : t.rows.map(r => `<tr>
         <td class="rvt-table__select"><input class="rvt-checkbox__input" type="checkbox" data-select-row aria-label="Select ${esc(r.title)}"></td>
         <th scope="row">${esc(r.title)}</th>
         <td class="rvt-table__user">${tablePerson(r, size)}</td>
@@ -4560,9 +4592,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     </table></div>`;
   };
   /* No select-all: the header cell over the checkboxes is empty (2026-12-26). Each row checkbox works on its own. Sample actions stay on the page. */
-  const wireTable = stage => stage.querySelectorAll('.rvt-table--app').forEach(table => {
-    table.querySelectorAll('.rvt-table__action').forEach(b => b.addEventListener('click', e => e.preventDefault()));
-  });
+  const wireTable = stage => {
+    stage.querySelectorAll('.rvt-table--app').forEach(table => {
+      table.querySelectorAll('.rvt-table__action').forEach(b => b.addEventListener('click', e => e.preventDefault()));
+    });
+    /* Clear filters (No rows): the example goes back to its rows and keyboard focus lands on the table. */
+    stage.querySelectorAll('[data-table-clear]').forEach(b => b.addEventListener('click', () => {
+      const sel = document.getElementById('demo-select2');
+      if (!sel) return;
+      sel.value = 'rows'; sel.dispatchEvent(new Event('change'));
+      const wrap = stage.querySelector('.rvt-table-wrap'); if (wrap) wrap.focus();
+    }));
+  };
   /* rvt-quote example. Impact holds one sentence; Compact can run to two. The photo needs no alt text: the name right under the quote names it. */
   const QUOTE_ICON = '<svg class="rvt-quote__icon" viewBox="0 0 74.67 56" aria-hidden="true" focusable="false"><path d="M10.4 0H29.6L24 25.714H32V56H0V25.714L10.4 0Z"/><path d="M53.067 0H72.267L66.667 25.714H74.667V56H42.667V25.714L53.067 0Z"/></svg>';
   const QUOTES = {
@@ -6908,11 +6949,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         {id: 'default', label: 'Default'},
         {id: 'app', label: 'App'}
       ],
+      select2: {label: 'Rows', choices: [ // empty and loading looks (2026-12-27)
+        {id: 'rows', label: 'With rows'},
+        {id: 'empty', label: 'No rows'},
+        {id: 'loading', label: 'Loading'}
+      ]},
       option: {id: 'size', label: 'Spacing', choices: [
         {id: 'default', label: 'Normal'},
         {id: 'compact', label: 'Compact'}
       ]},
-      html: (type, size) => `<div class="rvt-table-stack">${[false, true].map(striped =>
+      html: (type, size, rows) => rows === 'empty' || rows === 'loading'
+        ? `<div class="rvt-table-stack"><figure class="rvt-table-example">${tableEl(type || 'default', size || 'default', false, rows)}<figcaption class="rvt-table-example__label" aria-hidden="true">${rows === 'empty' ? 'No rows' : 'Loading'}</figcaption></figure></div>`
+        : `<div class="rvt-table-stack">${[false, true].map(striped =>
         `<figure class="rvt-table-example">${tableEl(type || 'default', size || 'default', striped)}<figcaption class="rvt-table-example__label" aria-hidden="true">${striped ? 'Striped' : 'Not striped'}</figcaption></figure>`).join('')}</div>`,
       wire: wireTable
     },

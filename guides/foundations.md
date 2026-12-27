@@ -394,7 +394,7 @@ What sits on top of what, bottom to top. The numbers are suggestions, spaced to 
 | 6 | Mobile full-screen menu | Covers the page, back to top included | 40 |
 | 7 | Dialog and its overlay | A native `<dialog>` opened with `showModal()` sits in the browser's top layer, above everything. No `z-index` | Top layer |
 
-The dochub examples still use older numbers (header 2, dropdown menu 5, back to top 40). The order is the same; use the numbers above.
+The dochub examples use these numbers.
 
 ## Form fields
 
