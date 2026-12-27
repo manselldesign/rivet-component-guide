@@ -1,0 +1,28 @@
+/* Rivet 3 Guide: Image hub example styles (dochub page #image-hub).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+.rvt-image-hub{margin:0}
+/* Intro: editorial xl strong (54 / 56px, 29 / 32px on Mobile) text/brand, spacing/responsive/lg below (36px on Mobile). Its links: link serif xl strong, the same size, line height and weight as the text around them, text/accent, underlined. */
+.rvt-image-hub__intro{margin:0 0 var(--rvt-spacing-responsive-lg);max-width:1160px;font:var(--rvt-font-editorial-xl-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
+.rvt-image-hub__intro a{font:var(--rvt-font-link-serif-xl-strong);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent);text-decoration:underline}
+/* Hover: text/brand-strong (a shade darker) and the underline thickens over 150ms (sizes below). This is the one place that overrides the site-wide 1px inline-link underline. */
+.rvt-image-hub__intro a{transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),text-decoration-thickness var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-image-hub__intro a:hover{color:var(--rvt-text-brand-strong)}
+/* Image hub intro links (2026-12-04): the underline scales with the large serif text so it reads as a link: 7.5% of the text size at rest
+   (4px at the 54px Desktop size), 11% on hover (6px), rounded to whole pixels. Was 1px / 3px. */
+html body .rvt-image-hub__intro a{text-decoration-thickness:4px!important;text-decoration-thickness:round(nearest,.075em,1px)!important}
+html body .rvt-image-hub__intro a:hover{text-decoration-thickness:6px!important;text-decoration-thickness:round(nearest,.11em,1px)!important}
+@media (prefers-reduced-motion:reduce){.rvt-image-hub__intro a{transition:none}}
+.rvt-image-hub__intro a:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-image-hub__images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-8)}
+.rvt-image-hub__img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0}
+.rvt-image-hub__img--main{grid-column:1 / -1;aspect-ratio:2 / 1}
+/* Portrait: the main image takes one column and both rows, and fills the height of the two squares beside it (height:0 + min-height:100% keeps it from stretching the rows). Position End moves it to the second column.
+   The main column is half the width minus a quarter of the gap, so at every width the main image is exactly 1:2 and the squares exactly 1:1 (850px wide: 423 x 846 and 419 x 419). */
+.rvt-image-hub--portrait .rvt-image-hub__images{grid-template-columns:calc(50% - var(--rvt-spacing-8) / 4) minmax(0,1fr)}
+.rvt-image-hub--portrait.rvt-image-hub--end .rvt-image-hub__images{grid-template-columns:minmax(0,1fr) calc(50% - var(--rvt-spacing-8) / 4)}
+.rvt-image-hub--portrait .rvt-image-hub__img--main{grid-column:1;grid-row:1 / span 2;aspect-ratio:auto;height:0;min-height:100%}
+.rvt-image-hub--portrait.rvt-image-hub--end .rvt-image-hub__img--main{grid-column:2}
+.rvt-image-hub--single .rvt-image-hub__images{display:block}
+.rvt-image-hub__caption{margin-top:var(--rvt-spacing-16);font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm);color:var(--rvt-text-default)}
+

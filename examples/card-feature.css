@@ -1,0 +1,94 @@
+/* Rivet 3 Guide: Card-feature example styles (dochub page #card-feature).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-card-feature (Card-feature page example, Developer spec checklist) ----------
+   Types: Orientation (Vertical 444px, Horizontal 1400px Desktop frames) x Layout (Image, Sticker, Plain). No Style axis.
+   Colors (contrast surface, 2026-12-08): the card always takes the opposite surface of the section it sits on, so it stands out. One set of component tokens,
+   set once per theme in rivet-tokens.css; the card CSS only reads them:
+     component/card-feature/background  Light brand/main (crimson) | Dark base/dark | Crimson base/ultra-light (white)
+     component/card-feature/title       eyebrow, title, arrow icon: white | white | brand/main
+     component/card-feature/text        description: white | white | base/body
+     component/card-feature/arrow-border      arrow box lines, match the page background (background/default): white | base/main | brand/main
+     component/card-feature/arrow-background-hover       arrow box fill on hover: brand/dark | base/ultra-dark | brand/ultra-light
+   Surface: no radius, no shadow, no border or stroke in any theme (Dark included, 2026-12-08). In a grid, feature cards sit spacing/4 apart.
+   Picture runs edge to edge, outside the text padding. Image: 3:2 (Horizontal: 650 x 467 beside the text, the text centered next to it).
+   Sticker: bare 148px sticker in color/brand/main centered on a 3:2 component/card/sticker-background block (Horizontal: 466 x 311 block, 154px sticker,
+   as tall as the card). The block and sticker are the same in every theme. Plain: no picture.
+   Text padding: spacing/responsive/xs all sides (32px) on every type above phones (Vertical and Horizontal).
+   Strong badge spacing/16 below (1px white border/outline-fixed); eyebrow tag/sm/caps card-feature/title, 2px in, spacing/8 below; title display/2xs/strong card-feature/title (23/28, 20/24 on Mobile);
+   description body/sm/regular card-feature/text spacing/16 above (Horizontal: up to 750px wide).
+   Arrow box clearance (above phones): the last text block stops spacing/8 short of the arrow box (16px in from the right padding edge), so text never touches it.
+   Arrow box: spacing/responsive/md (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px card-feature/border on its top and left (drawn inside), 16px arrow in card-feature/title. Decorative.
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: the title underlines (color unchanged)
+   and the arrow box fills with card-feature/hover, instantly (no transition); the arrow color and the lines stay as they are.
+   The arrow box fills with the same hover. Focus: 2px focus/ring-color ring right outside the card.
+   Mobile (under 768px): padding spacing/responsive/xs top and sides (24px) and spacing/responsive/2xl bottom (48px, room for the arrow box), eyebrow spacing/4 below, 118px sticker, 32px arrow box (spacing/responsive/md),
+   and Horizontal cards stack like Vertical ones. In the dochub column a Horizontal card is narrower than its 1400px frame, so its picture keeps the frame's share of the width. */
+.rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:148px;--cf-eyebrow-gap:var(--rvt-spacing-4);
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;background:var(--rvt-component-card-feature-background);border-radius:0}
+.rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-card-feature__media{position:relative;flex:none;margin:0;aspect-ratio:3/2}
+.rvt-card-feature__image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-card-feature__sticker{display:flex;align-items:center;justify-content:center;background:var(--rvt-component-card-sticker-background);color:var(--rvt-color-brand-main)}
+.rvt-card-feature__sticker svg{display:block;flex:none;width:var(--cf-sticker);height:var(--cf-sticker);fill:currentColor}
+.rvt-card-feature__sticker svg .fill{fill:var(--rvt-color-base-ultra-light)} /* library stickers keep their white fill */
+.rvt-card-feature__body{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:var(--cf-pad)}
+/* Keep text clear of the arrow box (2026-12-02, padding 24 all around): the last text block stops spacing/8 before the box (40 - 24 + 8 = 24px in from the padding edge), Desktop and Mobile. */
+.rvt-card-feature__body>:last-child{padding-right:calc(var(--cf-arrow) - var(--cf-pad) + var(--rvt-spacing-8))}
+.rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)}
+.rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-component-card-feature-title);
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-card-feature__title{margin:0;color:var(--rvt-component-card-feature-title);
+  font:var(--rvt-font-display-2xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-card-feature__link{color:inherit;text-decoration:none}
+/* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
+.rvt-card-feature__link-text{position:relative;z-index:2}
+.rvt-card-feature__link::after{content:"";position:absolute;inset:0;z-index:1}
+.rvt-card-feature__link:focus-visible{outline:none}
+/* Hover anywhere on the card: the title underline and the arrow box fill show together. */
+.rvt-card-feature:hover .rvt-card-feature__link-text{text-decoration:underline} /* the title keeps its color; only the underline shows */
+.rvt-card-feature__desc{margin:0;overflow-wrap:break-word;padding-top:var(--rvt-spacing-12);color:var(--rvt-component-card-feature-text);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-feature__arrow{position:absolute;right:0;bottom:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--cf-arrow);height:var(--cf-arrow);
+  z-index:2;box-shadow:inset 1px 1px 0 0 var(--rvt-component-card-feature-arrow-border);color:var(--rvt-component-card-feature-title)}
+.rvt-card-feature__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+/* Hover anywhere on the card: the arrow box fills with component/card-feature/arrow-background-hover (one token, set per theme). The box's top and left lines stay. Instant, like the underline.
+   The arrow box sits inside the title link (above its card-wide area) so it can be hovered and is still part of the one card link. */
+.rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-component-card-feature-arrow-background-hover)}
+/* Grids of feature cards: spacing/4 between cards, rows and columns (other card grids keep spacing/16). */
+:is(.rvt-card-grid__list):has(>li>.rvt-card-feature){gap:var(--rvt-spacing-4)}
+/* Horizontal (2026-12-10): side by side whenever the card is 520px or wider (container query "cf" on the card's own width), stacked only on phones.
+   The picture always fills its column edge to edge (object-fit: cover, focal point --image-focus). Its column is at least 650:467 tall;
+   when the text runs longer, the card grows and the picture crops taller to match, so it never gets oversized or framed.
+   - Card 832px or wider: picture column 46.4286% (up to 650px), title 23 / 28px, sticker block 33.2857% (up to 466px).
+   - Card 520 to 831px (tablet, beside a side menu): picture column 40%, Mobile title 20 / 24px, 118px sticker.
+   - Under 520px (phones): stacks like Vertical, picture on top at 3:2.
+   Text: spacing/48 above and below, spacing/24 on the sides, centered beside the picture. */
+.rvt-card-feature--horizontal{container:cf / inline-size;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+.rvt-card-feature--horizontal.rvt-card-feature--image{align-items:center}
+.rvt-card-feature--horizontal .rvt-card-feature__media,.rvt-card-feature--horizontal .rvt-card-feature__body{flex:0 0 100%}
+.rvt-card-feature--horizontal .rvt-card-feature__desc{max-width:750px}
+@container cf (min-width:520px){
+  .rvt-card-feature--horizontal .rvt-card-feature__media{align-self:stretch;flex:0 0 40%;max-width:650px;aspect-ratio:650/467}
+  .rvt-card-feature--horizontal .rvt-card-feature__sticker{flex-basis:33.2857%;max-width:466px;aspect-ratio:466/311;--cf-sticker:154px}
+  .rvt-card-feature--horizontal .rvt-card-feature__body{flex:1 1 0;padding-block:var(--rvt-spacing-48)}
+}
+@container cf (min-width:520px) and (max-width:831px){
+  .rvt-card-feature--horizontal .rvt-card-feature__sticker{--cf-sticker:118px}
+  .rvt-card-feature--horizontal .rvt-card-feature__media:not(.rvt-card-feature__sticker){aspect-ratio:1/1} /* picture column at least square here (2026-12-11), so it holds its own beside the text */
+}
+@container cf (min-width:832px){
+  .rvt-card-feature--horizontal .rvt-card-feature__media{flex-basis:46.4286%}
+}
+@media (max-width:767px){
+  .rvt-card-feature{--cf-pad:var(--rvt-spacing-24);--cf-arrow:var(--rvt-spacing-responsive-md);--cf-sticker:118px;--cf-eyebrow-gap:var(--rvt-spacing-4)} /* eyebrow to title: spacing/4 on Desktop and Mobile (2026-12-09) */
+}
+/* Fluid title (2026-12-11): the title follows the width of its own text column (the body's content box, a container), not the window, so every card,
+   Vertical or Horizontal, in any grid, with or without a side menu, gets Mobile type as soon as its text gets narrow.
+   20 / 24 at 320px of text width or less, 23 / 28 at 400px or more, whole pixels in between (21, 22); line height snaps to the 4px grid.
+   Browsers without round() keep display/2xs/strong (23 / 28, 20 / 24 under 768px). */
+.rvt-card-feature__body{container:cfb / inline-size}
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-card-feature__title{--cf-title:round(nearest,clamp(20px,calc(20px + (100cqi - 320px) * 0.0375),23px),1px);
+    font-size:var(--cf-title);line-height:round(nearest,calc(var(--cf-title) * 1.2),4px)}
+}

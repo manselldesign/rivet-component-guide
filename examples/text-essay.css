@@ -1,0 +1,58 @@
+/* Rivet 3 Guide: Text essay example styles (dochub page #text-essay).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* rvt-text-essay (Developer spec checklist). Two types: Centered (Columns=1) and Two columns (Columns=2). The section's own padding is left to the
+   page (layout band), like section intro. Space between parts sits on top of the part below it, so hiding any optional part never doubles a gap.
+   Centered: one column capped at 640px (layout/reading-width-sm, Red Antler line length), sticker, eyebrow, title, subheadings and body centered; the list block stays left-aligned (Figma 2026-12-04).
+   Two columns: everything left-aligned; the body is one stream of rich text that flows into two columns (spacing/responsive/2xl apart) at 768px and wider. */
+.rvt-text-essay{--te-max:var(--rvt-layout-reading-width-sm);--te-title-max:none;--te-body-top:var(--rvt-spacing-32);--te-head-gap:var(--rvt-spacing-24);--te-para:var(--rvt-spacing-24);
+  --te-list:var(--rvt-spacing-responsive-xs);--te-section:var(--rvt-spacing-responsive-lg);--te-marker:8px;--te-marker-gap:var(--rvt-spacing-8);--te-actions-top:var(--rvt-spacing-responsive-lg)}
+.rvt-text-essay--two-col{--te-max:none;--te-title-max:960px;--te-body-top:var(--rvt-spacing-responsive-md);--te-head-gap:var(--rvt-spacing-16);
+  --te-list:var(--rvt-spacing-24);--te-section:var(--rvt-spacing-responsive-md);--te-marker:6px;--te-marker-gap:var(--rvt-spacing-4);--te-actions-top:var(--rvt-spacing-responsive-xs)} /* title cap: Figma title-wrapper max 960px */
+.rvt-text-essay__inner{max-width:var(--te-max);margin-inline:auto}
+.rvt-text-essay__head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rvt-text-essay--two-col .rvt-text-essay__head{align-items:flex-start;text-align:left}
+.rvt-text-essay .rvt-stat__sticker{width:96px;height:96px;margin:0 0 var(--rvt-spacing-responsive-xs)}
+.rvt-text-essay--two-col .rvt-stat__sticker{width:80px;height:80px;margin-bottom:var(--rvt-spacing-24)}
+.rvt-text-essay__eyebrow{margin:0 0 var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-text-essay__title{max-width:var(--te-title-max);margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
+  font:var(--rvt-font-display-lg-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-text-essay__body{margin-top:var(--te-body-top)}
+/* Centered type (2026-12-04, matches Figma): ONE container holds everything (sticker, eyebrow, title, body, buttons), centered and capped at 640px (layout/reading-width-sm,
+   the Red Antler About intro line length; Figma uses 920). Nothing inside has its own cap; every part fills the container. Body text is centered; all text (body and list too) is text/brand. */
+.rvt-text-essay__body>*{margin:0}
+.rvt-text-essay__body>*+*{margin-top:var(--te-para)}
+.rvt-text-essay__body>.rvt-text-essay__subheading+*{margin-top:var(--te-head-gap)}
+.rvt-text-essay__body>*+.rvt-text-essay__list{margin-top:var(--te-list)}
+.rvt-text-essay__body>*+.rvt-text-essay__subheading{margin-top:var(--te-section)}
+.rvt-text-essay__subheading{color:var(--rvt-text-brand);text-align:center;break-after:avoid;
+  font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay--two-col .rvt-text-essay__subheading{text-align:left;
+  font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-text-essay__body p,.rvt-text-essay__list li{color:var(--rvt-text-brand);orphans:2;widows:2;
+  font:var(--rvt-font-body-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay--two-col .rvt-text-essay__body p,.rvt-text-essay--two-col .rvt-text-essay__list li{
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-essay__body p{text-align:center}
+.rvt-text-essay--two-col .rvt-text-essay__body p{max-width:var(--rvt-layout-reading-width);text-align:left}
+/* Bullets: squares in component/list/marker, centered on the first line in a fixed 16px column. */
+.rvt-text-essay__list{padding:0;list-style:none}
+.rvt-text-essay__list li{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:var(--te-marker-gap);break-inside:avoid}
+.rvt-text-essay__list li+li{margin-top:var(--rvt-spacing-8)}
+.rvt-text-essay__list li::before{content:"";justify-self:center;width:var(--te-marker);height:var(--te-marker);margin-top:calc((1lh - var(--te-marker)) / 2);background:var(--rvt-component-list-marker)}
+.rvt-text-essay__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--te-actions-top)}
+.rvt-text-essay--two-col .rvt-text-essay__actions{justify-content:flex-start}
+@media (min-width:768px){
+  .rvt-text-essay--two-col .rvt-text-essay__body{columns:2;column-gap:var(--rvt-spacing-responsive-2xl)}
+}
+@media (max-width:767px){
+  .rvt-text-essay{--te-body-top:var(--rvt-spacing-responsive-md);--te-actions-top:var(--rvt-spacing-responsive-md)} /* Centered on phones: 32px above the body and the buttons */
+  .rvt-text-essay--two-col{--te-actions-top:var(--rvt-spacing-responsive-xs)}
+  .rvt-text-essay .rvt-stat__sticker,.rvt-text-essay--two-col .rvt-stat__sticker{width:64px;height:64px;margin-bottom:var(--rvt-spacing-20)}
+  .rvt-text-essay__subheading{font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-text-essay--two-col .rvt-text-essay__subheading{font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-text-essay__actions{flex-direction:column}
+  .rvt-text-essay--two-col .rvt-text-essay__actions{align-items:flex-start}
+}
+

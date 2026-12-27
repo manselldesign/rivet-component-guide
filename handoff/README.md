@@ -99,6 +99,7 @@ Both JSON files use the same words.
 - Foundations › Naming map: the same component mapping as a readable page
 - Figma vs. code report: every difference found, token by token
 - Each component page: guidance, spec table and a Before/after table against the sandbox build
+- `examples/<slug>.css` and `.js`: the code behind each component page's example, one file per component. Read it to see how a behavior works; where it differs from Figma, Figma wins
 
 ## What isn't final
 

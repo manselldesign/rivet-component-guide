@@ -1,0 +1,28 @@
+/* Rivet 3 Guide: Badge example styles (dochub page #badge).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-badge (Badge page example, Developer spec checklist) ----------
+   Intent: Normal, Info, Success, Warning, Danger. Tone: Strong (solid fill) or Normal (tint + 1px border). Layout: Default (icon + label) or Icon Only.
+   24px tall, border-radius/full. Default layout hugs its label: spacing/12 sides, spacing/4 icon-to-label gap. Icon Only is a fixed 24 x 24 circle, 12px icon centered.
+   The Normal-tone 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px border/outline-fixed outside.
+   Label: heading/xs/strong (14 / 20px, weight 700, width 110%, heading axes). Badge tokens are the same in Light, Dark and Crimson. */
+.rvt-badge-rows{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
+/* Badges in a row sit spacing/16 apart and wrap on narrow screens (rows stay spacing/24 apart). */
+.rvt-badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0}
+.rvt-badge{--badge-bg:var(--rvt-component-badge-normal-strong-background);--badge-border:transparent;--badge-text:var(--rvt-component-badge-normal-strong-foreground);--badge-icon:var(--rvt-component-badge-normal-strong-foreground);
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);
+  border-radius:var(--rvt-border-radius-full);background:var(--badge-bg);color:var(--badge-text);white-space:nowrap;
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--badge-border),0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);
+  font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-badge svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--badge-icon)}
+.rvt-badge--icon-only{width:var(--rvt-size-icon-lg);padding:0}
+.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-strong-background);--badge-text:var(--rvt-component-badge-info-strong-foreground);--badge-icon:var(--rvt-component-badge-info-strong-foreground)}
+.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-strong-background);--badge-text:var(--rvt-component-badge-success-strong-foreground);--badge-icon:var(--rvt-component-badge-success-strong-foreground)}
+.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-strong-background);--badge-text:var(--rvt-component-badge-warning-strong-foreground);--badge-icon:var(--rvt-component-badge-warning-strong-foreground)}
+.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-strong-background);--badge-text:var(--rvt-component-badge-danger-strong-foreground);--badge-icon:var(--rvt-component-badge-danger-strong-foreground)}
+.rvt-badge--subtle{--badge-bg:var(--rvt-component-badge-normal-background);--badge-border:var(--rvt-component-badge-normal-border);--badge-text:var(--rvt-component-badge-normal-foreground);--badge-icon:var(--rvt-component-badge-normal-foreground)}
+.rvt-badge--subtle.rvt-badge--info{--badge-bg:var(--rvt-component-badge-info-background);--badge-border:var(--rvt-component-badge-info-border);--badge-text:var(--rvt-component-badge-info-foreground);--badge-icon:var(--rvt-component-badge-info-foreground)}
+.rvt-badge--subtle.rvt-badge--success{--badge-bg:var(--rvt-component-badge-success-background);--badge-border:var(--rvt-component-badge-success-border);--badge-text:var(--rvt-component-badge-success-foreground);--badge-icon:var(--rvt-component-badge-success-foreground)}
+.rvt-badge--subtle.rvt-badge--warning{--badge-bg:var(--rvt-component-badge-warning-background);--badge-border:var(--rvt-component-badge-warning-border);--badge-text:var(--rvt-component-badge-warning-foreground);--badge-icon:var(--rvt-component-badge-warning-foreground)}
+.rvt-badge--subtle.rvt-badge--danger{--badge-bg:var(--rvt-component-badge-danger-background);--badge-border:var(--rvt-component-badge-danger-border);--badge-text:var(--rvt-component-badge-danger-foreground);--badge-icon:var(--rvt-component-badge-danger-foreground)}
+

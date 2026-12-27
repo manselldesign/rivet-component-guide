@@ -1,0 +1,47 @@
+/* Rivet 3 Guide: Subnav example styles (dochub page #subnav).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-subnav (Subnav page, Developer spec checklist) ----------
+   Row: links side by side, each hugging its label. One 1px border/default line runs under the row: it starts flush with the content on the left and
+   runs past the page padding to the right edge of the screen (only the right end scales infinitely), drawn 100vw to the right and clipped at the page edge.
+   The links scroll sideways when they don't fit, all the way to the screen edge (the scroller pulls out past the page's right padding).
+   Link: spacing/48 tall, spacing/24 sides (Mobile: spacing/32 tall, spacing/16 sides), action/sm/regular text/strong, centered.
+   Optional icon: a 16px Rivet icon before the label, spacing/8 gap, icon-color/strong (icon-color/accent when selected or hovered). Icons on every link or none.
+   Selected (aria-current="page"): 4px border/accent line at the bottom, inside the link's height; action/sm/strong text/accent.
+   Hover (Desktop only, not on the selected link): no fill. The same 4px border/accent line grows up out of the row line (200ms ease-out, from the bottom edge)
+   and the label (and icon) turn accent; it shrinks back the same way. Reduced motion: the line and color change instantly.
+   Focus: 2px focus/ring-color outline outside the link, no offset (it wraps the selected line too). The scroller gets spacing/2 padding (taken back
+   with a negative margin) so focus rings are never clipped.
+   Scroll fade: while there's more to the right, the last spacing/64 of the row fades out (the shared table rule); it never shows when the links fit.
+   Width: action styles are font/width/semi-expanded (110%), set AFTER each font shorthand. */
+#app:has(.rvt-subnav){overflow-x:clip}
+.rvt-subnav{position:relative;display:flow-root}
+.rvt-subnav::before{content:"";position:absolute;left:0;right:-100vw;bottom:0;height:1px;background:var(--rvt-border-default);pointer-events:none}
+.rvt-subnav__scroll{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;padding:var(--rvt-spacing-2);
+  margin:calc(-1 * var(--rvt-spacing-2)) calc(-1 * var(--gutter-r, 0px)) calc(-1 * var(--rvt-spacing-2)) calc(-1 * var(--rvt-spacing-2));
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rvt-subnav__scroll::-webkit-scrollbar{display:none}
+.rvt-subnav__list{display:flex;flex:1 0 auto;width:max-content;margin:0;padding:0;list-style:none}
+.rvt-subnav__item{margin:0;padding:0;flex:none}
+.rvt-subnav__link{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);box-sizing:border-box;height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-24);
+  color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;text-align:center;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:color var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-subnav__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-subnav__link[aria-current="page"]{color:var(--rvt-text-accent);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-subnav__link[aria-current="page"] .rvt-subnav__icon{fill:var(--rvt-icon-color-accent)}
+.rvt-subnav__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--rvt-spacing-4);background:var(--rvt-border-accent);z-index:2;pointer-events:none;
+  transform:scaleY(0);transform-origin:bottom;transition:transform var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-subnav__link[aria-current="page"]::after{transform:none;transition:none}
+@media (hover:hover) and (min-width:768px){
+  .rvt-subnav__link:not([aria-current="page"]):hover{color:var(--rvt-text-accent)}
+  .rvt-subnav__link:not([aria-current="page"]):hover .rvt-subnav__icon{fill:var(--rvt-icon-color-accent)}
+  .rvt-subnav__link:not([aria-current="page"]):hover::after{transform:none}
+}
+.rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:calc(-1 * var(--rvt-focus-ring-width));z-index:3}
+/* Scroll fade: shared with tables, see "Scroll fade" in the rvt-table block. */
+@media (max-width:767px){
+  .rvt-subnav__link{height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-16)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-subnav__link,.rvt-subnav__link::after,.rvt-subnav__icon{transition:none}}
+

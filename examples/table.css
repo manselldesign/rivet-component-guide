@@ -1,0 +1,71 @@
+/* Rivet 3 Guide: Table example styles (dochub page #table).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* rvt-table, Default: 1px border/default around the table and between rows. Header component/table-header/background with
+   component/table-header/text, tag/md/regular, spacing/16 top and bottom, spacing/20 sides. Body cells spacing/24 top and bottom
+   (spacing/20 on Mobile), spacing/20 sides; first column body/sm/strong text/strong, the rest body/sm/regular text/default
+   (body/xs on Mobile). On Mobile it scrolls sideways only when it has to; the first column (140px) stays in place. */
+.rvt-table-wrap{overflow-x:auto;border:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+.rvt-table-wrap:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--rvt-background-default)}
+.rvt-table th,.rvt-table td{text-align:left;vertical-align:top}
+.rvt-table thead th{padding:var(--rvt-spacing-16) var(--rvt-spacing-20);background:var(--rvt-component-table-header-background);color:var(--rvt-component-table-header-text);
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-table tbody th,.rvt-table tbody td{padding:var(--rvt-spacing-24) var(--rvt-spacing-20);border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default);background:var(--rvt-background-default)}
+.rvt-table tbody th{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-strong)}
+.rvt-table tbody td{font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default)}
+/* Scroll fade (2026-12-07, replaces the 16px scroll shadow): when a table or a subnav row scrolls sideways and there's more to the right,
+   the last spacing/64 of it fades out into the page so readers know to swipe. It's a mask (no shadow color), so it looks the same in Light, Dark
+   and Crimson; it eases in and out over 200ms, disappears at the end of the scroll and never shows when everything fits.
+   The has-more class comes from the scroll check at the end of the page. Reduced motion: it appears and disappears instantly. */
+.table-wrap,.rvt-table-wrap{display:flex}
+.table-wrap>table,.rvt-table-wrap>table{flex:1 0 auto}
+@property --scroll-fade{syntax:'<length>';inherits:false;initial-value:0px}
+.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll,.rvt-steps__scroll{--scroll-fade:0px;
+  -webkit-mask-image:linear-gradient(to left,transparent,rgb(0 0 0 / 35%) calc(var(--scroll-fade) * .35),#000 var(--scroll-fade));
+  mask-image:linear-gradient(to left,transparent,rgb(0 0 0 / 35%) calc(var(--scroll-fade) * .35),#000 var(--scroll-fade));
+  transition:--scroll-fade var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.table-wrap.has-more,.rvt-table-wrap.has-more,.rvt-subnav__scroll.has-more,.rvt-steps__scroll.has-more{--scroll-fade:var(--rvt-spacing-64)}
+@media (prefers-reduced-motion:reduce){.table-wrap,.rvt-table-wrap,.rvt-subnav__scroll,.rvt-steps__scroll{transition:none}}
+/* rvt-table types and options (2026-12-01, Figma Table page, Desktop frames 1232px wide).
+   Rows: spacing/8 padding left and right, so the first and last cells carry it on top of their own padding (one row-wide inset, like the auto layout).
+   Striped: every other body row is background/tint. Compact (both devices): header and body cells spacing/8 top and bottom, spacing/12 sides;
+   header tag/sm/regular, first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
+   App: cells centred vertically (Figma centres every cell). Checkbox column (20px box, no right padding: the next cell's padding is the gap);
+   Desktop column widths follow Figma (Title 200, Owner 400, Subscribers 200, Status 250, Actions fills; shares of 1232px).
+   User: rvt-avatar 40px on Normal, 32px on Compact (2026-12-27, Normal was 32), spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart. */
+.rvt-table tr>:first-child{padding-left:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
+.rvt-table tr>:last-child{padding-right:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
+.rvt-table--striped tbody tr:nth-child(even)>*{background:var(--rvt-background-tint)}
+.rvt-table--app th,.rvt-table--app td{vertical-align:middle}
+.rvt-table .rvt-table__select{width:20px;padding-right:0;line-height:0}
+.rvt-table__select .rvt-checkbox__input{display:block;margin:0}
+/* The header cell over the checkboxes stays empty: no select-all (2026-12-26). It keeps a screen-reader-only "Select" so the column has a name. */
+.rvt-table__person{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
+.rvt-table__person-text{display:flex;flex-direction:column;min-width:0}
+.rvt-table__actions{display:flex;align-items:center;gap:var(--rvt-spacing-12)}
+.rvt-table__action{display:block;flex:none;width:16px;height:16px;padding:0;border:0;background:none;color:var(--rvt-icon-color-strong);cursor:pointer}
+.rvt-table__action svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-table__action:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-table__num{font-variant-numeric:tabular-nums}
+@media (min-width:768px){
+  .rvt-table--app .rvt-table__col-title{width:16.2%}
+  .rvt-table--app .rvt-table__col-owner{width:32.5%}
+  .rvt-table--app .rvt-table__col-count{width:16.2%}
+  .rvt-table--app .rvt-table__col-status{width:20.3%}
+}
+/* Table example: the Not striped and Striped tables stacked spacing/24 apart, each with a small label under it (tag/sm/regular, spacing/8 below). */
+.rvt-table-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-table-example{margin:0}
+.rvt-table-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+/* Empty and loading (decision OQ-50, 2026-12-26; example 2026-12-27). The header row stays. One body row with one cell across every column (colspan).
+   The cell has no padding; what's inside is the width of the visible table and stays put when the table scrolls sideways (Mobile).
+   No rows: rvt-empty-state (bell sticker) with one next step, Strong. Loading: a Large Loading indicator (48px), centered, spacing/responsive/2xl above and below;
+   the table carries aria-busy="true" and the indicator says what is loading. */
+.rvt-table-wrap:has(.rvt-table__state){container-type:inline-size}
+.rvt-table tbody td.rvt-table__state:first-child:last-child{padding:0}
+.rvt-table__state-inner{position:sticky;left:0;box-sizing:border-box;width:100cqi}
+.rvt-table__state .rvt-empty-state{outline-offset:-2px}
+.rvt-table__loading{display:flex;justify-content:center;padding:var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-24)}
+

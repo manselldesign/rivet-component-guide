@@ -1,0 +1,30 @@
+/* Rivet 3 Guide: Radio example styles (dochub page #radio).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-radio-input (Radio page example, Developer spec checklist) ----------
+   Same frame as rvt-checkbox: group label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), optional helper text, then the options.
+   spacing/8 between the label, message and options block; helper text sits spacing/4 above the options; stacked options sit spacing/12 apart;
+   Inline options sit spacing/24 apart, wrapped rows spacing/12. With a status message the options get spacing/4 more above them (12px from the message).
+   Circle: the shared .rvt-radio__input (20px, 1px border/strong ring; checked 1px border/accent ring with a background/brand dot), nudged 1.5px down so it
+   centers on the 24px option line (optical). Focus: 2px focus/ring-color ring right outside the circle (24px), no offset. Disabled: circle at 40% opacity,
+   text stays at full opacity. Option text action/lg/regular text/strong. No hover state. No separate Mobile values. */
+.rvt-radio-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-radio-input{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-radio-input[hidden]{display:none}
+.rvt-radio-input__legend{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-radio-input__required{color:var(--rvt-text-required)}
+.rvt-radio-input .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-radio-input__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-radio-input__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-radio-input__options{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-12)}
+.rvt-radio-input--inline .rvt-radio-input__options{flex-direction:row;flex-wrap:wrap;gap:var(--rvt-spacing-12) var(--rvt-spacing-24)}
+.rvt-radio-input__item{display:flex;flex-direction:column;min-width:0}
+.rvt-radio-input__option{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);cursor:pointer;color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-radio-input__option .rvt-radio__input{margin:var(--rvt-spacing-2) 0}
+.rvt-radio-input__option:has(.rvt-radio__input:disabled){cursor:not-allowed}
+/* Description: 29px indent lines it up with the option text (20px circle + spacing/8, plus 1px optical), right under it with no gap. */
+.rvt-radio-input__desc{margin:0;padding-left:calc(20px + var(--rvt-spacing-8));color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}

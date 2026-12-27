@@ -1,0 +1,30 @@
+/* Rivet 3 Guide: Loading indicator example styles (dochub page #loading-indicator).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-loading-indicator (Loading indicator page example, Developer spec checklist) ----------
+   Eight circles in a ring. One at a time, clockwise, each circle grows from 60% to full size and from 50% to full opacity, then eases back.
+   Sizes: Sm 24px, Md 48px (default), Lg 64px. Each circle is 20% of the ring's size; circle centers sit 40% of the size from the middle.
+   Color icon-color/accent (crimson on Light, light brand tones on Dark and Crimson), so it follows the theme.
+   One loop is 1.6s with an even ease-in-out (cubic-bezier(.45,0,.55,1)); each circle starts 0.2s after the one before it.
+   Reduced motion (prefers-reduced-motion: reduce): circles stay at 80% size and only fade, 35% to full opacity, in a slower 2.4s wave.
+   Accessibility: the wrapper is role="status" with a visually hidden "Loading" label, so screen readers announce it once; the circles are aria-hidden.
+   .rvt-loading-indicator--reduced is for the dochub example only (the "Motion" radio); the real component switches on the media query. */
+.rvt-loading-indicator{--loader-size:48px;--loader-dur:1.6s;position:relative;display:inline-block;flex:none;width:var(--loader-size);height:var(--loader-size);color:var(--rvt-icon-color-accent)}
+.rvt-loading-indicator--sm{--loader-size:24px}
+.rvt-loading-indicator--lg{--loader-size:64px}
+.rvt-loading-indicator__arm{position:absolute;inset:0;transform:rotate(calc(var(--i) * 45deg))}
+.rvt-loading-indicator__dot{position:absolute;top:0;left:50%;width:calc(var(--loader-size) * .2);height:calc(var(--loader-size) * .2);margin-left:calc(var(--loader-size) * -.1);
+  border-radius:var(--rvt-border-radius-full);background:currentColor;opacity:.5;transform:scale(.6);
+  animation:rvt-loading-indicator-wave var(--loader-dur) cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc((var(--i) / 8 - 1) * var(--loader-dur))}
+@keyframes rvt-loading-indicator-wave{0%{transform:scale(.6);opacity:.5}25%{transform:scale(1);opacity:1}50%,100%{transform:scale(.6);opacity:.5}}
+@keyframes rvt-loading-indicator-fade{0%,100%{opacity:.35}30%{opacity:1}}
+.rvt-loading-indicator--reduced{--loader-dur:2.4s}
+.rvt-loading-indicator--reduced .rvt-loading-indicator__dot{transform:scale(.8);animation-name:rvt-loading-indicator-fade}
+@media (prefers-reduced-motion:reduce){
+  .rvt-loading-indicator{--loader-dur:2.4s}
+  .rvt-loading-indicator .rvt-loading-indicator__dot{transform:scale(.8);animation-name:rvt-loading-indicator-fade}
+}
+.rvt-loading-indicator-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-responsive-2xl);margin:0;padding:0;list-style:none}
+.rvt-loading-indicator-item{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);margin:0}
+.rvt-loading-indicator-item__label{display:block;contain:inline-size;align-self:stretch;margin:0;text-align:center;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}

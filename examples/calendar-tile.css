@@ -1,0 +1,21 @@
+/* Rivet 3 Guide: Calendar tile example styles (dochub page #calendar-tile).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-calendar-tile (Calendar tile page example, Developer spec checklist) ----------
+   128 x 128px fixed, spacing/16 padding, square corners, content centered and stacked spacing/12 apart.
+   Colors are component/calendar-tile/background and /text, fixed across themes (the same tile on Light, Dark and Crimson).
+   Month and Year: tag/lg/caps (16 / 24px, weight 350, Roboto Mono, 2px tracking, uppercase).
+   Day: component/number/strong (42 / 44px, weight 825, Roboto Flex, width 150% (no width variable yet), no tracking), trimmed to cap height.
+   The example row shows two tiles spacing/24 apart, each with a tag/sm/regular label under it that never widens its slot. */
+.rvt-calendar-tile-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-calendar-tile-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
+.rvt-calendar-tile-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-calendar-tile{box-sizing:border-box;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:var(--rvt-spacing-12);width:128px;height:128px;padding:var(--rvt-spacing-16);overflow:hidden;border-radius:0;
+  background:var(--rvt-component-calendar-tile-background);color:var(--rvt-component-calendar-tile-text);text-align:center}
+.rvt-calendar-tile__month,.rvt-calendar-tile__year{display:block;align-self:stretch;margin:0;
+  font:var(--rvt-font-tag-lg-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-calendar-tile__day{display:block;margin:0;white-space:nowrap;
+  font:var(--rvt-font-component-number-strong);font-stretch:150%;letter-spacing:var(--rvt-font-tracking-none);
+  text-box:trim-both cap alphabetic}

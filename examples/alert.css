@@ -1,0 +1,84 @@
+/* Rivet 3 Guide: Alert example styles (dochub page #alert).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-alert (Alert page, Developer spec checklist) ----------
+   Themed like every other component: its tokens follow the page theme (Light, Dark, Crimson), e.g. Info on Dark = background/info-subtle black,
+   text/info white, border/info light blue. Badges keep their status fill in every theme.
+   Default/Buttons: spacing/24 padding (spacing/16 on mobile), spacing/16 gap; background/{status}-subtle.
+   The 1px border/{status} is drawn inside the box (inset box-shadow), so it adds nothing to the width or height: 212px / 268px tall (Inline 32px), like the design.
+   Title row: 28px status badge (16px glyph) + heading/md/strong text/{status}, spacing/8 apart; the title sits 2px down so its line centers on the badge.
+   Description, list and actions indent 36px (28px badge + spacing/8), flush with the title text on Desktop and Mobile.
+   Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/4 to the text (Dec 20 2026, was spacing/8), body/xs/regular 2px down to center on the badge.
+   Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges.
+   Width: every type fills its container (width:100%), never hugs its text; the parent (text column or form field, up to 640px) sets the width. */
+.rvt-alert-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-color-on-status-strong);--alert-title:var(--rvt-text-info);
+  position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0;padding:var(--rvt-spacing-24);
+  background:var(--alert-bg);border:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--alert-border);color:var(--rvt-text-default)}
+.rvt-alert--success{--alert-bg:var(--rvt-background-success-subtle);--alert-border:var(--rvt-border-success);--alert-badge:var(--rvt-background-success-strong);--alert-badge-border:var(--rvt-border-success-fixed);--alert-title:var(--rvt-text-success)}
+.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-icon-color-on-warning-strong);--alert-title:var(--rvt-text-warning)}
+.rvt-alert--danger{--alert-bg:var(--rvt-background-danger-subtle);--alert-border:var(--rvt-border-danger);--alert-badge:var(--rvt-background-danger-strong);--alert-title:var(--rvt-text-danger)}
+.rvt-alert--default{--alert-bg:var(--rvt-background-brand-subtle);--alert-border:var(--rvt-border-brand);--alert-badge:var(--rvt-background-brand-strong);--alert-title:var(--rvt-text-brand)}
+.rvt-alert[hidden]{display:none}
+/* Page notes (every > [!type] callout, and the home page note) use this component and follow the page theme like everything else; undo the prose list and paragraph styles inside it. */
+.rvt-alert--note{margin:0 0 var(--rvt-spacing-24)}
+.prose .rvt-alert--note p{margin:0}
+.prose .rvt-alert--note .rvt-alert__list{display:flex;margin:0;padding:0 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8));gap:var(--rvt-spacing-8)}
+.prose .rvt-alert--note .rvt-alert__list>li{padding-left:0}
+.prose .rvt-alert--note .rvt-alert__list>li::before{position:static;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-color-default)}
+.prose .rvt-alert--note .rvt-alert__desc,.prose .rvt-alert--note .rvt-alert__list>li{color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-alert:focus{outline:none}
+.rvt-alert__block{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-alert__head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8)}
+.rvt-alert__badge{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-lg);height:var(--rvt-size-icon-lg);border-radius:var(--rvt-border-radius-full);
+  background:var(--alert-badge);border:var(--rvt-border-width-thin) solid var(--alert-badge-border);color:var(--alert-glyph)}
+.rvt-alert__badge svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-alert__title{flex:1 1 auto;min-width:0;margin:0;color:var(--alert-title);overflow-wrap:anywhere;
+  font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-alert__desc{margin:0;padding-left:calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8));max-width:calc(var(--rvt-layout-reading-width) + var(--rvt-size-icon-lg) + var(--rvt-spacing-8));color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-alert__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:0 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8));list-style:none}
+.rvt-alert__list li{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);max-width:calc(6px + var(--rvt-spacing-8) + 920px);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Bullet: 6px icon-color/default square, centered in a 24px-tall slot so it sits on the first line. */
+.rvt-alert__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-color-default)}
+.rvt-alert__actions{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-8) 0 0 calc(var(--rvt-size-icon-lg) + var(--rvt-spacing-8))}
+/* rvt-button, Form, Medium: component/button/height-medium (40px, same on Mobile), spacing/16 sides, action/lg/strong. Primary = Tone Strong, Secondary = Tone Normal. */
+.rvt-alert__btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-medium);margin:0;padding:0 var(--rvt-spacing-16);
+  border:0;border-radius:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-alert__btn--primary{background:var(--rvt-component-button-form-background);box-shadow:none;color:var(--rvt-text-knockout)}
+.rvt-alert__btn--primary:hover{background:var(--rvt-component-button-form-background-hover);box-shadow:none}
+.rvt-alert__btn--secondary{background:transparent;color:var(--rvt-component-button-form-text)}
+.rvt-alert__btn--secondary:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
+.rvt-alert__btn:focus-visible,.rvt-alert__close:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+/* Close: 16px from the top and right outer edges (no token), icon-color/strong; hover component/button/form-text-hover, same as buttons. The ::before widens the click target without moving the icon. */
+.rvt-alert__close{position:absolute;top:var(--rvt-spacing-16);right:var(--rvt-spacing-16);display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--rvt-icon-color-strong);cursor:pointer;-webkit-appearance:none;appearance:none}
+.rvt-alert__close::before{content:"";position:absolute;inset:-8px}
+.rvt-alert__close svg{display:block;width:100%;height:100%;fill:currentColor}
+.rvt-alert__close:hover{color:var(--rvt-component-button-form-text-hover)}
+/* Inline */
+.rvt-alert--inline{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-4)}
+.rvt-alert__slot{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px}
+.rvt-alert--inline .rvt-alert__badge{width:24px;height:24px}
+.rvt-alert--inline .rvt-alert__badge svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-alert__message{margin:0;padding-top:2px;max-width:500px;min-width:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-alert--inline .rvt-alert__close{top:var(--rvt-spacing-4);right:var(--rvt-spacing-4);width:12px;height:12px}
+.rvt-alert--inline .rvt-alert__close::before{inset:-6px}
+@media (max-width:767px){
+  .rvt-alert{padding:var(--rvt-spacing-16)}
+  .rvt-alert__desc{max-width:none}
+  /* Mobile Default and Buttons: description, list and buttons drop the 32px indent and run full width under the icon and title (Dec 26 2026). */
+  .rvt-alert__desc,.rvt-alert__list,.rvt-alert__actions,.prose .rvt-alert--note .rvt-alert__list{padding-left:0}
+  /* Inline keeps its spacing/4 padding on Mobile (Dec 20 2026; the line above was overriding it). */
+  .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+  /* Mobile buttons stack, spacing/16 apart, each hugging its label. */
+  .rvt-alert__actions{flex-direction:column;align-items:flex-start}
+  .rvt-alert--inline .rvt-alert__message{flex:1 1 auto;max-width:none}
+  .rvt-alert--inline.has-close .rvt-alert__message{max-width:280px}
+  /* In form fields (Text input, Textarea, Select input, Checkbox, Radio) the message fills the alert, stopping spacing/8 short of the 12px close button. */
+  :is(.rvt-text-input,.rvt-textarea,.rvt-select-input,.rvt-checkbox,.rvt-radio-input) .rvt-alert--inline.has-close .rvt-alert__message{max-width:none;padding-right:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8))}
+}

@@ -1,0 +1,63 @@
+/* Rivet 3 Guide: Card-profile example styles (dochub page #card-profile).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-card-profile (Card-profile page example, Developer spec checklist) ----------
+   Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
+   or Raised (shadow/sm, no border; hover lift: see "Card lift"). background/raised fill, no radius, spacing/responsive/xs padding.
+   Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/responsive/3xs (16; 12 on Mobile) below (Vertical) or beside the text (Horizontal), like the default card's sticker.
+   Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
+   (Horizontal: up to 800px wide) with the 16px arrow icon-color/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
+   Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon-color/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
+   Each detail link is its own link and sits above the card-wide link. Pronouns: 16px user glyph, label body/sm/strong spacing/8 from it, value body/sm/regular spacing/4 after.
+   Bottom group: spacing/24 above, spacing/16 gap; "Area(s) of expertise:" tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
+   The whole card is the link (the name link's ::after covers the card). Hover on the name text only: name text/accent + the browser's default underline,
+   arrow icon-color/accent, instantly (no transition); the card lifts (see "Card lift"). Focus: 2px focus/ring-color ring right outside the card.
+   Mobile (under 768px): spacing/24 padding, 64px avatar 12px below, details 20px above (8px guard), Horizontal cards stack like Vertical ones. */
+.rvt-card-profile{--cp-pad:var(--rvt-spacing-24);--cp-avatar:96px;--cp-media-gap:var(--rvt-spacing-responsive-3xs); /* avatar to text: 16 Desktop, 12 Mobile */--cp-guard:12px;
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--cp-pad);
+  background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
+.rvt-card-profile--raised{box-shadow:var(--rvt-shadow-sm)} /* hover: see "Card lift" */
+.rvt-card-profile:has(.rvt-card-profile__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-card-profile__media{flex:none;display:flex;margin:0 0 var(--cp-media-gap)}
+.rvt-card-profile .rvt-avatar{--avatar-size:var(--cp-avatar)}
+.rvt-card-profile__body{display:flex;flex-direction:column;min-width:0}
+.rvt-card-profile__tag{margin:0;padding:0 0 var(--rvt-spacing-4);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card-profile__head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
+.rvt-card-profile__name{flex:1 1 auto;min-width:0;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-profile__link{color:inherit;text-decoration:none}
+.rvt-card-profile__link-text{position:relative;z-index:2}
+.rvt-card-profile__link::after{content:"";position:absolute;inset:0;z-index:1}
+.rvt-card-profile__link:focus-visible{outline:none}
+/* Arrow centered on the first name line: 6px down on Desktop (28px line), 4px on Mobile (24px line). */
+.rvt-card-profile__arrow{flex:none;display:flex;padding-top:calc((var(--rvt-type-line-height-24) - var(--rvt-spacing-16)) / 2);color:var(--rvt-icon-color-strong)}
+.rvt-card-profile__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-card-profile__link-text:hover{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card-profile__head:has(.rvt-card-profile__link-text:hover) .rvt-card-profile__arrow{color:var(--rvt-icon-color-accent)}
+.rvt-card-profile__role{margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-profile__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-12);margin:0;padding:calc(var(--cp-guard) + var(--rvt-spacing-12)) 0 0;list-style:none}
+.rvt-card-profile__detail{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-profile__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-color-default)}
+.rvt-card-profile__detail-link{position:relative;z-index:2;min-width:0;overflow-wrap:anywhere;color:var(--rvt-text-accent);
+  text-decoration:underline;text-underline-position:from-font}
+.rvt-card-profile__detail-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-card-profile__detail--pronouns{gap:var(--rvt-spacing-4)}
+.rvt-card-profile__pronouns-label{padding-left:var(--rvt-spacing-4);
+  font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-profile__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
+.rvt-card-profile__label{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card-profile__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+/* Horizontal (Desktop): 128px avatar spacing/responsive/3xs (16px) beside the text (like the default card's sticker); the text column starts spacing/4 down and the name is up to 800px wide. */
+@media (min-width:768px){
+  .rvt-card-profile--horizontal{--cp-avatar:128px;flex-direction:row;align-items:flex-start;gap:var(--cp-media-gap)}
+  .rvt-card-profile--horizontal .rvt-card-profile__media{margin:0}
+  .rvt-card-profile--horizontal .rvt-card-profile__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
+  .rvt-card-profile--horizontal .rvt-card-profile__link{display:block;max-width:800px}
+}
+@media (max-width:767px){
+  .rvt-card-profile{--cp-avatar:64px;--cp-guard:8px}
+}

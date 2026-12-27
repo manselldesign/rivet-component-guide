@@ -1,0 +1,48 @@
+/* Rivet 3 Guide: Link example styles (dochub page #link).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-link (Link page example, Developer spec checklist) ----------
+   Laid out like the Button example. Type is the dropdown (Internal, In-page, External, Social) and the Tone radio picks Strong, Normal or Subtle
+   (Social has one style, so the radio is hidden for it).
+   Internal, In-page and External: one row of five columns, spacing/24 apart: Extra-large, Large, Medium, Small and Disabled (Large).
+   Each column stacks the link with words over the icon-only link, spacing/8 apart (the Mobile link-group gap), with a tag/sm/regular label
+   under them (spacing/8) that wraps to the column's width, so the columns stay evenly spaced.
+   Social: the eight platforms, 24 x 24px, each column as wide as the longest label so the icons sit evenly; four to a row under 768px.
+   Heights are fixed component/button/height-* tokens, the same on Desktop and Mobile. Square corners. Borders are drawn inside (box-shadow).
+   Hover 150ms ease-out, never removes the border. No pressed state.
+   Focus (every link): 2px focus/ring-color, 2px outside the box, square corners. Disabled: default colors at 40% opacity, no hover. */
+.demo-control[hidden]{display:none} /* a variant can hide the option radios (demos.<slug>.variants[].noOption) */
+.rvt-link-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-link-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
+.rvt-link-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-link-social{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
+.rvt-link-social .rvt-link-item__label{contain:none}
+@media (max-width:767px){.rvt-link-social{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}}
+.rvt-link{--lnk-bg:transparent;--lnk-text:var(--rvt-text-accent);--lnk-icon:var(--rvt-icon-color-accent);--lnk-ring:transparent;
+  box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);
+  height:var(--lnk-h);margin:0;padding:0 var(--lnk-px);border:0;border-radius:0;
+  background:var(--lnk-bg);color:var(--lnk-text);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--lnk-ring);
+  white-space:nowrap;text-decoration:none;cursor:pointer;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-link svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--lnk-icon);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+/* Size: Extra-large and Large use action/lg/strong and 16px arrows; Medium and Small use action/sm/strong and 12px arrows (icon-only Medium keeps 16px). */
+.rvt-link--lg{--lnk-h:var(--rvt-component-button-height-large);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--md{--lnk-h:var(--rvt-component-button-height-medium);--lnk-px:var(--rvt-spacing-16)}
+.rvt-link--sm{--lnk-h:var(--rvt-component-button-height-small);--lnk-px:var(--rvt-spacing-12)}
+.rvt-link--xs{--lnk-h:var(--rvt-component-button-height-x-small);--lnk-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-link--sm,.rvt-link--xs{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-link--sm svg,.rvt-link--xs svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-link--icon-only{width:var(--lnk-h);padding:0}
+.rvt-link--sm.rvt-link--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
+/* Style. Social uses the Normal colors at the Small size (24 x 24px, 12px platform icon). */
+.rvt-link--strong{--lnk-bg:var(--rvt-background-brand);--lnk-text:var(--rvt-text-knockout);--lnk-icon:var(--rvt-icon-color-knockout)}
+.rvt-link--strong:hover:not([aria-disabled="true"]){--lnk-bg:var(--rvt-background-accent-strong)}
+.rvt-link--normal{--lnk-ring:var(--rvt-border-accent)}
+.rvt-link--normal:hover:not([aria-disabled="true"]){--lnk-ring:var(--rvt-border-accent-strong);--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-color-accent-strong)}
+.rvt-link--subtle:hover:not([aria-disabled="true"]){--lnk-text:var(--rvt-text-brand-strong);--lnk-icon:var(--rvt-icon-color-accent-strong)}
+.rvt-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-link[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.rvt-link,.rvt-link svg{transition:none}}
+

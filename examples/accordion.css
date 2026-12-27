@@ -1,0 +1,50 @@
+/* Rivet 3 Guide: Accordion example styles (dochub page #accordion).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-accordion (Accordion page, Developer spec checklist) ----------
+   Item: 1px border/default all sides, one shared 1px rule between items. Whole item fills background/tint on hover, open or closed.
+   Trigger: spacing/24 all sides, spacing/16 gap, title action/xl/strong text/strong; icon 16px icon-color/strong, spacing/4 down to sit on the first line.
+   Panel: spacing/24 left, right, bottom; body/base/regular text/default, max-width 811px.
+   Width: every Roboto Flex style here is font/width/semi-expanded (wdth 110%), set as font-stretch AFTER the font shorthand (the shorthand resets it).
+   Focus: 2px focus/ring-color outline, 2px offset, on the trigger. Open/close: height + opacity, 220ms ease-out; the icon swaps, it does not spin. */
+.rvt-accordion{margin:0;padding:0;width:100%}
+/* One 1px rule between items: every item has a top, left and right border; only the last adds a bottom. No overlapping borders. */
+.rvt-accordion__item{border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-bottom:0;background:transparent;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-accordion__item:last-child{border-bottom:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+.rvt-accordion__item:hover{background:var(--rvt-background-tint)}
+.rvt-accordion__heading{margin:0}
+.rvt-accordion__trigger{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16);width:100%;padding:var(--rvt-spacing-24);margin:0;border:0;border-radius:0;background:transparent;
+  color:var(--rvt-text-strong);font:var(--rvt-font-action-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+/* Open: 16px from title to body (spacing/16 under the trigger, eases with the panel). */
+.rvt-accordion__trigger{transition:padding-bottom var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-accordion__trigger[aria-expanded="true"]{padding-bottom:var(--rvt-spacing-16)}
+.rvt-accordion__trigger:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset);position:relative;z-index:1}
+.rvt-accordion__title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.rvt-accordion__icon{flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);margin-top:var(--rvt-spacing-4);color:var(--rvt-icon-color-strong)}
+.rvt-accordion__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-accordion__icon svg path{transition:opacity var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-accordion__trigger[aria-expanded="true"] .rvt-accordion__icon .is-plus{opacity:0}
+.rvt-accordion__trigger[aria-expanded="false"] .rvt-accordion__icon .is-plus{opacity:1}
+.rvt-accordion__panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard),opacity var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard),visibility 0s linear var(--rvt-motion-duration-base)}
+.rvt-accordion__panel.is-open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard),opacity var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard),visibility 0s}
+.rvt-accordion__panel>div{min-height:0;overflow:hidden}
+.rvt-accordion__body{padding:0 var(--rvt-spacing-24) var(--rvt-spacing-24);max-width:calc(var(--rvt-layout-reading-width) + var(--rvt-spacing-24) * 2);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-default)}
+.rvt-accordion__body>*{margin:0}
+.rvt-accordion__body>*+*{margin-top:var(--rvt-spacing-16)}
+.rvt-accordion__body a{color:var(--rvt-text-accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-accordion__body a:hover{text-decoration-thickness:2px}
+/* Underlines, everywhere (site chrome and every example), decided 2026-12-02: every text underline is 2px, at the font's own
+   underline position, with no offset, at rest, on hover and on focus. Exception: image hub intro links (1px at rest, 3px on hover). */
+html body *{text-decoration-thickness:2px!important;text-underline-position:from-font!important;text-underline-offset:0!important}
+/* Inline links (2026-12-10): links that sit in text and are underlined at rest (profile and contact card details, accordion text, hero profile details).
+   At rest: their link color with a 1px underline. On hover and keyboard focus they move to the Link (Normal) hover: text/brand-strong and a 2px underline,
+   color fading over motion/duration/fast (150ms; instant with reduced motion). Underline stays at the font's own position, no offset.
+   Image hub intro links keep their own larger underlines. */
+html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){text-decoration-thickness:1px!important;
+  transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
+html body :where(.lb-link){color:var(--rvt-text-accent);text-decoration:underline;text-decoration-thickness:1px!important;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-strong);text-decoration-thickness:2px!important}
+@media (prefers-reduced-motion:reduce){html body :where(.lb-link){transition:none}}
+@media (prefers-reduced-motion:reduce){html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-accordion__body a,.rvt-hero-profile__value a){transition:none}}
+

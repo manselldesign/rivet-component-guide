@@ -1,0 +1,27 @@
+/* Rivet 3 Guide: Avatar example styles (dochub page #avatar).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-avatar (Avatar page example, Developer spec checklist) ----------
+   Layout: Image, No Image (IU trident) or Initials. Sizes 32, 40, 48, 56, 64, 80, 96, 128, 160, 224px, shown inline in one row, smallest first,
+   spacing/16 apart and centered on each other; the row wraps on narrow screens. Fixed sizes, the same on Desktop and Mobile.
+   Circle (border-radius/full) on background/brand-container; the photo covers the circle. Initials and trident use component/avatar/foreground.
+   Initials: component avatar style for the size (weight 600, line height = size, width 100%, no axis adjustments). Trident: half the avatar's height.
+   Avatar tokens are the same in Light, Dark and Crimson. */
+.rvt-avatar-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);margin:0}
+.rvt-avatar{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+  width:var(--avatar-size);height:var(--avatar-size);border-radius:var(--rvt-border-radius-full);
+  background:var(--rvt-background-brand-container);color:var(--rvt-component-avatar-foreground)}
+.rvt-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.rvt-avatar svg{display:block;height:50%;width:auto;fill:currentColor}
+.rvt-avatar__initials{font-stretch:var(--rvt-font-width-normal);font-variation-settings:normal;letter-spacing:var(--rvt-font-tracking-none);text-align:center}
+.rvt-avatar--32{--avatar-size:32px}.rvt-avatar--32 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-32);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--40{--avatar-size:40px}.rvt-avatar--40 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-40);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--48{--avatar-size:48px}.rvt-avatar--48 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-48);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--56{--avatar-size:56px}.rvt-avatar--56 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-56);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--64{--avatar-size:64px}.rvt-avatar--64 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-64);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--80{--avatar-size:80px}.rvt-avatar--80 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-80);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--96{--avatar-size:96px}.rvt-avatar--96 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-96);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--128{--avatar-size:128px}.rvt-avatar--128 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-128);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--160{--avatar-size:160px}.rvt-avatar--160 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-160);font-stretch:var(--rvt-font-width-normal)}
+.rvt-avatar--224{--avatar-size:224px}.rvt-avatar--224 .rvt-avatar__initials{font:var(--rvt-font-component-avatar-224);font-stretch:var(--rvt-font-width-normal)}
+

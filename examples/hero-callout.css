@@ -1,0 +1,81 @@
+/* Rivet 3 Guide: Hero – Callout example styles (dochub page #hero-callout).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-hero-callout (Hero – Callout page example, Developer spec checklist) ----------
+   Background background/default; 1px border/default rule along the bottom (the last thing in the hero), starting flush with the content on the left and running past the right padding to the page edge.
+   Side by side: spacing/responsive/4xl top, spacing/responsive/3xl sides (the page gutter: flush with the main content); text and card in a row, spacing/responsive/2xl apart, card 440px wide, aligned to the bottom.
+   Stacked: spacing/responsive/4xl top; card under the text, spacing/responsive/2xl above it, 700px wide.
+   Metadata tag/md/caps text/brand at every size (the all-caps tag does not scale down), spacing/8 below. Headline display/lg/strong text/brand, up to 920px, fluid between its Mobile and Desktop sizes. Body body/base/regular text/default (fluid too), spacing/16 above, up to 800px.
+   Buttons: rvt-link Large, Strong first then Normal, spacing/responsive/md above, spacing/16 apart (also between wrapped rows).
+   Card: rvt-card Compact, Plain, Raised (the Card example's own classes). */
+/* Breadcrumbs in Hero – Callout and Hero – Profile (2026-12-01): they take the eyebrow's spot, spacing/8 below, so the headline sits where it
+   does on every hero. Desktop (768px of hero width or more): one row; a trail too long for the row scrolls sideways (scrollbar hidden,
+   every link still reachable with Tab; 4px of room above and below keeps the focus ring visible). Mobile: the trail wraps. */
+.rvt-hero-crumbs{display:flow-root;padding-bottom:var(--rvt-spacing-8)}
+@container (min-width:768px){
+  .rvt-hero-crumbs .rvt-breadcrumbs__list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:var(--rvt-spacing-4) var(--rvt-spacing-4) var(--rvt-spacing-4) 0;margin:calc(var(--rvt-spacing-4) * -1) calc(var(--rvt-spacing-4) * -1) calc(var(--rvt-spacing-4) * -1) 0}
+  .rvt-hero-crumbs .rvt-breadcrumbs__list::-webkit-scrollbar{display:none}
+  .rvt-hero-crumbs .rvt-breadcrumbs__item{flex:none}
+}
+.rvt-hero-callout-wrap{container-type:inline-size}
+/* The side padding (spacing/responsive/3xl; Stacked spacing/responsive/4xl left; Mobile spacing/24) is the page's layout gutter, so the hero's content lines up flush left with the main content.
+   Inside the dochub content column that gutter is already there, so the example has no side padding of its own. */
+.rvt-hero-callout{box-sizing:border-box;padding:var(--rvt-spacing-responsive-4xl) 0 0;background:var(--rvt-background-default)}
+.rvt-hero-callout__inner{position:relative;display:flex;align-items:flex-end;gap:var(--rvt-spacing-responsive-2xl);padding-bottom:var(--rvt-spacing-responsive-4xl);border-bottom:var(--rvt-border-width-thin) solid transparent}
+/* The bottom rule starts flush with the content on the left and runs past the side padding to the right page edge (Jenn 12/24, matches the spec and Figma;
+   2026-12-01 it ran edge to edge). With a side menu it never reaches the menu. It is the 1px border/default line drawn in the border's own space
+   (so the height matches Figma), stretched 100vw to the right and clipped at the page edge. */
+.rvt-hero-callout__inner::after{content:"";position:absolute;left:0;right:-100vw;bottom:-1px;height:1px;background:var(--rvt-border-default);pointer-events:none}
+#app:has(.rvt-hero-callout){overflow-x:clip}
+.rvt-hero-callout--stacked .rvt-hero-callout__inner{flex-direction:column;align-items:flex-start}
+.rvt-hero-callout__text{flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.rvt-hero-callout--stacked .rvt-hero-callout__text{flex:none;width:100%}
+.rvt-hero-callout__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-callout__title{max-width:920px;margin:0;color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-xl-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-hero-callout__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-callout__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-md)}
+/* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px focus/ring-color, 2px outside, square corners.
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon-color/accent;
+   hover border/accent-strong, text/brand-strong, icon-color/accent-strong. 150ms ease-out. */
+.rvt-hero-callout__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-callout__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-callout__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-hero-callout__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
+.rvt-hero-callout__button--strong,.rvt-hero-callout__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
+.rvt-hero-callout__button--strong svg,.rvt-hero-callout__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
+.rvt-hero-callout__button--strong:hover{background:var(--rvt-background-accent-strong)}
+.rvt-hero-callout__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+/* The card is never wider than 440px, beside the text or on its own line, in Mobile mode too, so its arrow stays close to the title. With less room than that it fills the width. */
+.rvt-hero-callout__card{flex:none;width:440px;max-width:100%}
+/* Side by side needs about 1200px of room (text column at least ~700px beside the 440px card and the spacing/responsive/2xl gap); with less, the card wraps under the text, as in Stacked. */
+@container (max-width:1199px){
+  .rvt-hero-callout__inner{flex-direction:column;align-items:flex-start}
+  .rvt-hero-callout__text{flex:none;width:100%}
+}
+@container (max-width:767px){
+  /* Mobile mode, whatever the screen size (like the billboard). Its responsive tokens glide by the component's own width (generated/rivet-tokens-fluid.css); browsers without CSS round() get the Mobile values.
+     Padding spacing/responsive/md top (32px), spacing/24 sides; spacing/responsive/lg (36px) below the content and above the card.
+     Buttons stacked, each hugging its label, spacing/16 apart. Card up to 440px wide. */
+  .rvt-hero-callout,.rvt-hero-callout--stacked{padding:var(--rvt-spacing-responsive-md) 0 0}
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-callout,.rvt-hero-callout--stacked{--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-type-size-responsive-29-54:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-56:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  .rvt-hero-callout__inner{gap:var(--rvt-spacing-responsive-lg);padding-bottom:var(--rvt-spacing-responsive-lg)}
+  .rvt-hero-callout__title{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56)}
+  .rvt-hero-callout__body{font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28)}
+  .rvt-hero-callout__actions{flex-direction:column;align-items:flex-start}
+}
+/* Headline display/xl/strong, fluid: 29px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel.
+   Line height is 1.04 times the size, snapped to the 4px grid (29/32 ... 54/56). It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. */
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-hero-callout__title{--hc-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0385208),54px),1px);
+    font-size:var(--hc-title);line-height:round(nearest,calc(var(--hc-title) * 1.04),4px)}
+  /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28). */
+  .rvt-hero-callout__body{--hc-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
+    font-size:var(--hc-body);line-height:round(nearest,calc(var(--hc-body) * 1.5),4px)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-hero-callout__button,.rvt-hero-callout__button svg{transition:none}}

@@ -1,0 +1,65 @@
+/* Rivet 3 Guide: Card-news example styles (dochub page #card-news).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-card-news (Card-news page example, Developer spec checklist) ----------
+   Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). One style, open (2026-12-25, Phase 5b item 3; Outlined and Raised retired):
+   no border, shadow, fill or inner padding: the photo and text sit on the page. No radius.
+   Image: 3:2, spacing/24 below (spacing/16 on Mobile); Horizontal 180 x 180, spacing/24 to the text. Sticker: 64px contained sticker, spacing/responsive/3xs below (Horizontal: spacing/responsive/3xs to the text; 16 Desktop, 12 Mobile).
+   Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
+   20/24 on Mobile) text/strong (Horizontal: up to 750px wide), wrapping "pretty" (fills its lines, no lone last word). The title sizes to the card's text column:
+   20px at 290px wide up to 23px from 350px, never above editorial/sm; line height 1.2em on the 4px grid.
+   Arrow: 16px icon-color/strong at the end of the title, spacing/8 after the last word. The last two words and the arrow sit in a no-wrap span (__keep), so the arrow never sits alone on a line.
+   Bottom group: spacing/16 above (the date sits right under its own title), spacing/16 gap; bottom metadata tag/sm/regular text/default; subtle badges spacing/8 apart, wrapping.
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the standard underline,
+   arrow icon-color/accent, 150ms fade. Focus: 2px focus/ring-color ring, 2px outside the card.
+   Mobile (under 768px): image gap spacing/16, 56px sticker 12px below, and Horizontal cards stack like Vertical ones. */
+.rvt-card-news{--cn-media-gap:var(--rvt-spacing-24);--cn-sticker:64px;--cn-sticker-gap:var(--rvt-spacing-responsive-3xs); /* sticker to text: 16 Desktop, 12 Mobile */
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:0;background:none;border-radius:0}
+.rvt-card-news:has(.rvt-card-news__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-card-news__media{flex:none;margin:0 0 var(--cn-media-gap)}
+.rvt-card-news--sticker .rvt-card-news__media{margin-bottom:var(--cn-sticker-gap)}
+.rvt-card-news__image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-card-news__sticker{display:block;width:var(--cn-sticker);height:var(--cn-sticker);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
+.rvt-card-news__sticker svg{display:block;width:100%;height:100%}
+.rvt-card-news__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-card-news__sticker .art{fill:currentColor}
+/* The text column is a size container, so the title can size to the card's own width. */
+.rvt-card-news__body{display:flex;flex-direction:column;min-width:0;container:cn / inline-size}
+.rvt-card-news__featured{align-self:flex-start;margin:0 0 var(--rvt-spacing-12)}
+.rvt-card-news__tag{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+/* Editorial (Crimson Pro): no width or axis settings, no tracking. */
+.rvt-card-news__title{min-width:0;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-editorial-sm-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);text-wrap:pretty}
+@supports (font-size:round(nearest,1px,1px)){
+  @container cn (min-width:1px){
+    .rvt-card-news__title{font-size:min(var(--rvt-type-size-responsive-20-23),round(nearest,clamp(20px,calc(20px + (100cqi - 290px) * 0.05),23px),1px));line-height:round(nearest,calc(1em * 1.2),4px)}
+  }
+}
+.rvt-card-news__link{color:inherit;text-decoration:none}
+.rvt-card-news__link-text{position:relative;z-index:2}
+.rvt-card-news__link::after{content:"";position:absolute;inset:0;z-index:1}
+.rvt-card-news__link:focus-visible{outline:none}
+/* Arrow at the end of the title: the last two words and the arrow never break apart. */
+.rvt-card-news__keep{white-space:nowrap}
+.rvt-card-news__arrow{display:inline-block;margin-left:var(--rvt-spacing-8);color:var(--rvt-icon-color-strong)}
+.rvt-card-news__arrow svg{display:inline-block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor;vertical-align:-1px}
+.rvt-card-news:hover .rvt-card-news__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card-news:hover .rvt-card-news__arrow{color:var(--rvt-icon-color-accent)}
+.rvt-card-news__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-16)}
+.rvt-card-news__meta{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card-news__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+/* Horizontal (Desktop): media beside the text; the text column starts spacing/4 down, the title 1px further, and is up to 750px wide. */
+@media (min-width:768px){
+  .rvt-card-news--horizontal{flex-direction:row;align-items:flex-start;gap:var(--cn-media-gap)}
+  .rvt-card-news--horizontal.rvt-card-news--sticker{gap:var(--cn-sticker-gap)}
+  .rvt-card-news--horizontal .rvt-card-news__media{margin:0}
+  .rvt-card-news--horizontal .rvt-card-news__image{width:180px;height:180px;aspect-ratio:auto}
+  .rvt-card-news--horizontal .rvt-card-news__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
+  .rvt-card-news--horizontal .rvt-card-news__title{padding-top:1px}
+  .rvt-card-news--horizontal .rvt-card-news__link{display:block;max-width:750px}
+}
+@media (max-width:767px){
+  .rvt-card-news{--cn-media-gap:var(--rvt-spacing-16);--cn-sticker:56px}
+}

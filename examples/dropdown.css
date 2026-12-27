@@ -1,0 +1,67 @@
+/* Rivet 3 Guide: Dropdown example styles (dochub page #dropdown).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-dropdown (Dropdown page, Developer spec checklist) ----------
+   Menu (both types): background/raised, no radius, absolutely placed spacing/8 under its trigger. Rows 32px tall (App link items 28px), action/sm/regular text/strong;
+   hover text/accent + underline; selected action/sm/strong text/accent + underline (a hidden bold copy holds the width, so bold never shifts the item);
+   focus 2px focus/ring-color, no offset.
+   App: rvt-button (Strong, Large), menu 300px wide, shadow/md, spacing/12 top, spacing/8 bottom, spacing/12 between groups, spacing/16 sides on every row.
+   Profile: 64px avatar, spacing/8, name heading/sm/strong, spacing/4, subtitle body/sm/regular. Group titles heading/sm/strong.
+   Header (matches the navigation prototype): the label is the page link and a 20px boxed chevron button opens the menu. The menu is a raised card:
+   shadow/sm, no border, spacing/16 between the text and every edge (2026-12-14; was spacing/24); it hugs its longest item
+   and its text lines up with the label above it.
+   Motion: opening fades in and moves 6px down in 300ms on cubic-bezier(.32,.08,.24,1); closing is instant. The menu keeps its own layer
+   (will-change) so the text is not redrawn when the motion starts and ends, which is what made it flicker. Reduced motion: it just appears.
+   The chevron swaps (down to up), it does not spin. */
+.rvt-dropdown-stage{display:flex;align-items:flex-start}
+.rvt-dropdown-stage--app{min-height:472px} /* Figma Type=App, Open=True frame height, so the page below doesn't move when the menu opens */
+.rvt-dropdown-stage--header{min-height:300px;padding-left:var(--rvt-spacing-16)} /* trigger 20px + spacing/8 + the open menu, rounded up */
+.rvt-dropdown{position:relative;display:inline-flex;align-items:center;max-width:100%}
+.rvt-dropdown--header{gap:var(--rvt-spacing-4)}
+.rvt-dropdown__link{color:var(--rvt-text-strong);text-decoration:none;font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dropdown__link:hover{text-decoration:underline}
+.rvt-dropdown__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-dropdown__chevron{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;color:var(--rvt-icon-color-strong);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-dropdown__chevron{position:relative}.rvt-dropdown__chevron::before{content:"";position:absolute;inset:calc(-1 * var(--rvt-spacing-4))}
+.rvt-dropdown__chevron:hover,.rvt-dropdown.is-open .rvt-dropdown__chevron{background:var(--rvt-background-tint)}
+.rvt-dropdown__chevron:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-dropdown__chevron svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor}
+.rvt-dropdown__chevron[aria-expanded="true"] .is-down,.rvt-dropdown__chevron[aria-expanded="false"] .is-up{display:none}
+.rvt-dropdown__menu{position:absolute;top:calc(100% + var(--rvt-spacing-8));left:0;z-index:20;box-sizing:border-box;display:flex;flex-direction:column;margin:0;list-style:none;
+  background:var(--rvt-background-raised);border-radius:0;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(calc(-1 * var(--rvt-spacing-8)));transition:none;
+  will-change:opacity,transform;backface-visibility:hidden}
+.rvt-dropdown.is-open .rvt-dropdown__menu{visibility:visible;pointer-events:auto;opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:no-preference){
+  .rvt-dropdown.is-open .rvt-dropdown__menu{transition:opacity var(--rvt-motion-duration-slow) cubic-bezier(.32,.08,.24,1),transform var(--rvt-motion-duration-slow) cubic-bezier(.32,.08,.24,1)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-dropdown__menu,.rvt-dropdown.is-open .rvt-dropdown__menu{transform:none}.rvt-dropdown__chevron{transition:none}}
+.rvt-dropdown--app .rvt-dropdown__menu{width:300px;max-width:calc(100vw - 2 * var(--rvt-spacing-16));gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-12) 0 var(--rvt-spacing-8);box-shadow:var(--rvt-shadow-md)}
+/* 2026-12-14: spacing/16 between the text and every edge (8px menu + 8px item sides; 10px + the 6px above/below the text in a 32px row).
+   The menu sits 16px left of its link, so the menu's links line up on the left with the main menu item above them. */
+.rvt-dropdown--header .rvt-dropdown__menu{left:calc(-1 * var(--rvt-spacing-16));align-items:stretch;
+  padding:var(--rvt-component-dropdown-header-padding-y,10px) var(--rvt-spacing-8);box-shadow:var(--rvt-shadow-md)}
+.rvt-dropdown__group{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.rvt-dropdown__group>li,.rvt-dropdown--header .rvt-dropdown__menu>li{display:flex;margin:0;padding:0}
+.rvt-dropdown__user{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding:0 var(--rvt-spacing-16)}
+.rvt-dropdown__user .rvt-avatar svg{height:50%}
+.rvt-dropdown__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-4)}
+.rvt-dropdown__name,.rvt-dropdown__title{margin:0;color:var(--rvt-text-strong);font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dropdown__subtitle{margin:0;overflow-wrap:anywhere;color:var(--rvt-text-strong);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Action icon: always the same color as its label (icon-color/strong with text/strong, icon-color/accent with text/accent on hover), in every theme. */
+.rvt-dropdown__action svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-dropdown__title{display:flex;align-items:center;height:32px;padding:0 var(--rvt-spacing-16)}
+.rvt-dropdown__item,.rvt-dropdown__action{box-sizing:border-box;flex:1 1 auto;height:32px;margin:0;border:0;border-radius:0;background:transparent;color:var(--rvt-text-strong);cursor:pointer;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);text-align:left;white-space:nowrap;-webkit-appearance:none;appearance:none}
+.rvt-dropdown__item{display:inline-grid;align-content:center;padding:0 var(--rvt-spacing-16);text-decoration:none}
+.rvt-dropdown--app .rvt-dropdown__item{height:28px} /* Figma _rvt-dropdown-item height (spacing/responsive/2xs): link items sit 4px closer than the 32px rows */
+.rvt-dropdown--header .rvt-dropdown__item{padding:0 var(--rvt-spacing-8)}
+/* Hidden bold copy of the label: the item is always as wide as its selected (bold) text. */
+.rvt-dropdown__item::after{content:attr(data-label);height:0;overflow:hidden;visibility:hidden;font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dropdown__action{display:flex;align-items:center;gap:var(--rvt-spacing-4);padding:0 var(--rvt-spacing-16)}
+.rvt-dropdown__action span{text-decoration:underline}
+.rvt-dropdown__item:hover,.rvt-dropdown__item:active{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-dropdown__action:hover,.rvt-dropdown__action:active{color:var(--rvt-text-accent)}
+.rvt-dropdown__item[aria-current]{color:var(--rvt-text-accent);text-decoration:underline;font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dropdown__item:focus-visible,.rvt-dropdown__action:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:0}
+

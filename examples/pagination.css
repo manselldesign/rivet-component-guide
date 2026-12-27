@@ -1,0 +1,38 @@
+/* Rivet 3 Guide: Pagination example styles (dochub page #pagination).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
+   Desktop: 32px items, spacing/4 apart, 16px icons. All text is action/sm/strong (14/20) and the icon-to-text gap is spacing/4 on both breakpoints (2026-12-10). Mobile: 32px items, spacing/4 apart, 12px icons (32 x 32 and spacing/4 on both since 2026-12-10). First and Last carry a label next to their icon. */
+.rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
+.rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:var(--rvt-component-button-height-small);height:var(--rvt-component-button-height-small);padding:0;
+  border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
+.rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-strong)}
+.rvt-pagination__icon--sm{display:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+/* The Ellipsis is not a link: no fill and no border (2026-12-10), just the dots in icon-color/strong, so it reads as a gap, not a page. Round 3: it keeps its 32 x 32 box but has no gap on either side (margin-inline: -spacing/4 cancels the row gap), so it sits tight against its neighbors. */
+.rvt-pagination__item--gap{border:0;background:transparent;margin-inline:calc(var(--rvt-spacing-4) * -1)}
+a.rvt-pagination__item{transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+a.rvt-pagination__item:hover{background:var(--rvt-background-tint)}
+/* Focus ring: 2px focus/ring-color, 2px outside the item on every item, the current page included (Figma State=Focus). */
+a.rvt-pagination__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+/* First and Back are left out on the first page, Forward and Last on the last page (2026-12-10). The rule below is kept only as a safety net. */
+a.rvt-pagination__item[aria-disabled="true"]{cursor:default}
+a.rvt-pagination__item[aria-disabled="true"]:hover{background:transparent}
+@media (prefers-reduced-motion:reduce){a.rvt-pagination__item{transition:none}}
+/* Current page: its 1px border/accent line drawn outside the item (it stays 32px; the line sits in the gap).
+   Light: background/brand fill, text/inverse. Dark and Crimson (2026-12-10): background/tint fill (the darker fill), text/strong; the border/accent line
+   is what sets it apart from a hovered page (white on tint 12:1+; line 8:1+ against the section). The nearest theme wins, so a Crimson band on a Light page gets the Crimson look. */
+.rvt-theme-light{--rvt-component-pagination-background-selected:var(--rvt-background-brand);--rvt-component-pagination-border-selected:var(--rvt-border-brand-contrast);--rvt-component-pagination-text-selected:var(--rvt-text-inverse)}
+.rvt-theme-dark,.rvt-theme-crimson{--rvt-component-pagination-background-selected:var(--rvt-background-tint);--rvt-component-pagination-border-selected:var(--rvt-border-brand-contrast);--rvt-component-pagination-text-selected:var(--rvt-text-strong)}
+/* The current page's 1px border/accent line sits inside the 32px box (not outside), so it is the same height as every other item (2026-12-10). The line is component/pagination/border-selected = border/brand-contrast: crimson on Light (same as the fill), white on Dark and Crimson. */
+.rvt-pagination__item--current,a.rvt-pagination__item--current:hover{border-color:var(--rvt-component-pagination-border-selected,var(--rvt-border-brand-contrast));background:var(--rvt-component-pagination-background-selected,var(--rvt-background-brand));color:var(--rvt-component-pagination-text-selected,var(--rvt-text-inverse))}
+@media (max-width:767px){
+  .rvt-pagination__list{gap:var(--rvt-spacing-4)}
+  .rvt-pagination__item{min-width:var(--rvt-component-button-height-small);height:var(--rvt-component-button-height-small);gap:var(--rvt-spacing-4)}
+  /* Mobile: First and Last are icon-only 32 x 32 squares so the row fits on one line (2026-12-10). The links keep aria-label "First page" / "Last page, page N". */
+  .rvt-pagination__item--text{width:var(--rvt-component-button-height-small);padding-inline:0}
+  .rvt-pagination__item--text > span[aria-hidden="true"]{display:none}
+  .rvt-pagination__icon{display:none}
+  .rvt-pagination__icon--sm{display:block}
+}

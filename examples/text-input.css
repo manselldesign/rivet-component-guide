@@ -1,0 +1,36 @@
+/* Rivet 3 Guide: Text input example styles (dochub page #text-input).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-text-input (Text input page example, Developer spec checklist) ----------
+   Same frame as rvt-select-input: label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), helper text, then the field.
+   spacing/8 between the label, message and field block (Small with no message: spacing/4); helper text sits spacing/4 above the field.
+   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border drawn inside, no fill, no radius.
+   Optional 16px leading and trailing icons in component/input/icon, spacing/8 from the value.
+   Focus: 2px focus/ring-color ring, 2px outside the field (Figma Focus ring: outside stroke, 2px clear of the field). No hover state. Sizes don't change on Mobile.
+   Large: component/input/height-large (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
+   Small: height-sm (32px), spacing/8 sides, body/xs/regular. */
+.rvt-text-input-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-text-input{--ti-height:var(--rvt-component-input-height-large);--ti-side:var(--rvt-spacing-12);display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-text-input--md{--ti-height:var(--rvt-component-input-height-medium)}
+.rvt-text-input--sm{--ti-height:var(--rvt-component-input-height-small);--ti-side:var(--rvt-spacing-8)}
+.rvt-text-input--sm:not(.rvt-text-input--has-status){gap:var(--rvt-spacing-4)}
+.rvt-text-input__label{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-input__required{color:var(--rvt-text-required)}
+.rvt-text-input .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-text-input__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-text-input__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-input__field{box-sizing:border-box;display:flex;align-items:center;gap:var(--rvt-spacing-8);width:100%;height:var(--ti-height);padding:0 var(--ti-side);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border);background:transparent;cursor:text}
+.rvt-text-input__field:has(.rvt-text-input__input:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-text-input__input{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;outline:0;color:var(--rvt-component-input-text);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);-webkit-appearance:none;appearance:none}
+.rvt-text-input--sm .rvt-text-input__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-text-input__input::-webkit-search-cancel-button,.rvt-text-input__input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.rvt-text-input__icon{flex:none;display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-component-input-icon)}
+.rvt-text-input__clear{position:relative;flex:none;display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--rvt-component-input-icon);cursor:pointer;-webkit-appearance:none;appearance:none}
+.rvt-text-input__clear::before{content:"";position:absolute;inset:-8px} /* 32px tap area */
+.rvt-text-input__clear svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-text-input__clear:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-text-input__clear[hidden]{display:none}

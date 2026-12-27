@@ -21,4 +21,5 @@ Run `./publish.sh` from this folder. It commits any changes and pushes them. The
 - `generated/rivet-tokens-fluid.css`: smooth scaling, made from `generated/rivet-tokens.css` by `python3 _setup/smooth-scaling.py` (run it again after any token change; the daily sync does)
 - `img/`: images used in the docs
 - `layouts.json`: the page layouts list (name, group, description, summary, status, last updated, Figma link); `group` is `site-builder` or `app-starter` and sets which section of the Layouts page the layout shows in; `description` is the one-line "what it is" on its Layouts page card (the `summary` stays the intro on the layout's own page); layout pages live in `docs/layout-<name>.md`
-- `index.html`: the site itself
+- `index.html`: the site itself: the guide app, shared helpers, and the code still kept in it (card grid, section intro, card lift, table phone rules, layouts)
+- `examples/<slug>.css`, `examples/<slug>.js`: the example build on each component page, one file per component. `index.html` loads them in order; when you change one, update its `?v=` date in `index.html` so browsers fetch the new copy

@@ -1,0 +1,58 @@
+/* Rivet 3 Guide: Input group example styles (dochub page #input-group).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-input-group (Input group page example, Developer spec checklist) ----------
+   Types: Button (Append = after the field, Prepend = before it) and Label (fixed text such as "@iu.edu" or "https://").
+   Sizes: Large 48px, Medium 40px, Small 32px (component/input/height-*), the same on Desktop and Mobile. Square corners.
+   Field: 1px component/input/border on all sides, drawn on top of the button or label (::after, inset box-shadow) so it never adds size.
+   Text side padding spacing/12 (Large, Medium) or spacing/8 (Small). Field text body/sm/regular (body/xs/regular on Small), component/input/text.
+   Gap: spacing/12 between the text and the button or label, on every type and size. The add-on side has no padding (spacing/0): the button or label sits flush.
+   Leading icon (Button, Append): 16px rvt-magnifying-glass, component/input/icon, spacing/8 before the text (same as rvt-text-input); icon and text sit together in __value.
+   Button: the rvt-button itself, Tone Strong (Large 48 / Medium 40 / Small 32), so it shares its hover and pressed states.
+   Label: background/strong fill, action/lg/strong (action/sm/strong on Small) component/input/text, spacing/16 sides (spacing/12 on Small),
+   a 1px component/input/border on the side facing the field.
+   Field label above: heading/sm/strong text/strong, spacing/8 below (Label types).
+   Focus: one 2px focus/ring-color ring directly outside the field while the text box or the button has focus. */
+.rvt-input-group-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-input-group-item{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
+.rvt-input-group-item__label{display:block;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-input-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
+.rvt-input-group__label{display:block;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group__field{--ig-h:var(--rvt-component-input-height-large);--ig-pad:var(--rvt-spacing-12);--ig-gap:var(--rvt-spacing-12);--ig-addon-px:var(--rvt-spacing-16);
+  position:relative;box-sizing:border-box;display:flex;align-items:center;gap:var(--ig-gap);height:var(--ig-h);min-width:0}
+.rvt-input-group__field::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border);pointer-events:none;z-index:1}
+.rvt-input-group--append .rvt-input-group__field{padding-left:var(--ig-pad)}
+.rvt-input-group--prepend .rvt-input-group__field{padding-right:var(--ig-pad)}
+.rvt-input-group__value{flex:1 1 0;display:flex;align-items:center;gap:var(--rvt-spacing-8);min-width:0;height:100%}
+.rvt-input-group--md .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-medium)}
+.rvt-input-group--sm .rvt-input-group__field{--ig-h:var(--rvt-component-input-height-small);--ig-pad:var(--rvt-spacing-8);--ig-addon-px:var(--rvt-spacing-12)}
+.rvt-input-group__field:has(.rvt-input-group__input:focus, .rvt-button:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-input-group__field .rvt-button:focus-visible{outline:none}
+/* Form field states (2026-12-12): Hover fills the field with background/tint, instantly. Disabled fades the field (border, value, icons, and an input group's button or label)
+   to 40% with cursor: not-allowed and no hover; the label, helper text and status message stay at full strength. File input: its button uses rvt-button's own disabled state. */
+.rvt-text-input__field:hover:not(:has(.rvt-text-input__input:disabled)),
+.rvt-select__input:hover:not(:disabled),
+.rvt-textarea__input:hover:not(:disabled),
+.rvt-input-group__field:hover:not(:has(.rvt-input-group__input:disabled)){background-color:var(--rvt-background-tint)}
+.rvt-text-input__field:has(.rvt-text-input__input:disabled),
+.rvt-select:has(.rvt-select__input:disabled),
+.rvt-textarea__field:has(.rvt-textarea__input:disabled),
+.rvt-input-group__field:has(.rvt-input-group__input:disabled){opacity:.4;cursor:not-allowed}
+/* Cancel the browser's own disabled styling (Chrome dims selects to 70% and greys the text), so the field fades only to the 40% above. */
+.rvt-text-input__input:disabled,.rvt-select__input:disabled,.rvt-input-group__input:disabled,.rvt-textarea__input:disabled{opacity:1;color:var(--rvt-component-input-text);-webkit-text-fill-color:var(--rvt-component-input-text);cursor:not-allowed}
+.rvt-textarea__input:disabled{resize:none}
+.rvt-input-group__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-component-input-icon)}
+.rvt-input-group__input{flex:1 1 0;min-width:0;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:transparent;outline:none;
+  color:var(--rvt-component-input-text);-webkit-appearance:none;appearance:none;
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group__input::-webkit-search-cancel-button{-webkit-appearance:none}
+.rvt-input-group--sm .rvt-input-group__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group__addon{box-sizing:border-box;flex:none;display:flex;align-items:center;height:100%;padding:0 var(--ig-addon-px);white-space:nowrap;
+  background:var(--rvt-background-strong);color:var(--rvt-component-input-text);
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group--sm .rvt-input-group__addon{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-input-group--append .rvt-input-group__addon{box-shadow:inset 1px 0 0 var(--rvt-component-input-border)}
+.rvt-input-group--prepend .rvt-input-group__addon{box-shadow:inset -1px 0 0 var(--rvt-component-input-border)}
+

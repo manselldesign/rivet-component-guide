@@ -1,0 +1,28 @@
+/* Rivet 3 Guide: Textarea example styles (dochub page #textarea).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-textarea (Textarea page example, Developer spec checklist) ----------
+   Same frame as rvt-text-input: label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), helper text, then the field.
+   spacing/8 between the label, message and field block; helper text sits spacing/4 above the field.
+   Field: fills its container (the form column sets the width, 640px in Figma), 164px tall (no token), spacing/16 on every side.
+   1px component/input/border drawn inside, no fill, no radius. Value body/sm/regular component/input/text.
+   Resize: readers drag the corner to make it taller (resize: vertical; never narrower or wider, so it keeps filling the form column; never shorter than 164px).
+   The grip is rvt-resize-12 (12px) in component/input/icon, 2px in from the right and bottom; it sits on top of the browser's own grip, which is made transparent.
+   Focus: 2px focus/ring-color ring, 2px outside the field (Figma Focus ring: outside stroke, 2px clear of the field). No hover state. Sizes don't change on Mobile. */
+.rvt-textarea-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-textarea{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-textarea__label{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-textarea__required{color:var(--rvt-text-required)}
+.rvt-textarea .rvt-alert--inline{padding:var(--rvt-spacing-4)}
+.rvt-textarea__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-textarea__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-textarea__field{position:relative;display:block;width:100%}
+.rvt-textarea__input{box-sizing:border-box;display:block;width:100%;height:160px;min-height:160px;margin:0;padding:var(--rvt-spacing-12);
+  border:0;border-radius:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border);background:transparent;color:var(--rvt-component-input-text);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  resize:vertical;outline:0;-webkit-appearance:none;appearance:none}
+.rvt-textarea__input::-webkit-resizer{background:transparent}
+.rvt-textarea__input:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-textarea__grip{position:absolute;right:var(--rvt-spacing-2);bottom:var(--rvt-spacing-2);display:block;width:12px;height:12px;fill:var(--rvt-component-input-icon);pointer-events:none}

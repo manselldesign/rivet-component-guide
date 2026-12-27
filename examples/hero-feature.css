@@ -1,0 +1,103 @@
+/* Rivet 3 Guide: Hero – Feature example styles (dochub page #hero-feature).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-hero-feature (Hero – Feature page example, Developer spec checklist) ----------
+   Background background/default, no rule. spacing/responsive/5xl top, spacing/responsive/md bottom. The 80px side padding is the page's layout gutter, so the example has none of its own (flush left with the main content).
+   Headline row: metadata and headline get the full width of the hero (headline up to 950px), so a short headline stays on one line and a long one
+   breaks evenly across the full width (the guide's balanced-heading rule still applies). Body row below: body on the left (reading width),
+   buttons on the right, aligned to the bottom of the body, at least spacing/responsive/2xl apart, spacing/responsive/lg above the buttons; spacing/responsive/lg below the row.
+   Under 920px of room the buttons move under the body, left aligned, spacing/responsive/lg above. Without a body, the buttons sit under the headline, left aligned, spacing/24 above (the same space the body would have).
+   Metadata tag/md/caps text/brand, spacing/8 below (the same on every hero), 14px at every width. Headline display/xl/caps text/brand, fluid. Body body/base/regular text/default, spacing/24 above, fluid.
+   Photo: 2:1, auto crop (object-fit: cover at --image-focus). Without list hub it runs the full width. With list hub the photo takes 986 of 1440 parts on the right
+   and the list hub (rvt-list-hub, Single, Compact) sits to its left, aligned to the bottom, spacing/responsive/md before the photo. Under 900px of room the list hub moves under the photo. */
+.rvt-hero-feature-wrap{container-type:inline-size}
+.rvt-hero-feature{box-sizing:border-box;padding:var(--rvt-spacing-responsive-5xl) 0 var(--rvt-spacing-responsive-md);background:var(--rvt-background-default)}
+.rvt-hero-feature__head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta meta" "title title" "body actions";
+  align-items:end;column-gap:var(--rvt-spacing-responsive-2xl);padding-bottom:var(--rvt-spacing-responsive-lg);overflow-wrap:break-word}
+.rvt-hero-feature__meta{grid-area:meta}
+.rvt-hero-feature__title{grid-area:title}
+.rvt-hero-feature__body{grid-area:body;min-width:0}
+.rvt-hero-feature__actions{grid-area:actions}
+.rvt-hero-feature__head:not(:has(.rvt-hero-feature__body)) .rvt-hero-feature__actions{grid-column:1 / -1}
+@container (max-width:919px){
+  .rvt-hero-feature__head{grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "title" "body" "actions"}
+}
+/* Beside the body, the buttons line up with its bottom edge, so they drop their top spacing (it would push the body down). Without a body they keep spacing/24 below the headline. */
+@container (min-width:920px){
+  .rvt-hero-feature__body ~ .rvt-hero-feature__actions{padding-top:0}
+  .rvt-hero-feature__head:not(:has(.rvt-hero-feature__body)) .rvt-hero-feature__actions{padding-top:var(--rvt-spacing-24)}
+}
+.rvt-hero-feature__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-feature__title{max-width:950px;margin:0;color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+.rvt-hero-feature__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-feature__actions{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
+/* rvt-link, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px focus/ring-color, 2px outside.
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon-color/accent;
+   hover border/accent-strong, text/brand-strong, icon-color/accent-strong. 150ms ease-out. */
+.rvt-hero-feature__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-feature__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-feature__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-hero-feature__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
+.rvt-hero-feature__button--strong,.rvt-hero-feature__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
+.rvt-hero-feature__button--strong svg,.rvt-hero-feature__button--strong:hover svg{fill:var(--rvt-icon-color-knockout)}
+.rvt-hero-feature__button--strong:hover{background:var(--rvt-background-accent-strong)}
+.rvt-hero-feature__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-hero-feature__media{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+.rvt-hero-feature__photo{margin:0}
+.rvt-hero-feature__photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-hero-feature--list .rvt-hero-feature__media{grid-template-columns:minmax(0,454fr) minmax(0,986fr)}
+.rvt-hero-feature--list .rvt-hero-feature__photo{grid-column:2;grid-row:1}
+.rvt-hero-feature__list{grid-column:1;grid-row:1;min-width:0;padding-right:var(--rvt-spacing-responsive-md)}
+/* rvt-list-hub, Single, Compact, title only. Section title tag/sm/caps text/brand, spacing/8 below.
+   Items: 1px border/default rule above every item (one line, never doubled), no rule below the last item; spacing/12 top and bottom, the last item spacing/12 top only,
+   so its text ends on the bottom of the photo. rvt-arrow-right-12 (icon-color/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
+   Hover: title text/accent + underline, arrow icon-color/accent (150ms). Focus: 2px focus/ring-color, 2px outside. */
+.rvt-hero-feature__list-title{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-feature__links{margin:0;padding:0;list-style:none}
+.rvt-hero-feature__links li{border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+.rvt-hero-feature__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-12) 0;color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  text-underline-offset:3px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-feature__links li:last-child .rvt-hero-feature__link{padding-bottom:0}
+.rvt-hero-feature__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg)}
+.rvt-hero-feature__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-feature__link-text{flex:1 1 auto;min-width:0}
+.rvt-hero-feature__link:hover{color:var(--rvt-text-accent)}
+.rvt-hero-feature__link:hover .rvt-hero-feature__link-text{text-decoration:underline}
+.rvt-hero-feature__link:hover svg{fill:var(--rvt-icon-color-accent)}
+.rvt-hero-feature__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+@container (max-width:899px){
+  /* Not enough room beside the photo: the list hub moves under it, full width, spacing/8 + spacing/responsive/xs above (as on Mobile). */
+  .rvt-hero-feature--list .rvt-hero-feature__media{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-8)}
+  .rvt-hero-feature--list .rvt-hero-feature__photo,.rvt-hero-feature__list{grid-column:1;grid-row:auto}
+  .rvt-hero-feature__list{padding:var(--rvt-spacing-responsive-xs) 0 0}
+}
+@container (max-width:767px){
+  /* Mobile mode, whatever the screen size. Its responsive tokens glide by the component's own width (generated/rivet-tokens-fluid.css); browsers without CSS round() get the Mobile values.
+     spacing/responsive/md top and bottom (32px). Everything stacks: text, buttons (each hugging its label, spacing/responsive/md above), photo at 3:2 (spacing/responsive/xs above), list hub. */
+  .rvt-hero-feature{padding:var(--rvt-spacing-responsive-md) 0}
+  @supports not (width:round(nearest,1px,1px)){.rvt-hero-feature{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);--rvt-type-size-responsive-29-54:var(--rvt-type-size-29);--rvt-type-line-height-responsive-32-56:var(--rvt-type-line-height-32);--rvt-type-size-responsive-16-18:var(--rvt-type-size-16);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  .rvt-hero-feature__head{display:block;padding-bottom:0}
+  .rvt-hero-feature__title{font-size:var(--rvt-type-size-responsive-29-54);line-height:var(--rvt-type-line-height-responsive-32-56)}
+  .rvt-hero-feature__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-16-18);line-height:var(--rvt-type-line-height-responsive-24-28)}
+  .rvt-hero-feature__actions{flex-direction:column;align-items:flex-start;padding-top:var(--rvt-spacing-responsive-md)}
+  .rvt-hero-feature__media{padding-top:var(--rvt-spacing-responsive-xs)}
+  .rvt-hero-feature__photo img{aspect-ratio:3/2}
+}
+/* Headline display/xl/caps, fluid: 29px when the hero has 375px of room up to 54px at 1024px or more, in a straight line between, always a whole pixel
+   (2026-12-26, was 36px on Mobile). Line height is 1.04 times the size, snapped to the 4px grid (29/32 ... 54/56). It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. */
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-hero-feature__title{--hf-title:round(nearest,clamp(29px,calc(29px + (100cqi - 375px) * 0.0385208),54px),1px);
+    font-size:var(--hf-title);line-height:round(nearest,calc(var(--hf-title) * 1.04),4px)}
+  /* Body, fluid over the same range: 16px up to 18px (16/24, 17/24, 18/28), the same as every hero. */
+  .rvt-hero-feature__body{--hf-body:round(nearest,clamp(16px,calc(16px + (100cqi - 375px) * 0.0030817),18px),1px);
+    font-size:var(--hf-body);line-height:round(nearest,calc(var(--hf-body) * 1.5),4px)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-hero-feature__button,.rvt-hero-feature__button svg,.rvt-hero-feature__link,.rvt-hero-feature__arrow svg{transition:none}}

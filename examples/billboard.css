@@ -1,0 +1,96 @@
+/* Rivet 3 Guide: Billboard example styles (dochub page #billboard).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-billboard (Billboard page, Developer spec checklist) ----------
+   Side by side (the billboard is 800px wide or more, like the Rivet build's 50rem container query): two columns on background/strong, content bottom-aligned.
+     Columns split 824 : 544 (Figma Desktop frame: 824px image column + spacing/responsive/xs + 544px content = 1400px), image 1:1 with spacing/24 top, bottom and outer side (800px image at 1400px).
+     Content: spacing/responsive/xs from the image, spacing/responsive/lg on its outer side, top and bottom (496px of text at 1400px). Between 800px and 1099px wide (middle step) those drop to spacing/responsive/xs, the picture is top-aligned (extra height falls below it), list hub items take spacing/8, and the content column never goes under 280px (the image gives way), so the text keeps room.
+     No fixed height: the row grows to whichever column is taller, and the top padding keeps the eyebrow off the top edge when the text is taller than the image.
+   Reversed: the image column moves to the right.
+   Stacked (under 800px wide): image above content, full width at 3:2, spacing/20 top and sides; text spacing/responsive/xs all sides; links spacing/responsive/xs sides and below, so everything sits inside one even 24px frame. Reversed has no effect.
+   Stacked always uses the Mobile token values (see the container block below), so the type and spacing scale down with the component, not just with the screen.
+   Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand, description body/sm/regular text/default (spacing/16 above); both scale fluidly, see the Fluid title and Fluid body blocks below.
+   Single link: rvt-button Link, Normal, Large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
+.rvt-billboard-wrap{container:bb / inline-size}
+.rvt-billboard__content{container:bbt / inline-size}
+.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:end;background:var(--rvt-background-strong)}
+.rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
+/* Auto crop: the photo is never resized by hand. The slot sets the shape (1:1 beside the text, 3:2 above it) and object-fit: cover fills it,
+   trimming the long sides. The crop is anchored at --image-focus, which defaults to the top centre (50% 0%), so a face near the top of a photo sits lower in the crop with the whole head in view,
+   so one landscape photo works in both shapes. A page can move the focal point per image with style="--image-focus: 30% 50%" when a photo needs it. */
+.rvt-billboard__media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-billboard__content{min-width:0;padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) 0;overflow-wrap:break-word}
+.rvt-billboard--reversed{grid-template-columns:minmax(280px,544fr) minmax(0,824fr)}
+.rvt-billboard--reversed .rvt-billboard__media{order:2;padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
+.rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-lg) 0 var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg)}
+.rvt-billboard__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-billboard__title{margin:0;color:var(--rvt-text-brand);overflow-wrap:break-word;
+  font:var(--rvt-font-display-sm-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-billboard__desc{margin:0;padding-top:var(--rvt-spacing-16);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-billboard__actions{padding-top:var(--rvt-spacing-responsive-xs)}
+/* rvt-button, Link, Normal, Large: component/button/height-large, spacing/16 sides, spacing/8 to the 16px arrow; 1px border/accent drawn inside.
+   Hover: border/accent-strong, text/brand-strong, icon-color/accent-strong (150ms). Focus: 2px focus/ring-color, 2px offset. */
+.rvt-billboard__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-large);padding:0 var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-billboard__button svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-billboard__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-billboard__button:hover svg{fill:var(--rvt-icon-color-accent-strong)}
+.rvt-billboard__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+/* rvt-list-hub, Compact, title only: one 1px border/default rule above the first item and between items (never doubled); the last item has no rule below it.
+   Item spacing/12 top and bottom, the last item spacing/12 top only; rvt-arrow-right-12 (icon-color/strong) in a 16 x 24 slot, spacing/4 to the title; title action/lg/strong text/strong.
+   Hover: title text/accent + underline, arrow icon-color/accent (150ms). */
+.rvt-billboard__links{margin:0;padding:0;list-style:none;border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+.rvt-billboard__links li{border-bottom:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+.rvt-billboard__links li:last-child{border-bottom:0}
+.rvt-billboard__links li:last-child .rvt-billboard__link{padding-bottom:0}
+.rvt-billboard__link{display:flex;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-12) 0;color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  text-underline-offset:3px;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-billboard__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);height:1lh} /* 2026-12-11: the arrow slot matches the text's line height, so each row stays centered between the rules at every type size */
+.rvt-billboard__arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-strong);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-billboard__link-text{flex:1 1 auto;min-width:0}
+.rvt-billboard__link:hover{color:var(--rvt-text-accent)}
+.rvt-billboard__link:hover .rvt-billboard__link-text{text-decoration:underline}
+.rvt-billboard__link:hover svg{fill:var(--rvt-icon-color-accent)}
+.rvt-billboard__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+@container bb (max-width:1099px){
+  .rvt-billboard__media{align-self:start} /* 2026-12-11: picture top-aligned in the middle step; extra height falls below it */
+  .rvt-billboard__link{padding:var(--rvt-spacing-8) 0} /* 2026-12-11: list hub items spacing/8 in the middle step */
+  .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) 0}
+  .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) 0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
+}
+@container bb (max-width:799px){
+  .rvt-billboard__link{padding:var(--rvt-spacing-12) 0}
+  /* Stacked = the component's Mobile layout, whatever the screen size. Smooth scaling (generated/rivet-tokens-fluid.css): its responsive tokens glide by the billboard's own width,
+     so a billboard squeezed into a narrow column on a wide screen gets the matching in-between type and spacing. Browsers without CSS round() get the Mobile values here. */
+  .rvt-billboard,.rvt-billboard--reversed{display:flex;flex-direction:column;align-items:stretch;
+    }
+  @supports not (width:round(nearest,1px,1px)){.rvt-billboard,.rvt-billboard--reversed{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24);}} /* no smooth scaling: Mobile values */
+  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0}
+  /* Stacked image: full width at 3:2, the shape the feature card and the Mobile feature hero use, so a tablet-width column gets a banner instead of a giant square. */
+  .rvt-billboard__media img{aspect-ratio:3/2}
+  .rvt-billboard__content,.rvt-billboard--reversed .rvt-billboard__content{padding:0}
+  .rvt-billboard__text{padding:var(--rvt-spacing-responsive-xs)}
+  .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
+  .rvt-billboard__actions{padding:0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
+}
+/* Fluid title (2026-12-11; 29px max since 2026-12-25): scales smoothly with the billboard's own width (not the screen), 20 / 24 at 375px wide up to 29 / 36 at 1400px,
+   always a whole pixel, line height snapped to the 4px grid. No jump at the stacked step. Browsers without round() keep display/sm/strong (29/36, 20/24 stacked). */
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 375px) * 0.0087805),29px),1px);
+    font-size:var(--bb-title);line-height:round(nearest,calc(var(--bb-title) * 1.2),4px)}
+}
+/* Fluid body (2026-12-11): side by side, the text scales with the width of its own text column (280px to 480px), so a narrow column beside the picture gets smaller type.
+   Title 20/24 to 29/36, description and links 14/20 to 16/24; whole pixels, line heights on the 4px grid. Stacked keeps body text at 16/24. */
+@supports (font-size:round(nearest,1px,1px)){
+  @container bb (min-width:800px){
+    .rvt-billboard .rvt-billboard__title{--bb-title:round(nearest,clamp(20px,calc(20px + (100cqi - 280px) * 0.045),29px),1px)}
+    .rvt-billboard__desc,.rvt-billboard__link{--bb-body:round(nearest,clamp(14px,calc(14px + (100cqi - 280px) * 0.01),16px),1px);
+      font-size:var(--bb-body);line-height:round(nearest,calc(20px + (var(--bb-body) - 14px) * 2),4px)}
+  }
+}
+@media (prefers-reduced-motion:reduce){.rvt-billboard__button,.rvt-billboard__button svg,.rvt-billboard__link,.rvt-billboard__arrow svg{transition:none}}

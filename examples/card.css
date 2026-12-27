@@ -1,0 +1,85 @@
+/* Rivet 3 Guide: Card example styles (dochub page #card).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-card (Card page example, Developer spec checklist) ----------
+   Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). Style radio: Outlined (1px border/default, drawn inside)
+   or Raised (shadow/sm, no border). Each type shows both sizes, Default then Compact, labelled underneath: side by side for Vertical, stacked for Horizontal.
+   Default: spacing/responsive/xs padding; Image 3:2 spacing/responsive/xs below (Horizontal 240 x 160, spacing/responsive/xs to text); Sticker 64px spacing/responsive/3xs below / to text (16; 12 on Mobile) (was 80px and spacing/24, 2026-12-10);
+     title action/xl/strong with the 16px arrow; description and list body/sm/regular, spacing/16 above; footer spacing/24 above.
+   Compact: spacing/16 padding; Image spacing/24 below; Sticker 48px spacing/8 below / to text; title action/lg/strong with the 12px arrow;
+     description and list body/xs/regular, spacing/8 above; footer spacing/16 above.
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
+   arrow icon-color/accent, instantly (no transition); the card lifts (see "Card lift").
+   Focus: 2px focus/ring-color ring 1px outside the card. Mobile (under 768px): spacing/24 padding, Image spacing/24 below, Sticker 56px spacing/responsive/3xs (12px) below
+   (Compact unchanged), and Horizontal cards stack like Vertical ones. Sticker colors are the Rivet sticker colors, the same in every theme. */
+.rvt-card-set{display:flex;align-items:flex-start;gap:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);margin:0;padding:0;list-style:none}
+.rvt-card-set--vertical{flex-wrap:wrap}
+.rvt-card-set--horizontal{flex-direction:column;align-items:stretch;gap:var(--rvt-spacing-24)}
+.rvt-card-set__item{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-card-set--vertical .rvt-card-set__item{flex:1 1 300px;max-width:440px} /* Figma Breakpoint=Desktop, Orientation=Vertical frame width */
+.rvt-card-set__label{contain:inline-size;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card{--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-responsive-xs);--card-sticker:64px;--card-sticker-gap:var(--rvt-spacing-responsive-3xs); /* sticker to text: 16 Desktop, 12 Mobile */
+  --card-text-gap:var(--rvt-spacing-16);--card-foot-gap:var(--rvt-spacing-24);
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--card-pad);
+  background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
+.rvt-card--raised{box-shadow:var(--rvt-shadow-sm)} /* hover: see "Card lift" */
+.rvt-card--compact{--card-pad:var(--rvt-spacing-16);--card-media-gap:var(--rvt-spacing-24);--card-sticker:48px;--card-sticker-gap:var(--rvt-spacing-8);
+  --card-text-gap:var(--rvt-spacing-8);--card-foot-gap:var(--rvt-spacing-16)}
+.rvt-card:has(.rvt-card__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-card__media{flex:none;margin:0 0 var(--card-media-gap)}
+.rvt-card__image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-card--sticker .rvt-card__media{margin-bottom:var(--card-sticker-gap)}
+.rvt-card__sticker{display:block;width:var(--card-sticker);height:var(--card-sticker);border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
+.rvt-card__sticker svg{display:block;width:100%;height:100%}
+.rvt-card__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-card__sticker .art{fill:currentColor}
+.rvt-card__body{display:flex;flex-direction:column;min-width:0}
+.rvt-card__featured{align-self:flex-start;margin:0 0 var(--rvt-spacing-12)}
+.rvt-card__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card__head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
+.rvt-card__title{flex:1 1 auto;min-width:0;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card__link{color:inherit;text-decoration:none}
+/* The whole card is the link and the hover: the pointer anywhere on the card turns the title and arrow. No transition: the change is instant. */
+.rvt-card__link-text{position:relative;z-index:2}
+.rvt-card__link::after{content:"";position:absolute;inset:0;z-index:1}
+.rvt-card__link:focus-visible{outline:none}
+/* Arrow box is one title line tall (24px, the title's line height at every width; was 24-28, which pushed the arrow 2px low and the description 4px down) with the arrow centered in it, so the arrow always sits on the middle of the first title line. */
+.rvt-card__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-color-strong)}
+.rvt-card__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-card:hover .rvt-card__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card:hover .rvt-card__arrow{color:var(--rvt-icon-color-accent)}
+.rvt-card__desc{margin:0;padding-top:var(--card-text-gap);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* rvt-list, Medium (Compact: Small): square icon-color/brand bullet, spacing/8 to the text, spacing/8 between items. */
+.rvt-card__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;padding:var(--card-text-gap) 0 0;list-style:none}
+.rvt-card__list li{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card__list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--rvt-icon-color-brand)}
+.rvt-card__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--card-foot-gap)}
+.rvt-card__meta{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+/* Compact: action/lg/strong title with the 12px arrow in a 24px box (0.5px top padding), body/xs/regular text, 5px bullets. */
+.rvt-card--compact .rvt-card__title{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card--compact .rvt-card__arrow{height:var(--rvt-type-line-height-24)}
+.rvt-card--compact .rvt-card__arrow svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-card--compact .rvt-card__desc,.rvt-card--compact .rvt-card__list li{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card--compact .rvt-card__list li::before{width:5px;height:5px;margin-top:var(--rvt-spacing-8)}
+/* Horizontal (Desktop): media beside the text; text column starts spacing/4 down, title and description up to 750px wide. */
+@media (min-width:768px){
+  .rvt-card--horizontal{flex-direction:row;align-items:flex-start;gap:var(--card-media-gap)}
+  .rvt-card--horizontal .rvt-card__media{margin:0}
+  .rvt-card--horizontal.rvt-card--image{--card-media-gap:var(--rvt-spacing-responsive-xs)}
+  .rvt-card--horizontal.rvt-card--sticker{gap:var(--card-sticker-gap)}
+  .rvt-card--horizontal .rvt-card__image{width:240px;height:160px;aspect-ratio:auto}
+  .rvt-card--horizontal .rvt-card__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
+  .rvt-card--horizontal:not(.rvt-card--compact) .rvt-card__title{padding-top:1px}
+  .rvt-card--horizontal:not(.rvt-card--compact) .rvt-card__arrow{padding-top:1px} /* matches the title's 1px top padding */
+  .rvt-card--horizontal .rvt-card__title,.rvt-card--horizontal .rvt-card__desc{max-width:750px}
+}
+@media (max-width:767px){
+  .rvt-card:not(.rvt-card--compact){--card-pad:var(--rvt-spacing-24);--card-media-gap:var(--rvt-spacing-24);--card-sticker:56px}
+}

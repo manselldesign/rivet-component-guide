@@ -1,0 +1,87 @@
+/* Rivet 3 Guide: List hub example styles (dochub page #list-hub).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* rvt-list-hub (List hub page). Every layout shares one item build; the spacing that changes with Size, Type and Breakpoint lives in --lh-* variables.
+   Layout: Single list hub (eyebrow + items); Image with links and Text with links (--split: two equal columns, spacing/responsive/2xl apart, the list column spacing/4 lower,
+   stacked with spacing/responsive/xs when the hub is under 768px wide); TOC (--toc: a box with a 1px border/default edge drawn inside, the eyebrow in its own row above a 1px rule).
+   Eyebrow tag/sm/caps text/brand, spacing/12 below (Compact and Mobile spacing/8). One 1px border/default line above every item; the last item has no line
+   and no padding below it (not in TOC, whose items have no lines).
+   Item, Default: spacing/20 top and bottom, spacing/16 sides (Mobile spacing/16, no sides). Optional tag tag/sm/regular text/brand, spacing/4 below.
+   16px arrow (icon-color/strong) in a 16 x 24 box, spacing/8 to the title; title action/xl/strong-fixed text/strong, up to 800px wide.
+   Description body/base/regular text/default, spacing/12 above (Mobile spacing/8), up to 750px including the indent. Metadata lines label body/sm/strong +
+   value body/sm/regular, spacing/12 above, spacing/4 apart. Badges spacing/16 above, spacing/12 apart. Tag, description, metadata and badges are indented
+   spacing/24 so they line up with the title.
+   Compact: spacing/12 top and bottom, no sides; 12px arrow in the same 16 x 24 box, spacing/4 to the title (indent spacing/20); title action/lg/strong;
+   description body/xs/regular spacing/4 above; metadata body/xs, spacing/8 above.
+   Checklist (no links): a component/list-hub/check-background circle (X: component/list-hub/x-background) with a component/list-hub/icon glyph instead
+   of the arrow. Default Desktop: 32px circle, 16px glyph, spacing/12 to the title, which gets spacing/4 on top so line one centers on the circle (indent 44px);
+   description and metadata spacing/8 above. Mobile and Compact: 24px circle, 12px glyph, spacing/8 to the title (indent 32px).
+   Hover (links only): the title turns text/accent and underlines, the arrow turns icon-color/accent, 150ms. The size never changes. */
+.rvt-list-hub-wrap{container-type:inline-size}
+.rvt-list-hub{--lh-pad-y:var(--rvt-spacing-20);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-24);--lh-gap:var(--rvt-spacing-8);
+  --lh-desc-gap:var(--rvt-spacing-12);--lh-meta-gap:var(--rvt-spacing-12);--lh-eyebrow-gap:var(--rvt-spacing-12)}
+.rvt-list-hub--compact{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-indent:var(--rvt-spacing-20);--lh-gap:var(--rvt-spacing-4);
+  --lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8);--lh-eyebrow-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist{--lh-indent:var(--rvt-component-list-hub-indent,44px);--lh-gap:var(--rvt-spacing-12);--lh-desc-gap:var(--rvt-spacing-8);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub--checklist.rvt-list-hub--compact{--lh-indent:var(--rvt-spacing-32);--lh-gap:var(--rvt-spacing-8);--lh-desc-gap:var(--rvt-spacing-4);--lh-meta-gap:var(--rvt-spacing-8)}
+.rvt-list-hub__eyebrow{margin:0 0 var(--lh-eyebrow-gap,var(--rvt-spacing-12));font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase;color:var(--rvt-text-brand)}
+.rvt-list-hub__items{list-style:none;margin:0;padding:0}
+.rvt-list-hub__item{margin:0;padding:var(--lh-pad-y,var(--rvt-spacing-20)) var(--lh-pad-x,0px);border-top:var(--rvt-border-width-thin) solid var(--rvt-border-default)}
+/* Every list hub, every size and breakpoint: the last item has no rule below it and no padding below it. */
+.rvt-list-hub__items>.rvt-list-hub__item:last-child{border-bottom:0;padding-bottom:0}
+.rvt-list-hub__tag{margin:0;padding:0 0 var(--rvt-spacing-4) var(--lh-indent);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-list-hub__link{display:flex;width:fit-content;max-width:800px;align-items:flex-start;gap:var(--lh-gap,var(--rvt-spacing-8));color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);color:var(--rvt-icon-color-strong);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-list-hub__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-list-hub__label{min-width:0}
+.rvt-list-hub__link:hover{color:var(--rvt-text-accent)}
+.rvt-list-hub__link:hover .rvt-list-hub__label{text-decoration:underline}
+.rvt-list-hub__link:hover .rvt-list-hub__arrow{color:var(--rvt-icon-color-accent)}
+.rvt-list-hub__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-list-hub__desc{box-sizing:border-box;max-width:calc(var(--rvt-layout-reading-width) + var(--lh-indent,var(--rvt-spacing-24)));margin:0;padding:var(--lh-desc-gap,var(--rvt-spacing-12)) 0 0 var(--lh-indent,var(--rvt-spacing-24));color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__meta{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);margin:0;padding:var(--lh-meta-gap) 0 0 var(--lh-indent);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__meta>div{margin:0}
+.rvt-list-hub__meta dt{display:inline;font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub__meta dd{display:inline;margin:0}
+.rvt-list-hub__badges{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-16) 0 0 var(--lh-indent)}
+.rvt-list-hub--compact .rvt-list-hub__link{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--compact .rvt-list-hub__arrow svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-list-hub--compact .rvt-list-hub__desc{max-width:calc(var(--rvt-layout-reading-width-sm) + var(--lh-indent,var(--rvt-spacing-24)));font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--compact .rvt-list-hub__meta{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--compact .rvt-list-hub__meta dt{font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Checklist: marker + title (not a link). */
+.rvt-list-hub__head{display:flex;max-width:800px;align-items:flex-start;gap:var(--lh-gap)}
+.rvt-list-hub--checklist .rvt-list-hub__marker{width:32px;height:32px}
+.rvt-list-hub--checklist .rvt-list-hub__marker svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
+.rvt-list-hub__marker--x{background:var(--rvt-component-list-hub-x-background)}
+.rvt-list-hub--checklist .rvt-list-hub__title{padding-top:var(--rvt-spacing-4);color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__marker{width:24px;height:24px}
+.rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__marker svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-list-hub--checklist.rvt-list-hub--compact .rvt-list-hub__title{padding-top:0;font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Image with links and Text with links. */
+.rvt-list-hub--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--rvt-spacing-responsive-lg);align-items:start}
+.rvt-list-hub__list{min-width:0}
+.rvt-list-hub--split .rvt-list-hub__list{padding-top:var(--rvt-spacing-4)}
+.rvt-list-hub__media{margin:0;min-width:0}
+.rvt-list-hub__media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+/* Text with links introduction: same text styles and spacing as rvt-section-intro (meta spacing/8 below, title display/md/strong, body body/base/regular spacing/responsive/3xs above (16/12), spacing/responsive/xs to the button). */
+.rvt-list-hub__intro{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs);min-width:0;overflow-wrap:break-word}
+.rvt-list-hub__intro-text{align-self:stretch}
+/* .rvt-list-hub__kicker / __headline / __lede share the rvt-section-intro rules (shared intro block: meta, title, body). */
+@container (max-width:767px){
+  .rvt-list-hub--split{grid-template-columns:minmax(0,1fr);row-gap:var(--rvt-spacing-responsive-xs)}
+}
+/* TOC: both sizes use the Compact item, title only, on Desktop and Mobile (Compact only tightens the space under the eyebrow). Items have no lines. */
+.rvt-list-hub--toc{--lh-pad-y:var(--rvt-spacing-12);--lh-pad-x:0px;--lh-gap:var(--rvt-spacing-4);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default)}
+.rvt-list-hub--toc .rvt-list-hub__eyebrow{margin:0;padding:var(--rvt-spacing-16) var(--rvt-spacing-24)}
+.rvt-list-hub--toc.rvt-list-hub--compact .rvt-list-hub__eyebrow{padding-bottom:var(--rvt-spacing-8)}
+.rvt-list-hub--toc .rvt-list-hub__items{padding:var(--rvt-spacing-20) var(--rvt-spacing-24);box-shadow:inset 0 1px 0 var(--rvt-border-default)} /* the line under the eyebrow is drawn inside, like Figma, so it adds no height */
+.rvt-list-hub--toc .rvt-list-hub__item,.rvt-list-hub--toc .rvt-list-hub__items>.rvt-list-hub__item:last-child{padding:var(--lh-pad-y) 0;border-top:0}
+.rvt-list-hub--toc .rvt-list-hub__link{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-list-hub--toc .rvt-list-hub__arrow svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+

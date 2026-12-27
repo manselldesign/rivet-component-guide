@@ -1,0 +1,46 @@
+/* Rivet 3 Guide: Button example styles (dochub page #button).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-button (Button page example, Developer spec checklist) ----------
+   Size is the variant (Extra-large, Large, Medium, Small); the Tone radio (Strong, Normal, Subtle) sits beside it.
+   One row: a label-only button, a leading icon, a trailing chevron (opens a menu), an icon-only button and a disabled button, spacing/24 apart.
+   Each button has a small label under it in tag/sm/regular (12 / 16px, weight 350, Roboto Mono, 0.5px tracking) text/default, spacing/8 below the button.
+   The label wraps to the button's width and never widens its slot (contain: inline-size), so the buttons stay exactly spacing/24 apart.
+   Heights are fixed component/button/height-* tokens, the same on Desktop and Mobile. Square corners. Borders are drawn inside (box-shadow), so they never add size.
+   Hover 150ms ease-out. Pressed: 2px border/knockout ring with a 2px component/button/form-border-hover ring inside it.
+   Focus: 2px focus/ring-color, directly outside the box, square. Disabled: default colors at 40% opacity. */
+.rvt-button-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-button-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
+.rvt-button-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-button{--btn-bg:transparent;--btn-text:var(--rvt-component-button-form-text);--btn-ring:transparent;
+  box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);
+  height:var(--btn-h);margin:0;padding:0 var(--btn-px);border:0;border-radius:0;
+  background:var(--btn-bg);color:var(--btn-text);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--btn-ring);
+  cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;text-decoration:none;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+/* Size: Extra-large and Large use action/lg/strong and 16px icons; Medium and Small use action/sm/strong and 12px icons (icon-only Medium keeps 16px). */
+.rvt-button--lg{--btn-h:var(--rvt-component-button-height-large);--btn-px:var(--rvt-spacing-16)}
+.rvt-button--md{--btn-h:var(--rvt-component-button-height-medium);--btn-px:var(--rvt-spacing-16)}
+.rvt-button--sm{--btn-h:var(--rvt-component-button-height-small);--btn-px:var(--rvt-spacing-12)}
+.rvt-button--xs{--btn-h:var(--rvt-component-button-height-x-small);--btn-px:var(--rvt-spacing-8);gap:var(--rvt-spacing-4)}
+.rvt-button--sm,.rvt-button--xs{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-button--sm svg,.rvt-button--xs svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-button--icon-only{width:var(--btn-h);padding:0}
+.rvt-button--sm.rvt-button--icon-only svg{width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md)}
+/* Style */
+.rvt-button--strong{--btn-bg:var(--rvt-component-button-form-background);--btn-text:var(--rvt-text-knockout)}
+.rvt-button--strong:hover:not(:disabled){--btn-bg:var(--rvt-component-button-form-background-hover)}
+.rvt-button--strong:active:not(:disabled){--btn-bg:var(--rvt-component-button-form-background-hover)}
+.rvt-button--normal{--btn-ring:var(--rvt-component-button-form-border)}
+.rvt-button--normal:hover:not(:disabled){--btn-ring:var(--rvt-component-button-form-border-hover);--btn-text:var(--rvt-component-button-form-text-hover)}
+.rvt-button--subtle{--btn-text:var(--rvt-component-button-form-text-subtle)}
+.rvt-button--subtle:hover:not(:disabled){--btn-text:var(--rvt-component-button-form-text-hover)}
+.rvt-button--normal:active:not(:disabled),.rvt-button--subtle:active:not(:disabled){--btn-bg:var(--rvt-background-strong)}
+.rvt-button:active:not(:disabled){box-shadow:inset 0 0 0 var(--rvt-border-width-thick) var(--rvt-border-knockout),inset 0 0 0 calc(var(--rvt-border-width-thick) * 2) var(--rvt-component-button-form-border-hover)}
+.rvt-button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-button:disabled{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.rvt-button{transition:none}}
+

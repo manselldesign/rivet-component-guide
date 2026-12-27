@@ -1,0 +1,70 @@
+/* Rivet 3 Guide: Header example styles (dochub page #header).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-header example (Header page, Developer spec checklist) (2026-12-14) ----------
+   Types: Default (Campus lockup, main navigation, Visit and Apply, Search) and App (Unit lockup, main navigation, Search, account button).
+   Sizes follow the header's own width (container query), so the example shows the layout that fits the room it has:
+   1024px and wider = Desktop, 768-1023px = tablet, under 768px = Mobile.
+   Desktop: spacing/20 top, spacing/24 sides, spacing/16 bottom. Top row: lockup left, tools right, vertically centered.
+   Main navigation on its own row, spacing/16 above, items 24px tall and spacing/24 apart. 1px border/default along the bottom, drawn inside (120px in all).
+   Nav item: action/sm/regular (14 / 20px, weight 350, width 110%) text/strong, spacing/4 to a 20px boxed chevron (rvt-dropdown, Header type).
+   Hover: text/accent. Current section: weight 600, text/strong.
+   Tools: Default = Visit and Apply (Normal CTA, Small) then Search. App = Search then the account button. Always spacing/8 apart (2026-12-14).
+   Under 1024px: the navigation moves into the Menu button, which always shows after Search. Search and Menu line up with the top of the 44px tab (6px down).
+   The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
+   buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
+   Logo: tab component/lockup/tab, trident component/lockup/trident, campus line text/default; all follow the theme (2026-12-24). */
+.rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:10} /* z-index from Foundations > Layering (2026-12-27; was 2) */
+.rvt-header{box-sizing:border-box;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);
+  box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default);padding:var(--rvt-spacing-16) var(--rvt-spacing-16) var(--rvt-spacing-12)}
+/* Under 1024px the top row is a grid: lockup, Search, Menu; Visit and Apply on a second row. The lockup keeps spacing/16 + the spacing/8 column gap (24px) from Search. */
+.rvt-header__top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:var(--rvt-spacing-8);row-gap:var(--rvt-spacing-12)}
+.rvt-header__top>.rvt-lockup{grid-column:1;grid-row:1;padding-right:var(--rvt-spacing-16)}
+.rvt-header .rvt-lockup__mark{width:37px;height:44px}
+.rvt-header .rvt-lockup__campus{color:var(--rvt-text-default)}
+.rvt-header__tools{display:contents}
+.rvt-header .rvt-header__search{grid-column:2;grid-row:1;align-self:start;margin-top:var(--rvt-spacing-6)}
+.rvt-header .rvt-header__menu{grid-column:3;grid-row:1;align-self:start;margin-top:var(--rvt-spacing-6)}
+.rvt-header__ctas{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:var(--rvt-spacing-8)}
+.rvt-header__nav{display:none}
+.rvt-header__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-header__list>li{display:flex;align-items:center;height:var(--rvt-spacing-24);margin:0}
+.rvt-header__link{color:var(--rvt-text-strong);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header .rvt-dropdown__link:hover,.rvt-header__link:hover{color:var(--rvt-text-accent);text-decoration:underline;text-underline-position:from-font} /* 2026-12-25: same hover as the Sidenav item, text/accent + 2px underline */
+.rvt-header__link[aria-current]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-header__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+/* Header buttons: rvt-button Form, Small (component/button/height-small, 32px), 1px component/button/form-border, component/button/form-text. */
+.rvt-header__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-8);flex:none;height:var(--rvt-component-button-height-small);
+  min-width:var(--rvt-component-button-height-small);margin:0;padding:0;cursor:pointer;border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;
+  background:transparent;color:var(--rvt-component-button-form-text);-webkit-appearance:none;appearance:none;
+  transition:border-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__button:hover{border-color:var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
+.rvt-header__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-header__account,.rvt-header__logout{padding:0 var(--rvt-spacing-12);font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-header__account svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+.rvt-header--app :is(.rvt-header__account,.rvt-header__logout){display:none}
+.rvt-header__cta{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-12);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__cta svg{display:block;flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-header__cta:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-header__cta:hover svg{fill:var(--rvt-icon-color-accent-strong)}
+.rvt-header :is(.rvt-header__button,.rvt-header__cta):focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+@container rvt-header (max-width:374.98px){.rvt-header__top>.rvt-lockup{padding-right:var(--rvt-spacing-8)}}
+@container rvt-header (min-width:768px){.rvt-header{padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-12)}}
+@container rvt-header (min-width:1024px){
+  .rvt-header{padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-16)}
+  .rvt-header__top{display:flex;align-items:center;justify-content:space-between;gap:var(--rvt-spacing-16)}
+  .rvt-header__top>.rvt-lockup{flex:0 1 auto;padding-right:0}
+  .rvt-header__tools{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
+  .rvt-header .rvt-header__search,.rvt-header .rvt-header__menu{margin-top:0}
+  .rvt-header__ctas{gap:var(--rvt-spacing-8)}
+  .rvt-header .rvt-header__menu{display:none}
+  .rvt-header--app :is(.rvt-header__account,.rvt-header__logout){display:inline-flex}
+  .rvt-header__nav{display:block;padding-top:var(--rvt-spacing-16)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-header__link,.rvt-header__button,.rvt-header__cta,.rvt-header__cta svg{transition:none}}
+

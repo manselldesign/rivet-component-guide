@@ -1,0 +1,65 @@
+/* Rivet 3 Guide: Timeline example styles (dochub page #timeline).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-timeline (Timeline page example, Developer spec checklist) ----------
+   An ordered list of steps. Each step: a marker on a 1px border/default line, then a card (background/default, shadow/md).
+   Desktop marker: 32px ring (1px border/default, drawn inside) with a 16px background/brand dot, 16px down so it centers on the label bar; spacing/24 to the card.
+   Line: drawn in pieces like Figma (48px lead-in above the first step; 22px above each marker; from below the marker to the step's end), so it never runs through a ring.
+   Step: spacing/responsive/lg below each card. Centered: 1fr / 32px / 1fr columns, spacing/24 gaps; odd steps sit left of the center line, even steps right.
+   Label bar: background/brand; spacing/16 top and bottom, spacing/responsive/md left; heading/xl/strong text/knockout.
+   Body: spacing/responsive/md sides and bottom; title heading/md/strong spacing/responsive/md above; description body/sm/regular spacing/16 above;
+   bullet list spacing/16 above, spacing/8 between, 6px icon-color/brand squares; dates spacing/24 above (32px icon-color/accent calendar circle in background/strong,
+   spacing/8 gap, body/sm/strong text/accent), lines 12px below (spacing/4 + spacing/8), spacing/8 apart; buttons rvt-link Extra-large Normal, spacing/responsive/xs above, spacing/16 apart.
+   Mobile (under 768px, both types): marker sits above the card in a 48px row (16px line, 24px ring with a 12px dot, 8px line); 32px tail line below the last card;
+   label bar spacing/16 top and bottom, spacing/24 sides; body spacing/24 sides and bottom; title spacing/24 above; buttons stack, left aligned.
+   Width: every Roboto Flex style is width 110% (font-stretch after the font shorthand); headings add the heading axes. */
+.rvt-timeline{--tl-axis:16px;position:relative;margin:0;padding:var(--rvt-spacing-48) 0 0;list-style:none;width:100%}
+.rvt-timeline::before{content:"";position:absolute;top:0;left:calc(var(--tl-axis) - .5px);width:1px;height:var(--rvt-spacing-48);background:var(--rvt-border-default)}
+.rvt-timeline__step{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--rvt-spacing-24);align-items:start;margin:0;padding:0 0 var(--rvt-spacing-responsive-lg)}
+.rvt-timeline__step::before,.rvt-timeline__step::after{content:"";position:absolute;left:calc(var(--tl-axis) - .5px);width:1px;background:var(--rvt-border-default)}
+.rvt-timeline__step::before{top:0;height:16px}
+.rvt-timeline__step::after{top:var(--rvt-spacing-48);bottom:0}
+.rvt-timeline__marker{grid-column:1;grid-row:1;position:relative;box-sizing:border-box;width:32px;height:32px;margin-top:var(--rvt-spacing-16);border-radius:var(--rvt-border-radius-full);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default)}
+.rvt-timeline__marker::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand)}
+.rvt-timeline__card{grid-column:2;grid-row:1;min-width:0;background:var(--rvt-background-default);box-shadow:var(--rvt-shadow-md)}
+.rvt-timeline--centered{--tl-axis:50%}
+.rvt-timeline--centered .rvt-timeline__step{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}
+.rvt-timeline--centered .rvt-timeline__marker{grid-column:2}
+.rvt-timeline--centered .rvt-timeline__step:nth-child(odd) .rvt-timeline__card{grid-column:1}
+.rvt-timeline--centered .rvt-timeline__step:nth-child(even) .rvt-timeline__card{grid-column:3}
+.rvt-timeline__label{margin:0;padding:var(--rvt-spacing-16) 0 var(--rvt-spacing-16) var(--rvt-spacing-responsive-md);background:var(--rvt-background-brand);color:var(--rvt-text-knockout);
+  font:var(--rvt-font-heading-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none);overflow-wrap:anywhere}
+.rvt-timeline__body{padding:0 var(--rvt-spacing-responsive-md) var(--rvt-spacing-responsive-md)}
+.rvt-timeline__title{margin:0;padding-top:var(--rvt-spacing-responsive-md);color:var(--rvt-text-default);
+  font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none);overflow-wrap:anywhere}
+.rvt-timeline__desc,.rvt-timeline__list,.rvt-timeline__date-list{color:var(--rvt-text-default);font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-timeline__desc{margin:var(--rvt-spacing-12) 0 0}
+.rvt-timeline__list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:var(--rvt-spacing-16) 0 0;padding:0;list-style:none}
+.rvt-timeline__list li{position:relative;margin:0;padding-left:calc(6px + var(--rvt-spacing-8))}
+.rvt-timeline__list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--rvt-icon-color-brand)}
+.rvt-timeline__dates{margin-top:var(--rvt-spacing-24)}
+.rvt-timeline__dates-heading{display:flex;align-items:center;gap:var(--rvt-spacing-8);margin:0;color:var(--rvt-text-accent);
+  font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-timeline__dates-icon{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-strong)}
+.rvt-timeline__dates-icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-accent)}
+.rvt-timeline__date-list{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:calc(var(--rvt-spacing-4) + var(--rvt-spacing-8)) 0 0;padding:0;list-style:none}
+.rvt-timeline__date-list li{margin:0}
+.rvt-timeline__date-list strong{font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-timeline__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);margin-top:var(--rvt-spacing-responsive-xs)}
+.rvt-timeline__actions .rvt-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+@media (max-width:767px){
+  /* Phones: one column for both types, marker in a 48px row above the card, 32px tail line below the last card. */
+  .rvt-timeline,.rvt-timeline--centered{--tl-axis:50%;padding:0 0 var(--rvt-spacing-32)}
+  .rvt-timeline::before{top:auto;bottom:0;height:32px}
+  .rvt-timeline__step,.rvt-timeline--centered .rvt-timeline__step{display:flex;flex-direction:column;align-items:center;padding:0}
+  .rvt-timeline__step::before{height:16px}
+  .rvt-timeline__step::after{top:var(--rvt-spacing-40);bottom:auto;height:8px}
+  .rvt-timeline__marker{width:24px;height:24px;margin:var(--rvt-spacing-16) 0 var(--rvt-spacing-8)}
+  .rvt-timeline__marker::after{width:12px;height:12px}
+  .rvt-timeline__card{align-self:stretch}
+  .rvt-timeline__label{padding:var(--rvt-spacing-16) var(--rvt-spacing-24)}
+  .rvt-timeline__body{padding:0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
+  .rvt-timeline__title{padding-top:var(--rvt-spacing-24)}
+  .rvt-timeline__actions{flex-direction:column;align-items:flex-start}
+}
+

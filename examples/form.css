@@ -1,0 +1,54 @@
+/* Rivet 3 Guide: Form (internal use only) example styles (dochub page #form).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-form (Form page example, Developer spec checklist) ----------
+   A panel: header (sticker, title, description), then the body: optional alert, the sections, the buttons.
+   Surface background/raised + shadow/lg, no radius. Header Plain: 1px border/default line below, drawn inside so it adds no height.
+   Header Filled: component/hero/background band, title and description text/on-brand-fixed.
+   Spacing is top-only, like the build: each part carries the space above it, so sections and fields can be added, removed or reordered.
+   Desktop: header spacing/responsive/2xl top and sides, spacing/responsive/lg bottom; body spacing/responsive/2xl all sides.
+   Mobile (under 768px): sides drop to spacing/24; the responsive tokens shrink on their own. */
+.rvt-form{display:block;min-width:0;background:var(--rvt-background-raised);box-shadow:var(--rvt-shadow-lg);color:var(--rvt-text-default)}
+.rvt-form__header{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);
+  padding:var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-responsive-lg);
+  box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default)}
+.rvt-form--filled .rvt-form__header{background:var(--rvt-component-hero-background);box-shadow:none}
+/* Sticker: Crimson art with its white fill, on the round brand container. 80px, 64px on Mobile. */
+.rvt-form__sticker{display:block;flex:none;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-background-brand-container);color:var(--rvt-color-brand-main)}
+.rvt-form__sticker svg{display:block;width:100%;height:100%}
+.rvt-form__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-form__sticker .art{fill:currentColor}
+.rvt-form__titles{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
+.rvt-form__title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-display-md-strong);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-tight)}
+.rvt-form__desc{margin:0;max-width:var(--rvt-layout-reading-width);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form--filled .rvt-form__title,.rvt-form--filled .rvt-form__desc{color:var(--rvt-text-on-brand-fixed)}
+/* Body: alert, sections and buttons spacing/responsive/lg apart (48px, 36px on Mobile). */
+.rvt-form__body{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-lg);padding:var(--rvt-spacing-responsive-2xl)}
+.rvt-form__body>.rvt-alert{margin:0}
+.rvt-form__sections{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-2xl)}
+/* Section: a fieldset whose legend holds the section title. Note spacing/16 below the title, required-field note spacing/8 below the note,
+   subsection spacing/24 below the header; subsection title to the first field spacing/16; fields spacing/responsive/xs apart. */
+.rvt-form__section{min-width:0;margin:0;padding:0;border:0}
+.rvt-form__legend{display:block;width:100%;margin:0;padding:0}
+.rvt-form__section-title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-2xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form__note{margin:var(--rvt-spacing-16) 0 0;max-width:var(--rvt-layout-reading-width);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form__required-note{margin:var(--rvt-spacing-8) 0 0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-component-required-field);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  /* The real Roboto Flex slant (slnt -10), not the browser's italic */
+  font-style:oblique 10deg;font-variation-settings:"slnt" var(--rvt-font-slant-standard)}
+.rvt-form__required-mark{color:var(--rvt-text-required);font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-style:normal;font-variation-settings:normal}
+.rvt-form__subsection{margin:var(--rvt-spacing-24) 0 0}
+.rvt-form__subsection-title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-form__fields{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-xs);margin:var(--rvt-spacing-16) 0 0}
+/* Buttons: Large, primary then secondary, spacing/16 apart. Each hugs its label; on a narrow form they wrap to a new line, spacing/16 apart. */
+.rvt-form__actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-16)}
+@media (max-width:767px){
+  .rvt-form__header{padding-left:var(--rvt-spacing-24);padding-right:var(--rvt-spacing-24)}
+  .rvt-form__body{padding-left:var(--rvt-spacing-24);padding-right:var(--rvt-spacing-24)}
+  .rvt-form__sticker{width:64px;height:64px}
+}

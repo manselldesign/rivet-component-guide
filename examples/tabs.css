@@ -1,0 +1,47 @@
+/* Rivet 3 Guide: Tabs example styles (dochub page #tabs).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-tabs, Type=Contained (Tabs page, Developer spec checklist) ----------
+   Tab row: tabs share the width equally; one shared 1px border/default rule between tabs (the second tab on drops its touching border).
+   Tab: component/tabs/container-height-large (48px), spacing/responsive/xs sides, action/lg/regular text/strong, label centered.
+   Selected: background/brand fill inside the border, action/lg/strong component/tabs/text-selected. Hover (unselected): background/tint fill, label unchanged.
+   Focus: 2px focus/ring-color outline outside the tab, no offset.
+   Panel: spacing/responsive/lg padding, 1px border/default left, right and bottom drawn inside (inset shadow), so it doesn't add to the size.
+   Panel heading heading/lg/strong text/strong, body body/base/regular text/default, list body/sm/regular, spacing/24 between them.
+   Below 768px: tabs stack full width (container-height-md, 40px; action/sm), the component gets spacing/24 sides, panel padding spacing/responsive/xs (24px).
+   Width: every Roboto Flex style here is font/width/semi-expanded (110%), set AFTER each font shorthand; the heading adds the heading axes. */
+.rvt-tabs--contained{display:flex;flex-direction:column;width:100%}
+.rvt-tabs--contained .rvt-tabs__list{display:flex;margin:0;padding:0}
+.rvt-tabs__item{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:var(--rvt-component-tabs-container-height-large);padding:0 var(--rvt-spacing-responsive-xs);margin:0;
+  border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);white-space:nowrap;text-align:center;
+  cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-tabs__item+.rvt-tabs__item{border-left:0}
+.rvt-tabs__item:not([aria-selected="true"]):hover{background:var(--rvt-background-tint)}
+.rvt-tabs__item[aria-selected="true"]{background:var(--rvt-background-brand);color:var(--rvt-component-tabs-text-selected);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-tabs__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:calc(-1 * var(--rvt-focus-ring-width));position:relative;z-index:1}
+.rvt-tabs__panel{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);padding:var(--rvt-spacing-responsive-lg);
+  box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default)}
+.rvt-tabs__panel[hidden]{display:none}
+.rvt-tabs__panel:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-tabs__title{margin:0;color:var(--rvt-text-strong);font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-tabs__body{max-width:var(--rvt-layout-reading-width);margin:0;color:var(--rvt-text-default);font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* rvt-list, Unordered: 6px square icon-color/brand bullet at spacing/24, spacing/8 to the text; nested items at spacing/responsive/md with a 1px outline bullet; spacing/24 between items. */
+.rvt-tabs__list-items,.rvt-tabs__list-items ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--rvt-spacing-24)}
+.rvt-tabs__list-items li{position:relative;padding-left:calc(var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8));color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-tabs__list-items li::before{content:"";position:absolute;left:var(--rvt-spacing-24);top:9px;width:6px;height:6px;background:var(--rvt-icon-color-brand)}
+.rvt-tabs__list-items ul{margin:var(--rvt-spacing-24) 0 0 calc(-1 * (var(--rvt-spacing-24) + 6px + var(--rvt-spacing-8)))}
+.rvt-tabs__list-items ul li{padding-left:calc(var(--rvt-spacing-responsive-md) + 6px + var(--rvt-spacing-8))}
+.rvt-tabs__list-items ul li::before{left:var(--rvt-spacing-responsive-md);background:transparent;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-icon-color-brand)}
+@media (max-width:767px){
+  .rvt-tabs--contained{padding:0 var(--rvt-spacing-24)}
+  .rvt-tabs--contained .rvt-tabs__list{flex-direction:column}
+  .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-medium);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-tabs__item+.rvt-tabs__item{border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-top:0}
+  .rvt-tabs__item[aria-selected="true"]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  .rvt-tabs__panel{padding:var(--rvt-spacing-responsive-xs)}
+}
+/* rvt-tabs, Type=Segmented example: the same Segmented group as the theme switcher, with its panel spacing/16 below. */
+@media (prefers-reduced-motion:reduce){.rvt-tabs__item{transition:none}}
+

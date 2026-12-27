@@ -1,0 +1,31 @@
+/* Rivet 3 Guide: Series nav example styles (dochub page #series-nav).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* rvt-series-nav example (2026-12-07). Figma rvt-series-nav: Breakpoint=Desktop 1400px, Mobile 375px; items _rvt-series-nav-item.
+   Item: background/default, 1px border/default drawn inside (box-shadow inset) so heights match Figma (Desktop nav 104px).
+   The two items share one 1px rule (the second item drops its touching side). Desktop: side by side, equal widths,
+   spacing/24 top and bottom, spacing/responsive/xs sides (32px), label to title spacing/12. Mobile (below 768): stacked, Previous on top,
+   spacing/responsive/xs all sides (24px), label to title spacing/8.
+   Label: tag/md/strong text/accent, 12px icon-color/accent arrow, spacing/8 gap (arrow before Previous, after Next).
+   Title: action/xl/strong-fixed text/default, three lines max then an ellipsis.
+   Hover (Desktop and Mobile): fill background/tint only, no underline, matching pagination (2026-12-07); border stays. Focus: 2px focus/ring-color just outside the link. */
+.rvt-series-nav{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0}
+.rvt-series-nav--single{grid-template-columns:1fr}
+.rvt-series-nav__item{position:relative;display:flex;flex-direction:column;gap:var(--rvt-spacing-12);min-width:0;
+  padding:var(--rvt-spacing-24) var(--rvt-spacing-responsive-xs);background:var(--rvt-background-default);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);text-decoration:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-series-nav__item + .rvt-series-nav__item{box-shadow:inset 0 1px 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default);padding-left:calc(var(--rvt-spacing-responsive-xs) - 1px)} /* the shared line belongs to the first item, so the content keeps its 32px from it */
+.rvt-series-nav__item:hover{background:var(--rvt-background-tint)}
+.rvt-series-nav__item:focus{outline:none}
+.rvt-series-nav__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset);z-index:1}
+.rvt-series-nav__label{display:flex;align-items:center;gap:var(--rvt-spacing-8);
+  font:var(--rvt-font-tag-md-strong);letter-spacing:var(--rvt-font-tracking-sm);font-stretch:var(--rvt-font-width-normal);color:var(--rvt-text-accent)}
+.rvt-series-nav__label svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);flex:none;fill:var(--rvt-icon-color-accent)}
+.rvt-series-nav__title{font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);color:var(--rvt-text-default);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:767px){
+  .rvt-series-nav{grid-template-columns:1fr}
+  .rvt-series-nav__item{gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-responsive-xs)}
+  .rvt-series-nav__item + .rvt-series-nav__item{box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default);padding:calc(var(--rvt-spacing-responsive-xs) - 1px) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)} /* 247px total, as designed */
+}
+@media (prefers-reduced-motion:reduce){.rvt-series-nav__item{transition:none}}

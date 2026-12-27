@@ -1,0 +1,89 @@
+/* Rivet 3 Guide: Footer example styles (dochub page #footer).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-footer (Footer page example, Developer spec checklist) ----------
+   The footer's Color (Light, Crimson, Dark) is the theme: it follows the page theme through its tokens, so the theme tabs pick it.
+   Background background/default (white on Light, color/base/main on Dark, color/brand/main on Crimson). Every color is a theme token.
+   Border: 1px border/default on top of the footer only (2026-11-30: the divider above the social row / Mobile bottom bar was removed). Same rule as the heroes: they start
+   flush with the content on the left and run past the page padding to the right edge of the page (only the right end scales infinitely). They are
+   drawn inside the footer's own space (1px lines stretched 100vw to the right and clipped at the page edge), so they never add height.
+   No side padding of its own. On a full width page (no side menu) the footer follows the header: content spacing/24 from the left and right edges on Desktop, flush left
+   with the header lockup, no max width (set where the footer is placed, see .lp-band--footer). Beside the side menu it sits in the main content column (1180px), flush left with the main content. The page's
+   layout gutter (spacing/responsive/3xl from 768px up, spacing/16 below; spacing/responsive/2xl left and spacing/responsive/md right beside the side menu) is already there in the dochub content column.
+   Desktop (footer 880px wide and up; see the breakpoint note below: window 540 and 810): resource links spacing/responsive/xs top and bottom, contact column 348px then three link groups
+   sharing the rest, spacing/responsive/2xl apart (the contact column gives up width first when space is tight); contact spacing/16 name to details,
+   spacing/8 between lines; groups spacing/20 title to links, spacing/8 between links. Social row spacing/16 top and bottom, icons spacing/8 apart.
+   Bottom bar: no top padding, spacing/16 bottom; trident 22 x 28 icon-color/brand, then the legal links, spacing/24 apart; legal links spacing/16 apart.
+   Mobile (window narrower than 540px): contact full width, link groups two across, spacing/24 between the resource links and the bottom bar. Resource links spacing/responsive/md
+   top, groups spacing/responsive/md apart; contact spacing/8 plus spacing/8 top on the details; groups spacing/16 title to links, spacing/12 between links.
+   Bottom bar centered: spacing/16 top and bottom; social row spacing/8 top and bottom, icons spacing/12 apart; legal links stacked spacing/8 apart,
+   spacing/8 below the social row; trident spacing/20 below.
+   Group title heading/sm/strong (16 / 20px) text/strong; "Indiana University" is a link to the home page with the same hover as the other links. Links and contact text action/sm/regular (14 / 20px) text/link-subtle.
+   Link hover: text/accent with the standard underline (1px, at the font's underline position), 150ms. Social links: the rvt-link Social component
+   (Size Sm, 24px square), 1px border/accent drawn inside, 12px icon-color/accent; hover border/accent-strong and icon-color/accent-strong;
+   focus a 2px focus/ring-color ring 1px outside the border. Focus on text links: 2px focus/ring-color. */
+.rvt-footer{--footer-inline:0px;container:rvt-footer / inline-size;position:relative;box-sizing:border-box;display:flex;flex-direction:column;
+  background:var(--rvt-background-default)}
+.rvt-footer::before,.rvt-footer__bottom::before,.rvt-footer__resources::after{position:absolute;left:0;right:-100vw;height:1px;background:var(--rvt-border-default);pointer-events:none}
+.rvt-footer::before{content:"";top:0}
+#app:has(.rvt-footer){overflow-x:clip}
+.rvt-footer *{box-sizing:border-box}
+.rvt-footer :where(ul){margin:0;padding:0;list-style:none}
+.rvt-footer :where(li,p,address){display:flex;margin:0;font-style:normal}
+.rvt-footer__resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rvt-spacing-responsive-md) var(--rvt-spacing-24);align-items:start;padding:var(--rvt-spacing-responsive-md) var(--footer-inline) 0}
+.rvt-footer__contact{grid-column:1 / -1} /* Narrow: the contact block runs full width, link groups two across (a third wraps below, flush left), like the Rivet build */
+.rvt-footer__contact{display:flex;flex-direction:column;gap:var(--rvt-spacing-8)}
+.rvt-footer__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-8)}
+.rvt-footer__group{display:flex;flex-direction:column;gap:var(--rvt-spacing-16)}
+.rvt-footer__list{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-12)}
+.rvt-footer__title{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-footer__text,.rvt-footer__link{color:var(--rvt-text-link-subtle);
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-footer__link{text-decoration:none;white-space:nowrap;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-footer__home{color:inherit;text-decoration:none;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-footer__home:hover{color:var(--rvt-text-accent);text-decoration-line:underline;text-decoration-skip-ink:none}
+.rvt-footer__home:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-footer__link:hover{color:var(--rvt-text-accent);text-decoration-line:underline;text-decoration-skip-ink:none}
+.rvt-footer__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-footer__bottom{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-20);margin-top:var(--rvt-spacing-24);padding:var(--rvt-spacing-16) var(--footer-inline);position:relative}
+.rvt-footer__bottom::before{content:none} /* no divider on top of the Mobile bottom bar (2026-11-30) */
+.rvt-footer__links{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);width:100%}
+.rvt-footer__social{display:flex;justify-content:center;gap:var(--rvt-spacing-12);padding:var(--rvt-spacing-8) 0}
+.rvt-footer__social-link{display:flex;align-items:center;justify-content:center;width:var(--rvt-component-button-height-x-small);height:var(--rvt-component-button-height-x-small);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-footer__social-link svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-color-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-footer__social-link:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong)}
+.rvt-footer__social-link:hover svg{fill:var(--rvt-icon-color-accent-strong)}
+.rvt-footer__social-link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-footer__legal{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);text-align:center}
+.rvt-footer__trident{display:block;flex:none;width:22px;height:28px;fill:var(--rvt-icon-color-brand)}
+/* Breakpoints match the Rivet build's footer (2026-12-02), on the window width, so the footer only ever gets roomier as the window widens:
+   - Narrow (window under 540px): contact full width, link groups two across, bottom bar centered (the Mobile spacing above).
+   - Medium (540px and up): contact full width on top, the three link groups in a row below; Desktop spacing and bottom bar.
+   - Wide (810px and up): contact and the three groups in one row, spacing/24 apart; spacing/responsive/2xl apart once the footer itself is 880px wide. */
+@media (min-width:540px){
+  .rvt-footer__resources{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-24);padding:var(--rvt-spacing-responsive-xs) var(--footer-inline);position:relative}
+  .rvt-footer__resources{padding-bottom:var(--rvt-spacing-16)} /* no divider above the social row (2026-11-30): spacing/16 + the social row's spacing/16 = 32px */
+  .rvt-footer__contact{gap:var(--rvt-spacing-16)}
+  .rvt-footer__details{padding-top:0}
+  .rvt-footer__group{gap:var(--rvt-spacing-20)}
+  .rvt-footer__list{gap:var(--rvt-spacing-8)}
+  .rvt-footer__bottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 var(--rvt-spacing-24);
+    margin-top:0;padding:0 var(--footer-inline) var(--rvt-spacing-responsive-xs)}
+  .rvt-footer__bottom::before{content:none}
+  .rvt-footer__links{display:contents}
+  .rvt-footer__social{grid-column:1 / -1;grid-row:1;justify-content:flex-start;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-16) 0}
+  .rvt-footer__trident{grid-column:1;grid-row:2}
+  .rvt-footer__legal{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:var(--rvt-spacing-16);row-gap:var(--rvt-spacing-8);text-align:left}
+}
+@media (min-width:810px){
+  .rvt-footer__resources{display:flex;flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-24)}
+  .rvt-footer__contact{flex:0 1 348px;min-width:min-content;align-self:stretch}
+  .rvt-footer__group{flex:1 1 0;min-width:min-content}
+}
+@container rvt-footer (min-width:880px){
+  .rvt-footer__resources{gap:var(--rvt-spacing-responsive-2xl)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-footer__home,.rvt-footer__link,.rvt-footer__social-link,.rvt-footer__social-link svg{transition:none}}
+

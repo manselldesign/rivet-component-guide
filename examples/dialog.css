@@ -1,0 +1,77 @@
+/* Rivet 3 Guide: Dialog example styles (dochub page #dialog).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-dialog (example on the Dialog page) ----------
+   Built from Figma "rvt-dialog" (Breakpoint=Desktop, 640px wide; Mobile under 768px). Type: Default (the dialog by itself) or Modal (over the dimmed page).
+   Box: background/raised, shadow/md, no radius. Title bar (Default, Form): spacing/24 top and bottom, spacing/responsive/md sides, background/brand-subtle,
+   1px border/brand bottom rule drawn inside. Title area (confirmations): spacing/responsive/md all sides, spacing/16 gap, 80px status sticker (64px on mobile),
+   status subtle fill + status border. Title: heading/md/strong. Close: 16px rvt-close, spacing/16 from the top right corner.
+   Content: spacing/responsive/md padding, spacing/responsive/xs gap. Body: body/base/regular, text/default. Buttons: rvt-button Form Medium, secondary then primary,
+   spacing/16 apart, spacing/8 above (centered; left-aligned in Form). Mobile: stacked full width in the same order, spacing/8 apart.
+   Modal: a native dialog element opened with showModal(), so focus stays inside, the page behind is inert and focus returns to the button that opened it.
+   Overlay: color/base/ultra-dark at 85%, the same in every theme. Sticker colors are the Rivet sticker colors, the same in every theme. */
+.rvt-dialog-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
+.rvt-dialog-triggers{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-24)}
+.rvt-dialog{--dlg-fill:var(--rvt-background-brand-subtle);--dlg-rule:var(--rvt-border-brand);--dlg-title:var(--rvt-text-brand);
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;margin:0;padding:0;border:0;
+  background:var(--rvt-background-raised);color:var(--rvt-text-default);box-shadow:var(--rvt-shadow-lg)}
+.rvt-dialog--success{--dlg-fill:var(--rvt-background-success-subtle);--dlg-rule:var(--rvt-border-success);--dlg-title:var(--rvt-text-success);
+  --dlg-sticker:var(--rvt-background-success-container);--dlg-sticker-art:var(--rvt-color-success-main)}
+.rvt-dialog--warning{--dlg-fill:var(--rvt-background-warning-subtle);--dlg-rule:var(--rvt-border-warning);--dlg-title:var(--rvt-text-warning);
+  --dlg-sticker:var(--rvt-background-warning-container);--dlg-sticker-art:var(--rvt-color-base-main)}
+.rvt-dialog--danger{--dlg-fill:var(--rvt-background-danger-subtle);--dlg-rule:var(--rvt-border-danger);--dlg-title:var(--rvt-text-danger);
+  --dlg-sticker:var(--rvt-background-danger-container);--dlg-sticker-art:var(--rvt-color-danger-main)}
+.rvt-dialog__header{position:relative;display:flex;align-items:center;gap:var(--rvt-spacing-16);padding:var(--rvt-spacing-responsive-md);
+  background:var(--dlg-fill);box-shadow:inset 0 -1px 0 var(--dlg-rule)}
+.rvt-dialog--confirm .rvt-dialog__header{flex-direction:column;justify-content:center;padding:var(--rvt-spacing-responsive-md);text-align:center}
+.rvt-dialog__sticker{flex:none;display:block;width:80px;height:80px;border-radius:var(--rvt-border-radius-full);background:var(--dlg-sticker);color:var(--dlg-sticker-art)}
+.rvt-dialog__sticker svg{display:block;width:100%;height:100%}
+.rvt-dialog__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-dialog__sticker .art{fill:currentColor}
+.rvt-dialog__title{flex:1 1 0;min-width:0;margin:0;color:var(--dlg-title);overflow-wrap:anywhere;
+  font:var(--rvt-font-heading-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dialog--confirm .rvt-dialog__title{flex:none;align-self:stretch}
+.rvt-dialog__close{position:absolute;top:var(--rvt-spacing-16);right:var(--rvt-spacing-16);display:block;width:16px;height:16px;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;color:var(--rvt-icon-color-strong);cursor:pointer;-webkit-appearance:none;appearance:none;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-dialog__close::before{content:"";position:absolute;inset:calc(-1 * var(--rvt-spacing-8))}
+.rvt-dialog__close svg{display:block;width:100%;height:100%;fill:currentColor}
+.rvt-dialog__close:hover{color:var(--rvt-component-button-form-text-hover)}
+.rvt-dialog__close:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-dialog__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-responsive-xs);padding:var(--rvt-spacing-responsive-md)}
+.rvt-dialog__body{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dialog__actions{display:flex;justify-content:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-8)}
+.rvt-dialog--form .rvt-dialog__actions{justify-content:flex-start}
+/* Form fields: rvt-select-input Large, rvt-textarea and rvt-checkbox, spacing/responsive/xs apart (the content gap). Every field label is heading/sm/strong (16 / 20px), the same as the checkbox group label. */
+.rvt-dialog__field{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
+.rvt-dialog__label{margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dialog__required{color:var(--rvt-text-required)}
+.rvt-dialog__control{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-dialog__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dialog .rvt-select{width:100%}
+.rvt-dialog .rvt-select__input{height:var(--rvt-component-input-height-medium);background:transparent}
+.rvt-dialog__textarea{box-sizing:border-box;display:block;width:100%;height:160px;min-height:160px;margin:0;padding:var(--rvt-spacing-16);
+  border:var(--rvt-border-width-thin) solid var(--rvt-component-input-border);border-radius:0;background:transparent;color:var(--rvt-component-input-text);resize:vertical;
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-dialog__textarea:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+/* Type=Modal: centered over the overlay, spacing/responsive/lg from the screen edges (spacing/24 on mobile); long dialogs scroll inside. */
+dialog.rvt-dialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 2 * var(--rvt-spacing-responsive-lg)));max-width:none;height:fit-content;
+  max-height:calc(100dvh - 2 * var(--rvt-spacing-responsive-lg));overflow:auto;overscroll-behavior:contain}
+dialog.rvt-dialog:not([open]){display:none}
+dialog.rvt-dialog:focus{outline:none}
+dialog.rvt-dialog::backdrop{background:color-mix(in srgb,var(--rvt-background-overlay) 85%,transparent)}
+dialog.rvt-dialog[open],dialog.rvt-dialog[open]::backdrop{animation:rvt-dialog-in var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+@keyframes rvt-dialog-in{from{opacity:0}}
+html:has(dialog.rvt-dialog[open]){overflow:hidden}
+@media (max-width:767px){
+  .rvt-dialog__sticker{width:64px;height:64px}
+  .rvt-dialog__actions{flex-direction:column;gap:var(--rvt-spacing-16);padding-top:0}
+  .rvt-dialog__actions .rvt-button{width:100%}
+  dialog.rvt-dialog{width:calc(100vw - 2 * var(--rvt-spacing-24));max-height:calc(100dvh - 2 * var(--rvt-spacing-24))}
+}
+@media (prefers-reduced-motion:reduce){
+  .rvt-dialog__close{transition:none}
+  dialog.rvt-dialog[open],dialog.rvt-dialog[open]::backdrop{animation:none}
+}

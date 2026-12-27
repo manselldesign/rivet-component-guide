@@ -1,0 +1,64 @@
+/* Rivet 3 Guide: Card-event example styles (dochub page #card-event).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-card-event (Card-event page example, Developer spec checklist) ----------
+   Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Date, Plain). Style radio: Outlined (1px border/default, drawn inside)
+   or Raised (shadow/sm, no border). background/raised fill, no radius, spacing/responsive/xs padding.
+   Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Date: rvt-calendar-tile at 150% centered on a 3:2 block in the tile's own background,
+   spacing/responsive/xs below (Horizontal: the 128px tile alone, spacing/24 to the text). Plain: no media.
+   Strong badge spacing/12 below; top metadata tag/sm/regular text/brand spacing/4 below; title action/xl/strong text/strong, cut off after three lines
+   (Horizontal: up to 800px wide), with the 16px arrow spacing/16 to its right. Details: 24px above (spacing/12 + spacing/12), rows spacing/12 apart,
+   16px icon-color/default glyph centered on the first text line, spacing/8 to body/sm/regular text/default. Footer: spacing/24 above, "Tags:" label, subtle badges.
+   The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,
+   arrow icon-color/accent, instantly (no transition); the border or shadow stays.
+   Focus: 2px focus/ring-color ring right outside the card. Mobile (under 768px): spacing/24 padding and media gap, and Horizontal cards stack like Vertical ones. */
+.rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-responsive-xs);
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;padding:var(--ce-pad);
+  background:var(--rvt-background-raised);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);border-radius:0}
+.rvt-card-event--raised{box-shadow:var(--rvt-shadow-sm)} /* hover: see "Card lift" */
+.rvt-card-event:has(.rvt-card-event__link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-card-event__media{flex:none;margin:0 0 var(--ce-media-gap)}
+.rvt-card-event__image{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-card-event__date{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;background:var(--rvt-component-calendar-tile-background)}
+/* On the 3:2 block (Vertical, and Horizontal once it stacks) the tile's content is shown at 150% so it fills the space: month and year 24 / 36px, day 63 / 66px, spacing/12 gaps become 18px. */
+.rvt-card-event__date .rvt-calendar-tile{zoom:1.5}
+.rvt-card-event__body{display:flex;flex-direction:column;min-width:0}
+.rvt-card-event__featured{align-self:flex-start;margin:0 0 var(--rvt-spacing-12)}
+.rvt-card-event__tag{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card-event__head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
+.rvt-card-event__title{flex:1 1 auto;min-width:0;margin:0;color:var(--rvt-text-strong);
+  font:var(--rvt-font-action-xl-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-event__link{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;
+  color:inherit;text-decoration:none}
+.rvt-card-event__link-text{position:relative;z-index:2}
+.rvt-card-event__link::after{content:"";position:absolute;inset:0;z-index:1}
+.rvt-card-event__link:focus-visible{outline:none}
+.rvt-card-event__arrow{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24);color:var(--rvt-icon-color-strong)} /* one title line tall, arrow centered */
+.rvt-card-event__arrow svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
+.rvt-card-event:hover .rvt-card-event__link-text{color:var(--rvt-text-accent);text-decoration:underline}
+.rvt-card-event:hover .rvt-card-event__arrow{color:var(--rvt-icon-color-accent)}
+.rvt-card-event__details{display:flex;flex-direction:column;gap:var(--rvt-spacing-12);margin:0;padding:calc(var(--rvt-spacing-12) + var(--rvt-spacing-12)) 0 0;list-style:none}
+.rvt-card-event__detail{display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-card-event__icon{flex:none;display:flex;align-items:center;height:var(--rvt-type-line-height-24)}
+.rvt-card-event__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-default)}
+.rvt-card-event__text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.rvt-card-event__foot{display:flex;flex-direction:column;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-24)}
+.rvt-card-event__label{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-card-event__tags{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+/* Horizontal (Desktop): media beside the text; the text column starts spacing/4 down and the title is up to 800px wide. */
+@media (min-width:768px){
+  .rvt-card-event--horizontal{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-responsive-xs)}
+  .rvt-card-event--horizontal.rvt-card-event--date{gap:var(--rvt-spacing-24)}
+  .rvt-card-event--horizontal .rvt-card-event__media{margin:0}
+  .rvt-card-event--horizontal .rvt-card-event__image{width:180px;height:180px;aspect-ratio:auto}
+  .rvt-card-event--horizontal .rvt-card-event__date{aspect-ratio:auto;background:none}
+  .rvt-card-event--horizontal .rvt-card-event__date .rvt-calendar-tile{zoom:1}
+  .rvt-card-event--horizontal .rvt-card-event__body{flex:1 1 auto;padding-top:var(--rvt-spacing-4)}
+  .rvt-card-event--horizontal .rvt-card-event__link{max-width:800px}
+}
+@media (max-width:767px){
+  .rvt-card-event{--ce-pad:var(--rvt-spacing-24);--ce-media-gap:var(--rvt-spacing-24)}
+}

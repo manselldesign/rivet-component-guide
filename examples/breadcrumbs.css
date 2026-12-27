@@ -1,0 +1,24 @@
+/* Rivet 3 Guide: Breadcrumbs example styles (dochub page #breadcrumbs).
+   index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
+   Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
+/* ---------- rvt-breadcrumbs (Breadcrumbs page example, Developer spec checklist) ----------
+   Trail: one row that wraps, spacing/4 between items and between wrapped lines. Every item is 20px tall.
+   Separator: 12px rvt-chevron-right-12 in icon-color/brand, spacing/4 after every item except the current page; it never changes on hover.
+   Home: 12px rvt-home-12 in icon-color/link-subtle, spacing/4 above and below; hover icon-color/accent-strong plus a 1px border/accent-strong line under it, drawn inside so the item stays 20px.
+   Earlier pages: action sm regular (14/20, weight 350, width 110%) text/link-subtle, no underline; hover text/brand-strong, underlined.
+   Current page: action sm strong (14/20, weight 600, width 110%) text/strong, not a link (aria-current="page").
+   Focus: 2px focus/ring-color, 2px offset (same as the accordion). Colour changes ease over 150ms. */
+.rvt-breadcrumbs__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
+.rvt-breadcrumbs__item{display:flex;align-items:center;gap:var(--rvt-spacing-4);height:var(--rvt-type-line-height-20)}
+.rvt-breadcrumbs__sep{display:block;flex:none;width:12px;height:12px;fill:var(--rvt-icon-color-brand)}
+.rvt-breadcrumbs__home{position:relative;display:flex;align-items:center;padding-block:var(--rvt-spacing-4);color:var(--rvt-icon-color-link-subtle);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-breadcrumbs__home svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor}
+.rvt-breadcrumbs__home:hover{color:var(--rvt-icon-color-accent-strong)}
+/* Home hover underline (2026-12-25, Jenn): matches the text links' underline: 2px, same color, the same small gap under the icon (optical/1 up from the link's bottom edge). */
+.rvt-breadcrumbs__home:hover::after{content:"";position:absolute;left:0;right:0;bottom:var(--rvt-optical-1);height:var(--rvt-border-width-thick);background:currentColor}
+.rvt-breadcrumbs__link{font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-link-subtle);text-decoration:none;white-space:nowrap;transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-breadcrumbs__link:hover{color:var(--rvt-text-brand-strong);text-decoration-line:underline;text-decoration-thickness:from-font;text-underline-position:from-font}
+.rvt-breadcrumbs__current{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-strong);white-space:nowrap}
+.rvt-breadcrumbs__home:focus-visible,.rvt-breadcrumbs__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
+@media (prefers-reduced-motion:reduce){.rvt-breadcrumbs__home,.rvt-breadcrumbs__link{transition:none}}
+
