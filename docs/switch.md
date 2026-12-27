@@ -36,7 +36,7 @@ Sizes match buttons and form fields by height: a Medium switch lines up with a M
 - **Disabled:** Only when the setting can't change, and say why in the helper text, like "IU Notify alerts are required"
 
 ## Optional parts
-- **Label:** The setting's name, above the switch. Keep it on
+- **Label:** The setting's name, above the switch. Keep it on. Hide it only when a table column or nearby heading already names the setting, and give the switch an `aria-label`
 - **Helper text:** Only when readers need more, like what turning it on does or why it can't change
 
 ## Writing tips
