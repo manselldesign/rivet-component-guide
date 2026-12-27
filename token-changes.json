@@ -34,7 +34,7 @@
     "After that, Figma and code match 1:1. Code sets the final names; Figma is renamed to match after handoff."
   ],
   "summary": {
-    "themeColors": 166,
+    "themeColors": 165,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 83,
@@ -439,6 +439,14 @@
       "change": "Large serif text matches the other xl styles on mobile (2026-12-26): editorial/xl/strong and link/serif-xl/strong are 29/32 mobile (was 36/36); desktop stays 54/56. editorial/lg/strong is retired.",
       "use": {
         "intro, quote": "--rvt-font-editorial-xl-strong"
+      }
+    },
+    {
+      "component": "Table",
+      "change": "No select-all (2026-12-26). The header cell over the row checkboxes is empty, with a screen-reader-only \"Select\" so the column keeps a name. Each row checkbox works on its own. component/table-header/border is retired (its only use was the header checkbox); the old name is kept in the aliases file.",
+      "use": {
+        "checkbox column header": "empty <th scope=\"col\"> with <span class=\"sr-only\">Select</span>",
+        "row checkboxes": "--rvt-border-strong"
       }
     }
   ],
@@ -2515,21 +2523,6 @@
             },
             "replaces": null,
             "action": "add (new)"
-          },
-          {
-            "name": "component/table-header/border",
-            "css": "--rvt-component-table-header-border",
-            "light": "#ffffff",
-            "dark": "#ffffff",
-            "crimson": "#ffffff",
-            "cssValue": {
-              "light": "--rvt-border-outline-fixed",
-              "dark": "--rvt-border-outline-fixed",
-              "crimson": "--rvt-border-outline-fixed"
-            },
-            "replaces": null,
-            "action": "add (new)",
-            "pointsTo": "border/outline-fixed"
           },
           {
             "name": "component/table-header/text",

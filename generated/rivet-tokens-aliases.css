@@ -2,6 +2,11 @@
    Load this AFTER rivet-tokens.css only while your code still uses old names, then remove it.
    rivet-tokens.css itself has current names only. */
 
+/* Retired 2026-12-26: the Table header no longer has a checkbox, its only use. Same value in every theme. */
+:is(:root, .rvt-theme-light, .rvt-theme-dark, .rvt-theme-crimson) {
+	--rvt-component-table-header-border: var(--rvt-border-outline-fixed);
+}
+
 /* Retired 2026-12-23: not used by any live component. Exact old values kept per theme. */
 :is(:root, .rvt-theme-light) {
 	--rvt-background-inverse-contrast: var(--rvt-color-base-main);

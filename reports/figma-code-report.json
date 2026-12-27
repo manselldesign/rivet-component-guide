@@ -19,7 +19,7 @@
   "summary": {
     "tokens": {
       "Match": 40,
-      "Missing in code": 199,
+      "Missing in code": 198,
       "Same value, different name": 83,
       "Different name and value": 13,
       "Value differs": 3
@@ -48,7 +48,7 @@
       "Different name and value": 2
     },
     "Component colors": {
-      "Missing in code": 70
+      "Missing in code": 69
     },
     "Type sizes": {
       "Missing in code": 6,
@@ -2566,21 +2566,6 @@
         "light": "#990000",
         "dark": "#000000",
         "crimson": "#420505"
-      },
-      "codeName": null,
-      "codeValue": null,
-      "status": "Missing in code",
-      "detail": null,
-      "note": null
-    },
-    {
-      "family": "Component colors",
-      "figma": "component/table-header/border",
-      "figmaCss": "--rvt-component-table-header-border",
-      "figmaValue": {
-        "light": "#ffffff",
-        "dark": "#ffffff",
-        "crimson": "#ffffff"
       },
       "codeName": null,
       "codeValue": null,

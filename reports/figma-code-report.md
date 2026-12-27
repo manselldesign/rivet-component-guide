@@ -1,6 +1,6 @@
 # Rivet 3: Figma vs. code difference report
 
-Generated 2026-12-18 16:08 UTC · token rows updated through 2026-12-24 · component properties re-read from Figma 2026-12-25 · `@rivet-iu/core` 3.0.0-alpha.13 · `@rivet-iu/tokens` 1.0.0-alpha.3
+Generated 2026-12-18 16:08 UTC · token rows updated through 2026-12-26 · component properties re-read from Figma 2026-12-25 · `@rivet-iu/core` 3.0.0-alpha.13 · `@rivet-iu/tokens` 1.0.0-alpha.3
 
 **Direction:** Figma is the reference for values today. Code picks the final names and syntax; Figma is then rebuilt from the code.
 
@@ -10,7 +10,7 @@ Generated 2026-12-18 16:08 UTC · token rows updated through 2026-12-24 · compo
 | --- | --- |
 | Tokens: Match | 40 |
 | Tokens: Same value, different name | 83 |
-| Tokens: Missing in code | 199 |
+| Tokens: Missing in code | 198 |
 | Tokens: Different name and value | 13 |
 | Tokens: Value differs | 3 |
 | Text styles: Missing in code | 60 |
@@ -28,7 +28,7 @@ Families with the most differences, largest first. Each row in the tables below 
 | Family | Differences | Missing in code | Renamed or changed |
 | --- | --- | --- | --- |
 | Role (theme) colors | 82 of 82 | 50 | 32 |
-| Component colors | 80 of 80 | 80 | 0 |
+| Component colors | 79 of 79 | 79 | 0 |
 | Spacing | 34 of 34 | 9 | 25 |
 | Palette colors | 6 of 38 | 6 | 0 |
 | Type sizes | 22 of 22 | 6 | 16 |
@@ -97,7 +97,7 @@ Pages that spec a 150ms fade or transition on hover or focus (41): accordion, al
 | --- | --- | --- | --- | --- | --- | --- |
 | Palette colors | 32 |  |  |  | 6 |  |
 | Role (theme) colors |  | 30 |  | 2 | 50 |  |
-| Component colors |  |  |  |  | 80 |  |
+| Component colors |  |  |  |  | 79 |  |
 | Type sizes |  | 15 |  | 1 | 6 |  |
 | Line heights |  | 11 |  | 2 | 10 |  |
 | Font weight |  | 3 |  |  | 1 |  |
@@ -250,7 +250,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Component colors | `component/list-hub/icon` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/list-hub/x-background` | light: #1f2528, dark: #000000, crimson: #510606 | — |  | Missing in code |  |
 | Component colors | `component/table-header/background` | light: #990000, dark: #000000, crimson: #420505 | — |  | Missing in code |  |
-| Component colors | `component/table-header/border` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/table-header/text` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/list/marker` | light: #990000, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
 | Component colors | `component/tabs/text-selected` | light: #ffffff, dark: #1f2528, crimson: #6d0808 | — |  | Missing in code |  |
