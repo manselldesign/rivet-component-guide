@@ -86,6 +86,8 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Link | 14–18, plus `serif-xl` (54) | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph. `link/serif-xl/strong` matches `editorial/xl/strong` for links inside large editorial intros |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
 
+**Small labels in app components are 14px.** Every label inside an app component, like the Switch's On/Off word or a table header, uses a 14px style or larger. The 12px styles are only for eyebrows and metadata in site components, like cards and heroes.
+
 ## Spacing
 
 Every space in Rivet follows three rules. If you remember nothing else, remember these:

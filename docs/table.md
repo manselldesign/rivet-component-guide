@@ -81,7 +81,7 @@ Empty and loading, for tables filled by data: the header row always stays. Zero 
 | Element | Desktop Normal | Mobile Normal | Compact (both devices) |
 | --- | --- | --- | --- |
 | Header cell padding | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right | `spacing/8` (8px) top and bottom, `spacing/12` (12px) left and right |
-| Header label | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) | `tag/sm/regular` (12 / 16px) |
+| Header label | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) |
 | Body cell padding | `spacing/24` (24px) top and bottom, `spacing/20` (20px) left and right | `spacing/20` (20px) top and bottom, `spacing/20` (20px) left and right | `spacing/8` (8px) top and bottom, `spacing/12` (12px) left and right |
 | Gap inside a cell | `spacing/12` (12px) | `spacing/12` (12px) | `spacing/12` (12px) |
 | Main item text (first column) | `body/sm/strong` (16 / 24px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` |

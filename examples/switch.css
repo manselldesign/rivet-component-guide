@@ -7,7 +7,7 @@
    Track: a square track with a knob that slides to the side it's set to. Off text/strong, On background/success-strong (Danger: background/danger-strong).
    Knob background/default; Off shows a close icon in icon-color/strong, On a check in the track color on component/switch/knob-on: white on Light,
    cream on Dark and Crimson (the Strong button cream). Off word background/strong, On word as below (matches the coded Rivet switch).
-   Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob, spacing/4 from it.
+   Off/On word heading/xs/strong (14 / 20px) centered in the space beside the knob, spacing/4 from it.
    Medium 80 x 40, Small 68 x 32, X-small 56 x 24; spacing/4 padding at every size; knob 32 / 24 / 16px; icon 16 / 16 / 12px.
    Every switch has the Badge's 1px border/outline-fixed (white) outline outside it, so it stands out on dark and crimson. Disabled: track at 40% opacity.
    Hover (not disabled): track one step darker, component/switch/track-off-hover, -on-hover or -danger-hover; On check matches the track.
@@ -42,7 +42,7 @@
 .rvt-switch__knob svg{display:block;width:var(--sw-icon);height:var(--sw-icon);fill:currentColor}
 .rvt-switch__text{flex:1 1 0;display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:0;
   margin:0 0 0 var(--sw-knob);padding:0 0 0 var(--rvt-spacing-4);color:var(--sw-text);white-space:nowrap;
-  font:var(--rvt-font-heading-2xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+  font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 .rvt-switch[aria-checked="true"] .rvt-switch__text{margin:0 var(--sw-knob) 0 0;padding:0 var(--rvt-spacing-4) 0 0}
 .rvt-switch[aria-checked="true"] :is(.rvt-switch__off,.rvt-switch__close),
 .rvt-switch[aria-checked="false"] :is(.rvt-switch__on,.rvt-switch__check){display:none}

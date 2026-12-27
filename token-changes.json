@@ -448,6 +448,20 @@
         "checkbox column header": "empty <th scope=\"col\"> with <span class=\"sr-only\">Select</span>",
         "row checkboxes": "--rvt-border-strong"
       }
+    },
+    {
+      "component": "Switch",
+      "change": "On/Off word is 14px (2026-12-27): heading/xs/strong (14 / 20px) at every size, was heading/2xs/strong (12 / 16px). Track sizes don't change.",
+      "use": {
+        "on/off word": "--rvt-font-heading-xs-strong"
+      }
+    },
+    {
+      "component": "Table",
+      "change": "Compact header label is 14px (2026-12-27): tag/md/regular (14 / 20px), the same as Normal, was tag/sm/regular (12 / 16px). The Compact header row is now 36px tall, the same as its body rows.",
+      "use": {
+        "compact header label": "--rvt-font-tag-md-regular"
+      }
     }
   ],
   "tokens": {
