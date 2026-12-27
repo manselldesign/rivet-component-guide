@@ -84,7 +84,7 @@ Disabled: none. Nothing in it can be clicked.
 | Padding | None top and bottom (the page sets it); sides follow the page container (24px gutter) | None top and bottom (the page sets it); sides follow the page container (24px gutter) | None top and bottom (the page sets it); sides follow the page container (16px gutter) | None top and bottom (the page sets it); sides follow the page container (16px gutter) |
 | Quote icon | 85 × 64px | 53 × 40px | 53 × 40px | 53 × 40px |
 | Avatar | 128px | 64px | 64px | 64px |
-| Gap from icon or avatar to quote | `spacing/24` (24px) | `spacing/16` (16px) | `spacing/16` (16px) | Icon `spacing/20` (20px), avatar `spacing/16` (16px) |
+| Gap from icon or avatar to quote | `spacing/24` (24px) | `spacing/16` (16px) | `spacing/16` (16px) | `spacing/16` (16px) |
 | Gap from quote to name | `spacing/responsive/xs` (32px) | `spacing/20` (20px) | `spacing/responsive/xs` (24px) | `spacing/20` (20px) |
 | Quote | `editorial/xl/strong` (54 / 56px, weight 600), up to 1160px wide | `editorial/md/strong` (29 / 36px, weight 600), up to 985px wide | `editorial/xl/strong` (29 / 32px, weight 600) | `editorial/md/strong` (29 / 36px, weight 600) |
 | Name | `body/sm/strong` (16 / 24px, weight 600, width 110% `font/width/semi-expanded`) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) | `body/sm/strong` (16 / 24px, weight 600, width 110%) |
@@ -99,7 +99,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Quote weight** | 350 (Crimson Pro) | `editorial/md/strong` (Compact 29/36) and `editorial/xl/strong` (Impact) are semibold | Make quotes semibold |
 | **Quote mark (Default layout)** | No quote icon | Quote mark above the quote: 53x40 on Compact and on mobile, 85x64 on Impact desktop | Add the quote mark |
 | **Avatar** | 128px | 64px on Compact and on mobile; 128px on Impact desktop | Smaller avatar on Compact and mobile |
-| **Avatar / icon to quote** | 16px | Compact 16px (`spacing/16`; 20px from the icon on mobile); Impact 24px desktop, 16px mobile | Compact: keep 16 (20 from the icon on mobile); Impact: 16->24 on desktop |
+| **Avatar / icon to quote** | 16px | Compact 16px (`spacing/16`); Impact 24px desktop, 16px mobile | Compact: keep 16; Impact: 16->24 on desktop |
 | **Quote to citation** | 16px (Compact) / 32px (Impact) | Compact 20px (`spacing/20`); Impact 32/24 (`spacing/responsive/xs`) | Compact 16->20 |
 | **Citation name** | 18/24 (Compact) or 20/28 (Impact), 600 | `body/sm/strong` 16/24, 700 | Smaller name |
 | **Citation title** | 18/24 | `body/base/regular` 18/28 desktop, 16/24 mobile | Line height 24->28 |
