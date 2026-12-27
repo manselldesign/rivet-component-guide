@@ -513,7 +513,7 @@
                 "type": "file",
                 "label": "Image",
                 "required": true,
-                "help": "JPG or WEBP, 1320 × 1650px."
+                "help": "JPG or WEBP, 1440 × 1800px. Keep the main subject in the middle: on some screens the sides are trimmed."
               },
               {
                 "id": "alt",
