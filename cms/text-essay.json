@@ -89,7 +89,8 @@
               "label": "Label",
               "required": true,
               "summary": true,
-              "help": "Start with a verb, like 'Apply now'. A second only for a real second action."
+              "help": "Start with a verb, like 'Apply now'. A second only for a real second action. 30 characters or fewer.",
+              "maxChars": 30
             },
             {
               "id": "link",

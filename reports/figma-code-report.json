@@ -6547,7 +6547,7 @@
       "figma": "rvt-switch",
       "figmaPage": "Switch",
       "variants": 48,
-      "figmaProps": "Size=[Medium,Small,X-small] | Intent=[Normal,Danger] | State=[Default,Hover,Focus,Disabled] | On=[True,False]",
+      "figmaProps": "Has label:B | Label:T | Has helper text:B | Helper text:T | Size=[Medium,Small,X-small] | Intent=[Normal,Danger] | State=[Default,Hover,Focus,Disabled] | On=[True,False]",
       "codeElement": "rvt-switch",
       "codeStatus": "v2 (old classes)",
       "dochub": "https://manselldesign.github.io/rivet-component-guide/#switch",

@@ -81,6 +81,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none. Nothing in it can be clicked.
 
+Long text: numbers, descriptions and notes wrap onto more lines; nothing is cut off.
+
 **Shared rules**
 
 - **Fill:** `background/default`. Content flush left with the page content: no side padding, none before the first stat in a row

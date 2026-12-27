@@ -3089,6 +3089,17 @@
           "figma": "Disabled",
           "code": "disabled attribute (:disabled)"
         }
+      ],
+      "toggles": [
+        "Has label",
+        "Has helper text"
+      ],
+      "content": [
+        "Label",
+        "Helper text"
+      ],
+      "notes": [
+        "Label above the switch (added 12/26/26): a `<label for>` names the button. Optional helper text is a `<p>` tied with `aria-describedby`. Disabled fades only the track"
       ]
     },
     {

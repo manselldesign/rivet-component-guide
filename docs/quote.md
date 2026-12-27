@@ -70,6 +70,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none. Nothing in it can be clicked.
 
+Long text: the quote, name and title wrap onto more lines; nothing is cut off.
+
 **Shared rules**
 
 - **Colors:** background `background/default`; quote, name and title `text/brand`

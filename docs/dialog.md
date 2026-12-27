@@ -59,6 +59,8 @@ Disabled: none for the dialog itself. Buttons, fields and checkboxes inside keep
 
 Layering: open it with `showModal()`, so the dialog and its overlay sit in the browser's top layer, above everything. No `z-index`. See [Layering](#layering) in Foundations.
 
+Long text: the title and body wrap onto more lines; nothing is cut off. A dialog taller than the screen scrolls inside.
+
 **Shared rules**
 
 - **Box:** `background/raised` fill, no radius

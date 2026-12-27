@@ -159,7 +159,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | Title | Text (one line) | Required | Under 40 characters. Easy to read at a glance |
 | Description | Text area | Required | About 200 characters: 2 or 3 short sentences |
 | Links | Dropdown: Single, Multiple | Required | A button or a list, never both. Suggested: Single |
-| ↳ Button label | Text (one line) | Required | Single only. Say what happens next, like "Get tickets" |
+| ↳ Button label | Text (one line) | Required | Single only. Say what happens next, like "Get tickets". 30 characters or fewer; the counter warns past that |
 | ↳ Button link | Link chooser (page, file or external) | Required | Single only |
 | ↳ Links, 2 or more | Repeatable group: Title (text), Link (link chooser) | Required | Multiple only. 4 at most. Each title says where it goes, like "Financial aid" |
 

@@ -74,6 +74,8 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 
 Empty and loading: options come with the page. If they wait on another answer, show the field Disabled with helper text like "Loading programs…" until they arrive. No options: leave the field out.
 
+Long text: the label, helper text and status messages wrap onto more lines and are never cut off. In the closed field, the chosen option stays on one line and ends with "…" when it doesn't fit (`text-overflow: ellipsis`). The open list shows every option in full.
+
 **Shared rules**
 
 - **Field:** no fill, no radius, 1px `component/input/border` border on all sides

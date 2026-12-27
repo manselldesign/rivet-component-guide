@@ -2541,21 +2541,31 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    spacing/8 from the value. Focus: 2px focus/ring-color ring right outside the field, no offset. No hover state. Sizes don't change on Mobile.
    Large: component/input/height-large (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
-/* rvt-switch (Figma Switch page, rvt-switch set). A square track with a white knob that slides to the side it's set to.
-   Track: Off text/strong, On background/success-strong (Danger: background/danger-strong). Knob background/default; Off shows a close
-   icon in icon-color/strong, On a check in the track color on component/switch/knob-on: white on Light, cream on Dark and Crimson (the Strong button cream). Off word background/strong, On word as below (matches the coded Rivet switch). Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob,
-   spacing/4 from it. Large 80 x 40, spacing/4 padding, 32px knob, 16px icon. Medium 68 x 32 and Small 56 x 24 use 3px padding
-   (optical, keeps the knob centered), 26px knob + 14px icon and 18px knob + 12px icon. Every switch has the Badge's 1px border/outline-fixed (white) outline outside it, so it stands out on dark and crimson. Disabled: 40% opacity.
+/* rvt-switch (Figma Switch page, rvt-switch set). A visible label sits above every switch, like a text input: heading/sm/strong, text/strong,
+   tied to the switch with <label for>. Optional helper text under the label: body/xs/regular, text/default, spacing/4 above the track.
+   Label to helper (or track): spacing/8 at Medium, spacing/4 at Small and X-small. Disabled fades only the track; label and helper stay full strength.
+   Track: a square track with a knob that slides to the side it's set to. Off text/strong, On background/success-strong (Danger: background/danger-strong).
+   Knob background/default; Off shows a close icon in icon-color/strong, On a check in the track color on component/switch/knob-on: white on Light,
+   cream on Dark and Crimson (the Strong button cream). Off word background/strong, On word as below (matches the coded Rivet switch).
+   Off/On word heading/2xs/strong (12 / 16px) centered in the space beside the knob, spacing/4 from it.
+   Medium 80 x 40, Small 68 x 32, X-small 56 x 24; spacing/4 padding at every size; knob 32 / 24 / 16px; icon 16 / 16 / 12px.
+   Every switch has the Badge's 1px border/outline-fixed (white) outline outside it, so it stands out on dark and crimson. Disabled: track at 40% opacity.
    Hover (not disabled): track one step darker, component/switch/track-off-hover, -on-hover or -danger-hover; On check matches the track.
-   Focus: 2px focus/ring-color right outside the track, no offset. Knob slides 150ms ease-out; none with reduced motion. */
-.rvt-switch-rows{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
-.rvt-switch-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0}
-.rvt-switch-group__title{margin:0;color:var(--rvt-text-strong);
+   Focus: 2px focus/ring-color ring, 2px outside the track (focus/ring-offset). Knob slides 150ms ease-out; none with reduced motion.
+   .rvt-switch-rows, .rvt-switch-group and .rvt-switch-list only lay out the dochub example (the two intents side by side). */
+.rvt-switch-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,256px),1fr));gap:var(--rvt-spacing-32) var(--rvt-spacing-48)}
+.rvt-switch-group{min-width:0;margin:0;padding:0;border:0}
+.rvt-switch-group__title{margin:0 0 var(--rvt-spacing-16);padding:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
-.rvt-switch-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24) calc(var(--rvt-spacing-24) + var(--rvt-spacing-8));margin:0;padding:0;list-style:none}
-.rvt-switch-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
-.rvt-switch-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-switch-list{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
+.rvt-switch-field{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0;margin:0}
+.rvt-switch-field--sm,.rvt-switch-field--xs{gap:var(--rvt-spacing-4)}
+.rvt-switch-field__label{margin:0;color:var(--rvt-text-strong);cursor:pointer;
+  font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-switch-field:has(.rvt-switch:disabled) .rvt-switch-field__label{cursor:default}
+.rvt-switch-field__content{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-switch-field__helper{margin:0;color:var(--rvt-text-default);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-switch{--sw-w:80px;--sw-h:40px;--sw-pad:var(--rvt-spacing-4);--sw-knob:32px;--sw-icon:var(--rvt-size-icon-md);
   --sw-track:var(--rvt-text-strong);--sw-mark:var(--rvt-icon-color-strong);--sw-text:var(--rvt-background-strong);
   position:relative;box-sizing:border-box;flex:none;display:flex;align-items:center;width:var(--sw-w);height:var(--sw-h);
@@ -4382,27 +4392,29 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     arrowDown: 'M7 1v6.54l3.23-2.722 1.29 1.53L6 10.998.48 6.348l1.29-1.53L5 7.54V1z', // rvt-arrow-down-12
     arrowUpRight: 'M11 9H9V4.414l-6.583 6.583-1.414-1.414L7.586 3H3V1h8z' // rvt-arrow-up-right-12
   };
-  /* rvt-switch example data. Each switch has a real setting as its accessible name; a page pairs it with a visible label. */
+  /* rvt-switch example data. Each switch has a visible label above it (<label for>); helper text explains a Danger switch or says why one is disabled. */
   const SWITCHES = [
     {title: 'Normal', status: 'default', items: [
-      {tag: 'Off', on: false, name: 'Text me when a class is canceled'},
-      {tag: 'On', on: true, name: 'Email me financial aid updates'},
-      {tag: 'Disabled', on: false, disabled: true, name: 'Share my schedule with my advisor'},
-      {tag: 'Disabled', on: true, disabled: true, name: 'IU Notify emergency alerts'}
+      {on: false, label: 'Text me when a class is canceled', helper: 'Texts go to the mobile number in One.IU.'},
+      {on: true, label: 'Email me financial aid updates'},
+      {on: false, disabled: true, label: 'Share my schedule with my advisor', helper: 'Available once you have an assigned advisor.'},
+      {on: true, disabled: true, label: 'IU Notify emergency alerts', helper: 'IU Notify alerts are required.'}
     ]},
     {title: 'Danger', status: 'danger', items: [
-      {tag: 'Off', on: false, name: 'Make my directory listing confidential'},
-      {tag: 'On', on: true, name: 'Cancel my spring meal plan'},
-      {tag: 'Disabled', on: false, disabled: true, name: 'Withdraw my housing application'},
-      {tag: 'Disabled', on: true, disabled: true, name: 'Close my IU email account'}
+      {on: false, label: 'Make my directory listing confidential', helper: 'Hides your name, email and phone in the IU directory.'},
+      {on: true, label: 'Cancel my spring meal plan', helper: 'Unused meal points go back to your bursar account.'},
+      {on: false, disabled: true, label: 'Withdraw my housing application', helper: 'The withdrawal deadline has passed.'},
+      {on: true, disabled: true, label: 'Close my IU email account', helper: 'Only UITS can reopen a closed account.'}
     ]}
   ];
-  const switchEl = (s, size, status) => {
+  const switchEl = (s, size, status, id) => {
     const mark = n => size === 'sm'
       ? `<svg class="rvt-switch__${n}" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[n]}"/></svg>`
       : `<svg class="rvt-switch__${n}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P[n]}"/></svg>`;
-    return `<button type="button" class="rvt-switch${size === 'md' ? '' : ` rvt-switch--${size}`}${status === 'danger' ? ' rvt-switch--danger' : ''}" role="switch" aria-checked="${s.on}" aria-label="${esc(s.name)}"${s.disabled ? ' disabled' : ''}><span class="rvt-switch__knob">${mark('close')}${mark('check')}</span><span class="rvt-switch__text" aria-hidden="true"><span class="rvt-switch__on">On</span><span class="rvt-switch__off">Off</span></span></button>`;
+    return `<button type="button" class="rvt-switch${size === 'md' ? '' : ` rvt-switch--${size}`}${status === 'danger' ? ' rvt-switch--danger' : ''}" id="${id}" role="switch" aria-checked="${s.on}"${s.helper ? ` aria-describedby="${id}-help"` : ''}${s.disabled ? ' disabled' : ''}><span class="rvt-switch__knob">${mark('close')}${mark('check')}</span><span class="rvt-switch__text" aria-hidden="true"><span class="rvt-switch__on">On</span><span class="rvt-switch__off">Off</span></span></button>`;
   };
+  /* One switch with its label (and helper text, if any) above the track. */
+  const switchField = (s, size, status, id) => `<li class="rvt-switch-field${size === 'md' ? '' : ` rvt-switch-field--${size}`}"><label class="rvt-switch-field__label" for="${id}">${esc(s.label)}</label><div class="rvt-switch-field__content">${s.helper ? `<p class="rvt-switch-field__helper" id="${id}-help">${esc(s.helper)}</p>` : ''}${switchEl(s, size, status, id)}</div></li>`;
 
   const icon12 = name => `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${P12[name]}"/></svg>`;
   /* rvt-sidenav, drilldown: one builder for the component example AND every layout's side menu, so layouts always use the build (2026-12-14).
@@ -6588,18 +6600,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         }));
       }
     },
-    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, X-small 24px; same names and heights as buttons and fields). Each size shows both intents (Normal, Danger) stacked spacing/24 apart,
-       each row Off, On, then both disabled. Clicking or Space/Enter flips a switch (role="switch", aria-checked).
-       Switches hug their content and the component has no Breakpoint=Desktop frame, so each size is capped at its measured row width. */
+    /* rvt-switch: Size is the dropdown (Medium 40px, Small 32px, X-small 24px; same names and heights as buttons and fields). Each size shows both intents
+       (Normal, Danger) side by side as labeled groups (fieldset + legend), each a list of Off, On, then both disabled. Every switch has its visible label above it;
+       clicking the label, clicking the switch or Space/Enter flips it (role="switch", aria-checked). Capped at 640px, the Figma rvt-switch frame width. */
     switch: {
-      maxWidth: 420, // Medium row: 4 x 80px + 3 x 32px = 416px
+      maxWidth: 640, // Figma rvt-switch, every frame is 640px wide, the form column width (like rvt-text-input)
       variantLabel: 'Select size', // the dropdown picks the size
       variants: [
         {id: 'md', label: 'Medium'},
-        {id: 'sm', label: 'Small', maxWidth: 370}, // 4 x 68px + 3 x 32px = 368px
-        {id: 'xs', label: 'X-small', maxWidth: 330} // 4 x 56px + 3 x 32px = 320px; the last "Disabled" label runs to 326px (fallback mono)
+        {id: 'sm', label: 'Small'},
+        {id: 'xs', label: 'X-small'}
       ],
-      html: size => `<div class="rvt-switch-rows">${SWITCHES.map(g => `<div class="rvt-switch-group"><p class="rvt-switch-group__title" aria-hidden="true">${esc(g.title)}</p><ul class="rvt-switch-row">${g.items.map(s => `<li class="rvt-switch-item">${switchEl(s, size || 'md', g.status)}<span class="rvt-switch-item__label" aria-hidden="true">${esc(s.tag)}</span></li>`).join('')}</ul></div>`).join('')}</div>`,
+      html: (size = 'md') => `<div class="rvt-switch-rows">${SWITCHES.map(g => `<fieldset class="rvt-switch-group"><legend class="rvt-switch-group__title">${esc(g.title)}</legend><ul class="rvt-switch-list">${g.items.map((s, i) => switchField(s, size || 'md', g.status, `sw-${size || 'md'}-${g.status}-${i}`)).join('')}</ul></fieldset>`).join('')}</div>`,
       wire: stage => {
         stage.querySelectorAll('.rvt-switch').forEach(sw => sw.addEventListener('click', () => {
           if (sw.disabled) return;

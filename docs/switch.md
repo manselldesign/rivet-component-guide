@@ -33,12 +33,17 @@ Size names match buttons and form fields by height, so a Medium switch lines up 
 ### States
 - **On and off:** Start on the setting's real current state
 - **Hover:** The track turns a shade darker under the pointer
-- **Disabled:** Only when the setting can't change, and say why nearby, like "IU Notify alerts are required"
+- **Disabled:** Only when the setting can't change, and say why in the helper text, like "IU Notify alerts are required"
+
+## Optional parts
+- **Label:** The setting's name, above the switch. Keep it on
+- **Helper text:** Only when readers need more, like what turning it on does or why it can't change
 
 ## Writing tips
 - **Label:** Name the setting, not the action, like "Email me financial aid updates"
 - **On and Off:** The switch shows these words. Don't repeat them in the label
-- **Danger:** Explain the effect next to the switch before someone turns it on
+- **Helper text:** One short line, like "Texts go to the mobile number in One.IU"
+- **Danger:** Explain the effect in the helper text before someone turns it on
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
@@ -46,7 +51,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Design:** Track, knob and words pass contrast in Light, Dark and Crimson
 - **Design:** On and off differ by position, icon and word, not color alone
 - **Content:** Each switch has a visible label that names the setting
-- **Developer:** Use a button with `role="switch"` and `aria-checked`, tied to its visible label
+- **Developer:** Use a button with `role="switch"` and `aria-checked`, named by its visible label (`<label for>`), with helper text tied by `aria-describedby`
 - **Developer:** Space and Enter flip the switch, and the change saves without a separate button
 - **Developer:** Screen readers announce the new state after each change
 
@@ -54,10 +59,16 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+**Width:** the label and helper text fill the form column, up to 640px. The track keeps its size. See [Form fields](#form-fields) in Foundations.
+
 Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
+
+Long text: the label and helper text wrap onto more lines and are never cut off. On and Off are fixed words, so the track never changes size.
 
 **Shared rules**
 
+- **Label:** above the switch, `text/strong`. Clicking it flips the switch
+- **Helper text:** optional, under the label, `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the track
 - **Shape:** square track and knob, no radius, no border
 - **Outline:** 1px white outline outside every switch (`border/outline-fixed`, same as Badge), so it stands out on dark and crimson backgrounds
 - **Knob and word:** the knob sits on the Off side (left) or the On side (right). The On/Off word is centered in the space beside it
@@ -73,10 +84,13 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 | **Hover, On** | `component/switch/track-on-hover` | Same as On | Check matches the track | Same as On |
 | **Hover, Danger on** | `component/switch/track-danger-hover` | Same as On | Check matches the track | Same as Danger on |
 | **Focus** | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the track (`focus/ring-offset`) | No change | No change | No change |
-| **Disabled** | Whole switch at 40% opacity. No hover | Same | Same | Same |
+| **Disabled** | Track at 40% opacity, with its knob, icon and word. No hover. Label and helper text stay at full strength | Same | Same | Same |
 
 | Element | Medium | Small | X-small |
 | --- | --- | --- | --- |
+| Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes) | Same | Same |
+| Label to helper text (or track) | `spacing/8` (8px) | `spacing/4` (4px) | `spacing/4` (4px) |
+| Helper text to track | `spacing/4` (4px) | Same | Same |
 | Track | 80 × 40px, height `component/button/height-medium`; `spacing/4` padding all sides (4px) | 68 × 32px, height `component/button/height-small`; `spacing/4` padding all sides (4px) | 56 × 24px, height `component/button/height-x-small`; `spacing/4` padding all sides (4px) |
 | Knob | 32 × 32px | 24 × 24px | 16 × 16px |
 | Icon | 16px `rvt-close` / `rvt-check` | 16px `rvt-close` / `rvt-check` | 12px `rvt-close-12` / `rvt-check-12` |

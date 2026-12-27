@@ -182,7 +182,8 @@
                   "type": "text",
                   "label": "Label",
                   "required": true,
-                  "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action.",
+                  "help": "Start with a verb, like 'Apply now'. Add a second only for a real second action. 30 characters or fewer.",
+                  "maxChars": 30,
                   "summary": true
                 },
                 {
@@ -929,7 +930,8 @@
                                   "type": "text",
                                   "label": "Label",
                                   "required": true,
-                                  "help": "Start with a verb, like 'Apply now'.",
+                                  "help": "Start with a verb, like 'Apply now'. 30 characters or fewer.",
+                                  "maxChars": 30,
                                   "summary": true
                                 },
                                 {
@@ -1103,7 +1105,8 @@
                                 "type": "text",
                                 "label": "Label",
                                 "required": true,
-                                "help": "Start with a verb, like 'Apply now'.",
+                                "help": "Start with a verb, like 'Apply now'. 30 characters or fewer.",
+                                "maxChars": 30,
                                 "summary": true
                               },
                               {
@@ -1308,7 +1311,8 @@
                                             "type": "text",
                                             "label": "Tag",
                                             "required": true,
-                                            "help": "Limit to 1–2 words.",
+                                            "help": "Limit to 1–2 words, 20 characters or fewer.",
+                                            "maxChars": 20,
                                             "summary": true
                                           }
                                         ],
@@ -1459,7 +1463,8 @@
                                             "type": "text",
                                             "label": "Tag",
                                             "required": true,
-                                            "help": "Limit to 1–2 words.",
+                                            "help": "Limit to 1–2 words, 20 characters or fewer.",
+                                            "maxChars": 20,
                                             "summary": true
                                           }
                                         ],

@@ -79,7 +79,8 @@
             "type": "text",
             "label": "Button label",
             "required": true,
-            "help": "Say what happens next, like 'Get tickets'.",
+            "help": "Say what happens next, like 'Get tickets'. 30 characters or fewer.",
+            "maxChars": 30,
             "default": "Get tickets"
           },
           {

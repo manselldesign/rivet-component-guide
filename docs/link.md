@@ -91,6 +91,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Long text: the label stays on one line and the link grows wider. It wraps only when it runs out of room, and is never cut off. The arrow stays with the last word, so it never sits alone on a line (keep the last word and the arrow together with `white-space: nowrap`). A wrapped link grows taller (its height token works as a minimum height). Suggested limit: 30 characters. The CMS shows a counter but doesn't block longer labels.
+
 Links keep the same height on Desktop and Mobile: every size uses its own fixed `component/button/height-*` token, so nothing shrinks on phones.
 
 Link groups: Desktop places buttons side by side with the Strong button last (right), `spacing/16` gap. Mobile stacks them with the Strong button first (top), `spacing/16` gap (the same as side by side); each button hugs its label.

@@ -56,6 +56,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none of its own. Its buttons and file chips keep the [Button](#button) Disabled look.
 
+Long text: the title and body wrap onto more lines; nothing is cut off. Its buttons follow the [Button](#button) long-text rule.
+
 **Shared rules**
 
 - **Box:** `background/strong` fill, 2px dashed `border/default` border, no radius

@@ -71,6 +71,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Read-only: none. Show a value that can't be changed as text, not in a field, and don't use `readonly`. See [Form fields](#form-fields) in Foundations.
 
+Long text: the label, helper text and status messages wrap onto more lines and are never cut off. What readers type stays on one line and scrolls inside the field, as a native input does.
+
 **Shared rules**
 
 - **Field:** no fill, no radius, 1px `component/input/border` border on all sides

@@ -71,7 +71,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 | ↳ Sticker | Sticker chooser | Required | |
 | Body | Rich text: subheadings, bold, italics, lists, links | Required | About 150 words. Why this place matters, not deadlines or numbers. Subheadings only for more than one idea |
 | Show buttons? | Checkbox | | A next step after reading |
-| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | Required | Labels start with a verb, like "Apply now". A second only for a real second action |
+| ↳ Links, 1 to 2 | Repeatable group: Label (text), Link (link chooser) | Required | Labels start with a verb, like "Apply now", 30 characters or fewer; the counter warns past that. A second only for a real second action |
 
 ### On layouts
 

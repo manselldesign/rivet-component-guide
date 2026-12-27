@@ -58,6 +58,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Long text: titles, text and date lines wrap onto more lines and the card grows taller; nothing is cut off.
+
 **Shared rules**
 
 - **Markup:** the timeline is an ordered list

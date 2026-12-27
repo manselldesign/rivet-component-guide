@@ -56,6 +56,8 @@ Reduced motion: when the reader's device asks for less motion (`prefers-reduced-
 
 Disabled: none. Every item opens. If an item has nothing to show, leave it out.
 
+Long text: titles and panel text wrap onto more lines and the item grows taller; nothing is cut off. The plus or minus icon stays lined up with the title's first line.
+
 ### Accordion item
 
 

@@ -41,6 +41,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Long text: none. Month, day and year are short fixed formats, and the tile stays 128 × 128px.
+
 ### Default
 
 | Element | Spec |

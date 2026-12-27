@@ -81,6 +81,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
+Long text: the label stays on one line and the button grows wider. It wraps only when it runs out of room, and is never cut off. A wrapped button grows taller (its height token works as a minimum height). Suggested limit: 30 characters. The CMS shows a counter but doesn't block longer labels.
+
 Buttons inside app components (Alert buttons, Dialog, File input, Empty state) are always Medium (`component/button/height-medium`, 40px), never Large.
 
 Buttons keep the same height on Desktop and Mobile: every size uses its own fixed `component/button/height-*` token, so nothing shrinks on phones.

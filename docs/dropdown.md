@@ -65,6 +65,8 @@ Empty and loading: no loading state; the items are known when the page opens. No
 
 Layering: the open menu sits at 20, over the header and the page. See [Layering](#layering) in Foundations.
 
+Long text: menu items wrap onto more lines inside the 300px menu and are never cut off. The button label stays on one line, like [Button](#button).
+
 **Shared rules**
 
 - **Menu:** `background/raised` fill, no radius, `spacing/8` below what opens it

@@ -206,7 +206,7 @@ Suggestions for how the card grid's fields could work in the WCMS (Cascade CMS),
 | ↳ Title | Text | Required | Under 40 characters. Says what the cards are |
 | ↳ Teaser | Rich text: bold, italic, link | | About 40 words at most |
 | ↳ Show button? | Checkbox | | One link to see more, like "All news" |
-| ↳ Label, Link | Text, Link chooser | Required | Start the label with a verb |
+| ↳ Label, Link | Text, Link chooser | Required | Start the label with a verb. 30 characters or fewer; the counter warns past that |
 | Cards per row | Radio: 2, 3, 4 | | Even rows only. Full rows: 2, 4 or 6 / 3, 6 or 9 / 4, 8 or 12 |
 | Card source | Radio: Pick cards, Automatic page feed | | A feed lists pages from a folder, newest first |
 | ↳ Card type | Dropdown | Required | One type for every card in the grid |

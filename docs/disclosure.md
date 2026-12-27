@@ -47,6 +47,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none. If there's nothing to show, leave the disclosure out.
 
+Long text: the title and the text inside wrap onto more lines; nothing is cut off. The arrow stays lined up with the title's first line.
+
 **Shared rules**
 
 - **Box:** 1px `border/default` border drawn inside, so it doesn't add to the size (closed 56px, open 112px). No fill, no radius

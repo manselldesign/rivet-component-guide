@@ -82,6 +82,8 @@ Check these before the page goes live. Each one names who owns it.
 
 Disabled: none. Leave out any link with no page behind it, like a scheduling page that isn't ready; never show it faded.
 
+Long text: the name, department, office, address, pronouns and holiday note wrap onto more lines; nothing is cut off. Email and web addresses wrap anywhere, even mid-word (`overflow-wrap: anywhere`), so a long one never runs out of the card. Phone numbers and hours are fixed formats and stay on one line.
+
 ### Layout and spacing
 
 | Element | Desktop | Mobile |

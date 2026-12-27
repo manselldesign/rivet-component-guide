@@ -53,6 +53,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+Long text: the text stays on one line and the badge grows wider. It wraps only when it runs out of room, and is never cut off. A wrapped badge grows taller (24px works as a minimum height). Suggested limit: 20 characters. The CMS shows a counter but doesn't block longer text.
+
 ### Layout
 
 | Element | Default | Icon only |

@@ -407,6 +407,8 @@ Code: `rvt-switch` (v2, classes today). [Switch page](#switch)
 | Size | Medium, Small, X-small | `size` | Proposed |
 | Intent | Normal, Danger | `intent` | Proposed |
 | On | True, False | Native: `aria-checked` or `checked` | No attribute |
+| Has label, Label | True, False; text | A `<label for>` above the switch names it. Keep it on | No attribute |
+| Has helper text, Helper text | False, True; text | A `<p>` under the label, tied to the switch with `aria-describedby` | No attribute |
 
 ### Table
 
