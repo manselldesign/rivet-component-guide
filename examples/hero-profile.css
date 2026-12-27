@@ -34,13 +34,13 @@
 .rvt-hero-profile__download svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-hero-profile__download:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border-hover);color:var(--rvt-component-button-form-text-hover)}
 .rvt-hero-profile__download:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
-/* _rvt-tooltip on the download button: background/inverse, body/2xs/regular (12 / 16px) text/inverse, spacing/4 x spacing/8 padding, square corners, shadow/sm,
+/* _rvt-tooltip on the download button: background/inverse, body/xs/regular (14 / 20px) text/inverse, spacing/4 x spacing/8 padding, square corners, shadow/sm,
    8 x 4px pointer in background/inverse; the pointer tip sits spacing/8 above the button (clears the focus ring), centered. Shows on hover and keyboard focus (150ms fade); Esc hides it.
    The button already has its own accessible name, so the tooltip is hidden from screen readers. */
 .rvt-hero-profile__download{position:relative}
 .rvt-tooltip{position:absolute;left:50%;bottom:calc(100% + var(--rvt-spacing-8) + var(--rvt-spacing-4));z-index:3;transform:translateX(-50%);padding:var(--rvt-spacing-4) var(--rvt-spacing-8);
   background:var(--rvt-background-inverse);color:var(--rvt-text-inverse);box-shadow:var(--rvt-shadow-sm);white-space:nowrap;pointer-events:none;
-  font:var(--rvt-font-body-2xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
   opacity:0;visibility:hidden;transition:opacity var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),visibility var(--rvt-motion-duration-fast)}
 .rvt-tooltip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--rvt-background-inverse);border-bottom:0}
 .rvt-hero-profile__download:hover .rvt-tooltip,.rvt-hero-profile__download:focus-visible .rvt-tooltip{opacity:1;visibility:visible}

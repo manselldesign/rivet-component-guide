@@ -3,8 +3,12 @@
    shared helpers and before the guide app starts; it shares their scope (no imports).
    Uses from other files: esc (index.html); P, icon12 (index.html).
    When you change this file, bump the ?v= on its <script> in index.html. */
-  /* Intent order on this example: Info, Success, Warning, Danger, Normal. Only Info and Success can be dismissed. */
+  /* Intent order on this example: Normal, Info, Success, Warning, Danger (matches Figma and the Intent dropdown). Only Info and Success can be dismissed. */
   const ALERTS = [
+    {status: 'default', word: 'Notice', glyph: 'bell', title: 'Offices closed November 26–27',
+      desc: 'IU Bloomington offices close for Thanksgiving. Online services stay open.',
+      list: ['Bursar payments still post online', 'Libraries keep reduced hours', 'Advising reopens November 30'],
+      actions: ['See holiday hours', 'View campus calendar'], inline: 'Offices close at noon on Friday.'},
     {status: 'info', word: 'Info', glyph: 'info', close: true, title: 'New advising hours',
       desc: 'Advising now meets Monday through Thursday, 9 a.m. to 6 p.m., in Wells Library.',
       list: ['Walk-ins are welcome until 4 p.m.', 'Virtual appointments are on Fridays', 'Bring your student ID'],
@@ -20,11 +24,7 @@
     {status: 'danger', word: 'Error', glyph: 'exclamation', title: 'Payment didn’t go through',
       desc: 'We couldn’t process your enrollment deposit. Update your payment method to hold your spot.',
       list: ['Check the card number and expiration date', 'Confirm your billing address', 'Try a different payment method'],
-      actions: ['Update payment', 'Contact the Bursar'], inline: 'Enter a valid IU email address.'},
-    {status: 'default', word: 'Notice', glyph: 'bell', title: 'Offices closed November 26–27',
-      desc: 'IU Bloomington offices close for Thanksgiving. Online services stay open.',
-      list: ['Bursar payments still post online', 'Libraries keep reduced hours', 'Advising reopens November 30'],
-      actions: ['See holiday hours', 'View campus calendar'], inline: 'Offices close at noon on Friday.'}
+      actions: ['Update payment', 'Contact the Bursar'], inline: 'Enter a valid IU email address.'}
   ];
   const closeBtn = (a, size) => a.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(a.word.toLowerCase())} alert">${size === 12 ? icon12('close') : `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${P.close}"/></svg>`}</button>` : '';
   const alertBlock = (a, cta) => `

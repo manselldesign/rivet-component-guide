@@ -78,15 +78,15 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Group | Sizes | Rationale |
 | --- | --- | --- |
 | Display | 23–68 | For hero and marketing moments. Sizes run `2xl` (68 / 68px, Hero – Statement only), `xl` (54 / 56px, every other page hero), `lg` (48 / 52px), `md` (42 / 48px, section headings), `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
-| Heading | 12–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
-| Body | 12–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
+| Heading | 14–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
+| Body | 14–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
 | Action | 14–20 | For buttons and controls. Semibold signals "you can click this." `strong-fixed` has tighter leading for compact controls |
 | Tag | 12–16 | Mono with added letter spacing (0.5px, 2px for caps) for badges, labels and metadata. Same line heights as body text at each size (12/16, 14/20, 16/24) Rule: tags are only for eyebrows, badges and metadata (dates, categories, notes). Descriptive text, like a stat's description, uses a heading or body style. Eyebrow to title: a 12px eyebrow (`tag/sm/caps`) sits `spacing/4` (4px) above its title; a 14px eyebrow (`tag/md/caps`, heroes and Text essay) sits `spacing/8` (8px) above. Same on Desktop and Mobile |
 | Editorial | 23–54 | Serif voice for storytelling: quotes, pull quotes and feature intros |
 | Link | 14–18, plus `serif-xl` (54) | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph. `link/serif-xl/strong` matches `editorial/xl/strong` for links inside large editorial intros |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
 
-**Small labels in app components are 14px.** Every label inside an app component, like the Switch's On/Off word or a table header, uses a 14px style or larger. The 12px styles are only for eyebrows and metadata in site components, like cards and heroes.
+**12px is only for tags.** Eyebrows and metadata, like card tags and dates, use the 12px tag styles. Everything else people read uses 14px or larger: labels inside app components (like the Switch's On/Off word or a table header), captions and tooltips.
 
 ## Spacing
 

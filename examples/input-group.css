@@ -16,7 +16,7 @@
 .rvt-input-group-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
 .rvt-input-group-item{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
 .rvt-input-group-item__label{display:block;contain:inline-size;margin:0;color:var(--rvt-text-default);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-input-group{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);margin:0;min-width:0}
 .rvt-input-group__label{display:block;margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-heading-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}

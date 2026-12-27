@@ -46,8 +46,8 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
   .rvt-text-block>.rvt-list+.rvt-list{margin-top:var(--rvt-spacing-12)}
   .rvt-text-block>.rvt-list{--list-gap:var(--rvt-spacing-8)}
 }
-/* List example: the Default list, then (Medium Unordered, Ordered and Plain) the Alert list, spacing/24 apart, each with a small label under it (tag/sm/regular, spacing/8 below). */
+/* List example: the Default list, then (Medium Unordered, Ordered and Plain) the Alert list, spacing/24 apart, each with a small label under it (tag/md/regular, spacing/8 below). */
 .rvt-list-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
 .rvt-list-example{margin:0}
 .rvt-list-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}

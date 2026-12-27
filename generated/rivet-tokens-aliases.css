@@ -161,6 +161,10 @@
 	--rvt-font-editorial-xl-regular: var(--rvt-font-editorial-xl-strong); /* renamed in Figma 2026-11-12 to editorial/xl/strong (weight now 600 SemiBold, was 350) */
 	--rvt-font-editorial-md-regular: var(--rvt-font-editorial-md-strong); /* renamed in Figma 2026-11-12 to editorial/md/strong (weight now 600 SemiBold, was 350) */
 	--rvt-font-editorial-sm-regular: var(--rvt-font-editorial-sm-strong); /* renamed in Figma 2026-11-12 to editorial/sm/strong (weight now 600 SemiBold, was 350) */
+	--rvt-font-heading-2xs-strong: var(--rvt-font-heading-xs-strong); /* removed from Figma 2026-12-27 (12px is only for tags now); closest is heading/xs/strong (14 / 20px) */
+	--rvt-font-body-2xs-strong: var(--rvt-font-body-xs-strong); /* removed from Figma 2026-12-27 (12px is only for tags now); closest is body/xs/strong (14 / 20px) */
+	--rvt-font-body-2xs-regular: var(--rvt-font-body-xs-regular); /* removed from Figma 2026-12-27 (12px is only for tags now); closest is body/xs/regular (14 / 20px) */
+	--rvt-font-body-2xs-italic: var(--rvt-font-body-xs-italic); /* removed from Figma 2026-12-27 (12px is only for tags now); closest is body/xs/italic (14 / 20px) */
 }
 
 /* Old theme names → their closest new name (same values). Use role-specific names in new CSS. */

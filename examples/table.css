@@ -30,7 +30,7 @@
 /* rvt-table types and options (2026-12-01, Figma Table page, Desktop frames 1232px wide).
    Rows: spacing/8 padding left and right, so the first and last cells carry it on top of their own padding (one row-wide inset, like the auto layout).
    Striped: every other body row is background/tint. Compact (both devices): header and body cells spacing/8 top and bottom, spacing/12 sides;
-   header tag/sm/regular, first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
+   header tag/md/regular (the same as Normal), first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
    App: cells centred vertically (Figma centres every cell). Checkbox column (20px box, no right padding: the next cell's padding is the gap);
    Desktop column widths follow Figma (Title 200, Owner 400, Subscribers 200, Status 250, Actions fills; shares of 1232px).
    User: rvt-avatar 40px on Normal, 32px on Compact (2026-12-27, Normal was 32), spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart. */
@@ -54,11 +54,11 @@
   .rvt-table--app .rvt-table__col-count{width:16.2%}
   .rvt-table--app .rvt-table__col-status{width:20.3%}
 }
-/* Table example: the Not striped and Striped tables stacked spacing/24 apart, each with a small label under it (tag/sm/regular, spacing/8 below). */
+/* Table example: the Not striped and Striped tables stacked spacing/24 apart, each with a small label under it (tag/md/regular, spacing/8 below). */
 .rvt-table-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
 .rvt-table-example{margin:0}
 .rvt-table-example__label{display:block;margin-top:var(--rvt-spacing-8);color:var(--rvt-text-default);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 /* Empty and loading (decision OQ-50, 2026-12-26; example 2026-12-27). The header row stays. One body row with one cell across every column (colspan).
    The cell has no padding; what's inside is the width of the visible table and stays put when the table scrolls sideways (Mobile).
    No rows: rvt-empty-state (bell sticker) with one next step, Strong. Loading: a Large Loading indicator (48px), centered, spacing/responsive/2xl above and below;

@@ -5,7 +5,7 @@
    Laid out like the Button example. Type is the dropdown (Internal, In-page, External, Social) and the Tone radio picks Strong, Normal or Subtle
    (Social has one style, so the radio is hidden for it).
    Internal, In-page and External: one row of five columns, spacing/24 apart: Extra-large, Large, Medium, Small and Disabled (Large).
-   Each column stacks the link with words over the icon-only link, spacing/8 apart (the Mobile link-group gap), with a tag/sm/regular label
+   Each column stacks the link with words over the icon-only link, spacing/8 apart (the Mobile link-group gap), with a tag/md/regular label
    under them (spacing/8) that wraps to the column's width, so the columns stay evenly spaced.
    Social: the eight platforms, 24 x 24px, each column as wide as the longest label so the icons sit evenly; four to a row under 768px.
    Heights are fixed component/button/height-* tokens, the same on Desktop and Mobile. Square corners. Borders are drawn inside (box-shadow).
@@ -15,7 +15,7 @@
 .rvt-link-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}
 .rvt-link-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);margin:0}
 .rvt-link-item__label{display:block;align-self:stretch;contain:inline-size;margin:0;color:var(--rvt-text-default);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
 .rvt-link-social{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0;padding:0;list-style:none}
 .rvt-link-social .rvt-link-item__label{contain:none}
 @media (max-width:767px){.rvt-link-social{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}}

@@ -37,7 +37,7 @@
     "themeColors": 165,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
-    "textStyles": 83,
+    "textStyles": 79,
     "textStylesThatAreRenameOnly": 21,
     "spacing": 19,
     "shadows": 6,
@@ -461,6 +461,21 @@
       "change": "Compact header label is 14px (2026-12-27): tag/md/regular (14 / 20px), the same as Normal, was tag/sm/regular (12 / 16px). The Compact header row is now 36px tall, the same as its body rows.",
       "use": {
         "compact header label": "--rvt-font-tag-md-regular"
+      }
+    },
+    {
+      "component": "Type scale",
+      "change": "12px is only for tags (2026-12-27). Retired heading/2xs/strong and body/2xs/strong, regular and italic: nothing used them once the Switch word and the Hero – Profile tooltip moved to 14px. Removed from Figma and generated/rivet-tokens.css; old names point to the 14px styles in the aliases file. The 12px tag styles (tag/sm/*) stay.",
+      "use": {
+        "switch on/off word": "--rvt-font-heading-xs-strong",
+        "tooltip": "--rvt-font-body-xs-regular"
+      }
+    },
+    {
+      "component": "Hero – Profile",
+      "change": "Download tooltip is 14px (2026-12-27): body/xs/regular (14 / 20px), was body/2xs/regular (12 / 16px). Tooltip is 32px tall (was 28).",
+      "use": {
+        "tooltip": "--rvt-font-body-xs-regular"
       }
     }
   ],
@@ -3388,31 +3403,6 @@
             }
           },
           {
-            "name": "heading/2xs/strong",
-            "css": "--rvt-font-heading-2xs-strong",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 700,
-              "width": 110,
-              "size": 12,
-              "lineHeight": 16,
-              "ytas": 720,
-              "ytlc": 530
-            },
-            "codeToday": "--rvt-font-12-bold",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 20 vs Figma 16",
-              "weight 600 vs Figma 700",
-              "width 'expanded' vs Figma 110"
-            ],
-            "cssValue": "var(--rvt-font-weight-700) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans-heading)",
-            "alsoSet": {
-              "font-stretch": "var(--rvt-font-width-semi-expanded)",
-              "font-variation-settings": "var(--rvt-font-axes-heading)"
-            }
-          },
-          {
             "name": "body/2xl/strong",
             "css": "--rvt-font-body-2xl-strong",
             "spec": {
@@ -3900,71 +3890,6 @@
             "codeToday": "--rvt-font-14",
             "action": "rename",
             "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-sans)",
-            "alsoSet": {
-              "font-stretch": "var(--rvt-font-width-semi-expanded)"
-            }
-          },
-          {
-            "name": "body/2xs/strong",
-            "css": "--rvt-font-body-2xs-strong",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 600,
-              "width": 110,
-              "size": 12,
-              "lineHeight": 16
-            },
-            "codeToday": "--rvt-font-12-bold",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 20 vs Figma 16",
-              "width 'expanded' vs Figma 110"
-            ],
-            "cssValue": "var(--rvt-font-weight-600) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans)",
-            "alsoSet": {
-              "font-stretch": "var(--rvt-font-width-semi-expanded)"
-            }
-          },
-          {
-            "name": "body/2xs/regular",
-            "css": "--rvt-font-body-2xs-regular",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 350,
-              "width": 110,
-              "size": 12,
-              "lineHeight": 16
-            },
-            "codeToday": "--rvt-font-12-bold",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 20 vs Figma 16",
-              "weight 600 vs Figma 350",
-              "width 'expanded' vs Figma 110"
-            ],
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans)",
-            "alsoSet": {
-              "font-stretch": "var(--rvt-font-width-semi-expanded)"
-            }
-          },
-          {
-            "name": "body/2xs/italic",
-            "css": "--rvt-font-body-2xs-italic",
-            "spec": {
-              "font": "Roboto Flex",
-              "weight": 350,
-              "width": 110,
-              "size": 12,
-              "lineHeight": 16
-            },
-            "codeToday": "--rvt-font-12-bold",
-            "action": "rename + value change",
-            "valueChanges": [
-              "line-height 20 vs Figma 16",
-              "weight 600 vs Figma 350",
-              "width 'expanded' vs Figma 110"
-            ],
-            "cssValue": "italic var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-sans)",
             "alsoSet": {
               "font-stretch": "var(--rvt-font-width-semi-expanded)"
             }
