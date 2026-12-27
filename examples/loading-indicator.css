@@ -25,6 +25,7 @@
   .rvt-loading-indicator .rvt-loading-indicator__dot{transform:scale(.8);animation-name:rvt-loading-indicator-fade}
 }
 .rvt-loading-indicator-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rvt-spacing-responsive-2xl);margin:0;padding:0;list-style:none}
+/* Each column is as wide as the wider of its loader and its label, so a short loader never squeezes its label onto two lines. */
 .rvt-loading-indicator-item{display:flex;flex-direction:column;align-items:center;gap:var(--rvt-spacing-8);margin:0}
-.rvt-loading-indicator-item__label{display:block;contain:inline-size;align-self:stretch;margin:0;text-align:center;color:var(--rvt-text-default);
+.rvt-loading-indicator-item__label{display:block;white-space:nowrap;margin:0;text-align:center;color:var(--rvt-text-default);
   font:var(--rvt-font-tag-md-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
