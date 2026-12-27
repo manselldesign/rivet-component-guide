@@ -102,7 +102,7 @@ Same on every layout. Always last, in this order. Only the footer is required.
 
 - **Page title:** The person's name, as it appears on their business card
 - **Role:** Their title, plus what they cover, like "northeast Indiana"
-- **Headings:** Use their first name, like "About Jordan"
+- **Headings:** Use their first name, like "About Ava"
 - **On this page:** Link to each section heading, in order
 - **Series nav:** Previous and next people in the same group, like other counselors
 - **Heading space:** Don't add any. The layout handles it

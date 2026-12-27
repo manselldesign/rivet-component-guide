@@ -4484,9 +4484,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const TRIDENT = 'M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z';
   const avatarEl = (layout, n) => {
     const cls = `rvt-avatar rvt-avatar--${n}`;
-    if (layout === 'initials') return `<span class="${cls}" role="img" aria-label="Jordan Morgan"><span class="rvt-avatar__initials" aria-hidden="true">JM</span></span>`;
+    if (layout === 'initials') return `<span class="${cls}" role="img" aria-label="Ava Carter"><span class="rvt-avatar__initials" aria-hidden="true">AC</span></span>`;
     if (layout === 'no-image') return `<span class="${cls}" role="img" aria-label="No profile photo"><svg viewBox="7 7 27 34" aria-hidden="true" focusable="false"><path d="${TRIDENT}"/></svg></span>`;
-    return `<span class="${cls}"><img src="img/avatar-example.jpg" width="600" height="600" alt="Jordan Morgan"></span>`;
+    return `<span class="${cls}"><img src="img/avatar-example.jpg" width="600" height="600" alt="Ava Carter"></span>`;
   };
   /* rvt-badge example. Intent order follows the component: Normal, Info, Success, Warning, Danger.
      Normal uses rvt-star-12 (swappable); the others reuse the 12px Rivet glyphs in P12. Icon Only badges carry their label for screen readers. */
@@ -4524,7 +4524,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   const TABLE_APP = {
     caption: 'Admissions newsletters',
     rows: [
-      {title: 'Admit News', name: 'Jordan Morgan', email: 'jmorgan@iu.edu', photo: true, count: '2,129', status: {status: 'success', glyph: 'check', label: 'Sending'}},
+      {title: 'Admit News', name: 'Ava Carter', email: 'acarter@iu.edu', photo: true, count: '2,129', status: {status: 'success', glyph: 'check', label: 'Sending'}},
       {title: 'Family News', name: 'Priya Shah', email: 'pshah@iu.edu', initials: 'PS', count: '1,846', status: {status: 'info', glyph: 'info', label: 'Scheduled'}},
       {title: 'Aid Reminders', name: 'Marcus Lee', email: 'marclee@iu.edu', initials: 'ML', count: '3,402', status: {status: 'warning', glyph: 'minus', label: 'Paused'}},
       {title: 'Transfer Tips', name: 'Ana Ruiz', email: 'anaruiz@iu.edu', initials: 'AR', count: '517', status: {status: 'default', glyph: 'star', label: 'Draft'}}
@@ -4607,8 +4607,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* rvt-quote example. Impact holds one sentence; Compact can run to two. The photo needs no alt text: the name right under the quote names it. */
   const QUOTE_ICON = '<svg class="rvt-quote__icon" viewBox="0 0 74.67 56" aria-hidden="true" focusable="false"><path d="M10.4 0H29.6L24 25.714H32V56H0V25.714L10.4 0Z"/><path d="M53.067 0H72.267L66.667 25.714H74.667V56H42.667V25.714L53.067 0Z"/></svg>';
   const QUOTES = {
-    impact: {text: 'My research lab showed me what a biology degree can really do.', name: 'Jordan Morgan', title: 'Class of 2026, College of Arts and Sciences'},
-    compact: {text: 'My advisor helped me map every semester, so I could add a term abroad and still graduate on time. That plan made all the difference.', name: 'Jordan Morgan', title: 'Class of 2026, College of Arts and Sciences'}
+    impact: {text: 'My research lab showed me what a biology degree can really do.', name: 'Ava Carter', title: 'Class of 2026, College of Arts and Sciences'},
+    compact: {text: 'My advisor helped me map every semester, so I could add a term abroad and still graduate on time. That plan made all the difference.', name: 'Ava Carter', title: 'Class of 2026, College of Arts and Sciences'}
   };
   const quoteEl = (size, layout) => {
     const q = QUOTES[size] || QUOTES.impact;
@@ -4762,8 +4762,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       desc: 'Apply by November 1 for early action and the best chance at merit scholarships. Most students finish the application in about an hour.',
       links: ['Start your application', 'See deadlines']},
     avatar: {eyebrow: 'Advising', title: 'Meet your admissions counselor',
-      desc: 'Jordan Morgan works with students from central Indiana. Ask about campus visits, deadlines or what to send with your application.',
-      links: ['Book a meeting', 'Email Jordan']}
+      desc: 'Ava Carter works with students from central Indiana. Ask about campus visits, deadlines or what to send with your application.',
+      links: ['Book a meeting', 'Email Ava']}
   };
   const calloutMedia = layout => {
     if (layout === 'avatar') return `<span class="rvt-avatar rvt-avatar--80"><img src="img/avatar-example.jpg" width="600" height="600" alt=""></span>`;
@@ -4856,8 +4856,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
         ['Friday', '8:00am – 5:00pm'], ['Saturday', '9:00am – 12:00pm'], ['Sunday', 'Closed']],
       buttons: [{label: 'Schedule a campus visit', external: false}, {label: 'Get directions', external: true}]},
-    avatar: {tag: 'Admissions counselor', title: 'Carter Ava', address: ['940 E. Seventh St., Room 112', 'Bloomington, IN 47405'],
-      email: 'cava@iu.edu', phone: '(812) 855-0662', web: 'admissions.indiana.edu/counselors', pronouns: 'She/her',
+    avatar: {tag: 'Admissions counselor', title: 'Ava Carter', address: ['940 E. Seventh St., Room 112', 'Bloomington, IN 47405'],
+      email: 'acarter@iu.edu', phone: '(812) 855-0662', web: 'admissions.indiana.edu/counselors', pronouns: 'She/her',
       hours: [['Monday', '9:00am – 4:00pm'], ['Tuesday', '9:00am – 4:00pm'], ['Wednesday', '9:00am – 4:00pm'], ['Thursday', '9:00am – 4:00pm'],
         ['Friday', '9:00am – 12:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']],
       buttons: [{label: 'Book a meeting', external: false}, {label: 'Get directions', external: true}]}
@@ -4991,8 +4991,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* rvt-card-profile example: one person per Layout. Image reuses the avatar example photo (decorative beside the name, so its alt text is empty);
      No Image shows the IU trident avatar (also decorative); Plain has no avatar. Every optional part is shown. 16px glyphs from rivet-icons (envelope, phone, device, user). */
   const PROFILES = {
-    image: {tag: 'Office of Admissions', name: 'Jordan Morgan', role: 'Senior Admissions Counselor',
-      email: 'jmorgan@iu.edu', phone: '(812) 855-0663', web: 'admissions.indiana.edu/counselors', pronouns: 'They/them',
+    image: {tag: 'Office of Admissions', name: 'Ava Carter', role: 'Senior Admissions Counselor',
+      email: 'acarter@iu.edu', phone: '(812) 855-0663', web: 'admissions.indiana.edu/counselors', pronouns: 'She/her',
       tags: ['Campus visits', 'Transfer students', 'Scholarships', 'Central Indiana']},
     'no-image': {tag: 'Student Financial Aid', name: 'Riley Chen', role: 'Financial Aid Advisor',
       email: 'rchen@iu.edu', phone: '(812) 855-6500', web: 'studentaid.iu.edu', pronouns: 'She/her',
@@ -5574,7 +5574,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   };
   const ddIcon = name => `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">${[].concat(DD_ICON[name]).map(d => `<path d="${d}"/>`).join('')}</svg>`;
   const DD_APP = {
-    button: 'My account', name: 'Jordan Morgan', subtitle: 'jmorgan@iu.edu',
+    button: 'My account', name: 'Ava Carter', subtitle: 'acarter@iu.edu',
     groups: [
       {title: 'Classes', items: ['My courses', 'Class schedule']},
       {title: 'Money', items: ['Bursar bill', 'Financial aid']}
@@ -5672,7 +5672,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       ]
     },
     app: {
-      home: 'Indiana University Office of the Registrar, home', current: 'Registration', name: 'Office of the Registrar', initials: 'JM', person: 'Jordan Morgan',
+      home: 'Indiana University Office of the Registrar, home', current: 'Registration', name: 'Office of the Registrar', initials: 'AC', person: 'Ava Carter',
       nav: [
         {label: 'Registration', items: ['Search classes', 'Add or drop classes', 'Waitlists', 'Registration holds']},
         {label: 'My schedule'},
@@ -5864,10 +5864,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   /* rvt-hero-profile example: one admissions counselor. Layout Default or Contact (adds the details grid).
      On a real page the name is the page's h1; here it is an h3 so the dochub page keeps its own heading order. */
   const HERO_PROFILE = {
-    crumbs: [['About', 'Staff directory'], 'Jordan Morgan'], name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
-    actions: ['Schedule a meeting', 'Email Jordan'],
-    phone: '(812) 855-0661', email: 'jmorgan@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
-    hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'They/them'
+    crumbs: [['About', 'Staff directory'], 'Ava Carter'], name: 'Ava Carter', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
+    actions: ['Schedule a meeting', 'Email Ava'],
+    phone: '(812) 855-0661', email: 'acarter@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
+    hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'She/her'
   };
   P12.envelope = 'M12 1v10H0V1zM2 9h8V3H2z M11.573 3.82 6 7.72.427 3.82l1.146-1.64L6 5.28l4.427-3.1z'; // rvt-envelope-12
   /* Breadcrumbs in a hero (2026-12-01): rvt-breadcrumbs takes the eyebrow's spot on Hero – Callout and Hero – Profile, spacing/8 below.
@@ -7692,7 +7692,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
         desc: 'Pick your state, or your country if you live outside the U.S., to see who works with students from your area.'},
       grid1: {meta: 'Indiana', title: 'Counselors for Indiana students', body: 'Each counselor works with high schools in one part of the state.', cards: [
         cgPerson('1', 'Northern Indiana', 'Maya Torres', 'Admissions Counselor', 'mtorres', '(812) 555-0101', 'She/her', ['South Bend', 'Fort Wayne', 'Campus visits']),
-        cgPerson('2', 'Central Indiana', 'Jordan Morgan', 'Senior Admissions Counselor', 'jomorgan', '(812) 555-0102', 'They/them', ['Indianapolis', 'Transfer students']),
+        cgPerson('2', 'Central Indiana', 'Ava Carter', 'Senior Admissions Counselor', 'acarter', '(812) 555-0102', 'She/her', ['Indianapolis', 'Transfer students']),
         cgPerson('3', 'Southern Indiana', 'Ethan Brooks', 'Admissions Counselor', 'ebrooks', '(812) 555-0103', 'He/him', ['Evansville', 'First-generation students']),
         cgPerson('4', 'Northwest Indiana', 'Grace Kim', 'Admissions Counselor', 'gkim', '(812) 555-0104', 'She/her', ['Gary', 'Valparaiso', 'Scholarships']),
         cgPerson('5', 'East Central Indiana', 'Luis Ramirez', 'Admissions Counselor', 'lramirez', '(812) 555-0105', 'He/him', ['Muncie', 'Richmond', 'Spanish-speaking families']),
@@ -7810,11 +7810,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
      (fake person) in the Admissions section, page "Meet Your Admissions Counselors". */
   const LP_PROFILE = {
     nav: {section: 'Admissions', items: ['Admissions Paths', 'Apply', 'Class profile', 'Meet Your Admissions Counselors', 'Orientation', 'Planning for IU', 'Precollege Opportunities', 'Steps to Enroll', 'Visit IU'], current: 3},
-    hero: {crumbs: [['Admissions', 'Meet Your Admissions Counselors'], 'Jordan Morgan'], name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor, northeast Indiana',
-      actions: ['Schedule a meeting', 'Email Jordan'], phone: '(812) 555-0661', email: 'jmorgan@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
-      hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'They/them'},
-    toc: ['About Jordan', 'Schools Jordan works with', 'Meet Jordan in person'],
-    quote: ['Bring every question, even the small ones. I’d rather help you early than have you guess.', 'Jordan Morgan', 'Senior Admissions Counselor'],
+    hero: {crumbs: [['Admissions', 'Meet Your Admissions Counselors'], 'Ava Carter'], name: 'Ava Carter', credentials: 'M.Ed.', role: 'Senior Admissions Counselor, northeast Indiana',
+      actions: ['Schedule a meeting', 'Email Ava'], phone: '(812) 555-0661', email: 'acarter@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
+      hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'She/her'},
+    toc: ['About Ava', 'Schools Ava works with', 'Meet Ava in person'],
+    quote: ['Bring every question, even the small ones. I’d rather help you early than have you guess.', 'Ava Carter', 'Senior Admissions Counselor'],
     news: [
       [{tag: 'Admissions', title: 'Admitted student day returns to Memorial Stadium on March 28', iso: '2026-11-18', date: 'Nov 18, 2026', tags: []},
         'img/index-billboard-01.webp', 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.'],
@@ -7844,11 +7844,11 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <div class="wrap">${hero}</div>
       ${full ? `<section class="wrap lp-sec lp-otp"><div class="lp-narrow">${lpListHub(d.toc.map(title => ({title})), {compact: true, eyebrow: 'On this page'})}</div></section>` : ''}
       ${lpNarrow(`<div class="rvt-text-block">
-        <h2 class="rvt-text-block__h1">About Jordan</h2>
-        <p>Jordan has helped Indiana students apply to IU Bloomington for eight years. Before joining the Office of Admissions, Jordan taught high school English in Fort Wayne.</p>
-        <p>Jordan earned a master’s in higher education and student affairs from the IU School of Education, and was the first in their family to go to college.</p>
-        <h2 class="rvt-text-block__h1">Schools Jordan works with</h2>
-        <p>Jordan is your counselor if you go to high school in one of these northeast Indiana counties:</p>
+        <h2 class="rvt-text-block__h1">About Ava</h2>
+        <p>Ava has helped Indiana students apply to IU Bloomington for eight years. Before joining the Office of Admissions, Ava taught high school English in Fort Wayne.</p>
+        <p>Ava earned a master’s in higher education and student affairs from the IU School of Education, and was the first in her family to go to college.</p>
+        <h2 class="rvt-text-block__h1">Schools Ava works with</h2>
+        <p>Ava is your counselor if you go to high school in one of these northeast Indiana counties:</p>
         <ul class="rvt-list">
           <li>Allen</li>
           <li>DeKalb</li>
@@ -7861,14 +7861,14 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <section class="lp-band lp-band--quote" data-band>${lpQuote(...d.quote)}</section>
       ${lpSection(lpImageHub('single', [{src: 'img/index-list-hub.webp', alt: 'Kirkwood Avenue in downtown Bloomington at dusk, with a lit theater marquee and the courthouse dome in the distance.'}], 'Kirkwood Avenue, a short walk from campus. Photo: Indiana University'))}
       ${lpNarrow(`<div class="rvt-text-block">
-        <h2 class="rvt-text-block__h1">Meet Jordan in person</h2>
-        <p>Jordan visits high schools across northeast Indiana each fall and meets with students on campus most weekdays.</p>
+        <h2 class="rvt-text-block__h1">Meet Ava in person</h2>
+        <p>Ava visits high schools across northeast Indiana each fall and meets with students on campus most weekdays.</p>
         <h3 class="rvt-text-block__h2">High school visits</h3>
-        <p>Visits run September through November. Ask your school counselor when Jordan will be at your school.</p>
+        <p>Visits run September through November. Ask your school counselor when Ava will be at your school.</p>
         <h3 class="rvt-text-block__h2">Campus visits</h3>
-        <p>Book a campus tour, then meet with Jordan at the Office of Admissions. Meetings last 30 minutes.</p>
+        <p>Book a campus tour, then meet with Ava at the Office of Admissions. Meetings last 30 minutes.</p>
         <h3 class="rvt-text-block__h2">Online meetings</h3>
-        <p>Can’t make it to Bloomington? Meet with Jordan online, Monday through Friday.</p>
+        <p>Can’t make it to Bloomington? Meet with Ava online, Monday through Friday.</p>
       </div>`)}
       ${lpNarrow(`<div class="lp-row">${d.news.map(n => lpNews(n[0], n[1], n[2]).replace(/\s*<span class="rvt-badge rvt-card-news__featured">[\s\S]*?<\/span>/, '')).join('')}</div>`)}
       ${lpNarrow(lpSeriesNav(d.series, 'Previous and next counselors'))}
@@ -9005,7 +9005,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       {eyebrow: 'Research', title: 'Join a research lab your first year', description: 'Work beside faculty on questions that matter.', date: 'April 9, 2027', time: '3–5 p.m.', place: 'Simon Hall', jobTitle: 'Research Coordinator'},
       {eyebrow: 'Housing', title: 'Live where you learn', description: 'Residence halls put classes, dining and friends close by.', date: 'April 17, 2027', time: '9 a.m.–noon', place: 'Briscoe Quad', jobTitle: 'Housing Coordinator'}
     ];
-    const LB_NAMES = ['Jordan Morgan', 'Riley Chen', 'Sam Patel', 'Avery Brooks', 'Maya Johnson', 'Luis Ortega', 'Grace Kim', 'Noah Bennett', 'Priya Shah'];
+    const LB_NAMES = ['Ava Carter', 'Riley Chen', 'Sam Patel', 'Avery Brooks', 'Maya Johnson', 'Luis Ortega', 'Grace Kim', 'Noah Bennett', 'Priya Shah'];
     const lbStrip = html => html
       .replace(/\s*<span class="rvt-badge rvt-card[a-z-]*__(featured|badge)">[\s\S]*?<\/span>/, '')
       .replace(/\s*<ul class="rvt-card__list">\s*<\/ul>/, '').replace(/\s*<ul class="rvt-card__tags"[^>]*>\s*<\/ul>/, '')
