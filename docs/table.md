@@ -110,7 +110,7 @@ App type parts (same on every size and device unless noted). Default text follow
 | Column widths (Desktop, Normal and Compact) | Title 200px, Owner 400px, Subscribers 200px, Status 250px, Actions fills the rest (shares of the full table). The checkbox column only takes the box's own width plus the row and cell padding on its left |
 | Cell alignment | Every cell is centred vertically |
 | User cell padding (Mobile Normal) | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right |
-| User avatar | 32 × 32px, `spacing/8` (8px) gap to the name |
+| User avatar | Normal 40 × 40px, Compact 32 × 32px; `spacing/8` (8px) gap to the name |
 | User name and email | Desktop Normal `body/sm/regular` (16 / 24px); Mobile and Compact `body/xs/regular` (14 / 20px); `text/default`; email can be turned off |
 | Status | `rvt-badge` (Normal, Strong) |
 | Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon-color/strong`, `spacing/12` (12px) apart. Each is a button with a text label for screen readers, like "Edit Admit News"; focus is a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) |

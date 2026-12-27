@@ -3481,7 +3481,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
    header tag/sm/regular, first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
    App: cells centred vertically (Figma centres every cell). Checkbox column (20px box, no right padding: the next cell's padding is the gap);
    Desktop column widths follow Figma (Title 200, Owner 400, Subscribers 200, Status 250, Actions fills; shares of 1232px).
-   User: rvt-avatar 32px, spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart. */
+   User: rvt-avatar 40px on Normal, 32px on Compact (2026-12-27, Normal was 32), spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart. */
 .rvt-table tr>:first-child{padding-left:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
 .rvt-table tr>:last-child{padding-right:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
 .rvt-table--striped tbody tr:nth-child(even)>*{background:var(--rvt-background-tint)}
@@ -4522,10 +4522,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     ]
   };
   const tableAction = (name, label) => `<button class="rvt-table__action" type="button" aria-label="${esc(label)}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${TABLE_ICONS[name]}"/></svg></button>`;
-  const tablePerson = r => `<span class="rvt-table__person">${r.photo
-      ? `<span class="rvt-avatar rvt-avatar--32"><img src="img/avatar-example.jpg" width="600" height="600" alt=""></span>`
-      : `<span class="rvt-avatar rvt-avatar--32" aria-hidden="true"><span class="rvt-avatar__initials">${esc(r.initials)}</span></span>`}
-      <span class="rvt-table__person-text"><span>${esc(r.name)}</span><span>${esc(r.email)}</span></span></span>`;
+  const tablePerson = (r, size) => { const av = size === 'compact' ? 32 : 40; return `<span class="rvt-table__person">${r.photo
+      ? `<span class="rvt-avatar rvt-avatar--${av}"><img src="img/avatar-example.jpg" width="600" height="600" alt=""></span>`
+      : `<span class="rvt-avatar rvt-avatar--${av}" aria-hidden="true"><span class="rvt-avatar__initials">${esc(r.initials)}</span></span>`}
+      <span class="rvt-table__person-text"><span>${esc(r.name)}</span><span>${esc(r.email)}</span></span></span>`; };
   let tableUid = 0;
   const tableEl = (type, size, striped) => {
     const cls = `rvt-table${type === 'app' ? ' rvt-table--app' : ''}${size === 'compact' ? ' rvt-table--compact' : ''}${striped ? ' rvt-table--striped' : ''}`;
@@ -4552,7 +4552,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <tbody>${t.rows.map(r => `<tr>
         <td class="rvt-table__select"><input class="rvt-checkbox__input" type="checkbox" data-select-row aria-label="Select ${esc(r.title)}"></td>
         <th scope="row">${esc(r.title)}</th>
-        <td class="rvt-table__user">${tablePerson(r)}</td>
+        <td class="rvt-table__user">${tablePerson(r, size)}</td>
         <td class="rvt-table__num">${esc(r.count)}</td>
         <td>${badgeEl(r.status, 'strong')}</td>
         <td><span class="rvt-table__actions">${tableAction('pencil', `Edit ${r.title}`)}${tableAction('trash', `Delete ${r.title}`)}${tableAction('ellipsis', `More actions for ${r.title}`)}</span></td>
