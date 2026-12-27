@@ -13,7 +13,7 @@ Stacks headings, text and other rows in a section with one simple spacing rule, 
 
 - Body content on Details and Profile Details pages, inside the 920px text width
 - One section that mixes headings, text and lists with other components, like a table or a quote
-- When editors need to add, remove or reorder rows without choosing any spacing
+- Editors need to add, remove or reorder rows without picking any spacing
 
 ## When not to use it
 

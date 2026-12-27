@@ -9,22 +9,22 @@ An on/off control for a setting that takes effect the moment someone flips it.
 - Display settings in a web app
 
 ## When to use it
-- Use it for a setting that saves right away, like "Text me when a class is canceled"
-- Use it for one choice with two clear states, on and off
+- A setting that saves right away, like "Text me when a class is canceled"
+- One choice with two clear states, on and off
 
 ## When not to use it
-- Don't use it for answers sent with a form. Use a checkbox instead
-- Don't use it to pick one of several options. Use radio buttons instead
-- Don't use it to start an action, like submitting a request. Use a button instead
+- Answers sent with a form. Use a checkbox instead
+- Picking one of several options. Use radio buttons instead
+- Starting an action, like submitting a request. Use a button instead
 
 ## Types
 
 ### Size
-- **Medium (40px):** Use it in most settings lists
-- **Small (32px):** Use it in tighter lists, like a settings panel
-- **X-small (24px):** Use it inside tables or dense rows
+- **Medium (40px):** Most settings lists
+- **Small (32px):** Tighter lists, like a settings panel
+- **X-small (24px):** Inside tables or dense rows
 
-Size names match buttons and form fields by height, so a Medium switch lines up with a Medium text input.
+Sizes match buttons and form fields by height: a Medium switch lines up with a Medium text input.
 
 ### Intent
 - **Normal:** On turns the track green. Use it for most settings

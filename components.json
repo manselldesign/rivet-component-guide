@@ -53,7 +53,7 @@
       "name": "Button",
       "summary": "A clickable box that does something on the current page, like submitting a form, opening a menu or deleting an item.",
       "status": "ready-for-dev",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-7"
     },
     {
@@ -61,7 +61,7 @@
       "name": "Link",
       "summary": "A link that looks like a button and takes people somewhere else, like \"Apply now\" going to the application page.",
       "status": "ready-for-dev",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=14428-444"
     },
     {
@@ -94,7 +94,7 @@
       "sortAs": "Card",
       "summary": "A row of cards of one kind, with an optional intro.",
       "status": "ready-for-dev",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=15232-22129"
     },
     {
@@ -358,7 +358,7 @@
       "name": "Switch",
       "summary": "An on/off control for a setting that takes effect the moment someone flips it.",
       "status": "ready-for-dev",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=452-13074"
     },
     {
@@ -406,7 +406,7 @@
       "name": "Image hub",
       "summary": "One photo, or a group of three, that shows what a place, program or event feels like.",
       "status": "ready-for-dev",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1747-109787"
     },
     {
@@ -422,7 +422,7 @@
       "name": "Text block (internal use only)",
       "summary": "The spacing rules that stack headings, paragraphs and other components into the body of a page.",
       "status": "ready-for-dev",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=4331-11889"
     },
     {

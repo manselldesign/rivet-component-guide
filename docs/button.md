@@ -43,7 +43,7 @@ Does something on the page people are already on, in one click. Buttons never en
 
 ### Size
 
-Medium is the default. Go bigger or smaller only to match how roomy the layout is. Size names match the form fields by height, so a button next to a field uses the field's size: a Medium button sits beside a Medium text input at the same 40px.
+Medium is the default. Go bigger or smaller only to match how roomy the layout is. Next to a form field, use the field's size: a Medium button and a Medium text input are both 40px.
 
 | Size | Use it for | Example |
 | --- | --- | --- |

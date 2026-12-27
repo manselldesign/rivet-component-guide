@@ -9,7 +9,7 @@
 
 ## What it is
 
-A row of cards of one kind, with an optional intro. It gives every row of cards on a page the same setup: one kind of card, the same gaps and the same rules for wrapping, so layouts and the CMS can treat a card row as one section.
+A row of cards of one kind, with an optional intro, that layouts and the CMS treat as one section with the same gaps and wrapping every time.
 
 - Majors in an area of study, three across
 - Upcoming events or news on a Card Grid page
@@ -41,7 +41,7 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 ## Types
 
 - **2, 3 or 4 across:** even rows of same-size cards. Any card type. Cards come in full rows: 2, 4 or 6; 3, 6 or 9; 4, 8 or 12
-- **4 across is for full-width rows only:** pages with no side menu, where the row is 1280px wide or more. In narrower rows, like the Details page text column, use 2 across. Four cards then sit 2 and 2, never 3 plus 1
+- **4 across:** Full-width rows only, with no side menu and 1280px or wider. In narrower rows, like the Details page text column, use 2 across, so four cards sit 2 and 2, never 3 plus 1
 - **Dynamic (Feature cards only):** mixes one wide card with tall ones, so a short row of big highlights doesn't read like a list. 2, 3 or 4 cards
 - **Lead + list (News cards only):** one big story on the left and a short list of stories on the right. 3 or 4 cards
 

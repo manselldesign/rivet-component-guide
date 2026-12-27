@@ -16,7 +16,7 @@
       ]
     },
     tall: {
-      intro: 'Game days bring the whole campus together at <a href="#">Memorial Stadium</a>, from the first kickoff to the last play. <a href="#">Learn more about IU sports</a>.',
+      intro: 'Game days bring the whole campus together at <a href="#">Memorial Stadium</a>, from the first kickoff to the last play. <a href="#">See the football schedule</a>.',
       caption: 'Photos: Indiana University. Indiana football at Memorial Stadium.',
       main: {src: 'img/billboard-example.jpg', alt: 'An Indiana football player in a crimson number 80 jersey points ahead during a game.'},
       small: [

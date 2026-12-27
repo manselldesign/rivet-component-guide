@@ -50,7 +50,7 @@ The arrow tells people what kind of trip they're about to take. Pick the one tha
 
 ### Size
 
-Medium is the default. Go bigger or smaller only to match how roomy the layout is. Size names match Button and the form fields by height (Large 48px, Medium 40px, Small 32px, X-small 24px).
+Medium is the default. Go bigger or smaller only to match how roomy the layout is. Sizes match Button and the form fields by height.
 
 | Size | Use it for | Example |
 | --- | --- | --- |
