@@ -70,12 +70,9 @@ A large block that pairs a big image with a short title, a sentence or two and l
 
 ## Animation
 
-> [!warning] Developer review needed
-> Can this be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
-> 
-> **Why animate?** A little motion brings key parts of the page to life in a simple way. It also gets ahead of stakeholder requests to "make it move" by giving them one approved pattern.
+Motion: talk to the IU accessibility team before building it. Until then, build without it. See [Motion](#motion) in Foundations.
 
-The billboard rises into place once, as it scrolls into view. Proposed until the IU accessibility review.
+The billboard rises into place once, as it scrolls into view.
 
 | Part | Behavior |
 | --- | --- |

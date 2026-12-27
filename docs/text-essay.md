@@ -104,10 +104,7 @@ Suggestions for how this component's fields could work in the WCMS (Cascade CMS)
 
 ## Animation
 
-> [!warning] Developer review needed
-> Can this fade be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
-> 
-> **Why animate?** A little motion brings key parts of the page to life in a simple way. It also gets ahead of stakeholder requests to "make it move" by giving them one approved pattern.
+Motion: talk to the IU accessibility team before building it. Until then, build without it. See [Motion](#motion) in Foundations.
 
 The component fades in once, the first time it reaches the screen. Nothing moves, blurs or scales: only opacity changes.
 

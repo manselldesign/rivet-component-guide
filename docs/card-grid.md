@@ -86,12 +86,9 @@ A row of cards of one kind, with an optional intro. It gives every row of cards 
 
 ## Animation
 
-> [!warning] Developer review needed
-> Can this be built without doing accessibility harm? Please confirm before building it, and flag anything that should change.
-> 
-> **Why animate?** A little motion brings key parts of the page to life in a simple way. It also gets ahead of stakeholder requests to "make it move" by giving them one approved pattern.
+Motion: talk to the IU accessibility team before building it. Until then, build without it. See [Motion](#motion) in Foundations.
 
-The intro and each card rise into place once, as they scroll into view. Proposed until the IU accessibility review.
+The intro and each card rise into place once, as they scroll into view.
 
 | Part | Behavior |
 | --- | --- |

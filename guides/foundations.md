@@ -347,7 +347,15 @@ When the theme changes between two sections, each side gets `layout/section-edge
 
 ## Motion
 
-All motion is Proposed until the IU accessibility team reviews it. Each component page says what moves; the rules below apply to every page that points here.
+Motion: talk to the IU accessibility team before building it. Until then, build without it. Every component works and looks finished with no motion. Each component page says what moves; the rules below apply to every page that points here.
+
+### Why it moves
+
+| Motion | Why | Risk |
+| --- | --- | --- |
+| Hover and focus fades | Feedback: shows the pointer or keyboard is on something clickable, without a harsh color snap | Lowest: only color changes, nothing moves |
+| Card lift | Shows the whole card is clickable, not just its title | Low: the shadow changes, the card stays put |
+| Scroll reveal | Gives long pages a calm, finished feel and leads the eye down the page. It's also a built-in, accessible answer when a unit asks for "something that moves", so sites don't add heavier effects of their own (parallax, slide-ins, auto-play) | Highest: decorative and scroll-triggered |
 
 ### Hover and focus fades
 
@@ -370,6 +378,7 @@ Section intros, card grids, billboards, callouts and list hubs rise into place o
 | Reduced motion | With `prefers-reduced-motion: reduce`: nothing is hidden, and nothing moves or fades |
 | Fallbacks | Without JavaScript or `IntersectionObserver`, and when printing, everything shows at once |
 | Screen readers | Content is in the page from the start, so screen readers read it whether or not it has come in |
+| Site-wide off | One site-wide setting turns the reveal off. Everything then just shows |
 
 ## Layering
 

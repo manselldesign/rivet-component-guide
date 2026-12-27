@@ -126,6 +126,8 @@ Why each one is there:
 
 **Design decided (12/26/26):** the motion spec is final from design's side, reduced-motion versions included. Before anyone builds it, design and development talk to the IU accessibility team first. Until then, build every component without motion: everything works and looks finished without it. Build the gentle reveal so one site-wide setting turns it off (everything then just shows), so it can be dropped without rework.
 
+**Built 12/26/26:** Foundations › Motion starts with "talk to the IU accessibility team before building it; until then, build without it", has this table as "Why it moves", and a "Site-wide off" row in the scroll reveal table. The 9 animated pages point there in one line; the "Developer review needed" boxes are gone.
+
 ## Components
 
 ### OQ-17 One element for every card, one for every hero
@@ -180,7 +182,7 @@ Figma icon, sticker and social platform picks map to `name` on `<rvt-icon>` (`<r
 
 ## Not in the design yet
 
-Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering). Design decided each one on 12/26/26 (**Design decided**). Motion is in OQ-16. Build these unless you see a problem; reply with the number if you do. OQ-47 and OQ-49–51 are on the dochub spec pages now (built 12/26/26). OQ-48 (long text) and the Switch label come next.
+Things Figma didn't show (disabled and read-only states, long text, empty and loading lists, layering). Design decided each one on 12/26/26 (**Design decided**). Motion is in OQ-16. Build these unless you see a problem; reply with the number if you do. OQ-47–51 are on the dochub spec pages now (built 12/26/26), and so is the Switch label.
 
 ### OQ-47 Disabled: only where Figma has it
 Figma has a Disabled look on Button, Link, Text input, Select input, Textarea, Input group, File input, Switch, Checkbox and Radio. Nothing else has one.
@@ -194,13 +196,15 @@ Figma shows most text wrapping onto more lines. Where it showed one line that ju
 
 **Design decided:**
 - **Wraps, never cut off (as Figma shows):** Accordion, Disclosure, Dialog (it already scrolls inside when taller than the screen), Quote, Stat group, Timeline, Empty state, Dropdown menu items (the menu stays 300px wide), every field label and helper text, and the Contact card's name, office, address and pronouns.
-- **Button, stand-alone Link, Badge:** one line that grows wider. Only when it reaches the edge of its space does the text wrap onto a second line. Never cut off. A Link's arrow stays with its last word (same as news card titles). Suggested limits: Button and Link 30 characters, Badge 20. The CMS shows each limit in the help text with a live counter that turns red past it; editors can still save.
+- **Button, stand-alone Link, Badge:** one line that grows wider. Only when it reaches the edge of its space does the text wrap onto a second line. Never cut off. A Link's arrow stays with its last word (same as news card titles). Suggested limits: Button and Link 30 characters, Badge 20. The CMS shows each limit in the help text with a live counter that warns past it; editors can still save.
 - **Select input, closed field:** the chosen option stays on one line and is cut off with "…" at the field's edge. The open list shows the full text.
 - **Text fields:** typed text stays on one line and scrolls inside the field (browser default).
 - **Contact card email and website:** wrap anywhere in the address (`overflow-wrap: anywhere`), since they have no spaces.
 - **Switch:** gets a visible label above it, like Text input (same label style, optional helper text). Long labels wrap. New in Figma.
 - **No long text possible:** Calendar tile, Switch On and Off, Contact card hours.
 - **Already set:** Card – Event and Series nav titles stop at 3 lines, then "…".
+
+**Built 12/26/26:** a "Long text:" line at the top of the spec on the 17 pages that had none (Button, Link, Badge, Text input, Select input, Input group, Dropdown, Accordion, Disclosure, Dialog, Switch, Quote, Stat group, Timeline, Calendar tile, Contact card, Empty state). The CMS help and counters are on every button, link and card tag field (30 / 30 / 20 characters). The Switch label is in Figma (`Has label` / `Label`, `Has helper text` / `Helper text`), the Switch page and `component-api.json`.
 
 ### OQ-49 Read-only form fields
 Figma has no read-only look on Text input, Textarea, Select input, Input group, File input, Checkbox, Radio or Switch.

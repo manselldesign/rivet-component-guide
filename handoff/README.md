@@ -103,4 +103,4 @@ Both JSON files use the same words.
 ## What isn't final
 
 - The Figma page layouts (Index, Card Grid, Details, Profile Details, Timeline) pick up the latest components when the library is published, just before the freeze. Components and tokens are what to build from.
-- All motion is marked Proposed until the IU accessibility team weighs in.
+- Motion: talk to the IU accessibility team before building it. Until then, build every component without motion. Why each motion is there: Foundations › Motion and OQ-16.
