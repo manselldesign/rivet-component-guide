@@ -9,7 +9,7 @@ Rivet uses one size scale for all text. The base is **18px body text** on deskto
 | Reading | **18**, 20, 23, 26, 29 | About **1.125×** each step (a "major second"), rounded to whole pixels. Close steps keep long pages calm and even |
 | Display | 42, 48, 54, 68 | Bigger jumps, so display text stands clearly apart from headings. 42, 48 and 54 are 6px apart; 68 is only for the homepage hero (Hero – Statement) |
 
-**Hero titles** come in two levels: the homepage hero, `display/2xl/caps` (68 / 36), and every other page hero, `display/xl/*` (54 / 29). Each hero keeps one title size on every page, whatever the title's length. All-caps hero headlines stop at 50 characters in the CMS. Section headings, `display/md/strong` (42 / 23), sit one step below.
+**Hero titles** come in two levels: the homepage hero, `display/2xl/caps` (68 / 36), and every other page hero, `display/xl/*` (54 / 29). Each hero keeps one title size on every page, whatever the title's length. The CMS suggests 50 characters or fewer for all-caps hero headlines, and no em dashes. Section headings, `display/md/strong` (42 / 23), sit one step below.
 
 ## Line height
 - Every line height sits on a **4px grid**, so text lines up with the spacing tokens

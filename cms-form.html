@@ -221,7 +221,7 @@ main>.box{margin-bottom:16px}
       input = el(f.type === 'text' ? 'input' : 'textarea', {id, type: f.type === 'text' ? 'text' : null, 'aria-describedby': f.help ? id + '-help' : null, placeholder: f.placeholder || null});
       input.value = val ?? f.default ?? '';
       if (f.maxChars) {
-        if (f.hardLimit) input.maxLength = f.maxChars; /* hard limit: the field stops at maxChars (all-caps hero headlines) */
+        if (f.hardLimit) input.maxLength = f.maxChars; /* hard limit: the field stops at maxChars (no field uses this now: every limit is a suggestion with a counter) */
         const c = el('div', {class: 'counted'}); c.appendChild(input);
         const cnt = el('div', {class: 'counter'}); c.appendChild(cnt);
         /* Warning, not an error: editors can keep typing and still save. */

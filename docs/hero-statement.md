@@ -26,7 +26,7 @@ Opens a page with a bold headline and one to three large photos, plus an optiona
 - **Triple image:** Three square photos. Use it to show range, like students, faculty and campus
 
 ### Headline size
-One size on every page: 68px (36px on Mobile), whatever the headline's length. Keep it to 50 characters or fewer. The CMS stops at 50, because long all-caps text is hard to read
+One size on every page: 68px (36px on Mobile), whatever the headline's length. Keep it to 50 characters or fewer, because long all-caps text is hard to read
 
 ### Optional parts
 - **Metadata:** A short label above the headline, like the school or campaign name
@@ -36,7 +36,8 @@ One size on every page: 68px (36px on Mobile), whatever the headline's length. K
 - **Card:** Leave it out when there's nothing timely to feature
 
 ## Writing tips
-- **Headline:** Short and bold, 50 characters or fewer. The CMS stops at 50
+- **Headline:** Short and bold, 50 characters or fewer
+- **Dashes:** No em dashes (—) in the headline. Use a comma or a period instead
 - **Intro:** One or two sentences
 - **Buttons:** Start with a verb, like "Explore programs" or "Give now"
 - **Photos:** They run edge to edge on large screens, so small files look blurry. Use at least 2400px wide for one photo, 1200px for two, 800px for three
@@ -64,7 +65,7 @@ Disabled: none. If a button or link has no page to go to yet, leave it out; neve
 
 - **Background:** `background/default`, no bottom line
 - **Container:** text, buttons and the card sit in the centered 1488px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
-- **Headline size:** one size at any length, `display/2xl/caps`. No length check in code: the CMS field stops at 50 characters
+- **Headline size:** one size at any length, `display/2xl/caps`. No length check in code: the CMS suggests 50 characters or fewer and shows a counter
 - **Full-bleed photos:** the photo row ignores the page gutter and runs to the window's edges, up to 2560px wide, then centers. Beside the side menu it runs from the menu's edge to the window's right edge. Max 720px tall; extra width crops from the bottom. No sideways scroll
 - **Photo files:** uploads at least 2400 × 1200 (Single), 1200 × 1200 each (Double) or 800 × 800 each (Triple), matching the image production template. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
 - **Alignment:** text, buttons and metadata are centered

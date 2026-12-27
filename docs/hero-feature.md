@@ -32,7 +32,8 @@ The large banner at the top of a major page, with a wide headline and intro abov
 - **Second button:** Add it only when there's a real second action
 
 ## Writing tips
-- **Headline:** 50 characters or fewer. The CMS stops at 50, because long all-caps text is hard to read
+- **Headline:** 50 characters or fewer. Long all-caps text is hard to read
+- **Dashes:** No em dashes (—) in the headline. Use a comma or a period instead
 - **Intro:** One short paragraph
 - **List hub:** No more than 5 links
 - **Buttons:** Start with a verb, like "Plan a visit" or "Apply now"
