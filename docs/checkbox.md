@@ -33,7 +33,7 @@ Lets people pick one or more options from a list, like programs they're interest
 
 ### Options
 - **Checked and unchecked:** Each option shows its own state. Start everything unchecked unless the person chose it before
-- **Indeterminate:** Only on a "select all" box when some, not all, of its options are checked, like in a table
+- **Indeterminate:** Only on a "select all" box when some, not all, of its options are checked
 - **Hover:** The box tints under the pointer, so readers know it's clickable
 - **Description:** A short line under an option. Use it when the label alone isn't clear
 - **Disabled:** Only when an option can't be picked yet, and say why nearby

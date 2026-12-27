@@ -3488,12 +3488,7 @@ ol.rvt-list li::before,.rvt-list li ol>li::before{content:counter(rvt-list) ".";
 .rvt-table--app th,.rvt-table--app td{vertical-align:middle}
 .rvt-table .rvt-table__select{width:20px;padding-right:0;line-height:0}
 .rvt-table__select .rvt-checkbox__input{display:block;margin:0}
-.rvt-table thead .rvt-checkbox__input{border-color:var(--rvt-component-table-header-border)}
-.rvt-table thead .rvt-checkbox__input:checked,.rvt-table thead .rvt-checkbox__input:indeterminate{background:var(--rvt-component-table-header-border);border-color:var(--rvt-component-table-header-border)}
-.rvt-table thead .rvt-checkbox__input:checked::after,.rvt-table thead .rvt-checkbox__input:indeterminate::after{display:block;background:var(--rvt-component-table-header-background)}
-.rvt-table .rvt-checkbox__input:indeterminate::after{display:block;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 9H1V7H15V9Z'/%3E%3C/svg%3E")}
+/* The header cell over the checkboxes stays empty: no select-all (2026-12-26). It keeps a screen-reader-only "Select" so the column has a name. */
 .rvt-table__person{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
 .rvt-table__person-text{display:flex;flex-direction:column;min-width:0}
 .rvt-table__actions{display:flex;align-items:center;gap:var(--rvt-spacing-12)}
@@ -4547,7 +4542,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     return `<div class="rvt-table-wrap" role="region" aria-labelledby="${id}-cap" tabindex="0"><table class="${cls}">
       <caption class="sr-only" id="${id}-cap">${esc(t.caption)}${striped ? ', striped' : ''}</caption>
       <thead><tr>
-        <th scope="col" class="rvt-table__select"><input class="rvt-checkbox__input" type="checkbox" data-select-all aria-label="Select all newsletters"></th>
+        <th scope="col" class="rvt-table__select"><span class="sr-only">Select</span></th>
         <th scope="col" class="rvt-table__col-title">Newsletter</th>
         <th scope="col" class="rvt-table__col-owner">Owner</th>
         <th scope="col" class="rvt-table__col-count">Subscribers</th>
@@ -4564,13 +4559,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </tr>`).join('')}</tbody>
     </table></div>`;
   };
-  /* Select all: the header checkbox checks or clears every row; when only some rows are checked it shows a dash (indeterminate).
-     Each table on the stage works on its own. Sample actions stay on the page. */
+  /* No select-all: the header cell over the checkboxes is empty (2026-12-26). Each row checkbox works on its own. Sample actions stay on the page. */
   const wireTable = stage => stage.querySelectorAll('.rvt-table--app').forEach(table => {
-    const all = table.querySelector('[data-select-all]'), rows = [...table.querySelectorAll('[data-select-row]')];
-    const sync = () => { const n = rows.filter(r => r.checked).length; all.checked = n === rows.length; all.indeterminate = n > 0 && n < rows.length; };
-    all.addEventListener('change', () => { rows.forEach(r => { r.checked = all.checked; }); sync(); });
-    rows.forEach(r => r.addEventListener('change', sync));
     table.querySelectorAll('.rvt-table__action').forEach(b => b.addEventListener('click', e => e.preventDefault()));
   });
   /* rvt-quote example. Impact holds one sentence; Compact can run to two. The photo needs no alt text: the name right under the quote names it. */

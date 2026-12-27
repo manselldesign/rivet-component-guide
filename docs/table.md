@@ -106,7 +106,7 @@ App type parts (same on every size and device unless noted). Default text follow
 
 | Element | Spec |
 | --- | --- |
-| Checkbox | 20 × 20px box, centered vertically in its row, no right padding on its cell (the next cell's padding is the gap); header checkbox border `component/table-header/border`, body `border/strong`. Header checkbox checks or clears every row; when only some rows are checked it shows a dash (indeterminate). Checked header checkbox: `component/table-header/border` fill with a `component/table-header/background` check |
+| Checkbox | 20 × 20px box, centered vertically in its row, no right padding on its cell (the next cell's padding is the gap); border `border/strong`. Each row's checkbox works on its own; there is no select-all. The header cell above the checkboxes is empty, with a screen-reader-only label "Select" so the column still has a name |
 | Column widths (Desktop, Normal and Compact) | Title 200px, Owner 400px, Subscribers 200px, Status 250px, Actions fills the rest (shares of the full table). The checkbox column only takes the box's own width plus the row and cell padding on its left |
 | Cell alignment | Every cell is centred vertically |
 | User cell padding (Mobile Normal) | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right |
