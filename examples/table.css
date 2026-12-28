@@ -33,7 +33,9 @@
    header tag/md/regular (the same as Normal), first column body/xs/strong (every main item is a body strong style), the rest body/xs/regular.
    App: cells centred vertically (Figma centres every cell). Checkbox column (20px box, no right padding: the next cell's padding is the gap);
    Desktop column widths follow Figma (Title 200, Owner 400, Subscribers 200, Status 250, Actions fills; shares of 1232px).
-   User: rvt-avatar 40px on Normal, 32px on Compact (2026-12-27, Normal was 32), spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart. */
+   User: rvt-avatar 40px on Normal, 32px on Compact (2026-12-27, Normal was 32), spacing/8 to the name and email. Status: rvt-badge (Strong). Actions: 16px icon buttons, icon-color/strong, spacing/12 apart.
+   Tap area: each button reaches spacing/4 past its icon on every side (an invisible ::before), so it is 24x24px (WCAG 2.5.8 minimum target size)
+   with no change to the look; the 12px gap keeps neighbouring tap areas 4px apart. */
 .rvt-table tr>:first-child{padding-left:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
 .rvt-table tr>:last-child{padding-right:calc(var(--rvt-spacing-20) + var(--rvt-spacing-8))}
 .rvt-table--striped tbody tr:nth-child(even)>*{background:var(--rvt-background-tint)}
@@ -44,7 +46,8 @@
 .rvt-table__person{display:flex;align-items:center;gap:var(--rvt-spacing-8)}
 .rvt-table__person-text{display:flex;flex-direction:column;min-width:0}
 .rvt-table__actions{display:flex;align-items:center;gap:var(--rvt-spacing-12)}
-.rvt-table__action{display:block;flex:none;width:16px;height:16px;padding:0;border:0;background:none;color:var(--rvt-icon-color-strong);cursor:pointer}
+.rvt-table__action{position:relative;display:block;flex:none;width:16px;height:16px;padding:0;border:0;background:none;color:var(--rvt-icon-color-strong);cursor:pointer}
+.rvt-table__action::before{content:"";position:absolute;inset:calc(-1 * var(--rvt-spacing-4))}
 .rvt-table__action svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-table__action:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-table__num{font-variant-numeric:tabular-nums}

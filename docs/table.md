@@ -59,6 +59,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Developer:** Screen readers hear the column and row header with each cell
 - **Developer:** Sideways scrolling works with a keyboard alone
 - **Developer:** Action icons have a text label for screen readers
+- **Developer:** Each action icon has a 24 × 24px tap area, even though the icon is 16px
 
 ---
 
@@ -114,6 +115,7 @@ App type parts (same on every size and device unless noted). Default text follow
 | User name and email | Desktop Normal `body/sm/regular` (16 / 24px); Mobile and Compact `body/xs/regular` (14 / 20px); `text/default`; email can be turned off |
 | Status | `rvt-badge` (Normal, Strong) |
 | Action icons | 16px `rvt-pencil`, `rvt-trash`, ellipsis, `icon-color/strong`, `spacing/12` (12px) apart. Each is a button with a text label for screen readers, like "Edit Admit News"; focus is a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside (`focus/ring-offset`) |
+| Action icon tap area | Each button's tap area is 24 × 24px: the 16px icon plus `spacing/4` (4px) on every side, invisible (for example an empty `::before` with `inset: -4px`), so it meets the 24px minimum target size (WCAG 2.5.8) without changing the look. The 12px gap keeps neighbouring tap areas 4px apart. The focus ring stays around the 16px icon |
 | Arrow icon | 16px, `icon-color/strong` |
 
 ### Desktop and mobile
