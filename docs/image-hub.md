@@ -82,7 +82,7 @@ Disabled: none. Leave out any link with no page behind it; never show it faded.
 - **Shapes:** small images 1:1. Landscape main 2:1 across both columns. Portrait main 1:2 down both rows; its column is `calc(50% - 2px)` so the shapes stay exact at every width
 - **Position End:** the main image goes last: below the squares on Landscape, right column on Portrait
 - **Width:** fills the content container; the left edge lines up with the content. From 768px up it runs into the right margin: 40px (`spacing/responsive/md`) on full-width pages, 16px (`spacing/16`) beside side navigation
-- **Photos:** `object-fit: cover`. Files from the Image Production Template at 1x: main 1320 × 660, squares 656 × 656, portrait main 660 × 1320. Placeholders: `Fixed-aspect-ratio-spacer`
+- **Photos:** `object-fit: cover`. Files from the Image Production Template at 1x: main 1488 × 744, squares 740 × 740, portrait main 744 × 1488. Placeholders: `Fixed-aspect-ratio-spacer`
 - **No intro:** images start at the top, no space above
 
 | Element | Desktop | Mobile |
