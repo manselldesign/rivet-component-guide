@@ -32,7 +32,7 @@ Sizes 16px and under never change. Larger text shrinks so it fits a narrow scree
 | --- | --- | --- |
 | Body | Drops one step | 18 → 16, 20 → 18, 29 → 26 |
 | Heading | Settles at 20–23px | 36 → 23, 26 → 23, 23 → 20 |
-| Display and editorial | Shrinks the most, to about 55% of the desktop size; nothing is larger than 36px. `editorial/md` (29px) stays 29 | 68 → 36, 54 → 29, 48 → 29, 42 → 23, 29 → 23, 26 → 20, 23 → 20 |
+| Display and editorial | Shrinks the most, to about 55% of the desktop size; nothing is larger than 36px. `editorial/md/strong` (29px) stays 29 | 68 → 36, 54 → 29, 48 → 29, 42 → 23, 29 → 23, 26 → 20, 23 → 20 |
 | Action, tag, small text | Stays the same, except `action/xl/strong` (20 → 18). `action/xl/strong-fixed` stays 20 | 16 → 16, 14 → 14 |
 
 ## Fonts
@@ -278,8 +278,8 @@ Wide things fill the content width. Text stops at a cap so it stays easy to read
 | --- | --- | --- |
 | Full width | none (`width: 100%`) | Heroes, image hubs, card rows and grids, stat groups, the quote band, card grids, section intros |
 | Text column | `920px` (`layout/text-width`) | Text blocks, tables, list hubs, the contact card, and cards that sit with text |
-| Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in `body/base` (18px) and `body/sm` (16px) |
-| Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in `body/xs` (14px), and the form column |
+| Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in the 18px and 16px body styles (`body/base/regular`, `body/sm/regular` and their strong and italic versions) |
+| Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in the 14px body styles (`body/xs/regular` and its strong and italic versions), and the form column |
 | Forms | `640px` on the form column | Form controls and their alerts are `width: 100%` of the column |
 
 ```css
@@ -483,7 +483,7 @@ The tokens are built in three tiers. Each tier answers a different question, and
 
 | Group | Meaning | Modifiers |
 | --- | --- | --- |
-| `text/…` | Color of words | `default` body copy; `strong` headings and labels; `inverse` on dark or brand fills; `link`, `link-subtle` and `link-strong` the three link weights; `brand` identity crimson (white in the dark themes); `accent` interactive crimson (cream in the dark themes); `required` asterisks; `info`, `success`, `warning`, `danger` status copy |
+| `text/…` | Color of words | `default` body copy; `strong` headings and labels; `inverse` on dark or brand fills; `brand` identity crimson (white in the dark themes); `accent` interactive crimson (cream in the dark themes), also the default link color; `link-subtle` and `link-strong` the other two link weights; `required` asterisks; `info`, `success`, `warning`, `danger` status copy |
 | `icon/…` | Same roles as text, for glyphs | Mirrors `text`, so an icon beside a label always matches it |
 | `background/…` | Fills behind content | `default` the page; `tint` grouped areas; `strong` hover fills; `raised` cards with a shadow; `muted` the quiet dark surface; `brand` crimson fill; `inverse` dark on light, light on dark; `<status>-subtle`, `-container` and `-strong` the three strengths of each status fill |
 | `border/…` | Lines and rules | `default` dividers; `strong` inputs and emphasis; `accent` interactive outlines; `accent-strong` hover borders and, through `focus/ring-color`, the keyboard focus ring; `outline-fixed` the white 1px outline around badges, switches and filled Steps circles (same in every theme); `brand` decorative crimson rules; `on-brand` lines on crimson fills; status borders |

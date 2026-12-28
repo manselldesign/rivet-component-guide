@@ -91,13 +91,12 @@ Figma has groups code doesn't have yet: `layout/*` (page width, gutters, side me
 **Design suggests:** keep icons, stickers and graphics (they come from the Icons and Stickers Figma libraries). The rest is your call.
 
 ### OQ-14 Smooth type sizes that start from a different Mobile size
-Three of your gliding sizes start from a different Mobile value than Figma:
+Two of your gliding sizes start from a different Mobile value than Figma:
 
 | Figma token | Figma | Code |
 |---|---|---|
 | `type/size/responsive/23-36` | 23 → 36 | `--rvt-size-26-36`: 26 → 36 |
 | `type/line-height/responsive/32-56` | 32 → 56 | `--rvt-size-36-56`: 36 → 56 |
-| `type/line-height/responsive/36-56` | 36 → 56 | `--rvt-size-40-56`: 40 → 56 |
 
 **Design suggests:** Figma's values (build Figma's values until you decide).
 
