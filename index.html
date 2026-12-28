@@ -2744,7 +2744,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   }
   const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#components', items: list};
 
-  /* ---------- Status note: the one page note, shown on the Components and Layouts index pages only (2026-12-28) ----------
+  /* ---------- Status note: the one page note, shown on the Components index page only (2026-12-28; removed from Layouts at Jenn's request) ----------
      An Info alert built from the statuses in components.json / layouts.json, so it stays right when a status changes.
      Names the Working items (internal-use-only items are left out); shows nothing once no item is Working. */
   const reviewNote = (what, items) => {
@@ -2783,7 +2783,6 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.title = 'Layouts · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Layouts', intro: 'How Rivet 3 components come together into full pages.'}) + `
       <main class="layouts-index">
-        <div class="wrap lp-sec">${reviewNote('layouts', layouts)}</div>
         ${LAYOUT_GROUPS.map(g => {
           const rows = layouts.filter(c => (c.group || 'site-builder') === g.id);
           return `<section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: g.title, body: g.body}, rows.map(layoutCard), rows.length ? 'cards' : null)}</section>`;
