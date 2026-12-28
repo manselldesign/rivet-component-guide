@@ -8,9 +8,9 @@
      Hover/focus: label and arrow text/inverse-strong, no underline (prototype v1.4 A6).
    Section title: spacing/28 under the back link (title starts 92px down: 40 + 24 + 28, so in a layout it lines up with the hero breadcrumbs; 2026-12-14), body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
    Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon-color/default), then a 1px border/default line,
-     drawn inside, so each one-line item takes 44px (4px grid). Title action/sm/regular text/strong (every state stays regular weight).
+     drawn inside, so each one-line item takes 44px (4px grid). Title action/sm/regular text/strong; only the selected item is action/sm/strong (weight 600), as in the v1.3 Bloomington prototype (2026-12-28).
      Hover: text/accent + underline, chevron icon-color/accent (instant, like every link).
-     Selected (aria-current="page"): action/sm/regular text/accent + underline, no chevron; hover keeps it.
+     Selected (aria-current="page"): action/sm/strong (600) text/accent + underline, no chevron; hover keeps it.
      Focus: text/accent + underline, chevron icon-color/accent, 2px border/accent ring spacing/2 outside the item (the ring uses the border/accent token, not the text color; 2026-12-14).
      Chevron sits in a 20px line box so it centers on the label's first line; rows without one stop spacing/4 short of the edge.
    Underlines use the font's own position, 2px thick (site-wide underline rule). Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
@@ -38,6 +38,7 @@ a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev{display:none}
 .rvt-sidenav__item[aria-current="page"]{color:var(--rvt-text-accent)}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__label,.rvt-sidenav__item:hover .rvt-sidenav__label,.rvt-sidenav__item:focus-visible .rvt-sidenav__label{text-decoration:underline}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__label{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev,.rvt-sidenav__item:hover .rvt-sidenav__chev,.rvt-sidenav__item:focus-visible .rvt-sidenav__chev{fill:var(--rvt-icon-color-accent)}
 .rvt-sidenav__item:hover{color:var(--rvt-text-accent)}
 .rvt-sidenav__item:focus-visible{color:var(--rvt-text-accent)}

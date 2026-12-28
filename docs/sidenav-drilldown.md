@@ -25,7 +25,7 @@ A side menu that shows the pages in one section of a site, one level at a time, 
 
 ### Item state
 - **Default:** A page in this section
-- **Selected:** The page the reader is on. It's red and underlined so readers can see where they are. It has no arrow
+- **Selected:** The page the reader is on. It's red, bold and underlined so readers can see where they are. It has no arrow
 - **Hover:** The title turns red and underlines when a reader points at it, and the arrow turns red. A selected item stays as it is
 - **Focus:** The title turns red and underlines, with a red ring around the item for keyboard users
 
@@ -73,7 +73,7 @@ Disabled: none. Leave out pages that aren't ready. The current page shows as sel
 
 | Element | Default | Hover | Selected | Selected hover | Focus |
 | --- | --- | --- | --- | --- | --- |
-| Title | `action/sm/regular` (14 / 20px, weight 350, width 110%), `text/strong` | `action/sm/regular`, `text/accent`, underline | `action/sm/regular`, `text/accent`, underline | Same as Selected | `action/sm/regular`, `text/accent`, underline |
+| Title | `action/sm/regular` (14 / 20px, weight 350, width 110%), `text/strong` | `action/sm/regular`, `text/accent`, underline | `action/sm/strong` (14 / 20px, weight 600, width 110%), `text/accent`, underline | Same as Selected | `action/sm/regular`, `text/accent`, underline |
 | Arrow | `icon-color/strong` | `icon-color/accent` | None | None | `icon-color/accent` |
 | Ring | None | None | None | None | 2px `border/accent`, `spacing/2` (2px) outside the item |
 
@@ -105,7 +105,7 @@ The current [sandbox build](https://kind-glacier-097b57a10.7.azurestaticapps.net
 | **Item text** | 16 / 24px (`--rvt-font-16`) | `action/sm/regular` (14 / 20px) | `--rvt-font-14` |
 | **Font width** | Shows at 112.5%: Rivet core sets `--rvt-font-width-semi-expanded` to the keyword `semi-expanded` | 110% (`font/width/semi-expanded`) | `--rvt-font-width-semi-expanded: 110%` |
 | **Hover** | Tinted background (`--rvt-color-theme-background-strong`), and text drops to `--rvt-color-theme-text` | No background. Text `text/accent` with a 2px underline; arrow `icon-color/accent` | `--rvt-color-theme-accent` |
-| **Selected** | Tinted background, weight 600, no underline | No background, `action/sm/regular` (weight 350), `text/accent`, 2px underline, no arrow | `--rvt-font-14`, `--rvt-color-theme-accent` |
+| **Selected** | Tinted background, weight 600, no underline | No background, `action/sm/strong` (weight 600: keep the sandbox's bold), `text/accent`, 2px underline, no arrow | `--rvt-font-14`, `--rvt-color-theme-accent` |
 | **Focus ring** | `--rvt-color-theme-accent-strong` (`#6d0808` in Light), plus the hover background | 2px `border/accent`, `spacing/2` (2px) outside the item, no background (Light #990000, Dark and Crimson #FAF6EF) | `--rvt-color-theme-accent`, `--rvt-spacing-2` (suggested) |
 | **Title gaps** | No title yet | `spacing/28` (28px) under the back link, `spacing/12` (12px) above the title line | `--rvt-spacing-28`, `--rvt-spacing-12` (both suggested) |
 
