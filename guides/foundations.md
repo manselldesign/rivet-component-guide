@@ -424,6 +424,12 @@ Rivet has no read-only field. When someone can see a value but not change it, sh
 
 Applies to text input, textarea, select input, input group, file input, checkbox, radio and switch.
 
+### Theme
+
+Put forms in Light or Dark sections. Never use the Crimson theme for a section that holds a form. On crimson, fields turn into cream outlines and status messages lose their colors, and a form is where people most need the clearest surface.
+
+Applies to every form field, on its own or in a form. The rest of the theme rules are under Theming, above.
+
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
 

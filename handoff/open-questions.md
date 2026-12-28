@@ -4,7 +4,7 @@ Decisions that are yours to make. Each one lists what Figma has, what code has (
 
 - **How to answer:** reply with the question number (OQ-01, OQ-02 …) and your choice. Design records it here and, after you hand back, renames Figma to match.
 - **Until you decide:** build Figma's values. Names are yours either way.
-- Figma read 12/25/26. Things the design didn't show (disabled and read-only states, long text, empty and loading lists, layering, motion) are in the last section, "Not in the design yet" (OQ-47 on).
+- Figma read 12/25/26. Things the design didn't show (disabled and read-only states, long text, empty and loading lists, layering, motion) are in "Not in the design yet" (OQ-47–51). Ideas design wants your view on before anything is built are in the last section (OQ-52 on).
 
 ## Sizes and units
 
@@ -239,3 +239,19 @@ Only the Table page said how things stack. The dochub builds use 2 (header), 5 (
 | 7 | Dialog + overlay | Native `<dialog>` with `showModal()`: the browser's top layer, always above everything | top layer |
 
 **Built 12/26/26:** Foundations › Layering (`#layering`) has this table; Header, Dropdown, Dialog and Table point to it. The dochub example code uses these numbers (12/27/26).
+
+## Ideas to check with you (12/28/26)
+
+Not in the design. Build today's design; reply with the number if you have a view.
+
+### OQ-52 Breadcrumbs on phones: one line that scrolls sideways?
+Today: on phones every level shows and the trail wraps onto new lines. A 6-level trail takes 3 lines at 390px and pushes the page title down.
+
+**Design's idea:** on phones, keep the whole trail on one line that scrolls sideways, with the same scroll fade as Steps and Subnav and the current page scrolled into view. From 768px up, nothing changes.
+
+**Question for you and the IU accessibility team:** can this work well with the keyboard, screen readers and zoom? If yes, design adds it to the Breadcrumbs spec. If not, the trail keeps wrapping. Don't build it until this is answered.
+
+### OQ-53 Alert buttons (later)
+Today: a confirm that destroys something ("Delete application") uses the black Strong button. Only the dialog title is red.
+
+**Design may add later:** an alert style for Button, in the danger colors the tokens already have, for a stronger visual warning on destructive actions. Not in the design yet, so build today's Strong button. Tell design if your code already has a danger or critical button style.
