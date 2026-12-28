@@ -82,7 +82,7 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 
 - **Mobile:** same specs as Desktop
 - **Required:** labels end with an asterisk in `text/required`
-- **Status messages:** Inline `rvt-alert`, between the label and the options. Info and Success messages have a 12px close button
+- **Status messages:** Inline `rvt-alert`, right above the options, after the helper text. Info and Success messages have a 12px close button. See [Form fields](#form-fields) in Foundations
 - **Options:** native radio inputs that share one name, inside a `radiogroup` named by the label, so arrow keys move between them
 - **Disabled:** the option's circle at 40% opacity. The option text and description stay at full opacity
 - **Hover:** none
@@ -90,10 +90,11 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 | Element | Default | Inline |
 | --- | --- | --- |
 | Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `text/strong` | Same |
-| Gap between label, status message and options | `spacing/8` (8px) | Same |
+| Gap, label to the next part (helper text, status message or options) | `spacing/8` (8px) | Same |
 | Status message | Inline `rvt-alert`: `spacing/4` (4px) padding, `spacing/8` (8px) on the left beside the 4px status bar; Info and Success have a 12px close button `spacing/4` from the top right | Same |
 | Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; off by default | Same |
 | Gap, helper text to options | `spacing/4` (4px) | Same |
+| Gap around the status message | `spacing/8` (8px) above and below | Same |
 | Unchecked circle | 20 × 20px, 1px `border/strong` ring, no fill; set `spacing/2` (2px) down so it centers on the option text's first line | Same |
 | Checked circle | 1px `border/accent` ring with a 12px `background/brand` dot | Same |
 | Hover | 150ms ease-out fade. Unchecked: the circle fills with `background/tint`. Checked: the dot turns `background/accent-strong`. None when disabled | Same |
@@ -114,4 +115,4 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | --- | --- | --- | --- |
 | **Option text color** | #343c42 | `text/strong` (same as Checkbox option labels) | Darken radio labels |
 | **Group label, spacing** | Same as Checkbox | Same as Checkbox | See Checkbox rows |
-| **Status message** | No example | Alert above the options | Add status examples |
+| **Status message** | No example | Alert right above the options, after the helper text | Add status examples |

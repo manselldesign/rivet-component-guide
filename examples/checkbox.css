@@ -2,8 +2,8 @@
    index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
    Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
 /* ---------- rvt-checkbox (Checkbox page example, Developer spec checklist) ----------
-   Group: label, optional status message (the Inline rvt-alert), optional helper text, then the options. spacing/8 between the label, message and options block;
-   helper text sits spacing/4 above the options; stacked options sit spacing/12 apart (wrapped Inline rows too); with a status message the options get spacing/4 more above them (12px from the message).
+   Group: label, optional helper text, optional status message (the Inline rvt-alert), then the options. spacing/8 from the label to the rest;
+   helper text sits spacing/4 above the options; a status message gets spacing/8 above and below; stacked options sit spacing/12 apart (wrapped Inline rows too).
    Box 20px, no radius, nudged 1.5px down so it centers on the 24px label line (optical). Unchecked: 1px border/strong inside, no fill.
    Checked: background/brand, 1px border/accent, 16px rvt-check in icon-color/knockout. Disabled: the box at 40% opacity; unchecked shows the 16px rvt-minus in icon-color/strong.
    Focus: 2px focus/ring-color ring right outside the box (24px), no offset. No hover state. No separate Mobile values. */
@@ -16,6 +16,7 @@
 /* The status message keeps the Inline alert padding on every screen (the checkbox has no separate Mobile values): spacing/4, spacing/8 on the left beside the status bar. */
 .rvt-checkbox .rvt-alert--inline{padding:var(--rvt-spacing-4) var(--rvt-spacing-4) var(--rvt-spacing-4) var(--rvt-spacing-8)}
 .rvt-checkbox__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-checkbox--has-status .rvt-checkbox__content{gap:var(--rvt-spacing-8)} /* message right above the options: spacing/8 above and below it */
 .rvt-checkbox__helper{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-checkbox__options{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-12)}

@@ -18,21 +18,21 @@
     {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Which residence halls interest you?', message: 'Briscoe fills early. Add a second choice.',
       stacked: [['Briscoe', {checked: true}], ['Forest'], ['McNutt', {desc: 'Closest to the Kelley School of Business.'}], ['Teter']],
       inline: [['Briscoe', {checked: true}], ['Forest'], ['McNutt'], ['Teter']]},
-    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which terms are you applying for?', message: 'Pick at least one term to continue.',
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which terms are you applying for?', helper: 'You can apply for more than one term.', message: 'Pick at least one term to continue.',
       stacked: [['Fall'], ['Spring'], ['Summer', {desc: 'Summer classes start in May or June.'}], ['Winter']],
       inline: [['Fall'], ['Spring'], ['Summer'], ['Winter']]}
   ];
   const checkboxGroup = (g, type) => {
     const id = `cb-${type}-${g.status}`;
-    const notes = [g.message && `${id}-msg`, g.helper && `${id}-help`].filter(Boolean).join(' ');
+    const notes = [g.helper && `${id}-help`, g.message && `${id}-msg`].filter(Boolean).join(' '); // read in the order they show: helper text, then the message
     return `<div class="rvt-checkbox rvt-checkbox--${type}${g.message ? ' rvt-checkbox--has-status' : ''}" role="group" aria-labelledby="${id}-label"${notes ? ` aria-describedby="${notes}"` : ''}>
       <p class="rvt-checkbox__legend" id="${id}-label">${esc(g.label)}${g.required ? ' <span class="rvt-checkbox__required" aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : ''}</p>
-      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}" id="${id}-msg">
-        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
-        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
-      </div>` : ''}
       <div class="rvt-checkbox__content">
         ${g.helper ? `<p class="rvt-checkbox__helper" id="${id}-help">${esc(g.helper)}</p>` : ''}
+        ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}" id="${id}-msg">
+          <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
+          <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+        </div>` : ''}
         <div class="rvt-checkbox__options">${g[type === 'inline' ? 'inline' : 'stacked'].map(([label, o = {}], i) => `
           <div class="rvt-checkbox__item">
             <label class="rvt-checkbox__option"><input class="rvt-checkbox__input" type="checkbox" name="${id}"${o.checked ? ' checked' : ''}${o.disabled ? ' disabled' : ''}${o.desc ? ` aria-describedby="${id}-desc-${i}"` : ''}><span class="rvt-checkbox__label">${esc(label)}</span></label>

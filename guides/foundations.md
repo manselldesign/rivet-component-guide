@@ -405,6 +405,16 @@ The dochub examples use these numbers.
 
 ## Form fields
 
+### Order
+
+Every field stacks the same way, top to bottom: label, helper text, status message, then the field. In checkbox and radio groups, the status message sits right above the options.
+
+- **Why:** the message sits next to the answer it's about, so people see it as they reach the field. Screen readers hear the parts in the same order: point `aria-describedby` at the helper text first, then the message
+- **Spacing:** label to the next part `spacing/8` (`spacing/4` on Small fields). Helper text to the field `spacing/4`. A status message gets `spacing/8` above and below
+- **Hidden parts leave no gap:** with no helper text, the message comes right after the label. With no message, the helper text sits `spacing/4` above the field
+
+Applies to text input, textarea, select input, checkbox and radio. Input group, file input and switch have no status message.
+
 ### Width
 
 The whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.

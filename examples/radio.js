@@ -18,7 +18,7 @@
     {status: 'warning', word: 'Warning', glyph: 'minus', label: 'What will your enrollment status be?', message: 'Part-time students may get less financial aid.',
       stacked: [['Full-time', {desc: '12 or more credit hours each term.'}], ['Part-time', {checked: true}], ['Online only'], ['Not sure yet']],
       inline: [['Full-time'], ['Part-time', {checked: true}], ['Online'], ['Not sure']]},
-    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which term are you applying for?', message: 'Pick a term to continue.',
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which term are you applying for?', helper: 'Deadlines differ by term.', message: 'Pick a term to continue.',
       stacked: [['Fall 2027'], ['Spring 2028'], ['Summer 2028', {desc: 'Summer classes start in May or June.'}], ['Not sure yet']],
       inline: [['Fall'], ['Spring'], ['Summer'], ['Not sure']]}
   ];
@@ -26,16 +26,16 @@
      the status message and helper text are read with it. Danger marks the group required and invalid. */
   const radioGroup = (g, type) => {
     const id = `rd-${type}-${g.status}`;
-    const notes = [g.message && `${id}-msg`, g.helper && `${id}-help`].filter(Boolean).join(' ');
+    const notes = [g.helper && `${id}-help`, g.message && `${id}-msg`].filter(Boolean).join(' '); // read in the order they show: helper text, then the message
     return `<div class="rvt-radio-input rvt-radio-input--${type}${g.message ? ' rvt-radio-input--has-status' : ''}" role="radiogroup" aria-labelledby="${id}-label"${notes ? ` aria-describedby="${notes}"` : ''}${g.required ? ' aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>
       <p class="rvt-radio-input__legend" id="${id}-label">${esc(g.label)}${g.required ? ' <span class="rvt-radio-input__required" aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : ''}</p>
-      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
-        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
-        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
-        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
-      </div>` : ''}
       <div class="rvt-radio-input__content">
         ${g.helper ? `<p class="rvt-radio-input__helper" id="${id}-help">${esc(g.helper)}</p>` : ''}
+        ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+          <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
+          <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+          ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+        </div>` : ''}
         <div class="rvt-radio-input__options">${g[type === 'inline' ? 'inline' : 'stacked'].map(([label, o = {}], i) => `
           <div class="rvt-radio-input__item">
             <label class="rvt-radio-input__option"><input class="rvt-radio__input" type="radio" name="${id}" value="${i}"${o.checked ? ' checked' : ''}${o.disabled ? ' disabled' : ''}${o.desc ? ` aria-describedby="${id}-desc-${i}"` : ''}><span class="rvt-radio-input__label">${esc(label)}</span></label>

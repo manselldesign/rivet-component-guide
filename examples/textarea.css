@@ -2,8 +2,8 @@
    index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
    Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
 /* ---------- rvt-textarea (Textarea page example, Developer spec checklist) ----------
-   Same frame as rvt-text-input: label, optional status message (the Inline rvt-alert; Info and Success can be dismissed), helper text, then the field.
-   spacing/8 between the label, message and field block; helper text sits spacing/4 above the field.
+   Same frame as rvt-text-input: label, helper text, optional status message (the Inline rvt-alert; Info and Success can be dismissed), then the field.
+   spacing/8 from the label to the rest. Helper text sits spacing/4 above the field; a status message gets spacing/8 above and below.
    Field: fills its container (the form column sets the width, 640px in Figma), 164px tall (no token), spacing/16 on every side.
    1px component/input/border drawn inside, no fill, no radius. Value body/sm/regular component/input/text.
    Resize: readers drag the corner to make it taller (resize: vertical; never narrower or wider, so it keeps filling the form column; never shorter than 164px).
@@ -16,6 +16,7 @@
 .rvt-textarea__required{color:var(--rvt-text-required)}
 .rvt-textarea .rvt-alert--inline{padding:var(--rvt-spacing-4) var(--rvt-spacing-4) var(--rvt-spacing-4) var(--rvt-spacing-8)}
 .rvt-textarea__content{display:flex;flex-direction:column;gap:var(--rvt-spacing-4);min-width:0}
+.rvt-textarea--has-status .rvt-textarea__content{gap:var(--rvt-spacing-8)} /* message right above the field: spacing/8 above and below it */
 .rvt-textarea__helper{margin:0;color:var(--rvt-text-default);
   font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-textarea__field{position:relative;display:block;width:100%}

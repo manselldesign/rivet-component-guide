@@ -25,16 +25,16 @@
   const TEXTAREA_GRIP = 'm11.707 7.707-4 4-1.414-1.414 4-4zm-.5-4.5-8 8-1.414-1.414 8-8z'; // rvt-resize-12
   const textareaEl = g => {
     const id = `ta-${g.status}`;
-    const notes = [g.message && `${id}-msg`, `${id}-help`].filter(Boolean).join(' ');
-    return `<div class="rvt-textarea">
+    const notes = [`${id}-help`, g.message && `${id}-msg`].filter(Boolean).join(' '); // read in the order they show: helper text, then the message
+    return `<div class="rvt-textarea${g.message ? ' rvt-textarea--has-status' : ''}">
       <label class="rvt-textarea__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-textarea__required" aria-hidden="true">*</span>' : ''}</label>
-      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
-        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
-        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
-        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
-      </div>` : ''}
       <div class="rvt-textarea__content">
         <p class="rvt-textarea__helper" id="${id}-help">${esc(g.helper)}</p>
+        ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+          <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
+          <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+          ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+        </div>` : ''}
         <div class="rvt-textarea__field">
           <textarea class="rvt-textarea__input" id="${id}" aria-describedby="${notes}"${g.maxlength ? ` maxlength="${g.maxlength}"` : ''}${g.required ? ' required aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>${esc(g.value)}</textarea>
           <svg class="rvt-textarea__grip" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${TEXTAREA_GRIP}"/></svg>
@@ -50,8 +50,10 @@
       wire: stage => {
         stage.querySelectorAll('.rvt-alert__close').forEach(btn => btn.addEventListener('click', () => {
           const alert = btn.closest('.rvt-alert');
-          const field = btn.closest('.rvt-textarea').querySelector('.rvt-textarea__input');
+          const group = btn.closest('.rvt-textarea');
+          const field = group.querySelector('.rvt-textarea__input');
           alert.hidden = true;
+          group.classList.remove('rvt-textarea--has-status');
           /* The field moves up into the message's place; focus goes to the field so keyboard users keep their place. */
           field.setAttribute('aria-describedby', field.getAttribute('aria-describedby').split(' ').filter(x => x !== alert.id).join(' '));
           field.focus();

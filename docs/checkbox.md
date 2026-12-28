@@ -75,7 +75,7 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 - **Indeterminate:** set in code with `input.indeterminate = true` on a "select all" box. Screen readers announce it as "mixed"
 - **Hover:** 150ms ease-out fade. No hover when disabled
 - **Reduced motion:** hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
-- **Field parts:** label, status message, helper text and spacing match every other form field
+- **Field parts:** label, helper text, status message and spacing match every other form field. See [Form fields](#form-fields) in Foundations
 - **Mobile:** same values as Desktop
 
 | State | Fill | Border | Icon |
@@ -92,8 +92,8 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 | Element | Default | Inline |
 | --- | --- | --- |
 | Group label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), `text/strong`; asterisk `text/required`; `spacing/8` below (8px) | Same |
-| Status message | Inline `rvt-alert` between label and options; options sit `spacing/8` (8px) below it, the same as Radio | Same |
-| Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/4` below (4px); off by default | Same |
+| Status message | Inline `rvt-alert` right above the options, after the helper text; `spacing/8` (8px) above and below it, the same as Radio | Same |
+| Helper text | `body/xs/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/default`; `spacing/4` (4px) above the options, `spacing/8` (8px) above a status message; off by default | Same |
 | Options group | Stacked, `spacing/12` between options (12px) | One row, `spacing/24` between options (24px); wrapped rows `spacing/12` apart (12px) |
 | Box to label | `spacing/8` gap | Same |
 | Gap between options | `spacing/12` (12px), stacked. Inline type: `spacing/24` (24px) side by side, wrapped rows `spacing/12` apart (the same as Radio) | Same |
@@ -108,4 +108,4 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | --- | --- | --- | --- |
 | **Group label (legend)** | 16/24, 600 | `heading/sm/strong` 16/20, 700 | Line height 24->20, weight 700 |
 | **Label to options** | 12px | 8px (`spacing/8`) | Reduce |
-| **Status message** | No example | Info/Success/Warning/Danger alert above the options (32px, 12px icons) | Add status examples |
+| **Status message** | No example | Info/Success/Warning/Danger alert right above the options, after the helper text (32px) | Add status examples |

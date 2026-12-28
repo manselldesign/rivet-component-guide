@@ -75,13 +75,13 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 - **Focus:** 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the field (`focus/ring-offset`)
 - **Disabled:** the field (border, value and grip) at 40% opacity, `cursor: not-allowed`, no hover, focus or resizing. Label, helper text and status message stay at full strength
 - **Label:** `heading/sm/strong` (16 / 20px, weight 700, width 110%), `text/strong`, `text/required` asterisk
-- **Status messages:** `rvt-alert` (Inline) between the label and helper text, `spacing/8` above and below
-- **Helper text:** `body/xs/regular` (14 / 20px), `text/default`, `spacing/4` above the field
+- **Status messages:** `rvt-alert` (Inline), right above the field, after the helper text, `spacing/8` above and below. See [Form fields](#form-fields) in Foundations
+- **Helper text:** `body/xs/regular` (14 / 20px), `text/default`, `spacing/4` above the field (`spacing/8` above a status message)
 - **Mobile:** sizes don't change
 
 | Element | Value |
 | --- | --- |
-| Label to helper text, no status message | `spacing/8` (8px) |
+| Label to the next part (helper text, status message or field) | `spacing/8` (8px) |
 | Field height | 160px, no token |
 | Field padding | `spacing/12` (12px) on every side, so the text lines up with Text input and Select |
 
@@ -95,7 +95,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Label, status message, helper** | Same as Text input | Same as Text input | See Text input rows |
+| **Label, helper, status message** | Same as Text input | Same as Text input | See Text input rows |
 | **Field height** | 120px | 160px, and never shorter when resized | Taller field |
 | **Field padding** | 8px on every side | `spacing/12` (12px) on every side, so the text lines up with Text input and Select | More padding |
 | **Resize handle** | Browser default grip; resizes in both directions | 12px resize icon (rvt-resize-12); resizes taller or shorter only (`resize: vertical`), the width always fills the container | Resize vertically only. Optional: custom handle |

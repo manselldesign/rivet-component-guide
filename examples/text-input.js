@@ -22,16 +22,16 @@
      Danger marks it required and invalid. Icons are 16px Rivet glyphs (rvt-magnifying-glass, rvt-close). */
   const textInput = (g, size) => {
     const id = `ti-${size}-${g.status}`;
-    const notes = [g.message && `${id}-msg`, `${id}-help`].filter(Boolean).join(' ');
+    const notes = [`${id}-help`, g.message && `${id}-msg`].filter(Boolean).join(' '); // read in the order they show: helper text, then the message
     return `<div class="rvt-text-input rvt-text-input--${size}${g.message ? ' rvt-text-input--has-status' : ''}">
       <label class="rvt-text-input__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-text-input__required" aria-hidden="true">*</span>' : ''}</label>
-      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
-        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
-        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
-        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
-      </div>` : ''}
       <div class="rvt-text-input__content">
         <p class="rvt-text-input__helper" id="${id}-help">${esc(g.helper)}</p>
+        ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+          <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
+          <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+          ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+        </div>` : ''}
         <div class="rvt-text-input__field">
           ${g.search ? `<svg class="rvt-text-input__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${BTN_ICON.search}"/></svg>` : ''}
           <input class="rvt-text-input__input" id="${id}" type="${g.type || 'text'}" value="${esc(g.value)}" aria-describedby="${notes}"${g.inputmode ? ` inputmode="${g.inputmode}"` : ''}${g.autocomplete ? ` autocomplete="${g.autocomplete}"` : ''}${g.required ? ' required aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>

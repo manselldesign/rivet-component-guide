@@ -21,16 +21,16 @@
      The status message and helper text are read with the field; Danger marks it required and invalid. */
   const selectInput = (g, size) => {
     const id = `si-${size}-${g.status}`;
-    const notes = [g.message && `${id}-msg`, `${id}-help`].filter(Boolean).join(' ');
+    const notes = [`${id}-help`, g.message && `${id}-msg`].filter(Boolean).join(' '); // read in the order they show: helper text, then the message
     return `<div class="rvt-select-input rvt-select-input--${size}${g.message ? ' rvt-select-input--has-status' : ''}">
       <label class="rvt-select-input__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-select-input__required" aria-hidden="true">*</span>' : ''}</label>
-      ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
-        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
-        <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
-        ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
-      </div>` : ''}
       <div class="rvt-select-input__content">
         <p class="rvt-select-input__helper" id="${id}-help">${esc(g.helper)}</p>
+        ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
+          <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
+          <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
+          ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
+        </div>` : ''}
         <span class="rvt-select"><select class="rvt-select__input" id="${id}" aria-describedby="${notes}"${g.required ? ' required aria-required="true"' : ''}${g.status === 'danger' ? ' aria-invalid="true"' : ''}>${g.options.map(o => `<option>${esc(o)}</option>`).join('')}</select><span class="rvt-select__icon" aria-hidden="true">${icon('chevronDown')}</span></span>
       </div>
     </div>`;
