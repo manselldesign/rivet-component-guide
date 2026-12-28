@@ -347,6 +347,11 @@ When the theme changes between two sections, each side gets `layout/section-edge
 - Check text and borders against WCAG 2.1 AA in all three themes
 - In Figma, the theme is a variable mode set on the section frame or instance, never a "Color" option inside a component
 
+## States
+
+- **Inside another component:** a component placed in another one keeps its own hover, focus, active and disabled looks, exactly as on its own page. The outer component never restyles them. The buttons in a Dialog are Buttons, the buttons in a Timeline or Text essay are Links, and the cards in a Card grid keep each card's own hover. Each page's "States:" or "Disabled:" line names what it holds.
+- **Everything else:** disabled, read-only, empty and loading, and long text are on each component page. The full list is in `handoff/component-api.json` (`sharedRules.states`).
+
 ## Motion
 
 Motion: talk to the IU accessibility team before building it. Until then, build without it. Every component works and looks finished with no motion. Each component page says what moves; the rules below apply to every page that points here.

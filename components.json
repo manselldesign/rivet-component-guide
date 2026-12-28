@@ -94,7 +94,7 @@
       "sortAs": "Card",
       "summary": "A row of cards of one kind, with an optional intro.",
       "status": "ready-for-dev",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=15232-22129"
     },
     {
@@ -150,7 +150,7 @@
       "name": "Dialog",
       "summary": "A dialog is a small window that opens over the page to ask for a decision or a few details, like confirming a deletion or saving changes before leaving a form.",
       "status": "ready-for-dev",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-21"
     },
     {
@@ -366,7 +366,7 @@
       "name": "Table",
       "summary": "A grid of rows and columns that lets readers compare facts side by side, like tuition by program or office hours by department.",
       "status": "ready-for-dev",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-31"
     },
     {
@@ -390,7 +390,7 @@
       "name": "Text essay",
       "summary": "A text essay presents a mission, vision or editorial statement: a strong title, a few short sentences of supporting text and up to two buttons.",
       "status": "ready-for-dev",
-      "updated": "2026-12-25",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=8437-1619"
     },
     {
@@ -414,7 +414,7 @@
       "name": "Timeline",
       "summary": "A vertical line of steps or events in order, so readers can see what happens first, next and last.",
       "status": "ready-for-dev",
-      "updated": "2026-12-18",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t/Rivet-3-Components--cleaning-?node-id=1-35"
     },
     {

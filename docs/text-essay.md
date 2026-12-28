@@ -131,7 +131,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
+States: the buttons are Links and keep their own Link hover and focus looks (see [States](#states) in Foundations). Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
 
 **Shared rules**
 

@@ -66,7 +66,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll fade at the right edge appears and disappears instantly, with no transition.
 
-Disabled: none for rows, cells and action icons: leave out an action the person can't take. If a row can't be selected, leave its checkbox out.
+Disabled: none for rows, cells and action icons: leave out an action the person can't take. If a row can't be selected, leave its checkbox out. Row checkboxes keep their own Checkbox hover and focus looks (see [States](#states) in Foundations).
 
 Empty and loading, for tables filled by data: the header row always stays. Zero rows: an [Empty state](#empty-state) under the header, across all columns, with a next step like "Clear filters". Loading: a Large [Loading indicator](#loading-indicator) (48px), centered where the rows go.
 

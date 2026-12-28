@@ -55,7 +55,7 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
-Disabled: none for the dialog itself. Buttons, fields and checkboxes inside keep their own Disabled look (see [Button](#button), [Select input](#select-input), [Textarea](#textarea), [Checkbox](#checkbox)).
+Disabled: none for the dialog itself. Buttons, fields and checkboxes inside keep their own hover, focus and disabled looks (see [Button](#button), [Select input](#select-input), [Textarea](#textarea), [Checkbox](#checkbox) and [States](#states) in Foundations).
 
 Layering: open it with `showModal()`, so the dialog and its overlay sit in the browser's top layer, above everything. No `z-index`. See [Layering](#layering) in Foundations.
 

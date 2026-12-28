@@ -108,6 +108,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+States: each card keeps its own hover, focus and Disabled rules (see [Card](#card) and the other card pages), and the intro link keeps its own Link looks. The grid itself has no hover, focus or disabled state. See [States](#states) in Foundations.
+
 Empty and loading: no loading state, since the CMS publishes finished pages. With zero cards, hide the whole card grid, intro included; never leave a heading with nothing under it.
 
 ### Options at a glance

@@ -58,6 +58,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+States: the buttons are Links and keep their own Link hover and focus looks (see [Link](#link)). Nothing else in a timeline can be clicked. Disabled: none. If a button has no page to go to yet, leave it out; never show it faded. See [States](#states) in Foundations.
+
 Long text: titles, text and date lines wrap onto more lines and the card grows taller; nothing is cut off.
 
 **Shared rules**

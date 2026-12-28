@@ -83,6 +83,8 @@ Check these before the page goes live. Each one names who owns it.
 
 ## Developer spec checklist
 
+States: every field and button keeps its own hover, focus and disabled looks, as on its own page (see Field types above and [Button](#button)). The form itself has no hover, focus or disabled state. See [States](#states) and [Read-only values](#form-fields) in Foundations.
+
 **Shared rules**
 
 - **Structure:** header, optional alert, sections, then buttons. Each section has a title, an optional note and required-field note, an optional subsection title, then its fields
