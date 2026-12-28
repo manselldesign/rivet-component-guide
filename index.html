@@ -2744,13 +2744,24 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   }
   const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#components', items: list};
 
-  /* ---------- Review note: the one page note, shown on the Components and Layouts index pages only ---------- */
-  const reviewNote = what => `<div class="prose index-note">
-          <div class="rvt-alert rvt-alert--danger rvt-alert--note" role="note">
-            <div class="rvt-alert__block"><div class="rvt-alert__head"><span class="rvt-alert__badge" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P[ALERT_ICON.danger]}"/></svg></span><p class="rvt-alert__title">Everything here needs a review</p></div>
-            <p class="rvt-alert__desc">All ${what} need to be reviewed. Please check each page and its specs before you build.</p></div>
+  /* ---------- Status note: the one page note, shown on the Components and Layouts index pages only (2026-12-28) ----------
+     An Info alert built from the statuses in components.json / layouts.json, so it stays right when a status changes.
+     Names the Working items (internal-use-only items are left out); shows nothing once no item is Working. */
+  const reviewNote = (what, items) => {
+    const w = items.filter(c => c.status === 'working' && !/internal use only/i.test(c.name)).map(c => c.name).sort((a, b) => a.localeCompare(b));
+    if (!w.length) return '';
+    const all = w.length === items.length;
+    const names = w.length < 2 ? w[0] : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1];
+    const title = all ? `All ${what} are Working` : 'Ready for dev, except pages marked Working';
+    const desc = all ? 'They\u2019re in user testing and may still change slightly. Start with the Ready for dev components: they\u2019re stable now.'
+      : `${names} ${w.length === 1 ? 'is' : 'are'} in user testing and may still change slightly. Everything else is stable, so updates can start now.`;
+    return `<div class="prose index-note">
+          <div class="rvt-alert rvt-alert--info rvt-alert--note" role="note">
+            <div class="rvt-alert__block"><div class="rvt-alert__head"><span class="rvt-alert__badge" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P[ALERT_ICON.info]}"/></svg></span><p class="rvt-alert__title">${title}</p></div>
+            <p class="rvt-alert__desc">${desc}</p></div>
           </div>
         </div>`;
+  };
 
   /* ---------- Layouts index: a Card Grid Page (2026-12-26). The guide hero, the review note, then one card grid per group, built like the
      Card Grid Page layout's grids (section intro title + body, three-across card grid at the full content width). Each layout is a Plain,
@@ -2772,7 +2783,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.title = 'Layouts · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Layouts', intro: 'How Rivet 3 components come together into full pages.'}) + `
       <main class="layouts-index">
-        <div class="wrap lp-sec">${reviewNote('layouts')}</div>
+        <div class="wrap lp-sec">${reviewNote('layouts', layouts)}</div>
         ${LAYOUT_GROUPS.map(g => {
           const rows = layouts.filter(c => (c.group || 'site-builder') === g.id);
           return `<section class="wrap lp-sec lp-sec--head">${lpSectionIntro({title: g.title, body: g.body}, rows.map(layoutCard), rows.length ? 'cards' : null)}</section>`;
@@ -2827,7 +2838,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.title = 'Components · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Components', intro: 'Design notes and build specs for each Rivet 3 component.'}) + `
       <main class="wrap index">
-        ${reviewNote('components')}
+        ${reviewNote('components', list)}
         <div class="field">
           <label class="field-label" for="filter">Filter components</label>
           <input id="filter" type="search" autocomplete="off">
