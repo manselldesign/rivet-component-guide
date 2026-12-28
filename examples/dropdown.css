@@ -7,7 +7,7 @@
    focus 2px focus/ring-color, no offset.
    App: rvt-button (Strong, Large), menu 300px wide, shadow/md, spacing/12 top, spacing/8 bottom, spacing/12 between groups, spacing/16 sides on every row.
    Profile: 64px avatar, spacing/8, name heading/sm/strong, spacing/4, subtitle body/sm/regular. Group titles heading/sm/strong.
-   Header (matches the navigation prototype): the label is the page link and a 20px boxed chevron button opens the menu. The menu is a raised card:
+   Header (matches the navigation prototype): the label is the page link and a 20px boxed chevron button opens the menu (1px component/button/form-border drawn inside, the Normal button's outline). The menu is a raised card:
    shadow/sm, no border, spacing/16 between the text and every edge (2026-12-14; was spacing/24); it hugs its longest item
    and its text lines up with the label above it.
    Motion: opening fades in and moves 6px down in 300ms on cubic-bezier(.32,.08,.24,1); closing is instant. The menu keeps its own layer
@@ -22,7 +22,7 @@
 .rvt-dropdown__link:hover{text-decoration:underline}
 .rvt-dropdown__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-dropdown__chevron{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:0;
-  background:transparent;color:var(--rvt-icon-color-strong);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-default);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+  background:transparent;color:var(--rvt-icon-color-strong);box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-button-form-border);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-dropdown__chevron{position:relative}.rvt-dropdown__chevron::before{content:"";position:absolute;inset:calc(-1 * var(--rvt-spacing-4))}
 .rvt-dropdown__chevron:hover,.rvt-dropdown.is-open .rvt-dropdown__chevron{background:var(--rvt-background-tint)}
 .rvt-dropdown__chevron:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}

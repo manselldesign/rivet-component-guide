@@ -2,7 +2,7 @@
    index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
    Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
 /* ---------- rvt-tabs, Type=Contained (Tabs page, Developer spec checklist) ----------
-   Tab row: tabs share the width equally; one shared 1px border/default rule between tabs (the second tab on drops its touching border).
+   Tab row: tabs share the width equally; one shared 1px component/button/form-border rule between tabs (the Normal button's outline; the panel keeps border/default) (the second tab on drops its touching border).
    Tab: component/tabs/container-height-large (48px), spacing/responsive/xs sides, action/lg/regular text/strong, label centered.
    Selected: background/brand fill inside the border, action/lg/strong component/tabs/text-selected. Hover (unselected): background/tint fill, label unchanged.
    Focus: 2px ring (focus/ring-width) in the tab's own text color (currentColor: text/strong, or component/tabs/text-selected when selected),
@@ -14,7 +14,7 @@
 .rvt-tabs--contained{display:flex;flex-direction:column;width:100%}
 .rvt-tabs--contained .rvt-tabs__list{display:flex;margin:0;padding:0}
 .rvt-tabs__item{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;height:var(--rvt-component-tabs-container-height-large);padding:0 var(--rvt-spacing-responsive-xs);margin:0;
-  border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-strong);
+  border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-text-strong);
   font:var(--rvt-font-action-lg-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);white-space:nowrap;text-align:center;
   cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-tabs__item+.rvt-tabs__item{border-left:0}
@@ -39,7 +39,7 @@
   .rvt-tabs--contained{padding:0 var(--rvt-spacing-24)}
   .rvt-tabs--contained .rvt-tabs__list{flex-direction:column}
   .rvt-tabs__item{flex:none;width:100%;height:var(--rvt-component-tabs-container-height-medium);font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-  .rvt-tabs__item+.rvt-tabs__item{border-left:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-top:0}
+  .rvt-tabs__item+.rvt-tabs__item{border-left:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-top:0}
   .rvt-tabs__item[aria-selected="true"]{font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
   .rvt-tabs__panel{padding:var(--rvt-spacing-responsive-xs)}
 }

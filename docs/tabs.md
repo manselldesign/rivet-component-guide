@@ -85,11 +85,11 @@ Disabled: none. Every tab can be selected. If a tab has nothing to show, leave i
 | Label padding | `spacing/responsive/xs` left and right (32px Desktop, 24px Mobile) | `spacing/16` left and right (16px) |
 | Label, Large | `action/lg/regular` (16 / 24px), `text/strong` | Same |
 | Label, Medium | `action/sm/regular` (14 / 20px), `text/strong` | Same |
-| Border | 1px `border/default`, all sides | None |
+| Border | 1px `component/button/form-border` (the Normal button's outline: dark on Light, light on Dark and Crimson), all sides; one shared line between tabs. The panel below keeps `border/default` | None |
 | Corner radius | 0 | 0 |
 | Selected label | `action/lg/strong` or `action/sm/strong`, `component/tabs/text-selected` | Same |
 | Selected fill | `background/brand` | Same |
-| Hover (unselected tab) | Fill `background/tint`, label stays `text/strong`, 1px `border/default` stays. The selected tab does not change on hover | 2px label underline, no fill; label stays `text/strong`. Same in every theme, and the underline still shows in high-contrast mode. The selected tab does not change on hover |
+| Hover (unselected tab) | Fill `background/tint`, label stays `text/strong`, the 1px border stays. The selected tab does not change on hover | 2px label underline, no fill; label stays `text/strong`. Same in every theme, and the underline still shows in high-contrast mode. The selected tab does not change on hover |
 | Selection motion | Fill and label fade to the new tab, 150ms ease-out | The selected look (`background/brand` fill with the strong `component/tabs/text-selected` label) slides as one piece to the new tab with an even ease-in-out: 400ms, `cubic-bezier(0.45, 0, 0.2, 1)`. It starts gently, glides, and lands softly, with no overshoot or bounce, so the motion stays calm for people sensitive to movement. The fill matches the tab's exact edges, and the label color changes exactly where the fill passes. Build it as a copy of the labels in the selected style, laid over the tabs and cropped to the selected tab. Slide the crop by moving layers only (`transform`), not by redrawing them (avoid animating `clip-path`, `width` or `left`), so the motion stays smooth even while the page is swapping theme colors. Labels outside the fill always stay regular `text/strong`. Theme colors swap at once with the page. With reduced motion turned on, it moves straight to the new tab with no slide. |
 | Hover during a switch | Not applicable | The moment the selection changes, every tab drops its hover underline and the selected tab has no fill of its own, so only the indicator shows. Hover stays off until the slide ends and the pointer moves again. Hover only applies on devices with a mouse or trackpad, so it never sticks after a tap |
 | Focus | 2px ring (`focus/ring-width`) in the tab's own text color (`currentColor`: `text/strong`, or `component/tabs/text-selected` on the selected tab), drawn 4px inside the tab's edge (offset −6px: minus `focus/ring-width` + `spacing/4`). It never covers the tab next to it and stays clear on the selected fill in every theme | Same ring. With the sliding selected look, the selected tab's own label is `text/strong` under the slide, so set its ring to `component/tabs/text-selected`; when a tab becomes selected, the ring changes color as the slide lands (at once with reduced motion) |
@@ -118,7 +118,7 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
-| **Tab height and padding** | 57px, 16px all round | 48px (Large) / 40px (Medium), 32px sides desktop (`spacing/responsive/xs`), 1px `border/default` border | Change padding |
+| **Tab height and padding** | 57px, 16px all round | 48px (Large) / 40px (Medium), 32px sides desktop (`spacing/responsive/xs`), 1px `component/button/form-border` border | Change padding |
 | **Selected tab** | Beige fill, dark text | Crimson fill (`background/brand`), white text (`component/tabs/text-selected`), `action/lg/strong` | Make the selected tab crimson |
 | **Panel padding** | 16px | 48px desktop (`spacing/responsive/lg`), 24px mobile (`spacing/responsive/xs`) | More padding |
 | **Panel heading** | 23px, 600 | `heading/lg/strong` 23/28 (20/24 mobile), 700, `text/strong` | Weight 700 |

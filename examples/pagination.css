@@ -1,11 +1,11 @@
 /* Rivet 3 Guide: Pagination example styles (dochub page #pagination).
    index.html loads this file at the spot these rules used to sit, so the order of the rules (the cascade) is unchanged.
    Uses the --rvt- design tokens from generated/rivet-tokens.css. When you change this file, bump the ?v= on its <link> in index.html. */
-/* rvt-pagination (Developer spec checklist). Square items with a 1px border/default line, side by side in one row that wraps when it runs out of room.
+/* rvt-pagination (Developer spec checklist). Square items with a 1px component/button/form-border line (the Normal button's outline), side by side in one row that wraps when it runs out of room.
    Desktop: 32px items, spacing/4 apart, 16px icons. All text is action/sm/strong (14/20) and the icon-to-text gap is spacing/4 on both breakpoints (2026-12-10). Mobile: 32px items, spacing/4 apart, 12px icons (32 x 32 and spacing/4 on both since 2026-12-10). First and Last carry a label next to their icon. */
 .rvt-pagination__list{display:flex;flex-wrap:wrap;gap:var(--rvt-spacing-4);margin:0;padding:0;list-style:none}
 .rvt-pagination__item{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rvt-spacing-4);min-width:var(--rvt-component-button-height-small);height:var(--rvt-component-button-height-small);padding:0;
-  border:var(--rvt-border-width-thin) solid var(--rvt-border-default);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
+  border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-text-default);text-decoration:none;
   font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-pagination__item--text{padding-inline:var(--rvt-spacing-16);color:var(--rvt-text-strong)}
 .rvt-pagination__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-color-strong)}
