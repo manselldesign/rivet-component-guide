@@ -116,8 +116,8 @@ Disabled: none of its own. Its buttons keep the [Button](#button) Disabled look.
 | Gap | `spacing/4` (4px) icon to text. Icon and text top-aligned | Same |
 | Background | `background/{status}-subtle` | Same |
 | Border | `border-width/thin` (1px) `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
-| Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered (`icon-color/on-status-strong`; `icon-color/on-warning-strong` on Warning), in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
-| Message | `body/xs/regular` (14 / 20px), `text/default`, 2px top padding so the first line centers on the 24px icon, hugs its text, max width 500px | `body/xs/regular` (14 / 20px), fills the width and wraps. With a close button, max width 280px so the text clears the button |
+| Icon | 16px outline icon (`size/icon/md`), no circle behind it, centered in a 24 × 24px slot: `rvt-bell` (Normal), `rvt-info-circle` (Info), `rvt-check-circle` (Success), `rvt-minus-circle` (Warning), `rvt-exclamation-circle` (Danger). Color `icon-color/{status}` (Normal `icon-color/brand`): the status color on Light, white on Dark and Crimson. Warning uses `icon-color/warning` (charcoal on Light) because the warning orange is too faint on the cream fill (2.1:1, under the 3:1 minimum for icons). Top-aligned; it stays on the first line when the message wraps | Same |
+| Message | `body/xs/strong` (14 / 20px, weight 600), `text/default`, 2px top padding so the first line centers on the icon, hugs its text, max width 500px. Bold because the message is the whole alert: there's no title | `body/xs/strong` (14 / 20px, weight 600), fills the width and wraps. With a close button, max width 280px so the text clears the button |
 | Close button | 12px icon, `icon-color/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |
 
 ### Before and after: sandbox vs. design
@@ -144,9 +144,9 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **Buttons, Mobile** | Side by side, wrapping | Stacked, 16px apart (`spacing/16`) | Stack the buttons on Mobile |
 | **Dark theme** | Stays light (the alert resets itself to the Light theme) | Background `background/brand-subtle` (black on Dark); title, text, bullets and close icon follow their theme tokens and turn white; border and icon keep the status colors | Remove the Light theme reset so the alert follows the theme |
 | **Crimson theme** | Stays light | Background `background/brand-subtle` (darkest crimson on Crimson, not in Rivet core yet); text follows its theme tokens and turns white | Add the token, then theme the alert the same way as Dark |
-| **Inline message text** | 16 / 24px (`--rvt-font-16`) | 14 / 20px (`body/xs/regular`) | Swap the font token |
-| **Inline icon glyph** | 16px | 12px (`size/icon/sm`), centered in the 24px circle | Shrink the glyph |
-| **Inline message top padding** | None | 2px, so the first line centers on the 24px icon | Add after the font change |
+| **Inline message text** | 16 / 24px (`--rvt-font-16`) | 14 / 20px, weight 600 (`body/xs/strong`) | Swap the font token |
+| **Inline icon** | 16px | 16px outline icon (`size/icon/md`) with no circle, centered in a 24px slot: `rvt-bell`, `rvt-info-circle`, `rvt-check-circle`, `rvt-minus-circle`, `rvt-exclamation-circle`; color `icon-color/{status}` | Keep the 16px size; use the outline circle icons and the `icon-color` tokens |
+| **Inline message top padding** | None | 2px, so the first line centers on the icon | Add after the font change |
 | **Inline message max width** | None | Desktop 500px; Mobile fills the width, 280px with a close button | Add the max widths |
 | **Inline close button** | Not built | 12px close icon (`size/icon/sm`), `icon-color/strong`, 4px from top and right, Info and Success only, same hover as above | Add the close button |
 | **Inline, Dark and Crimson** | Stays light | Same theming as the Default alert | Same fix as above |

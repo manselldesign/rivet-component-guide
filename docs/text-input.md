@@ -107,16 +107,16 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 - **Width:** spans the field's full width, the same at every size
 - **Padding:** `spacing/4` (4px) on all sides. The 1px border is drawn inside, so a one-line message is 32px tall
 - **Icon to message:** `spacing/4` (4px) gap
-- **Message:** `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`
+- **Message:** `body/xs/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default`. Bold, so it stands apart from the regular-weight helper text
 - **Links:** `link/xs/regular` (14 / 20px), underlined
-- **Status icon:** 24px badge with a 12px glyph
+- **Status icon:** 16px outline icon (`size/icon/md`), no circle behind it, centered in a 24 × 24px slot
 
 | Element | Info | Success | Warning | Danger |
 | --- | --- | --- | --- | --- |
 | Background | `background/info-subtle` | `background/success-subtle` | `background/warning-subtle` | `background/danger-subtle` |
 | Border | 1px `border/info` | 1px `border/success` | 1px `border/warning` | 1px `border/danger` |
-| Icon badge | `background/info-strong` | `background/success-strong`, `border/success-fixed` outline | `background/warning-strong` | `background/danger-strong` |
-| Icon glyph | `icon-color/on-status-strong` | `icon-color/on-status-strong` | `icon-color/on-warning-strong` | `icon-color/on-status-strong` |
+| Icon | `rvt-info-circle` | `rvt-check-circle` | `rvt-minus-circle` | `rvt-exclamation-circle` |
+| Icon color | `icon-color/info` | `icon-color/success` | `icon-color/warning` (charcoal on Light) | `icon-color/danger` |
 | Close button | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | None | None |
 
 ### Before and after: sandbox vs. design
@@ -126,6 +126,6 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Label** | 14/20, 600 | `heading/sm/strong` 16/20, 700 | Larger label |
-| **Status message** | Inline message below the field (16px icon, 8px gap), field tinted (e.g. #f5fff6) with a 2px colored border | Status alert (32px, 12px icon, close button) under the label and above the helper text; the field keeps its default border | Move the message into an alert above the helper text; stop tinting the field |
+| **Status message** | Inline message below the field (16px icon, 8px gap), field tinted (e.g. #f5fff6) with a 2px colored border | Status alert (32px, 16px outline icon, close button) under the label and above the helper text; the field keeps its default border | Move the message into an alert above the helper text; stop tinting the field |
 | **Sizes** | Only 48px shown | Large 48 / Medium 40 / Small 32 (`control/height/*`, not in Rivet core yet) | Add Medium and Small |
 | **Helper text** | No example | `body/xs/regular` 14/20, 4px below the field | Add helper text example |

@@ -25,7 +25,7 @@
     return `<div class="rvt-select-input rvt-select-input--${size}${g.message ? ' rvt-select-input--has-status' : ''}">
       <label class="rvt-select-input__label" for="${id}">${esc(g.label)}${g.required ? ' <span class="rvt-select-input__required" aria-hidden="true">*</span>' : ''}</label>
       ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}${g.close ? ' has-close' : ''}" id="${id}-msg" tabindex="-1">
-        <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(g.glyph)}</span></span>
+        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
         <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
         ${g.close ? `<button class="rvt-alert__close" type="button" aria-label="Dismiss ${esc(g.word.toLowerCase())} message">${icon12('close')}</button>` : ''}
       </div>` : ''}

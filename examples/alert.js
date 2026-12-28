@@ -1,7 +1,7 @@
 /* Rivet 3 Guide: Alert example (dochub page #alert).
    Builds the example's markup (demos['alert'].html) and its behavior (.wire). A classic script, loaded by index.html after the guide's
    shared helpers and before the guide app starts; it shares their scope (no imports).
-   Uses from other files: esc (index.html); P, icon12 (index.html).
+   Uses from other files: esc (index.html); P, icon12, alertIcon (index.html).
    When you change this file, bump the ?v= on its <script> in index.html. */
   /* Intent order on this example: Normal, Info, Success, Warning, Danger (matches Figma and the Intent dropdown). Only Info and Success can be dismissed. */
   const ALERTS = [
@@ -42,7 +42,7 @@
     </div>`;
   const alertInline = a => `
     <div class="rvt-alert rvt-alert--inline rvt-alert--${a.status}${a.close ? ' has-close' : ''}" tabindex="-1">
-      <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(a.glyph)}</span></span>
+      <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(a.glyph)}</span>
       <p class="rvt-alert__message"><span class="sr-only">${esc(a.word)}: </span>${esc(a.inline)}</p>
       ${closeBtn(a, 12)}
     </div>`;

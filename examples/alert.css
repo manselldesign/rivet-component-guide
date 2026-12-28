@@ -8,17 +8,17 @@
    The 1px border/{status} is drawn inside the box (inset box-shadow), so it adds nothing to the width or height: 212px / 268px tall (Inline 32px), like the design.
    Title row: 28px status badge (16px glyph) + heading/md/strong text/{status}, spacing/8 apart; the title sits 2px down so its line centers on the badge.
    Description, list and actions indent 36px (28px badge + spacing/8), flush with the title text on Desktop and Mobile.
-   Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/4 to the text (Dec 20 2026, was spacing/8), body/xs/regular 2px down to center on the badge.
+   Inline: spacing/4 padding on all sides; a 16px outline status icon (no badge, icon-color/{status}) centered in a 24 x 24 slot (Dec 28 2026, was a 24px badge with a 12px glyph); spacing/4 to the text; body/xs/strong (Dec 28 2026, was body/xs/regular), 2px down so its first line centers on the icon.
    Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges.
    Width: every type fills its container (width:100%), never hugs its text; the parent (text column or form field, up to 640px) sets the width. */
 .rvt-alert-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
-.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-color-on-status-strong);--alert-title:var(--rvt-text-info);
+.rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-icon-color-on-status-strong);--alert-icon:var(--rvt-icon-color-info);--alert-title:var(--rvt-text-info);
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--rvt-spacing-16);width:100%;margin:0;padding:var(--rvt-spacing-24);
   background:var(--alert-bg);border:0;box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--alert-border);color:var(--rvt-text-default)}
-.rvt-alert--success{--alert-bg:var(--rvt-background-success-subtle);--alert-border:var(--rvt-border-success);--alert-badge:var(--rvt-background-success-strong);--alert-badge-border:var(--rvt-border-success-fixed);--alert-title:var(--rvt-text-success)}
-.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-icon-color-on-warning-strong);--alert-title:var(--rvt-text-warning)}
-.rvt-alert--danger{--alert-bg:var(--rvt-background-danger-subtle);--alert-border:var(--rvt-border-danger);--alert-badge:var(--rvt-background-danger-strong);--alert-title:var(--rvt-text-danger)}
-.rvt-alert--default{--alert-bg:var(--rvt-background-brand-subtle);--alert-border:var(--rvt-border-brand);--alert-badge:var(--rvt-background-brand-strong);--alert-title:var(--rvt-text-brand)}
+.rvt-alert--success{--alert-bg:var(--rvt-background-success-subtle);--alert-border:var(--rvt-border-success);--alert-badge:var(--rvt-background-success-strong);--alert-badge-border:var(--rvt-border-success-fixed);--alert-icon:var(--rvt-icon-color-success);--alert-title:var(--rvt-text-success)}
+.rvt-alert--warning{--alert-bg:var(--rvt-background-warning-subtle);--alert-border:var(--rvt-border-warning);--alert-badge:var(--rvt-background-warning-strong);--alert-glyph:var(--rvt-icon-color-on-warning-strong);--alert-icon:var(--rvt-icon-color-warning);--alert-title:var(--rvt-text-warning)}
+.rvt-alert--danger{--alert-bg:var(--rvt-background-danger-subtle);--alert-border:var(--rvt-border-danger);--alert-badge:var(--rvt-background-danger-strong);--alert-icon:var(--rvt-icon-color-danger);--alert-title:var(--rvt-text-danger)}
+.rvt-alert--default{--alert-bg:var(--rvt-background-brand-subtle);--alert-border:var(--rvt-border-brand);--alert-badge:var(--rvt-background-brand-strong);--alert-icon:var(--rvt-icon-color-brand);--alert-title:var(--rvt-text-brand)}
 .rvt-alert[hidden]{display:none}
 /* Page notes (every > [!type] callout, and the home page note) use this component and follow the page theme like everything else; undo the prose list and paragraph styles inside it. */
 .rvt-alert--note{margin:0 0 var(--rvt-spacing-24)}
@@ -62,10 +62,10 @@
 /* Inline */
 .rvt-alert--inline{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-4)}
 .rvt-alert__slot{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px}
-.rvt-alert--inline .rvt-alert__badge{width:24px;height:24px}
-.rvt-alert--inline .rvt-alert__badge svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
+/* Inline status icon: 16px outline Rivet icon, no badge. icon-color/{status} matches the old badge fill on Light and turns white on Dark and Crimson (Warning: icon-color/warning, charcoal on Light, since the orange is under 3:1 on the cream fill). */
+.rvt-alert__icon{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--alert-icon)}
 .rvt-alert__message{margin:0;padding-top:2px;max-width:500px;min-width:0;color:var(--rvt-text-default);
-  font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+  font:var(--rvt-font-body-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-alert--inline .rvt-alert__close{top:var(--rvt-spacing-4);right:var(--rvt-spacing-4);width:12px;height:12px}
 .rvt-alert--inline .rvt-alert__close::before{inset:-6px}
 @media (max-width:767px){

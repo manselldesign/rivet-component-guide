@@ -28,7 +28,7 @@
     return `<div class="rvt-checkbox rvt-checkbox--${type}${g.message ? ' rvt-checkbox--has-status' : ''}" role="group" aria-labelledby="${id}-label"${notes ? ` aria-describedby="${notes}"` : ''}>
       <p class="rvt-checkbox__legend" id="${id}-label">${esc(g.label)}${g.required ? ' <span class="rvt-checkbox__required" aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : ''}</p>
       ${g.message ? `<div class="rvt-alert rvt-alert--inline rvt-alert--${g.status}" id="${id}-msg">
-        <span class="rvt-alert__slot" aria-hidden="true"><span class="rvt-alert__badge">${icon12(g.glyph)}</span></span>
+        <span class="rvt-alert__slot" aria-hidden="true">${alertIcon(g.glyph)}</span>
         <p class="rvt-alert__message"><span class="sr-only">${esc(g.word)}: </span>${esc(g.message)}</p>
       </div>` : ''}
       <div class="rvt-checkbox__content">
