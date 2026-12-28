@@ -15,7 +15,7 @@
    Sticker: bare 148px sticker in color/brand/main centered on a 3:2 component/card/sticker-background block (Horizontal: 466 x 311 block, 154px sticker,
    as tall as the card). The block and sticker are the same in every theme. Plain: no picture.
    Text padding: spacing/responsive/xs all sides (32px) on every type above phones (Vertical and Horizontal).
-   Strong badge spacing/16 below (1px white border/outline-fixed); eyebrow tag/sm/caps card-feature/title, 2px in, spacing/8 below; title display/2xs/strong card-feature/title (23/28, 20/24 on Mobile);
+   knockout badge spacing/16 below: fill card-feature/title, text card-feature/background, so it flips with the card in every theme (white + crimson in Light, white + dark in Dark, crimson + white in Crimson; the badge's own 1px border/outline-fixed outline stays); eyebrow tag/sm/caps card-feature/title, 2px in, spacing/8 below; title display/2xs/strong card-feature/title (23/28, 20/24 on Mobile);
    description body/sm/regular card-feature/text spacing/16 above (Horizontal: up to 750px wide).
    Arrow box clearance (above phones): the last text block stops spacing/8 short of the arrow box (16px in from the right padding edge), so text never touches it.
    Arrow box: spacing/responsive/md (40 x 40) pinned to the bottom-right corner, outside the text flow, 1px card-feature/border on its top and left (drawn inside), 16px arrow in card-feature/title. Decorative.
@@ -35,7 +35,7 @@
 .rvt-card-feature__body{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:var(--cf-pad)}
 /* Keep text clear of the arrow box (2026-12-02, padding 24 all around): the last text block stops spacing/8 before the box (40 - 24 + 8 = 24px in from the padding edge), Desktop and Mobile. */
 .rvt-card-feature__body>:last-child{padding-right:calc(var(--cf-arrow) - var(--cf-pad) + var(--rvt-spacing-8))}
-.rvt-card-feature__badge{align-self:flex-start;margin:0 0 var(--rvt-spacing-16);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)}
+.rvt-card-feature__badge{--badge-bg:var(--rvt-component-card-feature-title);--badge-text:var(--rvt-component-card-feature-background);--badge-icon:var(--rvt-component-card-feature-background);align-self:flex-start;margin:0 0 var(--rvt-spacing-16);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)}
 .rvt-card-feature__eyebrow{margin:0;padding:0 0 var(--cf-eyebrow-gap) 2px;color:var(--rvt-component-card-feature-title);
   font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-card-feature__title{margin:0;color:var(--rvt-component-card-feature-title);
