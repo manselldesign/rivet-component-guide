@@ -3,7 +3,7 @@
   "file": "Rivet 3 Components (cleaning)",
   "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
  },
- "syncedAt": "2026-12-25T12:55Z",
+ "syncedAt": "2026-12-28T12:55Z",
  "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
  "variables": {
   "Foundation": {
@@ -284,13 +284,6 @@
       "Mobile": 29
      }
     },
-    "type/size/responsive/36-54": {
-     "type": "FLOAT",
-     "value": {
-      "Desktop": 54,
-      "Mobile": 36
-     }
-    },
     "type/line-height/12": {
      "type": "FLOAT",
      "value": 12
@@ -370,13 +363,6 @@
      "value": {
       "Desktop": 56,
       "Mobile": 32
-     }
-    },
-    "type/line-height/responsive/36-56": {
-     "type": "FLOAT",
-     "value": {
-      "Desktop": 56,
-      "Mobile": 36
      }
     },
     "type/paragraph-spacing/xs": {
@@ -625,6 +611,10 @@
      "type": "FLOAT",
      "value": 20
     },
+    "component/avatar/type-56": {
+     "type": "FLOAT",
+     "value": 24
+    },
     "component/avatar/type-64": {
      "type": "FLOAT",
      "value": 28
@@ -851,24 +841,6 @@
       "Mobile": 12
      }
     },
-    "component/avatar/type-56": {
-     "type": "FLOAT",
-     "value": 24
-    },
-    "type/size/responsive/36-80": {
-     "type": "FLOAT",
-     "value": {
-      "Desktop": 80,
-      "Mobile": 36
-     }
-    },
-    "type/line-height/responsive/36-80": {
-     "type": "FLOAT",
-     "value": {
-      "Desktop": 80,
-      "Mobile": 36
-     }
-    },
     "type/size/11": {
      "type": "FLOAT",
      "value": 11
@@ -884,13 +856,6 @@
     "type/line-height/17": {
      "type": "FLOAT",
      "value": 17
-    },
-    "type/line-height/responsive/32-48": {
-     "type": "FLOAT",
-     "value": {
-      "Desktop": 48,
-      "Mobile": 32
-     }
     },
     "layout/page-max": {
      "type": "FLOAT",
@@ -984,6 +949,38 @@
     "component/dropdown/header-padding-y": {
      "type": "FLOAT",
      "value": 10
+    },
+    "font/tracking/tight": {
+     "type": "FLOAT",
+     "value": -0.5
+    },
+    "type/line-height/responsive/28-36": {
+     "type": "FLOAT",
+     "value": {
+      "Desktop": 36,
+      "Mobile": 28
+     }
+    },
+    "type/size/responsive/29-54": {
+     "type": "FLOAT",
+     "value": {
+      "Desktop": 54,
+      "Mobile": 29
+     }
+    },
+    "type/size/responsive/23-42": {
+     "type": "FLOAT",
+     "value": {
+      "Desktop": 42,
+      "Mobile": 23
+     }
+    },
+    "type/line-height/responsive/28-48": {
+     "type": "FLOAT",
+     "value": {
+      "Desktop": 48,
+      "Mobile": 28
+     }
     }
    }
   },
@@ -2127,23 +2124,6 @@
   }
  },
  "textStyles": {
-  "display/3xl/caps": {
-   "fontFamily": "Roboto Flex",
-   "fontStyle": "Regular",
-   "fontSize": 80,
-   "lineHeight": 80,
-   "letterSpacing": 0,
-   "textCase": "UPPER",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/36-80",
-    "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/36-80",
-    "fontWeight": "font/weight/825"
-   },
-   "description": "Hero – Statement headline, 40 characters or fewer. 80/80 Desktop, 36/36 Mobile (type/size/responsive/36-80, type/line-height/responsive/36-80). Uppercase, slanted, extra-heavy. Longer headlines use display/2xl/caps.\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
-  },
   "display/2xl/caps": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Regular",
@@ -2172,139 +2152,121 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/36-54",
+    "fontSize": "type/size/responsive/29-54",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/36-56",
+    "lineHeight": "type/line-height/responsive/32-56",
     "fontWeight": "font/weight/825"
    },
-   "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
+   "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step). Size 29–54px, line height 32–56px.\nPage hero headlines in caps (Hero – Feature, Hero – Split). One size on every page; keep headlines to 50 characters or fewer."
   },
   "display/xl/strong": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Bold",
    "fontSize": 54,
    "lineHeight": 56,
-   "letterSpacing": 0,
+   "letterSpacing": -0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/36-54",
+    "letterSpacing": "font/tracking/tight",
+    "fontSize": "type/size/responsive/29-54",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/36-56",
+    "lineHeight": "type/line-height/responsive/32-56",
     "fontWeight": "font/weight/700"
    },
-   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 36–54px, line height 36–56px. Documented exception: 36/36 on Mobile so big headlines stay compact on small screens."
-  },
-  "display/lg/caps": {
-   "fontFamily": "Roboto Flex",
-   "fontStyle": "Bold",
-   "fontSize": 48,
-   "lineHeight": 48,
-   "letterSpacing": 0,
-   "textCase": "UPPER",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/29-48",
-    "fontFamily": "font/family/sans-display",
-    "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/32-48",
-    "fontWeight": "font/weight/825"
-   },
-   "description": "**Variable adjustments:** wght: 825, wdth: 100%, slnt: -10\nLine height: all-caps display, solid (line height equals the size, or the nearest 4px step)."
+   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nTracking: font/tracking/tight (−0.5px), like every display strong style.\nLine height: Heading track (headings, display, editorial: tighter). Size 29–54px, line height 32–56px.\nPage hero titles (Hero – Callout, Hero – Profile). One size on every page."
   },
   "display/lg/strong": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Bold",
    "fontSize": 48,
    "lineHeight": 52,
-   "letterSpacing": 0,
+   "letterSpacing": -0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/none",
+    "letterSpacing": "font/tracking/tight",
     "fontSize": "type/size/responsive/29-48",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/md",
     "lineHeight": "type/line-height/responsive/32-52",
     "fontWeight": "font/weight/700"
    },
-   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 29–48px, line height 32–52px. Documented exception: 29/32 on Mobile so big headlines stay compact on small screens."
+   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nTracking: font/tracking/tight (−0.5px), like every display strong style.\nLine height: Heading track (headings, display, editorial: tighter). Size 29–48px, line height 32–52px. Documented exception: 29/32 on Mobile so big headlines stay compact on small screens."
   },
   "display/md/strong": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Bold",
-   "fontSize": 36,
-   "lineHeight": 40,
-   "letterSpacing": 0,
+   "fontSize": 42,
+   "lineHeight": 48,
+   "letterSpacing": -0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/23-36",
+    "letterSpacing": "font/tracking/tight",
+    "fontSize": "type/size/responsive/23-42",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/28-40",
+    "lineHeight": "type/line-height/responsive/28-48",
     "fontWeight": "font/weight/700"
    },
-   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 23–36px, line height 28–40px."
+   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nTracking: font/tracking/tight (−0.5px), like every display strong style.\nLine height: Heading track (headings, display, editorial: tighter). Size 23–42px, line height 28–48px."
   },
   "display/sm/strong": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Bold",
    "fontSize": 29,
    "lineHeight": 36,
-   "letterSpacing": 0,
+   "letterSpacing": -0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/29",
+    "letterSpacing": "font/tracking/tight",
+    "fontSize": "type/size/responsive/23-29",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/36",
+    "lineHeight": "type/line-height/responsive/28-36",
     "fontWeight": "font/weight/700"
    },
-   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 29px, line height 36px."
+   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nTracking: font/tracking/tight (−0.5px), like every display strong style.\nLine height: Heading track (headings, display, editorial: tighter). Size 23–29px, line height 28–36px (Billboard and Callout titles)."
   },
   "display/xs/strong": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Bold",
    "fontSize": 26,
    "lineHeight": 32,
-   "letterSpacing": 0,
+   "letterSpacing": -0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/none",
+    "letterSpacing": "font/tracking/tight",
     "fontSize": "type/size/responsive/20-26",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/sm",
     "lineHeight": "type/line-height/responsive/24-32",
     "fontWeight": "font/weight/700"
    },
-   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 20–26px, line height 24–32px."
+   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nTracking: font/tracking/tight (−0.5px), like every display strong style.\nLine height: Heading track (headings, display, editorial: tighter). Size 20–26px, line height 24–32px."
   },
   "display/2xs/strong": {
    "fontFamily": "Roboto Flex",
    "fontStyle": "Bold",
    "fontSize": 23,
    "lineHeight": 28,
-   "letterSpacing": 0,
+   "letterSpacing": -0.5,
    "textCase": "ORIGINAL",
    "textDecoration": "NONE",
    "boundVariables": {
-    "letterSpacing": "font/tracking/none",
+    "letterSpacing": "font/tracking/tight",
     "fontSize": "type/size/responsive/20-23",
     "fontFamily": "font/family/sans-display",
     "paragraphSpacing": "type/paragraph-spacing/sm",
     "lineHeight": "type/line-height/responsive/24-28",
     "fontWeight": "font/weight/700"
    },
-   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 20–23px, line height 24–28px."
+   "description": "**Variable adjustments:** wght: 700, wdth: 100%, YTAS: 720, YTLC: 530\nTracking: font/tracking/tight (−0.5px), like every display strong style.\nLine height: Heading track (headings, display, editorial: tighter). Size 20–23px, line height 24–28px."
   },
   "heading/3xl/strong": {
    "fontFamily": "Roboto Flex",
@@ -2431,24 +2393,6 @@
     "fontWeight": "font/weight/700"
    },
    "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 14px, line height 20px."
-  },
-  "heading/2xs/strong": {
-   "fontFamily": "Roboto Flex",
-   "fontStyle": "Bold",
-   "fontSize": 12,
-   "lineHeight": 16,
-   "letterSpacing": 0,
-   "textCase": "ORIGINAL",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/12",
-    "fontFamily": "font/family/sans-heading",
-    "paragraphSpacing": "type/paragraph-spacing/sm",
-    "lineHeight": "type/line-height/16",
-    "fontWeight": "font/weight/700"
-   },
-   "description": "**Variable adjustments:** wght: 700, wdth: 110%, YTAS: 720, YTLC: 530\nLine height: Heading track (headings, display, editorial: tighter). Size 12px, line height 16px."
   },
   "body/2xl/strong": {
    "fontFamily": "Roboto Flex",
@@ -2828,60 +2772,6 @@
    },
    "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
   },
-  "body/2xs/strong": {
-   "fontFamily": "Roboto Flex",
-   "fontStyle": "SemiBold",
-   "fontSize": 12,
-   "lineHeight": 16,
-   "letterSpacing": 0,
-   "textCase": "ORIGINAL",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/12",
-    "fontFamily": "font/family/sans",
-    "paragraphSpacing": "type/paragraph-spacing/xs",
-    "lineHeight": "type/line-height/16",
-    "fontWeight": "font/weight/600"
-   },
-   "description": "**Variable adjustments:** wght: 600, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
-  },
-  "body/2xs/regular": {
-   "fontFamily": "Roboto Flex",
-   "fontStyle": "Regular",
-   "fontSize": 12,
-   "lineHeight": 16,
-   "letterSpacing": 0,
-   "textCase": "ORIGINAL",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/12",
-    "fontFamily": "font/family/sans",
-    "paragraphSpacing": "type/paragraph-spacing/xs",
-    "lineHeight": "type/line-height/16",
-    "fontWeight": "font/weight/350"
-   },
-   "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
-  },
-  "body/2xs/italic": {
-   "fontFamily": "Roboto Flex",
-   "fontStyle": "Italic",
-   "fontSize": 12,
-   "lineHeight": 16,
-   "letterSpacing": 0,
-   "textCase": "ORIGINAL",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/12",
-    "fontFamily": "font/family/sans",
-    "paragraphSpacing": "type/paragraph-spacing/xs",
-    "lineHeight": "type/line-height/16",
-    "fontWeight": "font/weight/350"
-   },
-   "description": "**Variable adjustments:** wght: 350, wdth: 110%\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
-  },
   "editorial/xl/strong": {
    "fontFamily": "Crimson Pro",
    "fontStyle": "SemiBold",
@@ -2892,31 +2782,13 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/36-54",
-    "fontFamily": "font/family/serif",
-    "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/36-56",
-    "fontWeight": "font/weight/600"
-   },
-   "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 36–54px, line height 36–56px. Documented exception: 36/36 on Mobile so big headlines stay compact on small screens."
-  },
-  "editorial/lg/strong": {
-   "fontFamily": "Crimson Pro",
-   "fontStyle": "SemiBold",
-   "fontSize": 48,
-   "lineHeight": 56,
-   "letterSpacing": 0,
-   "textCase": "ORIGINAL",
-   "textDecoration": "NONE",
-   "boundVariables": {
-    "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/29-48",
+    "fontSize": "type/size/responsive/29-54",
     "fontFamily": "font/family/serif",
     "paragraphSpacing": "type/paragraph-spacing/md",
     "lineHeight": "type/line-height/responsive/32-56",
     "fontWeight": "font/weight/600"
    },
-   "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 29–48px, line height 32–56px. Documented exception: 48/56 on Desktop, 29/32 on Mobile (Desktop: the serif needs more room than display at 48/52; Mobile: big headlines stay compact)."
+   "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Heading track (headings, display, editorial: tighter). Size 29–54px, line height 32–56px."
   },
   "editorial/md/strong": {
    "fontFamily": "Crimson Pro",
@@ -2964,13 +2836,13 @@
    "textDecoration": "UNDERLINE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "type/size/responsive/36-54",
+    "fontSize": "type/size/responsive/29-54",
     "fontFamily": "font/family/serif",
     "paragraphSpacing": "type/paragraph-spacing/md",
-    "lineHeight": "type/line-height/responsive/36-56",
+    "lineHeight": "type/line-height/responsive/32-56",
     "fontWeight": "font/weight/600"
    },
-   "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 36–54px, line height 36–56px."
+   "description": "**Variable adjustments:** none (Crimson Pro is a static font)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 29–54px, line height 32–56px."
   },
   "link/base/regular": {
    "fontFamily": "Roboto Flex",
@@ -3443,9 +3315,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-224",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-224",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3460,9 +3330,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-160",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-160",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3477,9 +3345,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-128",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-128",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3494,9 +3360,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-96",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-96",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3511,9 +3375,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-80",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-80",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3528,9 +3390,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-64",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-64",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3545,9 +3405,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-48",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-48",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
@@ -3562,9 +3420,7 @@
    "textDecoration": "NONE",
    "boundVariables": {
     "letterSpacing": "font/tracking/none",
-    "fontSize": "component/avatar/type-56",
     "fontFamily": "font/family/sans",
-    "lineHeight": "component/avatar/type-56",
     "fontWeight": "font/weight/600"
    },
    "description": "**Variable adjustments:** wght: 600\nLine height: single-line component text, line height equals the size."
