@@ -5,7 +5,8 @@
    Tab row: tabs share the width equally; one shared 1px border/default rule between tabs (the second tab on drops its touching border).
    Tab: component/tabs/container-height-large (48px), spacing/responsive/xs sides, action/lg/regular text/strong, label centered.
    Selected: background/brand fill inside the border, action/lg/strong component/tabs/text-selected. Hover (unselected): background/tint fill, label unchanged.
-   Focus: 2px focus/ring-color outline outside the tab, no offset.
+   Focus: 2px ring (focus/ring-width) in the tab's own text color (currentColor: text/strong, or component/tabs/text-selected when selected),
+   4px inside the tab's edge (offset minus focus/ring-width + spacing/4), so it never covers the next tab and stays clear on the selected fill.
    Panel: spacing/responsive/lg padding, 1px border/default left, right and bottom drawn inside (inset shadow), so it doesn't add to the size.
    Panel heading heading/lg/strong text/strong, body body/base/regular text/default, list body/sm/regular, spacing/24 between them.
    Below 768px: tabs stack full width (container-height-md, 40px; action/sm), the component gets spacing/24 sides, panel padding spacing/responsive/xs (24px).
@@ -19,7 +20,7 @@
 .rvt-tabs__item+.rvt-tabs__item{border-left:0}
 .rvt-tabs__item:not([aria-selected="true"]):hover{background:var(--rvt-background-tint)}
 .rvt-tabs__item[aria-selected="true"]{background:var(--rvt-background-brand);color:var(--rvt-component-tabs-text-selected);font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
-.rvt-tabs__item:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:calc(-1 * var(--rvt-focus-ring-width));position:relative;z-index:1}
+.rvt-tabs__item:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:calc(-1 * (var(--rvt-focus-ring-width) + var(--rvt-spacing-4)));position:relative;z-index:1}
 .rvt-tabs__panel{display:flex;flex-direction:column;gap:var(--rvt-spacing-24);padding:var(--rvt-spacing-responsive-lg);
   box-shadow:inset 1px 0 0 var(--rvt-border-default),inset -1px 0 0 var(--rvt-border-default),inset 0 -1px 0 var(--rvt-border-default)}
 .rvt-tabs__panel[hidden]{display:none}

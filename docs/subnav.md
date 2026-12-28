@@ -25,7 +25,7 @@ A row of links that moves readers between the pages in one section of a site, wi
 - **Default:** A link at rest
 - **Hover:** The thick line grows up out of the row line and the link text (and icon) turn the accent color when a reader points at it. Desktop only. The selected link doesn't change on hover
 - **Selected:** The current page. Shows a thick line under the link and stronger, accent-colored text. Mark only one link
-- **Focus:** A 2px dark ring just inside the link's edge when a keyboard user tabs to it. On the selected link it sits over the thick line
+- **Focus:** A 2px ring just inside the link, in the link's own text color, when a keyboard user tabs to it. On the selected link it sits right above the thick line
 
 ## Optional parts
 - **Icon:** A small icon before each link name, only when it helps readers recognize the pages, like Profile, Notifications and Settings in an app. Use one on every link or none
@@ -67,7 +67,7 @@ Disabled: none. Leave out any link with no page behind it; never show it faded.
 | Row line | 1px `border/default` under the whole row, under the selected line; runs past the page padding to the right edge of the screen | Same |
 | Hover | On links that aren't selected: the 4px `border/accent` line grows up from the bottom edge (200ms ease-out) and the text and icon turn `text/accent` / `icon-color/accent`; no fill. With reduced motion it changes instantly | None |
 | Scroll fade | When the row scrolls and there's more to the right, the last 64px (`spacing/64`) of the links fade out to the page (a mask, no shadow color), easing in and out over 200ms; hidden when the links fit | Same |
-| Focus | 2px `focus/ring-color` ring (`focus/ring-width`), drawn inside the link's edge (offset −2px: minus `focus/ring-width`), so it never covers the next link; on the selected link it sits over the selected line | Same |
+| Focus | 2px ring (`focus/ring-width`) in the link's own text color (`currentColor`: `text/strong`, or `text/accent` on the selected or hovered link), drawn 4px inside the link's edge (offset −6px: minus `focus/ring-width` + `spacing/4`), so it never covers the next link; on the selected link it sits right above the selected line | Same |
 | Markup | `nav` with an `aria-label`, a `ul` of links, `aria-current="page"` on the current link; icons are decorative (`aria-hidden="true"`) | Same |
 
 ### Desktop and mobile

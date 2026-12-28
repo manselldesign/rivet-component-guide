@@ -10,8 +10,9 @@
    Selected (aria-current="page"): 4px border/accent line at the bottom, inside the link's height; action/sm/strong text/accent.
    Hover (Desktop only, not on the selected link): no fill. The same 4px border/accent line grows up out of the row line (200ms ease-out, from the bottom edge)
    and the label (and icon) turn accent; it shrinks back the same way. Reduced motion: the line and color change instantly.
-   Focus: 2px focus/ring-color outline outside the link, no offset (it wraps the selected line too). The scroller gets spacing/2 padding (taken back
-   with a negative margin) so focus rings are never clipped.
+   Focus: 2px ring (focus/ring-width) in the link's own text color (currentColor: text/strong, or text/accent when selected or hovered),
+   4px inside the link's edge (offset minus focus/ring-width + spacing/4); on the selected link it sits right above the selected line.
+   The scroller keeps spacing/2 padding (taken back with a negative margin) so nothing at the row's edge is clipped.
    Scroll fade: while there's more to the right, the last spacing/64 of the row fades out (the shared table rule); it never shows when the links fit.
    Width: action styles are font/width/semi-expanded (110%), set AFTER each font shorthand. */
 #app:has(.rvt-subnav){overflow-x:clip}
@@ -38,7 +39,7 @@
   .rvt-subnav__link:not([aria-current="page"]):hover .rvt-subnav__icon{fill:var(--rvt-icon-color-accent)}
   .rvt-subnav__link:not([aria-current="page"]):hover::after{transform:none}
 }
-.rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:calc(-1 * var(--rvt-focus-ring-width));z-index:3}
+.rvt-subnav__link:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:calc(-1 * (var(--rvt-focus-ring-width) + var(--rvt-spacing-4)));z-index:3}
 /* Scroll fade: shared with tables, see "Scroll fade" in the rvt-table block. */
 @media (max-width:767px){
   .rvt-subnav__link{height:var(--rvt-component-button-height-small);padding:0 var(--rvt-spacing-16)}
