@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -476,6 +476,18 @@
       "change": "Download tooltip is 14px (2026-12-27): body/xs/regular (14 / 20px), was body/2xs/regular (12 / 16px). Tooltip is 32px tall (was 28).",
       "use": {
         "tooltip": "--rvt-font-body-xs-regular"
+      }
+    },
+    {
+      "component": "Alert",
+      "change": "Status bar (2026-12-28): every alert type has a 4px bar on its left edge, a second inset box-shadow on top of the 1px border. Light: the strong status color; Dark and Crimson: the border color. Inline padding is now 4px 4px 4px 8px so the icon clears the bar.",
+      "use": {
+        "barWidth": "--rvt-component-alert-bar-width",
+        "barNormal": "--rvt-component-alert-bar-normal",
+        "barInfo": "--rvt-component-alert-bar-info",
+        "barSuccess": "--rvt-component-alert-bar-success",
+        "barWarning": "--rvt-component-alert-bar-warning",
+        "barDanger": "--rvt-component-alert-bar-danger"
       }
     }
   ],

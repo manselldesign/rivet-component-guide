@@ -108,7 +108,8 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 
 - **Component:** `rvt-alert` (Type Inline, Breakpoint Desktop) for every intent except Normal
 - **Width:** spans the field's full width, the same at every size
-- **Padding:** `spacing/4` (4px) on all sides. The 1px border is drawn inside, so a one-line message is 32px tall
+- **Padding:** `spacing/4` (4px) top, right and bottom; `spacing/8` (8px) on the left, so the icon clears the status bar. The border and bar are drawn inside, so a one-line message is 32px tall
+- **Status bar:** 4px on the left edge, `component/alert/bar-{status}` (the strong status color on Light, the border color on Dark and Crimson). Same as every [Alert](#alert)
 - **Icon to message:** `spacing/4` (4px) gap
 - **Message:** `body/xs/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default`. Bold, so it stands apart from the regular-weight helper text
 - **Links:** `link/xs/regular` (14 / 20px), underlined

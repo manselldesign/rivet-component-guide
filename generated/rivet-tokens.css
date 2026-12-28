@@ -213,6 +213,7 @@
 	--rvt-control-height-large: 48px;
 	--rvt-component-button-height-x-small: var(--rvt-control-height-x-small); /* 24px */
 	--rvt-component-button-height-small: var(--rvt-control-height-small); /* 32px */
+	--rvt-component-alert-bar-width: 4px; /* Alert status bar on the left edge, every screen size */
 	--rvt-component-button-height-medium: var(--rvt-control-height-medium); /* 40px */
 	--rvt-component-button-height-large: var(--rvt-control-height-large); /* 48px */
 	--rvt-component-input-height-small: var(--rvt-control-height-small); /* 32px */
@@ -398,6 +399,11 @@
 	--rvt-component-hero-background: var(--rvt-color-brand-main);
 	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-base-main);
+	--rvt-component-alert-bar-danger: var(--rvt-border-danger-fixed);
+	--rvt-component-alert-bar-info: var(--rvt-border-info-fixed);
+	--rvt-component-alert-bar-normal: var(--rvt-border-brand-contrast);
+	--rvt-component-alert-bar-success: var(--rvt-border-success-fixed);
+	--rvt-component-alert-bar-warning: var(--rvt-border-warning-fixed);
 	--rvt-component-avatar-foreground: var(--rvt-color-brand-main);
 	--rvt-component-calendar-tile-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-calendar-tile-text: var(--rvt-color-brand-main);
@@ -560,6 +566,11 @@
 	--rvt-component-hero-background: var(--rvt-color-base-dark);
 	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-brand-extra-light);
+	--rvt-component-alert-bar-danger: var(--rvt-border-danger);
+	--rvt-component-alert-bar-info: var(--rvt-border-info);
+	--rvt-component-alert-bar-normal: var(--rvt-border-brand);
+	--rvt-component-alert-bar-success: var(--rvt-border-success);
+	--rvt-component-alert-bar-warning: var(--rvt-border-warning);
 	--rvt-component-avatar-foreground: var(--rvt-color-brand-main);
 	--rvt-component-calendar-tile-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-calendar-tile-text: var(--rvt-color-brand-main);
@@ -721,6 +732,11 @@
 	--rvt-component-hero-background: var(--rvt-color-brand-dark);
 	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-brand-extra-light);
+	--rvt-component-alert-bar-danger: var(--rvt-border-danger);
+	--rvt-component-alert-bar-info: var(--rvt-border-info);
+	--rvt-component-alert-bar-normal: var(--rvt-border-brand);
+	--rvt-component-alert-bar-success: var(--rvt-border-success);
+	--rvt-component-alert-bar-warning: var(--rvt-border-warning);
 	--rvt-component-avatar-foreground: var(--rvt-color-brand-main);
 	--rvt-component-calendar-tile-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-calendar-tile-text: var(--rvt-color-brand-main);
