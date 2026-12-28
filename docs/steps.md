@@ -60,6 +60,7 @@ Check these before the page goes live. Each one names who owns it.
 - **Content:** Readers know what they need before they start
 - **Content:** Labels say what each step asks for
 - **Developer:** Screen readers hear the step number, total and status
+- **Developer:** When the row scrolls, it can be scrolled with the keyboard alone
 - **Developer:** Going back a step never clears what readers entered
 - **Developer:** Readers are warned before time runs out and can ask for more
 
@@ -68,6 +69,8 @@ Check these before the page goes live. Each one names who owns it.
 ## Developer spec checklist
 
 Disabled: none. Steps not reached yet keep the unselected look; they're never faded.
+
+States: steps can't be clicked, so they have no hover or focus look; the current step is marked with `aria-current="step"`, not a link. When the Default row is too wide and scrolls, the row itself becomes one keyboard stop, named "Steps, scroll sideways" (`tabindex="0"`, `role="region"`), with the focus ring (`focus/ring-width`, `focus/ring-color`) on the row's edge and no offset. When every step fits, the row is not a keyboard stop.
 
 **Shared rules**
 
