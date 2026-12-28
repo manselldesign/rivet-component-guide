@@ -9,10 +9,10 @@
    the scroller runs out to the screen edge on Mobile, and the scroll fade shows while there's more to the right. The current step is scrolled into view on load.
    Vertical: 32px circle with spacing/4 above and below, label spacing/8 to the right (tightened from 16); a 16px 1px border/default line under each circle except the last.
    Sizes are the same on Desktop and Mobile.
-   Circle: Default background/default + 1px border/default (drawn inside); current step background/inverse (main black in Light, white in Dark and Crimson);
+   Circle: Default background/default + 1px border/default (drawn inside); current step background/brand (crimson in Light, the light brand tint in Dark and Crimson), the selected-tab fill;
    Success, Warning, Danger fill background/<status>-strong. Filled circles get the 1px border/outline-fixed outside, like badges, so they hold up on every theme.
    Steps without a status show their number; Success, Warning and Danger always show their 16px icon (rvt-check, rvt-minus, rvt-exclamation-mark),
-   so status never relies on color alone. Number text/strong, current text/inverse; icons on Success and Danger component/steps/indicator-text-fixed,
+   so status never relies on color alone. Number text/strong, current component/tabs/text-selected (the selected-tab text); icons on Success and Danger component/steps/indicator-text-fixed,
    Warning component/steps/indicator-text-warning.
    Number action/lg/regular, current action/lg/strong. Label action/sm/regular text/default, current action/sm/strong text/strong. Nothing moves. */
 /* spacing/2 padding (taken back with a negative margin) so the 1px border/outline-fixed and the focus ring are never clipped by the scroller */
@@ -34,7 +34,7 @@
 .rvt-steps__item--success .rvt-steps__marker{background:var(--rvt-background-success-strong);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);color:var(--rvt-component-steps-indicator-text-fixed)}
 .rvt-steps__item--warning .rvt-steps__marker{background:var(--rvt-background-warning-strong);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);color:var(--rvt-component-steps-indicator-text-warning)}
 .rvt-steps__item--danger .rvt-steps__marker{background:var(--rvt-background-danger-strong);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);color:var(--rvt-component-steps-indicator-text-fixed)}
-.rvt-steps__item--default[aria-current="step"] .rvt-steps__marker{background:var(--rvt-background-inverse);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);color:var(--rvt-text-inverse)}
+.rvt-steps__item--default[aria-current="step"] .rvt-steps__marker{background:var(--rvt-background-brand);box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);color:var(--rvt-component-tabs-text-selected)}
 .rvt-steps__item[aria-current="step"] .rvt-steps__marker{font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded)}
 /* Desktop: equal columns set the spacing, so the label needs no side padding; a long label wraps inside its own step (steps line up at the top, so circles never move).
    Mobile: one line, spacing/12 sides, and the scrolling columns are as wide as the widest step. */
