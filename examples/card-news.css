@@ -27,7 +27,7 @@
 .rvt-card-news__body{display:flex;flex-direction:column;min-width:0;container:cn / inline-size}
 .rvt-card-news__featured{align-self:flex-start;margin:0 0 var(--rvt-spacing-12)}
 .rvt-card-news__tag{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-brand);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 /* Editorial (Crimson Pro): no width or axis settings, no tracking. */
 .rvt-card-news__title{min-width:0;margin:0;color:var(--rvt-text-strong);
   font:var(--rvt-font-editorial-sm-strong);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-none);text-wrap:pretty}

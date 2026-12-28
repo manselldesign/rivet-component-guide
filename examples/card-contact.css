@@ -31,7 +31,7 @@
 .rvt-card-contact__main,.rvt-card-contact__details{display:flex;flex-direction:column;min-width:0;overflow-wrap:break-word}
 .rvt-card-contact__details{padding-top:var(--rvt-spacing-24)}
 .rvt-card-contact__tag{margin:0;padding-bottom:var(--rvt-spacing-4);color:var(--rvt-text-brand);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-card-contact__title{margin:0;padding-top:1px;color:var(--rvt-text-default);
   font:var(--rvt-font-heading-md-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-card-contact__address{margin:0;padding-top:var(--rvt-spacing-4);color:var(--rvt-text-default);font-style:normal;

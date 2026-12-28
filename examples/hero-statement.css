@@ -54,7 +54,7 @@
 .rvt-hero-statement__sticker .art{fill:currentColor}
 .rvt-hero-statement__card-body{flex:1 1 0;min-width:0;padding-top:var(--rvt-spacing-4)}
 .rvt-hero-statement__card-tag{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-on-brand-fixed);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-statement__card-head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
 .rvt-hero-statement__card-title{flex:1 1 0;min-width:0;max-width:750px;margin:0;padding-top:1px;color:var(--rvt-text-on-brand-fixed);
   font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}

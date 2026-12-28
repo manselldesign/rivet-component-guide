@@ -95,7 +95,7 @@ Long text: the name, department, office, address, pronouns and holiday note wrap
 | Sticker or photo, vertical | `spacing/responsive/3xs` below (16px) | `spacing/responsive/3xs` below (12px) |
 | Sticker or photo, horizontal | `spacing/responsive/3xs` gap to content (16px) | Stacks above content |
 | Horizontal columns | Left: name, address and hours, `spacing/24` right padding. Right: contact info, 1px `border/default` left divider, `spacing/24` left padding | Single column |
-| Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
+| Tag (eyebrow) | `tag/sm/caps` (12 / 16px, uppercase, 2px `font/tracking/xl`), `text/brand`, `spacing/4` below | Same |
 | Title | `heading/md/strong` (20 / 24px), `text/default` | Same |
 | Address | `body/sm/regular` (16 / 24px), `text/default`, `spacing/4` above (4px) | Same |
 | Contact info group | `spacing/24` above, `spacing/12` between rows | Same |

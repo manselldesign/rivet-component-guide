@@ -92,7 +92,7 @@ Disabled: none. The whole card is one link. If it has nowhere to go, leave the c
 | Card padding | `spacing/24` all sides (24px) | `spacing/24` all sides (24px) |
 | Avatar (Vertical) | `rvt-avatar` 96px, `spacing/responsive/3xs` below (16px) | 64px, `spacing/responsive/3xs` below (12px) |
 | Avatar (Horizontal) | `rvt-avatar` 128px, `spacing/responsive/3xs` gap to the text (16px) | Stacks like Vertical |
-| Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
+| Top metadata (eyebrow) | `tag/sm/caps` (12 / 16px, uppercase, 2px `font/tracking/xl`), `text/brand`, `spacing/4` below | Same |
 | Name | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Name (Horizontal) | Up to 800px wide | Stacks like Vertical |
 | Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/16` gap from name, centered on the first name line (4px from top) | Same |

@@ -86,7 +86,7 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Link | 14–18, plus `serif-xl` (54) | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph. `link/serif-xl/strong` matches `editorial/xl/strong` for links inside large editorial intros |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
 
-**12px is only for tags.** Eyebrows and metadata, like card tags and dates, use the 12px tag styles. Everything else people read uses 14px or larger: labels inside app components (like the Switch's On/Off word or a table header), captions and tooltips.
+**12px is only for tags.** Eyebrows and metadata, like card tags and dates, use the 12px tag styles. **Every eyebrow is caps** (the short label above a title): `tag/sm/caps` on cards, list hub items, section intros, Billboard and Callout; `tag/md/caps` on heroes and Text essay. Metadata and labels below a title (dates, "Tags:") stay `tag/sm/regular`, sentence case. Everything else people read uses 14px or larger: labels inside app components (like the Switch's On/Off word or a table header), captions and tooltips.
 
 ## Spacing
 

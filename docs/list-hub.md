@@ -96,7 +96,7 @@ Empty and loading: no loading state, since the CMS publishes finished pages. Wit
 - **Dividers:** 1px `border/default` between items. The last item has no line and no padding below. TOC has no lines
 - **Hover (links only):** title turns `text/accent` and underlines, arrow turns `icon-color/accent`, 150ms. Size never changes. Checklist titles aren't links
 - **Focus (links only):** 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the whole item (`focus/ring-offset`)
-- **Tag and eyebrow:** `tag/sm/regular` and `tag/sm/caps` (12 / 16px), `text/brand`
+- **Tag and eyebrow:** both `tag/sm/caps` (12 / 16px, uppercase, 2px tracking), `text/brand`
 - **Text with links intro:** the shared intro block, also used by Section intro – Default and the Card grid intro. A change to one changes all three
 - **Two columns:** Image with links and Text with links use two equal columns. Under 768px wide they stack, intro or image first
 - **Parts:** badges `rvt-badge` (Normal intent, Strong tone); main button `rvt-link` (Normal, Large); images 3:2, `object-fit: cover`
@@ -125,7 +125,7 @@ Empty and loading: no loading state, since the CMS publishes finished pages. Wit
 | --- | --- | --- | --- |
 | Item padding | `spacing/20` (20px) top and bottom, 0 sides: items sit flush with their divider lines | `spacing/16` (16px) top and bottom, 0 sides | `spacing/12` (12px) top and bottom, 0 sides |
 | Last item | No divider line below it and no padding below it (`padding-bottom: 0`) | Same | Same |
-| Tag | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` (4px) below, indented like the description | Same | Same |
+| Tag | `tag/sm/caps` (12 / 16px, uppercase, 2px `font/tracking/xl`), `text/brand`, `spacing/4` (4px) below, indented like the description | Same | Same |
 | Arrow | `rvt-arrow-right` (16px), `icon-color/strong`, in a 16 × 24px box | `rvt-arrow-right` (16px), in a 16 × 24px box | `rvt-arrow-right-12` (12px), centered in the same 16 × 24px box |
 | Checklist marker | 32px circle, `component/list-hub/check-background`, 16px `rvt-check` in `component/list-hub/icon` | 24px circle, same tokens, 12px check | 24px circle, same tokens, 12px check |
 | X marker | 32px circle, `component/list-hub/x-background`, 16px `rvt-close` in `component/list-hub/icon` | 24px circle, same tokens, 12px close | 24px circle, same tokens, 12px close |

@@ -109,7 +109,7 @@ Disabled: none. The whole card is one link. If it has nowhere to go, leave the c
 | Date tile (Horizontal) | `rvt-calendar-tile` 128 × 128px, `spacing/24` gap to text column | `rvt-calendar-tile` 128 × 128px on its own (no 3:2 block), left aligned, `spacing/24` below; the rest stacks like Vertical |
 | Text column (Horizontal) | `spacing/4` top | — |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
-| Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
+| Top metadata (eyebrow) | `tag/sm/caps` (12 / 16px, uppercase, 2px `font/tracking/xl`), `text/brand`, `spacing/4` below | Same |
 | Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
 | Title (Horizontal) | Up to 800px wide | Stacks like Vertical |
 | Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/16` gap from title, centered on the first title line (24px box, 4px from top) | Same |

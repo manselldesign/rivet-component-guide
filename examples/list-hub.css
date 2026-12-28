@@ -30,7 +30,7 @@
 /* Every list hub, every size and breakpoint: the last item has no rule below it and no padding below it. */
 .rvt-list-hub__items>.rvt-list-hub__item:last-child{border-bottom:0;padding-bottom:0}
 .rvt-list-hub__tag{margin:0;padding:0 0 var(--rvt-spacing-4) var(--lh-indent);color:var(--rvt-text-brand);
-  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+  font:var(--rvt-font-tag-sm-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-list-hub__link{display:flex;width:fit-content;max-width:800px;align-items:flex-start;gap:var(--lh-gap,var(--rvt-spacing-8));color:var(--rvt-text-strong);text-decoration:none;
   font:var(--rvt-font-action-xl-strong-fixed);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
 .rvt-list-hub__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-lg);color:var(--rvt-icon-color-strong);transition:color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}

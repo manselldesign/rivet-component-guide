@@ -115,7 +115,7 @@ Disabled: none. A linked card is one link; if that page isn't ready, leave the c
 | Sticker (Horizontal, Desktop) | 64px, `spacing/responsive/3xs` to text (16px) | 48px, `spacing/8` to text (8px) |
 | Sticker colors | The sticker keeps its own fixed colors in every theme: white fill, cream circle, crimson art | Same |
 | Featured badge | `rvt-badge` Normal intent, Strong tone, `spacing/12` below | Same |
-| Eyebrow (tag) | `tag/sm/regular` (12 / 16px), `text/brand`, `spacing/4` below | Same |
+| Eyebrow (tag) | `tag/sm/caps` (12 / 16px, uppercase, 2px `font/tracking/xl`), `text/brand`, `spacing/4` below. Every eyebrow is caps (see Foundations) | Same |
 | Title | `action/xl/strong` (20 / 24px; 18 / 24px on Mobile), `text/strong` | `action/lg/strong` (16 / 24px), `text/strong` |
 | Arrow icon | `rvt-arrow-right` 16px, `spacing/16` from title, centered on the first title line (24px box, 4px from top) | `rvt-arrow-right-12` 12px, `spacing/16` from title; sits in a 24px box with 0.5px top padding so the line is 12.25px from the top of the first title line |
 | Description | `body/sm/regular` (16 / 24px), `text/default`, `spacing/16` above | `body/xs/regular` (14 / 20px), `spacing/8` above |
@@ -149,5 +149,5 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | **List inside card** | 12px between items | rvt-list Small: 8px (`spacing/8`) | Reduce |
 | **Tags row** | Small square buttons (rvt-button size=small, 1px #1f2528 border) | Normal badges, Normal intent and tone (pill, `component/badge/normal-background` fill, `component/badge/normal-border` border) | Use badges, not buttons |
 | **Meta to tags** | 0px | 16px (`spacing/16`) | Add space |
-| **Eyebrow** | 12/16 mono, no letter spacing | `tag/sm/regular` 12/16, 0.5px tracking, not caps | Add 0.5px tracking |
+| **Eyebrow** | 12/16 mono, no letter spacing | `tag/sm/caps` 12/16, 2px tracking, uppercase | Caps + 2px tracking |
 | **Sticker to text (horizontal)** | 24px | 16px desktop, 12px mobile (`spacing/responsive/3xs`, not in Rivet core yet) | Reduce; new token |

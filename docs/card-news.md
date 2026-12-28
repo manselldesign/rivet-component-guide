@@ -93,7 +93,7 @@ Disabled: none. The whole card is one link. If it has nowhere to go, leave the c
 | Sticker (Horizontal) | 64px sticker, `spacing/responsive/3xs` gap to text column (16px) | Stacks like Vertical |
 | Text column (Horizontal) | `spacing/4` top | — |
 | Top badge | Strong badge, `heading/xs/strong` (14 / 20px), `spacing/12` below | Same |
-| Top metadata | `tag/sm/regular` (12 / 16px), `text/brand`, 2px in from the left, `spacing/4` below | Same |
+| Top metadata (eyebrow) | `tag/sm/caps` (12 / 16px, uppercase, 2px `font/tracking/xl`), `text/brand`, 2px in from the left, `spacing/4` below | Same |
 | Title | `editorial/sm/strong` (23 / 28px, weight 600, Crimson Pro, no width or axis settings), `text/strong`. Wraps "pretty" (CSS `text-wrap: pretty`): lines run full, no lone last word | `editorial/sm/strong` (20 / 24px) |
 | Title size | Sizes to the card's text column: 20px at 290px wide up to 23px from 350px (whole pixels), never above `editorial/sm/strong`; line height 1.2em on the 4px grid. Text column is a size container (`container: cn / inline-size`) | Same, capped at 20 / 24px |
 | Title (Horizontal) | Up to 750px wide | Stacks like Vertical |
