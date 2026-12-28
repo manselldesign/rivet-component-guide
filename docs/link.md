@@ -111,7 +111,7 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 
 ### Size (Default and Icon only)
 
-| Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
+| Element | Large (48px) | Medium (40px) | Small (32px) | X-small (24px) |
 | --- | --- | --- | --- | --- |
 | Height | `component/button/height-large` (48px) | `component/button/height-medium` (40px) | `component/button/height-small` (32px) | `component/button/height-x-small` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
@@ -162,5 +162,5 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Side padding, Large / Medium** | 18px / 14px (padding + 1px border) | 16px (`spacing/16`) at both | Same fix as Button |
-| **Arrow icon, Small and Extra-small** | 16px | 12px (rvt-arrow-right-12) | Use 12px icons at Small and Extra-small |
+| **Arrow icon, Small and X-small** | 16px | 12px (rvt-arrow-right-12) | Use 12px icons at Small and X-small |
 | **Social links** | Email, Bluesky, Facebook, Instagram, LinkedIn, YouTube, X | Platform icons: Email, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook | None (same set) |

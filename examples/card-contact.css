@@ -13,7 +13,7 @@
    Hours: a button (clock and chevron icon-color/accent, action/lg/strong text/accent, spacing/8 apart) that opens the week, spacing/8 below.
      Closed shows chevron-down, open swaps it for chevron-up (a swap, no rotation). Rows: spacing/8 + spacing/16 in, spacing/4 top and bottom, day heading/xs/strong text/strong, times body/xs/regular.
      Holiday note body/xs/italic, slanted with the font's slnt axis (-10, font/slant/standard), with a body/xs/strong text/required asterisk. 289px wide in the Horizontal column, full width in Vertical.
-   Social: spacing/24 above, "Social:" tag/sm/regular text/default, spacing/16 to the icons. rvt-link Social, Extra-small: 24px square, 1px border/accent drawn inside,
+   Social: spacing/24 above, "Social:" tag/sm/regular text/default, spacing/16 to the icons. rvt-link Social, X-small: 24px square, 1px border/accent drawn inside,
      12px icon-color/accent glyph, spacing/8 apart. Hover border/accent-strong + icon-color/accent-strong. Focus 2px focus/ring-color, no offset.
    Buttons: spacing/24 above, stacked spacing/8 apart, each hugging its label. rvt-link Normal, Medium: component/button/height-medium, spacing/16 sides,
      spacing/8 to the 16px arrow (Internal = arrow right, External = arrow up-right), 1px border/accent drawn inside, action/lg/strong text/accent.

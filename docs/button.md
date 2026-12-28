@@ -95,7 +95,7 @@ Links styled as buttons are a separate component, `rvt-link`. See the Link page.
 
 ### Size (Default and Icon only)
 
-| Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
+| Element | Large (48px) | Medium (40px) | Small (32px) | X-small (24px) |
 | --- | --- | --- | --- | --- |
 | Height | `component/button/height-large` (48px) | `component/button/height-medium` (40px) | `component/button/height-small` (32px) | `component/button/height-x-small` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
@@ -129,5 +129,5 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | --- | --- | --- | --- |
 | **Side padding, Large (48px)** | 18px (17 + 1px border) | 16px (`spacing/16`) | Reduce by 2px |
 | **Side padding, Medium (40px)** | 14px (13 + 1px border) | 16px (`spacing/16`) | Increase by 2px |
-| **Icon, Extra-small (24px)** | 16px glyph in a 20px box | 12px icon (rvt-*-12) | Use 12px icons at Extra-small |
-| **Icon-only Small / Extra-small boxes** | icon box 20px | Icon only: 32x32 / 24x24 with 16 / 12px icon | Size the Icon only boxes 32x32 (Small) and 24x24 (X-small) |
+| **Icon, X-small (24px)** | 16px glyph in a 20px box | 12px icon (rvt-*-12) | Use 12px icons at X-small |
+| **Icon-only Small / X-small boxes** | icon box 20px | Icon only: 32x32 / 24x24 with 16 / 12px icon | Size the Icon only boxes 32x32 (Small) and 24x24 (X-small) |

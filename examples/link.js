@@ -12,7 +12,7 @@
     'in-page': {label: 'See deadlines', icon: 'Jump to deadlines'},
     external: {label: 'Visit the Bursar', icon: 'Bursar website', sr: ' (opens another site)'}
   };
-  const LINK_SIZES = [{id: 'lg', tag: 'Large'}, {id: 'md', tag: 'Medium'}, {id: 'sm', tag: 'Small'}, {id: 'xs', tag: 'Extra-small'}];
+  const LINK_SIZES = [{id: 'lg', tag: 'Large'}, {id: 'md', tag: 'Medium'}, {id: 'sm', tag: 'Small'}, {id: 'xs', tag: 'X-small'}];
   const linkEl = (style, size, type, {iconOnly, disabled} = {}) => {
     const t = LINK_TYPES[type], name = LINK_ARROW[type];
     const small = size === 'xs' || (size === 'sm' && !iconOnly);

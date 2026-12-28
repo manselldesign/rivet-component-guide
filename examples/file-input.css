@@ -5,7 +5,7 @@
    Types: No file yet (Choose file + "No file selected" status badge) and File picked (Change file + one file chip per file).
    Label heading/sm/strong text/strong with a text/required asterisk, spacing/8 below. Helper text body/xs/regular text/default, spacing/4 below.
    Button: rvt-button Form, Strong, Medium (40px) with the 16px rvt-upload icon. Status: rvt-badge Warning, Normal tone, with the 12px rvt-minus icon.
-   File chips: the rvt-button itself (Form, Normal, Extra-small, leading 12px rvt-close), so they share its hover, pressed and focus states;
+   File chips: the rvt-button itself (Form, Normal, X-small, leading 12px rvt-close), so they share its hover, pressed and focus states;
    they sit in a row that wraps, spacing/8 apart. Desktop: button and status or files side by side, spacing/16 apart.
    Mobile (under 768px): stacked, the button hugs its label, spacing/16 apart. Hugs its content; no fixed width. */
 .rvt-file-input{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-8);min-width:0}

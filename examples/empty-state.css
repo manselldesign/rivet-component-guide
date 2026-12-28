@@ -6,7 +6,7 @@
    background/strong fill; 2px dashed border/default drawn inside (outline with a -2px offset), so it never adds size (Desktop 364px / 412px tall). No radius.
    Desktop: spacing/responsive/2xl padding; sticker 80px, spacing/16 below; content spacing/responsive/md between the text and the buttons.
    Title heading/md/strong (20 / 24px) text/strong; body body/base/regular text/default, spacing/16 below the title (Desktop and Mobile); text column up to 750px, centered.
-   File chips: the rvt-button itself (Form, Extra-small, Normal, leading 12px rvt-close), so they share its size, hover, pressed and focus states;
+   File chips: the rvt-button itself (Form, X-small, Normal, leading 12px rvt-close), so they share its size, hover, pressed and focus states;
    spacing/12 above the row on Desktop (spacing/8 on Mobile), so the row sits 28px (24px) under the body; spacing/12 apart. Each is named "Remove <file>".
    Buttons: rvt-button Form, Medium (40px), Strong first then Normal, spacing/16 apart, so the reading and keyboard order match what people see on every screen.
    Sticker: Crimson, with container, the same in every theme.

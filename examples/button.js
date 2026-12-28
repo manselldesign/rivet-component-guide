@@ -15,7 +15,7 @@
   };
   const buttonEl = (style, size, {label, lead, trail, iconOnly, disabled}) => {
     const small = size === 'sm' || size === 'xs';
-    /* Icon-only Small keeps the 16px glyph; every other Small and Extra-small icon is 12px. */
+    /* Icon-only Small keeps the 16px glyph; every other Small and X-small icon is 12px. */
     const glyph = name => (small && !(iconOnly && size === 'sm'))
       ? `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${BTN_ICON12[name]}"/></svg>`
       : `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${name === 'chevronDown' ? P.chevronDown : BTN_ICON[name]}"/></svg>`;
@@ -33,7 +33,7 @@
     {tag: 'Disabled', label: 'Save & continue', disabled: true}
   ];
 
-    /* rvt-button: Size is the variant (Large, Medium, Small, Extra-small, largest first) and the Tone radio picks Strong, Normal or Subtle.
+    /* rvt-button: Size is the variant (Large, Medium, Small, X-small, largest first) and the Tone radio picks Strong, Normal or Subtle.
        The stage shows one row of five labelled buttons. Buttons hug their labels and the component has no Breakpoint=Desktop frame,
        so each size is capped at its own row width (measured, rounded up to the next 10px); the row wraps on narrow screens. */
     demos.button = {
@@ -43,7 +43,7 @@
         {id: 'lg', label: 'Large'},
         {id: 'md', label: 'Medium', maxWidth: 820}, // 814px measured
         {id: 'sm', label: 'Small', maxWidth: 710}, // 703px measured
-        {id: 'xs', label: 'Extra-small', maxWidth: 660} // 655px measured
+        {id: 'xs', label: 'X-small', maxWidth: 660} // 655px measured
       ],
       option: {id: 'style', label: 'Tone', choices: [
         {id: 'strong', label: 'Strong'},
