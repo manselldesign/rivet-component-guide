@@ -40,6 +40,7 @@ Build in this order. Each step uses pieces from the steps before it. Each link o
 2. **Figma beats dochub text.** If a spec table says one thing and the Figma component does another, build what Figma does and tell design so the text gets fixed.
 3. **A setting beats its description.** A token's value or a component's actual option wins over the words describing it.
 4. **These handoff files beat older name lists.** For tokens, `tokens.json` replaces `token-changes.json`. For components, `component-api.json` and the Naming map page say the same thing; if they ever differ, the JSON is newer.
+5. **A component inside another keeps its own states.** A button, link, card or field inside another component looks and behaves exactly as on its own page, including hover, focus, active and disabled. See [Foundations › States](https://manselldesign.github.io/rivet-component-guide/#states).
 
 **One exception: the hero bottom line.** In the Figma page layouts, the line under Hero – Callout stops at the page's side padding. Build it as the dochub says: it starts flush with the content on the left and runs to the right edge of the page. The Default [Hero – Profile](https://manselldesign.github.io/rivet-component-guide/#hero-profile) line works the same way. See [Hero – Callout](https://manselldesign.github.io/rivet-component-guide/#hero-callout).
 
@@ -115,7 +116,20 @@ Both JSON files use the same words.
 - Foundations › Naming map: the same component mapping as a readable page
 - Figma vs. code report: every difference found, token by token
 - Each component page: guidance, spec table and a Before/after table against the sandbox build
-- `examples/<slug>.css` and `.js`: the code behind each component page's example, one file per component. Read it to see how a behavior works; where it differs from Figma, Figma wins
+- `examples/<slug>.css` and `.js`: the code behind each component page's example, one file per component. Read it to see how a behavior works; where it differs from Figma, Figma wins. Still inside `index.html` (search for the class name): Card grid (`rvt-card-grid`, styles and script), the Section intro styles and its shared intro block (`rvt-section-intro`), the Text block examples (`rvt-text-block`), the card hover lift, the table's phone rules and the layout pages
+
+## What to ignore
+
+These sit in the dochub folder but aren't specs. Don't build from them.
+
+| File | What it is |
+|---|---|
+| `sync/` | The nightly Figma snapshot. It can be a day behind; `tokens.json` is current |
+| `reports/` | The Figma vs. code report: a generated list of differences. It never sets a value; this folder and the component pages win |
+| `token-changes.json` | The older token list behind the dochub's token guide. `tokens.json` replaces it |
+| `docs/sidenav-tree.md` | Sidenav – Tree: on hold and not in the component list. Don't build it |
+| `layout-builder.html` | A tool for designers to try out page layouts |
+| `cms-form.html` | A working copy of the Cascade edit form, used by the CMS suggestions sections. Not part of the build |
 
 ## What isn't final
 
