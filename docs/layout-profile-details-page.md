@@ -127,7 +127,7 @@ Check these before the page goes live.
 | Header | Full width, stays at the top. Always Light, from the site settings | Same | Same |
 | Side navigation | 280px, pinned left under the header, full height. 1px `border/default` on the right. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
-| Page container | 1256px column beside the 280px menu (1536 total), 40px each side, 1176px of content. Wider screens: the column centers beside the menu | 1536px box (1488px of content), centered above 1536px. Header, footer and color bands span the window | Full width |
+| Page container | `layout/column-max` (1256px) column beside the `layout/side-menu-width` (280px) menu (`layout/page-max`, 1536 total), `layout/gutter-side-menu` (40px) each side, 1176px of content. Wider screens: the column centers beside the menu | `layout/page-max` (1536px) box, `layout/gutter` (24px) each side (1488px of content), centered above 1536px. Header, footer and color bands span the window | Full width |
 | Gutter | `spacing/responsive/md` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
 
 ### Sections
@@ -146,7 +146,7 @@ Check these before the page goes live.
 | Quote | `layout/section-edge` (128px) above it and above the next section | 72px |
 | Image hub | Photo only: normal gaps | Same |
 | Themes | Themeable sections pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
-| Text width | 920px cap: text blocks, list hubs, news cards, series nav, contact cards | Full content width |
+| Text width | `layout/text-width` (920px) cap: text blocks, list hubs, news cards, series nav, contact cards | Full content width |
 | Content width | Image hubs. Ends at the header buttons' right edge | Full content width |
 | Full width | Hero border, quote and footer backgrounds run edge to edge. Content stays flush left | Same |
 | Quote size | Impact without side navigation; Compact beside it | Impact |

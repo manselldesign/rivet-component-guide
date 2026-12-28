@@ -62,9 +62,9 @@ Long text: the text stays on one line and the badge grows wider. It wraps only w
 | Size | Hug width, 24px tall | 24 × 24px fixed, content centered |
 | Padding | `spacing/12` (12px) left and right, 0 top and bottom | n/a |
 | Corner radius | `border-radius/full` | `border-radius/full` |
-| Border (Normal tone only) | 1px inside | 1px inside |
+| Border (Normal tone only) | `border-width/thin` (1px), inside | `border-width/thin` (1px), inside |
 | Outline (all badges) | 1px white outline outside the badge, `border/outline-fixed`. Same in Light, Dark and Crimson | Same |
-| Icon | 12 × 12px, can be hidden | 12 × 12px |
+| Icon | `size/icon/sm` (12 × 12px), can be hidden | `size/icon/sm` (12 × 12px) |
 | Icon to label gap | `spacing/4` (4px) | n/a |
 | Label | `heading/xs/strong` (14 / 20px) | n/a |
 

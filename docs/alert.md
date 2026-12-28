@@ -84,7 +84,7 @@ Disabled: none of its own. Its buttons keep the [Button](#button) Disabled look.
 | Container padding | `spacing/24` (24px) all sides | `spacing/16` (16px) all sides |
 | Container gap | `spacing/16` (16px) between title block, list and actions | Same |
 | Background | `background/{status}-subtle` | Same |
-| Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
+| Border | `border-width/thin` (1px) `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
 | Title row | Icon and title side by side, `spacing/8` (8px) gap, top-aligned | Same |
 | Status icon | 24px circle (`size/icon/lg`), `background/{status}-strong`, 16px glyph centered, glyph `icon-color/on-status-strong` (`icon-color/on-warning-strong` on Warning) | Same |
 | Title | `heading/md/strong` (20 / 24px), `text/{status}`, no top padding: its 24px line matches the 24px icon, so they center | Same |
@@ -115,7 +115,7 @@ Disabled: none of its own. Its buttons keep the [Button](#button) Disabled look.
 | Container padding | `spacing/4` (4px) all sides, so the space left of the icon matches the space above and below it | Same |
 | Gap | `spacing/4` (4px) icon to text. Icon and text top-aligned | Same |
 | Background | `background/{status}-subtle` | Same |
-| Border | 1px `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
+| Border | `border-width/thin` (1px) `border/{status}`, drawn inside the box (`box-sizing: border-box`), so it doesn't add to the width | Same |
 | Icon | 24px circle, `background/{status}-strong`, `border-radius/full`, 12px glyph centered (`icon-color/on-status-strong`; `icon-color/on-warning-strong` on Warning), in a 24 × 24px slot. Top-aligned; it stays on the first line when the message wraps | Same |
 | Message | `body/xs/regular` (14 / 20px), `text/default`, 2px top padding so the first line centers on the 24px icon, hugs its text, max width 500px | `body/xs/regular` (14 / 20px), fills the width and wraps. With a close button, max width 280px so the text clears the button |
 | Close button | 12px icon, `icon-color/strong`, sits inside the message row, 4px from top and right (no token). Hover `component/button/form-text-hover`, the same hover color as buttons. On Info and Success only | Same |

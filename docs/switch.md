@@ -93,7 +93,7 @@ Long text: the label and helper text wrap onto more lines and are never cut off.
 | Helper text to track | `spacing/4` (4px) | Same | Same |
 | Track | 80 × 40px, height `component/button/height-medium`; `spacing/4` padding all sides (4px) | 68 × 32px, height `component/button/height-small`; `spacing/4` padding all sides (4px) | 56 × 24px, height `component/button/height-x-small`; `spacing/4` padding all sides (4px) |
 | Knob | 32 × 32px | 24 × 24px | 16 × 16px |
-| Icon | 16px `rvt-close` / `rvt-check` | 16px `rvt-close` / `rvt-check` | 12px `rvt-close-12` / `rvt-check-12` |
+| Icon | `size/icon/md` (16px) `rvt-close` / `rvt-check` | `size/icon/md` (16px) `rvt-close` / `rvt-check` | `size/icon/sm` (12px) `rvt-close-12` / `rvt-check-12` |
 | Knob to word | `spacing/4` (4px) | Same | Same |
 | On/Off word | `heading/xs/strong` (14 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), centered | Same | Same |
 

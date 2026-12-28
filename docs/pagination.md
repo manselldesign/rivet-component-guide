@@ -70,7 +70,7 @@ Disabled: none. Leave out what can't be used: page 1 has no First or Back, the l
 | Item order | First, Back, Ellipsis, page numbers, Ellipsis, Forward, Last. At most 3 page numbers: the current page and one on each side. Each Ellipsis shows only on a side where pages are skipped. On the first page, leave out First and Back; on the last page, leave out Forward and Last | Same |
 | Item size | 32 × 32px for every item. First and Last are icon-only squares, with no text | Same |
 | Gap between items | `spacing/4` (4px) | Same |
-| Icons | 16px (`rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis`, `rvt-chevron-right`, `rvt-chevrons-right`) | 12px (the `-12` versions) |
+| Icons | `size/icon/md` (16px): `rvt-chevrons-left`, `rvt-chevron-left`, `rvt-ellipsis`, `rvt-chevron-right`, `rvt-chevrons-right` | `size/icon/sm` (12px): the `-12` versions |
 | Page number text | `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), `text/default` | Same |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Reduced motion | Hover and focus changes happen instantly. See [Motion](#motion) in Foundations. | Same |

@@ -82,7 +82,7 @@ Disabled: none. Steps not reached yet keep the unselected look; they're never fa
 | --- | --- | --- |
 | Circle | 40 × 40px | 32 × 32px |
 | Number | `action/lg/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`); selected `action/lg/strong` (weight 600) | Same |
-| Icon (status steps) | 16px, centered in the circle | 16px, centered in the circle |
+| Icon (status steps) | `size/icon/md` (16px), centered in the circle | `size/icon/md` (16px), centered in the circle |
 | Circle side padding | `spacing/4` (4px) left and right | `spacing/4` (4px) top and bottom |
 | Connector line | 1px `border/default`, fills the space on each side of the circle | 1px `border/default`, 16px long, under each circle except the last |
 | Gap, circle to label | `spacing/8` (8px), label below | `spacing/8` (8px), label to the right |

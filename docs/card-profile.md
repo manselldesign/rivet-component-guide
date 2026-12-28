@@ -97,7 +97,7 @@ Disabled: none. The whole card is one link. If it has nowhere to go, leave the c
 | Name (Horizontal) | Up to 800px wide | Stacks like Vertical |
 | Arrow icon | 16px `rvt-arrow-right`, `icon-color/strong`, `spacing/16` gap from name, centered on the first name line (4px from top) | Same |
 | Job title | `body/sm/regular` (16 / 24px), `text/default`, `spacing/4` above | Same |
-| Details group | `collapse-guard` 12px + `spacing/12` gap (24px above), `spacing/12` between rows | Guard 8px + `spacing/12` (20px above) |
+| Details group | `spacing/12` + `spacing/12` above (24px), `spacing/12` between rows | `spacing/8` + `spacing/12` above (20px) |
 | Detail row | 16px icon (envelope, phone, device), `icon-color/default`, `spacing/4` from the top, `spacing/8` gap; link `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`), `text/accent`, the inline link style (1px underline at rest; hover and focus `text/brand-strong` with a 2px underline, 150ms color fade; at the font's own underline position, no offset). Each detail is its own link and sits above the card link | Same |
 | Pronouns row | 16px `rvt-user`, `icon-color/default`; label `body/sm/strong` (16 / 24px, weight 600, width 110%) `spacing/8` from the icon; value `body/sm/regular` (16 / 24px) `spacing/4` after the label; both `text/default` | Same |
 | Bottom group | Label and tags show and hide together. `spacing/24` above, `spacing/16` gap | Same |

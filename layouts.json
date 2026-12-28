@@ -7,7 +7,7 @@
       "description": "A long-form page that explains one topic in depth.",
       "summary": "Present long-form, detailed information about a single topic.",
       "status": "working",
-      "updated": "2026-12-04",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/3ztBUj7Onj0SwC8XoHy99h/03-Details-Page-Type?node-id=12216-4765"
     },
     {
@@ -17,7 +17,7 @@
       "description": "The front door of a site or section, pointing readers to the pages inside.",
       "summary": "Introduce a section of a site and point readers to the pages inside it.",
       "status": "working",
-      "updated": "2026-12-25",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/aa3wJu68nA3YBh9YIIWf8E/01-Index-Page?node-id=10254-24206"
     },
     {
@@ -27,7 +27,7 @@
       "description": "A page of cards for browsing many items of one kind, like events or news.",
       "summary": "Let readers browse many items of one kind, like programs, events, news or people.",
       "status": "working",
-      "updated": "2026-12-25",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/XGqM4xZ21b2232Z2YDEDRI/02-Card-Grid-Page-Type?node-id=12131-81"
     },
     {
@@ -37,7 +37,7 @@
       "description": "A page that walks readers through steps or events in order.",
       "summary": "Walk readers through the steps of a process or events in order.",
       "status": "working",
-      "updated": "2026-12-09",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/InnROzE9ns1nughYymgfrD/05-Timeline-Page-Type?node-id=15083-4848"
     },
     {
@@ -47,7 +47,7 @@
       "description": "A page about one person: who they are, what they do and how to reach them.",
       "summary": "Introduce one person, like a faculty member, counselor or staff member, and how to reach them.",
       "status": "working",
-      "updated": "2026-12-12",
+      "updated": "2026-12-28",
       "figma": "https://www.figma.com/design/dmfSSkCwc7ywY7ni9zNkQI/04-Profile-Details-Page-Type?node-id=14098-3241"
     }
   ]

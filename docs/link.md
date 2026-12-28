@@ -119,9 +119,9 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 | Corner radius | 0 | 0 | 0 | 0 |
 | Label | `action/lg/strong` (16 / 24px) | `action/lg/strong` (16 / 24px) | `action/sm/strong` (14 / 20px) | `action/sm/strong` (14 / 20px) |
 | Label-to-arrow gap | `spacing/8` | `spacing/8` | `spacing/8` | `spacing/4` |
-| Arrow icon | 16px, after label | 16px, after label | 12px, after label (`rvt-arrow-*-12`) | 12px, after label (`rvt-arrow-*-12`) |
+| Arrow icon | `size/icon/md` (16px), after label | `size/icon/md` (16px), after label | `size/icon/sm` (12px), after label (`rvt-arrow-*-12`) | `size/icon/sm` (12px), after label (`rvt-arrow-*-12`) |
 | Icon only (square) | `component/button/height-large` (48 × 48px) | `component/button/height-medium` (40 × 40px) | `component/button/height-small` (32 × 32px) | `component/button/height-x-small` (24 × 24px) |
-| Icon only, icon size | 16px, centered | 16px, centered | 16px, centered | 12px, centered |
+| Icon only, icon size | `size/icon/md` (16px), centered | `size/icon/md` (16px), centered | `size/icon/md` (16px), centered | `size/icon/sm` (12px), centered |
 
 ### Color by style
 

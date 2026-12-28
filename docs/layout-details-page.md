@@ -135,7 +135,7 @@ Check these before the page goes live.
 | Header | Full width, stays at the top. Always Light, from the site settings | Same | Same |
 | Side navigation | 280px, pinned left under the header, full height. 1px `border/default` on the right. Light unless the whole page is Dark | None | None |
 | Content column | Fills the space right of the menu | Full width | Full width |
-| Page container | 1256px column beside the 280px menu (1536 total), 40px each side, 1176px of content. Wider screens: the column centers beside the menu | 1536px box (1488px of content), centered above 1536px. Header, footer and color bands span the window | Full width |
+| Page container | `layout/column-max` (1256px) column beside the `layout/side-menu-width` (280px) menu (`layout/page-max`, 1536 total), `layout/gutter-side-menu` (40px) each side, 1176px of content. Wider screens: the column centers beside the menu | `layout/page-max` (1536px) box, `layout/gutter` (24px) each side (1488px of content), centered above 1536px. Header, footer and color bands span the window | Full width |
 | Gutter | `spacing/responsive/md` each side (left from the menu border) | `spacing/24` each side, tablet too | `spacing/16` each side |
 
 ### Sections
@@ -155,7 +155,7 @@ Check these before the page goes live.
 | Themes | Themeable sections (see CMS suggestions) pick their own theme; the rest follow the page. Here the quote is Crimson | Same |
 | Section heading to its first paragraph | `spacing/24` (24px). Other paragraphs, including under H3s, keep `spacing/16` | 16px |
 | Section heading inside running text | `layout/section-gap-heading` above (96px), the same as any section heading | 56px |
-| Text width | 920px cap: text blocks, tables, list hubs, contact cards, and cards that sit with text | Full content width |
+| Text width | `layout/text-width` (920px) cap: text blocks, tables, list hubs, contact cards, and cards that sit with text | Full content width |
 | Reading width | Body text stops at `layout/reading-width` (800px); 14px text at `layout/reading-width-sm` (640px). Only the text is capped; it stays flush left | Fills the screen |
 | Content width | Stat groups and image hubs. Everything ends at the header buttons' right edge (24px from the edge) | Image hubs: full content width |
 | Full width | Hero, quote and footer backgrounds and borders run edge to edge. Content stays flush left | Same |

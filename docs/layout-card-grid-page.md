@@ -140,7 +140,7 @@ Check these before the page goes live.
 | --- | --- | --- | --- |
 | Header | Full width, stays at the top. Always Light, from the site settings. The page's section is current | Same | Same |
 | Side navigation | 280px, pinned left under the header. 1px `border/default` on the right. This page is current. Light unless the whole page is Dark | None | None |
-| Page container | 1256px column beside the 280px menu (1536 total), 40px each side, 1176px of content. Wider screens: the column centers beside the menu | 1536px box (1488px of content), centered above 1536px. Header and footer span the window | Full width |
+| Page container | `layout/column-max` (1256px) column beside the `layout/side-menu-width` (280px) menu (`layout/page-max`, 1536 total), `layout/gutter-side-menu` (40px) each side, 1176px of content. Wider screens: the column centers beside the menu | `layout/page-max` (1536px) box, `layout/gutter` (24px) each side (1488px of content), centered above 1536px. Header and footer span the window | Full width |
 | Gutter | `spacing/responsive/md` each side | `spacing/24` each side. Content ends at the header's Search button | `spacing/16` each side |
 
 ### Sections
