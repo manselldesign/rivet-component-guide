@@ -1,6 +1,6 @@
 # Rivet 3: Figma vs. code difference report
 
-Generated 2026-12-18 16:08 UTC · token rows updated through 2026-12-26 · component properties re-read from Figma 2026-12-25 · `@rivet-iu/core` 3.0.0-alpha.13 · `@rivet-iu/tokens` 1.0.0-alpha.3
+Generated 2026-12-28 18:01 UTC · Figma snapshot 2026-12-28T12:55Z · `@rivet-iu/core` 3.0.0-alpha.13 · `@rivet-iu/tokens` 1.0.0-alpha.3
 
 **Direction:** Figma is the reference for values today. Code picks the final names and syntax; Figma is then rebuilt from the code.
 
@@ -9,17 +9,18 @@ Generated 2026-12-18 16:08 UTC · token rows updated through 2026-12-26 · compo
 | Area | Result |
 | --- | --- |
 | Tokens: Match | 40 |
+| Tokens: Missing in code | 220 |
 | Tokens: Same value, different name | 83 |
-| Tokens: Missing in code | 198 |
 | Tokens: Different name and value | 13 |
 | Tokens: Value differs | 3 |
-| Text styles: Missing in code | 60 |
-| Text styles: Different name and value | 14 |
-| Text styles: Same value, different name | 10 |
+| Text styles: Missing in code | 55 |
+| Text styles: Different name and value | 12 |
+| Text styles: Same value, different name | 9 |
 | Components: v2 (old classes) | 44 |
 | Components: v3 (has an attribute API) | 8 |
-| Components with a before/after compare table | 8 of 52 |
-| Code-only tokens (no Figma match) | 177 |
+| Components: Not in code | 1 |
+| Components with a before/after compare table | 51 of 53 |
+| Code-only tokens (no Figma match) | 183 |
 
 ## Start here
 
@@ -27,21 +28,21 @@ Families with the most differences, largest first. Each row in the tables below 
 
 | Family | Differences | Missing in code | Renamed or changed |
 | --- | --- | --- | --- |
-| Role (theme) colors | 82 of 82 | 50 | 32 |
-| Component colors | 79 of 79 | 79 | 0 |
-| Spacing | 34 of 34 | 9 | 25 |
-| Palette colors | 6 of 38 | 6 | 0 |
+| Role (theme) colors | 84 of 84 | 52 | 32 |
+| Component colors | 67 of 67 | 67 | 0 |
+| Spacing | 40 of 40 | 15 | 25 |
+| Control sizes | 27 of 27 | 27 | 0 |
 | Type sizes | 22 of 22 | 6 | 16 |
-| Line heights | 23 of 23 | 10 | 13 |
-| Control sizes | 20 of 20 | 20 | 0 |
+| Line heights | 21 of 21 | 9 | 12 |
 | Font axes | 10 of 10 | 8 | 2 |
 | Letter spacing | 9 of 9 | 8 | 1 |
-| Layout and sizes | 8 of 8 | 8 | 0 |
+| Layout and sizes | 8 of 8 | 7 | 1 |
+| Palette colors | 6 of 38 | 6 | 0 |
 | Shadows | 6 of 6 | 3 | 3 |
 | Motion | 6 of 6 | 6 | 0 |
+| Font width | 5 of 6 | 3 | 2 |
 | Font weight | 4 of 4 | 1 | 3 |
 | Font families | 2 of 5 | 2 | 0 |
-| Font width | 2 of 3 | 0 | 2 |
 | Corner radius | 1 of 4 | 0 | 1 |
 | Breakpoints | 1 of 2 | 0 | 1 |
 
@@ -79,7 +80,7 @@ Give Claude `figma-code-report.json` (same content, structured) and ask, for exa
 
 Code (components.md): components do not animate, including CSS transitions; state changes are instant. The loader is the only exception.
 
-**Caveat:** Proposed only. Check with the IU accessibility team before anyone builds or removes these. Each has a reduced-motion version in the dochub.
+**Caveat:** Proposed only. Check with the IU accessibility team before anyone builds or removes these; until then, build without motion (Foundations › Motion). Each has a reduced-motion version in the dochub. Shared motion not tied to one component (card lift on hover, gentle reveal on scroll) follows the same rule.
 
 | Component | What moves | Dochub |
 | --- | --- | --- |
@@ -89,28 +90,28 @@ Code (components.md): components do not animate, including CSS transitions; stat
 | text-essay | Content animates in | [page](https://manselldesign.github.io/rivet-component-guide/#text-essay) |
 | loading-indicator | Squares grow in a ring (loader: allowed exception) | [page](https://manselldesign.github.io/rivet-component-guide/#loading-indicator) |
 
-Pages that spec a 150ms fade or transition on hover or focus (41): accordion, alert, billboard, breadcrumbs, button, callout, card, card-contact, card-event, card-feature, card-news, card-profile, dialog, disclosure, dropdown, file-input, footer, hero-callout, hero-feature, hero-profile, hero-split, hero-statement, image-hub, input-group, link, list-hub, loading-indicator, pagination, quote, select-input, series-nav, sidenav-drilldown, stat-group, steps, subnav, switch, table, tabs, text-essay, text-input, textarea. Under the code rule these become instant.
+Pages that spec a 150ms fade or transition on hover or focus (41): accordion, alert, billboard, breadcrumbs, callout, card, card-contact, card-event, card-feature, card-news, card-profile, checkbox, dialog, disclosure, dropdown, file-input, footer, hero-callout, hero-feature, hero-profile, hero-split, hero-statement, image-hub, input-group, list-hub, loading-indicator, pagination, quote, radio, select-input, series-nav, sidenav-drilldown, stat-group, steps, subnav, switch, table, tabs, text-essay, text-input, textarea. Under the code rule these become instant.
 
 ## Tokens by family
 
 | Family | Match | Same value, different name | Value differs | Different name and value | Missing in code | Name clash |
 | --- | --- | --- | --- | --- | --- | --- |
 | Palette colors | 32 |  |  |  | 6 |  |
-| Role (theme) colors |  | 30 |  | 2 | 50 |  |
-| Component colors |  |  |  |  | 79 |  |
-| Type sizes |  | 15 |  | 1 | 6 |  |
-| Line heights |  | 11 |  | 2 | 10 |  |
+| Role (theme) colors |  | 30 |  | 2 | 52 |  |
+| Component colors |  |  |  |  | 67 |  |
+| Type sizes |  | 14 |  | 2 | 6 |  |
+| Line heights |  | 11 |  | 1 | 9 |  |
 | Font weight |  | 3 |  |  | 1 |  |
 | Font families | 3 |  |  |  | 2 |  |
-| Font width | 1 |  | 2 |  |  |  |
+| Font width | 1 |  | 2 |  | 3 |  |
 | Letter spacing |  | 1 |  |  | 8 |  |
 | Font axes |  | 2 |  |  | 8 |  |
-| Spacing |  | 20 |  | 5 | 9 |  |
+| Spacing |  | 20 |  | 5 | 15 |  |
 | Corner radius | 3 | 1 |  |  |  |  |
 | Shadows |  |  |  | 3 | 3 |  |
-| Control sizes |  |  |  |  | 20 |  |
+| Control sizes |  |  |  |  | 27 |  |
 | Breakpoints | 1 |  | 1 |  |  |  |
-| Layout and sizes |  |  |  |  | 8 |  |
+| Layout and sizes |  | 1 |  |  | 7 |  |
 | Motion |  |  |  |  | 6 |  |
 
 **Status key:** **Match:** Same name and value. Nothing to do. **Same value, different name:** Code has it under another name. Developer picks the final name; Figma is renamed later. **Value differs:** Same name, different value. Code updates to the Figma value. **Different name and value:** Code updates the value and picks the final name. **Missing in code:** Code adds it. **Name clash:** The Figma token's code name is already used in code for something else. Code picks a new name.
@@ -182,10 +183,12 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `icon-color/brand` | light: #990000, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-text-accent` | light: #900, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `icon-color/danger` | light: #cd210a, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Role (theme) colors | `icon-color/default` | light: #343c42, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-text` | light: #343c42, dark: #fff, crimson: #fff | Same value, different name |  |
-| Role (theme) colors | `icon-color/info` | light: #004f9e, dark: #ffffff, crimson: #ffffff | none | none | Missing in code | Renamed from icon/info (2026-12-23) to end the clash with the code's `--rvt-icon-info` icon picture. |
+| Role (theme) colors | `icon-color/info` | light: #004f9e, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Role (theme) colors | `icon-color/inverse` | light: #ffffff, dark: #1f2528, crimson: #1f2528 | `--rvt-color-theme-text-inverse` | light: #fff, dark: #1f2528, crimson: #1f2528 | Same value, different name |  |
 | Role (theme) colors | `icon-color/knockout` | light: #ffffff, dark: #1f2528, crimson: #990000 | `--rvt-color-theme-background` | light: #fff, dark: #1f2528, crimson: #900 | Same value, different name |  |
 | Role (theme) colors | `icon-color/on-brand-fixed` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Role (theme) colors | `icon-color/on-status-strong` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Role (theme) colors | `icon-color/on-warning-strong` | light: #1f2528, dark: #1f2528, crimson: #1f2528 | — |  | Missing in code |  |
 | Role (theme) colors | `icon-color/required` | light: #cd210a, dark: #fdd4ce, crimson: #fdd4ce | — |  | Missing in code |  |
 | Role (theme) colors | `icon-color/strong` | light: #1f2528, dark: #ffffff, crimson: #ffffff | `--rvt-color-theme-text-strong` | light: #1f2528, dark: #fff, crimson: #fff | Same value, different name |  |
 | Role (theme) colors | `icon-color/success` | light: #13650b, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
@@ -208,7 +211,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Role (theme) colors | `border/success-fixed` | light: #13650b, dark: #13650b, crimson: #13650b | — |  | Missing in code |  |
 | Role (theme) colors | `border/warning` | light: #ffd580, dark: #ffd580, crimson: #ffd580 | — |  | Missing in code |  |
 | Role (theme) colors | `border/warning-fixed` | light: #ff9602, dark: #ff9602, crimson: #ff9602 | — |  | Missing in code |  |
-| Role (theme) colors | `border/outline-fixed` (was `border/ring`) | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Role (theme) colors | `border/outline-fixed` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/badge/normal-background` | light: #faf6ef, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Component colors | `component/badge/normal-border` | light: #edddc4, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
 | Component colors | `component/badge/normal-foreground` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
@@ -253,8 +256,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Component colors | `component/table-header/text` | light: #ffffff, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/list/marker` | light: #990000, dark: #edddc4, crimson: #edddc4 | — |  | Missing in code |  |
 | Component colors | `component/tabs/text-selected` | light: #ffffff, dark: #1f2528, crimson: #6d0808 | — |  | Missing in code |  |
-| Component colors | `component/tabs/background-hover` | light: #faf6ef, dark: #000000, crimson: #420505 | — |  | Missing in code |  |
-| Component colors | `component/tabs/text-hover` | light: #990000, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
 | Component colors | `component/avatar/foreground` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
 | Component colors | `component/calendar-tile/background` | light: #faf6ef, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
 | Component colors | `component/calendar-tile/text` | light: #990000, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
@@ -276,8 +277,8 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Component colors | `component/switch/track-on-hover` | light: #0d4a08, dark: #0d4a08, crimson: #0d4a08 | — |  | Missing in code |  |
 | Component colors | `component/switch/track-danger-hover` | light: #ab0723, dark: #ab0723, crimson: #ab0723 | — |  | Missing in code |  |
 | Component colors | `component/switch/knob-on` | light: #ffffff, dark: #faf6ef, crimson: #faf6ef | — |  | Missing in code |  |
-| Component colors | `component/lockup/tab` | light: #990000, dark: #ffffff, crimson: #ffffff | — |  | Missing in code | Added 2026-12-24: logo lockup tab, follows the theme. |
-| Component colors | `component/lockup/trident` | light: #ffffff, dark: #990000, crimson: #990000 | — |  | Missing in code | Added 2026-12-24: logo lockup trident, follows the theme. |
+| Component colors | `component/lockup/tab` | light: #990000, dark: #ffffff, crimson: #ffffff | — |  | Missing in code |  |
+| Component colors | `component/lockup/trident` | light: #ffffff, dark: #990000, crimson: #990000 | — |  | Missing in code |  |
 | Type sizes | `type/size/11` | 11 | — |  | Missing in code |  |
 | Type sizes | `type/size/12` | 12 | `--rvt-size-12` | .75rem | Same value, different name |  |
 | Type sizes | `type/size/14` | 14 | `--rvt-size-14` | .875rem | Same value, different name |  |
@@ -296,10 +297,10 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Type sizes | `type/size/responsive/23-36` | desktop: 36, mobile: 23 | `--rvt-size-26-36` | clamp(var(--rvt-size-26), 1.2574rem + 1.8382vw, var(--rvt-size-36)) | Different name and value | Figma {'desktop': 36, 'mobile': 23} vs code clamp(var(--rvt-size-26), 1.2574rem + 1.8382vw, var(--rvt-size-36)) |
 | Type sizes | `type/size/29` | 29 | `--rvt-size-29` | 1.8125rem | Same value, different name |  |
 | Type sizes | `type/size/responsive/29-48` | desktop: 48, mobile: 29 | `--rvt-size-29-48` | clamp(var(--rvt-size-29), 1.114rem + 3.4926vw, var(--rvt-size-48)) | Same value, different name |  |
-| Type sizes | `type/size/responsive/36-54` | desktop: 54, mobile: 36 | `--rvt-size-36-54` | clamp(var(--rvt-size-36), 1.5882rem + 3.3088vw, var(--rvt-size-54)) | Same value, different name |  |
+| Type sizes | `type/size/responsive/29-54` | desktop: 54, mobile: 29 | `--rvt-size-36-54` | clamp(var(--rvt-size-36), 1.5882rem + 3.3088vw, var(--rvt-size-54)) | Different name and value | Figma {'desktop': 54, 'mobile': 29} vs code clamp(var(--rvt-size-36), 1.5882rem + 3.3088vw, var(--rvt-size-54)) |
 | Type sizes | `type/size/responsive/36-68` | desktop: 68, mobile: 36 | — |  | Missing in code |  |
-| Type sizes | `type/size/responsive/36-80` | desktop: 80, mobile: 36 | — |  | Missing in code |  |
 | Type sizes | `type/size/42` | 42 | `--rvt-size-42` | 2.625rem | Same value, different name |  |
+| Type sizes | `type/size/responsive/23-42` | desktop: 42, mobile: 23 | — |  | Missing in code |  |
 | Line heights | `type/line-height/11` | 11 | — |  | Missing in code |  |
 | Line heights | `type/line-height/12` | 12 | `--rvt-size-12` | .75rem | Same value, different name |  |
 | Line heights | `type/line-height/14` | 14 | `--rvt-size-14` | .875rem | Same value, different name |  |
@@ -309,20 +310,18 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Line heights | `type/line-height/24` | 24 | `--rvt-size-24` | 1.5rem | Same value, different name |  |
 | Line heights | `type/line-height/responsive/24-28` | desktop: 28, mobile: 24 | `--rvt-size-24-28` | clamp(var(--rvt-size-24), 1.3529rem + .7353vw, var(--rvt-size-28)) | Same value, different name |  |
 | Line heights | `type/line-height/responsive/28-32` | desktop: 32, mobile: 28 | — |  | Missing in code |  |
-| Line heights | `type/line-height/responsive/28-36` | desktop: 36, mobile: 28 | — |  | Missing in code | Added 2026-12-25 (display/sm/strong) |
+| Line heights | `type/line-height/responsive/28-36` | desktop: 36, mobile: 28 | — |  | Missing in code |  |
 | Line heights | `type/line-height/responsive/28-40` | desktop: 40, mobile: 28 | `--rvt-size-28-40` | clamp(var(--rvt-size-28), 1.3088rem + 2.2059vw, var(--rvt-size-40)) | Same value, different name |  |
 | Line heights | `type/line-height/responsive/24-32` | desktop: 32, mobile: 24 | — |  | Missing in code |  |
 | Line heights | `type/line-height/32` | 32 | `--rvt-size-32` | 2rem | Same value, different name |  |
 | Line heights | `type/line-height/responsive/32-36` | desktop: 36, mobile: 32 | — |  | Missing in code |  |
-| Line heights | `type/line-height/responsive/32-48` | desktop: 48, mobile: 32 | — |  | Missing in code |  |
 | Line heights | `type/line-height/responsive/32-52` | desktop: 52, mobile: 32 | `--rvt-size-32-52` | clamp(var(--rvt-size-32), 1.2647rem + 3.6765vw, var(--rvt-size-52)) | Same value, different name |  |
 | Line heights | `type/line-height/36` | 36 | `--rvt-size-36` | 2.25rem | Same value, different name |  |
 | Line heights | `type/line-height/responsive/36-40` | desktop: 40, mobile: 36 | — |  | Missing in code |  |
 | Line heights | `type/line-height/responsive/32-56` | desktop: 56, mobile: 32 | `--rvt-size-36-56` | clamp(var(--rvt-size-36), 1.5147rem + 3.6765vw, var(--rvt-size-56)) | Different name and value | Figma {'desktop': 56, 'mobile': 32} vs code clamp(var(--rvt-size-36), 1.5147rem + 3.6765vw, var(--rvt-size-56)) |
 | Line heights | `type/line-height/responsive/36-68` | desktop: 68, mobile: 36 | — |  | Missing in code |  |
-| Line heights | `type/line-height/responsive/36-80` | desktop: 80, mobile: 36 | — |  | Missing in code |  |
-| Line heights | `type/line-height/responsive/36-56` | desktop: 56, mobile: 36 | `--rvt-size-40-56` | clamp(var(--rvt-size-40), 1.9118rem + 2.9412vw, var(--rvt-size-56)) | Different name and value | Figma {'desktop': 56, 'mobile': 36} vs code clamp(var(--rvt-size-40), 1.9118rem + 2.9412vw, var(--rvt-size-56)) |
 | Line heights | `type/line-height/44` | 44 | `--rvt-size-44` | 2.75rem | Same value, different name |  |
+| Line heights | `type/line-height/responsive/28-48` | desktop: 48, mobile: 28 | — |  | Missing in code |  |
 | Font weight | `font/weight/350` | 350 | `--rvt-font-weight-normal` | 350 | Same value, different name |  |
 | Font weight | `font/weight/600` | 600 | `--rvt-font-weight-bold` | 600 | Same value, different name |  |
 | Font weight | `font/weight/700` | 700 | — |  | Missing in code |  |
@@ -331,6 +330,9 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Font families | `font/family/sans-display` | Roboto Flex | — |  | Missing in code |  |
 | Font width | `font/width/semi-expanded` | 110 | `--rvt-font-width-semi-expanded` | semi-expanded | Value differs | Figma 110 vs code semi-expanded |
 | Font width | `font/width/expanded` | desktop: 115, mobile: 125 | `--rvt-font-width-expanded` | expanded | Value differs | Figma {'desktop': 115, 'mobile': 125} vs code expanded |
+| Font width | `component/stat/number-width` | 150 | — |  | Missing in code |  |
+| Font width | `component/lockup/unit-name-width` | 90 | — |  | Missing in code |  |
+| Font width | `component/lockup/title-width` | 40 | — |  | Missing in code |  |
 | Letter spacing | `font/tracking/none` | 0 | `--rvt-letter-spacing-normal` | normal | Same value, different name |  |
 | Letter spacing | `font/tracking/2xs` | 0.1 | — |  | Missing in code |  |
 | Letter spacing | `font/tracking/xs` | 0.25 | — |  | Missing in code |  |
@@ -339,7 +341,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Letter spacing | `font/tracking/lg` | 1 | — |  | Missing in code |  |
 | Letter spacing | `font/tracking/xl` | 2 | — |  | Missing in code |  |
 | Letter spacing | `font/tracking/2xl` | 3 | — |  | Missing in code |  |
-| Letter spacing | `font/tracking/tight` | -0.5 | — |  | Missing in code | Added 2026-12-25 (every display/*/strong style) |
+| Letter spacing | `font/tracking/tight` | -0.5 | — |  | Missing in code |  |
 | Font axes | `font/slant/standard` | -10 | `--rvt-font-variation-slant` | "slnt" -10 | Same value, different name |  |
 | Font axes | `font/optical-size/standard` | 14 | — |  | Missing in code |  |
 | Font axes | `(code) font/axes/heading` | "YTAS" 720, "YTLC" 530 | — |  | Missing in code |  |
@@ -384,6 +386,12 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Spacing | `spacing/responsive/5xl` | desktop: 128, mobile: 96 | `--rvt-spacing-3-xl` | 8rem | Different name and value | Figma {'desktop': 128, 'mobile': 96} vs code 8rem |
 | Spacing | `spacing/responsive/6xl` | desktop: 160, mobile: 120 | — |  | Missing in code |  |
 | Spacing | `spacing/responsive/7xl` | desktop: 192, mobile: 144 | `--rvt-spacing-4-xl` | 12rem | Different name and value | Figma {'desktop': 192, 'mobile': 144} vs code 12rem |
+| Spacing | `optical/0-5` | 0.5 | — |  | Missing in code |  |
+| Spacing | `optical/1` | 1 | — |  | Missing in code |  |
+| Spacing | `optical/1-5` | 1.5 | — |  | Missing in code |  |
+| Spacing | `optical/2-5` | 2.5 | — |  | Missing in code |  |
+| Spacing | `component/list-hub/indent` | desktop: 44, mobile: 32 | — |  | Missing in code |  |
+| Spacing | `component/dropdown/header-padding-y` | 10 | — |  | Missing in code |  |
 | Corner radius | `border-radius/full` | 99999 | `--rvt-border-radius-circle` | 6249.94rem | Same value, different name |  |
 | Shadows | `shadow/xs` | 0 1px 4px 0px var(--rvt-shadow-color-xs) | — |  | Missing in code |  |
 | Shadows | `shadow/sm` | 0 2px 8px 0px var(--rvt-shadow-color-sm) | `--rvt-shadow-subtle` | 0 .1875rem .375rem 0 #07233212 | Different name and value | Figma 0 2px 8px 0px var(--rvt-shadow-color-sm) vs code 0 .1875rem .375rem 0 #07233212 |
@@ -391,18 +399,33 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Shadows | `shadow/lg` | 0 8px 24px 0px var(--rvt-shadow-color-lg) | `--rvt-shadow-heavy` | 0 .25rem 1rem 0 #07233233 | Different name and value | Figma 0 8px 24px 0px var(--rvt-shadow-color-lg) vs code 0 .25rem 1rem 0 #07233233 |
 | Shadows | `shadow/xl` | 0 14px 36px 2px var(--rvt-shadow-color-xl) | — |  | Missing in code |  |
 | Shadows | `shadow/2xl` | 0 24px 56px 4px var(--rvt-shadow-color-2xl) | — |  | Missing in code |  |
-| Control sizes | `component/button/height-sm` | 24 | — |  | Missing in code |  |
-| Control sizes | `component/button/height-md` | 32 | — |  | Missing in code |  |
-| Control sizes | `component/button/height-lg` | 40 | — |  | Missing in code |  |
-| Control sizes | `component/button/height-xl` | 48 | — |  | Missing in code |  |
+| Control sizes | `control/height/x-small` | 24 | — |  | Missing in code |  |
+| Control sizes | `control/height/small` | 32 | — |  | Missing in code |  |
+| Control sizes | `control/height/medium` | 40 | — |  | Missing in code |  |
+| Control sizes | `control/height/large` | 48 | — |  | Missing in code |  |
+| Control sizes | `component/button/height-x-small` | 24 | — |  | Missing in code |  |
+| Control sizes | `component/button/height-small` | 32 | — |  | Missing in code |  |
+| Control sizes | `component/button/height-medium` | 40 | — |  | Missing in code |  |
+| Control sizes | `component/button/height-large` | 48 | — |  | Missing in code |  |
 | Control sizes | `layout/reading-width` | 800 | — |  | Missing in code |  |
 | Control sizes | `layout/reading-width-sm` | 640 | — |  | Missing in code |  |
-| Control sizes | `component/input/height-sm` | 32 | — |  | Missing in code |  |
-| Control sizes | `component/input/height-md` | 40 | — |  | Missing in code |  |
-| Control sizes | `component/input/height-lg` | 48 | — |  | Missing in code |  |
-| Control sizes | `component/tabs/container-height-lg` | 48 | — |  | Missing in code |  |
-| Control sizes | `component/tabs/container-height-md` | 40 | — |  | Missing in code |  |
+| Control sizes | `component/input/height-small` | 32 | — |  | Missing in code |  |
+| Control sizes | `component/input/height-medium` | 40 | — |  | Missing in code |  |
+| Control sizes | `component/input/height-large` | 48 | — |  | Missing in code |  |
+| Control sizes | `component/tabs/container-height-large` | 48 | — |  | Missing in code |  |
+| Control sizes | `component/tabs/container-height-medium` | 40 | — |  | Missing in code |  |
 | Control sizes | `component/tabs/segmented-height` | 32 | — |  | Missing in code |  |
+| Control sizes | `layout/page-max` | 1536 | — |  | Missing in code |  |
+| Control sizes | `layout/gutter` | 24 (16 on Mobile) | — |  | Missing in code |  |
+| Control sizes | `layout/side-menu-width` | 280 | — |  | Missing in code |  |
+| Control sizes | `layout/column-max` | 1256 | — |  | Missing in code |  |
+| Control sizes | `layout/gutter-side-menu` | 40 (16 on Mobile) | — |  | Missing in code |  |
+| Control sizes | `layout/text-width` | 920 | — |  | Missing in code |  |
+| Control sizes | `layout/page-top` | 96 (60 on Mobile) | — |  | Missing in code |  |
+| Control sizes | `layout/section-gap` | 80 (44 on Mobile) | — |  | Missing in code |  |
+| Control sizes | `layout/section-gap-heading` | 96 (56 on Mobile) | — |  | Missing in code |  |
+| Control sizes | `layout/section-edge` | 128 (72 on Mobile) | — |  | Missing in code |  |
+| Control sizes | `breakpoint/2xl` | 1536 | — |  | Missing in code |  |
 | Breakpoints | `breakpoint/md` | 768 | `--rvt-breakpoint-md` | 50rem | Value differs | Figma 768 vs code 50rem |
 | Layout and sizes | `size/icon/sm` | 12 | — |  | Missing in code |  |
 | Layout and sizes | `size/icon/md` | 16 | — |  | Missing in code |  |
@@ -411,7 +434,7 @@ Every Figma token that isn't a full match. Figma value is the target.
 | Layout and sizes | `border-width/thick` | 2 | — |  | Missing in code |  |
 | Layout and sizes | `focus/ring-width` | 2 | — |  | Missing in code |  |
 | Layout and sizes | `focus/ring-offset` | 2 | — |  | Missing in code |  |
-| Layout and sizes | `focus/ring-color` | light: #6d0808, dark: #edddc4, crimson: #edddc4 (→ `border/accent-strong`) | — |  | Missing in code | Code uses `--rvt-color-theme-accent-strong` directly |
+| Layout and sizes | `focus/ring-color` | light: #6d0808, dark: #edddc4, crimson: #edddc4 | `--rvt-color-theme-accent-strong` | light: #6d0808, dark: #edddc4, crimson: #edddc4 | Same value, different name |  |
 | Motion | `motion/duration/fast` | 150ms | — |  | Missing in code |  |
 | Motion | `motion/duration/base` | 200ms | — |  | Missing in code |  |
 | Motion | `motion/duration/slow` | 300ms | — |  | Missing in code |  |
@@ -423,11 +446,9 @@ Every Figma token that isn't a full match. Figma value is the target.
 
 | Figma style | Code today | Status | Note |
 | --- | --- | --- | --- |
-| `display/3xl/caps` | — | Missing in code |  |
 | `display/2xl/caps` | — | Missing in code |  |
 | `display/xl/caps` | `--rvt-font-36-fluid-extra-black` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
 | `display/xl/strong` | `--rvt-font-36-fluid-black` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
-| `display/lg/caps` | — | Missing in code |  |
 | `display/lg/strong` | `--rvt-font-29-fluid-black` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
 | `display/md/strong` | — | Missing in code |  |
 | `display/sm/strong` | `--rvt-font-29-black` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
@@ -440,7 +461,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | `heading/md/strong` | `--rvt-font-20-black` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
 | `heading/sm/strong` | — | Missing in code |  |
 | `heading/xs/strong` | — | Missing in code |  |
-| `heading/2xs/strong` | `--rvt-font-12-bold` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
 | `body/2xl/strong` | — | Missing in code |  |
 | `body/2xl/regular` | — | Missing in code |  |
 | `body/2xl/italic` | — | Missing in code |  |
@@ -449,7 +469,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | `body/xl/italic` | — | Missing in code |  |
 | `body/lg/strong` | — | Missing in code |  |
 | `body/lg/regular` | — | Missing in code |  |
-| `body/lead/regular` | `--rvt-font-20-fluid` | Same value, different name |  |
 | `body/lg/italic` | — | Missing in code |  |
 | `body/md/strong` | `--rvt-font-20-bold` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
 | `body/md/regular` | `--rvt-font-18-fluid` | Same value, different name |  |
@@ -463,9 +482,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | `body/xs/strong` | `--rvt-font-14-bold` | Same value, different name |  |
 | `body/xs/regular` | `--rvt-font-14` | Same value, different name |  |
 | `body/xs/italic` | — | Missing in code |  |
-| `body/2xs/strong` | — | Missing in code |  |
-| `body/2xs/regular` | — | Missing in code |  |
-| `body/2xs/italic` | — | Missing in code |  |
 | `action/xl/strong-fixed` | — | Missing in code |  |
 | `action/xl/strong` | `--rvt-font-18-fluid-bold` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. |
 | `action/lg/strong` | — | Missing in code |  |
@@ -482,7 +498,6 @@ Every Figma token that isn't a full match. Figma value is the target.
 | `tag/sm/strong` | — | Missing in code |  |
 | `tag/sm/regular` | `--rvt-font-12-mono` | Same value, different name |  |
 | `editorial/xl/strong` | `--rvt-font-36-fluid-serif` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. Figma weight changed to 600 (SemiBold) on 2026-11-12. |
-| `editorial/lg/strong` | `--rvt-font-29-fluid-serif` | Different name and value | Closest Figma style; see typography.textStyles for the exact differences. Figma weight changed to 600 (SemiBold) on 2026-11-12. |
 | `editorial/md/strong` | `--rvt-font-29-serif` | Different name and value | Figma weight changed to 600 (SemiBold) on 2026-11-12. |
 | `editorial/sm/strong` | — | Missing in code |  |
 | `link/serif-xl/strong` | — | Missing in code |  |
@@ -512,93 +527,107 @@ Every Figma token that isn't a full match. Figma value is the target.
 
 | Figma | Code element | Code status | Compare table | Motion | Dochub |
 | --- | --- | --- | --- | --- | --- |
-| `rvt-sidenav-drilldown` | `<rvt-drilldown>` | v2 (old classes) | Not yet | transition | [page](https://manselldesign.github.io/rivet-component-guide/#sidenav-drilldown) |
-| `rvt-stat-group` | `<rvt-stat-group>` | v2 (old classes) | Not yet | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#stat-group) |
-| `rvt-steps` | `<rvt-steps>` | v2 (old classes) | Not yet | fade | [page](https://manselldesign.github.io/rivet-component-guide/#steps) |
-| `rvt-subnav` | `<rvt-subnav>` | v2 (old classes) | Not yet | ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#subnav) |
-| `rvt-switch` | `<rvt-switch>` | v2 (old classes) | Not yet | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#switch) |
-| `rvt-table` | `<rvt-table>` | v3 (has an attribute API) | Not yet | fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#table) |
-| `rvt-tabs` | `<rvt-tabs>` | v2 (old classes) | Not yet | 150ms, animating, ease-in | [page](https://manselldesign.github.io/rivet-component-guide/#tabs) |
-| `rvt-text-essay` | `<rvt-text-essay>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#text-essay) |
-| `rvt-text-input` | `<rvt-text-input>` | v2 (old classes) | Not yet | fade | [page](https://manselldesign.github.io/rivet-component-guide/#text-input) |
-| `rvt-textarea` | `<rvt-textarea>` | v2 (old classes) | Not yet | fade | [page](https://manselldesign.github.io/rivet-component-guide/#textarea) |
-| `rvt-timeline` | `<rvt-timeline>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#timeline) |
-| `rvt-hero-split` | `<rvt-hero>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#hero-split) |
-| `rvt-hero-statement` | `<rvt-hero>` | v2 (old classes) | Not yet | 150ms, fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#hero-statement) |
-| `rvt-image-hub` | `<rvt-image-hub>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#image-hub) |
-| `rvt-input-group` | `<rvt-input-group>` | v2 (old classes) | Not yet | fade | [page](https://manselldesign.github.io/rivet-component-guide/#input-group) |
-| `rvt-link` | `<rvt-link>` | v3 (has an attribute API) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#link) |
-| `rvt-list` | `<rvt-list>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#list) |
-| `rvt-list-hub` | `<rvt-list-hub>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#list-hub) |
-| `rvt-loading-indicator` | `<rvt-loader>` | v3 (has an attribute API) | Not yet | animation, fade | [page](https://manselldesign.github.io/rivet-component-guide/#loading-indicator) |
-| `rvt-pagination` | `<rvt-pagination>` | v3 (has an attribute API) | Not yet | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#pagination) |
-| `rvt-quote` | `<rvt-quote>` | v2 (old classes) | Not yet | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#quote) |
-| `rvt-radio` | `<rvt-radio>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#radio) |
-| `rvt-section-intro` | `<rvt-section-intro>` | v2 (old classes) | Not yet |  | — |
-| `rvt-select-input` | `<rvt-select>` | v2 (old classes) | Not yet | fade | [page](https://manselldesign.github.io/rivet-component-guide/#select-input) |
-| `rvt-series-nav` | `<rvt-series-nav>` | v3 (has an attribute API) | Not yet | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#series-nav) |
 | `rvt-accordion` | `<rvt-accordion>` | v2 (old classes) | Yes | 150ms, animates, animation | [page](https://manselldesign.github.io/rivet-component-guide/#accordion) |
 | `rvt-alert` | `<rvt-alert>` | v2 (old classes) | Yes | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#alert) |
 | `rvt-avatar` | `<rvt-avatar>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#avatar) |
-| `rvt-badge` | `<rvt-badge>` | v3 (has an attribute API) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#badge) |
-| `rvt-billboard` | `<rvt-billboard>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#billboard) |
-| `rvt-breadcrumbs` | `<rvt-breadcrumbs>` | v3 (has an attribute API) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#breadcrumbs) |
-| `rvt-button` | `<rvt-button>` | v3 (has an attribute API) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#button) |
-| `rvt-calendar-tile` | `<rvt-cal>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#calendar-tile) |
-| `rvt-callout` | `<rvt-callout>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#callout) |
-| `rvt-card` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, transition | [page](https://manselldesign.github.io/rivet-component-guide/#card) |
-| `rvt-card-contact` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#card-contact) |
-| `rvt-card-event` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-event) |
-| `rvt-card-feature` | `<rvt-card>` | v2 (old classes) | Not yet | transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-feature) |
-| `rvt-card-news` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-news) |
-| `rvt-card-profile` | `<rvt-card>` | v2 (old classes) | Not yet | 150ms, fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#card-profile) |
-| `rvt-card-grid` | `<rvt-grid>` | Not built (see Must build) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#card-grid) |
-| `rvt-checkbox` | `<rvt-checkbox>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#checkbox) |
-| `rvt-dialog` | `<rvt-dialog>` | v2 (old classes) | Not yet | ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#dialog) |
-| `rvt-disclosure` | `<rvt-disclosure>` | v2 (old classes) | Not yet | 150ms, animates, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#disclosure) |
-| `rvt-dropdown` | `<rvt-dropdown>` | v2 (old classes) | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#dropdown) |
+| `rvt-badge` | `<rvt-badge>` | v3 (has an attribute API) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#badge) |
+| `rvt-billboard` | `<rvt-billboard>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#billboard) |
+| `rvt-breadcrumbs` | `<rvt-breadcrumbs>` | v3 (has an attribute API) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#breadcrumbs) |
+| `rvt-button` | `<rvt-button>` | v3 (has an attribute API) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#button) |
+| `rvt-calendar-tile` | `<rvt-cal>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#calendar-tile) |
+| `rvt-callout` | `<rvt-callout>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#callout) |
+| `rvt-card` | `<rvt-card>` | v2 (old classes) | Yes | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#card) |
+| `rvt-card-contact` | `<rvt-card>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#card-contact) |
+| `rvt-card-event` | `<rvt-card>` | v2 (old classes) | Yes | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#card-event) |
+| `rvt-card-feature` | `<rvt-card>` | v2 (old classes) | Yes | 150ms, animation, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#card-feature) |
+| `rvt-card-news` | `<rvt-card>` | v2 (old classes) | Yes | 150ms, animation, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#card-news) |
+| `rvt-card-profile` | `<rvt-card>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#card-profile) |
+| `rvt-card-grid` | `<rvt-grid>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#card-grid) |
+| `rvt-checkbox` | `<rvt-checkbox>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#checkbox) |
+| `rvt-dialog` | `<rvt-dialog>` | v2 (old classes) | Yes | ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#dialog) |
+| `rvt-disclosure` | `<rvt-disclosure>` | v2 (old classes) | Yes | 150ms, animates, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#disclosure) |
+| `rvt-dropdown` | `<rvt-dropdown>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#dropdown) |
 | `rvt-empty-state` | `<rvt-empty-state>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#empty-state) |
 | `rvt-file-input` | `<rvt-file>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#file-input) |
-| `rvt-footer` | `<rvt-footer>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#footer) |
+| `rvt-footer` | `<rvt-footer>` | v2 (old classes) | Yes | 150ms | [page](https://manselldesign.github.io/rivet-component-guide/#footer) |
 | `rvt-header` | `<rvt-header>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#header) |
-| `rvt-hero-callout` | `<rvt-hero>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#hero-callout) |
-| `rvt-hero-feature` | `<rvt-hero>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#hero-feature) |
-| `rvt-hero-profile` | `<rvt-hero>` | v2 (old classes) | Not yet | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#hero-profile) |
+| `rvt-hero-callout` | `<rvt-hero>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#hero-callout) |
+| `rvt-hero-feature` | `<rvt-hero>` | v2 (old classes) | Yes | 150ms | [page](https://manselldesign.github.io/rivet-component-guide/#hero-feature) |
+| `rvt-hero-profile` | `<rvt-hero>` | v2 (old classes) | Yes | 150ms, fade | [page](https://manselldesign.github.io/rivet-component-guide/#hero-profile) |
+| `rvt-hero-split` | `<rvt-hero>` | v2 (old classes) | Yes | 150ms | [page](https://manselldesign.github.io/rivet-component-guide/#hero-split) |
+| `rvt-hero-statement` | `<rvt-hero>` | v2 (old classes) | Yes | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#hero-statement) |
+| `rvt-image-hub` | `<rvt-image-hub>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#image-hub) |
+| `rvt-input-group` | `<rvt-input-group>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#input-group) |
+| `rvt-link` | `<rvt-link>` | v3 (has an attribute API) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#link) |
+| `rvt-list` | `<rvt-list>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#list) |
+| `rvt-list-hub` | `<rvt-list-hub>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#list-hub) |
+| `rvt-loading-indicator` | `<rvt-loader>` | v3 (has an attribute API) | Yes | animate, animation, fade | [page](https://manselldesign.github.io/rivet-component-guide/#loading-indicator) |
+| `rvt-pagination` | `<rvt-pagination>` | v3 (has an attribute API) | Yes | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#pagination) |
+| `rvt-quote` | `<rvt-quote>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#quote) |
+| `rvt-radio` | `<rvt-radio>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#radio) |
+| `rvt-section-intro` | `<rvt-section-intro>` | v2 (old classes) | Not yet |  | — |
+| `rvt-select-input` | `<rvt-select>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#select-input) |
+| `rvt-series-nav` | `<rvt-series-nav>` | v3 (has an attribute API) | Yes | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#series-nav) |
+| `rvt-sidenav-drilldown` | `<rvt-drilldown>` | v2 (old classes) | Yes | transition | [page](https://manselldesign.github.io/rivet-component-guide/#sidenav-drilldown) |
+| `rvt-stat-group` | `<rvt-stat-group>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#stat-group) |
+| `rvt-steps` | `<rvt-steps>` | v2 (old classes) | Yes | fade | [page](https://manselldesign.github.io/rivet-component-guide/#steps) |
+| `rvt-subnav` | `<rvt-subnav>` | v2 (old classes) | Yes | ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#subnav) |
+| `rvt-switch` | `<rvt-switch>` | v2 (old classes) | Yes | 150ms, ease-out | [page](https://manselldesign.github.io/rivet-component-guide/#switch) |
+| `rvt-table` | `<rvt-table>` | v3 (has an attribute API) | Yes | fade, transition | [page](https://manselldesign.github.io/rivet-component-guide/#table) |
+| `rvt-tabs` | `<rvt-tabs>` | v2 (old classes) | Yes | 150ms, animating, ease-in | [page](https://manselldesign.github.io/rivet-component-guide/#tabs) |
+| `rvt-text-block` | — | Not in code | Not yet |  | [page](https://manselldesign.github.io/rivet-component-guide/#text-block) |
+| `rvt-text-essay` | `<rvt-text-essay>` | v2 (old classes) | Yes | Animation section | [page](https://manselldesign.github.io/rivet-component-guide/#text-essay) |
+| `rvt-text-input` | `<rvt-text-input>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#text-input) |
+| `rvt-textarea` | `<rvt-textarea>` | v2 (old classes) | Yes | 150ms, ease-out, fade | [page](https://manselldesign.github.io/rivet-component-guide/#textarea) |
+| `rvt-timeline` | `<rvt-timeline>` | v2 (old classes) | Yes |  | [page](https://manselldesign.github.io/rivet-component-guide/#timeline) |
 
 ## Component properties (v3 components)
 
-Components whose code already has an attribute API. Figma property → code attribute. Figma properties re-read from Figma on 2026-12-25.
+Components whose code already has an attribute API. Figma property → code attribute.
 
-### `rvt-table` → `<rvt-table>`
+### `rvt-badge` → `<rvt-badge>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Breakpoint | Desktop, Mobile | — |  | Figma only (designer helper) |
-| Type | Default, App | — |  | No `type` attribute in code (it has `tone` and `trait="cells"`) |
-| Striped | False, True | trait | striped | Match |
-| Spacing | Normal, Compact | spacing | normal, compact | Match |
-| — |  | tone | normal, strong, subtle | In code, not in Figma |
-| — |  | trait | cells | In code, not in Figma (cell borders) |
+| Intent | Normal, Info, Success, Warning, Danger | — |  | No matching code attribute |
+| Tone | Strong, Normal | tone | normal, strong | Match |
+| Layout | Default, Icon only | — |  | No matching code attribute |
+| — |  | intent | normal, info, success, warning, danger | In code, not in Figma |
+
+### `rvt-breadcrumbs` → `<rvt-breadcrumbs>`
+
+| Figma property | Figma values | Code attribute | Code values | Status |
+| --- | --- | --- | --- | --- |
+
+### `rvt-button` → `<rvt-button>`
+
+| Figma property | Figma values | Code attribute | Code values | Status |
+| --- | --- | --- | --- | --- |
+| Tone | Strong, Normal, Subtle | tone | normal, strong, subtle | Match |
+| Layout | Default, Icon only | — |  | No matching code attribute |
+| Size | Large, Medium, Small, X-small | size | large, small, medium, extra-large | Values differ |
+| State | Default, Hover, Focus, Disabled, Active | — |  | Figma only (designer helper) |
+| — |  | trait | stretch | In code, not in Figma |
 
 ### `rvt-link` → `<rvt-link>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Type | Social, Link | type | action, skip, social | Values differ (Link = `action`; code also has `skip`) |
-| Tone | Normal, Subtle, Strong | tone | normal, strong, subtle | Match (code allows it only with `type="action"`) |
-| Layout | Icon only, Default | — |  | No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label) |
-| Link type | Internal, In-page, External | — |  | No matching code attribute (the link address sets the arrow) |
-| Platform | Email, Link, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook, None | — |  | No `name` attribute in code (proposed on the icon: `<rvt-icon name="bluesky">`) |
-| Size | Large, Medium, Small, X-small | size | small, medium, large, x-large | Values differ (code has x-large; no x-small) |
-| State | Default, Hover, Disabled, Focus | — |  | Figma only (designer helper): `:hover`, `:focus-visible`, `disabled` |
-| — |  | trait | stretch | In code, not in Figma (full width) |
+| Type | Social, Link | type | action, skip, social | Values differ |
+| Tone | Strong, Normal, Subtle | tone | normal, strong, subtle | Match |
+| Layout | Icon only, Default | — |  | No matching code attribute |
+| Link type | Internal, In-page, External | — |  | No matching code attribute |
+| Platform | Email, Link, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook, None | name |  | No `name` attribute in code |
+| Size | Large, Medium, Small, X-small | size | small, medium, large, x-large | Values differ |
+| State | Default, Hover, Focus, Disabled | — |  | Figma only (designer helper) |
+| — |  | trait | stretch | In code, not in Figma |
 
 ### `rvt-loading-indicator` → `<rvt-loader>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Size | X-small, Large, X-large | size | xxs, xs, sm, md, lg, xl, xxl | Values differ |
-| Motion | Default, Reduced | — |  | No matching code attribute (CSS `prefers-reduced-motion`) |
+| Size | X-large, Large, X-small | size | xxs, xs, sm, md, lg, xl, xxl | Values differ |
+| Motion | Default, Reduced | — |  | No matching code attribute |
 
 ### `rvt-pagination` → `<rvt-pagination>`
 
@@ -612,30 +641,19 @@ Components whose code already has an attribute API. Figma property → code attr
 | --- | --- | --- | --- | --- |
 | Breakpoint | Desktop, Mobile | — |  | Figma only (designer helper) |
 
-### `rvt-badge` → `<rvt-badge>`
+### `rvt-table` → `<rvt-table>`
 
 | Figma property | Figma values | Code attribute | Code values | Status |
 | --- | --- | --- | --- | --- |
-| Intent | Normal, Info, Success, Warning, Danger | intent | normal, info, success, warning, danger | Match |
-| Tone | Strong, Normal | tone | normal, strong | Match |
-| Layout | Default, Icon only | — |  | No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label) |
-
-### `rvt-breadcrumbs` → `<rvt-breadcrumbs>`
-
-No Figma properties. The last item uses `aria-current="page"`.
-
-### `rvt-button` → `<rvt-button>`
-
-| Figma property | Figma values | Code attribute | Code values | Status |
-| --- | --- | --- | --- | --- |
-| Tone | Strong, Normal, Subtle | tone | normal, strong, subtle | Match |
-| Layout | Default, Icon only | — |  | No matching code attribute (icon only = `<rvt-icon>` plus an `<rvt-sr-only>` label) |
-| Size | Large, Medium, Small, X-small | size | large, small, medium, extra-large | Values differ (code has extra-large; no x-small) |
-| State | Default, Hover, Focus, Disabled, Active | — |  | Figma only (designer helper): `:hover`, `:focus-visible`, `disabled`, `:active` |
-| — |  | trait | stretch | In code, not in Figma (full width) |
+| Breakpoint | Desktop, Mobile | — |  | Figma only (designer helper) |
+| Type | Default, App | type |  | No `type` attribute in code |
+| Striped | False, True | trait | cells, striped | Rename values only |
+| Spacing | Normal, Compact | — |  | No matching code attribute |
+| — |  | spacing | normal, compact | In code, not in Figma |
+| — |  | tone | normal, strong, subtle | In code, not in Figma |
 
 ## Not in both
 
-- **Figma components with no code folder:** none
+- **Figma components with no code folder:** `rvt-text-block`
 - **Code folders with no Figma component:** `alert-list`, `button-group`, `button-segmented`, `contact-info`, `container`, `eyebrow`, `factoid`, `fieldset`, `icon`, `input`, `input-error`, `layout`, `layout-base`, `lockup`, `logo`, `page`, `priority-nav`, `rich-text`, `section`, `sidenav`, `sr-only`, `stat`, `sticker`, `validation`
-- **Code-only tokens:** `breakpoint` (3); `color-black` (10); `color-blue` (10); `color-crimson` (10); `color-gold` (10); `color-green` (10); `color-orange` (10); `color-purple` (10); `color-shadow` (5); `color-theme` (1); `color-white` (1); `font shorthands (font-NN-*)` (10); `font-variation` (2); `font-weight` (1); `font-width` (3); `letter-spacing` (1); `line-length` (3); `shadow` (1); `size` (34); `spacing` (1); `ts` (20); `width` (10); `z-index` (11)
+- **Code-only tokens:** `breakpoint` (3); `color-black` (10); `color-blue` (10); `color-crimson` (10); `color-gold` (10); `color-green` (10); `color-orange` (10); `color-purple` (10); `color-shadow` (5); `color-theme` (3); `color-white` (1); `font shorthands (font-NN-*)` (13); `font-variation` (2); `font-weight` (1); `font-width` (3); `letter-spacing` (1); `line-length` (3); `shadow` (1); `size` (35); `spacing` (1); `ts` (20); `width` (10); `z-index` (11)

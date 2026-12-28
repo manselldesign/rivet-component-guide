@@ -241,6 +241,8 @@ Code: `rvt-header` (v2, classes today). [Header page](#header)
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
 | Type | Default, App | `type="app"` | Proposed |
+| Nav item: Selected | False, True | Native: `aria-current="true"` on the link to the current section | No attribute |
+| Nav item: Label, Label (hover), Label (selected) | text | One link text in code. Figma keeps one per look: regular, hover, bold current section | No attribute |
 
 ### Hero – Callout
 
@@ -474,4 +476,4 @@ Code: `rvt-timeline` (v2, classes today). [Timeline page](#timeline)
 | [Hero – Feature](#hero-feature) | `rvt-hero` (v2) |
 | [Pagination](#pagination) | `<rvt-pagination>` (v3). Native `aria-current="page"` and `rel`: `first`, `prev`, `next`, `last` |
 | [Series nav](#series-nav) | `<rvt-series-nav>` (v3). Native `rel`: `prev`, `next` |
-| [Sidenav – Drilldown](#sidenav-drilldown) | `rvt-drilldown` (v2) |
+| [Sidenav – Drilldown](#sidenav-drilldown) | `rvt-drilldown` (v2). Native `aria-current="page"` on the current item. The item's Label, Label (hover/focus) and Label (selected) are one text in code |

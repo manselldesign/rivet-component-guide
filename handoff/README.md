@@ -2,7 +2,7 @@
 
 What design hands to development for Rivet 3. Start here, then read `open-questions.md`.
 
-- **Figma:** Rivet 3 Components, https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t (read 12/25/26)
+- **Figma:** Rivet 3 Components, https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t (read 12/28/26 from the published library)
 - **Code compared against:** `@rivet-iu/core` 3.0.0-alpha.13 and `rivet-source` v3-main (3cf566b)
 - **Status:** draft until the handoff freeze. After the freeze, design changes are bug fixes only until you hand back.
 
@@ -49,11 +49,10 @@ Both JSON files use the same words.
 | To decide | Needs your call. Listed in `open-questions.md` |
 | No attribute | Handled by HTML, CSS or content, not an attribute |
 | Code only | In code, not in Figma |
-| Deprecated | Old Figma name kept only so nothing breaks. Don't build it |
 
 ## tokens.json
 
-- 489 tokens: 400 Figma variables, 83 text styles, 6 shadows. Counts by status are at the top of the file.
+- 457 tokens: 375 Figma variables, 76 text styles, 6 shadows. Counts by status are at the top of the file. Retired tokens are gone: every token in the file is current.
 - Groups follow the Figma names: `text/default` is `text.default`. Text styles sit under `font` (`display/md/strong` is `font.display.md.strong`); shadows under `shadow`.
 - `$value` is the Light theme on Desktop. Values for Dark, Crimson and Mobile are in `$extensions["edu.iu.rivet"].modes`, left out when they're all the same.
 - Where Figma points one token at another, `$value` is a reference such as `{control.height.medium}`. The final values are in `resolved`, listed by whatever changes them: theme, breakpoint, or `All`.
@@ -88,6 +87,7 @@ Both JSON files use the same words.
 - `noAttribute`: Figma properties that HTML, CSS or the content handle instead.
 - `states`: each Figma State option and the native CSS state it becomes (`:hover`, `:focus-visible`, `:active`, `disabled`).
 - `toggles`, `content`, `swapsAndSlots`: the Figma "Has …" options, text and swaps, so you can see what each component holds.
+- `items`: the repeated item inside a component, read the same way (Header and Sidenav – Drilldown nav items: states, the current-page attribute, and their label text).
 - `parts`: only where code defines `data-rvt-part` names today (Calendar tile; Series nav's `title` is planned in your alignment notes). Design doesn't invent part names.
 - Built from the dochub Naming map and checked against live Figma: every property and option on all 52 components is in the file.
 

@@ -97,7 +97,7 @@ Layering: the header sits at 10, over the page; its mobile full-screen menu sits
 | Main navigation | Own row under the top row, `spacing/16` above, links left-aligned with `spacing/24` between, each item 24px tall. Links that don't fit wrap onto the next row, left-aligned, `spacing/24` between rows. No "More" button | Inside the menu |
 | Navigation item | `action/sm/regular` (14 / 20px, weight 350, width 110% `font/width/semi-expanded`), `text/strong`. A link with a menu has a 20px box (1px `border/default`, 12px `rvt-chevron-down-12` in `icon-color/strong`) `spacing/4` after it that opens the menu (Dropdown, Header type). Hover: `text/accent` + 2px underline, the same hover as the side menu (Sidenav). Current section: weight 600, `text/strong`, `aria-current="true"` | Inside the menu |
 | Navigation menu | The Dropdown, Header type: `spacing/16` between the text and every edge of the menu, `spacing/8` below the item, `shadow/md` (the Dropdown menu's shadow). **Left aligned:** the menu's links line up on the left with the main menu item above them (the menu sits 16px left of the item, the width of its padding) | Inside the menu |
-| Mobile menu head | — | Same padding as the header, so the trident and Close button sit exactly where the logo and menu button were |
+| Mobile menu head | — | Same padding as the header (`spacing/16` on top for phones, `spacing/24` for tablets), so the trident and Close button sit exactly where the logo and menu button were. Close is the same 32 × 32px button as Menu; only the icon changes. Nothing moves when the menu opens or closes |
 
 ### Logo lockup
 

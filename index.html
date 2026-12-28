@@ -524,7 +524,8 @@ body:not(.has-rail) #rail-shell{display:none}
    Logo lockup (Campus): Mark-48 tab 41x48, 6px to the title (Figma value, no spacing token), title component/lockup/campus-title
    (16/16, weight 600, uppercase, width 40%, opsz 16), text/strong. Tab component/lockup/tab, trident component/lockup/trident: crimson tab and
    white trident on Light, white tab and crimson trident on Dark and Crimson (2026-12-24; replaces the Default/Inverse lockups).
-   Menu (below 1024px, detail pages): rvt-button Icon-only Small, 32x32, 1px component/button/form-border, icon component/button/form-text. */
+   Menu (below 1024px, detail pages): rvt-button Icon-only Small, 32x32, 1px component/button/form-border, icon component/button/form-text.
+   Every header button is Small (32px, component/button/height-small), as in the Header guidelines: Menu, Close and Layout builder line up at one height (2026-12-28). */
 /* The header stays pinned to the top of the window on every page and at every width (2026-11-30). */
 .site-header{background:var(--rvt-background-default);color:var(--rvt-text-strong);position:sticky;top:0;z-index:30}
 html{scroll-padding-top:var(--header-h)}
@@ -593,10 +594,12 @@ body.is-frame .site-header__bar>.rvt-lockup{min-width:0;padding-right:var(--rvt-
    prototype's Visit and Apply buttons go, lined up with the right edge of the content. Hidden in layout example frames (they show the CTAs). */
 .site-header__badge{flex:none;margin-left:auto}
 body.is-frame .site-header__badge{display:none}
-/* Layout builder button (2026-12-14): rvt-button Normal, Extra-small, spacing/12 after the version badge. The builder needs a wide screen: hidden under 768px and in layout frames. */
+/* Layout builder button (2026-12-14): rvt-button Normal, Small (32px, component/button/height-small; was Extra-small 24px until 2026-12-28), spacing/12 after the version badge,
+   the same height as the Menu button. The builder needs a wide screen: hidden under 768px and in layout frames.
+   2026-12-28: the phone rule is scoped to .site-header so it beats .rvt-button's display (examples/button.css loads later); before, the button showed on phones and covered the lockup title. */
 .site-header__builder{flex:none;margin-left:var(--rvt-spacing-12);text-decoration:none}
 body.is-frame .site-header__builder{display:none}
-@media (max-width:767.98px){.site-header__builder{display:none}}
+@media (max-width:767.98px){.site-header .site-header__builder{display:none}}
 @media (prefers-reduced-motion:reduce){.site-header__menu{transition:none}}
 
 /* Desktop: the header is pinned, and the rail sits under it and stays in view while the page scrolls (sticky, the height of the window minus the header). */
@@ -958,7 +961,7 @@ body.is-frame .site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-60
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
    Panel: the header's theme (background/default, text/strong), covers the window, opens at once (no slide), page scroll locked.
-   Head: the trident mark (links Home) and a 32px Close button, in the same spots as the lockup and Menu button so nothing jumps.
+   Head: the trident mark (links Home) and a 32px Close button (the same button as Menu, only the icon changes), in the same spots as the lockup and Menu button so nothing jumps.
    Body: spacing/16 under the head, page gutter at the sides.
    Main menu: one row per section, 56px, 20/24 weight 600, a 16px chevron at the right end of a 32px box; the row opens that section.
    Section: Back ("Main menu") = outlined 32px button, spacing/12 sides, 12px arrow, spacing/8 gap, action/sm/strong. Title 40px under it:
@@ -973,7 +976,9 @@ body.is-frame .site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-60
 .site-drawer.is-open{visibility:visible;pointer-events:auto}
 @media (min-width:1024px){.site-drawer{display:none}}
 body.drawer-open{overflow:hidden}
-.site-drawer__head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:var(--rvt-spacing-20) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
+/* Head padding = the header bar's under 1024px: top matches the sides (spacing/16 Mobile, spacing/24 tablet), so the trident and Close button land exactly on the lockup and Menu button.
+   2026-12-28: was spacing/20 on top, which overrode the matching rule above and moved both 4px when the menu opened (down on Mobile, up on tablet). */
+.site-drawer__head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:var(--gutter-l) var(--gutter-r) var(--rvt-spacing-16) var(--gutter-l)}
 .site-drawer__home{display:block;flex:none}
 .site-drawer__home svg{display:block;width:auto;height:44px}
 .site-drawer .site-drawer__close{display:flex}
@@ -1415,7 +1420,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <span class="rvt-lockup__title">Rivet 3 Guide</span>
     </a>
     <span class="rvt-badge site-header__badge"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M8 5a2 2 0 1 0-4 0v1.764c0 .31-.072.617-.21.894L3.617 8h4.764l-.171-.342A2 2 0 0 1 8 6.764zm2 1.764L10.618 8H12v2H0V8h1.382L2 6.764V5a4 4 0 0 1 3-3.874V0h2v1.126c1.725.444 3 2.01 3 3.874z"/></svg><span><span class="sr-only">Version </span>v3.0</span></span>
-    <a class="rvt-button rvt-button--normal rvt-button--xs site-header__builder" href="layout-builder.html">Layout builder</a>
+    <a class="rvt-button rvt-button--normal rvt-button--sm site-header__builder" href="layout-builder.html">Layout builder</a>
     <button type="button" class="site-header__menu" id="rail-toggle" aria-expanded="false" aria-controls="site-drawer" hidden>
       <svg class="rail-ic-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 4H1V2H15V4ZM15 9H1V7H15V9ZM1 14H15V12H1V14Z"/></svg>
       <svg class="rail-ic-close" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.50003 2.08578L8.00003 6.58578L12.5 2.08578L13.9142 3.5L9.41424 8L13.9142 12.5L12.5 13.9142L8.00003 9.41421L3.50003 13.9142L2.08582 12.5L6.58582 8L2.08582 3.5L3.50003 2.08578Z"/></svg>

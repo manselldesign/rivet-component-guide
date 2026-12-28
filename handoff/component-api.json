@@ -1,9 +1,9 @@
 {
   "$description": "Rivet 3 component API for handoff: how each Figma property becomes code. Figma sets values; code sets names. Read handoff/README.md first.",
   "figmaFile": "Rivet 3 Components, https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
-  "figmaReadOn": "2026-12-25",
+  "figmaReadOn": "2026-12-28",
   "codeComparedWith": "@rivet-iu/core 3.0.0-alpha.13 (.metadata.js files and components.md)",
-  "builtFrom": "Dochub Foundations > Naming map (guides/naming-map.md), checked against live Figma properties on 2026-12-25",
+  "builtFrom": "Dochub Foundations > Naming map (guides/naming-map.md), checked against live Figma properties on 2026-12-28 (published library)",
   "statusKey": {
     "Matches": "Same attribute and options in Figma and code",
     "Values differ": "Same attribute; the options do not line up yet (see code.coreAttributes)",
@@ -21,7 +21,8 @@
     "swapsAndSlots": "Figma instance swaps and slots: what goes inside (icon name, sticker, child items)",
     "parts": "data-rvt-part names that code defines. Only listed where code has them",
     "code.coreAttributes": "Attributes and allowed values in the alpha.13 metadata (v3 elements only)",
-    "code.inCore": "true = in @rivet-iu/core alpha.13, as a custom element (v3) or as classes (v2)"
+    "code.inCore": "true = in @rivet-iu/core alpha.13, as a custom element (v3) or as classes (v2)",
+    "items": "The repeated item inside a component (its own Figma component): its states, on/off options and text, read the same way as the fields above"
   },
   "sharedRules": {
     "properties": [
@@ -205,7 +206,7 @@
               "code": "danger"
             }
           ],
-          "figmaDefault": "Info",
+          "figmaDefault": "Normal",
           "status": "Proposed",
           "note": "intent"
         }
@@ -258,6 +259,10 @@
               "code": "48px"
             },
             {
+              "figma": "56px",
+              "code": "56px"
+            },
+            {
               "figma": "64px",
               "code": "64px"
             },
@@ -280,10 +285,6 @@
             {
               "figma": "224px",
               "code": "224px"
-            },
-            {
-              "figma": "56px",
-              "code": "56px"
             }
           ],
           "figmaDefault": "32px",
@@ -1752,6 +1753,41 @@
         "Has search",
         "Has buttons",
         "Has log out"
+      ],
+      "items": {
+        "figma": "_rvt-header-nav-item",
+        "states": [
+          {
+            "figma": "Hover",
+            "code": ":hover"
+          },
+          {
+            "figma": "Focus",
+            "code": ":focus-visible"
+          }
+        ],
+        "noAttribute": [
+          {
+            "figmaProperty": "Selected",
+            "options": [
+              "False",
+              "True"
+            ],
+            "handledBy": "Native: aria-current=\"true\" on the link to the section the page sits in"
+          }
+        ],
+        "toggles": [
+          "Has dropdown"
+        ],
+        "content": [
+          "Label",
+          "Label (hover)",
+          "Label (selected)"
+        ]
+      },
+      "notes": [
+        "Label, Label (hover) and Label (selected) are one text in code: the nav link text. Figma needs one per look only because it copies weight and underline to every layer tied to the same text property (added 12/28/26)",
+        "Looks: default and focus action/sm/regular, text/strong, no underline (focus adds the ring); hover text/accent + 2px underline; current section weight 600, text/strong, no underline. Full spec on the dochub Header page"
       ]
     },
     {
@@ -1944,7 +1980,7 @@
       "figma": {
         "component": "rvt-hero-statement",
         "nodeId": "3551:18498",
-        "variants": 12
+        "variants": 6
       },
       "code": {
         "element": "rvt-hero",
@@ -2188,16 +2224,16 @@
           "attribute": "tone",
           "values": [
             {
+              "figma": "Strong",
+              "code": "strong"
+            },
+            {
               "figma": "Normal",
               "code": null
             },
             {
               "figma": "Subtle",
               "code": "subtle"
-            },
-            {
-              "figma": "Strong",
-              "code": "strong"
             }
           ],
           "figmaDefault": "Strong",
@@ -2372,16 +2408,16 @@
           "attribute": "size",
           "values": [
             {
-              "figma": "X-small",
-              "code": "x-small"
+              "figma": "Medium",
+              "code": "medium"
             },
             {
               "figma": "Small",
               "code": "small"
             },
             {
-              "figma": "Medium",
-              "code": "medium"
+              "figma": "X-small",
+              "code": "x-small"
             }
           ],
           "figmaDefault": "X-small",
@@ -2544,16 +2580,16 @@
           "attribute": "size",
           "values": [
             {
-              "figma": "X-small",
-              "code": "x-small"
+              "figma": "X-large",
+              "code": "x-large"
             },
             {
               "figma": "Large",
               "code": "large"
             },
             {
-              "figma": "X-large",
-              "code": "x-large"
+              "figma": "X-small",
+              "code": "x-small"
             }
           ],
           "figmaDefault": "Large",
@@ -2688,10 +2724,6 @@
               "code": null
             },
             {
-              "figma": "Danger",
-              "code": "danger"
-            },
-            {
               "figma": "Info",
               "code": "info"
             },
@@ -2702,6 +2734,10 @@
             {
               "figma": "Warning",
               "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
             }
           ],
           "figmaDefault": "Normal",
@@ -2908,7 +2944,43 @@
         "inCore": true
       },
       "attributes": [],
-      "noAttribute": []
+      "noAttribute": [],
+      "items": {
+        "figma": "_rvt-sidenav-drilldown-item",
+        "states": [
+          {
+            "figma": "Hover",
+            "code": ":hover"
+          },
+          {
+            "figma": "Focus",
+            "code": ":focus-visible"
+          }
+        ],
+        "noAttribute": [
+          {
+            "figmaProperty": "Selected",
+            "options": [
+              "False",
+              "True"
+            ],
+            "handledBy": "Native: aria-current=\"page\" on the link to the page the reader is on"
+          }
+        ],
+        "toggles": [
+          "Has icon"
+        ],
+        "content": [
+          "Label",
+          "Label (hover/focus)",
+          "Label (selected)"
+        ]
+      },
+      "notes": [
+        "Label, Label (hover/focus) and Label (selected) are one text in code: the item's link or button text. Figma needs one per look only because it copies weight and underline to every layer tied to the same text property (added 12/28/26)",
+        "Looks: default action/sm/regular, text/strong, no underline; hover and focus text/accent + underline; selected (the current page) action/sm/strong (weight 600), text/accent, underline, no arrow. Full spec on the dochub Sidenav – Drilldown page",
+        "\"Has icon\" is the arrow: only on items that open more pages, and those items are buttons"
+      ]
     },
     {
       "name": "Stat group",
@@ -3408,10 +3480,6 @@
           "attribute": "intent",
           "values": [
             {
-              "figma": "Danger",
-              "code": "danger"
-            },
-            {
               "figma": "Normal",
               "code": null
             },
@@ -3426,6 +3494,10 @@
             {
               "figma": "Warning",
               "code": "warning"
+            },
+            {
+              "figma": "Danger",
+              "code": "danger"
             }
           ],
           "figmaDefault": "Normal",

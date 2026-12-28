@@ -5941,6 +5941,42 @@
         "note": "Max width of text blocks, tables and list hubs."
       },
       {
+        "name": "layout/page-top",
+        "css": "--rvt-layout-page-top",
+        "value": "96 (60 on Mobile)",
+        "codeToday": null,
+        "action": "add",
+        "note": "Space between the header and the first section (hero). Aliases spacing/responsive/4xl, spacing/responsive/3xl on Mobile.",
+        "figmaChange": "2026-12-28: listed here at the handoff regeneration (step 30); already in Figma, rivet-tokens.css and handoff/tokens.json."
+      },
+      {
+        "name": "layout/section-gap",
+        "css": "--rvt-layout-section-gap",
+        "value": "80 (44 on Mobile)",
+        "codeToday": null,
+        "action": "add",
+        "note": "Space between two page sections with the same theme, on top of the lower section. Aliases spacing/responsive/3xl, spacing/responsive/xl on Mobile.",
+        "figmaChange": "2026-12-28: listed here at the handoff regeneration (step 30); already in Figma, rivet-tokens.css and handoff/tokens.json."
+      },
+      {
+        "name": "layout/section-gap-heading",
+        "css": "--rvt-layout-section-gap-heading",
+        "value": "96 (56 on Mobile)",
+        "codeToday": null,
+        "action": "add",
+        "note": "Space above a page section that starts with a heading (same theme as the section above). Aliases spacing/responsive/4xl, spacing/56 on Mobile.",
+        "figmaChange": "2026-12-28: listed here at the handoff regeneration (step 30); already in Figma, rivet-tokens.css and handoff/tokens.json."
+      },
+      {
+        "name": "layout/section-edge",
+        "css": "--rvt-layout-section-edge",
+        "value": "128 (72 on Mobile)",
+        "codeToday": null,
+        "action": "add",
+        "note": "Where two neighbouring sections have different themes, each section pads its own side by this much next to an open component (0 next to an edged component like the stat group). Aliases spacing/responsive/5xl, spacing/responsive/4xl on Mobile.",
+        "figmaChange": "2026-12-28: listed here at the handoff regeneration (step 30); already in Figma, rivet-tokens.css and handoff/tokens.json."
+      },
+      {
         "name": "breakpoint/2xl",
         "css": "--rvt-breakpoint-2xl",
         "value": 1536,
