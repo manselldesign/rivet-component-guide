@@ -5,7 +5,7 @@
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, Sticker, Plain). One style, open (2026-12-25, Phase 5b item 3; Outlined and Raised retired):
    no border, shadow, fill or inner padding: the photo and text sit on the page. No radius.
    Image: 3:2, spacing/24 below (spacing/16 on Mobile); Horizontal 180 x 180, spacing/24 to the text. Sticker: 64px contained sticker, spacing/responsive/3xs below (Horizontal: spacing/responsive/3xs to the text; 16 Desktop, 12 Mobile).
-   Plain: no media. Strong badge spacing/12 below; top metadata tag/sm/regular text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
+   Plain: no media. Strong badge spacing/12 below; top metadata (eyebrow) tag/sm/caps (uppercase, 2px font/tracking/xl) text/brand, 2px in, spacing/4 below; title editorial/sm/strong (Crimson Pro 23/28,
    20/24 on Mobile) text/strong (Horizontal: up to 750px wide), wrapping "pretty" (fills its lines, no lone last word). The title sizes to the card's text column:
    20px at 290px wide up to 23px from 350px, never above editorial/sm; line height 1.2em on the 4px grid.
    Arrow: 16px icon-color/strong at the end of the title, spacing/8 after the last word. The last two words and the arrow sit in a no-wrap span (__keep), so the arrow never sits alone on a line.

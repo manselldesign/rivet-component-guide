@@ -6,7 +6,7 @@
    Surface: background/raised, shadow/md, no border, no radius; spacing/responsive/xs padding (the token is 24px on phones).
    Picture: 80px (64px under 768px), spacing/responsive/3xs to the text (16; 12 under 768px). Default = chat-bubbles sticker, Crimson, contained (color/brand-light circle, color/brand-main art, white fill), the same
    in every theme. Avatar = rvt-avatar Image. Vertical: picture spacing/responsive/3xs above the text. Horizontal: picture spacing/responsive/3xs beside the text.
-   Text: tag tag/sm/regular text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
+   Text: eyebrow tag/sm/caps (uppercase, 2px font/tracking/xl) text/brand, spacing/4 below; title heading/md/strong text/default (1px top inset); address body/sm/regular text/default, spacing/4 above.
    Details: spacing/24 above (Vertical); Horizontal puts them in a right column with a 1px border/default divider and spacing/24 padding either side.
    Rows spacing/12 apart: 16px icon (envelope, phone, device icon-color/strong; user icon-color/default), spacing/8 to the link (action/lg/regular text/accent, 1px underline 3px below;
    hover text/brand-strong and the underline thickens to 2px). Pronouns: spacing/4 + spacing/4 to the heading/sm/strong text/strong label, body/sm/regular value.

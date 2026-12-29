@@ -4,7 +4,7 @@ What design hands to development for Rivet 3. Start here, then read `open-questi
 
 - **Figma:** Rivet 3 Components, https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t (read 12/28/26 from the published library)
 - **Code compared against:** `@rivet-iu/core` 3.0.0-alpha.13 and `rivet-source` v3-main (3cf566b)
-- **Status:** draft until the handoff freeze. After the freeze, design changes are bug fixes only until you hand back.
+- **Status:** ready to build, except pages marked Working. Design may still add a component; new pages and later changes show in each page's Last updated date.
 
 ## Where to start
 

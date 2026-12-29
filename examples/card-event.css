@@ -6,7 +6,7 @@
    or Raised (shadow/sm, no border). background/raised fill, no radius, spacing/responsive/xs padding.
    Image: 3:2, spacing/responsive/xs below (Horizontal 180 x 180, spacing/responsive/xs to the text). Date: rvt-calendar-tile at 150% centered on a 3:2 block in the tile's own background,
    spacing/responsive/xs below (Horizontal: the 128px tile alone, spacing/24 to the text). Plain: no media.
-   Strong badge spacing/12 below; top metadata tag/sm/regular text/brand spacing/4 below; title action/xl/strong text/strong, cut off after three lines
+   Strong badge spacing/12 below; top metadata (eyebrow) tag/sm/caps (uppercase, 2px font/tracking/xl) text/brand spacing/4 below; title action/xl/strong text/strong, cut off after three lines
    (Horizontal: up to 800px wide), with the 16px arrow spacing/16 to its right. Details: 24px above (spacing/12 + spacing/12), rows spacing/12 apart,
    16px icon-color/default glyph centered on the first text line, spacing/8 to body/sm/regular text/default. Footer: spacing/24 above, "Tags:" label, subtle badges.
    The whole card is the link (the title link's ::after covers the card). Hover anywhere on the card: title text/accent + the browser's default underline,

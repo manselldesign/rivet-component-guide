@@ -42,7 +42,7 @@
 .rvt-hero-statement--single .rvt-hero-statement__photo img{aspect-ratio:2/1}
 /* Card: component/hero/background (re-themes: brand/main Light, base/dark Dark, brand/dark Crimson), shadow/sm, spacing/16 padding.
    48px megaphone sticker (Crimson, with container; the same in every theme) beside the text, spacing/8 apart; the text column starts spacing/4 down.
-   Tag tag/sm/regular text/on-brand-fixed, 2px optical inset, spacing/4 below. Title action/lg/strong text/on-brand-fixed, up to 3 lines; 12px arrow icon-color/on-brand-fixed, spacing/16 to its right.
+   Eyebrow tag/sm/caps (uppercase, 2px font/tracking/xl) text/on-brand-fixed, 2px optical inset, spacing/4 below. Title action/lg/strong text/on-brand-fixed, up to 3 lines; 12px arrow icon-color/on-brand-fixed, spacing/16 to its right.
    The whole card is the link. Hover anywhere on the card: the title turns component/hero/text-hover and takes the browser's default underline, instantly.
    Focus: 2px focus/ring-color ring, 2px outside the card. */
 .rvt-hero-statement__card{position:absolute;right:0;bottom:0;z-index:1;box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);

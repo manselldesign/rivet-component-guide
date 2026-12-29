@@ -6,7 +6,7 @@
    stacked with spacing/responsive/xs when the hub is under 768px wide); TOC (--toc: a box with a 1px border/default edge drawn inside, the eyebrow in its own row above a 1px rule).
    Eyebrow tag/sm/caps text/brand, spacing/12 below (Compact and Mobile spacing/8). One 1px border/default line above every item; the last item has no line
    and no padding below it (not in TOC, whose items have no lines).
-   Item, Default: spacing/20 top and bottom, spacing/16 sides (Mobile spacing/16, no sides). Optional tag tag/sm/regular text/brand, spacing/4 below.
+   Item, Default: spacing/20 top and bottom, spacing/16 sides (Mobile spacing/16, no sides). Optional eyebrow tag/sm/caps (uppercase, 2px font/tracking/xl) text/brand, spacing/4 below.
    16px arrow (icon-color/strong) in a 16 x 24 box, spacing/8 to the title; title action/xl/strong-fixed text/strong, up to 800px wide.
    Description body/base/regular text/default, spacing/12 above (Mobile spacing/8), up to 750px including the indent. Metadata lines label body/sm/strong +
    value body/sm/regular, spacing/12 above, spacing/4 apart. Badges spacing/16 above, spacing/12 apart. Tag, description, metadata and badges are indented

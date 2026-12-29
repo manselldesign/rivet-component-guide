@@ -5,7 +5,7 @@
    Types: Orientation (Vertical 440px, Horizontal 1200px Desktop frames) x Layout (Image, No Image, Plain). Style radio: Outlined (1px border/default, drawn inside)
    or Raised (shadow/sm, no border; hover lift: see "Card lift"). background/raised fill, no radius, spacing/responsive/xs padding.
    Avatar: rvt-avatar (Image = photo, No Image = IU trident). Vertical 96px, Horizontal 128px (64px on Mobile); spacing/responsive/3xs (16; 12 on Mobile) below (Vertical) or beside the text (Horizontal), like the default card's sticker.
-   Plain: no avatar. Every type uses the same spacing. Top metadata tag/sm/regular text/brand, spacing/4 below; name action/xl/strong text/strong
+   Plain: no avatar. Every type uses the same spacing. Top metadata (eyebrow) tag/sm/caps (uppercase, 2px font/tracking/xl) text/brand, spacing/4 below; name action/xl/strong text/strong
    (Horizontal: up to 800px wide) with the 16px arrow icon-color/strong spacing/16 to its right, centered on the first line; job title body/sm/regular text/default spacing/4 above.
    Details: 24px above (12px guard + spacing/12), rows spacing/12 apart; 16px icon-color/default glyph spacing/4 down, spacing/8 to the link (body/sm/regular text/accent, underlined).
    Each detail link is its own link and sits above the card-wide link. Pronouns: 16px user glyph, label body/sm/strong spacing/8 from it, value body/sm/regular spacing/4 after.
