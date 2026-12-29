@@ -17,7 +17,7 @@
   font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
 .rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
   font:var(--rvt-font-display-2xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;text-wrap:balance}
-/* Headline: one size on every page (2026-12-26): display/2xl/caps, 68 / 68px, 36 / 36px on Mobile, whatever its length. The CMS caps it at 50 characters. */
+/* Headline: one size on every page (2026-12-26): display/2xl/caps, 68 / 68px, 36 / 36px on Mobile, whatever its length. The CMS counter warns past 40 characters (it never blocks). */
 .rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
   font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}

@@ -60,6 +60,8 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 
 Disabled: none. If a button, link or download has nothing behind it yet, leave it out; never show it faded.
 
+Long text: the name wraps onto more lines and keeps its size; it is never cut off. A very long word breaks onto the next line instead of running off the page.
+
 **Shared rules**
 
 - **Background:** `background/default`

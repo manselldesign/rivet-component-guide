@@ -55,6 +55,8 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 
 Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
 
+Long text: the headline wraps onto more lines and keeps its size, whatever its length; it is never cut off. Past 40 characters the CMS counter warns, but the page still saves.
+
 **Shared rules**
 
 - **Background:** `background/default`, with a 1px `border/default` bottom line that starts flush with the content and runs to the right page edge

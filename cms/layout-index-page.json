@@ -169,8 +169,8 @@
                 "type": "text",
                 "label": "Title",
                 "required": true,
-                "help": "Up to 50 characters. Long all-caps headlines are hard to read. No em dashes (—): use a comma or a period instead.",
-                "maxChars": 50
+                "help": "Up to 40 characters. Long all-caps headlines are hard to read. No em dashes (—): use a comma or a period instead.",
+                "maxChars": 40
               },
               {
                 "id": "body",
@@ -376,8 +376,8 @@
                 "type": "text",
                 "label": "Title",
                 "required": true,
-                "help": "Up to 50 characters. Long all-caps headlines are hard to read. No em dashes (—): use a comma or a period instead.",
-                "maxChars": 50
+                "help": "Up to 40 characters. Long all-caps headlines are hard to read. No em dashes (—): use a comma or a period instead.",
+                "maxChars": 40
               },
               {
                 "id": "body",
@@ -487,8 +487,8 @@
                 "type": "text",
                 "label": "Title",
                 "required": true,
-                "help": "Up to 50 characters. Long all-caps headlines are hard to read. No em dashes (—): use a comma or a period instead.",
-                "maxChars": 50
+                "help": "Up to 40 characters. Long all-caps headlines are hard to read. No em dashes (—): use a comma or a period instead.",
+                "maxChars": 40
               },
               {
                 "id": "body",

@@ -30,7 +30,7 @@ The large banner at the top of a landing page, with the headline and intro on on
 - **Second button:** Add it only when there's a real second action
 
 ## Writing tips
-- **Headline:** 50 characters or fewer. Long all-caps text is hard to read
+- **Headline:** 40 characters or fewer. Long all-caps text is hard to read
 - **Dashes:** No em dashes (—) in the headline. Use a comma or a period instead
 - **Intro:** One short paragraph
 - **List hub:** No more than 5 links
@@ -54,6 +54,8 @@ Check these before the page goes live. Each one names who owns it.
 Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) in Foundations.
 
 Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
+
+Long text: the headline wraps onto more lines and keeps its size, whatever its length; it is never cut off. Past 40 characters the CMS counter warns, but the page still saves. At 390px, up to 40 characters stays within 3 lines.
 
 **Shared rules**
 

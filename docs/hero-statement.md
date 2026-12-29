@@ -26,7 +26,7 @@ Opens a page with a bold headline and one to three large photos, plus an optiona
 - **Triple image:** Three square photos. Use it to show range, like students, faculty and campus
 
 ### Headline size
-One size on every page: 68px (36px on Mobile), whatever the headline's length. Keep it to 50 characters or fewer, because long all-caps text is hard to read
+One size on every page: 68px (36px on Mobile), whatever the headline's length. Keep it to 40 characters or fewer, because long all-caps text is hard to read
 
 ### Optional parts
 - **Metadata:** A short label above the headline, like the school or campaign name
@@ -36,7 +36,7 @@ One size on every page: 68px (36px on Mobile), whatever the headline's length. K
 - **Card:** Leave it out when there's nothing timely to feature
 
 ## Writing tips
-- **Headline:** Short and bold, 50 characters or fewer
+- **Headline:** Short and bold, 40 characters or fewer
 - **Dashes:** No em dashes (—) in the headline. Use a comma or a period instead
 - **Intro:** One or two sentences
 - **Buttons:** Start with a verb, like "Explore programs" or "Give now"
@@ -61,11 +61,13 @@ Reduced motion: hover and focus changes happen instantly. See [Motion](#motion) 
 
 Disabled: none. If a button or link has no page to go to yet, leave it out; never show it faded.
 
+Long text: the headline wraps onto balanced lines and keeps its size, whatever its length; it is never cut off. Past 40 characters the CMS counter warns, but the page still saves. At 390px, up to 40 characters stays within 3 lines.
+
 **Shared rules**
 
 - **Background:** `background/default`, no bottom line
 - **Container:** text, buttons and the card sit in the centered 1488px content container. Side padding is the page gutter (`spacing/24` Desktop, `spacing/16` Mobile)
-- **Headline size:** one size at any length, `display/2xl/caps`. No length check in code: the CMS suggests 50 characters or fewer and shows a counter
+- **Headline size:** one size at any length, `display/2xl/caps`. No length check in code: the CMS suggests 40 characters or fewer and shows a counter
 - **Full-bleed photos:** the photo row ignores the page gutter and runs to the window's edges, up to 2560px wide, then centers. Beside the side menu it runs from the menu's edge to the window's right edge. Max 720px tall; extra width crops from the bottom. No sideways scroll
 - **Photo files:** uploads at least 2400 × 1200 (Single), 1200 × 1200 each (Double) or 800 × 800 each (Triple), matching the image production template. Serve them with `srcset` (800, 1600, 2400 and 3200px versions, WebP or AVIF) and `sizes="100vw"`, so each screen downloads a sharp file
 - **Alignment:** text, buttons and metadata are centered
