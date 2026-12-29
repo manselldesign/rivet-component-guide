@@ -2779,61 +2779,61 @@
             "name": "component/pagination/background-selected",
             "css": "--rvt-component-pagination-background-selected",
             "light": "#990000",
-            "dark": "#14181a",
-            "crimson": "#6d0808",
+            "dark": "#faf6ef",
+            "crimson": "#faf6ef",
             "cssValue": {
               "light": "--rvt-background-brand",
-              "dark": "--rvt-background-tint",
-              "crimson": "--rvt-background-tint"
+              "dark": "--rvt-background-brand",
+              "crimson": "--rvt-background-brand"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
+            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon. 2026-12-28 (Stage 9.1): Dark and Crimson now use the cream background/brand fill with dark text, the same look as the current step and the selected tab (was background/tint, 1.15:1 Dark / 1.39:1 Crimson against the section)."
           },
           {
             "name": "component/pagination/text-selected",
             "css": "--rvt-component-pagination-text-selected",
             "light": "#ffffff",
-            "dark": "#ffffff",
-            "crimson": "#ffffff",
+            "dark": "#1f2528",
+            "crimson": "#6d0808",
             "cssValue": {
               "light": "--rvt-text-inverse",
-              "dark": "--rvt-text-strong",
-              "crimson": "--rvt-text-strong"
+              "dark": "--rvt-component-tabs-text-selected",
+              "crimson": "--rvt-component-tabs-text-selected"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
+            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon. 2026-12-28 (Stage 9.1): Dark and Crimson now use the cream background/brand fill with dark text, the same look as the current step and the selected tab (was background/tint, 1.15:1 Dark / 1.39:1 Crimson against the section)."
           },
           {
             "name": "component/pagination/icon-selected",
             "css": "--rvt-component-pagination-icon-selected",
             "light": "#ffffff",
-            "dark": "#ffffff",
-            "crimson": "#ffffff",
+            "dark": "#1f2528",
+            "crimson": "#1f2528",
             "cssValue": {
               "light": "--rvt-icon-color-inverse",
-              "dark": "--rvt-icon-color-strong",
-              "crimson": "--rvt-icon-color-strong"
+              "dark": "--rvt-icon-color-inverse",
+              "crimson": "--rvt-icon-color-inverse"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon."
+            "figmaChange": "2026-12-10: added in Figma. Current page in Pagination. Points at other theme tokens so it follows them: Light uses the brand fill with inverse text/icon; Dark and Crimson use the tint fill with strong text/icon. 2026-12-28 (Stage 9.1): Dark and Crimson now use the cream background/brand fill with dark text, the same look as the current step and the selected tab (was background/tint, 1.15:1 Dark / 1.39:1 Crimson against the section)."
           },
           {
             "name": "component/pagination/border-selected",
             "css": "--rvt-component-pagination-border-selected",
             "light": "#990000",
-            "dark": "#ffffff",
-            "crimson": "#ffffff",
+            "dark": "#faf6ef",
+            "crimson": "#faf6ef",
             "cssValue": {
               "light": "--rvt-border-brand-contrast",
-              "dark": "--rvt-border-brand-contrast",
-              "crimson": "--rvt-border-brand-contrast"
+              "dark": "--rvt-component-button-form-border",
+              "crimson": "--rvt-component-button-form-border"
             },
             "replaces": null,
             "action": "add (new)",
-            "figmaChange": "2026-12-10: added in Figma. Current page border in Pagination: points at border/brand-contrast (crimson on Light, matching the fill; white on Dark and Crimson)."
+            "figmaChange": "2026-12-10: added in Figma. Current page border in Pagination: points at border/brand-contrast (crimson on Light, matching the fill; white on Dark and Crimson). 2026-12-28 (Stage 9.1): Dark and Crimson now use the cream background/brand fill with dark text, the same look as the current step and the selected tab (was background/tint, 1.15:1 Dark / 1.39:1 Crimson against the section)."
           },
           {
             "name": "component/steps/indicator-text-fixed",

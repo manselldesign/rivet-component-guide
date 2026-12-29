@@ -56,14 +56,14 @@ Disabled: none. Leave out what can't be used: page 1 has no First or Back, the l
 - **Ellipsis:** not a link: no fill, no border, just the dots. It shows only on a side where pages are skipped
 - **First and last page:** the first page leaves out First and Back, since there is nothing before it. The last page leaves out Forward and Last
 - **Screen readers:** First and Last are icon-only, so their links carry the names "First page" and "Last page, page N"
-- **Current page tokens:** `component/pagination/background-selected`, `text-selected` and `icon-selected` switch per theme. `component/pagination/border-selected` = `border/brand-contrast`, drawn inside, so the current page stays 32px like the others
+- **Current page tokens:** `component/pagination/background-selected` = `background/brand` in every theme (crimson on Light, cream on Dark and Crimson). `text-selected`, `icon-selected` and `border-selected` switch per theme. The border is drawn inside, so the current page stays 32px like the others
 
 | State | Fill | Border | Text and icons |
 | --- | --- | --- | --- |
 | **Hover** | `background/tint` | No change | No change |
 | **Focus** | No change | Adds a 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | No change |
 | **Current page, Light** | `background/brand` | 1px, crimson (matches the fill) | `text/inverse` |
-| **Current page, Dark and Crimson** | `background/tint` | 1px, white | `text/strong` |
+| **Current page, Dark and Crimson** | `background/brand` (cream) | 1px `component/button/form-border` (cream, matches the fill) | `component/tabs/text-selected` (dark) |
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ Disabled: none. Leave out what can't be used: page 1 has no First or Back, the l
 | Page number text | `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), `text/default` | Same |
 | Hover | `background/tint` fill, 150ms ease-out; the border stays | Same |
 | Reduced motion | Hover and focus changes happen instantly. See [Motion](#motion) in Foundations. | Same |
-| Current page | 1px border inside the item (`component/pagination/border-selected` = `border/brand-contrast`: crimson on Light, white on Dark and Crimson), so it is 32 x 32 like every other item, `aria-current="page"`. Light: `background/brand` fill, `text/inverse` text. Dark and Crimson: `background/tint` fill, `text/strong` text; the line is what marks it, since the fill is close to the section color | Same |
+| Current page | A solid fill, the same look as the current step and the selected tab. `background/brand` fill in every theme. Light: crimson fill, `text/inverse` text, `border/brand-contrast` line. Dark and Crimson: cream fill, `component/tabs/text-selected` text, `component/button/form-border` line. The 1px line sits inside the item, so it is 32 x 32 like every other item. `aria-current="page"`. Against the section: 8.9:1 Light, 14.4:1 Dark, 8.3:1 Crimson | Same |
 | Focus | 2px `focus/ring-color` ring (`focus/ring-width`), 2px outside the item (`focus/ring-offset`) | Same |
 | Ellipsis | No fill, no border; dots in `icon-color/strong`, in a 32 x 32 box with no gap on either side (it sits right against its neighbors). Shows only on a side where pages are skipped (none on page 1 of 3). Not a link, so it has no hover, focus or current-page state; screen readers hear "More pages" | Same |
 
