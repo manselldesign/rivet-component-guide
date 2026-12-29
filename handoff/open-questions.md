@@ -244,12 +244,12 @@ Only the Table page said how things stack. The dochub builds use 2 (header), 5 (
 
 Not in the design. Build today's design; reply with the number if you have a view.
 
-### OQ-52 Breadcrumbs on phones: one line that scrolls sideways?
-Today: on phones every level shows and the trail wraps onto new lines. A 6-level trail takes 3 lines at 390px and pushes the page title down.
+### OQ-52 Breadcrumbs on phones: a back link to the parent page?
+Today: on phones every level shows and the trail wraps onto new lines. A 6-level trail takes 3 lines at 390px and pushes the page title down (on Hero – Callout the trail sits in the eyebrow's spot, right above the title).
 
-**Design's idea:** on phones, keep the whole trail on one line that scrolls sideways, with the same scroll fade as Steps and Subnav and the current page scrolled into view. From 768px up, nothing changes.
+**Design's idea (updated 12/29/26):** below 768px, show only a back link to the parent page: a 12px chevron pointing left, then the parent's name, like "‹ Undergraduate degrees". Same link style as today's trail. From 768px up, nothing changes: the full trail on one row. The same pattern is used by the U.S. Web Design System and the NSW and Queensland government design systems.
 
-**Question for you and the IU accessibility team:** can this work well with the keyboard, screen readers and zoom? If yes, design adds it to the Breadcrumbs spec. If not, the trail keeps wrapping. Don't build it until this is answered.
+**Question for you and the IU accessibility team:** does this work for keyboard, screen reader and zoom users? Things to settle: whether the full trail stays in the page for screen readers or the phone version is a single link, how it's announced (still a "Breadcrumb" navigation landmark), and whether people lose too much context by not seeing the higher levels. If it doesn't work, the earlier idea is the fallback: the whole trail on one line that scrolls sideways, with the same scroll fade as Steps and Subnav. If neither works, the trail keeps wrapping. Don't build either until this is answered.
 
 ### OQ-53 Alert buttons (later)
 Today: a confirm that destroys something ("Delete application") uses the black Strong button. Only the dialog title is red.
