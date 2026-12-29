@@ -63,7 +63,7 @@ Long text: titles and panel text wrap onto more lines and the item grows taller;
 
 | Element | Desktop | Mobile |
 | --- | --- | --- |
-| Item border | 1px `border/default`, all sides; items share one 1px rule where they meet (no doubled line). The accordion counts as a panel, so it keeps the cream line rather than the dark outline clickable boxes use | Same |
+| Item border | 1px `border/default`, all sides; items share one 1px rule where they meet (no doubled line). Keeps `border/default` on purpose: an accordion is a panel, not a clickable box (see `border/…` in Foundations). | Same |
 | Background, default | None | None |
 | Header padding | `spacing/24` all sides (24px); when open, `spacing/16` below (16px from title to body) | Same |
 | Title | `action/xl/strong` (20 / 24px, weight 600, width 110% `font/width/semi-expanded`), `text/strong` | `action/xl/strong` (18 / 24px) |
