@@ -2048,6 +2048,21 @@
             "figmaChange": "2026-12-28: added in Figma. Alert status bar color (4px bar on the left edge, drawn as an inner shadow). Light uses the danger-fixed border; Dark and Crimson use the danger border."
           },
           {
+            "name": "component/input/border-danger",
+            "css": "--rvt-component-input-border-danger",
+            "light": "#cd210a",
+            "dark": "#faa094",
+            "crimson": "#faa094",
+            "cssValue": {
+              "light": "--rvt-border-danger-fixed",
+              "dark": "--rvt-border-danger",
+              "crimson": "--rvt-border-danger"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-29: added in Figma. Field border for text input, select and textarea in Danger status, in place of component/input/border. Light uses the fixed danger border; Dark and Crimson use the danger border."
+          },
+          {
             "name": "component/badge/normal-background",
             "css": "--rvt-component-badge-normal-background",
             "light": "#faf6ef",
