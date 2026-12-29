@@ -2760,9 +2760,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   }
   const sectionOf = c => c && c.layout ? {label: 'Layouts', href: '#layouts', items: layouts} : {label: 'Components', href: '#components', items: list};
 
-  /* ---------- Status note: the one page note, shown on the Components index page only (2026-12-28; removed from Layouts at Jenn's request) ----------
-     An Info alert built from the statuses in components.json / layouts.json, so it stays right when a status changes.
-     Title only ("Ready for dev to work through"); the Working badges on cards flag what's still in user testing. */
+  /* ---------- Status note: NOT SHOWN right now (Jenn 12/28). ----------
+     Goes back on the Components index as the FINAL step of the master plan, once Jenn says the plan is complete (it marks no more design edits).
+     To turn it back on: put ${reviewNote('components', list)} back in renderIndex(), right after <main class="wrap index">.
+     An Info alert built from the statuses in components.json, title only ("Ready for dev to work through"); the Working badges on cards flag what's still in user testing. */
   const reviewNote = (what, items) => {
     /* 2026-12-28: simplified at Jenn's request. No list of Working items: the Working badges on those cards say it. */
     const w = items.filter(c => c.status === 'working' && !/internal use only/i.test(c.name));
@@ -2852,7 +2853,6 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
     document.title = 'Components · Rivet 3 Guide';
     app.innerHTML = hero({tag: 'Rivet Design System', title: 'Components', intro: 'Design notes and build specs for each Rivet 3 component.'}) + `
       <main class="wrap index">
-        ${reviewNote('components', list)}
         <div class="field">
           <label class="field-label" for="filter">Filter components</label>
           <input id="filter" type="search" autocomplete="off">
