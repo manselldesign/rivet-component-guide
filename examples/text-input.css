@@ -4,7 +4,7 @@
 /* ---------- rvt-text-input (Text input page example, Developer spec checklist) ----------
    Same frame as rvt-select-input: label, helper text, optional status message (the Inline rvt-alert; Info and Success can be dismissed), then the field.
    spacing/8 from the label to the rest (Small: spacing/4). Helper text sits spacing/4 above the field; a status message gets spacing/8 above and below.
-   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border drawn inside, no fill, no radius.
+   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border (Danger: component/input/border-danger) drawn inside, no fill, no radius.
    Optional 16px leading and trailing icons in component/input/icon, spacing/8 from the value.
    Focus: 2px focus/ring-color ring, 2px outside the field (Figma Focus ring: outside stroke, 2px clear of the field). No hover state. Sizes don't change on Mobile.
    Large: component/input/height-large (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
@@ -35,3 +35,5 @@
 .rvt-text-input__clear svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 .rvt-text-input__clear:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-text-input__clear[hidden]{display:none}
+/* Danger status (2026-12-29): the field border turns component/input/border-danger (1px, inside), so the field itself shows the error. Info, Success and Warning keep component/input/border. */
+.rvt-text-input:has(.rvt-alert--danger) .rvt-text-input__field{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border-danger)}

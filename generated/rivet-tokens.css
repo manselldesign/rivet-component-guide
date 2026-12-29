@@ -399,6 +399,7 @@
 	--rvt-component-hero-background: var(--rvt-color-brand-main);
 	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-base-main);
+	--rvt-component-input-border-danger: var(--rvt-border-danger-fixed);
 	--rvt-component-alert-bar-danger: var(--rvt-border-danger-fixed);
 	--rvt-component-alert-bar-info: var(--rvt-border-info-fixed);
 	--rvt-component-alert-bar-normal: var(--rvt-border-brand-contrast);
@@ -566,6 +567,7 @@
 	--rvt-component-hero-background: var(--rvt-color-base-dark);
 	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-brand-extra-light);
+	--rvt-component-input-border-danger: var(--rvt-border-danger);
 	--rvt-component-alert-bar-danger: var(--rvt-border-danger);
 	--rvt-component-alert-bar-info: var(--rvt-border-info);
 	--rvt-component-alert-bar-normal: var(--rvt-border-brand);
@@ -732,6 +734,7 @@
 	--rvt-component-hero-background: var(--rvt-color-brand-dark);
 	--rvt-component-hero-text-hover: var(--rvt-color-brand-extra-light);
 	--rvt-component-input-border: var(--rvt-color-brand-extra-light);
+	--rvt-component-input-border-danger: var(--rvt-border-danger);
 	--rvt-component-alert-bar-danger: var(--rvt-border-danger);
 	--rvt-component-alert-bar-info: var(--rvt-border-info);
 	--rvt-component-alert-bar-normal: var(--rvt-border-brand);

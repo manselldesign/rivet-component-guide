@@ -4,7 +4,7 @@
 /* ---------- rvt-select-input (Select input page example, Developer spec checklist) ----------
    Same frame as rvt-checkbox and rvt-radio-input: label, helper text, optional status message (the Inline rvt-alert; Info and Success can be dismissed), then the field.
    spacing/8 from the label to the rest (Small: spacing/4). Helper text sits spacing/4 above the field; a status message gets spacing/8 above and below.
-   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border, no fill, no radius. 16px chevron-down in component/input/icon,
+   Field: fills its container (the form column sets the width, 640px in Figma). 1px component/input/border (Danger: component/input/border-danger), no fill, no radius. 16px chevron-down in component/input/icon,
    spacing/8 from the value. Focus: 2px focus/ring-color ring right outside the field, no offset. No hover state. Sizes don't change on Mobile.
    Large: component/input/height-large (48px), spacing/12 sides, body/sm/regular. Medium: height-md (40px), spacing/12 sides, body/sm/regular.
    Small: height-sm (32px), spacing/8 sides, body/xs/regular. The base field reuses .rvt-select (the example's own dropdown is the same component). */
@@ -26,3 +26,5 @@
   padding:0 calc(var(--si-side) + var(--rvt-spacing-16) + var(--rvt-spacing-8)) 0 var(--si-side)}
 .rvt-select-input .rvt-select__icon{right:var(--si-side)}
 .rvt-select-input--sm .rvt-select__input{font:var(--rvt-font-body-xs-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+/* Danger status (2026-12-29): the field border turns component/input/border-danger (1px, inside), so the field itself shows the error. Info, Success and Warning keep component/input/border. */
+.rvt-select-input:has(.rvt-alert--danger) .rvt-select__input{border-color:var(--rvt-component-input-border-danger)}

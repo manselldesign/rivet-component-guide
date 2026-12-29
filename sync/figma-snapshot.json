@@ -3,7 +3,7 @@
   "file": "Rivet 3 Components (cleaning)",
   "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
  },
- "syncedAt": "2026-12-28T12:55Z",
+ "syncedAt": "2026-12-29T14:30Z",
  "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
  "variables": {
   "Foundation": {
@@ -607,38 +607,6 @@
      "type": "FLOAT",
      "value": 0.1
     },
-    "component/avatar/type-48": {
-     "type": "FLOAT",
-     "value": 20
-    },
-    "component/avatar/type-56": {
-     "type": "FLOAT",
-     "value": 24
-    },
-    "component/avatar/type-64": {
-     "type": "FLOAT",
-     "value": 28
-    },
-    "component/avatar/type-80": {
-     "type": "FLOAT",
-     "value": 36
-    },
-    "component/avatar/type-96": {
-     "type": "FLOAT",
-     "value": 48
-    },
-    "component/avatar/type-128": {
-     "type": "FLOAT",
-     "value": 56
-    },
-    "component/avatar/type-160": {
-     "type": "FLOAT",
-     "value": 72
-    },
-    "component/avatar/type-224": {
-     "type": "FLOAT",
-     "value": 108
-    },
     "type/size/responsive/26-29": {
      "type": "FLOAT",
      "value": {
@@ -981,6 +949,10 @@
       "Desktop": 48,
       "Mobile": 28
      }
+    },
+    "component/alert/bar-width": {
+     "type": "FLOAT",
+     "value": 4
     }
    }
   },
@@ -1168,14 +1140,6 @@
       "Crimson": "@color/base/ultra-light"
      }
     },
-    "background/inverse-contrast": {
-     "type": "COLOR",
-     "value": {
-      "Light": "@color/base/main",
-      "Dark": "@color/base/ultra-light",
-      "Crimson": "@color/base/ultra-light"
-     }
-    },
     "background/brand": {
      "type": "COLOR",
      "value": {
@@ -1203,14 +1167,6 @@
     "background/brand-strong": {
      "type": "COLOR",
      "value": "@color/brand/main"
-    },
-    "background/accent-subtle": {
-     "type": "COLOR",
-     "value": {
-      "Light": "@color/brand/light",
-      "Dark": "@color/base/ultra-dark",
-      "Crimson": "@color/brand/extra-dark"
-     }
     },
     "component/hero/background": {
      "type": "COLOR",
@@ -1331,18 +1287,6 @@
       "Dark": "@color/base/main",
       "Crimson": "@color/base/main"
      }
-    },
-    "text/on-brand": {
-     "type": "COLOR",
-     "value": {
-      "Light": "@color/base/ultra-light",
-      "Dark": "@color/brand/main",
-      "Crimson": "@color/brand/main"
-     }
-    },
-    "text/link": {
-     "type": "COLOR",
-     "value": "@text/accent"
     },
     "text/info": {
      "type": "COLOR",
@@ -1652,10 +1596,6 @@
      "type": "COLOR",
      "value": "@text/on-brand-fixed"
     },
-    "component/table-header/border": {
-     "type": "COLOR",
-     "value": "@border/outline-fixed"
-    },
     "component/input/border": {
      "type": "COLOR",
      "value": {
@@ -1772,10 +1712,6 @@
      "type": "COLOR",
      "value": "@color/brand/main"
     },
-    "component/badge/default-subtle-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/normal-foreground"
-    },
     "component/badge/normal-strong-background": {
      "type": "COLOR",
      "value": "@color/base/main"
@@ -1783,10 +1719,6 @@
     "component/badge/normal-strong-foreground": {
      "type": "COLOR",
      "value": "@color/base/ultra-light"
-    },
-    "component/badge/default-strong-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/normal-strong-foreground"
     },
     "component/badge/info-background": {
      "type": "COLOR",
@@ -1800,10 +1732,6 @@
      "type": "COLOR",
      "value": "@text/info-fixed"
     },
-    "component/badge/info-subtle-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/info-foreground"
-    },
     "component/badge/info-strong-background": {
      "type": "COLOR",
      "value": "@background/info-strong"
@@ -1811,10 +1739,6 @@
     "component/badge/info-strong-foreground": {
      "type": "COLOR",
      "value": "@color/base/ultra-light"
-    },
-    "component/badge/info-strong-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/info-strong-foreground"
     },
     "component/badge/success-background": {
      "type": "COLOR",
@@ -1828,10 +1752,6 @@
      "type": "COLOR",
      "value": "@text/success-fixed"
     },
-    "component/badge/success-subtle-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/success-foreground"
-    },
     "component/badge/success-strong-background": {
      "type": "COLOR",
      "value": "@background/success-strong"
@@ -1839,10 +1759,6 @@
     "component/badge/success-strong-foreground": {
      "type": "COLOR",
      "value": "@color/base/ultra-light"
-    },
-    "component/badge/success-strong-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/success-strong-foreground"
     },
     "component/badge/warning-background": {
      "type": "COLOR",
@@ -1856,10 +1772,6 @@
      "type": "COLOR",
      "value": "@color/base/main"
     },
-    "component/badge/warning-subtle-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/warning-foreground"
-    },
     "component/badge/warning-strong-background": {
      "type": "COLOR",
      "value": "@background/warning-strong"
@@ -1867,10 +1779,6 @@
     "component/badge/warning-strong-foreground": {
      "type": "COLOR",
      "value": "@color/base/main"
-    },
-    "component/badge/warning-strong-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/warning-strong-foreground"
     },
     "component/badge/danger-background": {
      "type": "COLOR",
@@ -1884,10 +1792,6 @@
      "type": "COLOR",
      "value": "@text/danger-fixed"
     },
-    "component/badge/danger-subtle-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/danger-foreground"
-    },
     "component/badge/danger-strong-background": {
      "type": "COLOR",
      "value": "@background/danger-strong"
@@ -1895,10 +1799,6 @@
     "component/badge/danger-strong-foreground": {
      "type": "COLOR",
      "value": "@color/base/ultra-light"
-    },
-    "component/badge/danger-strong-icon": {
-     "type": "COLOR",
-     "value": "@component/badge/danger-strong-foreground"
     },
     "text/link-subtle": {
      "type": "COLOR",
@@ -2050,31 +1950,27 @@
     },
     "component/pagination/background-selected": {
      "type": "COLOR",
-     "value": {
-      "Light": "@background/brand",
-      "Dark": "@background/tint",
-      "Crimson": "@background/tint"
-     }
+     "value": "@background/brand"
     },
     "component/pagination/text-selected": {
      "type": "COLOR",
      "value": {
       "Light": "@text/inverse",
-      "Dark": "@text/strong",
-      "Crimson": "@text/strong"
+      "Dark": "@component/tabs/text-selected",
+      "Crimson": "@component/tabs/text-selected"
      }
     },
     "component/pagination/icon-selected": {
      "type": "COLOR",
-     "value": {
-      "Light": "@icon-color/inverse",
-      "Dark": "@icon-color/strong",
-      "Crimson": "@icon-color/strong"
-     }
+     "value": "@icon-color/inverse"
     },
     "component/pagination/border-selected": {
      "type": "COLOR",
-     "value": "@border/brand-contrast"
+     "value": {
+      "Light": "@border/brand-contrast",
+      "Dark": "@component/button/form-border",
+      "Crimson": "@component/button/form-border"
+     }
     },
     "component/switch/track-off-hover": {
      "type": "COLOR",
@@ -2118,6 +2014,46 @@
       "Light": "@color/base/ultra-light",
       "Dark": "@color/brand/main",
       "Crimson": "@color/brand/main"
+     }
+    },
+    "component/alert/bar-normal": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@border/brand-contrast",
+      "Dark": "@border/brand",
+      "Crimson": "@border/brand"
+     }
+    },
+    "component/alert/bar-info": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@border/info-fixed",
+      "Dark": "@border/info",
+      "Crimson": "@border/info"
+     }
+    },
+    "component/alert/bar-success": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@border/success-fixed",
+      "Dark": "@border/success",
+      "Crimson": "@border/success"
+     }
+    },
+    "component/alert/bar-warning": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@border/warning-fixed",
+      "Dark": "@border/warning",
+      "Crimson": "@border/warning"
+     }
+    },
+    "component/alert/bar-danger": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@border/danger-fixed",
+      "Dark": "@border/danger",
+      "Crimson": "@border/danger"
      }
     }
    }

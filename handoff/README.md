@@ -69,7 +69,7 @@ Both JSON files use the same words.
 
 ## tokens.json
 
-- 463 tokens: 381 Figma variables, 76 text styles, 6 shadows. Counts by status are at the top of the file. Retired tokens are gone: every token in the file is current.
+- 464 tokens: 382 Figma variables, 76 text styles, 6 shadows. Counts by status are at the top of the file. Retired tokens are gone: every token in the file is current.
 - Groups follow the Figma names: `text/default` is `text.default`. Text styles sit under `font` (`display/md/strong` is `font.display.md.strong`); shadows under `shadow`.
 - `$value` is the Light theme on Desktop. Values for Dark, Crimson and Mobile are in `$extensions["edu.iu.rivet"].modes`, left out when they're all the same.
 - Where Figma points one token at another, `$value` is a reference such as `{control.height.medium}`. The final values are in `resolved`, listed by whatever changes them: theme, breakpoint, or `All`.

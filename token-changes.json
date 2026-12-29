@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -34,7 +34,7 @@
     "After that, Figma and code match 1:1. Code sets the final names; Figma is renamed to match after handoff."
   ],
   "summary": {
-    "themeColors": 165,
+    "themeColors": 156,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 79,
@@ -488,6 +488,13 @@
         "barSuccess": "--rvt-component-alert-bar-success",
         "barWarning": "--rvt-component-alert-bar-warning",
         "barDanger": "--rvt-component-alert-bar-danger"
+      }
+    },
+    {
+      "component": "Text input, Select input, Textarea",
+      "change": "Danger border (2026-12-29): a field in Danger status gets a 1px border in the new alias component/input/border-danger (Light border/danger-fixed, Dark and Crimson border/danger) instead of component/input/border. Info, Success and Warning fields are unchanged.",
+      "use": {
+        "fieldBorderDanger": "--rvt-component-input-border-danger"
       }
     }
   ],
@@ -1964,6 +1971,81 @@
             "replaces": "--rvt-border-ring (border/ring, renamed 2026-12-23) and --rvt-component-badge-ring (component/badge/ring, renamed 2026-12-08); same value",
             "action": "add (new)",
             "figmaChange": "2026-12-23: renamed from border/ring, which read like the focus ring. It is the fixed white 1px outline outside badges, switches, the jump-to-top button and filled Steps circles."
+          },
+          {
+            "name": "component/alert/bar-normal",
+            "css": "--rvt-component-alert-bar-normal",
+            "light": "#990000",
+            "dark": "#edddc4",
+            "crimson": "#edddc4",
+            "cssValue": {
+              "light": "--rvt-border-brand-contrast",
+              "dark": "--rvt-border-brand",
+              "crimson": "--rvt-border-brand"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-28: added in Figma. Alert status bar color (4px bar on the left edge, drawn as an inner shadow). Light uses the brand-contrast border; Dark and Crimson use the brand border."
+          },
+          {
+            "name": "component/alert/bar-info",
+            "css": "--rvt-component-alert-bar-info",
+            "light": "#004f9e",
+            "dark": "#9ed5fd",
+            "crimson": "#9ed5fd",
+            "cssValue": {
+              "light": "--rvt-border-info-fixed",
+              "dark": "--rvt-border-info",
+              "crimson": "--rvt-border-info"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-28: added in Figma. Alert status bar color (4px bar on the left edge, drawn as an inner shadow). Light uses the info-fixed border; Dark and Crimson use the info border."
+          },
+          {
+            "name": "component/alert/bar-success",
+            "css": "--rvt-component-alert-bar-success",
+            "light": "#13650b",
+            "dark": "#acee8b",
+            "crimson": "#acee8b",
+            "cssValue": {
+              "light": "--rvt-border-success-fixed",
+              "dark": "--rvt-border-success",
+              "crimson": "--rvt-border-success"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-28: added in Figma. Alert status bar color (4px bar on the left edge, drawn as an inner shadow). Light uses the success-fixed border; Dark and Crimson use the success border."
+          },
+          {
+            "name": "component/alert/bar-warning",
+            "css": "--rvt-component-alert-bar-warning",
+            "light": "#ff9602",
+            "dark": "#ffd580",
+            "crimson": "#ffd580",
+            "cssValue": {
+              "light": "--rvt-border-warning-fixed",
+              "dark": "--rvt-border-warning",
+              "crimson": "--rvt-border-warning"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-28: added in Figma. Alert status bar color (4px bar on the left edge, drawn as an inner shadow). Light uses the warning-fixed border; Dark and Crimson use the warning border."
+          },
+          {
+            "name": "component/alert/bar-danger",
+            "css": "--rvt-component-alert-bar-danger",
+            "light": "#cd210a",
+            "dark": "#faa094",
+            "crimson": "#faa094",
+            "cssValue": {
+              "light": "--rvt-border-danger-fixed",
+              "dark": "--rvt-border-danger",
+              "crimson": "--rvt-border-danger"
+            },
+            "replaces": null,
+            "action": "add (new)",
+            "figmaChange": "2026-12-28: added in Figma. Alert status bar color (4px bar on the left edge, drawn as an inner shadow). Light uses the danger-fixed border; Dark and Crimson use the danger border."
           },
           {
             "name": "component/badge/normal-background",
@@ -5995,6 +6077,14 @@
         "codeToday": null,
         "action": "add",
         "note": "Wide desktop. The page box stops growing here."
+      },
+      {
+        "name": "component/alert/bar-width",
+        "css": "--rvt-component-alert-bar-width",
+        "value": 4,
+        "codeToday": null,
+        "action": "add",
+        "figmaChange": "2026-12-28: added in Figma. Width of the Alert status bar on the left edge, same on every screen size."
       }
     ],
     "layoutAndMotion": {

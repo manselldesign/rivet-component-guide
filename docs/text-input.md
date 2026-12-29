@@ -75,7 +75,7 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 
 **Shared rules**
 
-- **Field:** no fill, no radius, 1px `component/input/border` border on all sides
+- **Field:** no fill, no radius, 1px `component/input/border` border on all sides. In Danger status the border is 1px `component/input/border-danger` (`border/danger-fixed` on Light, `border/danger` on Dark and Crimson), so the field itself shows the error; Info, Success and Warning keep `component/input/border`
 - **Value:** `component/input/text`
 - **Icons:** both 16px, `component/input/icon`, `spacing/8` (8px) from the value
 - **Label:** `text/strong`, with a `text/required` asterisk
@@ -116,6 +116,7 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 | --- | --- | --- | --- | --- |
 | Background | `background/info-subtle` | `background/success-subtle` | `background/warning-subtle` | `background/danger-subtle` |
 | Border | 1px `border/info` | 1px `border/success` | 1px `border/warning` | 1px `border/danger` |
+| Field border | 1px `component/input/border` | 1px `component/input/border` | 1px `component/input/border` | 1px `component/input/border-danger` |
 | Icon | `rvt-info-circle` | `rvt-check-circle` | `rvt-minus-circle` | `rvt-exclamation-circle` |
 | Icon color | `icon-color/info` | `icon-color/success` | `icon-color/warning` (charcoal on Light) | `icon-color/danger` |
 | Close button | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | None | None |

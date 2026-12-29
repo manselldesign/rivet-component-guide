@@ -67,7 +67,7 @@ Read-only: none. Show a value that can't be changed as text, not in a field, and
 
 **Shared rules**
 
-- **Field:** no fill, no radius, 1px `component/input/border` on all sides
+- **Field:** no fill, no radius, 1px `component/input/border` on all sides. In Danger status the border is 1px `component/input/border-danger` (`border/danger-fixed` on Light, `border/danger` on Dark and Crimson), so the field itself shows the error; Info, Success and Warning keep `component/input/border`
 - **Value:** `body/sm/regular` (16 / 24px), `component/input/text`
 - **Resize handle:** readers drag the corner to make the field taller (`resize: vertical`, never shorter than 160px; the width always fills the container). The grip is `rvt-resize-12` (12px), `component/input/icon`, 2px in from the right and bottom, drawn over the browser's own grip
 - **Hover:** the field fills with `background/tint`, with a 150ms ease-out fade
