@@ -1240,7 +1240,7 @@
                                     "id": "featured",
                                     "type": "checkbox",
                                     "label": "Show Featured badge?",
-                                    "help": "Optional. Use on one card at most."
+                                    "help": "Optional. Use on one card at most. A card shows two kinds of labels at most: Featured badge, eyebrow, metadata or tags."
                                   },
                                   {
                                     "id": "eyebrow",
@@ -1392,7 +1392,7 @@
                                     "id": "featured",
                                     "type": "checkbox",
                                     "label": "Show Featured badge?",
-                                    "help": "Optional. Use on one card at most."
+                                    "help": "Optional. Use on one card at most. A card shows two kinds of labels at most: Featured badge, eyebrow, metadata or tags."
                                   },
                                   {
                                     "id": "eyebrow",

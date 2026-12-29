@@ -78,9 +78,10 @@ Degree programs work the same way. "Arts and Humanities" is a Feature card, and 
 ## Writing tips
 - **Title:** One or two lines that say what's on the page
 - **Description:** One or two short sentences
-- **Tag:** The small label above the title. Use a category, like "Event" or "News"
+- **Eyebrow:** The small label above the title. Use a category, like "Event" or "News"
 - **Featured badge:** One card at most
 - **Metadata line:** Dates and locations, like "Oct 24 · Franklin Hall"
+- **Labels:** Two kinds per card at most. Pick from the Featured badge, eyebrow, metadata line and tags. Three tags at most
 
 ## Accessibility checklist
 Check these before the page goes live. Each one names who owns it.
