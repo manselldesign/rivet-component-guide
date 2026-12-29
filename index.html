@@ -2762,19 +2762,18 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 
   /* ---------- Status note: the one page note, shown on the Components index page only (2026-12-28; removed from Layouts at Jenn's request) ----------
      An Info alert built from the statuses in components.json / layouts.json, so it stays right when a status changes.
-     Names the Working items (internal-use-only items are left out); shows nothing once no item is Working. */
+     Title only ("Ready for dev to work through"); the Working badges on cards flag what's still in user testing. */
   const reviewNote = (what, items) => {
-    const w = items.filter(c => c.status === 'working' && !/internal use only/i.test(c.name)).map(c => c.name).sort((a, b) => a.localeCompare(b));
-    if (!w.length) return '';
+    /* 2026-12-28: simplified at Jenn's request. No list of Working items: the Working badges on those cards say it. */
+    const w = items.filter(c => c.status === 'working' && !/internal use only/i.test(c.name));
+    if (!items.length) return '';
     const all = w.length === items.length;
-    const names = w.length < 2 ? w[0] : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1];
-    const title = all ? `All ${what} are Working` : 'Ready for dev, except pages marked Working';
-    const desc = all ? 'They\u2019re in user testing and may still change slightly. Start with the Ready for dev components: they\u2019re stable now.'
-      : `${names} ${w.length === 1 ? 'is' : 'are'} in user testing and may still change slightly. Everything else is stable, so updates can start now.`;
+    const title = all ? `All ${what} are Working` : 'Ready for dev to work through';
+    const desc = all ? 'They\u2019re in user testing and may still change slightly.' : '';
     return `<div class="prose index-note">
           <div class="rvt-alert rvt-alert--info rvt-alert--note" role="note">
             <div class="rvt-alert__block"><div class="rvt-alert__head"><span class="rvt-alert__badge" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="${P[ALERT_ICON.info]}"/></svg></span><p class="rvt-alert__title">${title}</p></div>
-            <p class="rvt-alert__desc">${desc}</p></div>
+            ${desc ? `<p class="rvt-alert__desc">${desc}</p>` : ''}</div>
           </div>
         </div>`;
   };
