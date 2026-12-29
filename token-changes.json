@@ -496,6 +496,21 @@
       "use": {
         "fieldBorderDanger": "--rvt-component-input-border-danger"
       }
+    },
+    {
+      "component": "Tag text styles (every component with eyebrows, metadata or mono labels)",
+      "change": "Tag weight (2026-12-29): tag/sm|md|lg/regular and tag/sm|md|lg/caps move from font/weight/350 to a new font/weight/375 (12px mono read thin at 350). Strong tags stay 600; body styles stay 350.",
+      "use": {
+        "weight": "--rvt-font-weight-375",
+        "styles": [
+          "--rvt-font-tag-lg-caps",
+          "--rvt-font-tag-lg-regular",
+          "--rvt-font-tag-md-caps",
+          "--rvt-font-tag-md-regular",
+          "--rvt-font-tag-sm-caps",
+          "--rvt-font-tag-sm-regular"
+        ]
+      }
     }
   ],
   "tokens": {

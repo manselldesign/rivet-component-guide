@@ -53,7 +53,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 | Body | 350 regular, 600 strong | 110% | none | none | as written |
 | Action | 350 regular, 600 strong | 110% | none | none | as written |
 | Link (sans) | 350 | 110% | none | none | as written, underlined |
-| Tag (Roboto Mono) | 350 regular, 600 strong | n/a | none | 0.5px; 2px for caps | caps styles uppercase |
+| Tag (Roboto Mono) | 375 regular and caps, 600 strong | n/a | none | 0.5px; 2px for caps | caps styles uppercase |
 | Editorial (Crimson Pro) | 600 | n/a | none | none | as written |
 | Component: avatar | 600 | 100% | none | none | as written |
 | Component: required marker | 700 | 110% | `slnt` -10 | none | as written |
@@ -66,7 +66,7 @@ Roboto Flex is a variable font, so each style sets a few axes explicitly. These 
 
 One exception: the image hub intro links use an underline that grows with their large serif text: 7.5% of the text size at rest and 11% on hover, rounded to whole pixels (4px and 6px on desktop, 3px and 4px on phones).
 
-- **Weights** are exact numbers: 350 regular, 600 strong, 700 bold (headings and display), 825 extra-heavy (caps accents and big numbers)
+- **Weights** are exact numbers: 350 regular, 375 regular and caps tags (12px mono reads thin at 350), 600 strong, 700 bold (headings and display), 825 extra-heavy (caps accents and big numbers)
 - **Width 110%** on headings, body, actions and links makes letters slightly wider and more open, and gives Rivet its look. Links match body text so they sit flush inside a paragraph
 - **Width 100%** on all display text. Strong display is already large and bold, so it keeps its normal width. Caps display's heavy, slanted capitals are already wide
 - **Taller ascenders and lowercase** (`YTAS` 720, `YTLC` 530) on headings and strong display text make large text read more clearly. Caps display text doesn't need them: it has no lowercase, and the slant does the work instead

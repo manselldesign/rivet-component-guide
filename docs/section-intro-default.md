@@ -72,7 +72,7 @@ Check these before the page goes live. Each one names who owns it.
 | Element | Desktop | Mobile |
 | --- | --- | --- |
 | Section padding | None (`spacing/0`). The page sets the space around it | Same |
-| Eyebrow | `tag/sm/caps` (12 / 16px, weight 350, Roboto Mono, tracking `font/tracking/xl`, all caps), `text/brand`, `spacing/4` (4px) below | Same |
+| Eyebrow | `tag/sm/caps` (12 / 16px, weight 375, Roboto Mono, tracking `font/tracking/xl`, all caps), `text/brand`, `spacing/4` (4px) below | Same |
 | Title | `display/md/strong` (42 / 48px, weight 700, width 100% `font/width/normal`), tracking `font/tracking/tight` (−0.5px), `text/brand`, up to 920px wide | `display/md/strong` (23 / 28px), `text/brand`, full width |
 | Body | `body/base/regular` (18 / 28px, weight 350, width 110% `font/width/semi-expanded`), `text/default`, up to 800px wide (`layout/reading-width`), `spacing/12` (12px) above | `body/base/regular` (16 / 24px), `spacing/12` (12px) above, full width |
 | Gap, text to button | Left: `spacing/responsive/2xl` (64px), side by side, button bottom-aligned with the text. Centered: `spacing/responsive/xs` (32px), stacked | `spacing/responsive/xs` (24px), stacked |

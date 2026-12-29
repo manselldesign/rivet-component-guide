@@ -94,7 +94,7 @@ Disabled: none. Leave out any link with no page behind it; never show it faded.
 | Gap, intro to images | `spacing/responsive/lg` (48px), below intro | `spacing/responsive/lg` (36px), below intro |
 | Gap between images | `spacing/8` (8px), rows and columns | `spacing/8` (8px), rows and columns |
 | Gap, images to caption | `spacing/16` (16px), above caption | `spacing/16` (16px), above caption |
-| Caption | `tag/md/regular` (14 / 20px, weight 350, tracking 0.5px `font/tracking/sm`), `text/default` | Same |
+| Caption | `tag/md/regular` (14 / 20px, weight 375, tracking 0.5px `font/tracking/sm`), `text/default` | Same |
 
 ### Before and after: sandbox vs. design
 

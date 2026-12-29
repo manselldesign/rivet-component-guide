@@ -4,7 +4,7 @@
 /* ---------- rvt-button (Button page example, Developer spec checklist) ----------
    Size is the variant (Extra-large, Large, Medium, Small); the Tone radio (Strong, Normal, Subtle) sits beside it.
    One row: a label-only button, a leading icon, a trailing chevron (opens a menu), an icon-only button and a disabled button, spacing/24 apart.
-   Each button has a small label under it in tag/md/regular (14 / 20px, weight 350, Roboto Mono, 0.5px tracking) text/default, spacing/8 below the button.
+   Each button has a small label under it in tag/md/regular (14 / 20px, weight 375, Roboto Mono, 0.5px tracking) text/default, spacing/8 below the button.
    The label wraps to the button's width and never widens its slot (contain: inline-size), so the buttons stay exactly spacing/24 apart.
    Heights are fixed component/button/height-* tokens, the same on Desktop and Mobile. Square corners. Borders are drawn inside (box-shadow), so they never add size.
    Hover 150ms ease-out. Pressed: 2px border/knockout ring with a 2px component/button/form-border-hover ring inside it.

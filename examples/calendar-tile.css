@@ -4,7 +4,7 @@
 /* ---------- rvt-calendar-tile (Calendar tile page example, Developer spec checklist) ----------
    128 x 128px fixed, spacing/16 padding, square corners, content centered and stacked spacing/12 apart.
    Colors are component/calendar-tile/background and /text, fixed across themes (the same tile on Light, Dark and Crimson).
-   Month and Year: tag/lg/caps (16 / 24px, weight 350, Roboto Mono, 2px tracking, uppercase).
+   Month and Year: tag/lg/caps (16 / 24px, weight 375, Roboto Mono, 2px tracking, uppercase).
    Day: component/number/strong (42 / 44px, weight 825, Roboto Flex, width 150% (no width variable yet), no tracking), trimmed to cap height.
    The example row shows two tiles spacing/24 apart, each with a tag/sm/regular label under it that never widens its slot. */
 .rvt-calendar-tile-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rvt-spacing-24);margin:0;padding:0;list-style:none}

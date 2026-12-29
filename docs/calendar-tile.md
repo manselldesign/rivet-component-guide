@@ -53,9 +53,9 @@ Long text: none. Month, day and year are short fixed formats, and the tile stays
 | Corner radius | 0 |
 | Content alignment | Centered, stacked vertically |
 | Gap between month, day and year | `spacing/12` |
-| Month | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), uppercase, `component/calendar-tile/text` |
+| Month | `tag/lg/caps` (16 / 24px, weight 375, Roboto Mono, `font/tracking/xl` 2px), uppercase, `component/calendar-tile/text` |
 | Day | `component/number/strong` (42 / 44px, weight 825, width 150%, Roboto Flex, no tracking), trimmed to cap height, `component/calendar-tile/text` |
-| Year | `tag/lg/caps` (16 / 24px, weight 350, Roboto Mono, `font/tracking/xl` 2px), `component/calendar-tile/text` |
+| Year | `tag/lg/caps` (16 / 24px, weight 375, Roboto Mono, `font/tracking/xl` 2px), `component/calendar-tile/text` |
 | Optional parts | Year can be hidden. Month and Day are always shown |
 
 ### Before and after: sandbox vs. design
