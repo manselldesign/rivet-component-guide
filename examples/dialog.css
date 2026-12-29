@@ -7,7 +7,8 @@
    1px border/brand bottom rule drawn inside. Title area (confirmations): spacing/responsive/md all sides, spacing/16 gap, 80px status sticker (64px on mobile),
    status subtle fill + status border. Title: heading/md/strong. Close: 16px rvt-close, spacing/16 from the top right corner.
    Content: spacing/responsive/md padding, spacing/responsive/xs gap. Body: body/base/regular, text/default. Buttons: rvt-button Form Medium, secondary then primary,
-   spacing/16 apart, spacing/8 above (centered; left-aligned in Form). Mobile: stacked full width in the same order, spacing/8 apart.
+   spacing/16 apart, spacing/8 above (centered; left-aligned in Form).
+   Alignment (2026-12-28): everything centered (title, body, buttons) in Default and the confirmations; Form stays left-aligned (title, intro, fields, buttons). Mobile: stacked full width in the same order, spacing/8 apart.
    Modal: a native dialog element opened with showModal(), so focus stays inside, the page behind is inert and focus returns to the button that opened it.
    Overlay: color/base/ultra-dark at 85%, the same in every theme. Sticker colors are the Rivet sticker colors, the same in every theme. */
 .rvt-dialog-stack{display:flex;flex-direction:column;gap:calc(var(--rvt-spacing-24) + var(--rvt-spacing-8))}
@@ -42,6 +43,7 @@
   font:var(--rvt-font-body-base-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
 .rvt-dialog__actions{display:flex;justify-content:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-8)}
 .rvt-dialog--form .rvt-dialog__actions{justify-content:flex-start}
+.rvt-dialog:not(.rvt-dialog--form) :is(.rvt-dialog__title,.rvt-dialog__body){text-align:center}
 /* Form fields: rvt-select-input Large, rvt-textarea and rvt-checkbox, spacing/responsive/xs apart (the content gap). Every field label is heading/sm/strong (16 / 20px), the same as the checkbox group label. */
 .rvt-dialog__field{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);min-width:0}
 .rvt-dialog__label{margin:0;color:var(--rvt-text-strong);
