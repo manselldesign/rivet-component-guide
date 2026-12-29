@@ -70,7 +70,7 @@ Long text: the text stays on one line and the badge grows wider. It wraps only w
 
 ### Color
 
-Badges look the same in Light, Dark and Crimson. Every badge has a 1px white outline outside it (`border/outline-fixed`), so it stands out on dark and crimson backgrounds.
+Badges look the same in Light, Dark and Crimson, including badges inside other components, like the Featured badge on a card. Every badge has a 1px white outline outside it (`border/outline-fixed`), so it stands out on dark and crimson backgrounds.
 
 | Intent | Tone | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
