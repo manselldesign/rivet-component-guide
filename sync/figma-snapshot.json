@@ -3,7 +3,7 @@
   "file": "Rivet 3 Components (cleaning)",
   "fileKey": "h8vuH2kAA3FkJlUEitXK9t"
  },
- "syncedAt": "2026-12-29T14:30Z",
+ "syncedAt": "2027-01-01T12:55Z",
  "note": "Normalized snapshot written by the daily token sync. Values: colors hex (8-digit = alpha), '@name' = alias to another variable, numbers in px. Mode-specific values are objects keyed by mode. Letter spacing of 0% is stored as 0.",
  "variables": {
   "Foundation": {
@@ -953,6 +953,10 @@
     "component/alert/bar-width": {
      "type": "FLOAT",
      "value": 4
+    },
+    "font/weight/375": {
+     "type": "FLOAT",
+     "value": 375
     }
    }
   },
@@ -2055,6 +2059,14 @@
       "Dark": "@border/danger",
       "Crimson": "@border/danger"
      }
+    },
+    "component/input/border-danger": {
+     "type": "COLOR",
+     "value": {
+      "Light": "@border/danger-fixed",
+      "Dark": "@border/danger",
+      "Crimson": "@border/danger"
+     }
     }
    }
   }
@@ -2950,9 +2962,9 @@
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/24",
-    "fontWeight": "font/weight/350"
+    "fontWeight": "font/weight/375"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
+   "description": "**Variable adjustments:** wght: 375, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
   },
   "tag/lg/strong": {
    "fontFamily": "Roboto Mono",
@@ -2986,9 +2998,9 @@
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/24",
-    "fontWeight": "font/weight/350"
+    "fontWeight": "font/weight/375"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
+   "description": "**Variable adjustments:** wght: 375, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 16px, line height 24px."
   },
   "tag/md/caps": {
    "fontFamily": "Roboto Mono",
@@ -3004,9 +3016,9 @@
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/20",
-    "fontWeight": "font/weight/350"
+    "fontWeight": "font/weight/375"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
+   "description": "**Variable adjustments:** wght: 375, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
   },
   "tag/md/strong": {
    "fontFamily": "Roboto Mono",
@@ -3040,9 +3052,9 @@
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/20",
-    "fontWeight": "font/weight/350"
+    "fontWeight": "font/weight/375"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
+   "description": "**Variable adjustments:** wght: 375, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 14px, line height 20px."
   },
   "tag/sm/caps": {
    "fontFamily": "Roboto Mono",
@@ -3058,9 +3070,9 @@
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/16",
-    "fontWeight": "font/weight/350"
+    "fontWeight": "font/weight/375"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
+   "description": "**Variable adjustments:** wght: 375, tracking: wide (2px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
   },
   "tag/sm/strong": {
    "fontFamily": "Roboto Mono",
@@ -3094,9 +3106,9 @@
     "fontFamily": "font/family/mono",
     "paragraphSpacing": "type/paragraph-spacing/xs",
     "lineHeight": "type/line-height/16",
-    "fontWeight": "font/weight/350"
+    "fontWeight": "font/weight/375"
    },
-   "description": "**Variable adjustments:** wght: 350, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
+   "description": "**Variable adjustments:** wght: 375, tracking: normal (0.5px)\nLine height: Reading track (body, link, tag, action: looser for reading). Size 12px, line height 16px."
   },
   "component/required-field": {
    "fontFamily": "Roboto Flex",

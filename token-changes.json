@@ -1,6 +1,6 @@
 {
   "title": "Rivet 3: Figma to code token guide",
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "source": {
     "figma": "Rivet 3 Components (cleaning) — https://www.figma.com/design/h8vuH2kAA3FkJlUEitXK9t",
     "code": "indiana-university/rivet-source, v3-main (3cf566b)"
@@ -34,7 +34,7 @@
     "After that, Figma and code match 1:1. Code sets the final names; Figma is renamed to match after handoff."
   ],
   "summary": {
-    "themeColors": 156,
+    "themeColors": 157,
     "themeColorsReplacingAnExistingCodeName": 36,
     "paletteColors": 38,
     "textStyles": 79,
@@ -4137,19 +4137,19 @@
             "css": "--rvt-font-tag-lg-caps",
             "spec": {
               "font": "Roboto Mono",
-              "weight": 350,
+              "weight": 375,
               "size": 16,
               "lineHeight": 24,
               "textTransform": "uppercase"
             },
             "codeToday": "--rvt-font-16-mono",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono)",
+            "cssValue": "var(--rvt-font-weight-375) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono)",
             "alsoSet": {
               "letter-spacing": "var(--rvt-font-tracking-xl)",
               "text-transform": "uppercase"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24. 2026-12-29: weight now font/weight/375, was font/weight/350."
           },
           {
             "name": "tag/lg/strong",
@@ -4176,24 +4176,24 @@
             "css": "--rvt-font-tag-lg-regular",
             "spec": {
               "font": "Roboto Mono",
-              "weight": 350,
+              "weight": 375,
               "size": 16,
               "lineHeight": 24
             },
             "codeToday": "--rvt-font-16-mono",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono)",
+            "cssValue": "var(--rvt-font-weight-375) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono)",
             "alsoSet": {
               "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (16/24, same as body/sm and action/lg). Was 16/20 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px). 2026-12-29: weight now font/weight/375, was font/weight/350."
           },
           {
             "name": "tag/md/caps",
             "css": "--rvt-font-tag-md-caps",
             "spec": {
               "font": "Roboto Mono",
-              "weight": 350,
+              "weight": 375,
               "size": 14,
               "lineHeight": 20,
               "textTransform": "uppercase"
@@ -4203,12 +4203,12 @@
             "valueChanges": [
               "line-height 16 vs Figma 20"
             ],
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono)",
+            "cssValue": "var(--rvt-font-weight-375) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono)",
             "alsoSet": {
               "letter-spacing": "var(--rvt-font-tracking-xl)",
               "text-transform": "uppercase"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24. 2026-12-29: weight now font/weight/375, was font/weight/350."
           },
           {
             "name": "tag/md/strong",
@@ -4236,7 +4236,7 @@
             "css": "--rvt-font-tag-md-regular",
             "spec": {
               "font": "Roboto Mono",
-              "weight": 350,
+              "weight": 375,
               "size": 14,
               "lineHeight": 20
             },
@@ -4245,30 +4245,30 @@
             "valueChanges": [
               "line-height 16 vs Figma 20"
             ],
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono)",
+            "cssValue": "var(--rvt-font-weight-375) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono)",
             "alsoSet": {
               "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
+            "figmaChange": "2026-10-29: line height moved to the 4px scale (14/20, same as body/xs and action/sm). Was 14/18 since 2026-10-24. 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px). 2026-12-29: weight now font/weight/375, was font/weight/350."
           },
           {
             "name": "tag/sm/caps",
             "css": "--rvt-font-tag-sm-caps",
             "spec": {
               "font": "Roboto Mono",
-              "weight": 350,
+              "weight": 375,
               "size": 12,
               "lineHeight": 16,
               "textTransform": "uppercase"
             },
             "codeToday": "--rvt-font-12-mono",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)",
+            "cssValue": "var(--rvt-font-weight-375) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)",
             "alsoSet": {
               "letter-spacing": "var(--rvt-font-tracking-xl)",
               "text-transform": "uppercase"
             },
-            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29)"
+            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29) 2026-12-29: weight now font/weight/375, was font/weight/350."
           },
           {
             "name": "tag/sm/strong",
@@ -4295,17 +4295,17 @@
             "css": "--rvt-font-tag-sm-regular",
             "spec": {
               "font": "Roboto Mono",
-              "weight": 350,
+              "weight": 375,
               "size": 12,
               "lineHeight": 16
             },
             "codeToday": "--rvt-font-12-mono",
             "action": "rename",
-            "cssValue": "var(--rvt-font-weight-350) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)",
+            "cssValue": "var(--rvt-font-weight-375) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)",
             "alsoSet": {
               "letter-spacing": "var(--rvt-font-tracking-sm)"
             },
-            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29) 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px)."
+            "figmaChange": "2026-10-24: 12/16 (unchanged on 2026-10-29) 2026-12-10: tracking now font/tracking/sm (0.5px), was font/tracking/lg (1px). 2026-12-29: weight now font/weight/375, was font/weight/350."
           },
           {
             "name": "editorial/xl/strong",
@@ -5124,6 +5124,14 @@
           "value": 350,
           "codeToday": "--rvt-font-weight-normal",
           "action": "rename"
+        },
+        {
+          "name": "font/weight/375",
+          "css": "--rvt-font-weight-375",
+          "value": 375,
+          "codeToday": null,
+          "action": "add (new)",
+          "figmaChange": "2026-12-29: added in Figma. Used by tag/sm|md|lg/regular and tag/sm|md|lg/caps (12px mono read thin at 350)."
         },
         {
           "name": "font/weight/600",
